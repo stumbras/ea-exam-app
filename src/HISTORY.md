@@ -1789,3 +1789,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 28am: Connecticut +5, Mississippi +4, Nebraska +6.
 - 28an: removed a duplicate Connecticut hydrant question added in 28am. Validation now checks duplicate questions too.
 - 28ao: Alabama +5, South Carolina +4, Wisconsin +5.
+- 28ap: South Dakota +6, Maine +6, New Hampshire +7, checked against the manual PDFs via WebFetch quotes (SD dps.sd.gov, ME maine.gov, NH nationaldrivertraining copy).
