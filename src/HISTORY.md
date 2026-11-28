@@ -1781,3 +1781,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 28ae: +27 EA scenario questions from the Key charts (bank_p23_charts.js): Part 3 notice order, 30/90/150-day and CDP deadlines, equivalent hearing, CAP vs CDP, forms 12153/9423/911/56/656/843/8821/8554, ASED/CSED/refund-claim date math, EA CE; Part 2 extension forms and dates (7004, 1041 Sept 30, 990/8868, 706/4768), OBBBA bonus 40% vs 100%, Section 179 phase-out math, mid-quarter, S corp shareholders.
 - 28af: Alaska +11, Kansas +9, Nevada +10, New Mexico +9 from their manuals (now 26, 24, 25, 24).
 - 28ag: Idaho +9, Arkansas +9, Delaware +8 from their manuals. Owner said do NOT hide ITIN on the coded tax site (dropped from backlog).
+- 28ah: Louisiana +8, Montana +7, Hawaii +4 from their manuals.
