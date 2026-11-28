@@ -22203,8 +22203,6 @@ Q(12,32,2,"Connecticut: How may Connecticut drivers 18 and older use a cell phon
 F(12,32,"Connecticut: How may Connecticut drivers 18 and older use a cell phone while driving?","Only with a hands-free accessory. Hand-held phones may not be used while driving; adults may use only hands-free accessories.");
 Q(12,32,2,"Connecticut: When may you use a hand-held phone in Connecticut?","When safely parked on the side or shoulder of the highway",["At a red light", "In stop-and-go traffic", "In a school zone"],"You may use your phone if parked safely on the side or shoulder of the highway, not while stopped in traffic.");
 F(12,32,"Connecticut: When may you use a hand-held phone in Connecticut?","When safely parked on the side or shoulder of the highway. You may use your phone if parked safely on the side or shoulder of the highway, not while stopped in traffic.");
-Q(12,32,2,"Connecticut: In Connecticut you may not park within how many feet of a fire hydrant?","10 feet",["15 feet", "20 feet", "25 feet"],"Do not park within 10 feet of a fire hydrant.");
-F(12,32,"Connecticut: In Connecticut you may not park within how many feet of a fire hydrant?","10 feet. Do not park within 10 feet of a fire hydrant.");
 Q(12,32,2,"Connecticut: What can happen to a distracted driver in a Connecticut work zone?","Fines of up to $1,000, points and possible driver retraining",["A warning only", "A $50 fine", "Nothing extra"],"Distracted driving in a work zone can bring fines up to $1,000, points and a required driver retraining program.");
 F(12,32,"Connecticut: What can happen to a distracted driver in a Connecticut work zone?","Fines of up to $1,000, points and possible driver retraining. Distracted driving in a work zone can bring fines up to $1,000, points and a required driver retraining program.");
 Q(12,33,2,"Hawaii: How long must you hold a Hawaii instruction permit before applying for a provisional license?","180 days",["30 days", "90 days", "One year"],"The permit must be held for 180 days.");
@@ -30045,7 +30043,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 2026-11-28am · Nov 28";
+const BUILD="Version 2026-11-28an · Nov 28";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
