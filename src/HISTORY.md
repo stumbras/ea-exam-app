@@ -1801,3 +1801,5 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 ## New course: Texas Adjuster Prep (Nov 28, 2026)
 - Part 16 `{x:"txadj"}`: Texas All-Lines Adjuster (InsTX-ALAdj16). Outline: Pearson VUE Texas Insurance Supplement #124401 effective Sept 1, 2026 (product knowledge 40, terms and concepts 40, Texas statutes and rules 20); handbook #124400 (150 min, $49, unlimited retakes); TDI pages ($50 application, apply within 1 year, 24 h CE incl 3 ethics per 2-year term, 90-day emergency license). `txadj_bank.js`: 54 cards, 79 questions. Wired like MLO (icons icon-txadj-*, manifest-txadj, /txadj/, INTRO.txadj, practice page texas-adjuster-exam-practice-questions, apps page, bundle lists).
 - 28at.
+- Texas Adjuster added to the Wix bundle description (revision 8) and access emails (sync worker live SHA 7ed1a2cc).
+- 28au: Texas Adjuster round 2 (txadj_more.js): +23 cards, +36 questions (special limits, DP forms, CGL A/B/C, occurrence vs claims-made, flood/NFIP, ordinance or law, bonds, 
