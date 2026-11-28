@@ -1782,3 +1782,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 28af: Alaska +11, Kansas +9, Nevada +10, New Mexico +9 from their manuals (now 26, 24, 25, 24).
 - 28ag: Idaho +9, Arkansas +9, Delaware +8 from their manuals. Owner said do NOT hide ITIN on the coded tax site (dropped from backlog).
 - 28ah: Louisiana +8, Montana +7, Hawaii +4 from their manuals.
+- 28ai: Pictures for motorcycle (staggered group formation x2, three lane positions, parking at the curb) and CDL (warning devices: 10 ft, 100 ft behind, 100 ft ahead).

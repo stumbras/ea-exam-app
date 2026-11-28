@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+await p.goto('http://localhost:8765/ea-exam-app/?moto',{waitUntil:'load'});await p.waitForTimeout(1500);
+const r=await p.evaluate(()=>{const ps=Object.keys(PARTS).filter(k=>/^(moto|cdl)$/.test(PARTS[k].x));const qs=[];ps.forEach(k=>BP(+k).forEach(i=>{if(signPic(i.s))qs.push(i.s)}));document.body.innerHTML='<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:6px;background:#fff">'+qs.map(q=>'<div style="font:10px sans-serif;text-align:center">'+signPic(q)+q.slice(0,60)+'</div>').join('')+'</div>';return qs.length});
+console.log('pics',r);await p.screenshot({path:'tmp/s_grid3.png',fullPage:true});console.log('errs',JSON.stringify(errs));await b.close()})()
