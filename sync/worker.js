@@ -229,7 +229,7 @@ async function adminData(env) {
 function cors(req) { const o = req.headers.get("origin"); return { "access-control-allow-origin": ORIGINS.includes(o) ? o : ORIGINS[0], "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "vary": "origin", "cache-control": "no-store" }; }
 const J = (req, o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...cors(req), "content-type": "application/json" } });
 export default {
-  async scheduled(e, env) { return wixSync(env); },
+  async scheduled(e, env, ctx) { if (env.SEO && new Date().getUTCMinutes() < 10) ctx.waitUntil(env.SEO.fetch("https://seo.internal/cron").catch(() => null)); return wixSync(env); }, // SEO autopilot (worker solvinglife-seo) runs once an hour on this timer: the free plan allows only 5 cron triggers
   async fetch(req, env) {
     const u = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
