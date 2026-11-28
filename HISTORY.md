@@ -1798,6 +1798,11 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 28ar: MLO round 2 (mlo_more.js): +17 cards, +51 questions (LE timing and intent to proceed, VOE, self-employed income, title, note vs security instrument, payment factor, ARM caps, fee splitting, cybersecurity, complaints, red flags, secondary market, subordination, assumable, TRID coverage, escrow statement/surplus, servicing transfer, ATR records, Form 8300). Totals 87 cards, 145 questions. Distractors lengthened so the right answer is not usually the longest.
 - 28as: MLO listed in the $49 bundle everywhere: Wix bundle product description (revision 7), app promo cards, free-page footers and CTAs, and the access/purchase emails (sync worker live SHA 85b7169f).
 
+## New course: Texas Adjuster Prep (Nov 28, 2026)
+- Part 16 `{x:"txadj"}`: Texas All-Lines Adjuster (InsTX-ALAdj16). Outline: Pearson VUE Texas Insurance Supplement #124401 effective Sept 1, 2026 (product knowledge 40, terms and concepts 40, Texas statutes and rules 20); handbook #124400 (150 min, $49, unlimited retakes); TDI pages ($50 application, apply within 1 year, 24 h CE incl 3 ethics per 2-year term, 90-day emergency license). `txadj_bank.js`: 54 cards, 79 questions. Wired like MLO (icons icon-txadj-*, manifest-txadj, /txadj/, INTRO.txadj, practice page texas-adjuster-exam-practice-questions, apps page, bundle lists).
+- 28at.
+
+- 2026-11-28 Version 2026-11-28at · Nov 28: New app: Texas Adjuster Prep
 - 2026-11-28 Version 2026-11-28as · Nov 28: MLO in bundle lists
 - 2026-11-28 Version 2026-11-28ar · Nov 28: MLO Prep round 2
 - 2026-11-28 Version 2026-11-28aq · Nov 28: New app: MLO Prep (SAFE MLO test)

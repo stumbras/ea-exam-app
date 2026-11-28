@@ -9,7 +9,7 @@ const card=(bg,ic,t,d,btn,u,c)=>`<a href="${ut(u,c)}" target="_blank" rel="noope
   <div style="display:inline-block;margin-top:8px;background:#fff;color:#111;font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px">${btn} ›</div></div></a>`;
 const TAX=c=>card("linear-gradient(135deg,#0f3a4f,#127A68)","🧾","Tax returns from $60","Single $60 · married filing jointly $80 · with kids $100. One state return included. We beat any posted price by $20.","See prices",LLC+"/pricing",c);
 const CDLC=c=>card("linear-gradient(135deg,#1d4e89,#0f2f57)","🚛","Going for a CDL?","CDL Permit Prep: General Knowledge, Air Brakes, Combination and every endorsement. $10 for 12 months.","Get CDL Prep",CDL,c);
-const ALL=c=>card("linear-gradient(135deg,#5b3fb0,#2a1f66)","🎓","Study for a career license","Enrolled Agent, Series 65, SIE, MLO, Customs Broker, EDPNA and CDL. All apps for 12 months: $49.","See all apps",BUNDLE,c);
+const ALL=c=>card("linear-gradient(135deg,#5b3fb0,#2a1f66)","🎓","Study for a career license","Enrolled Agent, Series 65, SIE, MLO, Texas Adjuster, Customs Broker, EDPNA and CDL. All apps for 12 months: $49.","See all apps",BUNDLE,c);
 function set(p){return p==11?[TAX,ALL]:p==12||p==13?[CDLC,TAX,ALL]:[]}
 
 const SOC=[["YouTube","https://www.youtube.com/@solvinglifellc","#ff0000"],["TikTok","https://www.tiktok.com/@solvinglifellc","#111"],["Instagram","https://www.instagram.com/solvinglifellc/","#c13584"],["Facebook","https://www.facebook.com/solvinglifellc","#1877f2"],["X","https://x.com/solvinglifellc","#111"]];

@@ -1,0 +1,30 @@
+{
+ "name": "Solving Life Texas Adjuster Prep",
+ "short_name": "TX Adjuster",
+ "description": "Texas all-lines adjuster license exam study app by Solving Life LLC. Works offline.",
+ "start_url": "./?txadj",
+ "id": "./?txadj",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#4a1f09",
+ "theme_color": "#8a3b12",
+ "icons": [
+  {
+   "src": "icon-txadj-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-txadj-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-txadj-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
