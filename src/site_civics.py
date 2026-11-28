@@ -29,7 +29,7 @@ for q in Q:
 URL = "https://solvinglifewith.com/citizenship-test"
 TITLE = "Free U.S. Citizenship Test Practice 2026: All 128 Civics Questions and Answers"
 DESC = "Free practice for the 2025 version of the U.S. naturalization civics test: all 128 official USCIS questions and answers, a 20-question practice test, audio, and Spanish study help. No sign-in."
-LD = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":d["q"],"acceptedAnswer":{"@type":"Answer","text":"; ".join(d["a"])}} for d in D[:40]]}).replace("</","<\\/")
+LD = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":d["q"],"acceptedAnswer":{"@type":"Answer","text":"; ".join(d["a"])}} for d in D[:40]]+[{"@type":"Question","name":"How does the English reading and writing test work at the citizenship interview?","acceptedAnswer":{"@type":"Answer","text":"You must read one of up to three sentences correctly and write one of up to three sentences correctly. Speaking is judged from how you answer the questions about your N-400 application."}}]}).replace("</","<\\/")
 static = ""; g = None
 for d in D:
     if d["g"] != g:
@@ -83,6 +83,15 @@ page = f"""<!doctype html>
 <div id="card" aria-live="polite"><p class="prog">The real test is spoken. Tap a button, say your answer out loud, then check it.</p></div>
 </div>
 <p class="prog">Names of officials checked {CHECKED}. They change after elections and appointments, so confirm at uscis.gov/citizenship/testupdates before your interview. You must give the name of the official serving on your interview day.</p>
+<h2>The English test: reading, writing and speaking</h2>
+<p>The interview also tests your English in three parts. The 2025 civics test change did not change this part.</p>
+<ul>
+<li><b>Speaking:</b> there is no separate speaking test. The officer judges your English from how you answer the questions about your N-400 application.</li>
+<li><b>Reading:</b> you are shown up to three sentences and must read one of them out loud correctly.</li>
+<li><b>Writing:</b> the officer reads up to three sentences and you must write one of them correctly.</li>
+</ul>
+<p>The sentences use words from the official USCIS reading and writing vocabulary lists (mostly civics and history words such as President, Congress, vote, citizens, Washington, Lincoln and Independence Day). Study those lists at uscis.gov/citizenship, practice writing short sentences from dictation, and review your own N-400 answers so you can explain them in simple English.</p>
+<p>Some older applicants who have been permanent residents for many years are exempt from the English test and may take the civics test in their own language with an interpreter. Check the USCIS exceptions and accommodations page to see if this applies to you.</p>
 {CTA}
 <h2>All 128 questions and answers (2025 version)</h2>
 <p>You only need to give one answer unless the question asks for more. Questions with * are the 65/20 questions.</p>

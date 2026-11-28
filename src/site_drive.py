@@ -52,7 +52,17 @@ def static(qs):
     return o
 APPBTN_D = '<a href="https://study.solvinglifewith.com/?drive" style="display:block;text-decoration:none;margin:18px 0;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#102A49,#158A7E);color:#fff;font-weight:800;font-size:19px;line-height:1.25;box-shadow:0 8px 22px rgba(16,42,73,.2)">Open the full free app →<span style="display:block;font-weight:500;font-size:15px;margin-top:4px;color:#DCEBF5">Signs, rules and state questions with adaptive drills and mock tests. Free.</span></a>\n'
 APPBTN_M = '<a href="https://study.solvinglifewith.com/?moto" style="display:block;text-decoration:none;margin:18px 0;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#102A49,#158A7E);color:#fff;font-weight:800;font-size:19px;line-height:1.25;box-shadow:0 8px 22px rgba(16,42,73,.2)">Open the full free app →<span style="display:block;font-weight:500;font-size:15px;margin-top:4px;color:#DCEBF5">Adaptive drills and mock tests for the motorcycle permit test. Free.</span></a>\n'
-def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0):
+def faq_html(faqs):
+    if not faqs: return ""
+    return "<h2>Common questions</h2>" + "".join(f'<div class="pq"><h3 style="font-size:18px;margin:4px 0 8px">{E(q)}</h3><p>{E(a)}</p></div>' for q, a in faqs)
+def ld(fn, h1, faqs):
+    crumbs = [("Home", SITE), ("Driver's license practice test", SITE + "drivers-license-practice-test")]
+    if fn != "drivers-license-practice-test": crumbs.append((h1, SITE + fn))
+    g = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}]
+    if faqs: g.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+STUDY = "Read the official handbook once from start to finish, then learn the road signs by shape and color. Take practice tests until you score at least 85 to 90 percent several times in a row, and go back over every question you miss. Most mistakes are on numbers: following distance, how far ahead to signal, parking distances, speed limits and blood alcohol limits."
+def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0, faqs=None):
     url = SITE + fn
     o = f"""<!doctype html>
 <html lang="en">
@@ -64,6 +74,7 @@ def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0):
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">
 <link rel="stylesheet" href="style.css">
+{ld(fn, h1, faqs)}
 <style>{CSS}
 {PROMO_CSS}</style>
 </head>
@@ -76,6 +87,7 @@ def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0):
 {APPBTN_M if fn.startswith("motorcycle") else APPBTN_D}<div class="tool"><div id="quiz"><button class="go" onclick="start()">Start a {n}-question practice test</button></div></div>
 {extra}
 {SIGNS_GAL if not fn.startswith("motorcycle") else ""}
+{faq_html(faqs)}
 {CTA}
 <h2>Practice questions with answers</h2>
 {static(shown)}
@@ -94,7 +106,10 @@ page("drivers-license-practice-test", "Free Driver's License Practice Test 2026 
      "Free DMV permit practice test for every state: road signs, right-of-way, signals and safe driving questions with answers and explanations. No sign-in.",
      "Free driver's license practice test",
      "<p>Free practice for the written knowledge (permit) test. These questions cover the road signs, signals and rules of the road that are the same in every state. No sign-in.</p><p>Each state also sets its own speed limits, test length and some rules, so read your state's official driver handbook before test day.</p>",
-     CAR, 25, CAR, links)
+     CAR, 25, CAR, links, faqs=[
+      ("How many questions are on the permit test?", "It depends on the state. Most written knowledge tests have between 18 and 50 multiple-choice questions, and most states require 70 to 88 percent to pass. Pick your state above: state pages list the number from that state's handbook where we have it."),
+      ("Is the permit test the same as the learner's permit test?", "Yes. States call it the knowledge test, written test, learner's permit test or instruction permit test. It is the multiple-choice test you pass before you can practice driving with a licensed adult."),
+      ("What is the best study guide for the permit test?", "Your state's official driver handbook is the study guide: every question comes from it. " + STUDY)])
 page("motorcycle-permit-practice-test", "Free Motorcycle Permit Practice Test 2026: Questions and Answers for Every State",
      "Free motorcycle permit practice test: braking, turning, lane position, gear, hazards and passenger questions with answers and explanations. No sign-in.",
      "Free motorcycle permit practice test",
@@ -108,11 +123,16 @@ for s in STATES:
         rows = [dict(zip("qcabxe", l.rstrip("\n").split("|"))) for l in open(sf, encoding="utf-8") if l.strip() and not l.startswith("#")]
         assert all(len(r) == 6 for r in rows), sf
         ST = norm(rows)
+        hm = next((r for r in rows if r["q"].lower().startswith("how many questions")), None)
+        nq = (hm["e"] if hm else f"{s} sets its own number of questions and passing score. Look for them in the {src}; most states require 70 to 88 percent.")
+        fq = [(f"How many questions are on the {s} permit test?", nq),
+              (f"Is this the same as the {s} learner's permit test?", f"Yes. The written knowledge test for a {s} learner's permit (also called an instruction permit) covers the rules in the {s} handbook plus the road signs and rules used in every state. That is what this practice test covers."),
+              (f"How should I study for the {s} permit test?", f"Use the {src} as your study guide. " + STUDY)]
         page(slug(s), f"Free {s} Permit Practice Test 2026: {len(ST)} {s}-Specific Questions Plus Signs and Rules",
              f"Free {s} driver's permit practice test with {len(ST)} questions on {s}'s own laws (speed limits, teen rules, DUI limits) from the official handbook, plus road signs and rules. No sign-in.",
              f"Free {s} permit practice test",
-             f"<p>Free practice for the {E(s)} written knowledge test: {len(ST)} questions on rules that {E(s)} sets itself, plus the road signs, signals and rules of the road used in every state. No sign-in.</p><p class=\"prog\">{E(s)} questions are based on the {E(src)}. Laws change, so check the current handbook before test day.</p>",
-             ST + CAR, 25, ST, ns=len(ST), extra=f'<p>Riding a motorcycle in {E(s)}? Try the <a href="motorcycle-permit-practice-test">motorcycle permit practice test</a>.</p>')
+             f"<p>Free practice for the {E(s)} written knowledge test (the learner's permit test): {len(ST)} questions on rules that {E(s)} sets itself, plus the road signs, signals and rules of the road used in every state. No sign-in.</p><p class=\"prog\">{E(s)} questions are based on the {E(src)}. Laws change, so check the current handbook before test day.</p>",
+             ST + CAR, 25, ST, ns=len(ST), faqs=fq, extra=f'<p>Riding a motorcycle in {E(s)}? Try the <a href="motorcycle-permit-practice-test">motorcycle permit practice test</a>.</p>')
         urls.append(slug(s)); print("state bank:", s, len(ST)); continue
     rot = sorted(CAR, key=lambda d: h(s + d["q"]))[:25]
     page(slug(s), f"Free {s} Permit Practice Test 2026: Driver's License Questions and Answers",
