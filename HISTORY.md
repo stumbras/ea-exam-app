@@ -1795,7 +1795,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Part 15 `{x:"mlo"}`: SAFE MLO National Test with Uniform State Content. Outline from NMLS (federal laws 24, UST 11, general knowledge 20, origination 27, ethics 18) and Testing Handbook ch. 1 (120 questions, 115 scored, 190 min, 75%, $110). `mlo_bank.js`: 70 cards, 94 questions (round 1).
 - Wiring: PARTS[15], ea-lastsec map, section switch, start tile .startcard.x15 #0b5d7a, header icon map, SLAPPS.mlo, short link /mlo/, sw bypass, manifest-mlo + icons (icon-mlo-192/512, apple-touch-icon-mlo), INTRO.mlo, free practice page mlo-exam-practice-questions (30), apps page. Paid like SIE (bundle covers it).
 - 28aq.
+- 28ar: MLO round 2 (mlo_more.js): +17 cards, +51 questions (LE timing and intent to proceed, VOE, self-employed income, title, note vs security instrument, payment factor, ARM caps, fee splitting, cybersecurity, complaints, red flags, secondary market, subordination, assumable, TRID coverage, escrow statement/surplus, servicing transfer, ATR records, Form 8300). Totals 87 cards, 145 questions. Distractors lengthened so the right answer is not usually the longest.
 
+- 2026-11-28 Version 2026-11-28ar · Nov 28: MLO Prep round 2
 - 2026-11-28 Version 2026-11-28aq · Nov 28: New app: MLO Prep (SAFE MLO test)
 - 2026-11-28 Version 2026-11-28ap · Nov 28: Driver test: SD, ME, NH deeper
 - 2026-11-28 Version 2026-11-28ao · Nov 28: Driver test: AL, SC, WI deeper
