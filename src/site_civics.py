@@ -94,6 +94,7 @@ page = f"""<!doctype html>
 <p>Some older applicants who have been permanent residents for many years are exempt from the English test and may take the civics test in their own language with an interpreter. Check the USCIS exceptions and accommodations page to see if this applies to you.</p>
 {CTA}
 <h2>All 128 questions and answers (2025 version)</h2>
+<p><a class="btn btn-main" href="citizenship-test-questions-2025.pdf">Download the free PDF: all 128 civics test questions (2025 version) with Spanish</a></p>
 <p>You only need to give one answer unless the question asks for more. Questions with * are the 65/20 questions.</p>
 {static}
 {PROMO}
