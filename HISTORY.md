@@ -1786,7 +1786,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 28aj: North Dakota +5, Oregon +7 (2026-2027 Oregon manual).
 - 28ak: Rhode Island +7, Utah +9.
 - 28al: Vermont +6, West Virginia +5, Wyoming +5.
+- 28am: Connecticut +5, Mississippi +4, Nebraska +6.
 
+- 2026-11-28 Version 2026-11-28am · Nov 28: Driver test: CT, MS, NE deeper
 - 2026-11-28 Version 2026-11-28al · Nov 28: Driver test: VT, WV, WY deeper
 - 2026-11-28 Version 2026-11-28ak · Nov 28: Driver test: RI and UT deeper
 - 2026-11-28 Version 2026-11-28aj · Nov 28: Driver test: ND and OR deeper
