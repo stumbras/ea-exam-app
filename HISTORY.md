@@ -1804,6 +1804,7 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Texas Adjuster added to the Wix bundle description (revision 8) and access emails (sync worker live SHA 7ed1a2cc).
 - 28au: Texas Adjuster round 2 (txadj_more.js): +23 cards, +36 questions (special limits, DP forms, CGL A/B/C, occurrence vs claims-made, flood/NFIP, ordinance or law, bonds, - 28av: IndexNow key file pwa/company/<key>.txt (key in tmp/indexnow.key) so Bing, Yandex, Seznam and Naver can be pinged with every changed URL.
 
+- 2026-11-28 Version 2026-11-28aw · Nov 28: SEO: direct internal links (no .html redirects) on free pages
 - 2026-11-28 Version 2026-11-28av · Nov 28: IndexNow key; Texas Adjuster round 2
 - 2026-11-28 Version 2026-11-28au · Nov 28: Texas Adjuster round 2
 - 2026-11-28 Version 2026-11-28at · Nov 28: New app: Texas Adjuster Prep
