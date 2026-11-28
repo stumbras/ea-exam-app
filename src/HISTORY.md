@@ -1784,3 +1784,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 28ah: Louisiana +8, Montana +7, Hawaii +4 from their manuals.
 - 28ai: Pictures for motorcycle (staggered group formation x2, three lane positions, parking at the curb) and CDL (warning devices: 10 ft, 100 ft behind, 100 ft ahead).
 - 28aj: North Dakota +5, Oregon +7 (2026-2027 Oregon manual).
+- 28ak: Rhode Island +7, Utah +9.
