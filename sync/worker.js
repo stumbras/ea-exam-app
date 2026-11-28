@@ -176,7 +176,7 @@ GOOD TO KNOW
 - If you still see a "buy" screen, tap "I already paid: check again".
 ${cdl ? `
 MORE FROM SOLVING LIFE
-- All study apps for $49 (12 months): EA exam, SIE, Series 65, EDPNA, Customs Broker, and CDL too:
+- All study apps for $49 (12 months): EA exam, SIE, MLO (mortgage loan originator), Series 65, EDPNA, Customs Broker, and CDL too:
   https://www.solvinglifellc.com/product-page/all-4-exam-study-apps-12-months-buy-one-get-all
 - Free practice tests, no payment needed:
   Driver's permit: ${S}?drive
@@ -184,7 +184,7 @@ MORE FROM SOLVING LIFE
   U.S. citizenship test: ${S}?cit
 ` : `
 INCLUDED IN YOUR ACCESS
-EA exam (all 3 parts), SIE, Series 65, EDPNA, Customs Broker and CDL Permit Prep. Pick any of them on the start screen.
+EA exam (all 3 parts), SIE, MLO Prep, Series 65, EDPNA, Customs Broker and CDL Permit Prep. Pick any of them on the start screen.
 
 FREE FOR FAMILY AND FRIENDS (no payment needed)
   Driver's permit: ${S}?drive

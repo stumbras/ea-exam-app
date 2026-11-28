@@ -34,7 +34,7 @@ CTA = ('<div class="cta"><h2>Going for a CDL?</h2><p>CDL Permit Prep covers Gene
        '<p><a class="btn btn-main" href="https://www.solvinglifellc.com/product-page/cdl-permit-prep-app-12-months?utm_source=free_test_page&utm_medium=site&utm_campaign=drive">Get CDL Prep</a></p>'
        '<h2>Tax returns from $60</h2><p>Solving Life LLC prepares tax returns from simple to complicated. Single $60, married filing jointly $80, any return with kids $100, one state return included. We beat any posted price by $20.</p>'
        '<p><a class="btn btn-main" href="https://www.solvinglifellc.com/pricing?utm_source=free_test_page&utm_medium=site&utm_campaign=drive">See tax prices</a></p>'
-       '<p>Studying for a career license? Every exam app (Enrolled Agent, Series 65, SIE, Customs Broker, EDPNA, CDL) for 12 months: $49. <a class="lk" href="https://www.solvinglifellc.com/product-page/all-4-exam-study-apps-12-months-buy-one-get-all?utm_source=free_test_page&utm_medium=site&utm_campaign=drive">See the bundle</a> or <a class="lk" href="apps">see the study apps</a>.</p></div>')
+       '<p>Studying for a career license? Every exam app (Enrolled Agent, Series 65, SIE, MLO, Customs Broker, EDPNA, CDL) for 12 months: $49. <a class="lk" href="https://www.solvinglifellc.com/product-page/all-4-exam-study-apps-12-months-buy-one-get-all?utm_source=free_test_page&utm_medium=site&utm_campaign=drive">See the bundle</a> or <a class="lk" href="apps">see the study apps</a>.</p></div>')
 
 import json as _json
 _SG=[l.rstrip("\n").split("|") for l in open("free/signs.txt") if l.strip() and not l.startswith("#")]
