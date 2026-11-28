@@ -20745,6 +20745,77 @@ Q(16,3,2,"Which agency licenses and regulates adjusters in Texas?","The Texas De
 Q(16,3,2,"What is the Texas all-lines adjuster exam fee?","$49",["$50","$100","$25"],"The exam fee is $49, paid to Pearson VUE when booking. The license application fee is $50.");
 Q(16,3,1,"How many times may a candidate retake the Texas all-lines adjuster exam?","No limit",["Twice","Three times a year","Once every 6 months"],"There is no limit on attempts; a failed candidate can rebook as soon as the next day.");
 
+/* ================= Texas All-Lines Adjuster round 2 (Nov 28 2026): more coverages, terms, claim math and Texas rules =================
+   Same outline and domains as txadj_bank.js. */
+// ---------- 1 product knowledge ----------
+F(16,1,"Homeowners special limits","The HO forms cap some property types within Coverage C, such as money, jewelry theft, firearms theft and silverware theft. Higher limits need a scheduled personal property endorsement.");
+F(16,1,"Dwelling policy forms","DP-1 basic (named perils, ACV), DP-2 broad (named perils, replacement cost on the dwelling), DP-3 special (open perils on the dwelling). Used for rentals and homes that don't qualify for homeowners.");
+F(16,1,"Commercial general liability coverages","A Bodily injury and property damage · B Personal and advertising injury · C Medical payments. Supplementary payments (defense costs) are paid in addition to the limits.");
+F(16,1,"Occurrence vs claims-made","An occurrence policy covers injury or damage that happens during the policy period, whenever the claim is made. A claims-made policy covers claims first made during the policy period (after any retroactive date).");
+F(16,1,"Business auto symbols","Covered auto symbols on the business auto policy show which vehicles are covered. Symbol 1 means any auto.");
+F(16,1,"Flood","Homeowners and most commercial property forms exclude flood. Flood coverage usually comes from the National Flood Insurance Program or private flood policies, often with a 30-day waiting period for new NFIP policies.");
+F(16,1,"Earth movement and wear and tear","Standard property forms exclude earth movement (earthquake, landslide), wear and tear, mold (with limited exceptions), and intentional loss.");
+F(16,1,"Law and ordinance","Ordinance or law coverage pays the extra cost to rebuild to current building codes, demolition of undamaged parts, and the value of the undamaged part that must be torn down. Base forms exclude most of it.");
+F(16,1,"Valuable papers and records","Covers the cost to research, replace or restore damaged documents and records.");
+F(16,1,"Aviation and yacht coverage","Aircraft hull and liability, and boat or yacht hull, liability and medical payments, are written separately because personal and commercial forms limit or exclude them.");
+F(16,1,"Surety bonds","Three parties: the principal (who promises to perform), the obligee (who is protected) and the surety (who guarantees). The surety can recover its payments from the principal.");
+F(16,1,"Fidelity bonds","Protect an employer against dishonest acts of employees.");
+
+Q(16,1,2,"Thieves steal $2,000 in cash from a home insured under an HO-3. What limits the payment?","The special limit of liability on money in Coverage C",["Coverage A, the dwelling limit, which applies to all property","Coverage E, personal liability, which pays for theft losses","Nothing; cash is paid in full up to Coverage C"],"HO forms put special (sublimit) caps on money, jewelry theft and similar items.");
+Q(16,1,2,"A landlord's rental house needs coverage. Which form family is commonly used?","Dwelling policy (DP-1, DP-2 or DP-3)",["Homeowners HO-4","Commercial crime","Inland marine personal floater"],"Dwelling policies cover rental and other homes that don't fit homeowners forms.");
+Q(16,1,2,"Which dwelling form covers the dwelling on an open-perils basis?","DP-3",["DP-1","DP-2","HO-4"],"The DP-3 is the special form with open perils on the dwelling.");
+Q(16,1,2,"A customer slips in a store and sues. Which part of the commercial general liability policy responds?","Coverage A, bodily injury and property damage liability",["Coverage B, personal and advertising injury","Coverage C, medical payments only","Commercial property coverage"],"Bodily injury from premises hazards falls under CGL Coverage A.");
+Q(16,1,2,"A company is sued for libel in an ad. Which CGL coverage applies?","Coverage B, personal and advertising injury",["Coverage A, bodily injury and property damage","Coverage C, medical payments","Business income"],"Libel, slander and advertising injury are Coverage B.");
+Q(16,1,2,"Under a CGL policy, how are defense costs usually paid?","In addition to the limits, as supplementary payments",["They reduce the limit of insurance","The insured pays them","Only if the insured wins"],"CGL supplementary payments, including defense, are paid outside the limits.");
+Q(16,1,2,"An injury happened in 2024 under an occurrence policy, but the claim was made in 2026. Which policy responds?","The 2024 occurrence policy",["The 2026 policy","No policy, because the claim is late","Both, split evenly"],"Occurrence policies respond to injury that occurs during the policy period, whenever the claim is made.");
+Q(16,1,2,"A claims-made policy covers claims","First made during the policy period, for injury after any retroactive date",["For injuries that happen during the policy period only","Made at any time after the policy ends","Only if the insured renews for 5 years"],"Claims-made coverage is triggered by when the claim is made.");
+Q(16,1,1,"On a business auto policy, what does covered auto symbol 1 mean?","Any auto",["Owned autos only","Hired autos only","Nonowned autos only"],"Symbol 1 is the broadest: any auto.");
+Q(16,1,2,"Rising water from a river floods a home insured under an HO-3. What does the HO-3 pay?","Nothing for the flood damage; flood is excluded",["Full replacement cost","Actual cash value only","Half the loss"],"Homeowners forms exclude flood; flood coverage is bought separately, often through the NFIP.");
+Q(16,1,2,"A new NFIP flood policy is bought today. When does coverage usually start?","After a 30-day waiting period",["Immediately","After 7 days","After 1 year"],"New NFIP policies generally have a 30-day waiting period, with some exceptions.");
+Q(16,1,2,"After a fire, the city requires the rebuilt home to meet new code, adding $20,000 in cost. Which coverage pays it?","Ordinance or law coverage",["Coverage B, other structures","Medical payments","Valuable papers"],"Ordinance or law pays added costs to meet current building codes.");
+Q(16,1,2,"A law firm's client files are destroyed in a fire. Which coverage pays to research and restore them?","Valuable papers and records",["Business income","Commercial crime","Garagekeepers"],"Valuable papers coverage pays to replace or restore damaged documents and records.");
+Q(16,1,2,"In a surety bond, who is protected if the contractor doesn't finish the job?","The obligee",["The principal","The surety","The agent"],"The obligee is the party the bond protects; the principal promises to perform; the surety guarantees it.");
+Q(16,1,2,"After paying a claim on a performance bond, the surety can recover from","The principal",["The obligee","The state","No one"],"Unlike insurance, a surety expects reimbursement from the principal.");
+Q(16,1,2,"Which bond protects an employer against employee dishonesty?","A fidelity bond",["A performance bond","A bid bond","A license bond"],"Fidelity bonds cover dishonest acts of employees.");
+Q(16,1,2,"Which is excluded under a standard homeowners policy?","Wear and tear",["Fire","Windstorm","Theft"],"Wear and tear, earth movement, flood and intentional loss are standard exclusions.");
+
+// ---------- 2 terms and concepts ----------
+F(16,2,"Deductible","The part of a loss the insured pays before the insurer pays. Some wind and hail deductibles are a percentage of the dwelling limit.");
+F(16,2,"Agreed value","The insurer and insured agree on the property's value in advance, which suspends the coinsurance clause for that period.");
+F(16,2,"Warranties vs representations","A warranty is a statement guaranteed to be true; a breach can void the policy. A representation is believed true; only a material misrepresentation lets the insurer void coverage.");
+F(16,2,"Cancellation vs nonrenewal","Cancellation ends a policy before its expiration date; nonrenewal is the insurer's decision not to continue it at the end of the term. Both require advance written notice.");
+F(16,2,"Endorsement","A written change to a policy that adds, removes or changes coverage.");
+F(16,2,"Mitigation of damages","The insured must take reasonable steps to protect property from further damage after a loss, such as covering a broken roof. Reasonable costs are usually covered.");
+
+Q(16,2,2,"A home has a $250,000 dwelling limit and a 2% wind and hail deductible. Hail does $12,000 of damage. What does the insurer pay?","$7,000",["$12,000","$10,000","$2,000"],"2% × $250,000 = $5,000 deductible. $12,000 − $5,000 = $7,000.");
+Q(16,2,2,"Which provision suspends coinsurance when the insurer and insured agree on the value in advance?","Agreed value",["Liberalization","Pro rata other insurance","Vacancy"],"The agreed value option suspends coinsurance for the period shown.");
+Q(16,2,2,"An applicant says the house has a sprinkler system when it doesn't, and the insurer relied on it. What can the insurer do?","Void coverage because of a material misrepresentation",["Nothing; representations never matter","Only raise the premium after the loss","Pay the claim in full and cancel later"],"A material misrepresentation the insurer relied on can void coverage.");
+Q(16,2,1,"A written change that adds coverage to a policy is called","An endorsement",["A binder","A declaration","A warranty"],"Endorsements modify the policy.");
+Q(16,2,2,"After a storm tears a hole in the roof, what must the insured do?","Take reasonable steps, like tarping the roof, to prevent more damage",["Wait for the adjuster before touching anything","Start full repairs right away without telling anyone","Leave the home and stop paying premiums"],"The duty to mitigate requires reasonable steps to protect property from further damage.");
+Q(16,2,2,"The insurer decides not to continue a policy at the end of its term. This is","Nonrenewal",["Cancellation","Rescission","Subrogation"],"Nonrenewal ends coverage at expiration; cancellation ends it mid-term.");
+Q(16,2,2,"A building worth $400,000 must be insured to 90% under its coinsurance clause. How much insurance is required?","$360,000",["$400,000","$320,000","$90,000"],"90% × $400,000 = $360,000.");
+Q(16,2,2,"A primary policy has a $100,000 limit and an excess policy has $1,000,000. A $250,000 covered loss occurs. What does the excess policy pay?","$150,000",["$250,000","$125,000","$0"],"Primary pays its $100,000 limit first; excess pays the remaining $150,000.");
+Q(16,2,1,"What does 'peril' mean in insurance?","A cause of loss, such as fire or theft",["A condition that makes loss more likely","The amount of the deductible","The insured's financial stake"],"A peril is the cause of loss; a hazard increases the chance of loss.");
+Q(16,2,1,"Which describes 'risk' in insurance?","The uncertainty of loss",["A guaranteed loss","A peril that always happens","An insurer's profit"],"Risk is the uncertainty or chance of loss.");
+Q(16,2,2,"The insurer is paying for a stolen car. Later the car is found. Under most auto policies, what happens?","The insurer usually keeps the car as salvage, or the insured may buy it back",["The insured keeps both the car and the payment","The police keep the car","The finance company keeps the payment"],"Once paid, recovered property generally belongs to the insurer, though insureds can often buy it back.");
+Q(16,2,2,"An adjuster accepts a late proof of loss without objecting and keeps handling the claim. Later the insurer tries to deny for the late proof. Which concept helps the insured?","Waiver",["Subrogation","Salvage","Coinsurance"],"By knowingly accepting the late proof, the insurer may have waived that requirement.");
+
+// ---------- 3 Texas statutes and rules ----------
+F(16,3,"Change of address and reporting","License holders must notify TDI of a change of address and report felony convictions and administrative actions taken against them in other jurisdictions.");
+F(16,3,"Commissioner's powers","The Commissioner of Insurance can examine records, hold hearings, investigate, issue cease-and-desist orders, and deny, suspend or revoke licenses and impose penalties.");
+F(16,3,"Designated home state license","An adjuster who lives in a state without adjuster licensing can get a Texas designated home state license and use it as the home-state license to apply elsewhere.");
+F(16,3,"Unfair claim practices (more)","Not affirming or denying coverage within a reasonable time after proof of loss, compelling insureds to sue by offering much less than owed, and not promptly explaining the basis for a denial or offer are prohibited.");
+F(16,3,"Defamation","Making or spreading false statements that harm the financial standing of any person in the insurance business is an unfair practice.");
+
+Q(16,3,2,"A Texas adjuster moves to a new address. What must they do?","Notify TDI of the change",["Nothing until renewal","Retake the exam","Get a new license number"],"Licensees must report changes of address to TDI.");
+Q(16,3,2,"A Texas adjuster is convicted of a felony. What must they do?","Report it to TDI",["Nothing if it's unrelated to insurance","Report it only at renewal 2 years later","Tell only their employer"],"Licensees must notify TDI of felony convictions.");
+Q(16,3,2,"Who can issue a cease-and-desist order against a Texas adjuster for unfair practices?","The Commissioner of Insurance",["Pearson VUE","The adjuster's insurer","The county judge only"],"The Commissioner has authority to investigate, hold hearings and order a person to stop prohibited acts.");
+Q(16,3,2,"An adjuster lives in a state that doesn't license adjusters and wants a home-state license. What does Texas offer?","A designated home state all-lines adjuster license",["A 90-day emergency license only","A provisional permit","Nothing; they must move to Texas"],"The designated home state license works as a home-state license for such adjusters.");
+Q(16,3,2,"An insurer offers far less than a claim is clearly worth so the insured will have to sue to get more. What is this?","An unfair claim settlement practice",["A normal negotiation","Subrogation","Appraisal"],"Compelling policyholders to sue by offering substantially less than owed is prohibited.");
+Q(16,3,2,"An adjuster spreads a false rumor that a competing insurer is about to go broke. What is this?","Defamation, an unfair practice",["Fair competition","Puffery","An allowed opinion"],"False statements harming another insurer's financial standing are defamation under unfair practices rules.");
+Q(16,3,2,"Which is a required step before an insurer may deny a Texas claim?","A reasonable investigation",["A court order","The insured's written consent","Approval from Pearson VUE"],"Refusing to pay without conducting a reasonable investigation is an unfair practice.");
+Q(16,3,2,"How much of an adjuster's 24 CE hours must be in a classroom or classroom-equivalent setting?","At least half",["None","All 24 hours","Only the ethics hours"],"TDI requires at least half of CE hours in a classroom or classroom-equivalent setting.");
+
 /* Free apps: U.S. citizenship civics test (USCIS 2025 version, 128 questions). Generated by gen_free_banks.py. */
 F(11,1,"What is the form of government of the United States?","Republic · Constitution-based federal republic · Representative democracy");
 Q(11,1,2,"What is the form of government of the United States?","Republic",["Constitutional monarchy", "Confederation of independent states", "Parliamentary system with a prime minister"],"Official USCIS answers: Republic; Constitution-based federal republic; Representative democracy.");
@@ -30549,7 +30620,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 2026-11-28at · Nov 28";
+const BUILD="Version 2026-11-28au · Nov 28";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
