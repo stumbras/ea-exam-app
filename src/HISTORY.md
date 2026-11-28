@@ -1790,3 +1790,8 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 28an: removed a duplicate Connecticut hydrant question added in 28am. Validation now checks duplicate questions too.
 - 28ao: Alabama +5, South Carolina +4, Wisconsin +5.
 - 28ap: South Dakota +6, Maine +6, New Hampshire +7, checked against the manual PDFs via WebFetch quotes (SD dps.sd.gov, ME maine.gov, NH nationaldrivertraining copy).
+
+## New course: MLO Prep (Nov 28, 2026)
+- Part 15 `{x:"mlo"}`: SAFE MLO National Test with Uniform State Content. Outline from NMLS (federal laws 24, UST 11, general knowledge 20, origination 27, ethics 18) and Testing Handbook ch. 1 (120 questions, 115 scored, 190 min, 75%, $110). `mlo_bank.js`: 70 cards, 94 questions (round 1).
+- Wiring: PARTS[15], ea-lastsec map, section switch, start tile .startcard.x15 #0b5d7a, header icon map, SLAPPS.mlo, short link /mlo/, sw bypass, manifest-mlo + icons (icon-mlo-192/512, apple-touch-icon-mlo), INTRO.mlo, free practice page mlo-exam-practice-questions (30), apps page. Paid like SIE (bundle covers it).
+- 28aq.
