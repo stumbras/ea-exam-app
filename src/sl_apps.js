@@ -105,3 +105,6 @@ function drvCard(){const v=document.getElementById("view");if(!v||part!=12||view
 const SLWORDS=[[/Mock exam/g,"Practice test"],[/mock exams/g,"practice tests"],[/mock exam/g,"practice test"],[/the exam's own order/g,"the test's own order"],[/of the exam\b/g,"of the test"],[/\bexam date\b/g,"test date"],[/Exam-style/g,"Test-style"],[/the way the exam asks/g,"the way the test asks"],[/\bExam day\b/g,"Test day"],[/Exam dates/g,"Test dates"],[/Test test date/g,"Test date"]];
 function slFreeWords(){try{if(!PARTS[part]||!PARTS[part].free)return;const v=document.getElementById("view");if(!v)return;const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode()){let t=n.nodeValue;if(!/xam/.test(t))continue;for(const [a,b] of SLWORDS)t=t.replace(a,b);if(t!==n.nodeValue)n.nodeValue=t}}catch(_){}}
+
+// anonymous visit count for the SEO autopilot report (no cookies, no IP stored): page, referrer, campaign
+try{if(!sessionStorage.slHit){sessionStorage.slHit=1;var slq=new URLSearchParams(location.search);navigator.sendBeacon("https://solvinglife-seo.linaskerbelis.workers.dev/hit",JSON.stringify({h:location.hostname,p:location.pathname+(location.search?"?"+location.search.slice(1).split(/[&=]/)[0]:""),r:document.referrer,u:slq.get("utm_source")||""}))}}catch(e){}
