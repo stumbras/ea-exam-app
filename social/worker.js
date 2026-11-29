@@ -210,7 +210,7 @@ async function crossPost(env) { // KV "xq": same items as the YouTube schedule; 
     if (a.no_facebook) r.facebook = "skipped"; else try { r.facebook = (await fbPost(env, { text, video_url: url, reel: true })).id; } catch (err) { r.facebook = "error: " + String(err.message).slice(0, 200); }
     if (!a.no_facebook) try { r.fb_story = (await fbPost(env, { video_url: url, story: true })).id; } catch (err) { r.fb_story = "error: " + String(err.message).slice(0, 200); }
     r.caption = ttCaption(a); r.video_url = url;
-    try { r.tiktok = (await ttDraft(env, { video_url: url })).publish_id; } catch (err) { r.tiktok = "error: " + String(err.message).slice(0, 200); }
+    if (!(await kget(env, "tt_auto"))) r.tiktok = "skipped (owner posts TikTok by hand; KV tt_auto off)"; else try { r.tiktok = (await ttDraft(env, { video_url: url })).publish_id; } catch (err) { r.tiktok = "error: " + String(err.message).slice(0, 200); }
     log.push(r);
   }
   await kput(env, "xq", keep); await kput(env, "xlog", log.slice(-200)); return { left: keep.length };
