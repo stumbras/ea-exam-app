@@ -113,7 +113,7 @@ page("index.html", "Solving Life LLC — taxes, ITINs and bookkeeping, done righ
 <a class="card" href="https://www.youtube.com/@solvinglifellc"><h3>YouTube</h3><p>Shorts every day at 6 PM Mountain, plus step-by-step guides.</p><span class="price">Subscribe</span></a>
 <a class="card" href="https://www.tiktok.com/@solvinglifellc"><h3>TikTok</h3><p>Quick tax rules, quizzes and the Tax Season anime.</p><span class="price">Follow</span></a>
 <a class="card" href="https://www.instagram.com/solvinglifellc/"><h3>Instagram</h3><p>Reels, giveaways and reminders before every deadline.</p><span class="price">Follow</span></a>
-<a class="card" href="https://www.facebook.com/1389976747538284"><h3>Facebook</h3><p>Reels and news for families and small businesses.</p><span class="price">Follow</span></a>
+<a class="card" href="https://www.facebook.com/profile.php?id=61596582715644"><h3>Facebook</h3><p>Reels and news for families and small businesses.</p><span class="price">Follow</span></a>
 </div></div></section>
 <section class="block"><div class="wrap">
 <div class="head"><h2>Become a tax pro with our study apps</h2><p>The same team that does the work built the apps. Study on your phone, free to start.</p></div>
