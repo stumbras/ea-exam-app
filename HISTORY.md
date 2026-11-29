@@ -2339,6 +2339,17 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - State permit pages open the free app on that state (?drive&st=State), using the app's existing st parameter.
 - SEO worker redeployed with the claims check (CAA, e-file Provider, "on your behalf", "save far more").
 
+## Version 28bu (2026-11-29)
+- Home page: new "Free practice tests and study tools" section (page was flagged thin at 248 words; now ~510).
+- Maryland and Massachusetts state pages titled "Learner's Permit Practice Test" (keyword gap from the SEO report).
+- SEO worker: noindex thank-you/admin/sign-in pages no longer reported as problems.
+
+- 2026-11-29 Version 28bu: Home free-tools section; learner's permit titles MD/MA
+- 2026-11-29 Media: Free Series 65 Course episode 11
+- 2026-11-29 Media: Free Series 65 Course episode 10
+- 2026-11-29 Media: Free Series 65 Course episode 9
+- 2026-11-29 Media: Free Series 65 Course episode 8
+- 2026-11-29 Media: Free Series 65 Course episode 7
 - 2026-11-29 Version 28bt: Score-screen app button on free tests; state pages open app on that state
 - 2026-11-29 Version 28bs: Loading message while the app downloads
 - 2026-11-29 Site 2026-11-29e: Short links keep tracking tags

@@ -2338,3 +2338,8 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Free citizenship and driver's test score screens now end with a "Keep practicing in the free app" button (utm_medium=score).
 - State permit pages open the free app on that state (?drive&st=State), using the app's existing st parameter.
 - SEO worker redeployed with the claims check (CAA, e-file Provider, "on your behalf", "save far more").
+
+## Version 28bu (2026-11-29)
+- Home page: new "Free practice tests and study tools" section (page was flagged thin at 248 words; now ~510).
+- Maryland and Massachusetts state pages titled "Learner's Permit Practice Test" (keyword gap from the SEO report).
+- SEO worker: noindex thank-you/admin/sign-in pages no longer reported as problems.
