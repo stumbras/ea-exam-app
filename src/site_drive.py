@@ -130,14 +130,14 @@ for s in STATES:
               (f"Is this the same as the {s} learner's permit test?", f"Yes. The written knowledge test for {'an' if s[0] in 'AEIOU' else 'a'} {s} learner's permit (also called an instruction permit) covers the rules in the {s} handbook plus the road signs and rules used in every state. That is what this practice test covers."),
               (f"How should I study for the {s} permit test?", f"Use the {src} as your study guide. " + STUDY)]
         lp = "Learner's Permit" if s in ("Maryland", "Massachusetts") else "Permit"
-        page(slug(s), f"Free {s} {lp} Practice Test 2026: {len(ST)} {s}-Specific Questions Plus Signs and Rules",
+        page(slug(s), f"Free {s} {lp} Practice Test 2026 ({len(ST)} State Questions)",
              f"Free {s} driver's permit practice test with {len(ST)} questions on {s}'s own laws (speed limits, teen rules, DUI limits) from the official handbook, plus road signs and rules. No sign-in.",
              f"Free {s} {lp.lower()} practice test",
              f"<p>Free practice for the {E(s)} written knowledge test (the learner's permit test): {len(ST)} questions on rules that {E(s)} sets itself, plus the road signs, signals and rules of the road used in every state. No sign-in.</p><p class=\"prog\">{E(s)} questions are based on the {E(src)}. Laws change, so check the current handbook before test day.</p>",
              ST + CAR, 25, ST, ns=len(ST), faqs=fq, extra=f'<p>Riding a motorcycle in {E(s)}? Try the <a href="motorcycle-permit-practice-test">motorcycle permit practice test</a>.</p>', st=s)
         urls.append(slug(s)); print("state bank:", s, len(ST)); continue
     rot = sorted(CAR, key=lambda d: h(s + d["q"]))[:25]
-    page(slug(s), f"Free {s} Permit Practice Test 2026: Driver's License Questions and Answers",
+    page(slug(s), f"Free {s} Permit Practice Test 2026: Questions and Answers",
          f"Free {s} driver's permit practice test: road signs, right-of-way and safe driving questions with answers. No sign-in.",
          f"Free {s} permit practice test",
          f"<p>Free practice for the {E(s)} written knowledge test. These questions cover the road signs, signals and rules of the road that apply in {E(s)} and every other state.</p><p><b>Not included yet:</b> rules that only {E(s)} sets, such as its speed limits, fines, permit ages and the length of its test. Read the official {E(s)} driver handbook from the state's licensing agency before test day.</p>",

@@ -11,7 +11,7 @@ import time as _time
 _PROMO_END = 1796626799000  # Sun Dec 6, 2026, 11:59 PM Mountain: end of the free week
 _P = [
  dict(slug="enrolled-agent-exam-prep-app", key="ea", x="study", name="Enrolled Agent Exam Prep",
-  title="Enrolled Agent Exam Prep App: 3,100+ SEE Practice Questions for All 3 Parts",
+  title="Enrolled Agent Exam Prep App: 3,100+ SEE Practice Questions",
   desc="Study app for the IRS Special Enrollment Examination (EA exam): more than 3,100 practice questions across Parts 1, 2 and 3, explanations, mock exams and drills that repeat what you miss. Free to try.",
   h1="Enrolled Agent exam prep app",
   lead="Practice for all three parts of the IRS Special Enrollment Examination (SEE): individuals, businesses, and representation, practices and procedures.",
@@ -38,7 +38,7 @@ _P = [
   start="https://study.solvinglifewith.com/?s65", buy=_BUNDLE, price="$49 for 12 months, and it unlocks every Solving Life exam app",
   more='<a href="series-65-practice-questions">Free Series 65 practice questions</a> · <a href="sie-exam-practice-questions">SIE practice questions</a>'),
  dict(slug="cdl-permit-test-prep-app", key="cdl", x="cdl", name="CDL Permit Prep",
-  title="CDL Permit Test Prep App: General Knowledge, Air Brakes, Combination and Endorsements",
+  title="CDL Permit Test Prep App: Air Brakes, Combination, Endorsements",
   desc="Study app for the CDL knowledge (permit) tests: General Knowledge, Air Brakes, Combination Vehicles and every endorsement, with explanations and the pre-trip inspection. Free to try, then $10 for 12 months.",
   h1="CDL permit test prep app",
   lead="Practice for the commercial driver's license knowledge tests you take at the DMV before you get your CDL permit.",
