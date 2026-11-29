@@ -2331,7 +2331,10 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Paid apps: signed-out visitors get a 10-minute taste (cloud_sync.js AC_ANON_MS, localStorage "ac-anon", counted only while active) before the sign-in wall; yellow badge "Try it free · N min · Sign in to save progress" opens sign-in. Reason: 2-day traffic (D1 hits) = ~28 visitors (Facebook 13, Google 6, Quora 3), only 2 reached the study app, 0 new sign-ups since Nov 26 (KV s: = 9, all owner/family).
 - YouTube: 5 date-titled Shorts named from their content (game shows + 3 "what to bring" checklists) with descriptions.
 - Wix: /thank-you (buk6y) and /thank-you-page (o2k5w) set robots noindex via Item SEO Tags API (verified live).
+- Nov 29: short links (study.solvinglifewith.com/ea/ etc., 12 folders) now keep the query string when redirecting into the app, so utm_source (e.g. reddit) reaches the visit counter.
 
+- 2026-11-29 Site 2026-11-29e: Short links keep tracking tags
+- 2026-11-29 Media: Free Series 65 Course episode 6
 - 2026-11-29 Version 28br: 10-minute taste before sign-in on paid apps
 - 2026-11-29 Site 2026-11-29d: State permit FAQ: official test lengths for FL, IL, NY
 - 2026-11-29 Media: Free Series 65 Course episode 5
