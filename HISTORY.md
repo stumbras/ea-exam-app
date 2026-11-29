@@ -2303,6 +2303,8 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-11-29 ~11:20 Manila: Posted Facebook Reels: game show "New Career. Zero Dollars." (post 122110112781552757) and the career-apps sketch (122110112835552757); YouTube Short axOuiqMeyJY (game show). TikTok inbox refuses new drafts (spam_risk_too_many_pending_share) until Linas posts or deletes the waiting drafts; the daily cross-post (xq, 01:04 UTC) also sends a TikTok draft every day, which is what fills it. Daily tax tips already run: YouTube Short 01:00 UTC + same video to Facebook Reels and TikTok inbox (xq, 52 queued); X weekly (xw, Wednesdays). Linas: $200 ad budget for 3 days, he pays on Facebook and TikTok himself. TikTok ad account 7712770743066804232 exists, balance $0.
 - 2026-11-29 11:30 Manila: TikTok Promote refused videos: 'Video contains copyrighted music and cannot be used for Promote' (seen on the older 'THE IRS JUST DROPPED' video). TikTok's matcher flags our music beds (ads/music.wav and similar). RULE: anything meant for TikTok Promote gets NO music bed (voice + synthesized effects only); ads/show/nomusic.py <name> rebuilds a game-show episode's audio without the beat and muxes it onto the existing video. Made free-career-week-ad-nomusic.mp4 (career apps only, no citizenship/ITIN/tax claims, for ads) and free-career-week-nomusic.mp4; copies in company/social/promo/ (not shipped yet).
 
+- 2026-11-28 Version 28bl: Videos with original beats
+- 2026-11-28 Media: EA Part 3 bonus episode
 - 2026-11-28 Version 28bk: Music-free ad videos
 - 2026-11-28 Version 28bj: Game show episode; smaller trailer
 - 2026-11-28 Version 28bi: Career apps free sketch video
