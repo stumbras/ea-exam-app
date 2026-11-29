@@ -8,6 +8,7 @@ for f in glob.glob(A+'/*.js')+glob.glob(A+'/*.py')+[A+'/app.html',A+'/todo.json'
 if os.path.isdir(A+'/ex'):shutil.copytree(A+'/ex',D+'/ex')
 for f in glob.glob(A+'/tmp/t*.js')+glob.glob(A+'/tmp/*.sh')+[A+'/tmp/sync_src.py']:shutil.copy2(f,D+'/tmp')
 for f in glob.glob('/home/claude/tts_*.py'):shutil.copy2(f,D+'/tools')
+for f in glob.glob(A+'/tools/*.py')+glob.glob(A+'/tools/*.js')+glob.glob(A+'/*.json'):shutil.copy2(f,D+'/tools' if '/tools/' in f else D)
 log=subprocess.run(['git','-C','/home/claude/ea-exam-app','log','--format=%ad %s','--date=short'],capture_output=True,text=True).stdout.strip().split('\n')
 if len(sys.argv)>2:log.insert(0,datetime.date.today().isoformat()+' '+sys.argv[1]+': '+sys.argv[2])
 h=open(A+'/HISTORY.md').read().rstrip()+'\n\n'+'\n'.join('- '+l for l in log if l.strip())+'\n'

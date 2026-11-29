@@ -2,6 +2,8 @@
 # usage: ship.sh "Version NN" "commit message"  (after build + tests)
 set -e
 cd /home/claude/ea-app
+# share images: og:image + twitter:card on every site page that lacks one (after any generator run)
+python3 /home/claude/ea-app/tools/og_inject.py
 python3 - <<'PY'
 s=open('ea-exam-drill.html').read().replace('<title>EA Exam Drill</title>','<title>EA Exam APP</title>')
 open('tmp/web/index.html','w').write(s)

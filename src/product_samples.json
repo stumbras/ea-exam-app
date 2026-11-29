@@ -1,0 +1,140 @@
+{
+ "ea": [
+  {
+   "p": 1,
+   "q": "Which filing status has a 2025 standard deduction of $23,625?",
+   "c": "Head of Household",
+   "w": [
+    "Single",
+    "Married Filing Jointly",
+    "Qualifying Surviving Spouse"
+   ],
+   "e": "2025 OBBBA amounts: Single/MFS $15,750, HOH $23,625, MFJ/QSS $31,500."
+  },
+  {
+   "p": 3,
+   "q": "What does a PTIN generally authorize?",
+   "c": "Identification as a paid federal tax return preparer",
+   "w": [
+    "Unlimited representation rights before the IRS",
+    "Authority to practice law in federal court",
+    "Automatic enrollment as an enrolled agent"
+   ],
+   "e": "A PTIN identifies a paid federal tax return preparer; it does not independently confer representation rights."
+  },
+  {
+   "p": 1,
+   "q": "What is the basis of stock received as a gift when its value on the gift date is higher than what the donor paid?",
+   "c": "The donor's basis carries over to the recipient.",
+   "w": [
+    "The fair market value on the date of the gift.",
+    "Zero, because the recipient paid nothing for it.",
+    "The value on the date the recipient sells it."
+   ],
+   "e": "Gifted property generally keeps the donor's basis and holding period. Only when the value at the gift is below the donor's basis is the lower value used to figure a loss."
+  },
+  {
+   "p": 2,
+   "q": "Which item increases a partner's basis in the partnership interest?",
+   "c": "The partner's share of income, including tax-exempt",
+   "w": [
+    "Cash distributed to the partner during the year",
+    "The partner's share of partnership losses",
+    "A decrease in the partner's share of debts"
+   ],
+   "e": "Basis goes up for contributions, the partner's share of income and an increase in the partner's share of liabilities. It goes down for distributions, losses, nondeductible expenses and a decrease in the share of liabilities."
+  }
+ ],
+ "s65": [
+  {
+   "p": 5,
+   "q": "Which tool is used for fiscal policy?",
+   "c": "Changing tax rates",
+   "w": [
+    "Open market operations",
+    "Changing the discount rate",
+    "Changing bank reserve requirements"
+   ],
+   "e": "Fiscal policy is taxing and spending by Congress and the President. The other three are Federal Reserve (monetary) tools."
+  },
+  {
+   "p": 5,
+   "q": "Which Federal Reserve action typically increases bank reserves and stimulates lending?",
+   "c": "Buying Treasury securities in the open market",
+   "w": [
+    "Raising the discount rate charged to banks",
+    "Selling Treasury securities in the open market",
+    "Raising the interest paid on reserve balances"
+   ],
+   "e": "Open-market purchases add reserves and generally ease monetary conditions. Source: NASAA outline: monetary policy."
+  },
+  {
+   "p": 5,
+   "q": "A grandmother wants to give $95,000 to a grandson's 529 plan this year without using any lifetime exemption. In 2026 she may",
+   "c": "elect five-year gift averaging ($19,000 a year)",
+   "w": [
+    "give only $19,000 now and the rest next year",
+    "give it only through an UTMA custodial account",
+    "give it only through a Coverdell education account"
+   ],
+   "e": "Five-year averaging: 5 × $19,000 = $95,000."
+  },
+  {
+   "p": 5,
+   "q": "Whether a traditional IRA contribution is deductible depends on:",
+   "c": "Being covered by a workplace plan, and modified AGI",
+   "w": [
+    "The owner's age only, with no income test at all",
+    "The owner's state of residence and filing status only",
+    "Whether the money is invested in stocks or bonds"
+   ],
+   "e": "With no workplace plan for the owner or spouse, the contribution is fully deductible at any income. Source: uploaded PASS READY document."
+  }
+ ],
+ "cdl": [
+  {
+   "p": 14,
+   "q": "On a commercial vehicle, what is the minimum tread depth for front tires?",
+   "c": "4/32 inch in every major groove",
+   "w": [
+    "2/32 inch",
+    "1/32 inch",
+    "6/32 inch"
+   ],
+   "e": "Front tires need at least 4/32-inch tread in every major groove. Other tires need 2/32 inch."
+  },
+  {
+   "p": 14,
+   "q": "Why must air tanks be drained?",
+   "c": "Compressed air contains water and compressor oil, which can freeze or cause brake failure",
+   "w": [
+    "To cool the tanks",
+    "To raise pressure",
+    "To clean the gauges"
+   ],
+   "e": "Water and oil collect in the tanks. Water can freeze in cold weather and cause brake failure, so tanks must be drained."
+  },
+  {
+   "p": 14,
+   "q": "Properly adjusted outside flat mirrors on a school bus let you see how far behind?",
+   "c": "200 feet or 4 bus lengths",
+   "w": [
+    "50 feet or 1 bus length",
+    "500 feet",
+    "1 mile"
+   ],
+   "e": "Adjust the mirrors so you can see 200 feet or 4 bus lengths behind the bus, along the sides, and the rear tires touching the ground."
+  },
+  {
+   "p": 14,
+   "q": "What is the first step of the seven-step inspection?",
+   "c": "Vehicle overview, including reviewing the last vehicle inspection report",
+   "w": [
+    "Starting the engine",
+    "Testing the brakes on the road",
+    "Checking the trailer lights"
+   ],
+   "e": "Step 1 is the Vehicle Overview. Review the last vehicle inspection report."
+  }
+ ]
+}
