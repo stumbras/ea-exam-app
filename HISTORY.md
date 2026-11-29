@@ -1827,6 +1827,7 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-11-28: Quora answer posted on "How do I get ITIN for my spouse (non resident alien) who is in India?" (disclosure first, W-7 reason e with joint 1040, passport/certified copy/TAC/CAA, link to solvinglifellc.com/itin-services). Quora credential added: Owner, Tax Preparation at Solving Life LLC (current).
 - 2026-11-28: Version 28bb live: solvinglifewith.com/enrolled-agent-exam-guide (targets "enrolled agent exam cost/dates/testing locations/sign up/pass rate"; facts from IRS FAQ Apr 2026, Pub 5279, vendor 2024-25 pass rates). IndexNow sent; GSC sitemap resubmitted (66 pages); GSC request-indexing quota still used up. Wix store category (All Products) got title + meta description. Posted to Facebook page + X. Note: solvinglife-site Workers Build took ~12 minutes this time.
 
+- 2026-11-28 Version 28be: Quiz posting plan
 - 2026-11-28 Version 28bd: Quiz videos for Shorts and Reels
 - 2026-11-28 Version 28bc: App audio re-recorded: EA spoken as enrolled agent, acronyms spelled clearly
 - 2026-11-28 Version 28bb: Enrolled agent exam guide page; store category SEO
