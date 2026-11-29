@@ -7,6 +7,7 @@ import html as _h, json as _j
 _S = _j.load(open("product_samples.json"))
 _BUNDLE = "https://www.solvinglifellc.com/product-page/all-4-exam-study-apps-12-months-buy-one-get-all"
 _CDLBUY = "https://www.solvinglifellc.com/product-page/cdl-permit-prep-app-12-months"
+import time as _time
 _PROMO_END = 1796626799000  # Sun Dec 6, 2026, 11:59 PM Mountain: end of the free week
 _P = [
  dict(slug="enrolled-agent-exam-prep-app", key="ea", x="study", name="Enrolled Agent Exam Prep",
@@ -68,12 +69,14 @@ def _sample_html(qs):
 _JS = """<script>(function(){var n=0;document.querySelectorAll('.sq').forEach(function(b){b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||b.classList.contains('done'))return;b.classList.add('done');
 b.querySelectorAll('button').forEach(function(x){if(x.dataset.ok==='1')x.className='ok'});if(t.dataset.ok!=='1')t.className='no';
 n++;try{if(window.slEv){if(n===1)slEv('demo_start',location.pathname.split('/').pop());if(n===document.querySelectorAll('.sq').length)slEv('demo_done',location.pathname.split('/').pop())}}catch(_){}})});
-var fw=document.getElementById('fw');if(fw&&Date.now()>=%d)fw.innerHTML='Try it free: sign in with Google or an email code and study free for one hour. No card.'})()</script>""" % _PROMO_END
+var fw=document.getElementById('fw');if(Date.now()>=%d){if(fw)fw.innerHTML='Try it free: sign in with Google or an email code and study free for one hour. No card.';var q0=document.getElementById('fq0');if(q0&&q0.dataset.after)q0.textContent=q0.dataset.after}})()</script>""" % _PROMO_END
 for _p in _P:
     _u = f"utm_source=lp_{_p['key']}&amp;utm_medium=landing&amp;utm_campaign={_p['key']}"
     _start = _p["start"] + ("&amp;" if "?" in _p["start"] else "?") + _u
     _buy = _p["buy"] + "?" + _u
-    _faq = [("Is it free?", "Every Solving Life study app is free through Sunday, December 6, 2026: sign in with Google or an email code, no card. After that you can study free for one hour, then " + _p["price"] + "."),
+    _free_after = "Yes, to try: sign in with Google or an email code and study free for one hour, no card. After that it is " + _p["price"] + "."
+    _free_now = "Every Solving Life study app is free through Sunday, December 6, 2026: sign in with Google or an email code, no card. After that you can study free for one hour, then " + _p["price"] + "."
+    _faq = [("Is it free?", _free_now if _time.time() * 1000 < _PROMO_END else _free_after),
             ("Does it work on my phone?", "Yes. It runs in the browser on iPhone, Android and computers. You can add it to your home screen, and it works offline after the first visit."),
             ("Will it guarantee I pass?", "No study app can promise that. It helps you practice and find what you still miss. The app is not affiliated with or endorsed by the IRS, NASAA, FINRA or any state."),
             ("What if it does not work for me?", "For purchases on our website, write to us at info@solvinglifewith.com within 14 days if a product does not work as described.")]
@@ -109,7 +112,7 @@ for _p in _P:
 <h2>About the exam</h2>
 <table class="facts">{"".join(f"<tr><td>{_h.escape(k)}</td><td>{v}</td></tr>" for k, v in _p["facts"])}</table>
 <h2>Questions</h2>
-{"".join(f"<details><summary>{_h.escape(q)}</summary><p>{_h.escape(a)}</p></details>" for q, a in _faq)}
+{"".join(f"<details><summary>{_h.escape(q)}</summary><p{' id=\"fq0\" data-after=\"' + _h.escape(_free_after) + '\"' if i == 0 else ''}>{_h.escape(a)}</p></details>" for i, (q, a) in enumerate(_faq))}
 <p>More free practice: {_p["more"]}</p>
 </main>
 {FOOT}{_JS}'''
