@@ -2346,7 +2346,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 
 ## Version 28bv (2026-11-29)
 - New page solvinglifewith.com/podcast: both free podcasts (EA, Series 65) with Spotify, YouTube and RSS links, every episode title, PodcastSeries schema; in sitemap; linked from home nav and free-tools section.
+- 2026-11-29 Version 28bw (Phase 2, step 1 journey test): live Playwright test tmp/journey.js (desktop 1366 + iPhone 13) passed landing -> CDL app -> sign-in modal (Google button + email code) -> email code (linaskerbelis+qa-desktop / +qa-mobile, TEST ACCOUNTS, delete from customer list) -> access=full (free week) -> Wix product pages ($49 bundle, $10 CDL, in stock) -> Wix checkout reached with correct totals on both. Stopped before payment. Found: first bundle Buy Now click did nothing on both devices in run 1 (Wix page not ready); retest tmp/bundlebuy.js 4/4 OK. Checkout requires phone for a digital product (owner decision). Fixed copy: signed-out badge and sign-in modal now say "Free week" (was "10 min" / "free hour"), expired wall lists current apps.
 
+- 2026-11-29 Version 28bw: Free-week wording on sign-in badge and modal; journey test
 - 2026-11-29 Version 28bv: Podcast page
 - 2026-11-29 Media: Free Series 65 Course episode 12
 - 2026-11-29 Version 28bu: Home free-tools section; learner's permit titles MD/MA
