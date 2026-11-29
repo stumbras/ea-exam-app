@@ -2301,6 +2301,7 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-11-17 Initial commit
 - 2026-11-29 Version 28bg: FREE WEEK (owner's decision): sync worker access() gives every signed-in account full access until PROMO_UNTIL 2026-12-07T06:59:59Z (Sun Dec 6, 11:59 PM Mountain), live SHA 07008824; sign-in wall says 'Free week: every app is free' until then; green banner on solvinglifewith.com home and apps pages (removes itself after the date). After Dec 6 everything returns to the 1-hour preview + paid access with no other change needed.
 
+- 2026-11-28 Version 28bi: Career apps free sketch video
 - 2026-11-28 Version 28bh: Free week trailer video
 - 2026-11-28 Version 28bg: Free week: all study apps free with sign-in through Dec 6
 - 2026-11-28 Version 28bf: 45-second promo video
