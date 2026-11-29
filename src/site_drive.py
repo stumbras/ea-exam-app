@@ -29,7 +29,7 @@ function pick(k){if(S.done)return;S.done=1;const d=S.qs[S.i],bs=$("quiz").queryS
  $("fb").innerHTML='<p>'+esc(d.e)+'</p><button class="go" onclick="next()">'+(S.i+1<S.qs.length?'Next question':'See my score')+'</button>'}
 function next(){S.i++;if(S.i<S.qs.length)return show();const p=Math.round(100*S.ok/S.qs.length);
  $("quiz").innerHTML='<h2>Your score: '+S.ok+' of '+S.qs.length+' ('+p+'%)</h2><p>'+(p>=80?'Good. Most states require between 70% and 88% to pass.':'Keep practicing. Most states require between 70% and 88% to pass.')+'</p>'+
- (S.bad.length?'<p><b>Review:</b></p><ul>'+S.bad.map(d=>'<li>'+esc(d.q)+' <i>'+esc(d.c)+'</i></li>').join('')+'</ul>':'')+'<button class="go" onclick="start()">Try a new test</button>'}"""
+ (S.bad.length?'<p><b>Review:</b></p><ul>'+S.bad.map(d=>'<li>'+esc(d.q)+' <i>'+esc(d.c)+'</i></li>').join('')+'</ul>':'')+'<button class="go" onclick="start()">Try a new test</button>'+((a=>a?'<a href="'+a.href+(a.href.includes('?')?'&':'?')+'utm_source=free_test_page&utm_medium=score" style="display:block;text-align:center;text-decoration:none;margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#158A7E;color:#fff;font-weight:800">Keep practicing in the free app: it repeats what you miss →</a>':'')(document.querySelector('a[href*="study.solvinglifewith.com"]')))}"""
 CTA = ('<div class="cta"><h2>Going for a CDL?</h2><p>CDL Permit Prep covers General Knowledge, Air Brakes, Combination Vehicles and every endorsement, for all 50 states. $10 for 12 months.</p>'
        '<p><a class="btn btn-main" href="https://www.solvinglifellc.com/product-page/cdl-permit-prep-app-12-months?utm_source=free_test_page&utm_medium=site&utm_campaign=drive">Get CDL Prep</a></p>'
        '<h2>Tax returns from $60</h2><p>Solving Life LLC prepares tax returns from simple to complicated. Single $60, married filing jointly $80, any return with kids $100, one state return included. We beat any posted price by $20.</p>'
@@ -62,7 +62,7 @@ def ld(fn, h1, faqs):
     if faqs: g.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 STUDY = "Read the official handbook once from start to finish, then learn the road signs by shape and color. Take practice tests until you score at least 85 to 90 percent several times in a row, and go back over every question you miss. Most mistakes are on numbers: following distance, how far ahead to signal, parking distances, speed limits and blood alcohol limits."
-def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0, faqs=None):
+def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0, faqs=None, st=""):
     url = SITE + fn
     o = f"""<!doctype html>
 <html lang="en">
@@ -84,7 +84,7 @@ def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0, faqs=None):
 <h1>{E(h1)}</h1>
 {TOPBAR}
 {intro}
-{APPBTN_M if fn.startswith("motorcycle") else APPBTN_D}<div class="tool"><div id="quiz"><button class="go" onclick="start()">Start a {n}-question practice test</button></div></div>
+{APPBTN_M if fn.startswith("motorcycle") else (APPBTN_D.replace("?drive","?drive&amp;st="+st.replace(" ","+")) if st else APPBTN_D)}<div class="tool"><div id="quiz"><button class="go" onclick="start()">Start a {n}-question practice test</button></div></div>
 {extra}
 {SIGNS_GAL if not fn.startswith("motorcycle") else ""}
 {faq_html(faqs)}
@@ -132,13 +132,13 @@ for s in STATES:
              f"Free {s} driver's permit practice test with {len(ST)} questions on {s}'s own laws (speed limits, teen rules, DUI limits) from the official handbook, plus road signs and rules. No sign-in.",
              f"Free {s} permit practice test",
              f"<p>Free practice for the {E(s)} written knowledge test (the learner's permit test): {len(ST)} questions on rules that {E(s)} sets itself, plus the road signs, signals and rules of the road used in every state. No sign-in.</p><p class=\"prog\">{E(s)} questions are based on the {E(src)}. Laws change, so check the current handbook before test day.</p>",
-             ST + CAR, 25, ST, ns=len(ST), faqs=fq, extra=f'<p>Riding a motorcycle in {E(s)}? Try the <a href="motorcycle-permit-practice-test">motorcycle permit practice test</a>.</p>')
+             ST + CAR, 25, ST, ns=len(ST), faqs=fq, extra=f'<p>Riding a motorcycle in {E(s)}? Try the <a href="motorcycle-permit-practice-test">motorcycle permit practice test</a>.</p>', st=s)
         urls.append(slug(s)); print("state bank:", s, len(ST)); continue
     rot = sorted(CAR, key=lambda d: h(s + d["q"]))[:25]
     page(slug(s), f"Free {s} Permit Practice Test 2026: Driver's License Questions and Answers",
          f"Free {s} driver's permit practice test: road signs, right-of-way and safe driving questions with answers. No sign-in.",
          f"Free {s} permit practice test",
          f"<p>Free practice for the {E(s)} written knowledge test. These questions cover the road signs, signals and rules of the road that apply in {E(s)} and every other state.</p><p><b>Not included yet:</b> rules that only {E(s)} sets, such as its speed limits, fines, permit ages and the length of its test. Read the official {E(s)} driver handbook from the state's licensing agency before test day.</p>",
-         CAR, 25, rot, f'<p>Riding a motorcycle in {E(s)}? Try the <a href="motorcycle-permit-practice-test">motorcycle permit practice test</a>.</p>')
+         CAR, 25, rot, f'<p>Riding a motorcycle in {E(s)}? Try the <a href="motorcycle-permit-practice-test">motorcycle permit practice test</a>.</p>', st=s)
     urls.append(slug(s))
 open("free/urls.txt", "w").write("\n".join(urls) + "\n"); print(len(urls), "pages")

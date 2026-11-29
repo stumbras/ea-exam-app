@@ -252,5 +252,5 @@ function pick(k){if(S.done)return;S.done=1;const d=S.qs[S.i],bs=$("quiz").queryS
  $("fb").innerHTML='<p>'+esc(d.e)+'</p><button class="go" onclick="next()">'+(S.i+1<S.qs.length?'Next question':'See my score')+'</button>'}
 function next(){S.i++;if(S.i<S.qs.length)return show();const p=Math.round(100*S.ok/S.qs.length);
  $("quiz").innerHTML='<h2>Your score: '+S.ok+' of '+S.qs.length+' ('+p+'%)</h2><p>'+(p>=80?'Good. Most states require between 70% and 88% to pass.':'Keep practicing. Most states require between 70% and 88% to pass.')+'</p>'+
- (S.bad.length?'<p><b>Review:</b></p><ul>'+S.bad.map(d=>'<li>'+esc(d.q)+' <i>'+esc(d.c)+'</i></li>').join('')+'</ul>':'')+'<button class="go" onclick="start()">Try a new test</button>'}</script>
+ (S.bad.length?'<p><b>Review:</b></p><ul>'+S.bad.map(d=>'<li>'+esc(d.q)+' <i>'+esc(d.c)+'</i></li>').join('')+'</ul>':'')+'<button class="go" onclick="start()">Try a new test</button>'+((a=>a?'<a href="'+a.href+(a.href.includes('?')?'&':'?')+'utm_source=free_test_page&utm_medium=score" style="display:block;text-align:center;text-decoration:none;margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#158A7E;color:#fff;font-weight:800">Keep practicing in the free app: it repeats what you miss →</a>':'')(document.querySelector('a[href*="study.solvinglifewith.com"]')))}</script>
 </body></html>

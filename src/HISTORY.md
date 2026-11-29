@@ -2333,3 +2333,8 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Wix: /thank-you (buk6y) and /thank-you-page (o2k5w) set robots noindex via Item SEO Tags API (verified live).
 - Nov 29: short links (study.solvinglifewith.com/ea/ etc., 12 folders) now keep the query string when redirecting into the app, so utm_source (e.g. reddit) reaches the visit counter.
 - Version 28bs: app shows 'Loading your study app…' in #view while the 7.9 MB page downloads (removed after render()).
+
+## Version 28bt (2026-11-29)
+- Free citizenship and driver's test score screens now end with a "Keep practicing in the free app" button (utm_medium=score).
+- State permit pages open the free app on that state (?drive&st=State), using the app's existing st parameter.
+- SEO worker redeployed with the claims check (CAA, e-file Provider, "on your behalf", "save far more").

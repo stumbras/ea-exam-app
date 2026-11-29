@@ -123,7 +123,7 @@ function mark(ok){{const d=S.qs[S.i];if(ok){{S.ok++;MISS=MISS.filter(n=>n!==d.n)
   const pass=S.need?S.ok>=S.need:null;
   $("card").innerHTML='<h2>'+(pass===null?'Done':pass?'You passed':'Not yet')+': '+S.ok+' of '+S.qs.length+' correct</h2>'+(S.need?'<p>You need '+S.need+' to pass.</p>':'')+
   (S.bad.length?'<p><b>Study these:</b></p><ul>'+S.bad.map(d=>'<li>'+esc(d.q)+'<br><i>'+esc(ans(d).slice(0,3).join(' · '))+'</i></li>').join('')+'</ul>':'<p>No misses. Well done.</p>')+
-  '<div class="row2"><button class="main" onclick="start(\\''+S.m+'\\')">Try again</button></div>'}}
+  '<div class="row2"><button class="main" onclick="start(\\''+S.m+'\\')">Try again</button></div>'+'<a class="appgo" href="https://study.solvinglifewith.com/?cit&utm_source=free_test_page&utm_medium=score&utm_campaign=cit" style="display:block;text-align:center;text-decoration:none;margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#158A7E;color:#fff;font-weight:800">Keep practicing in the free app: it repeats what you miss →</a>'}}
 try{{$("st").value=ls("civ-st")||"";$("lang").value=ls("civ-lang")||"en"}}catch(e){{}}
 $("st").onchange=()=>ls("civ-st",$("st").value);$("lang").onchange=()=>{{ls("civ-lang",$("lang").value);if(S&&S.i<S.qs.length)show()}};
 </script>
