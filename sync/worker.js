@@ -15,6 +15,7 @@ const WIX_SITE = "8124ca47-5a9e-4015-ad89-7bb92faaf4bf";
 const WIX_PRODUCTS = ["3dcbe428-b0f3-4b32-ae59-70a38b0f2279"]; // "All 4 Exam Study Apps – 12 Months (Buy One, Get All)"
 const WIX_APP_PRODUCTS = { "455a3b0c-26d7-4f30-9674-ea03fdad7167": "cdl" }; // single-app products: "CDL Permit Prep App – 12 Months" ($10) opens the CDL app only
 const YEAR = 365 * 864e5;
+const PROMO_UNTIL = Date.parse("2026-12-07T06:59:59Z"); // FREE WEEK: every signed-in account gets every app free through Sun Dec 6, 2026, 11:59 PM Mountain
 async function cfg(env) { return (await env.P.get("cfg", "json")) || { previewMin: 60 }; }
 // A grant is full access to every app unless it is marked appsOnly; g.apps = { cdl: untilMs } opens single apps.
 function grantFull(g) { return !!g && !g.appsOnly && (!g.until || g.until > Date.now()); }
@@ -24,6 +25,7 @@ async function access(env, sub) {
   const who = await env.P.get("s:" + sub, "json"), email = (who && who.email || "").toLowerCase();
   const g = email ? await env.P.get("g:" + email, "json") : null;
   if (email && (ALWAYS.includes(email) || grantFull(g))) return { access: "full", email };
+  if (email && Date.now() < PROMO_UNTIL) return { access: "full", email, promo: PROMO_UNTIL };
   const apps = grantApps(g);
   const used = +(await env.P.get("t:" + sub)) || 0, bonus = +(await env.P.get("b:" + sub)) || 0, limit = (await cfg(env)).previewMin * 60000 + bonus;
   return { access: used >= limit ? "expired" : "trial", usedMs: used, limitMs: limit, email, apps };
