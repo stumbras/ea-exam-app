@@ -1825,7 +1825,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - **App audio re-record (Nov 29):** 186 stale facts (139 P1, 18 P2, 29 P3) after the tts_norm fix; tts_gen.py workers started 08:33 Manila (2 CPUs, about 2 min per fact per worker). It is resumable: rerun 'python3 -I tools/tts_gen.py PART W N' until nothing is stale, then pack_audio.py, build and ship.
 - **YouTube podcasts (Nov 29):** removed the 14 old Part 1 videos from the EA podcast playlist PLGXhGTjp8qAo (the videos stay on the channel) and reordered it: new eps 1-14, Part 2 eps 20-24, Part 3 eps 15-19, then bonus and guests. Series 65 Ep 1 had never been uploaded to YouTube; uploaded as i_8uR1xjPew and put first in PLJEpwZ1HFOzk. iPhone background play: the YouTube app needs Premium; YouTube Music plays podcasts in the background (region dependent); Spotify always does.
 - 2026-11-28: Quora answer posted on "How do I get ITIN for my spouse (non resident alien) who is in India?" (disclosure first, W-7 reason e with joint 1040, passport/certified copy/TAC/CAA, link to solvinglifellc.com/itin-services). Quora credential added: Owner, Tax Preparation at Solving Life LLC (current).
+- 2026-11-28: Version 28bb live: solvinglifewith.com/enrolled-agent-exam-guide (targets "enrolled agent exam cost/dates/testing locations/sign up/pass rate"; facts from IRS FAQ Apr 2026, Pub 5279, vendor 2024-25 pass rates). IndexNow sent; GSC sitemap resubmitted (66 pages); GSC request-indexing quota still used up. Wix store category (All Products) got title + meta description. Posted to Facebook page + X. Note: solvinglife-site Workers Build took ~12 minutes this time.
 
+- 2026-11-28 Version 28bc: App audio re-recorded: EA spoken as enrolled agent, acronyms spelled clearly
 - 2026-11-28 Version 28bb: Enrolled agent exam guide page; store category SEO
 - 2026-11-28 Version 28ba: Tax season 2027 vertical video
 - 2026-11-28 Version 28az: Tax season 2027 social images
