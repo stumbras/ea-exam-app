@@ -30058,6 +30058,7 @@ const AC_BUY_APP={cdl:{url:"https://www.solvinglifellc.com/product-page/cdl-perm
 function acApp(){try{return typeof view!=="undefined"&&view!=="start"&&typeof PARTS!=="undefined"&&PARTS[part]?PARTS[part].x:""}catch(_){return""}}
 function acBuy(){const a=AC_BUY_APP[acApp()];return a?a.url:AC_BUY}
 let acLast=Date.now(),acPend=0,acBusy=false;
+const AC_ANON_MS=10*60000;let acAnon=0;try{acAnon=+localStorage.getItem("ac-anon")||0}catch(_){} // signed-out visitors get 10 minutes of a paid app before the sign-in wall
 ["pointerdown","keydown","touchstart","scroll"].forEach(ev=>document.addEventListener(ev,()=>{acLast=Date.now()},{passive:true,capture:true}));
 function acKids(){try{return (typeof view!=="undefined"&&view==="kids")||(typeof part!=="undefined"&&typeof PARTS!=="undefined"&&PARTS[part]&&PARTS[part].free&&typeof view!=="undefined"&&view!=="start")||(typeof SLAPP==="function"&&["cit","drive","moto"].includes(SLAPP()))||(typeof SLAPP==="function"&&SLAPP()==="kids")||document.body.classList.contains("kidsmode")}catch(_){return false}}
 function acState(){if(!cs)return"out";const a=cs.acc;if(!a)return"unknown";if(a.access!=="full"&&a.apps&&a.apps.length&&a.apps.includes(acApp()))return"full";return a.access}
@@ -30094,10 +30095,12 @@ function acWall(kind){let w=document.getElementById("acwall");if(!kind){if(w)w.r
   const sw=document.getElementById("acsw");if(sw)sw.onclick=e=>{e.preventDefault();cs=null;csSave();csChip();acDraw();csModal()}}
 const AC_ON=/(^|\.)solvinglifewith\.com$|\.workers\.dev$|\.github\.io$/.test(location.hostname);
 function acDraw(){if(!AC_ON||acKids()){acWall(null);acBadge(false);return}const st=acState();
-  if(st==="out"){acBadge(false);if(!document.getElementById("csmodal"))acWall("out");else acWall(null);return}
+  if(st==="out"){if(acAnon<AC_ANON_MS&&!document.getElementById("csmodal")){acWall(null);acBadge(true);const bb=document.getElementById("acbadge");if(bb){bb.textContent="Try it free · "+Math.max(1,Math.ceil((AC_ANON_MS-acAnon)/60000))+" min · Sign in to save progress";bb.onclick=()=>csModal()}return}
+    acBadge(false);if(!document.getElementById("csmodal"))acWall("out");else acWall(null);return}
   if(st==="expired"){acBadge(false);acWall("expired");return}
   acWall(null);acBadge(st==="trial");const bb=document.getElementById("acbadge");if(bb&&AC_BUY_APP[acApp()])bb.textContent="Free preview · "+acLeft()+" left · "+AC_BUY_APP[acApp()].label}
 setInterval(()=>{if(cs&&cs.acc&&cs.acc.access==="trial"&&acState()!=="full"&&!acKids()&&document.visibilityState==="visible"&&Date.now()-acLast<120000)acPend+=15000},15000);
+setInterval(()=>{if(AC_ON&&!cs&&!acKids()&&document.visibilityState==="visible"&&Date.now()-acLast<120000&&acAnon<AC_ANON_MS){acAnon+=15000;try{localStorage.setItem("ac-anon",acAnon)}catch(_){}}},15000);
 setInterval(acTick,180000);setInterval(acDraw,4000);setInterval(acCheck,10*60000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")acTick();else acCheck()});
 window.slAccess={check:acCheck,draw:acDraw};
@@ -30831,7 +30834,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28bq";
+const BUILD="Version 28br";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
