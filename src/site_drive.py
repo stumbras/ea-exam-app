@@ -117,6 +117,11 @@ page("motorcycle-permit-practice-test", "Free Motorcycle Permit Practice Test 20
      "<p>Free practice for the motorcycle written knowledge test. The questions follow the safe-riding rules taught in state motorcycle operator manuals across the country. No sign-in.</p><p>Helmet laws, permit rules and test length differ by state, so read your state's official motorcycle manual too.</p>",
      MOTO, 20, MOTO)
 import os
+# Official test length / passing score, only where the state's own site states it. Checked Nov 30, 2026.
+TESTFACT = {
+ "Washington": "The Washington knowledge test has 40 questions and you must get 32 correct to pass (80 percent). Source: Washington State Department of Licensing, dol.wa.gov, 'Do I need to take a test?' (checked November 2026).",
+ "California": "California requires a passing score of 80 percent on the multiple-choice knowledge test, which is based on the California Driver's Handbook. The DMV's permit page does not list the number of questions. Source: California DMV, dmv.ca.gov, Instruction and Learner's Permits (checked November 2026).",
+}
 for s in STATES:
     sf = "free/state/" + s.lower().replace(" ", "-") + ".txt"
     if os.path.exists(sf):
@@ -125,7 +130,7 @@ for s in STATES:
         assert all(len(r) == 6 for r in rows), sf
         ST = norm(rows)
         hm = next((r for r in rows if r["q"].lower().startswith("how many questions")), None)
-        nq = (hm["e"] if hm else f"{s} sets its own number of questions and passing score, and its licensing agency does not always publish the count. Most states use 20 to 50 multiple-choice questions and require 70 to 80 percent. The {src} and the agency's permit page have the current rules for {s}.")
+        nq = (hm["e"] if hm else TESTFACT[s] if s in TESTFACT else f"{s} sets its own number of questions and passing score, and its licensing agency does not always publish the count. Most states use 20 to 50 multiple-choice questions and require 70 to 80 percent. The {src} and the agency's permit page have the current rules for {s}.")
         fq = [(f"How many questions are on the {s} permit test?", nq),
               (f"Is this the same as the {s} learner's permit test?", f"Yes. The written knowledge test for {'an' if s[0] in 'AEIOU' else 'a'} {s} learner's permit (also called an instruction permit) covers the rules in the {s} handbook plus the road signs and rules used in every state. That is what this practice test covers."),
               (f"How should I study for the {s} permit test?", f"Use the {src} as your study guide. " + STUDY)]
