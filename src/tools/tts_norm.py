@@ -9,7 +9,9 @@ WORDS = {"NOT": "not", "AND": "and", "OR": "or", "EXCEPT": "except", "ONLY": "on
          "ITIN": "I-tin", "PTIN": "P-tin", "ATIN": "A-tin", "EFIN": "E-fin", "ETIN": "E-tin", "II": "two",
          "MFJ": "married filing jointly", "MFS": "married filing separately", "HOH": "head of household",
          "QSS": "qualifying surviving spouse", "MAGI": "modified A G I", "FMV": "fair market value",
-         "SS": "Social Security", "PATH": "path", "NII": "net investment income", "COD": "cancellation of debt"}
+         "SS": "Social Security", "EA": "enrolled agent", "FINRA": "fin-ra", "NASAA": "nassa", "FAFSA": "faf-sa", "NAFTA": "naf-ta", "HIPAA": "hip-a", "OASDI": "O A S D I", "PATH": "path", "NII": "net investment income", "COD": "cancellation of debt"}
+# The voice engine reads a lone "A" as the word "a" ("uh"), so spelled-out letters use "eigh" for A (says "ay").
+def spell(w): return " ".join("eigh" if c == "A" else c for c in w)
 FORM3 = {"401", "403", "457", "529", "501", "230", "990", "941", "940", "944", "706", "709", "433", "872", "656", "668", "843", "982"}
 PREFIX = re.compile(r"(?:Forms?|[Ss]ections?|Schedules?|Publications?|Pub\.?|Circular|Notice|Letter|and|or|,)\s*$")
 
@@ -121,8 +123,9 @@ def spoken(t):
     t = numbers(t)
     t = t.replace("/", " or ")
     t = re.sub(r"\b(PTIN|EFIN|ETIN)s\b", lambda m: WORDS[m.group(1)] + "s", t)
-    t = re.sub(r"\b([A-Z]{2,6})s\b", lambda m: " ".join(m.group(1)) + "s", t)                    # IRAs -> I R As
-    t = re.sub(r"\b[A-Z]{2,7}\b", lambda m: WORDS.get(m.group(0), " ".join(m.group(0))), t)      # IRS -> I R S
+    t = re.sub(r"\b(?:EA|E A|E\.A\.)(s?)\b", lambda m: "enrolled agent" + m.group(1), t)          # EA, E A -> enrolled agent
+    t = re.sub(r"\b([A-Z]{2,6})s\b", lambda m: spell(m.group(1)) + "s", t)                         # IRAs -> I R eighs
+    t = re.sub(r"\b[A-Z]{2,7}\b", lambda m: WORDS.get(m.group(0), spell(m.group(0))), t)       # IRS -> I R S
     t = re.sub(r"[()“”\"\[\]]", ", ", t)
     t = re.sub(r"\s+", " ", t).replace(" ,", ",").replace(" .", ".")
     t = re.sub(r",\s*,", ",", t)
@@ -155,3 +158,10 @@ if __name__ == "__main__":
     random.seed(4)
     for x in random.sample(d, 22):
         print("Q:", question(x["f"]), "\nA:", answer(x["b"]), "\n")
+
+
+def fix_acronyms(t):
+    """Light fix for hand-written lines that skip spoken(): EA -> enrolled agent; letter A in all-caps acronyms -> "eigh"."""
+    t = re.sub(r"\b(?:EA|E A|E\.A\.)(s?)\b", lambda m: "enrolled agent" + m.group(1), t)
+    t = re.sub(r"\b([A-Z]{2,6})s\b", lambda m: (spell(m.group(1)) + "s") if "A" in m.group(1) and m.group(1) not in WORDS else m.group(0), t)
+    return re.sub(r"\b[A-Z]{2,7}\b", lambda m: spell(m.group(0)) if "A" in m.group(0) and m.group(0) not in WORDS else m.group(0), t)

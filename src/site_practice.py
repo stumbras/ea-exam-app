@@ -86,6 +86,7 @@ for ex in EX:
                     "suggestedAnswer":[{"@type":"Answer","text":w} for w in q["w"]]} for _, q in qs]})
     o = HEAD.format(title=E(ex["title"]), desc=E(ex["desc"]), url=url, ld=ld.replace("</", "<\\/"))
     o += f'<h1>{E(ex["title"])}</h1>\n<p>{E(ex["facts"])}</p>\n<p>Below are {len(qs)} free practice questions. Pick your answer, then tap <b>Show answer</b>.</p>\n'
+    if ex["app"] == "ea": o += '<p><a href="enrolled-agent-exam-guide"><b>Full guide: EA exam cost, dates, testing locations and how to sign up →</b></a></p>\n'
     last = None
     for i, (g, q) in enumerate(qs, 1):
         if ex.get("dn") and g != last: o += f'<h2>{E(ex["dn"][g])}</h2>\n'; last = g
@@ -151,6 +152,7 @@ o += HUB_CSS + f"""<script type="application/ld+json">{json.dumps({"@context":"h
      '<div class="tx"><h2>Need a tax return?</h2><p>We prepare U.S. tax returns from simple to complicated: individual and family, self-employed, nonresident (1040-NR), and joint returns with a non-citizen spouse. Single $60, married filing jointly $80, with kids $100, one state included. We beat any posted price by $20.</p><p><a href="https://www.solvinglifellc.com/pricing?utm_source=free_test_page&utm_medium=site&utm_campaign=practice">See tax prices at solvinglifellc.com →</a></p></div>\n' + \
      '<div class="cta"><h2>Study them all in one app</h2><p>Adaptive drills, mock exams, audio and free podcasts. Free for 1 hour, then $49 for every exam app for 12 months.</p><p><a class="btn btn-main" href="https://www.solvinglifellc.com/product-page/all-4-exam-study-apps-12-months-buy-one-get-all?utm_source=free_test_page&utm_medium=site&utm_campaign=practice">Get all apps: $49</a> <a class="btn btn-main" href="apps">See the study apps</a></p></div>\n' + FOOT
 open(f"{OUT}/free-practice-questions.html", "w").write(o)
+exec(open("ea_guide_page.py").read())
 base = [SITE, SITE + "apps", SITE + "giveaway"]
 import os
 if os.path.exists("free/urls.txt"): base += [SITE + u.strip() for u in open("free/urls.txt") if u.strip()]
