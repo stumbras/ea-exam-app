@@ -25,7 +25,19 @@ _i=full.index('<div class="wrap"')
 _head=('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">\n'
  '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132c48"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">\n'
  '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SL Academy"><meta name="apple-mobile-web-app-status-bar-style" content="default">\n')
-_p=_head+full[:_i].replace("<title>EA Exam Drill</title>","<title>Solving Life Academy</title>",1)+"</head><body>\n"+full[_i:]+"\n</body></html>\n"
+# link previews (Facebook, Messenger, texts): og tags per page; images are on solvinglifewith.com/og/ (tools/og_cards.py)
+def _og(t,d,k):
+    import html as _hh
+    return ('<meta property="og:type" content="website"><meta property="og:site_name" content="Solving Life">'
+            f'<meta property="og:title" content="{_hh.escape(t)}"><meta property="og:description" content="{_hh.escape(d)}">'
+            f'<meta property="og:image" content="https://solvinglifewith.com/og/{k}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            '<meta name="twitter:card" content="summary_large_image">\n')
+_OG={"index":("Solving Life Academy: exam study apps","Study apps for the driver's permit, citizenship, CDL, Enrolled Agent, Series 65 and other license exams. Works on your phone, even offline.","default"),
+     "cit":("U.S. Citizenship Test Practice App","All 128 civics questions for the 2025 test: flashcards and mock tests.","cit"),
+     "drive":("Driver's Permit Practice Test App","Road signs and rules of the road for all 50 states and DC: lessons, quizzes and mock tests.","drive"),
+     "moto":("Motorcycle Permit Practice Test App","Braking, turning, lane position, gear and hazards: lessons, quizzes and mock tests.","moto"),
+     "cdl":("CDL Permit Test Prep App","General Knowledge, Air Brakes, Combination and endorsements, with explanations.","cdl")}
+_p=_head+_og(*_OG["index"])+full[:_i].replace("<title>EA Exam Drill</title>","<title>Solving Life Academy</title>",1)+"</head><body>\n"+full[_i:]+"\n</body></html>\n"
 open("pwa/index.html","w").write(_p)
 open("pwa/manifest.webmanifest","w").write(json.dumps({"name":"Solving Life Academy","short_name":"SL Academy","description":"License exam prep by Solving Life LLC: Enrolled Agent (IRS SEE), Series 65, SIE, EDPNA, Customs Broker and a bookkeeping course. Works offline.","start_url":"./?study","id":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#132c48","theme_color":"#132c48","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},indent=1))
 _m=json.load(open("pwa/manifest.webmanifest"));_m.update({"name":"Solving Life Becoming Genius","short_name":"Becoming Genius","description":"Learning games for kids: math, English, science, code, geography and chess.","start_url":"./?kids","id":"./?kids","background_color":"#0b1033","icons":[{"src":"icon-kids-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-kids-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-kids-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],"theme_color":"#0b1033"});open("pwa/manifest-kids.webmanifest","w").write(json.dumps(_m,indent=1))
@@ -59,5 +71,5 @@ for _name,_parts in {"cit":[11],"drive":[12],"moto":[13],"cdl":[14]}.items():
     _kstub='/* kids games are not in this light page; the full app is ./?kids */\nconst KV={scr:""};function kidsClick(){return false}function renderKids(){location.href="./?kids"}\n'
     _full=s.replace("/*BANK*/",_kstub+"\n".join(open(f).read() for f in _keep)).replace("/*GENS*/",_gens)
     _j=_full.index('<div class="wrap"')
-    _lp=_head+_full[:_j].replace("<title>EA Exam Drill</title>","<title>Solving Life Academy</title>",1)+"</head><body>\n"+_full[_j:]+"\n</body></html>\n"
+    _lp=_head+_og(*_OG[_name])+_full[:_j].replace("<title>EA Exam Drill</title>","<title>Solving Life Academy</title>",1)+"</head><body>\n"+_full[_j:]+"\n</body></html>\n"
     open("pwa/"+_name+"-app.html","w").write(_lp)
