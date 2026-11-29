@@ -2314,6 +2314,14 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Motorcycle permit: new moto_more.js, 32 questions (countersteering, FINE-C, T-CLOCS, traction, passengers, alcohol, group riding). Bank now 130.
 - Citizenship: number answers now read "One hundred (100)" instead of "One hundred 100" (27 fixes).
 
+## Nov 29 2026 (afternoon): acting on 4 outside investigations
+- Social worker: the daily cross-post no longer sends TikTok inbox drafts (KV tt_auto off) — the drafts piled up and triggered "spam_risk_too_many_pending_share". Linas posts TikTok by hand. Turn back on with KV tt_auto=1.
+- Quiz Reels autopost cut from 2 a day to 1 a day (cron 7 16 * * *).
+- New ad ads/show tax-prep-2027-ad: tax prep ONLY (no ITIN, no study apps, no free-week, no superlatives), no music, "AI voices · animated" on screen, prices match solvinglifellc.com/pricing ($60 / $80 MFJ / $100 with kids).
+- Corrections to the investigation prompt: all 51 state permit pages DO have state-specific handbook questions (19-35 each, 1,194 total, free/state/*.txt), not 5. The SEO Worker READS sitemaps every 6 h to audit pages; it does not resubmit them to Google. IndexNow pings only changed pages, at most once per 3 days.
+- Live check: solvinglifellc.com says "PTIN holder" / "PTIN-holding Tax Preparer"; no EA claim found on home, about, pricing, faq, itin-services.
+
+- 2026-11-28 Social 2026-11-29b: Stop automatic TikTok drafts; log investigation actions
 - 2026-11-28 Version 28bq: Motorcycle bank to 130; civics number format
 - 2026-11-28 Version 28bp: MLO bank to 232, 2027 loan limits
 - 2026-11-28 Version 28bo: EA due dates fixed; Texas adjuster bank to 186
