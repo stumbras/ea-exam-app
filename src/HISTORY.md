@@ -2343,3 +2343,6 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Home page: new "Free practice tests and study tools" section (page was flagged thin at 248 words; now ~510).
 - Maryland and Massachusetts state pages titled "Learner's Permit Practice Test" (keyword gap from the SEO report).
 - SEO worker: noindex thank-you/admin/sign-in pages no longer reported as problems.
+
+## Version 28bv (2026-11-29)
+- New page solvinglifewith.com/podcast: both free podcasts (EA, Series 65) with Spotify, YouTube and RSS links, every episode title, PodcastSeries schema; in sitemap; linked from home nav and free-tools section.

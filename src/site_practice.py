@@ -153,6 +153,7 @@ o += HUB_CSS + f"""<script type="application/ld+json">{json.dumps({"@context":"h
      '<div class="cta"><h2>Study them all in one app</h2><p>Adaptive drills, mock exams, audio and free podcasts. Free for 1 hour, then $49 for every exam app for 12 months.</p><p><a class="btn btn-main" href="https://www.solvinglifellc.com/product-page/all-4-exam-study-apps-12-months-buy-one-get-all?utm_source=free_test_page&utm_medium=site&utm_campaign=practice">Get all apps: $49</a> <a class="btn btn-main" href="apps">See the study apps</a></p></div>\n' + FOOT
 open(f"{OUT}/free-practice-questions.html", "w").write(o)
 exec(open("ea_guide_page.py").read())
+exec(open("podcast_page.py").read())
 base = [SITE, SITE + "apps", SITE + "giveaway"]
 import os
 if os.path.exists("free/urls.txt"): base += [SITE + u.strip() for u in open("free/urls.txt") if u.strip()]

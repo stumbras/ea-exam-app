@@ -2344,6 +2344,11 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Maryland and Massachusetts state pages titled "Learner's Permit Practice Test" (keyword gap from the SEO report).
 - SEO worker: noindex thank-you/admin/sign-in pages no longer reported as problems.
 
+## Version 28bv (2026-11-29)
+- New page solvinglifewith.com/podcast: both free podcasts (EA, Series 65) with Spotify, YouTube and RSS links, every episode title, PodcastSeries schema; in sitemap; linked from home nav and free-tools section.
+
+- 2026-11-29 Version 28bv: Podcast page
+- 2026-11-29 Media: Free Series 65 Course episode 12
 - 2026-11-29 Version 28bu: Home free-tools section; learner's permit titles MD/MA
 - 2026-11-29 Media: Free Series 65 Course episode 11
 - 2026-11-29 Media: Free Series 65 Course episode 10
