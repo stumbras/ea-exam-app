@@ -2309,3 +2309,7 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 
 ## Version 28bp (Nov 29 2026)
 - SAFE MLO: new mlo_more2.js, 87 questions (23 federal law, 12 USC, 22 general, 18 origination, 12 ethics). Bank now 232 questions. Includes the 2027 conforming loan limit ($855,400 baseline, $1,283,100 high-cost) from FHFA's Nov 24, 2026 release.
+
+## Version 28bq (Nov 29 2026)
+- Motorcycle permit: new moto_more.js, 32 questions (countersteering, FINE-C, T-CLOCS, traction, passengers, alcohol, group riding). Bank now 130.
+- Citizenship: number answers now read "One hundred (100)" instead of "One hundred 100" (27 fixes).
