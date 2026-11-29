@@ -1,0 +1,11 @@
+const {chromium, devices} = require('playwright');
+(async () => { const b = await chromium.launch(); const ctx = await b.newContext({...devices['Desktop Chrome'], locale:'en-US'}); const p = await ctx.newPage();
+ let data = null;
+ p.on('response', async r => { if (/api\/post\/item_list/.test(r.url())) { try { data = await r.json(); } catch(_){} } });
+ await p.goto('https://www.tiktok.com/@solvinglifellc', {waitUntil:'domcontentloaded', timeout:45000}); await p.waitForTimeout(9000);
+ const stats = await p.evaluate(() => { const s = document.querySelector('#__UNIVERSAL_DATA_FOR_REHYDRATION__'); if (!s) return null; try { const j = JSON.parse(s.textContent); const u = j.__DEFAULT_SCOPE__['webapp.user-detail']; return {user: u.userInfo.user.uniqueId, stats: u.userInfo.stats || u.userInfo.statsV2, privateAccount: u.userInfo.user.privateAccount, statusCode: u.statusCode}; } catch(e) { return 'parse ' + e } });
+ console.log('profile', JSON.stringify(stats));
+ const cards = await p.$$eval('[data-e2e="user-post-item"]', els => els.map(e => ({href: (e.querySelector('a')||{}).href, views: (e.querySelector('[data-e2e="video-views"]')||{}).textContent}))).catch(()=>[]);
+ console.log('visible posts', cards.length); for (const c of cards.slice(0, 40)) console.log(' ', c.views, c.href);
+ if (data && data.itemList) for (const it of data.itemList) console.log('api', it.id, new Date(it.createTime*1000).toISOString().slice(0,10), 'plays=' + it.stats.playCount, 'likes=' + it.stats.diggCount, (it.desc||'').slice(0,50));
+ await p.screenshot({path:'tmp/tt_profile.png'}); await b.close() })();

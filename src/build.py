@@ -43,3 +43,21 @@ _c=json.load(open("pwa/manifest.webmanifest"));_c.update({"name":"Foundation Cou
 open("pwa/sw.js","w").write(open("sw.src.js").read())
 open("pwa/.nojekyll","w").write("")
 open("pwa/version.json","w").write(json.dumps({"v":VER}))
+# ---- light single-app pages (Phase 2 step 4, Nov 29 2026) ----
+# pwa/cit-app.html, drive-app.html, moto-app.html, cdl-app.html (served as /cit-app etc.; the host drops .html): the same engine as pwa/index.html, minus question data that belongs
+# to other apps (split_parts.json, made by tools/split_scan.js) and minus the kids games (kids*.js).
+# The short links /citizenship/ /driving/ /motorcycle/ /cdl/ open these pages, so a first visit downloads far less.
+# A bank file missing from split_parts.json is always kept. Installed apps (manifest start_url ./?x) still use index.html.
+try:
+    _sp=json.load(open("split_parts.json"))
+except Exception:
+    _sp={}
+_gens=open("gens.js").read()+"\n"+open("gens_p1b.js").read()+"\n"+open("gens_p23.js").read()+"\n"+open("x_gens.js").read()+"\n"+open("bk_gens.js").read()+"\n"+open("gens_exam.js").read()+"\n"+open("calc_mc.js").read()
+for _name,_parts in {"cit":[11],"drive":[12],"moto":[13],"cdl":[14]}.items():
+    _keep=[f for f in files if not (f in _sp and not set(_sp[f])&set(_parts)) and not f.startswith("kids")]
+    # the kids games are left out; the rest of the engine only needs these three names from them (KLOCK and kProgScore are checked with typeof)
+    _kstub='/* kids games are not in this light page; the full app is ./?kids */\nconst KV={scr:""};function kidsClick(){return false}function renderKids(){location.href="./?kids"}\n'
+    _full=s.replace("/*BANK*/",_kstub+"\n".join(open(f).read() for f in _keep)).replace("/*GENS*/",_gens)
+    _j=_full.index('<div class="wrap"')
+    _lp=_head+_full[:_j].replace("<title>EA Exam Drill</title>","<title>Solving Life Academy</title>",1)+"</head><body>\n"+_full[_j:]+"\n</body></html>\n"
+    open("pwa/"+_name+"-app.html","w").write(_lp)
