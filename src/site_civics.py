@@ -59,7 +59,7 @@ page = f"""<!doctype html>
 #card h2{{font-size:22px;margin:6px 0 10px}}#card .es{{color:#44546A;font-size:16px}}#card ul{{margin:8px 0 8px 20px}}.prog{{color:#44546A;font-size:14px}}
 .page ol li{{margin:10px 0}}
 {PROMO_CSS}
-.herocta{{margin:10px 0 18px}}.herocta button.main{{width:100%;font-size:19px;padding:16px 18px;border-radius:14px}}.herocta a{{display:block;text-align:center;margin-top:10px;font-weight:600}}
+.herocta{{margin:10px 0 18px}}.herocta button.main{{width:100%;font-size:19px;padding:16px 18px;border-radius:14px;background:#0E7C66;color:#fff;border:1px solid #0E7C66;font-weight:700;font-family:inherit;cursor:pointer;min-height:56px}}.herocta button.main:hover{{background:#0B6654}}.herocta a{{display:block;text-align:center;margin-top:10px;font-weight:600}}
 </style>
 <script type="application/ld+json">{LD}</script>
 </head>
