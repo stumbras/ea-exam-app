@@ -124,7 +124,7 @@ for s in STATES:
         assert all(len(r) == 6 for r in rows), sf
         ST = norm(rows)
         hm = next((r for r in rows if r["q"].lower().startswith("how many questions")), None)
-        nq = (hm["e"] if hm else f"{s} sets its own number of questions and passing score. Look for them in the {src}; most states require 70 to 88 percent.")
+        nq = (hm["e"] if hm else f"{s} sets its own number of questions and passing score, and its licensing agency does not always publish the count. Most states use 20 to 50 multiple-choice questions and require 70 to 80 percent. The {src} and the agency's permit page have the current rules for {s}.")
         fq = [(f"How many questions are on the {s} permit test?", nq),
               (f"Is this the same as the {s} learner's permit test?", f"Yes. The written knowledge test for {'an' if s[0] in 'AEIOU' else 'a'} {s} learner's permit (also called an instruction permit) covers the rules in the {s} handbook plus the road signs and rules used in every state. That is what this practice test covers."),
               (f"How should I study for the {s} permit test?", f"Use the {src} as your study guide. " + STUDY)]
