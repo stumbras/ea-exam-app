@@ -1822,6 +1822,7 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - **Reviews (Nov 29):** Google listing has 0 reviews; Nextdoor 0. Google shows the Facebook page with "Quitman Ct, Arvada" (street visible), flagged to Linas.
 - **Nov 29 posts:** Facebook Page post 1389976747538284_122110048527552757 and X post 2126831965173072216: now booking for the 2027 tax season, returns from $60 with state, ITIN, apps (FB link utm_campaign=tax2027). Linas kept the public Facebook address and the $49 bundle price ('if it is helpful who cares').
 
+- 2026-11-28 Version 28ba: Tax season 2027 vertical video
 - 2026-11-28 Version 28az: Tax season 2027 social images
 - 2026-11-28 Version 28ay: Free printable PDF of the 128 civics questions with Spanish (tools/cit_pdf.py), linked from the citizenship page
 - 2026-11-28 Version 28ax: SEO: FAQ and breadcrumb structured data on 52 permit pages (state test length from handbooks), learner's permit wording, study guide; citizenship English test section; meta descriptions for apps and giveaway; giveaway linked from home
