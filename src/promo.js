@@ -12,7 +12,7 @@ const CDLC=c=>card("linear-gradient(135deg,#1d4e89,#0f2f57)","🚛","Going for a
 const ALL=c=>card("linear-gradient(135deg,#5b3fb0,#2a1f66)","🎓","Study for a career license","Enrolled Agent, Series 65, SIE, MLO, Texas Adjuster, Customs Broker, EDPNA and CDL. All apps for 12 months: $49.","See all apps",BUNDLE,c);
 function set(p){return p==11?[TAX,ALL]:p==12||p==13?[CDLC,TAX,ALL]:[]}
 
-const SOC=[["YouTube","https://www.youtube.com/@solvinglifellc","#ff0000"],["TikTok","https://www.tiktok.com/@solvinglifellc","#111"],["Instagram","https://www.instagram.com/solvinglifellc/","#c13584"],["Facebook","https://www.facebook.com/solvinglifellc","#1877f2"],["X","https://x.com/solvinglifellc","#111"]];
+const SOC=[["YouTube","https://www.youtube.com/@solvinglifellc","#ff0000"],["TikTok","https://www.tiktok.com/@solvinglifellc","#111"],["Instagram","https://www.instagram.com/solvinglifellc/","#c13584"],["Facebook","https://www.facebook.com/profile.php?id=61596582715644","#1877f2"],["X","https://x.com/solvinglifellc","#111"]];
 const pill=(t,u,bg)=>`<a href="${u}" target="_blank" rel="noopener" data-soc="${t}" style="display:inline-flex;align-items:center;min-height:36px;padding:6px 13px;border-radius:999px;background:${bg};color:#fff;font-weight:800;font-size:.85rem;text-decoration:none">${t}</a>`;
 function shareApp(b){const d={title:"Free practice test",text:"Free practice test that helped me study:",url:location.origin+location.pathname+"?"+(PARTS[part].x||"")};
   if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(()=>{b.textContent="Link copied ✓"}).catch(()=>{})}
