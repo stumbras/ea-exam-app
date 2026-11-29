@@ -119,6 +119,9 @@ page("motorcycle-permit-practice-test", "Free Motorcycle Permit Practice Test 20
 import os
 # Official test length / passing score, only where the state's own site states it. Checked Nov 30, 2026.
 TESTFACT = {
+ "Virginia": "The Virginia knowledge exam has two parts. Part one is 10 road sign questions and you must answer all 10 correctly. Part two is 30 general knowledge questions and you must answer 24 correctly (80 percent). Source: Virginia DMV, dmv.virginia.gov, The Knowledge Exam (checked November 2026).",
+ "Arizona": "The Arizona written permit test has 30 multiple-choice questions and you need 80 percent or higher to pass. Source: Arizona MVD, azdot.gov, Permit Test (at Home or in an Office) (checked November 2026).",
+ "Oregon": "The Oregon Class C knowledge test has 35 multiple-choice questions and you must answer 28 correctly to pass (80 percent). Source: Oregon Driver Manual 2026-2027, oregon.gov/odot/dmv (checked November 2026).",
  "Washington": "The Washington knowledge test has 40 questions and you must get 32 correct to pass (80 percent). Source: Washington State Department of Licensing, dol.wa.gov, 'Do I need to take a test?' (checked November 2026).",
  "California": "California requires a passing score of 80 percent on the multiple-choice knowledge test, which is based on the California Driver's Handbook. The DMV's permit page does not list the number of questions. Source: California DMV, dmv.ca.gov, Instruction and Learner's Permits (checked November 2026).",
 }
