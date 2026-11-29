@@ -2375,7 +2375,15 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Nov 29 23:40: Search Console spot check: /series-65-practice-questions and /new-york-permit-practice-test are 'URL is on Google' (indexed). Page indexing report still 'Processing data' (property added Nov 28).
 - 28cf verified live: /cit-app has og:title 'U.S. Citizenship Test Practice App' and og:image og/cit.png.
 - Nov 30 00:30 Manila: first organic engaged visitor recorded: US Android phone from the Google app (ref com.google.android.googlequicksearchbox) on /citizenship-test, engaged + demo_start 'cit:all'. Funnel 1 day: 18 landing (1 engaged, 1 demo_start), 8 app (1 engaged), 0 sign-ups, 0 paid.
+- Version 28cg: citizenship page 'Study all 128' mode now shows the existing app link ('Keep practicing in the free app: it repeats what you miss', utm_medium=all128, data-ev app_open) under each question from question 11 on; before, the only app link was on the score screen after all 128. Reason: the first organic engaged visitor (Nov 30 00:30) started 'all'. Test tmp/t_all128.js. Backup tmp/site_civics.before-allnudge.py.
+- 28cg verified live 01:37 Manila (version.json 28cg; live test: all128 link from question 11, 0 errors).
+- Nov 30 02:15: prepared tmp/send_email_a.js (Email A win-back sender for the 6 external sign-ups; DRY=true by default; NOT run, waits for owner OK). Note: saved app data does not say which app each person used, so the text links to study.solvinglifewith.com instead of naming the app. Sender KV mailfrom = 'Solving Life LLC <login@solvinglifewith.com>'.
+- Nov 30 02:20: Email A dry run (nothing sent): 6 recipients, 3 with a first name (others get 'Hi there'), 0 on a STOP list, from 'Solving Life LLC <login@solvinglifewith.com>'.
+- Nov 30 03:45 Manila (Sun 12:45 Colorado): no hits at all since 00:32 Manila. Checked tracking with a real browser (owner's Chrome on the Acer, navigator.webdriver=false, utm_source=qacheck): hit + engaged both reached D1 (then deleted). So the silence is real, during US daytime. Correction: my 01:37-03:11 updates called it 'night in the US'; it was Sunday morning/midday there.
+- Nov 30 04:45 Manila: YouTube channel (API, read-only): 86 videos, 70 views total, 2 subscribers. Videos are not a traffic source yet. Still 0 site hits since 00:32 Manila.
+- Nov 30 05:48 Manila: real-browser check of the study app beacon (/cit-app?cit&utm_source=qacheck in the owner's Chrome, webdriver=false, slBot=false): hit reached D1 (deleted). Both site and app tracking confirmed working; 0 real hits since 00:32 Manila.
 
+- 2026-11-29 Version 28ch: 7 days free: everyone who signs in by Dec 31 gets every app free for 7 days (server rule + wording)
 - 2026-11-29 Version 28cg: Citizenship page: app link inside 'Study all 128' from question 11 on (was only at the end of 128)
 - 2026-11-29 Version 28cf: Study app pages: link-preview tags (og title, description, image) for the full app and the citizenship, permit, motorcycle and CDL light pages
 - 2026-11-29 Version 28ce: Share image for solvinglifellc.com (og/llc.png) hosted on solvinglifewith.com

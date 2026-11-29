@@ -69,13 +69,13 @@ def _sample_html(qs):
 _JS = """<script>(function(){var n=0;document.querySelectorAll('.sq').forEach(function(b){b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||b.classList.contains('done'))return;b.classList.add('done');
 b.querySelectorAll('button').forEach(function(x){if(x.dataset.ok==='1')x.className='ok'});if(t.dataset.ok!=='1')t.className='no';
 n++;try{if(window.slEv){if(n===1)slEv('demo_start',location.pathname.split('/').pop());if(n===document.querySelectorAll('.sq').length)slEv('demo_done',location.pathname.split('/').pop())}}catch(_){}})});
-var fw=document.getElementById('fw');if(Date.now()>=%d){if(fw)fw.innerHTML='Try it free: sign in with Google or an email code and study free for one hour. No card.';var q0=document.getElementById('fq0');if(q0&&q0.dataset.after)q0.textContent=q0.dataset.after}})()</script>""" % _PROMO_END
+var fw=document.getElementById('fw');if(Date.now()>=%d){if(fw)fw.innerHTML=Date.now()<1798786799000?'<b>7 days free:</b> sign in with Google or an email code by December 31 and every Solving Life study app is free for 7 days. No card.':'Try it free: sign in with Google or an email code and study free for one hour. No card.';var q0=document.getElementById('fq0');if(q0&&q0.dataset.after)q0.textContent=q0.dataset.after}})()</script>""" % _PROMO_END
 for _p in _P:
     _u = f"utm_source=lp_{_p['key']}&amp;utm_medium=landing&amp;utm_campaign={_p['key']}"
     _start = _p["start"] + ("&amp;" if "?" in _p["start"] else "?") + _u
     _buy = _p["buy"] + "?" + _u
-    _free_after = "Yes, to try: sign in with Google or an email code and study free for one hour, no card. After that it is " + _p["price"] + "."
-    _free_now = "Every Solving Life study app is free through Sunday, December 6, 2026: sign in with Google or an email code, no card. After that you can study free for one hour, then " + _p["price"] + "."
+    _free_after = "Yes, to try: sign in with Google or an email code by December 31, 2026 and every app is free for 7 days, no card. After that it is " + _p["price"] + "."  # UPDATE after Dec 31, 2026: back to the one-hour wording
+    _free_now = "Every Solving Life study app is free through Sunday, December 6, 2026: sign in with Google or an email code, no card. If you first sign in by December 31, 2026 you get every app free for 7 days. After that it is " + _p["price"] + "."
     _faq = [("Is it free?", _free_now if _time.time() * 1000 < _PROMO_END else _free_after),
             ("Does it work on my phone?", "Yes. It runs in the browser on iPhone, Android and computers. You can add it to your home screen, and it works offline after the first visit."),
             ("Will it guarantee I pass?", "No study app can promise that. It helps you practice and find what you still miss. The app is not affiliated with or endorsed by the IRS, NASAA, FINRA or any state."),
@@ -102,7 +102,7 @@ for _p in _P:
 <header class="top"><div class="wrap"><a class="brand" href="./">Solving Life LLC</a><nav class="main" aria-label="Main"><a href="./">Home</a><a href="apps">Study apps</a><a href="free-practice-questions">Free practice questions</a></nav></div></header>
 <main class="page">
 <section class="hero"><h1>{_h.escape(_p["h1"])}</h1><p>{_h.escape(_p["lead"])}</p>
-<p class="fw" id="fw"><b>Free week:</b> every Solving Life study app is free through Sunday, December 6. Sign in with Google or an email code. No card.</p>
+<p class="fw" id="fw"><b>Free week:</b> every Solving Life study app is free through Sunday, December 6, and new sign-ups through December 31 get 7 days free. Sign in with Google or an email code. No card.</p>
 <a class="cta" href="{_start}">Start studying free &rarr;</a><a class="buy" href="{_buy}">Or get 12 months now: {_h.escape(_p["price"])}</a></section>
 <h2>Try 3 questions from the app</h2>
 {_sample_html(_S[_p["key"]])}
