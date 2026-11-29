@@ -116,7 +116,8 @@ function start(m){{try{{window.slEv&&slEv("demo_start","cit:"+m)}}catch(_){{}}le
 function ans(d){{if(d.n===62){{const s=$("st").value;if(s==="District of Columbia")return["D.C. is not a state and does not have a capital."];if(CAP[s])return[CAP[s]]}}return d.a}}
 function show(){{const d=S.qs[S.i],es=$("lang").value==="es";
   $("card").innerHTML='<p class="prog">Question '+(S.i+1)+' of '+S.qs.length+(S.need?' · correct so far: '+S.ok:'')+'</p><h2>'+esc(d.q)+'</h2>'+(es?'<p class="es">'+esc(d.eq)+'</p>':'')+
-  '<div class="row2"><button onclick="say()">🔊 Hear the question</button><button class="main" onclick="reveal()">Show answer</button></div><div id="a"></div>'}}
+  '<div class="row2"><button onclick="say()">🔊 Hear the question</button><button class="main" onclick="reveal()">Show answer</button></div><div id="a"></div>'+
+  (S.m==="all"&&S.i>=10?'<p style="margin:14px 0 0;text-align:center"><a data-ev="app_open" href="https://study.solvinglifewith.com/cit-app?cit&amp;utm_source=free_test_page&amp;utm_medium=all128&amp;utm_campaign=cit">Keep practicing in the free app: it repeats what you miss →</a></p>':'')}}
 function say(){{try{{const u=new SpeechSynthesisUtterance(S.qs[S.i].q);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}}catch(e){{}}}}
 function reveal(){{const d=S.qs[S.i],es=$("lang").value==="es",a=ans(d);
   $("a").innerHTML='<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(d.t?'<p class="prog">'+esc(d.t)+'</p>':'')+(es?'<ul class="es">'+d.ea.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
