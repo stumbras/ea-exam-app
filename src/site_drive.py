@@ -22,12 +22,12 @@ CSS = """.cta{background:#0F1B2D;color:#fff;border-radius:14px;padding:22px;marg
 JS = """const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let S,M=[];try{M=JSON.parse(localStorage.getItem("drv-miss")||"[]")}catch(e){}function svM(){try{localStorage.setItem("drv-miss",JSON.stringify(M.slice(-60)))}catch(e){}}
-function start(){const mm=shuf(B.filter(d=>M.includes(d.q))).slice(0,8),st=shuf(B.slice(0,NS)).slice(0,Math.min(NS,15)),rest=shuf(B.slice(NS)),all=[];mm.concat(st,rest).forEach(d=>{if(!all.includes(d))all.push(d)});S={qs:shuf(all.slice(0,N)),i:0,ok:0,bad:[]};show()}
+function start(){try{window.slEv&&slEv("demo_start",(location.pathname.split("/").pop()||"drive").slice(0,40))}catch(_){}const mm=shuf(B.filter(d=>M.includes(d.q))).slice(0,8),st=shuf(B.slice(0,NS)).slice(0,Math.min(NS,15)),rest=shuf(B.slice(NS)),all=[];mm.concat(st,rest).forEach(d=>{if(!all.includes(d))all.push(d)});S={qs:shuf(all.slice(0,N)),i:0,ok:0,bad:[]};show()}
 function show(){const d=S.qs[S.i];S.o=shuf([d.c].concat(d.w));S.done=0;
  $("quiz").innerHTML='<p class="prog">Question '+(S.i+1)+' of '+S.qs.length+' · correct: '+S.ok+'</p><h2>'+esc(d.q)+'</h2>'+S.o.map((t,k)=>'<button onclick="pick('+k+')">'+esc(t)+'</button>').join('')+'<div id="fb"></div>'}
 function pick(k){if(S.done)return;S.done=1;const d=S.qs[S.i],bs=$("quiz").querySelectorAll("button"),r=S.o.indexOf(d.c);bs[r].className="ok";if(k===r){S.ok++;M=M.filter(x=>x!==d.q)}else{bs[k].className="no";S.bad.push(d);if(!M.includes(d.q))M.push(d.q)}svM();
  $("fb").innerHTML='<p>'+esc(d.e)+'</p><button class="go" onclick="next()">'+(S.i+1<S.qs.length?'Next question':'See my score')+'</button>'}
-function next(){S.i++;if(S.i<S.qs.length)return show();const p=Math.round(100*S.ok/S.qs.length);
+function next(){S.i++;if(S.i<S.qs.length)return show();const p=Math.round(100*S.ok/S.qs.length);try{window.slEv&&slEv("demo_done",(location.pathname.split("/").pop()||"drive").slice(0,30)+":"+p)}catch(_){}
  $("quiz").innerHTML='<h2>Your score: '+S.ok+' of '+S.qs.length+' ('+p+'%)</h2><p>'+(p>=80?'Good. Most states require between 70% and 88% to pass.':'Keep practicing. Most states require between 70% and 88% to pass.')+'</p>'+
  (S.bad.length?'<p><b>Review:</b></p><ul>'+S.bad.map(d=>'<li>'+esc(d.q)+' <i>'+esc(d.c)+'</i></li>').join('')+'</ul>':'')+'<button class="go" onclick="start()">Try a new test</button>'+((a=>a?'<a href="'+a.href+(a.href.includes('?')?'&':'?')+'utm_source=free_test_page&utm_medium=score" style="display:block;text-align:center;text-decoration:none;margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#158A7E;color:#fff;font-weight:800">Keep practicing in the free app: it repeats what you miss →</a>':'')(document.querySelector('a[href*="study.solvinglifewith.com"]')))}"""
 CTA = ('<div class="cta"><h2>Going for a CDL?</h2><p>CDL Permit Prep covers General Knowledge, Air Brakes, Combination Vehicles and every endorsement, for all 50 states. $10 for 12 months.</p>'
@@ -50,8 +50,8 @@ def static(qs):
         o += (f'<div class="pq"><p><b>{i}.</b> {E(d["q"])}</p><ol type="A">' + "".join(f"<li>{E(t)}</li>" for t in opts) +
               f'</ol><details><summary>Show answer</summary><p><b>{L}. {E(d["c"])}</b></p><p>{E(d["e"])}</p></details></div>\n')
     return o
-APPBTN_D = '<a href="https://study.solvinglifewith.com/?drive" style="display:block;text-decoration:none;margin:18px 0;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#102A49,#158A7E);color:#fff;font-weight:800;font-size:19px;line-height:1.25;box-shadow:0 8px 22px rgba(16,42,73,.2)">Open the full free app →<span style="display:block;font-weight:500;font-size:15px;margin-top:4px;color:#DCEBF5">Signs, rules and state questions with adaptive drills and mock tests. Free.</span></a>\n'
-APPBTN_M = '<a href="https://study.solvinglifewith.com/?moto" style="display:block;text-decoration:none;margin:18px 0;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#102A49,#158A7E);color:#fff;font-weight:800;font-size:19px;line-height:1.25;box-shadow:0 8px 22px rgba(16,42,73,.2)">Open the full free app →<span style="display:block;font-weight:500;font-size:15px;margin-top:4px;color:#DCEBF5">Adaptive drills and mock tests for the motorcycle permit test. Free.</span></a>\n'
+APPBTN_D = '<a href="https://study.solvinglifewith.com/drive-app?drive" data-ev="app_open" style="display:block;text-decoration:none;margin:18px 0;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#102A49,#158A7E);color:#fff;font-weight:800;font-size:19px;line-height:1.25;box-shadow:0 8px 22px rgba(16,42,73,.2)">Open the full free app →<span style="display:block;font-weight:500;font-size:15px;margin-top:4px;color:#DCEBF5">Signs, rules and state questions with adaptive drills and mock tests. Free.</span></a>\n'
+APPBTN_M = '<a href="https://study.solvinglifewith.com/moto-app?moto" data-ev="app_open" style="display:block;text-decoration:none;margin:18px 0;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#102A49,#158A7E);color:#fff;font-weight:800;font-size:19px;line-height:1.25;box-shadow:0 8px 22px rgba(16,42,73,.2)">Open the full free app →<span style="display:block;font-weight:500;font-size:15px;margin-top:4px;color:#DCEBF5">Adaptive drills and mock tests for the motorcycle permit test. Free.</span></a>\n'
 def faq_html(faqs):
     if not faqs: return ""
     return "<h2>Common questions</h2>" + "".join(f'<div class="pq"><h3 style="font-size:18px;margin:4px 0 8px">{E(q)}</h3><p>{E(a)}</p></div>' for q, a in faqs)
@@ -82,9 +82,10 @@ def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0, faqs=None, 
 <header class="top"><div class="wrap"><a class="brand" href="./">Solving Life LLC</a><nav class="main" aria-label="Main"><a href="drivers-license-practice-test">Driver's test</a><a href="motorcycle-permit-practice-test">Motorcycle test</a><a href="citizenship-test">Citizenship test</a></nav></div></header>
 <main class="page">
 <h1>{E(h1)}</h1>
-{TOPBAR}
+<div class="tool"><div id="quiz"><button class="go" onclick="start()">Start a free {n}-question practice test &rarr;</button><p class="prog">No sign-in. Answers and explanations after every question.</p></div></div>
 {intro}
-{APPBTN_M if fn.startswith("motorcycle") else (APPBTN_D.replace("?drive","?drive&amp;st="+st.replace(" ","+")) if st else APPBTN_D)}<div class="tool"><div id="quiz"><button class="go" onclick="start()">Start a {n}-question practice test</button></div></div>
+{APPBTN_M if fn.startswith("motorcycle") else (APPBTN_D.replace("drive-app?drive","drive-app?drive&amp;st="+st.replace(" ","+")) if st else APPBTN_D)}
+{TOPBAR}
 {extra}
 {SIGNS_GAL if not fn.startswith("motorcycle") else ""}
 {faq_html(faqs)}

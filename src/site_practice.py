@@ -154,6 +154,7 @@ o += HUB_CSS + f"""<script type="application/ld+json">{json.dumps({"@context":"h
 open(f"{OUT}/free-practice-questions.html", "w").write(o)
 exec(open("ea_guide_page.py").read())
 exec(open("podcast_page.py").read())
+exec(open("product_pages.py").read())
 base = [SITE, SITE + "apps", SITE + "giveaway"]
 import os
 if os.path.exists("free/urls.txt"): base += [SITE + u.strip() for u in open("free/urls.txt") if u.strip()]

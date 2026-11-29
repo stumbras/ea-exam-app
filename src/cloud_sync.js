@@ -38,6 +38,7 @@ async function csOnCred(resp){csMsg="Checking your Google account…";csModal();
     await csDone(j)}
   catch(_){csMsg="No connection. Please try again when you're online.";csModal()}}
 async function csDone(j){
+    try{window.slEv&&slEv("signin",(typeof acApp==="function"&&acApp())||(typeof SLAPP==="function"&&SLAPP())||"app")}catch(_){}
     cs={token:j.token,email:j.email,name:j.name,last:0,acc:j.access?{access:j.access,usedMs:j.usedMs,limitMs:j.limitMs,at:Date.now()}:null};csSave();csChip();setTimeout(acDraw,50);
     try{refClaimNow()}catch(_){}
     if(csDecide(j.saved)==="pull"){csMsg="Found your saved progress. Loading it…";csModal();return setTimeout(()=>csApply(j.saved.data),600)}
@@ -95,7 +96,7 @@ async function acTick(){if(!cs||!cs.acc||cs.acc.access!=="trial"||acState()==="f
 function acBadge(show){let b=document.getElementById("acbadge");if(!show){if(b)b.remove();return}
   if(!b){b=document.createElement("button");b.id="acbadge";b.style.cssText="position:fixed;right:10px;bottom:10px;z-index:60;border:0;border-radius:999px;padding:8px 13px;font:700 13px system-ui;background:#ffd666;color:#3a2a00;box-shadow:0 4px 14px rgba(0,0,0,.25)";b.onclick=()=>window.open(acBuy(),"_blank");document.body.appendChild(b)}
   b.textContent="Free preview · "+acLeft()+" left · Get full access"}
-function acWall(kind){let w=document.getElementById("acwall");if(!kind){if(w)w.remove();return}
+function acWall(kind){let w=document.getElementById("acwall");if(!kind){if(w)w.remove();return}try{if(window.slEv&&!sessionStorage["slPw"+kind]){sessionStorage["slPw"+kind]=1;slEv("paywall_view",kind+":"+((typeof acApp==="function"&&acApp())||"app"))}}catch(_){}
   const one=AC_BUY_APP[acApp()],wk=kind+(one?":"+acApp():"");if(w&&w.dataset.k===wk)return;if(!w){w=document.createElement("div");w.id="acwall";document.body.appendChild(w)}w.dataset.k=wk;
   w.style.cssText="position:fixed;inset:0;z-index:9000;background:linear-gradient(160deg,#0f2e47,#1a6b55);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto";
   const kidsLink=`<p style="margin:16px 0 0;font-size:14px;opacity:.85">The kids app is always free: <a style="color:#ffd666" href="./?kids">Becoming Genius</a></p>`;

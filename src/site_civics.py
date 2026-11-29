@@ -59,6 +59,7 @@ page = f"""<!doctype html>
 #card h2{{font-size:22px;margin:6px 0 10px}}#card .es{{color:#44546A;font-size:16px}}#card ul{{margin:8px 0 8px 20px}}.prog{{color:#44546A;font-size:14px}}
 .page ol li{{margin:10px 0}}
 {PROMO_CSS}
+.herocta{{margin:10px 0 18px}}.herocta button.main{{width:100%;font-size:19px;padding:16px 18px;border-radius:14px}}.herocta a{{display:block;text-align:center;margin-top:10px;font-weight:600}}
 </style>
 <script type="application/ld+json">{LD}</script>
 </head>
@@ -66,14 +67,14 @@ page = f"""<!doctype html>
 <header class="top"><div class="wrap"><a class="brand" href="./">Solving Life LLC</a><nav class="main" aria-label="Main"><a href="./">Home</a><a href="drivers-license-practice-test">Driver's test</a><a href="free-practice-questions">License exams</a></nav></div></header>
 <main class="page">
 <h1>Free U.S. citizenship test practice</h1>
-{TOPBAR}
+<div class="herocta"><button class="main" onclick="slStartDemo('test')">Start the free practice test (20 questions) &rarr;</button><a href="https://study.solvinglifewith.com/cit-app?cit&amp;utm_source=lp_cit&amp;utm_medium=hero&amp;utm_campaign=cit" data-ev="app_open">Or open the free app: flashcards and mock tests</a></div>
 <p>All 128 official civics questions and answers for the <b>2025 version</b> of the naturalization test, from USCIS. Free, no sign-in.</p>
 <ul>
 <li><b>Filed Form N-400 on or after October 20, 2025:</b> you take this 2025 version. The officer asks up to 20 questions out loud. You need 12 correct.</li>
 <li><b>Filed before October 20, 2025:</b> you take the older 2008 version (100 questions). Study that list at uscis.gov/citizenship.</li>
 <li><b>Age 65 or older with 20 years as a permanent resident:</b> you study only the 20 questions marked with a star (*). You are asked 10 and need 6, and you may take the test in your own language.</li>
 </ul>
-<a href="https://study.solvinglifewith.com/?cit" style="display:block;text-decoration:none;margin:18px 0;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#102A49,#158A7E);color:#fff;font-weight:800;font-size:19px;line-height:1.25;box-shadow:0 8px 22px rgba(16,42,73,.2)">Open the full free app →<span style="display:block;font-weight:500;font-size:15px;margin-top:4px;color:#DCEBF5">Flashcards, adaptive drills that repeat what you miss, and mock tests. Free.</span></a>
+<a href="https://study.solvinglifewith.com/cit-app?cit&amp;utm_source=lp_cit&amp;utm_medium=mid&amp;utm_campaign=cit" data-ev="app_open" style="display:block;text-decoration:none;margin:18px 0;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#102A49,#158A7E);color:#fff;font-weight:800;font-size:19px;line-height:1.25;box-shadow:0 8px 22px rgba(16,42,73,.2)">Open the full free app →<span style="display:block;font-weight:500;font-size:15px;margin-top:4px;color:#DCEBF5">Flashcards, adaptive drills that repeat what you miss, and mock tests. Free.</span></a>
 <div class="tool">
 <div class="row2">
 <select id="st" aria-label="Your state"><option value="">Your state (for the capital question)</option>{"".join(f"<option>{E(s)}</option>" for s in CAP)}<option>District of Columbia</option></select>
@@ -82,6 +83,7 @@ page = f"""<!doctype html>
 <div class="row2"><button class="main" onclick="start('test')">Practice test (20 questions)</button><button onclick="start('65')">65/20 test (10 questions)</button><button onclick="start('all')">Study all 128</button><button onclick="start('miss')" id="bmiss">Review my missed</button></div>
 <div id="card" aria-live="polite"><p class="prog">The real test is spoken. Tap a button, say your answer out loud, then check it.</p></div>
 </div>
+{TOPBAR}
 <p class="prog">Names of officials checked {CHECKED}. They change after elections and appointments, so confirm at uscis.gov/citizenship/testupdates before your interview. You must give the name of the official serving on your interview day.</p>
 <h2>The English test: reading, writing and speaking</h2>
 <p>The interview also tests your English in three parts. The 2025 civics test change did not change this part.</p>
@@ -107,7 +109,8 @@ let S=null;const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<
 function ls(k,v){{try{{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}}catch(e){{return null}}}}
 let MISS=ls("civ-miss")||[];
 function shuf(a){{a=a.slice();for(let i=a.length-1;i>0;i--){{const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}return a}}
-function start(m){{let pool=D;if(m==="65")pool=D.filter(d=>d.s);if(m==="miss")pool=D.filter(d=>MISS.includes(d.n));
+function slStartDemo(m){{$("card").scrollIntoView({{behavior:"smooth",block:"start"}});start(m)}}
+function start(m){{try{{window.slEv&&slEv("demo_start","cit:"+m)}}catch(_){{}}let pool=D;if(m==="65")pool=D.filter(d=>d.s);if(m==="miss")pool=D.filter(d=>MISS.includes(d.n));
   if(m==="miss"&&!pool.length){{$("card").innerHTML='<p>No missed questions yet. Take a practice test first.</p>';return}}
   const n=m==="test"?20:m==="65"?10:pool.length;S={{m,qs:(m==="all"?pool:shuf(pool)).slice(0,n),i:0,ok:0,bad:[],need:m==="test"?12:m==="65"?6:0}};show()}}
 function ans(d){{if(d.n===62){{const s=$("st").value;if(s==="District of Columbia")return["D.C. is not a state and does not have a capital."];if(CAP[s])return[CAP[s]]}}return d.a}}
@@ -120,10 +123,10 @@ function reveal(){{const d=S.qs[S.i],es=$("lang").value==="es",a=ans(d);
   '<div class="row2"><button class="main" onclick="mark(1)">I got it right</button><button class="bad" onclick="mark(0)">I got it wrong</button></div>'}}
 function mark(ok){{const d=S.qs[S.i];if(ok){{S.ok++;MISS=MISS.filter(n=>n!==d.n)}}else{{S.bad.push(d);if(!MISS.includes(d.n))MISS.push(d.n)}}ls("civ-miss",MISS);S.i++;
   if(S.i<S.qs.length)return show();
-  const pass=S.need?S.ok>=S.need:null;
+  const pass=S.need?S.ok>=S.need:null;try{{window.slEv&&slEv("demo_done","cit:"+S.m+":"+S.ok+"/"+S.qs.length)}}catch(_){{}}
   $("card").innerHTML='<h2>'+(pass===null?'Done':pass?'You passed':'Not yet')+': '+S.ok+' of '+S.qs.length+' correct</h2>'+(S.need?'<p>You need '+S.need+' to pass.</p>':'')+
   (S.bad.length?'<p><b>Study these:</b></p><ul>'+S.bad.map(d=>'<li>'+esc(d.q)+'<br><i>'+esc(ans(d).slice(0,3).join(' · '))+'</i></li>').join('')+'</ul>':'<p>No misses. Well done.</p>')+
-  '<div class="row2"><button class="main" onclick="start(\\''+S.m+'\\')">Try again</button></div>'+'<a class="appgo" href="https://study.solvinglifewith.com/?cit&utm_source=free_test_page&utm_medium=score&utm_campaign=cit" style="display:block;text-align:center;text-decoration:none;margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#158A7E;color:#fff;font-weight:800">Keep practicing in the free app: it repeats what you miss →</a>'}}
+  '<div class="row2"><button class="main" onclick="start(\\''+S.m+'\\')">Try again</button></div>'+'<a class="appgo" href="https://study.solvinglifewith.com/cit-app?cit&utm_source=free_test_page&utm_medium=score&utm_campaign=cit" style="display:block;text-align:center;text-decoration:none;margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#158A7E;color:#fff;font-weight:800">Keep practicing in the free app: it repeats what you miss →</a>'}}
 try{{$("st").value=ls("civ-st")||"";$("lang").value=ls("civ-lang")||"en"}}catch(e){{}}
 $("st").onchange=()=>ls("civ-st",$("st").value);$("lang").onchange=()=>{{ls("civ-lang",$("lang").value);if(S&&S.i<S.qs.length)show()}};
 </script>

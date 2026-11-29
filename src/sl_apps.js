@@ -106,5 +106,8 @@ const SLWORDS=[[/Mock exam/g,"Practice test"],[/mock exams/g,"practice tests"],[
 function slFreeWords(){try{if(!PARTS[part]||!PARTS[part].free)return;const v=document.getElementById("view");if(!v)return;const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode()){let t=n.nodeValue;if(!/xam/.test(t))continue;for(const [a,b] of SLWORDS)t=t.replace(a,b);if(t!==n.nodeValue)n.nodeValue=t}}catch(_){}}
 
+// funnel events for the SEO autopilot report (Phase 2 step 7): signin, paywall_view, checkout_click. Same anonymous beacon, no cookies.
+window.slEv=function(e,l){try{navigator.sendBeacon("https://solvinglife-seo.linaskerbelis.workers.dev/hit",JSON.stringify({h:location.hostname,p:location.pathname,r:document.referrer,u:new URLSearchParams(location.search).get("utm_source")||"",e:e,l:String(l||"").slice(0,60)}))}catch(x){}};
+document.addEventListener("click",function(v){try{var a=v.target.closest&&v.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";if(/solvinglifellc\.com\/product-page\//.test(h))slEv("checkout_click",h.split("product-page/")[1].split("?")[0].slice(0,40))}catch(x){}},true);
 // anonymous visit count for the SEO autopilot report (no cookies, no IP stored): page, referrer, campaign
 try{if(!sessionStorage.slHit){sessionStorage.slHit=1;var slq=new URLSearchParams(location.search);navigator.sendBeacon("https://solvinglife-seo.linaskerbelis.workers.dev/hit",JSON.stringify({h:location.hostname,p:location.pathname+(location.search?"?"+location.search.slice(1).split(/[&=]/)[0]:""),r:document.referrer,u:slq.get("utm_source")||""}))}}catch(e){}
