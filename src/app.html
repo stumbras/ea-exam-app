@@ -874,7 +874,7 @@ body.course .tabs.bk{display:flex}
     <button class="kidsbtn" id="kidsbtn" type="button" aria-label="Give the kids app Becoming Genius to your kids">🚀<span>KIDS</span></button>
   </header>
   <nav class="tabs" role="tablist" id="tabs"></nav>
-  <main id="view"></main>
+  <main id="view"><div id="bootmsg" style="padding:40px 16px;text-align:center;font:600 17px/1.5 system-ui,sans-serif;opacity:.85">Loading your study app…<br><span style="font-weight:400;font-size:14px;opacity:.8">The first visit downloads every question so it works offline. Next time it opens instantly.</span></div></main>
 </div>
 
 <script>
@@ -2467,4 +2467,6 @@ document.addEventListener("keydown",e=>{
 
 render();connect();
 document.getElementById("sync").addEventListener("click",()=>{if(HOSTED||sess||view!=="home")return;syncTest();window.scrollTo(0,0)});
+
+try{const bm=document.getElementById("bootmsg");if(bm)bm.remove()}catch(_){}
 </script>

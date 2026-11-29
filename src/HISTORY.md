@@ -2332,3 +2332,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - YouTube: 5 date-titled Shorts named from their content (game shows + 3 "what to bring" checklists) with descriptions.
 - Wix: /thank-you (buk6y) and /thank-you-page (o2k5w) set robots noindex via Item SEO Tags API (verified live).
 - Nov 29: short links (study.solvinglifewith.com/ea/ etc., 12 folders) now keep the query string when redirecting into the app, so utm_source (e.g. reddit) reaches the visit counter.
+- Version 28bs: app shows 'Loading your study app…' in #view while the 7.9 MB page downloads (removed after render()).
