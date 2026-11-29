@@ -119,6 +119,9 @@ page("motorcycle-permit-practice-test", "Free Motorcycle Permit Practice Test 20
 import os
 # Official test length / passing score, only where the state's own site states it. Checked Nov 30, 2026.
 TESTFACT = {
+ "North Carolina": "The North Carolina Driver Knowledge Test has 25 questions drawn from a pool of 100, and you must answer 20 correctly (80 percent). There is also a separate traffic signs test. Source: NCDMV, ncdot.gov/dmv, Driver License Sample Test Questions and Driver License Tests (checked November 2026).",
+ "Nevada": "The Nevada written knowledge test has 25 multiple-choice questions and the passing score is 80 percent, which is 20 correct answers. Source: Nevada DMV, dmv.nv.gov, Written Knowledge Test (checked November 2026).",
+ "Indiana": "The Indiana knowledge exam has two components, one on traffic signs and one on traffic rules and laws, and you must score 80 percent or higher on each component to pass. Source: Indiana BMV, in.gov/bmv, Driver's Manual chapter 9 and the BMV practice knowledge exam (checked November 2026).",
  "Virginia": "The Virginia knowledge exam has two parts. Part one is 10 road sign questions and you must answer all 10 correctly. Part two is 30 general knowledge questions and you must answer 24 correctly (80 percent). Source: Virginia DMV, dmv.virginia.gov, The Knowledge Exam (checked November 2026).",
  "Arizona": "The Arizona written permit test has 30 multiple-choice questions and you need 80 percent or higher to pass. Source: Arizona MVD, azdot.gov, Permit Test (at Home or in an Office) (checked November 2026).",
  "Oregon": "The Oregon Class C knowledge test has 35 multiple-choice questions and you must answer 28 correctly to pass (80 percent). Source: Oregon Driver Manual 2026-2027, oregon.gov/odot/dmv (checked November 2026).",
