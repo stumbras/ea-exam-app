@@ -126,7 +126,7 @@ for s in STATES:
         hm = next((r for r in rows if r["q"].lower().startswith("how many questions")), None)
         nq = (hm["e"] if hm else f"{s} sets its own number of questions and passing score. Look for them in the {src}; most states require 70 to 88 percent.")
         fq = [(f"How many questions are on the {s} permit test?", nq),
-              (f"Is this the same as the {s} learner's permit test?", f"Yes. The written knowledge test for a {s} learner's permit (also called an instruction permit) covers the rules in the {s} handbook plus the road signs and rules used in every state. That is what this practice test covers."),
+              (f"Is this the same as the {s} learner's permit test?", f"Yes. The written knowledge test for {'an' if s[0] in 'AEIOU' else 'a'} {s} learner's permit (also called an instruction permit) covers the rules in the {s} handbook plus the road signs and rules used in every state. That is what this practice test covers."),
               (f"How should I study for the {s} permit test?", f"Use the {src} as your study guide. " + STUDY)]
         page(slug(s), f"Free {s} Permit Practice Test 2026: {len(ST)} {s}-Specific Questions Plus Signs and Rules",
              f"Free {s} driver's permit practice test with {len(ST)} questions on {s}'s own laws (speed limits, teen rules, DUI limits) from the official handbook, plus road signs and rules. No sign-in.",
