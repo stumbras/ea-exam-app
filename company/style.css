@@ -55,3 +55,4 @@ footer.bottom nav{display:flex;flex-wrap:wrap;gap:20px}
 .page h1{font-size:40px;margin:0 0 8px}.page h2{font-size:22px;margin:36px 0 8px}
 .page p,.page li{font-size:17px;line-height:1.65;color:#2E3A4F}
 .muted{color:#5A6780;font-size:15px}
+@media(max-width:640px){header.top .wrap{gap:6px 12px;padding-top:12px;padding-bottom:6px}header.top nav.main{order:3;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;width:100%;gap:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}header.top nav.main::-webkit-scrollbar{display:none}header.top nav.main a{flex:0 0 auto}header.top .wrap>.btn{min-height:40px;padding:8px 14px;font-size:15px}}
