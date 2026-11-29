@@ -2307,6 +2307,10 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - EA due dates: January 31, 2026 is a Saturday, so 2025 Forms W-2, 1099-NEC and 940 are due Monday, February 2, 2026 (fixed in bank_p2_more, bank_p3_set_c, bank_p3_set_e, ea_drill, gens_p23).
 - Texas all-lines adjuster: new txadj_more2.js, 70 questions (28 product, 28 terms, 14 Texas rules). Bank now 186 questions, more than the 150-question exam. Texas deadlines checked against Tex. Ins. Code 542.055-.057 (15 days to acknowledge, 30 business days for surplus lines, 15 business days to decide, 45-day extension, 5 business days to pay).
 
+## Version 28bp (Nov 29 2026)
+- SAFE MLO: new mlo_more2.js, 87 questions (23 federal law, 12 USC, 22 general, 18 origination, 12 ethics). Bank now 232 questions. Includes the 2027 conforming loan limit ($855,400 baseline, $1,283,100 high-cost) from FHFA's Nov 24, 2026 release.
+
+- 2026-11-28 Version 28bp: MLO bank to 232, 2027 loan limits
 - 2026-11-28 Version 28bo: EA due dates fixed; Texas adjuster bank to 186
 - 2026-11-28 Version 28bn: Landing page matches the all-services ad
 - 2026-11-28 Version 28bm: All-services ad video
