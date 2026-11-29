@@ -40,7 +40,7 @@ _o = f'''<!doctype html>
 <link rel="canonical" href="{SITE}podcast">
 <meta property="og:title" content="{_h.escape(_t)}"><meta property="og:description" content="{_h.escape(_d)}"><meta property="og:url" content="{SITE}podcast"><meta property="og:type" content="website">
 <link rel="stylesheet" href="style.css">
-<style>.pod{{border:1px solid #D9E0EA;border-radius:16px;padding:18px 20px;margin:18px 0;background:#fff}}.pod ol{{margin:8px 0 0 22px}}.pod li{{margin:3px 0}}.lst .btn{{margin:4px 6px 4px 0}}</style>
+<style>.pod{{border:1px solid #D9E0EA;border-radius:16px;padding:18px 20px;margin:18px 0;background:#fff}}.pod ol{{margin:8px 0 0 22px}}.pod li{{margin:3px 0}}.lst .btn{{margin:4px 6px 4px 0}}{PROMO_CSS}</style>
 <script type="application/ld+json">{_j.dumps({"@context": "https://schema.org", "@graph": _ld})}</script>
 </head>
 <body>
@@ -50,7 +50,6 @@ _o = f'''<!doctype html>
 <p>Study in the car, at the gym or on a walk. Each episode asks a question, pauses so you can answer in your head, then gives the answer and the rule behind it. Both courses are free. The audio is AI-voiced, and the scripts are written in our own words from official sources.</p>
 {"".join(_secs)}
 <p>Want quizzes, mock exams and progress tracking? The <a href="apps">study apps</a> use the same material. General information only, not tax, legal or investment advice.</p>
-</main>
 {FOOT}'''
 open(f"{OUT}/podcast.html", "w").write(_o)
 urls.append(SITE + "podcast")

@@ -95,7 +95,7 @@ for _p in _P:
 <link rel="canonical" href="{SITE}{_p["slug"]}">
 <meta property="og:title" content="{_h.escape(_p["title"])}"><meta property="og:description" content="{_h.escape(_p["desc"])}"><meta property="og:url" content="{SITE}{_p["slug"]}"><meta property="og:type" content="website">
 <link rel="stylesheet" href="style.css">
-<style>{_CSS}</style>
+<style>{_CSS}{PROMO_CSS}</style>
 <script type="application/ld+json">{_j.dumps(_ld)}</script>
 </head>
 <body>
@@ -114,7 +114,6 @@ for _p in _P:
 <h2>Questions</h2>
 {"".join(f"<details><summary>{_h.escape(q)}</summary><p{' id=\"fq0\" data-after=\"' + _h.escape(_free_after) + '\"' if i == 0 else ''}>{_h.escape(a)}</p></details>" for i, (q, a) in enumerate(_faq))}
 <p>More free practice: {_p["more"]}</p>
-</main>
 {FOOT}{_JS}'''
     open(f"{OUT}/{_p['slug']}.html", "w").write(_o)
     urls.append(SITE + _p["slug"])
