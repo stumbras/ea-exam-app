@@ -25767,7 +25767,7 @@ Q(13,2,2,"When should a group switch from staggered to single file?","In curves,
 Q(13,2,1,"Why plan stops and routes before a group ride?","So no one has to speed or make risky moves to keep up",["It is required by law for any group of three or more","So the group can ride side by side the whole way","So the leader can ride faster than the others"],"A plan keeps the group together without pressure to rush.");
 
 /* CDL permit prep (part 14). Source: Texas Commercial Motor Vehicle Drivers Handbook DL-7C (2026 file), which carries the national model CDL manual text. Made by gen_cdl.py */
-Q(14,1,1,"On a commercial vehicle, what is the minimum tread depth for front tires?","4/32 inch in every major groove",["2/32 inch", "1/32 inch", "6/32 inch"],"Front tires need at least 4/32-inch tread in every major groove. Other tires need 2/32 inch.");
+Q(14,1,1,"On a commercial vehicle, what is the minimum tread depth for front tires?","4/32 inch in every major groove",["2/32 inch in every major groove", "1/32 inch in every major groove", "6/32 inch in every major groove"],"Front tires need at least 4/32-inch tread in every major groove. Other tires need 2/32 inch.");
 F(14,1,"On a commercial vehicle, what is the minimum tread depth for front tires?","4/32 inch in every major groove. Front tires need at least 4/32-inch tread in every major groove. Other tires need 2/32 inch.");
 Q(14,1,1,"What is the minimum tread depth for tires other than the front tires?","2/32 inch",["4/32 inch", "1/32 inch", "8/32 inch"],"Tires other than front tires need at least 2/32 inch. No fabric should show through the tread or sidewall.");
 F(14,1,"What is the minimum tread depth for tires other than the front tires?","2/32 inch. Tires other than front tires need at least 2/32 inch. No fabric should show through the tread or sidewall.");
@@ -32357,7 +32357,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28ew";
+const BUILD="Version 28ex";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");

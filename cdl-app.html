@@ -6229,7 +6229,7 @@ Q(16,3,2,"A Texas worker is disabled by a job injury for 10 days. When do weekly
 Q(16,3,2,"A Texas employer chooses not to carry workers' compensation insurance. What is it called, and what must it do?","A nonsubscriber; it must notify its employees and DWC",["An exempt employer; it needs no notice","A self-insurer; it pays a bond to TDI","An opt-out carrier; it must buy a fidelity bond"],"Texas lets most private employers opt out of workers' comp. Nonsubscribers must tell their employees and file notice with DWC (Labor Code 406.004-406.005).");
 
 /* CDL permit prep (part 14). Source: Texas Commercial Motor Vehicle Drivers Handbook DL-7C (2026 file), which carries the national model CDL manual text. Made by gen_cdl.py */
-Q(14,1,1,"On a commercial vehicle, what is the minimum tread depth for front tires?","4/32 inch in every major groove",["2/32 inch", "1/32 inch", "6/32 inch"],"Front tires need at least 4/32-inch tread in every major groove. Other tires need 2/32 inch.");
+Q(14,1,1,"On a commercial vehicle, what is the minimum tread depth for front tires?","4/32 inch in every major groove",["2/32 inch in every major groove", "1/32 inch in every major groove", "6/32 inch in every major groove"],"Front tires need at least 4/32-inch tread in every major groove. Other tires need 2/32 inch.");
 F(14,1,"On a commercial vehicle, what is the minimum tread depth for front tires?","4/32 inch in every major groove. Front tires need at least 4/32-inch tread in every major groove. Other tires need 2/32 inch.");
 Q(14,1,1,"What is the minimum tread depth for tires other than the front tires?","2/32 inch",["4/32 inch", "1/32 inch", "8/32 inch"],"Tires other than front tires need at least 2/32 inch. No fabric should show through the tread or sidewall.");
 F(14,1,"What is the minimum tread depth for tires other than the front tires?","2/32 inch. Tires other than front tires need at least 2/32 inch. No fabric should show through the tread or sidewall.");
@@ -12799,7 +12799,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28ew";
+const BUILD="Version 28ex";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");

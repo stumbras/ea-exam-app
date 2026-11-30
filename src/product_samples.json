@@ -97,9 +97,9 @@
    "q": "On a commercial vehicle, what is the minimum tread depth for front tires?",
    "c": "4/32 inch in every major groove",
    "w": [
-    "2/32 inch",
-    "1/32 inch",
-    "6/32 inch"
+    "2/32 inch in every major groove",
+    "1/32 inch in every major groove",
+    "6/32 inch in every major groove"
    ],
    "e": "Front tires need at least 4/32-inch tread in every major groove. Other tires need 2/32 inch."
   },
