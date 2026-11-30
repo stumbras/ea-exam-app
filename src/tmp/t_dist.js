@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('http://localhost:8765/ea-exam-app/?study');await p.waitForTimeout(2500);
+const r=await p.evaluate(()=>{const k=Object.keys(BANK[0]);const c={};for(const x of BANK){if(x.p!==5&&x.part!==5)continue;const key=(x.t||'?')+'-d'+(x.d!=null?x.d:x.dom);c[key]=(c[key]||0)+1}return {keys:k,c,dn:(typeof PARTS!=='undefined'&&PARTS[5]&&PARTS[5].domains)?PARTS[5].domains.map(d=>d.n||d.name||d):null}});console.log(JSON.stringify(r));await b.close()})()
