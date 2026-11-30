@@ -4,6 +4,7 @@
 # (real questions from the app, made by tmp/samples.js). Question counts: tmp/counts.js on Nov 29, 2026.
 # Rules: no ratings, no user counts, no pass rates, no owner name or photo; prices and refund wording as on the site.
 import html as _h, json as _j
+from hero_quiz import hero_quiz
 _S = _j.load(open("product_samples.json"))
 _BUNDLE = "https://www.solvinglifellc.com/product-page/all-4-exam-study-apps-12-months-buy-one-get-all"
 _CDLBUY = "https://www.solvinglifellc.com/product-page/cdl-permit-prep-app-12-months"
@@ -58,6 +59,13 @@ _CSS = """.hero{background:linear-gradient(135deg,#102A49,#158A7E);color:#fff;bo
 .facts{border-collapse:collapse;width:100%}.facts td{border-top:1px solid #D9E0EA;padding:8px 6px;vertical-align:top}.facts td:first-child{font-weight:700;width:34%}
 .sq{border:1px solid #D9E0EA;border-radius:14px;padding:14px 16px;margin:12px 0;background:#fff}.sq button{display:block;width:100%;text-align:left;min-height:46px;font-size:16px;border-radius:10px;padding:10px 12px;margin:7px 0;border:1px solid #9AA8BC;background:#fff;color:#0F1B2D;cursor:pointer}
 .sq button.ok{background:#E1F5EE;border-color:#0E7C66}.sq button.no{background:#FDECEA;border-color:#B42318}.sq .ex{display:none;color:#334}.sq.done .ex{display:block}"""
+def _hq(q, start):
+    """First sample question as the 'try it now' card at the very top (Nov 30 2026). Its follow-up button opens the app."""
+    opts = [q["c"]] + q["w"]; order = [1, 0, 2, 3][:len(opts)] if len(opts) >= 2 else [0]
+    shown = [opts[k] for k in order]; right = order.index(0)
+    go = "location.href=" + _j.dumps(start.replace("&amp;", "&"))
+    return hero_quiz("Try a real practice question now", q["q"], shown, right, q["e"], "Keep going in the free app", go,
+                     ["Free week", "No card", "Explanations for every answer", "Works on any phone"])
 def _sample_html(qs):
     out = []
     for i, q in enumerate(qs[:3]):
@@ -101,11 +109,13 @@ for _p in _P:
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="./">Solving Life LLC</a><nav class="main" aria-label="Main"><a href="./">Home</a><a href="apps">Study apps</a><a href="free-practice-questions">Free practice questions</a></nav></div></header>
 <main class="page">
-<section class="hero"><h1>{_h.escape(_p["h1"])}</h1><p>{_h.escape(_p["lead"])}</p>
+<h1 class="ph1">{_h.escape(_p["h1"])}</h1>
+{_hq(_S[_p["key"]][0], _start)}
+<section class="hero"><p>{_h.escape(_p["lead"])}</p>
 <p class="fw" id="fw"><b>Free week:</b> every Solving Life study app is free through Sunday, December 6, and new sign-ups through December 31 get 7 days free. Sign in with Google or an email code. No card.</p>
 <a class="cta" href="{_start}">Start studying free &rarr;</a><a class="buy" href="{_buy}">Or get 12 months now: {_h.escape(_p["price"])}</a></section>
-<h2>Try 3 questions from the app</h2>
-{_sample_html(_S[_p["key"]])}
+<h2>Try more questions from the app</h2>
+{_sample_html(_S[_p["key"]][1:])}
 <p><a class="btn btn-main" href="{_start}">Keep going in the app &rarr;</a></p>
 <h2>What is inside</h2>
 <ul>{"".join(f"<li>{_h.escape(x)}</li>" for x in _p["inside"])}</ul>

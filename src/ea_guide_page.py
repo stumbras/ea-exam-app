@@ -1,5 +1,11 @@
 # EA exam guide page: cost, dates, where to test, how to sign up, pass rates (facts checked Nov 28, 2026 against IRS pages)
+from hero_quiz import hero_quiz
 url = SITE + "enrolled-agent-exam-guide"; urls.append(url)
+_EAHQ = hero_quiz("Test yourself: an EA Part 3 question", "Which form does a taxpayer sign so an enrolled agent can represent them before the IRS?",
+    ["Form 8821", "Form 2848", "Form 8879", "Form 4506-T"], 1,
+    "Form 2848, Power of Attorney and Declaration of Representative, authorizes representation. Form 8821 only lets someone receive tax information.",
+    "Practice more free EA questions", "location.href='enrolled-agent-exam-practice-questions'",
+    ["Free", "No sign-in", "All 3 exam parts", "Explanations"])
 GQ = [
  ("How much does the enrolled agent exam cost?", "The fee is $317 per part, paid to PSI when you schedule; all three parts cost $951 if you pass each on the first try. The fee is non-refundable and non-transferable. After you pass, the IRS enrollment application (Form 23) costs $140, and you need a current PTIN before you can schedule."),
  ("When can I take the enrolled agent exam?", "The 2026-2027 testing window runs July 1, 2026 through February 28, 2027. Normally the exam is offered from May 1 to the end of February. There is no testing in March and April, when the IRS updates the exam for new tax law."),
@@ -17,6 +23,7 @@ o = HEAD.format(title="Enrolled Agent Exam 2026-27: Cost, Dates, Locations, Pass
 GE = ('<style>.gt{border-collapse:collapse;width:100%;margin:12px 0}.gt th,.gt td{border:1px solid #D9E0EA;padding:9px 10px;text-align:left;vertical-align:top}.gt th{background:#F3F6FA}</style>'
 '<h1>Enrolled Agent Exam 2026-2027: Cost, Dates, Where to Test and How to Sign Up</h1>'
 '<p class="muted">Checked against IRS pages on November 28, 2026. Rules change; confirm on irs.gov before you pay.</p>'
++_EAHQ+
 '<p style="background:#E1F5EE;border:1px solid #0E7C66;border-radius:12px;padding:12px 14px"><b>Studying for it?</b> Try free EA practice questions for all 3 parts, or the full <a href="enrolled-agent-exam-prep-app" data-ev="app_open">EA exam prep app</a> (more than 3,200 questions with explanations, free to try).</p>'
 '<p>The enrolled agent exam, officially the IRS Special Enrollment Examination (SEE), is the test you pass to become an enrolled agent, the tax credential the IRS issues directly. It has three parts. Since March 1, 2026 it is given by <b>PSI Services</b> instead of Prometric.</p>'
 '<h2>Quick facts</h2><table class="gt"><tr><th>Exam fee</th><td>$317 per part, paid when you schedule ($951 for all three)</td></tr>'
