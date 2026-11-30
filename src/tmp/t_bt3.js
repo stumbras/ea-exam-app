@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+await p.goto('http://localhost:8765/ea-exam-app/?kids');await p.waitForTimeout(2500);
+const r=await p.evaluate(()=>{const res={};let bad=0;for(const L of [undefined,1,6,12,20]){const k=KS();for(const s in k.lv)k.lv[s]=L;if(L===undefined)k.lv={};for(const m of KBT_MODES)for(const d of ["easy","mine","hard"]){const qs=kBtMakeQs(m.k,d);const ok=qs.length===m.N&&qs.every(q=>q.q&&q.o.length===4&&new Set(q.o).size===4&&q.a>=0&&q.a<4&&q.q.length<=300&&q.o.every(x=>x.length<=120&&!/[<>]/.test(x))&&!/[<>]/.test(q.q));if(!ok){bad++;res[m.k+"/"+d+"/L"+L]=qs.length+" "+JSON.stringify(qs.find(q=>!(q.o.length===4))||"")}}}res.bad=bad;res.sample=kBtMakeQs("boss","mine").map(q=>q.q.slice(0,50));res.fast=kBtMakeQs("fast","easy").map(q=>q.q+" "+q.o.join(",")+" a"+q.a);return res});
+console.log(JSON.stringify(r,null,1));
+await p.evaluate(()=>kBtOpen());await p.waitForTimeout(300);await p.click('[data-bt="m:fast"]');await p.click('[data-bt="d:easy"]');await p.screenshot({path:'tmp/bt_menu.png',fullPage:false});
+console.log('btn:',await p.textContent('[data-bt="new"]'),'errors',errs.length,errs.slice(0,3));await b.close()})()
