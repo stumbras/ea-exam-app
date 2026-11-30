@@ -31775,7 +31775,7 @@ function chooser(){return `<div class="fq"><div class="fqk">⚡ Try 5 questions 
 function html(){if(!FQ)return chooser();const f=FQ,n=f.items.length;
   if(f.i>=n){return `<div class="fq"><div class="fqk">✅ Done: ${f.right} of ${n} right</div>
     <div class="fqq">${f.right>=4?"Strong start!":f.right>=2?"Good start.":"Every miss is a question you will now see again."} Your answers are saved on this device, and the app will bring back what you missed.</div>
-    <button class="fqgo" data-fq="go">Keep going ▶</button></div>`}
+    <button class="fqgo" data-fq="go">Keep going ▶</button><button class="fqcal" data-fq="cal">📅 Remind me daily (10 min a day)</button></div>`}
   const {it,order}=f.items[f.i],done=f.picked!=null;
   return `<div class="fq"><div class="fqk">⚡ Try it now · question ${f.i+1} of ${n}<span class="fqdots">${f.items.map((_,j)=>`<i class="${j<f.i?"on":j===f.i?"cur":""}"></i>`).join("")}</span></div>
   <div class="fqq">${esc(it.s)}</div>
@@ -31789,7 +31789,14 @@ function draw(){const v=document.getElementById("view");if(!v)return;let box=doc
       try{grade(it,ok?2:0);persist()}catch(_){}if(f.i===0)ev("demo_start","first_q");draw()}
     else if(a==="next"){f.i++;f.picked=null;if(f.i>=f.items.length)ev("engaged","first5");draw();box.scrollIntoView({block:"start",behavior:"smooth"})}
     else if(a==="go"){const sec=f.sec;FQ=null;if(sec){const t=document.createElement("button");t.dataset.sec=sec;t.style.display="none";document.body.appendChild(t);t.click();t.remove();setTimeout(()=>{const d=document.querySelector("#view .donext");if(d)d.click()},60)}else{render();const d=document.querySelector("#view .donext");if(d)d.click()}}
+    else if(a==="cal"){fqCal(f);ev("engaged","remind_cal");b.textContent="✅ Reminder added. Open it in your calendar."}
     else if(a.startsWith("sec:")){const c=CH.find(x=>x[0]===a.slice(4));const items=c&&pick(c[1]);if(items){FQ={part:"start",sec:c[0],items,i:0,picked:null,right:0};ev("demo_start","start_"+c[0]);draw()}}}))}
+/* Daily reminder: a calendar file (.ics), every day at 7 PM local time, 10 minutes, with the link back to this course.
+   No account or server needed; works with iPhone Calendar, Google Calendar and Outlook. */
+function fqCal(f){try{const sec=f.sec||(PARTS[part]&&PARTS[part].x)||"study",nm=(f.sec?{ea:"Enrolled Agent",s65:"Series 65",cit:"Citizenship test",drive:"Driver's test",cdl:"CDL permit"}[f.sec]:PARTS[part].short)||"exam",
+  url=location.origin+location.pathname+"?"+(sec==="ea"?"study":sec),d=new Date();d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,"0"),day=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`,now=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Solving Life LLC//Study reminder//EN","BEGIN:VEVENT","UID:"+now+"-"+sec+"@solvinglifewith.com","DTSTAMP:"+now,"DTSTART:"+day+"T190000","DTEND:"+day+"T191000","RRULE:FREQ=DAILY","SUMMARY:📚 10 min: "+nm+" practice","DESCRIPTION:Open your practice app: "+url,"URL:"+url,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Time for 10 minutes of "+nm+" practice","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const bl=new Blob([ics],{type:"text/calendar"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="study-reminder.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}catch(_){}}
 function tidy(){const v=document.getElementById("view");if(!v)return;
   ["slsupport","sltime"].forEach(id=>{const el=document.getElementById(id);if(el&&el.parentNode===v)v.appendChild(el)})}
 const st=document.createElement("style");st.textContent=`.fq{border-radius:18px;padding:16px;background:linear-gradient(135deg,#0f2f57,#127A68);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.18)}
@@ -31798,6 +31805,7 @@ const st=document.createElement("style");st.textContent=`.fq{border-radius:18px;
 .fqo button{text-align:left;font:inherit;font-size:1rem;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
 .fqo button.ok{background:#16a34a;border-color:#16a34a}.fqo button.bad{background:#dc2626;border-color:#dc2626}.fqo button.dim{opacity:.55}
 .fqex{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.12);line-height:1.45;font-size:.95rem}
+.fqcal{margin-top:8px;width:100%;min-height:44px;border:2px solid rgba(255,255,255,.5);border-radius:14px;background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .fqgo{margin-top:12px;width:100%;min-height:50px;border:0;border-radius:14px;background:#fff;color:#0f2f57;font:inherit;font-weight:900;font-size:1.05rem;cursor:pointer}`;
 document.head.appendChild(st);
 if(typeof window.slSupport==="function"){const SS=window.slSupport;window.slSupport=function(){const r=SS.apply(this,arguments);try{if(FQ&&isNew())tidy()}catch(_){}return r}}
@@ -32517,7 +32525,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28fh";
+const BUILD="Version 28fi";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
