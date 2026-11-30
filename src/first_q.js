@@ -54,5 +54,6 @@ const st=document.createElement("style");st.textContent=`.fq{border-radius:18px;
 document.head.appendChild(st);
 if(typeof window.slSupport==="function"){const SS=window.slSupport;window.slSupport=function(){const r=SS.apply(this,arguments);try{if(FQ&&isNew())tidy()}catch(_){}return r}}
 function totalAns(){return Object.keys(S.it||{}).length}
-const R0=render;render=function(){const r=R0.apply(this,arguments);try{if(typeof view!=="undefined"&&view==="start"&&(totalAns()<5||(FQ&&FQ.part==="start"))){if(FQ&&FQ.part!=="start")FQ=null;draw();tidy();return r}if(isNew()){if(!FQ||FQ.part!==part){const items=pick();FQ=items?{part,items,i:0,picked:null,right:0}:null}if(FQ){draw();tidy()}}}catch(_){}return r};
+let GO=null;try{GO=new URLSearchParams(location.search).get("go")}catch(_){}
+const R0=render;render=function(){const r=R0.apply(this,arguments);try{if(GO&&typeof view!=="undefined"&&view==="start"&&!FQ&&totalAns()<5){const c=CH.find(x=>x[0]===GO);GO=null;const items=c&&pick(c[1]);if(items){FQ={part:"start",sec:c[0],items,i:0,picked:null,right:0};ev("demo_start","start_"+c[0])}}if(typeof view!=="undefined"&&view==="start"&&(totalAns()<5||(FQ&&FQ.part==="start"))){if(FQ&&FQ.part!=="start")FQ=null;draw();tidy();return r}if(isNew()){if(!FQ||FQ.part!==part){const items=pick();FQ=items?{part,items,i:0,picked:null,right:0}:null}if(FQ){draw();tidy()}}}catch(_){}return r};
 })();

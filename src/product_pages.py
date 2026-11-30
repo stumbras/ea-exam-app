@@ -23,7 +23,7 @@ _P = [
           "Progress saved to your account: start on your phone, continue on a computer"],
   facts=[("Exam", "IRS Special Enrollment Examination, 3 parts"), ("Fee", "$317 per part (testing window July 1, 2026 to February 28, 2027)"),
          ("Where", "PSI test centers or online with remote proctoring"), ("Full guide", '<a href="enrolled-agent-exam-guide">Cost, dates, how to sign up</a>')],
-  start="https://study.solvinglifewith.com/?study", buy=_BUNDLE, price="$49 for 12 months, and it unlocks every Solving Life exam app",
+  start="https://study.solvinglifewith.com/?study&go=ea", buy=_BUNDLE, price="$49 for 12 months, and it unlocks every Solving Life exam app",
   more='<a href="enrolled-agent-exam-practice-questions">Free EA practice questions page</a> · <a href="podcast">Free EA podcast</a>'),
  dict(slug="series-65-exam-prep-app", key="s65", x="s65", name="Series 65 Exam Prep",
   title="Series 65 Exam Prep App: 650+ Practice Questions with Explanations",
