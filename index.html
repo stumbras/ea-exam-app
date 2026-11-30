@@ -11658,7 +11658,7 @@ let kWarm=false;function kAfterRender(){const k=KS(),g=KV;if(!kWarm&&navigator.o
 function kSetupView(v){const k=KS(),b=k.bday||{},yr=new Date().getFullYear(),av=KV.av!=null?KV.av:k.avatar||0,opt=(n,lab,sel)=>`<option value="${n}" ${sel?"selected":""}>${lab}</option>`;
   v.innerHTML=`<div class="kids">${k.setup?kTop("Your profile","home"):`<div class="ktop">${KLOCK()?"":`<button class="kbtn ghost" data-k="exit">◀ Study app</button>`}<b>Becoming Genius</b></div>`}
   <div class="kcard kend"><div class="kav big" id="kavbig">${KAV[av]}</div><h2>${k.setup?"Your astronaut profile":"Welcome, astronaut!"}</h2><p>${k.setup?"Change your name, birthday or avatar.":"Let's make your profile. Then the adventure begins!"}</p></div>
-  <div class="kcard"><label class="kh" for="kname">Your name</label><input id="kname" class="kin" maxlength="18" autocomplete="off" value="${esc(k.name)}" placeholder="Type your name">
+  <div class="kcard"><label class="kh" for="kname">Your name</label><input id="kname" class="kin" maxlength="18" autocomplete="off" value="${esc(k.name)}" placeholder="Type your name"><div class="ksmall" style="margin:4px 0 2px">🏆 This name shows on the leaderboard (first word only). A nickname is fine too!</div>
    <div class="kh">Your birthday</div><div class="kbd"><select id="kbm" aria-label="Birth month">${opt("","Month",!b.m)}${KMON.map((m,i)=>opt(i+1,m,b.m===i+1)).join("")}</select>
    <select id="kbdd" aria-label="Birth day">${opt("","Day",!b.d)}${Array.from({length:31},(_,i)=>opt(i+1,i+1,b.d===i+1)).join("")}</select>
    <select id="kby" aria-label="Birth year">${opt("","Year",!b.y&&!k.grown)}${opt("adult","👨 Parent / grown-up",!!k.grown)}${Array.from({length:18},(_,i)=>yr-3-i).map(y=>opt(y,y,b.y===y&&!k.grown)).join("")}</select></div><div class="ksmall" style="margin-top:4px">Mom or dad playing? Pick <b>👨 Parent / grown-up</b> in Year. Month and day are not needed.</div>
@@ -32517,7 +32517,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28fg";
+const BUILD="Version 28fh";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
