@@ -31683,6 +31683,53 @@ window.refInfoGet=async function(){if(!cs)return null;try{const{st,j}=await csRe
   try{if(typeof kReportCard==="function"){const RC=kReportCard;kReportCard=function(){let h=RC.apply(this,arguments);try{if(KS().setup)h+=slTimeCard(true)}catch(_){}return h}}}catch(_){}
 })();
 
+/* First-visit quick start (Nov 30 2026). Real visitors were leaving from the home screen: the first thing they saw was a
+   support banner and an empty study-time card, not a question. For anyone with fewer than 5 answered questions in the
+   current app, the home screen now opens with a live question card (5 quick questions, graded into real progress), and
+   the support banner and study-time card move below the study path until then. */
+(function(){
+if(typeof render!=="function"||typeof BANK==="undefined")return;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ev=(e,l)=>{try{window.slEv&&slEv(e,l)}catch(_){}};
+let FQ=null; // {part,items:[{it,order}],i,picked,right}
+function answeredHere(){const pre="p"+part+"q";let n=0;for(const k in (S.it||{}))if(k.startsWith(pre))n++;return n}
+function isNew(){try{if(view!=="home"||typeof PARTS==="undefined"||!PARTS[part]||PARTS[part].bk)return false;
+  if(FQ&&FQ.part===part)return true;return answeredHere()<5}catch(_){return false}}
+function pick(){const pool=BANK.filter(q=>q.p===part&&q.t==="q"&&q.opts&&q.opts.length>=3&&!(S.it&&S.it[q.id])&&!/\bnow\b|your state|your (U\.S\. )?Representative/i.test(q.s));
+  if(pool.length<5)return null;pool.sort((a,b)=>(a.lv-b.lv)||(Math.random()-.5));
+  const easy=pool.slice(0,Math.min(pool.length,40)).sort(()=>Math.random()-.5).slice(0,5);
+  return easy.map(it=>{const o=it.opts.map((_,j)=>j);for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]]}return{it,order:o}})}
+function html(){const f=FQ,n=f.items.length;
+  if(f.i>=n){return `<div class="fq"><div class="fqk">✅ Done: ${f.right} of ${n} right</div>
+    <div class="fqq">${f.right>=4?"Strong start!":f.right>=2?"Good start.":"Every miss is a question you will now see again."} Your answers are saved on this device, and the app will bring back what you missed.</div>
+    <button class="fqgo" data-fq="go">Keep going ▶</button></div>`}
+  const {it,order}=f.items[f.i],done=f.picked!=null;
+  return `<div class="fq"><div class="fqk">⚡ Try it now · question ${f.i+1} of ${n}<span class="fqdots">${f.items.map((_,j)=>`<i class="${j<f.i?"on":j===f.i?"cur":""}"></i>`).join("")}</span></div>
+  <div class="fqq">${esc(it.s)}</div>
+  <div class="fqo">${order.map(j=>`<button data-fq="a${j}" class="${done?(j===it.ans?"ok":j===f.picked?"bad":"dim"):""}"${done?" disabled":""}>${esc(it.opts[j])}</button>`).join("")}</div>
+  ${done?`<div class="fqex"><b>${f.picked===it.ans?"Right!":"Not quite."}</b> ${esc(it.ex||"")}</div><button class="fqgo" data-fq="next">${f.i+1<n?"Next question ▶":"See my score ▶"}</button>`:""}</div>`}
+function draw(){const v=document.getElementById("view");if(!v)return;let box=document.getElementById("fqbox");
+  if(!box){box=document.createElement("section");box.id="fqbox";box.className="section";v.insertBefore(box,v.firstChild)}
+  box.innerHTML=html();
+  box.querySelectorAll("[data-fq]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.fq,f=FQ;
+    if(a[0]==="a"&&f.picked==null){f.picked=+a.slice(1);const it=f.items[f.i].it,ok=f.picked===it.ans;if(ok)f.right++;
+      try{grade(it,ok?2:0);persist()}catch(_){}if(f.i===0)ev("demo_start","first_q");draw()}
+    else if(a==="next"){f.i++;f.picked=null;if(f.i>=f.items.length)ev("engaged","first5");draw();box.scrollIntoView({block:"start",behavior:"smooth"})}
+    else if(a==="go"){FQ=null;render();const d=document.querySelector("#view .donext");if(d)d.click()}}))}
+function tidy(){const v=document.getElementById("view");if(!v)return;
+  ["slsupport","sltime"].forEach(id=>{const el=document.getElementById(id);if(el&&el.parentNode===v)v.appendChild(el)})}
+const st=document.createElement("style");st.textContent=`.fq{border-radius:18px;padding:16px;background:linear-gradient(135deg,#0f2f57,#127A68);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.fqk{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:800;font-size:.9rem;opacity:.95}.fqdots{display:flex;gap:4px}.fqdots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}.fqdots i.on{background:#7ee2b8}.fqdots i.cur{background:#fff}
+.fqq{font-size:1.15rem;font-weight:700;line-height:1.35;margin:10px 0 12px}.fqo{display:grid;gap:8px}
+.fqo button{text-align:left;font:inherit;font-size:1rem;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.fqo button.ok{background:#16a34a;border-color:#16a34a}.fqo button.bad{background:#dc2626;border-color:#dc2626}.fqo button.dim{opacity:.55}
+.fqex{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.12);line-height:1.45;font-size:.95rem}
+.fqgo{margin-top:12px;width:100%;min-height:50px;border:0;border-radius:14px;background:#fff;color:#0f2f57;font:inherit;font-weight:900;font-size:1.05rem;cursor:pointer}`;
+document.head.appendChild(st);
+if(typeof window.slSupport==="function"){const SS=window.slSupport;window.slSupport=function(){const r=SS.apply(this,arguments);try{if(FQ&&isNew())tidy()}catch(_){}return r}}
+const R0=render;render=function(){const r=R0.apply(this,arguments);try{if(isNew()){if(!FQ||FQ.part!==part){const items=pick();FQ=items?{part,items,i:0,picked:null,right:0}:null}if(FQ){draw();tidy()}}}catch(_){}return r};
+})();
+
 _TY=0;
 /* ---- EA exam window (Version 2026-11-27a). The window July 1, 2026 - Feb 28, 2027 tests tax year 2025; the next window
    (expected May 1, 2027 - Feb 29, 2028) tests tax year 2026. The choice is kept in localStorage "ea-eay"; from March 1, 2027
@@ -32395,7 +32442,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28fa";
+const BUILD="Version 28fb";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
