@@ -16892,7 +16892,7 @@ addEventListener("appinstalled",()=>{kInSet({never:1});const el=document.getElem
 const KLB_URL="https://solvinglife-seo.linaskerbelis.workers.dev/lb";
 let kLbData=null,kLbAt=0,kLbBusy=false;
 function kLbK(){const k=KS();if(!k.lb){const b=new Uint8Array(12);crypto.getRandomValues(b);k.lb={id:[...b].map(x=>x.toString(16).padStart(2,"0")).join(""),a:Math.floor(Math.random()*24),b:Math.floor(Math.random()*24),off:0};persist()}return k.lb}
-function kLbSync(force){try{if(window.slBot||/[?&]utm_source=qa/.test(location.search)||kLbBusy||!navigator.onLine)return;const k=KS();if(!k.setup)return;const L=kLbK();if(!force&&Date.now()-kLbAt<5*60000)return;kLbBusy=true;kLbAt=Date.now();
+function kLbSync(force){try{if(window.slBot||/[?&]utm_source=qa/.test(location.search)||kLbBusy||!navigator.onLine)return;const k=KS();if(!k.setup)return;const L=kLbK();const xpNow=Math.round(k.xp||0);if(!force&&xpNow===window.kLbXp&&Date.now()-kLbAt<5*60000)return;window.kLbXp=xpNow;kLbBusy=true;kLbAt=Date.now();
   let g=0;try{if(k.grown)g=13;else{const b=kBrain();g=b.known?b.g:0}}catch(_){}
   const body=L.off?null:JSON.stringify({id:L.id,a:L.a,b:L.b,av:String(k.avatar||"🧠").slice(0,8),nm:String(k.name||"").slice(0,30),xp:Math.max(0,Math.round(k.xp||0)),g});
   fetch(KLB_URL+(L.off?"?off="+L.id:""),body?{method:"POST",headers:{"content-type":"text/plain"},body}:{method:"GET"}).then(r=>r.json()).then(j=>{kLbData=j;kLbBusy=false;const el=document.getElementById("klb");if(el)el.outerHTML=kLbCard()}).catch(()=>{kLbBusy=false})}catch(_){kLbBusy=false}}
@@ -16900,9 +16900,10 @@ function kLbCard(){const k=KS();if(!k.setup)return "";const L=kLbK(),D=kLbData;
   if(L.off)return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard <span class="ksmall">off</span></div><div class="ksmall">You're hidden from the leaderboard.</div><button class="kbtn ghost" style="margin-top:6px" onclick="kLbOff(0)">Show me again</button></div>`;
   if(!D)return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard</div><div class="ksmall">Loading…</div></div>`;
   if(!D.top||!D.top.length)return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard <span class="ksmall">coming soon</span></div><div class="ksmall">Earn ⚡ XP to be the first on the board! Your secret hero name: <b>${esc(D.nick||"")}</b></div></div>`;
-  const rows=D.top.map((r,i)=>`<div class="klbr${r.me?" me":""}"><b>${i<3?["🥇","🥈","🥉"][i]:i+1}</b><span class="klba">${esc(r.av||"🧠")}</span><span class="klbn">${esc(r.nick)}${r.me?" (you)":""}</span><em>${r.g?(r.g>=13?"👨 Parent":r.g>=9?"HS":"Gr "+r.g)+" · ":""}⚡ ${Number(r.xp).toLocaleString()}</em></div>`).join("");
-  const mine=D.top.some(r=>r.me)?"":(D.rank?`<div class="klbr me"><b>${D.rank}</b><span class="klba">${esc(String(k.avatar||"🧠"))}</span><span class="klbn">${esc(D.nick||"You")} (you)</span><em>⚡ ${Number(k.xp||0).toLocaleString()}</em></div>`:"");
-  return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard <span class="ksmall">top ${D.top.length} of ${D.n} players · by ⚡ XP</span></div>${rows}${mine}
+  const all=!!window.kLbAll,shown=all?D.top:D.top.slice(0,5),more=D.top.length>5?`<button class="kbtn ghost" style="margin-top:6px;width:100%" onclick="window.kLbAll=!window.kLbAll;const e=document.getElementById('klb');if(e)e.outerHTML=kLbCard()">${all?"Show top 5 ▲":"See all "+D.top.length+" players ▼"}</button>`:"";
+  const rows=shown.map((r,i)=>`<div class="klbr${r.me?" me":""}"><b>${i<3?["🥇","🥈","🥉"][i]:i+1}</b><span class="klba">${esc(r.av||"🧠")}</span><span class="klbn">${esc(r.nick)}${r.me?" (you)":""}</span><em>${r.g?(r.g>=13?"👨 Parent":r.g>=9?"HS":"Gr "+r.g)+" · ":""}⚡ ${Number(r.xp).toLocaleString()}</em></div>`).join("");
+  const mine=shown.some(r=>r.me)?"":D.top.findIndex(r=>r.me)>=0?(()=>{const j=D.top.findIndex(r=>r.me),r=D.top[j];return `<div class="klbr me"><b>${j+1}</b><span class="klba">${esc(r.av||"🧠")}</span><span class="klbn">${esc(r.nick)} (you)</span><em>⚡ ${Number(r.xp).toLocaleString()}</em></div>`})():(D.rank?`<div class="klbr me"><b>${D.rank}</b><span class="klba">${esc(String(k.avatar||"🧠"))}</span><span class="klbn">${esc(D.nick||"You")} (you)</span><em>⚡ ${Number(k.xp||0).toLocaleString()}</em></div>`:"");
+  return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard <span class="ksmall">${D.n} players · by ⚡ XP</span></div>${rows}${mine}${more}
    <div class="ksmall" style="margin-top:6px">Shows the first name typed in the app (or a hero name). Earn ⚡ by answering questions. <a href="#" onclick="kLbOff(1);return false" style="color:inherit">Hide me</a></div></div>`}
 function kLbOff(v){const L=kLbK();L.off=v?1:0;persist();kLbData=null;kLbAt=0;const el=document.getElementById("klb");if(el)el.outerHTML=kLbCard();kLbSync(true)}
 /* home screen: install guide at the top (first visits), leaderboard under the report card */
@@ -32516,7 +32517,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28ff";
+const BUILD="Version 28fg";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
