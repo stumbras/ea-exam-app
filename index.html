@@ -13761,7 +13761,7 @@ function kLearnState(){const k=KS();k.learn=k.learn||{done:{}};return k.learn}
 function kLearnView(v){const L=kLearnState(),k=KS();if(KV.les){const [tr,i]=KV.les,les=KLESS[tr][i],T=KLT.find(x=>x[0]===tr),st=KV.lst||(KV.lst={c:0,q:-1,right:0,ans:null});
   if(st.q<0){const card=les[1][st.c];v.innerHTML=`<div class="kids">${kToastHtml()}${kTop(T[1]+" "+T[2],"learn")}<div class="kcard klcard"><div class="ksmall">${KLV[i]} · card ${st.c+1}/${les[1].length}</div><h2>${esc(les[0])}</h2><p class="kltext">${esc(card)}</p><div class="kpad"><button class="kbtn ghost" data-k="lread">🔊 Read</button><button class="kbtn big green" data-k="lnext">${st.c+1<les[1].length?"Next ▶":"Quiz time! 🧠"}</button></div></div></div>`;return}
   const q=les[2][st.q],ord=st.ord||(st.ord=kShuf([0,1,2]));v.innerHTML=`<div class="kids">${kToastHtml()}${kTop(T[1]+" "+T[2],"learn")}<div class="kcard klcard"><div class="ksmall">Quiz ${st.q+1}/${les[2].length}</div><h2>${esc(q[0])}</h2><div class="kopts">${ord.map(j=>`<button class="kbtn big ${st.ans==null?"":j===q[2]?"green":j===st.ans?"red":"ghost"}" data-klans="${j}" ${st.ans==null?"":"disabled"}>${esc(q[1][j])}</button>`).join("")}</div>${st.ans!=null?`<button class="kbtn big green" data-k="lqnext">${st.q+1<les[2].length?"Next ▶":"Finish ✅"}</button>`:""}</div></div>`;return}
-  const tr=KV.ltr;if(tr){const T=KLT.find(x=>x[0]===tr);v.innerHTML=`<div class="kids">${kToastHtml()}${kTop(T[1]+" "+T[2],"learn")}${KLESS[tr].map((l,i)=>{const d=L.done[tr+i],open=i===0||L.done[tr+(i-1)];return `<button class="kride ${open?"":"lock"}" data-klesson="${tr}:${i}"><span>${d?"✅":open?KLV[i].split(" ")[0]:"🔒"}</span><div><b>${KLV[i]}: ${esc(l[0])}</b><em>${open?(d?"Done! Tap to review":"3 bite cards + 2 questions · +1 🎟️ first time"):"Finish the one before to unlock"}</em></div></button>`}).join("")}</div>`;return}
+  const tr=KV.ltr;if(tr){const T=KLT.find(x=>x[0]===tr);v.innerHTML=`<div class="kids">${kToastHtml()}${kTop(T[1]+" "+T[2],"learn")}${KLESS[tr].map((l,i)=>{const d=L.done[tr+i],open=i===0||L.done[tr+(i-1)];return `<button class="kride ${open?"":"lock"}" data-klesson="${tr}:${i}"><span>${d?"✅":open?KLV[i].split(" ")[0]:"🔒"}</span><div><b>${KLV[i]}: ${esc(l[0])}</b><em>${open?(d?"Done! Tap to review":`${l[1].length} cards + ${l[2].length} questions · +1 🎟️ first time`):"Finish the one before to unlock"}</em></div></button>`}).join("")}</div>`;return}
   const tot=KLT.length*4,done=Object.keys(L.done).length;v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("🎓 Genius Lessons","home")}<div class="kcard kshowhero"><div class="kshowt">🎓 GENIUS LESSONS</div><div class="ksmall">Bite-size lessons from 🐣 Kid to 👑 Elite. Each one: 3 short cards, then 2 questions. First pass = +1 🎟️. ${done}/${tot} done.</div></div>
    ${KLT.map(T=>{const n=[0,1,2,3].filter(i=>L.done[T[0]+i]).length;return `<button class="kride" data-kltr="${T[0]}"><span>${T[1]}</span><div><b>${esc(T[2])}</b><em>${n}/4 · next: ${n<4?KLV[n]:"all done! 👑"}</em><i class="kbar"><u style="width:${n*25}%"></u></i></div></button>`}).join("")}</div>`}
 function kLearnClick(d){const L=kLearnState();
@@ -17020,6 +17020,39 @@ function kBtCard(){const v=kBtLive();return `<div class="kcard kbtcard"><div cla
 .kbtq{background:#fff;color:#14163a;border-radius:18px;padding:18px;font-size:21px;font-weight:900;line-height:1.3;margin:8px 0}.kbte{font-size:clamp(26px,9vw,44px);margin:8px 0;letter-spacing:.06em;word-break:break-word;line-height:1.25}
 .kbto{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kbto button{padding:18px 8px;border-radius:16px;border:0;background:#fff;color:#14163a;font:900 19px inherit;cursor:pointer;min-height:68px}.kbto button.ok{background:#2ec27e;color:#fff}.kbto button.bad{background:#ff4d6d;color:#fff}.kbto button.dim{opacity:.45}
 .kbtf{background:rgba(255,255,255,.12);border-radius:12px;padding:10px;margin-top:10px;font-size:14.5px;text-align:left}`;document.head.appendChild(st)})();
+
+/* ================= Kids: step-by-step math lessons (owner Nov 30 2026: "add advanced math learning step by step") =================
+   Three Genius Lessons tracks, 4 lessons each (Kid, Rookie, Pro, Elite). Each card is one step of a worked example, then 3
+   questions. Uses the existing Genius Lessons engine in kids_more.js (KLT / KLESS: [title, [cards], [[question, [options], right index]]]).
+   Every answer below was checked by hand; keep it that way. */
+KLT.push(["mfrac","🍕","Fractions & Percents, Step by Step"],["malg","🧮","Algebra, Step by Step"],["mgeo","📐","Geometry & Powers, Step by Step"]);
+KLESS.mfrac=[
+ ["Adding fractions with the same bottom",["Step 1: Look at 1/4 + 2/4. The bottom numbers (denominators) are the same: 4.","Step 2: When the bottoms match, keep the bottom and add the tops: 1 + 2 = 3.","Step 3: The answer is 3/4. Picture a pizza cut in 4: 1 slice plus 2 slices is 3 slices.","Remember: never add the bottoms! 1/4 + 2/4 is NOT 3/8."],
+  [["2/5 + 1/5 = ?",["3/5","3/10","2/5"],0],["3/8 + 4/8 = ?",["7/8","7/16","1/8"],0],["When the bottoms are the same, you…",["Add the tops, keep the bottom","Add the tops and the bottoms","Multiply the bottoms"],0]]],
+ ["Adding fractions with different bottoms",["Step 1: Look at 1/3 + 1/4. The bottoms are different, so we need a common bottom.","Step 2: Find a number both 3 and 4 go into. 3 × 4 = 12, so use 12.","Step 3: Change each fraction: 1/3 = 4/12 (times 4 on top and bottom) and 1/4 = 3/12 (times 3).","Step 4: Now add: 4/12 + 3/12 = 7/12. That's the answer!"],
+  [["1/2 + 1/3 = ?",["5/6","2/5","2/6"],0],["What common bottom works for 1/4 + 1/6?",["12","10","8"],0],["2/3 + 1/6 = ?",["5/6","3/9","1/2"],0]]],
+ ["Percent of a number",["Step 1: Percent means 'out of 100'. 25% = 25/100 = 0.25.","Step 2: To find 25% of 80, change the percent to a decimal: 0.25.","Step 3: Multiply: 0.25 × 80 = 20. So 25% of 80 is 20.","Shortcut: 10% of a number is easy. Just move the decimal one place left: 10% of 80 = 8."],
+  [["10% of 60 = ?",["6","60","0.6"],0],["50% of 90 = ?",["45","50","180"],0],["A $40 game is 25% off. How much do you save?",["$10","$25","$15"],0]]],
+ ["Multiplying and dividing fractions",["Step 1: To multiply, go straight across: 2/3 × 3/5 = (2×3)/(3×5) = 6/15.","Step 2: Simplify: 6 and 15 both divide by 3, so 6/15 = 2/5.","Step 3: To divide, flip the second fraction and multiply. 2/3 ÷ 4/5 becomes 2/3 × 5/4.","Step 4: 2/3 × 5/4 = 10/12, which simplifies to 5/6. Keep, change, flip!"],
+  [["1/2 × 3/4 = ?",["3/8","4/6","3/4"],0],["3/4 ÷ 1/2 = ?",["3/2","3/8","1/2"],0],["Simplify 8/12.",["2/3","4/5","3/4"],0]]]];
+KLESS.malg=[
+ ["Order of operations",["Step 1: Math has a rule for what to do first. Remember PEMDAS: Parentheses, Exponents, Multiply/Divide, Add/Subtract.","Step 2: Look at 3 + 4 × 2. Multiply first: 4 × 2 = 8.","Step 3: Then add: 3 + 8 = 11. (Not 14!)","Step 4: With parentheses, (3 + 4) × 2, do the inside first: 7 × 2 = 14."],
+  [["2 + 3 × 4 = ?",["14","20","24"],0],["(2 + 3) × 4 = ?",["20","14","24"],0],["10 − 6 ÷ 2 = ?",["7","2","8"],0]]],
+ ["Solving one-step equations",["Step 1: An equation is a balance. x + 7 = 12 means some number plus 7 makes 12.","Step 2: Do the opposite to get x alone. The opposite of + 7 is − 7.","Step 3: Take 7 from both sides: x + 7 − 7 = 12 − 7, so x = 5.","Step 4: Check: 5 + 7 = 12. ✅ For 3x = 21, divide both sides by 3: x = 7."],
+  [["x + 9 = 15. x = ?",["6","24","9"],0],["4x = 28. x = ?",["7","24","112"],0],["x − 5 = 10. x = ?",["15","5","2"],0]]],
+ ["Solving two-step equations",["Step 1: Look at 2x + 5 = 17. Two things happen to x: times 2, then plus 5.","Step 2: Undo the plus first. Subtract 5 from both sides: 2x = 12.","Step 3: Undo the times. Divide both sides by 2: x = 6.","Step 4: Check: 2 × 6 + 5 = 12 + 5 = 17. ✅"],
+  [["3x + 4 = 19. x = ?",["5","7","15"],0],["5x − 10 = 20. x = ?",["6","2","10"],0],["What do you undo first in 2x + 5 = 17?",["The + 5","The × 2","Nothing"],0]]],
+ ["Negatives and the distributive property",["Step 1: Distribute means multiply the number outside by EACH thing inside. 3(x − 2) = 3x − 6.","Step 2: Solve 3(x − 2) = 12. Distribute: 3x − 6 = 12.","Step 3: Add 6 to both sides: 3x = 18. Divide by 3: x = 6.","Negative rules: a negative times a negative is positive (−3 × −4 = 12); a negative times a positive is negative (−3 × 4 = −12)."],
+  [["2(x + 5) = 22. x = ?",["6","8","11"],0],["−4 × −5 = ?",["20","−20","−9"],0],["Expand 4(x − 3).",["4x − 12","4x − 3","x − 12"],0]]]];
+KLESS.mgeo=[
+ ["Area of rectangles and triangles",["Step 1: Area is how much space is inside a flat shape, in square units.","Step 2: Rectangle: length × width. A 6 by 4 rectangle has area 6 × 4 = 24 square units.","Step 3: A triangle is half of a rectangle: area = ½ × base × height.","Step 4: Base 10, height 6: ½ × 10 × 6 = 30 square units."],
+  [["Area of a 7 by 3 rectangle?",["21","10","20"],0],["Triangle with base 8 and height 5. Area?",["20","40","13"],0],["A square has sides of 9. Area?",["81","36","18"],0]]],
+ ["Exponents and square roots",["Step 1: An exponent says how many times to multiply a number by itself. 2⁵ = 2 × 2 × 2 × 2 × 2.","Step 2: Multiply step by step: 2, 4, 8, 16, 32. So 2⁵ = 32.","Step 3: A square root asks: what number times itself makes this? √49 = 7 because 7 × 7 = 49.","Fun fact: any number to the power 0 is 1, so 5⁰ = 1."],
+  [["3⁴ = ?",["81","12","64"],0],["√64 = ?",["8","32","16"],0],["10³ = ?",["1,000","30","100"],0]]],
+ ["The Pythagorean theorem",["Step 1: In a right triangle, the longest side (opposite the square corner) is the hypotenuse, c.","Step 2: The rule is a² + b² = c².","Step 3: Sides 3 and 4: 3² + 4² = 9 + 16 = 25.","Step 4: c² = 25, so c = √25 = 5. The hypotenuse is 5."],
+  [["Legs 6 and 8. Hypotenuse?",["10","14","12"],0],["Legs 5 and 12. Hypotenuse?",["13","17","15"],0],["Which side is the hypotenuse?",["The side across from the right angle","The shortest side","Any side"],0]]],
+ ["Circles: circumference and area",["Step 1: The radius (r) goes from the center to the edge. The diameter is 2 × r.","Step 2: Circumference (distance around) = 2 × π × r. Use π ≈ 3.14.","Step 3: For r = 3: 2 × 3.14 × 3 = 18.84.","Step 4: Area = π × r × r. For r = 3: 3.14 × 9 = 28.26 square units."],
+  [["Radius 5. Diameter?",["10","25","2.5"],0],["Radius 10. Area (π ≈ 3.14)?",["314","62.8","31.4"],0],["Radius 2. Circumference (π ≈ 3.14)?",["12.56","6.28","4"],0]]]];
 
 /* ================= Tap-to-explain glossary (study app and Foundation course, every section) =================
    Any abbreviation or term of art in lesson, question and explanation text gets a dotted underline. Tap it: a small sheet
@@ -31564,6 +31597,35 @@ async function refClaimNow(){try{const r=localStorage.getItem("slRef");if(!r||!c
 setTimeout(refClaimNow,4000);
 window.refInfoGet=async function(){if(!cs)return null;try{const{st,j}=await csReq("/ref");return st===200?j:null}catch(_){return null}};
 
+/* ================= Total study time, every app (owner Nov 30 2026: "add total study time too in apps") =================
+   Counts only real study: the page is visible AND the person tapped, typed or scrolled in the last 60 seconds. Stored on the
+   device in localStorage "slTime": {g: {s: study apps, k: kids app} each {t: total seconds, d: {"YYYY-MM-DD": seconds}}, a: {appKey: seconds}}; study and kids time are kept apart, since a parent and child often share a phone. Days older than
+   60 are trimmed. Shown as a small card on the study home screens and on the kids home ("Learning time"). */
+(function(){
+  const KEY="slTime";let last=Date.now(),buf=0;
+  const get=()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(_){}o.a=o.a||{};o.g=o.g||{};for(const g of ["s","k"]){o.g[g]=o.g[g]||{};o.g[g].t=o.g[g].t||0;o.g[g].d=o.g[g].d||{}}return o};
+  const today=()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")};
+  const appKey=()=>{try{if(typeof view!=="undefined"&&view==="kids")return "kids";if(typeof SLAPP==="function"&&SLAPP())return SLAPP();if(typeof part!=="undefined"&&typeof PARTS!=="undefined"&&PARTS[part])return "p"+part}catch(_){}return "study"};
+  ["pointerdown","keydown","touchstart","scroll","wheel"].forEach(n=>addEventListener(n,()=>{last=Date.now()},{passive:true,capture:true}));
+  function flush(){if(!buf)return;const o=get(),d=today(),k=appKey(),G=o.g[k==="kids"?"k":"s"];G.t+=buf;G.d[d]=(G.d[d]||0)+buf;o.a[k]=(o.a[k]||0)+buf;buf=0;
+    for(const g of ["s","k"]){const D=o.g[g].d,keys=Object.keys(D).sort();while(keys.length>60)delete D[keys.shift()]}try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}
+  setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-last<60000){buf+=5;if(buf>=30)flush()}},5000);
+  addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});addEventListener("pagehide",flush);
+  window.slTimeFmt=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} h ${m} min`:m?`${m} min`:`${s<60&&s>0?"<1":0} min`};
+  window.slTimeStats=(kids)=>{flush();const O=get(),o=O.g[kids?"k":"s"],n=new Date();let wk=0;for(let i=0;i<7;i++){const x=new Date(n);x.setDate(n.getDate()-i);const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");wk+=o.d[k]||0}
+    let streak=0;for(let i=0;i<60;i++){const x=new Date(n);x.setDate(n.getDate()-i);const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");if((o.d[k]||0)>=60)streak++;else if(i>0)break}
+    return{today:o.d[today()]||0,week:wk,total:o.t,streak}};
+  window.slTimeCard=(kids)=>{const s=slTimeStats(kids);
+    return `<div class="sltime${kids?" kcard":""}" id="sltime"><b>⏱️ ${kids?"Learning time":"Study time"}</b><span>Today <em>${slTimeFmt(s.today)}</em></span><span>7 days <em>${slTimeFmt(s.week)}</em></span><span>Total <em>${slTimeFmt(s.total)}</em></span>${s.streak>1?`<span>🔥 ${s.streak}-day streak</span>`:""}</div>`};
+  const st=document.createElement("style");st.textContent=`.sltime{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(127,127,127,.12);font-size:14px;line-height:1.3}.sltime b{width:100%;font-size:15px}.sltime em{font-style:normal;font-weight:800}.kids .sltime{background:rgba(255,255,255,.1)}`;document.head.appendChild(st);
+  /* study app: show on the start screen and each section's home screen */
+  const put=()=>{try{const v=document.getElementById("view");if(!v||document.getElementById("sltime")||(typeof view!=="undefined"&&view==="kids"))return;if(typeof view!=="undefined"&&view!=="home"&&view!=="start")return;v.insertAdjacentHTML("afterbegin",slTimeCard(false))}catch(_){}};
+  try{if(typeof renderHome==="function"){const RH=renderHome;renderHome=function(){const r=RH.apply(this,arguments);put();return r}}
+    if(typeof renderStart==="function"){const RS=renderStart;renderStart=function(){const r=RS.apply(this,arguments);put();return r}}}catch(_){}
+  /* kids app: a card on the home screen */
+  try{if(typeof kReportCard==="function"){const RC=kReportCard;kReportCard=function(){let h=RC.apply(this,arguments);try{if(KS().setup)h+=slTimeCard(true)}catch(_){}return h}}}catch(_){}
+})();
+
 _TY=0;
 /* ---- EA exam window (Version 2026-11-27a). The window July 1, 2026 - Feb 28, 2027 tests tax year 2025; the next window
    (expected May 1, 2027 - Feb 29, 2028) tests tax year 2026. The choice is kept in localStorage "ea-eay"; from March 1, 2027
@@ -32276,7 +32338,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28es";
+const BUILD="Version 28et";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");

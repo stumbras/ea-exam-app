@@ -1,0 +1,32 @@
+/* ================= Kids: step-by-step math lessons (owner Nov 30 2026: "add advanced math learning step by step") =================
+   Three Genius Lessons tracks, 4 lessons each (Kid, Rookie, Pro, Elite). Each card is one step of a worked example, then 3
+   questions. Uses the existing Genius Lessons engine in kids_more.js (KLT / KLESS: [title, [cards], [[question, [options], right index]]]).
+   Every answer below was checked by hand; keep it that way. */
+KLT.push(["mfrac","🍕","Fractions & Percents, Step by Step"],["malg","🧮","Algebra, Step by Step"],["mgeo","📐","Geometry & Powers, Step by Step"]);
+KLESS.mfrac=[
+ ["Adding fractions with the same bottom",["Step 1: Look at 1/4 + 2/4. The bottom numbers (denominators) are the same: 4.","Step 2: When the bottoms match, keep the bottom and add the tops: 1 + 2 = 3.","Step 3: The answer is 3/4. Picture a pizza cut in 4: 1 slice plus 2 slices is 3 slices.","Remember: never add the bottoms! 1/4 + 2/4 is NOT 3/8."],
+  [["2/5 + 1/5 = ?",["3/5","3/10","2/5"],0],["3/8 + 4/8 = ?",["7/8","7/16","1/8"],0],["When the bottoms are the same, you…",["Add the tops, keep the bottom","Add the tops and the bottoms","Multiply the bottoms"],0]]],
+ ["Adding fractions with different bottoms",["Step 1: Look at 1/3 + 1/4. The bottoms are different, so we need a common bottom.","Step 2: Find a number both 3 and 4 go into. 3 × 4 = 12, so use 12.","Step 3: Change each fraction: 1/3 = 4/12 (times 4 on top and bottom) and 1/4 = 3/12 (times 3).","Step 4: Now add: 4/12 + 3/12 = 7/12. That's the answer!"],
+  [["1/2 + 1/3 = ?",["5/6","2/5","2/6"],0],["What common bottom works for 1/4 + 1/6?",["12","10","8"],0],["2/3 + 1/6 = ?",["5/6","3/9","1/2"],0]]],
+ ["Percent of a number",["Step 1: Percent means 'out of 100'. 25% = 25/100 = 0.25.","Step 2: To find 25% of 80, change the percent to a decimal: 0.25.","Step 3: Multiply: 0.25 × 80 = 20. So 25% of 80 is 20.","Shortcut: 10% of a number is easy. Just move the decimal one place left: 10% of 80 = 8."],
+  [["10% of 60 = ?",["6","60","0.6"],0],["50% of 90 = ?",["45","50","180"],0],["A $40 game is 25% off. How much do you save?",["$10","$25","$15"],0]]],
+ ["Multiplying and dividing fractions",["Step 1: To multiply, go straight across: 2/3 × 3/5 = (2×3)/(3×5) = 6/15.","Step 2: Simplify: 6 and 15 both divide by 3, so 6/15 = 2/5.","Step 3: To divide, flip the second fraction and multiply. 2/3 ÷ 4/5 becomes 2/3 × 5/4.","Step 4: 2/3 × 5/4 = 10/12, which simplifies to 5/6. Keep, change, flip!"],
+  [["1/2 × 3/4 = ?",["3/8","4/6","3/4"],0],["3/4 ÷ 1/2 = ?",["3/2","3/8","1/2"],0],["Simplify 8/12.",["2/3","4/5","3/4"],0]]]];
+KLESS.malg=[
+ ["Order of operations",["Step 1: Math has a rule for what to do first. Remember PEMDAS: Parentheses, Exponents, Multiply/Divide, Add/Subtract.","Step 2: Look at 3 + 4 × 2. Multiply first: 4 × 2 = 8.","Step 3: Then add: 3 + 8 = 11. (Not 14!)","Step 4: With parentheses, (3 + 4) × 2, do the inside first: 7 × 2 = 14."],
+  [["2 + 3 × 4 = ?",["14","20","24"],0],["(2 + 3) × 4 = ?",["20","14","24"],0],["10 − 6 ÷ 2 = ?",["7","2","8"],0]]],
+ ["Solving one-step equations",["Step 1: An equation is a balance. x + 7 = 12 means some number plus 7 makes 12.","Step 2: Do the opposite to get x alone. The opposite of + 7 is − 7.","Step 3: Take 7 from both sides: x + 7 − 7 = 12 − 7, so x = 5.","Step 4: Check: 5 + 7 = 12. ✅ For 3x = 21, divide both sides by 3: x = 7."],
+  [["x + 9 = 15. x = ?",["6","24","9"],0],["4x = 28. x = ?",["7","24","112"],0],["x − 5 = 10. x = ?",["15","5","2"],0]]],
+ ["Solving two-step equations",["Step 1: Look at 2x + 5 = 17. Two things happen to x: times 2, then plus 5.","Step 2: Undo the plus first. Subtract 5 from both sides: 2x = 12.","Step 3: Undo the times. Divide both sides by 2: x = 6.","Step 4: Check: 2 × 6 + 5 = 12 + 5 = 17. ✅"],
+  [["3x + 4 = 19. x = ?",["5","7","15"],0],["5x − 10 = 20. x = ?",["6","2","10"],0],["What do you undo first in 2x + 5 = 17?",["The + 5","The × 2","Nothing"],0]]],
+ ["Negatives and the distributive property",["Step 1: Distribute means multiply the number outside by EACH thing inside. 3(x − 2) = 3x − 6.","Step 2: Solve 3(x − 2) = 12. Distribute: 3x − 6 = 12.","Step 3: Add 6 to both sides: 3x = 18. Divide by 3: x = 6.","Negative rules: a negative times a negative is positive (−3 × −4 = 12); a negative times a positive is negative (−3 × 4 = −12)."],
+  [["2(x + 5) = 22. x = ?",["6","8","11"],0],["−4 × −5 = ?",["20","−20","−9"],0],["Expand 4(x − 3).",["4x − 12","4x − 3","x − 12"],0]]]];
+KLESS.mgeo=[
+ ["Area of rectangles and triangles",["Step 1: Area is how much space is inside a flat shape, in square units.","Step 2: Rectangle: length × width. A 6 by 4 rectangle has area 6 × 4 = 24 square units.","Step 3: A triangle is half of a rectangle: area = ½ × base × height.","Step 4: Base 10, height 6: ½ × 10 × 6 = 30 square units."],
+  [["Area of a 7 by 3 rectangle?",["21","10","20"],0],["Triangle with base 8 and height 5. Area?",["20","40","13"],0],["A square has sides of 9. Area?",["81","36","18"],0]]],
+ ["Exponents and square roots",["Step 1: An exponent says how many times to multiply a number by itself. 2⁵ = 2 × 2 × 2 × 2 × 2.","Step 2: Multiply step by step: 2, 4, 8, 16, 32. So 2⁵ = 32.","Step 3: A square root asks: what number times itself makes this? √49 = 7 because 7 × 7 = 49.","Fun fact: any number to the power 0 is 1, so 5⁰ = 1."],
+  [["3⁴ = ?",["81","12","64"],0],["√64 = ?",["8","32","16"],0],["10³ = ?",["1,000","30","100"],0]]],
+ ["The Pythagorean theorem",["Step 1: In a right triangle, the longest side (opposite the square corner) is the hypotenuse, c.","Step 2: The rule is a² + b² = c².","Step 3: Sides 3 and 4: 3² + 4² = 9 + 16 = 25.","Step 4: c² = 25, so c = √25 = 5. The hypotenuse is 5."],
+  [["Legs 6 and 8. Hypotenuse?",["10","14","12"],0],["Legs 5 and 12. Hypotenuse?",["13","17","15"],0],["Which side is the hypotenuse?",["The side across from the right angle","The shortest side","Any side"],0]]],
+ ["Circles: circumference and area",["Step 1: The radius (r) goes from the center to the edge. The diameter is 2 × r.","Step 2: Circumference (distance around) = 2 × π × r. Use π ≈ 3.14.","Step 3: For r = 3: 2 × 3.14 × 3 = 18.84.","Step 4: Area = π × r × r. For r = 3: 3.14 × 9 = 28.26 square units."],
+  [["Radius 5. Diameter?",["10","25","2.5"],0],["Radius 10. Area (π ≈ 3.14)?",["314","62.8","31.4"],0],["Radius 2. Circumference (π ≈ 3.14)?",["12.56","6.28","4"],0]]]];
