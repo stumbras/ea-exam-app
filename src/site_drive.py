@@ -37,6 +37,16 @@ CTA = ('<div class="cta"><h2>Going for a CDL?</h2><p>CDL Permit Prep covers Gene
        '<p>Studying for a career license? Every exam app (Enrolled Agent, Series 65, SIE, MLO, Texas Adjuster, Customs Broker, EDPNA, CDL) for 12 months: $49. <a class="lk" href="https://www.solvinglifellc.com/product-page/all-4-exam-study-apps-12-months-buy-one-get-all?utm_source=free_test_page&utm_medium=site&utm_campaign=drive">See the bundle</a> or <a class="lk" href="apps">see the study apps</a>.</p></div>')
 
 import json as _json
+from hero_quiz import hero_quiz
+_HQGO = "start();var q=document.getElementById('quiz');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})"
+HQD = hero_quiz("Try a test question now", "You come to a red, eight-sided sign. What must you do?",
+    ["Slow down and go if clear", "Come to a complete stop", "Yield only to trucks", "Stop only at night"], 1,
+    "A red octagon is a STOP sign. Stop completely at the line (or before the crosswalk or intersection), yield to traffic and pedestrians, then go when it is safe.",
+    "Keep going: full practice test", _HQGO, ["Free", "No sign-in", "All 50 states", "Answers explained"])
+HQM = hero_quiz("Try a test question now", "When riding a motorcycle through a curve, where should you look?",
+    ["At the road right in front of your wheel", "Through the turn, where you want to go", "At the center line only", "Down at your speedometer"], 1,
+    "Turn your head and look through the turn to where you want to go. The motorcycle tends to go where you look.",
+    "Keep going: full practice test", _HQGO, ["Free", "No sign-in", "Answers explained", "Works on any phone"])
 _SG=[l.rstrip("\n").split("|") for l in open("free/signs.txt") if l.strip() and not l.startswith("#")]
 _CAR=[l.rstrip("\n").split("|") for l in open("free/car.txt") if l.strip() and not l.startswith("#")]
 SIGNS_GAL=('<h2>Road signs and signals you must know</h2><p>Tap a sign to see what it means.</p><div id="signgal" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px"></div>'
@@ -82,6 +92,7 @@ def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0, faqs=None, 
 <header class="top"><div class="wrap"><a class="brand" href="./">Solving Life LLC</a><nav class="main" aria-label="Main"><a href="drivers-license-practice-test">Driver's test</a><a href="motorcycle-permit-practice-test">Motorcycle test</a><a href="citizenship-test">Citizenship test</a></nav></div></header>
 <main class="page">
 <h1>{E(h1)}</h1>
+{HQM if fn.startswith("motorcycle") else HQD}
 <div class="tool"><div id="quiz"><button class="go" onclick="start()">Start a free {n}-question practice test &rarr;</button><p class="prog">No sign-in. Answers and explanations after every question.</p></div></div>
 {intro}
 {APPBTN_M if fn.startswith("motorcycle") else (APPBTN_D.replace("drive-app?drive","drive-app?drive&amp;st="+st.replace(" ","+")) if st else APPBTN_D)}

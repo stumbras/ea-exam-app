@@ -4,6 +4,7 @@ free/es.txt is our own Spanish study translation (n|question|answers split by ;)
 check them against uscis.gov/citizenship/testupdates whenever an office changes hands, then rebuild."""
 import json, html
 from promo import PROMO, PROMO_CSS, TOPBAR
+from hero_quiz import hero_quiz
 E = html.escape
 Q = json.load(open("free/civics.json"))
 ES = {}
@@ -41,6 +42,11 @@ CTA = ('<div class="cta"><h2>Need help with your U.S. tax return?</h2><p>USCIS c
        'Solving Life LLC prepares tax returns from simple to complicated: individual and family, self-employed and small business, nonresident (1040-NR), amended and prior-year returns. Single $60, married filing jointly $80, with kids $100, one state included. We beat any posted price by $20.</p>'
        '<p><a class="btn btn-main" href="https://www.solvinglifellc.com/pricing?utm_source=free_test_page&utm_medium=site&utm_campaign=civics">See tax prices</a></p>'
        '<p>Studying for a career license too? Every exam app (Enrolled Agent, Series 65, SIE, MLO, Texas Adjuster, Customs Broker, EDPNA, CDL) for 12 months: $49. <a style="color:#9FE1CB" href="https://www.solvinglifellc.com/product-page/all-4-exam-study-apps-12-months-buy-one-get-all?utm_source=free_test_page&utm_medium=site&utm_campaign=civics">Get the bundle</a> or <a style="color:#9FE1CB" href="apps">see the study apps</a>.</p></div>')
+HQ = hero_quiz("Try a real test question now", "What is the form of government of the United States?",
+    ["Monarchy", "Republic", "Dictatorship", "Communist state"], 1,
+    "The United States is a republic: a constitution-based federal republic and a representative democracy. That is one of the official 2025 test answers.",
+    "Keep going: 20-question practice test", "slStartDemo('test')",
+    ["Free", "No sign-in", "All 128 official 2025 questions", "English + Español"])
 page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -67,7 +73,8 @@ page = f"""<!doctype html>
 <header class="top"><div class="wrap"><a class="brand" href="./">Solving Life LLC</a><nav class="main" aria-label="Main"><a href="./">Home</a><a href="drivers-license-practice-test">Driver's test</a><a href="free-practice-questions">License exams</a></nav></div></header>
 <main class="page">
 <h1>Free U.S. citizenship test practice</h1>
-<div class="herocta"><button class="main" onclick="slStartDemo('test')">Start the free practice test (20 questions) &rarr;</button><a href="https://study.solvinglifewith.com/cit-app?cit&amp;utm_source=lp_cit&amp;utm_medium=hero&amp;utm_campaign=cit" data-ev="app_open">Or open the free app: flashcards and mock tests</a></div>
+{HQ}
+<div class="herocta"><button class="main" onclick="slStartDemo('test')">Take the full 20-question practice test &rarr;</button><a href="https://study.solvinglifewith.com/cit-app?cit&amp;utm_source=lp_cit&amp;utm_medium=hero&amp;utm_campaign=cit" data-ev="app_open">Or open the free app: flashcards and mock tests</a></div>
 <p>All 128 official civics questions and answers for the <b>2025 version</b> of the naturalization test, from USCIS. Free, no sign-in.</p>
 <ul>
 <li><b>Filed Form N-400 on or after October 20, 2025:</b> you take this 2025 version. The officer asks up to 20 questions out loud. You need 12 correct.</li>
