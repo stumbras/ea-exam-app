@@ -41,7 +41,7 @@ let kLbData=null,kLbAt=0,kLbBusy=false;
 function kLbK(){const k=KS();if(!k.lb){const b=new Uint8Array(12);crypto.getRandomValues(b);k.lb={id:[...b].map(x=>x.toString(16).padStart(2,"0")).join(""),a:Math.floor(Math.random()*24),b:Math.floor(Math.random()*24),off:0};persist()}return k.lb}
 function kLbSync(force){try{if(window.slBot||/[?&]utm_source=qa/.test(location.search)||kLbBusy||!navigator.onLine)return;const k=KS();if(!k.setup)return;const L=kLbK();if(!force&&Date.now()-kLbAt<5*60000)return;kLbBusy=true;kLbAt=Date.now();
   let g=0;try{if(k.grown)g=13;else{const b=kBrain();g=b.known?b.g:0}}catch(_){}
-  const body=L.off?null:JSON.stringify({id:L.id,a:L.a,b:L.b,av:String(k.avatar||"🧠").slice(0,8),xp:Math.max(0,Math.round(k.xp||0)),g});
+  const body=L.off?null:JSON.stringify({id:L.id,a:L.a,b:L.b,av:String(k.avatar||"🧠").slice(0,8),nm:String(k.name||"").slice(0,30),xp:Math.max(0,Math.round(k.xp||0)),g});
   fetch(KLB_URL+(L.off?"?off="+L.id:""),body?{method:"POST",headers:{"content-type":"text/plain"},body}:{method:"GET"}).then(r=>r.json()).then(j=>{kLbData=j;kLbBusy=false;const el=document.getElementById("klb");if(el)el.outerHTML=kLbCard()}).catch(()=>{kLbBusy=false})}catch(_){kLbBusy=false}}
 function kLbCard(){const k=KS();if(!k.setup)return "";const L=kLbK(),D=kLbData;
   if(L.off)return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard <span class="ksmall">off</span></div><div class="ksmall">You're hidden from the leaderboard.</div><button class="kbtn ghost" style="margin-top:6px" onclick="kLbOff(0)">Show me again</button></div>`;
@@ -50,7 +50,7 @@ function kLbCard(){const k=KS();if(!k.setup)return "";const L=kLbK(),D=kLbData;
   const rows=D.top.map((r,i)=>`<div class="klbr${r.me?" me":""}"><b>${i<3?["🥇","🥈","🥉"][i]:i+1}</b><span class="klba">${esc(r.av||"🧠")}</span><span class="klbn">${esc(r.nick)}${r.me?" (you)":""}</span><em>${r.g?(r.g>=13?"👨 Parent":r.g>=9?"HS":"Gr "+r.g)+" · ":""}⚡ ${Number(r.xp).toLocaleString()}</em></div>`).join("");
   const mine=D.top.some(r=>r.me)?"":(D.rank?`<div class="klbr me"><b>${D.rank}</b><span class="klba">${esc(String(k.avatar||"🧠"))}</span><span class="klbn">${esc(D.nick||"You")} (you)</span><em>⚡ ${Number(k.xp||0).toLocaleString()}</em></div>`:"");
   return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard <span class="ksmall">top ${D.top.length} of ${D.n} players · by ⚡ XP</span></div>${rows}${mine}
-   <div class="ksmall" style="margin-top:6px">Hero names only, never real names. Earn ⚡ by answering questions. <a href="#" onclick="kLbOff(1);return false" style="color:inherit">Hide me</a></div></div>`}
+   <div class="ksmall" style="margin-top:6px">Shows the first name typed in the app (or a hero name). Earn ⚡ by answering questions. <a href="#" onclick="kLbOff(1);return false" style="color:inherit">Hide me</a></div></div>`}
 function kLbOff(v){const L=kLbK();L.off=v?1:0;persist();kLbData=null;kLbAt=0;const el=document.getElementById("klb");if(el)el.outerHTML=kLbCard();kLbSync(true)}
 /* home screen: install guide at the top (first visits), leaderboard under the report card */
 (function(){const RC=kReportCard;kReportCard=function(){let h="";try{h=kInCard()}catch(_){}h+=RC();try{h+=kLbCard();setTimeout(()=>kLbSync(false),300)}catch(_){}return h};
