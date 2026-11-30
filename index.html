@@ -16513,6 +16513,58 @@ function kGrTop(n){try{const A=kCovAreas(),out=[];for(const a of A){if(a.kind===
 (function(){const st=document.createElement("style");st.textContent=`.kcg{display:inline-block;margin-top:3px;font-size:11px;font-weight:900;text-decoration:none;background:#14163a;color:#fff;border-radius:8px;padding:1px 6px}.kcg.dim{background:rgba(0,0,0,.08);color:inherit;font-weight:800;opacity:.75}.kcov .kcg{grid-column:2;justify-self:start;white-space:nowrap}.kcov .kcg.dim{background:rgba(255,255,255,.12)}
 .krtop{display:block;font-size:12px;font-weight:800;margin-top:3px}.kshgr{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:2px 0 8px;font-size:13px;font-weight:900}.kshgr b{background:#14163a;color:#fff;border-radius:10px;padding:2px 8px}.kshgr.ok b{background:#1f8a4c}`;document.head.appendChild(st)})();
 
+/* ================= Kids: "put it on your phone" guide + leaderboard =================
+   1) Install guide: the first time the kids app opens in a browser (not yet installed), a card on the home screen
+      shows the steps for this device (iPhone/iPad Safari, Android Chrome, computer). One tap installs where the
+      browser allows it (beforeinstallprompt). "Later" hides it for 3 days; "Don't show again" hides it for good.
+      It never shows inside the installed app.
+   2) Leaderboard (owner: visible once at least 5 kids play; top 10 once 10 play). Privacy: no names. Each device
+      gets a random id and a hero nickname made from two fixed word lists (the server builds it, so no free text).
+      Only nickname, avatar emoji, XP and estimated grade are sent. A child or parent can switch it off. */
+const KIN_K="kidsInstall";
+function kInSt(){try{return JSON.parse(localStorage.getItem(KIN_K)||"{}")}catch(_){return{}}}
+function kInSet(o){try{localStorage.setItem(KIN_K,JSON.stringify(Object.assign(kInSt(),o)))}catch(_){}}
+function kInInstalled(){try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(_){return false}}
+function kInDev(){const u=navigator.userAgent||"";if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return /CriOS|FxiOS|EdgiOS/.test(u)?"ios-other":"ios";if(/Android/.test(u))return "android";return "pc"}
+function kInShow(){if(kInInstalled())return false;const s=kInSt();if(s.never)return false;if(s.later&&Date.now()-s.later<3*864e5)return false;return true}
+function kInCard(){if(!kInShow())return "";const d=kInDev(),bip=!!window.__bip;
+  const steps=d==="ios"?["Tap the <b>Share</b> button <span class=\"kink\">⬆️</span> at the bottom of Safari","Scroll down and tap <b>Add to Home Screen</b> <span class=\"kink\">➕</span>","Tap <b>Add</b>. The 🧠 icon appears on your home screen!"]
+   :d==="ios-other"?["Open this page in <b>Safari</b> (the blue compass app)","Tap <b>Share</b> <span class=\"kink\">⬆️</span>, then <b>Add to Home Screen</b>","Tap <b>Add</b>. The 🧠 icon appears on your home screen!"]
+   :d==="android"?["Tap the <b>⋮</b> menu at the top right of Chrome","Tap <b>Install app</b> (or <b>Add to Home screen</b>)","Tap <b>Install</b>. The 🧠 icon appears with your apps!"]
+   :["Click the <b>install icon</b> at the right end of the address bar (Chrome or Edge)","Or open the <b>⋮</b> menu and choose <b>Install Becoming Genius</b>","It opens in its own window, like a real app"];
+  return `<div class="kcard kinst" id="kinst"><div class="kh">📲 Put Becoming Genius on your ${d==="pc"?"computer":"phone"}!</div>
+   <div class="ksmall" style="margin-bottom:6px">It's free. It opens with one tap, fills the whole screen and works without internet.</div>
+   ${bip?`<button class="kbtn green" style="width:100%;margin-bottom:8px" onclick="kInGo()">📲 Install now (one tap)</button><div class="ksmall" style="margin-bottom:4px">Or do it yourself:</div>`:""}
+   <ol class="kinol">${steps.map(x=>`<li>${x}</li>`).join("")}</ol>
+   <div class="kinrow"><button class="kbtn ghost" onclick="kInLater()">Later</button><button class="kbtn ghost" onclick="kInNever()">Don't show again</button></div></div>`}
+function kInGo(){const e=window.__bip;if(!e)return;try{e.prompt();e.userChoice.then(c=>{if(c&&c.outcome==="accepted"){kInSet({never:1});const el=document.getElementById("kinst");if(el)el.remove()}window.__bip=null})}catch(_){}}
+function kInLater(){kInSet({later:Date.now()});const el=document.getElementById("kinst");if(el)el.remove()}
+function kInNever(){kInSet({never:1});const el=document.getElementById("kinst");if(el)el.remove()}
+addEventListener("beforeinstallprompt",()=>{setTimeout(()=>{const el=document.getElementById("kinst");if(el)el.outerHTML=kInCard()},50)});
+addEventListener("appinstalled",()=>{kInSet({never:1});const el=document.getElementById("kinst");if(el)el.remove()});
+
+/* ---------- leaderboard ---------- */
+const KLB_URL="https://solvinglife-seo.linaskerbelis.workers.dev/lb";
+let kLbData=null,kLbAt=0,kLbBusy=false;
+function kLbK(){const k=KS();if(!k.lb){const b=new Uint8Array(12);crypto.getRandomValues(b);k.lb={id:[...b].map(x=>x.toString(16).padStart(2,"0")).join(""),a:Math.floor(Math.random()*24),b:Math.floor(Math.random()*24),off:0};persist()}return k.lb}
+function kLbSync(force){try{if(window.slBot||kLbBusy||!navigator.onLine)return;const k=KS();if(!k.setup)return;const L=kLbK();if(!force&&Date.now()-kLbAt<5*60000)return;kLbBusy=true;kLbAt=Date.now();
+  let g=0;try{const b=kBrain();g=b.known?b.g:0}catch(_){}
+  const body=L.off?null:JSON.stringify({id:L.id,a:L.a,b:L.b,av:String(k.avatar||"🧠").slice(0,8),xp:Math.max(0,Math.round(k.xp||0)),g});
+  fetch(KLB_URL+(L.off?"?off="+L.id:""),body?{method:"POST",headers:{"content-type":"text/plain"},body}:{method:"GET"}).then(r=>r.json()).then(j=>{kLbData=j;kLbBusy=false;const el=document.getElementById("klb");if(el)el.outerHTML=kLbCard()}).catch(()=>{kLbBusy=false})}catch(_){kLbBusy=false}}
+function kLbCard(){const k=KS();if(!k.setup)return "";const L=kLbK(),D=kLbData;
+  if(L.off)return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard <span class="ksmall">off</span></div><div class="ksmall">You're hidden from the leaderboard.</div><button class="kbtn ghost" style="margin-top:6px" onclick="kLbOff(0)">Show me again</button></div>`;
+  if(!D)return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard</div><div class="ksmall">Loading…</div></div>`;
+  if(!D.top||!D.top.length)return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard <span class="ksmall">coming soon</span></div><div class="ksmall">It opens when 5 kids are playing. Share the app with friends to unlock it! Your secret hero name: <b>${esc(D.nick||"")}</b></div></div>`;
+  const rows=D.top.map((r,i)=>`<div class="klbr${r.me?" me":""}"><b>${i<3?["🥇","🥈","🥉"][i]:i+1}</b><span class="klba">${esc(r.av||"🧠")}</span><span class="klbn">${esc(r.nick)}${r.me?" (you)":""}</span><em>${r.g?(r.g>=9?"HS":"Gr "+r.g)+" · ":""}⚡ ${Number(r.xp).toLocaleString()}</em></div>`).join("");
+  const mine=D.top.some(r=>r.me)?"":(D.rank?`<div class="klbr me"><b>${D.rank}</b><span class="klba">${esc(String(k.avatar||"🧠"))}</span><span class="klbn">${esc(D.nick||"You")} (you)</span><em>⚡ ${Number(k.xp||0).toLocaleString()}</em></div>`:"");
+  return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard <span class="ksmall">top ${D.top.length} of ${D.n} players · by ⚡ XP</span></div>${rows}${mine}
+   <div class="ksmall" style="margin-top:6px">Hero names only, never real names. Earn ⚡ by answering questions. <a href="#" onclick="kLbOff(1);return false" style="color:inherit">Hide me</a></div></div>`}
+function kLbOff(v){const L=kLbK();L.off=v?1:0;persist();kLbData=null;kLbAt=0;const el=document.getElementById("klb");if(el)el.outerHTML=kLbCard();kLbSync(true)}
+/* home screen: install guide at the top (first visits), leaderboard under the report card */
+(function(){const RC=kReportCard;kReportCard=function(){let h="";try{h=kInCard()}catch(_){}h+=RC();try{h+=kLbCard();setTimeout(()=>kLbSync(false),300)}catch(_){}return h};
+  const st=document.createElement("style");st.textContent=`.kinst{border:2px solid #2ec27e}.kinol{margin:0 0 8px 20px;padding:0;font-size:14.5px;font-weight:700;line-height:1.5}.kinol li{margin:3px 0}.kink{display:inline-block;background:rgba(255,255,255,.18);border-radius:6px;padding:0 4px}.kinrow{display:flex;gap:8px}.kinrow .kbtn{flex:1;font-size:13px;padding:8px}
+.klbr{display:grid;grid-template-columns:30px 30px 1fr auto;gap:6px;align-items:center;padding:6px 8px;border-radius:10px;font-size:14px}.klbr:nth-child(even){background:rgba(255,255,255,.05)}.klbr.me{background:rgba(46,194,126,.22);font-weight:900}.klbr b{text-align:center}.klba{font-size:20px;text-align:center}.klbn{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.klbr em{font-style:normal;font-size:12.5px;opacity:.9;white-space:nowrap}`;document.head.appendChild(st)})();
+
 /* ================= Tap-to-explain glossary (study app and Foundation course, every section) =================
    Any abbreviation or term of art in lesson, question and explanation text gets a dotted underline. Tap it: a small sheet
    says what the letters stand for and what it means in one or two plain sentences. Close it and carry on.
@@ -31642,7 +31694,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28du";
+const BUILD="Version 28dv";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
