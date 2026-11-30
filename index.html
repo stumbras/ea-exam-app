@@ -16894,7 +16894,7 @@ let kLbData=null,kLbAt=0,kLbBusy=false;
 function kLbK(){const k=KS();if(!k.lb){const b=new Uint8Array(12);crypto.getRandomValues(b);k.lb={id:[...b].map(x=>x.toString(16).padStart(2,"0")).join(""),a:Math.floor(Math.random()*24),b:Math.floor(Math.random()*24),off:0};persist()}return k.lb}
 function kLbSync(force){try{if(window.slBot||/[?&]utm_source=qa/.test(location.search)||kLbBusy||!navigator.onLine)return;const k=KS();if(!k.setup)return;const L=kLbK();const xpNow=Math.round(k.xp||0);if(!force&&xpNow===window.kLbXp&&Date.now()-kLbAt<5*60000)return;window.kLbXp=xpNow;kLbBusy=true;kLbAt=Date.now();
   let g=0;try{if(k.grown)g=13;else{const b=kBrain();g=b.known?b.g:0}}catch(_){}
-  const body=L.off?null:JSON.stringify({id:L.id,a:L.a,b:L.b,av:String(k.avatar||"🧠").slice(0,8),nm:String(k.name||"").slice(0,30),xp:Math.max(0,Math.round(k.xp||0)),g});
+  const body=L.off?null:JSON.stringify({id:L.id,a:L.a,b:L.b,av:String((typeof KAV!=="undefined"&&KAV[k.avatar|0])||"🧠").slice(0,8),nm:String(k.name||"").slice(0,30),xp:Math.max(0,Math.round(k.xp||0)),g});
   fetch(KLB_URL+(L.off?"?off="+L.id:""),body?{method:"POST",headers:{"content-type":"text/plain"},body}:{method:"GET"}).then(r=>r.json()).then(j=>{kLbData=j;kLbBusy=false;const el=document.getElementById("klb");if(el)el.outerHTML=kLbCard()}).catch(()=>{kLbBusy=false})}catch(_){kLbBusy=false}}
 function kLbCard(){const k=KS();if(!k.setup)return "";const L=kLbK(),D=kLbData;
   if(L.off)return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard <span class="ksmall">off</span></div><div class="ksmall">You're hidden from the leaderboard.</div><button class="kbtn ghost" style="margin-top:6px" onclick="kLbOff(0)">Show me again</button></div>`;
@@ -17181,6 +17181,46 @@ const KLT_LV={mfrac:4,code:5,mgeo:6,gene:6,chem:7,phys:7,malg:7,teenm:7,crypto:7
 function kPlayLevel(){try{const k=KS();const b=kBrain();if(b&&b.known)return b.g;if(k.grown)return 12;const a=typeof kAge==="function"?kAge(k):0;return a?Math.max(0,Math.min(12,a-5)):3}catch(_){return 3}}
 (function(){if(typeof kLearnView!=="function")return;const BASE=KLT.map(t=>t[0]);
   const LV=kLearnView;kLearnView=function(){try{const L=kPlayLevel(),key=t=>{const lv=KLT_LV[t[0]]??3,fit=lv<=L+1;return (fit?0:100)+(fit?Math.abs(L-lv):lv)+(BASE.indexOf(t[0])>=0?BASE.indexOf(t[0]):50)/1000};KLT.sort((a,b)=>key(a)-key(b))}catch(_){}return LV.apply(this,arguments)}})();
+
+/* ================= Kids: fun for everybody (owner Nov 30 2026: "make sure girls can use it too not just boys, make it fun
+   for everybody"; "see what app parts kids use most") =================
+   1) More avatars (added at the end, so saved avatar numbers keep pointing at the same picture).
+   2) Three new Genius Lessons tracks with wide appeal: Animal Doctor, Women Who Changed the World, Art, Color & Design.
+      Each has a grade level for the age/performance ordering in kids_teen.js. Facts checked by hand.
+   3) Which screens kids open: one anonymous 'kscr' event per screen per visit (no names), so unused parts can be fixed. */
+KAV.push("👩‍🚀","🦸‍♀️","🧚","🦄","🧜‍♀️","👩‍🔬","🐱","🐼","🦋","🐬","👸","🧑‍🎤");
+KLT.push(["vet","🐾","Animal Doctor"],["women","🌟","Women Who Changed the World"],["art","🎨","Art, Color & Design"]);
+if(typeof KLT_LV!=="undefined")Object.assign(KLT_LV,{vet:3,women:4,art:3});
+KLESS.vet=[
+ ["Animal groups",["Scientists sort animals into groups. Mammals have hair or fur and feed their babies milk: dogs, whales, people.","Birds have feathers and lay eggs. Reptiles have dry scales: snakes, lizards, turtles.","Amphibians, like frogs, start life in water and later breathe air. Fish breathe with gills.","Fun fact: a whale is a mammal, not a fish. It breathes air and feeds its baby milk."],
+  [["Which animal is a mammal?",["Dolphin","Shark","Frog"],0],["What do all birds have?",["Feathers","Fur","Gills"],0],["A frog is an…",["Amphibian","Reptile","Insect"],0]]],
+ ["What animals eat",["Herbivores eat only plants: cows, rabbits, elephants.","Carnivores eat meat: lions, sharks, eagles.","Omnivores eat both plants and meat: bears, raccoons, and most people.","A food chain shows who eats whom: grass → rabbit → fox."],
+  [["A rabbit eats only plants. It is a…",["Herbivore","Carnivore","Omnivore"],0],["A bear eats berries and fish. It is an…",["Omnivore","Herbivore","Carnivore"],0],["In grass → rabbit → fox, who eats the rabbit?",["The fox","The grass","Nobody"],0]]],
+ ["Amazing animal facts",["An octopus has three hearts and blue blood.","The blue whale is the biggest animal that has ever lived, bigger than any dinosaur.","The cheetah is the fastest land animal: it can sprint at about 60 to 70 miles per hour for short bursts.","Hummingbirds can hover and even fly backwards."],
+  [["How many hearts does an octopus have?",["3","1","8"],0],["The biggest animal that has ever lived is the…",["Blue whale","T. rex","Elephant"],0],["The fastest land animal is the…",["Cheetah","Horse","Lion"],0]]],
+ ["Being a vet",["A veterinarian (vet) is a doctor for animals. Vets go to college and then about 4 more years of vet school.","Vets check a pet's heartbeat, temperature, teeth, eyes and weight, just like a people doctor.","They give vaccines to keep pets from getting sick, and they can do surgery.","Some vets work with farm animals, zoo animals or wildlife. Good vets are patient, kind and great at science."],
+  [["A vet is a doctor for…",["Animals","Cars","Teeth only"],0],["Vaccines help pets…",["Stay healthy","Grow taller","Run faster"],0],["Which subject matters most for becoming a vet?",["Science","Sports","Music"],0]]]];
+KLESS.women=[
+ ["Marie Curie: two Nobel Prizes",["Marie Curie studied radioactivity, energy given off by some atoms.","She discovered two new elements, polonium and radium.","She won the Nobel Prize in Physics (1903) and in Chemistry (1911).","She was the first person ever to win Nobel Prizes in two different sciences."],
+  [["Marie Curie studied…",["Radioactivity","Volcanoes","Birds"],0],["Which element did she discover?",["Radium","Oxygen","Gold"],0],["How many Nobel Prizes did she win?",["2","1","4"],0]]],
+ ["Ada Lovelace and Grace Hopper: coding pioneers",["In 1843 Ada Lovelace wrote steps for Charles Babbage's planned Analytical Engine to calculate numbers. Many call it the first computer program.","She also guessed that machines could one day make music and art, not just do math.","Grace Hopper, a U.S. Navy officer, built one of the first compilers, which turn words into computer instructions.","Her team once found a real moth stuck in a computer and taped it in the log book as the first actual 'bug' found."],
+  [["Ada Lovelace is often called the first…",["Computer programmer","Astronaut","Pilot"],0],["What does a compiler do?",["Turns code into computer instructions","Fixes broken screens","Charges batteries"],0],["The famous 'bug' found by Grace Hopper's team was a…",["Moth","Spider","Snail"],0]]],
+ ["Women in space",["In 1963 Valentina Tereshkova of the Soviet Union became the first woman in space.","In 1983 Sally Ride became the first American woman in space, on the Space Shuttle Challenger.","In 1992 Mae Jemison became the first African American woman in space. She is also a doctor and an engineer.","Katherine Johnson, a NASA mathematician, checked the orbit math for John Glenn's 1962 flight by hand."],
+  [["Who was the first woman in space?",["Valentina Tereshkova","Sally Ride","Amelia Earhart"],0],["Sally Ride was the first American woman…",["In space","To fly a plane","On the Moon"],0],["Katherine Johnson was a NASA…",["Mathematician","Cook","Pilot"],0]]],
+ ["Scientists and changemakers",["Rosalind Franklin took X-ray pictures, like 'Photo 51', that helped show DNA is a double helix.","Jane Goodall studied wild chimpanzees in Tanzania and found that they make and use tools.","Malala Yousafzai spoke up for girls' right to go to school. At 17 she became the youngest Nobel Peace Prize winner.","Big idea: curiosity, courage and hard work change the world, for girls and boys."],
+  [["Rosalind Franklin's X-ray photos helped reveal the shape of…",["DNA","The Moon","Atoms in gold"],0],["Jane Goodall discovered that chimpanzees…",["Use tools","Can talk","Live in the ocean"],0],["Malala won the Nobel Peace Prize for standing up for…",["Girls' education","Space travel","Ocean animals"],0]]]];
+KLESS.art=[
+ ["The color wheel",["With paint, the primary colors are red, yellow and blue. You can't mix them from other paints.","Mix two primaries to get secondary colors: red + yellow = orange, yellow + blue = green, blue + red = purple.","Colors across from each other on the wheel are complementary, like red and green. Side by side they really pop.","Warm colors (red, orange, yellow) feel energetic. Cool colors (blue, green, purple) feel calm."],
+  [["Yellow + blue paint makes…",["Green","Orange","Purple"],0],["Which is a primary paint color?",["Red","Green","Orange"],0],["Red and green are…",["Complementary colors","The same color","Both cool colors"],0]]],
+ ["Colors on a screen",["Screens mix light, not paint. Their primary colors are red, green and blue (RGB).","Every pixel on your screen is a tiny dot made of red, green and blue light.","Red + green light = yellow. All three at full brightness = white.","Designers write colors as codes like #FF0000, which means full red, no green, no blue."],
+  [["The primary colors of light are…",["Red, green, blue","Red, yellow, blue","Black and white"],0],["All three colors of light together make…",["White","Black","Brown"],0],["#FF0000 is…",["Red","Blue","Green"],0]]],
+ ["Drawing in 3D: perspective",["Perspective makes flat drawings look deep.","Things farther away look smaller.","In one-point perspective, lines like train tracks meet at a single dot on the horizon, the vanishing point.","Overlapping helps too: a shape in front of another looks closer."],
+  [["Objects far away look…",["Smaller","Bigger","Brighter"],0],["Where do train tracks meet in a perspective drawing?",["The vanishing point","The top corner","They never get closer"],0],["A shape that overlaps another looks…",["Closer","Farther away","Upside down"],0]]],
+ ["Design like a pro",["Contrast: dark text on a light background (or the reverse) is easy to read.","Balance: spread big and small things so a page doesn't feel lopsided.","Repetition: using the same colors and fonts makes a poster or app feel like one design.","White space (empty space) is not wasted. It gives the eyes a rest and makes the important parts stand out."],
+  [["Which is easiest to read?",["Black text on white","Yellow text on white","Gray text on gray"],0],["Empty space in a design is called…",["White space","Dead space","Black hole"],0],["Using the same colors and fonts again and again is…",["Repetition","Contrast","Perspective"],0]]]];
+/* screen usage: one anonymous event per screen per visit */
+(function(){if(typeof renderKids!=="function")return;const seen={};const RK=renderKids;renderKids=function(){const r=RK.apply(this,arguments);
+  try{const s=(KV&&KV.scr)||"";const key=s+(s==="learn"&&KV.ltr?":"+KV.ltr:"");if(key&&!seen[key]&&window.slEv){seen[key]=1;slEv("kscr",key.slice(0,40))}}catch(_){}return r}})();
 
 /* ================= Tap-to-explain glossary (study app and Foundation course, every section) =================
    Any abbreviation or term of art in lesson, question and explanation text gets a dotted underline. Tap it: a small sheet
@@ -32526,7 +32566,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28fj";
+const BUILD="Version 28fk";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
