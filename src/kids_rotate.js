@@ -48,7 +48,7 @@ function kAreaPlan(n){const t=kToday(),r=kRot(),seed=s=>{let h=7;for(const c of 
       pick.sort((x,y)=>y.d-x.d);const keep=(r.path||[]).filter(id=>r.done[id]&&!pick.some(o=>o.a.id===id));r.path=pick.map(o=>o.a.id).slice(0,3);r.v2=1;if(keep.length&&r.path.length<3)r.path=r.path.concat(keep).slice(0,3);persist()}
     return r.path};
   const G=kGate;kGate=function(d){if(G(d))return true;if(d&&d.k&&KAREA_RE.test(d.k)){kAreaOpen(d.k);return true}return false};
-  const RH=kRotHtml;kRotHtml=function(){let h="";try{h=RH()}catch(_){}try{h+=kBrainCard()}catch(_){}return h};
+  const RH=kRotHtml;kRotHtml=function(){let h="";try{h=RH()}catch(_){}try{h+=kGeniusCard()}catch(_){}return h};
 })();
 /* open any area directly */
 function kAreaOpen(id){const a=kAreasAll().find(x=>x.id===id);if(!a)return;const fake=ds=>setTimeout(()=>{const b=document.createElement("button");Object.assign(b.dataset,ds);kidsClick(b)},0);
@@ -61,7 +61,7 @@ function kAreaOpen(id){const a=kAreasAll().find(x=>x.id===id);if(!a)return;const
   if(a.kind==="job"){const J=KJOBS.find(x=>x[0]===a.job);return fake({kj:J[6]})}
   if(a.kind==="desk"){KV={scr:"desk",dos:a.os,D:null};return}}
 /* home card: what the brain plans next and how much of the map was visited lately */
-function kBrainCard(){const R=kAR(),t=kToday(),A=kAreasAll(),seen=A.filter(a=>R.last[a.id]&&kDayDiff(R.last[a.id],t)<14).length,nx=kAreaPlan(6).filter(o=>!(kRot().path||[]).includes(o.a.id)).slice(0,4);
+function kGeniusCard(){const R=kAR(),t=kToday(),A=kAreasAll(),seen=A.filter(a=>R.last[a.id]&&kDayDiff(R.last[a.id],t)<14).length,nx=kAreaPlan(6).filter(o=>!(kRot().path||[]).includes(o.a.id)).slice(0,4);
   return `<div class="kcard kbrain"><div class="kh">🧠 Genius Brain <span class="ksmall">${seen} of ${A.length} areas practised in the last 14 days</span></div><div class="kbar sm"><i style="width:${Math.round(seen/A.length*100)}%"></i></div>
    <div class="ksmall" style="margin-top:6px">Weak topics come back sooner, strong ones later, new ones first. Coming up next:</div>
    <div class="krotrow">${nx.map(o=>`<button class="krotb" data-k="${o.a.id}"><span>${o.a.ic}</span><b>${esc(o.a.n)}</b><em>${o.s.n?(o.s.p!=null&&o.s.p<60?"needs practice":"review due"):"new!"}</em></button>`).join("")}</div></div>`}

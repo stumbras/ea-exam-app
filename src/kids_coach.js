@@ -21,7 +21,7 @@ KLESS.ai=[
   const SA=kShowAnswer;kShowAnswer=function(ok){const g=KV,Q=g&&g.Q;let el=0;try{el=(Date.now()-(Q.t0||Date.now()))/1000}catch(_){}SA(ok);
     try{const k=KS();if(Q&&!Q.rm&&Q.t0){k.pace=(k.pace||[]).concat([[Math.round(el*10)/10,ok?1:0]]).slice(-40);if(el<3){g.fast=(g.fast||0)+1;if(!ok)g.fastBad=(g.fastBad||0)+1}}if(!ok)g.miss=(g.miss||0)+1}catch(_){}};
   const SE=kShowEnd;kShowEnd=function(){SE();try{const L=kCoachRound();if(L&&KV.lines)KV.lines.push(L)}catch(_){}};
-  const BC=kBrainCard;kBrainCard=function(){let h="";try{h=kCoachCard()}catch(_){}return h+BC()};
+  const BC=kGeniusCard;kGeniusCard=function(){let h="";try{h=kCoachCard()}catch(_){}return h+BC()};
   const PI=kPathInfo;kPathInfo=function(id){const I=PI(id);try{const a=kAreasAll().find(x=>x.id===id);if(I&&a){const s=kAreaStat(a);I.lv=kCoachWhy(a,s)+" · "+(s.n?s.lab:"first try")}}catch(_){}return I};
 })();
 function kPaceStat(){const P=(KS().pace||[]);const f=P.filter(x=>x[0]<3),s=P.filter(x=>x[0]>=8);const acc=a=>a.length?Math.round(a.reduce((p,x)=>p+x[1],0)/a.length*100):null;return{n:P.length,fast:f.length,fastAcc:acc(f),slow:s.length,slowAcc:acc(s),all:acc(P)}}
