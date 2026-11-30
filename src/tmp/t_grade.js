@@ -13,7 +13,7 @@ const { chromium, devices } = require('playwright');
   await p.screenshot({path:'tmp/grade_brain.png'});
   await click({k:'learnhub'}); console.log('chips:', await p.evaluate(()=>[...document.querySelectorAll('.kcov')].filter(e=>e.querySelector('.kcg')).slice(0,8).map(e=>e.textContent.replace(/\s+/g,' ')).join(' / ')));
   console.log('estimates:', await p.evaluate(()=>[...document.querySelectorAll('.kcg:not(.dim)')].map(e=>e.closest('.kcov').textContent.replace(/\s+/g,' ')).join(' / ')));
-  const g2=(await p.$$('.kcovg'))[1]; if(g2) await g2.screenshot({path:'tmp/grade_map.png'});
+  
   await click({k:'shorts'}); console.log('shorts grid:', await p.evaluate(()=>[...document.querySelectorAll('.kshg i')].slice(0,4).map(e=>e.innerText).join(' / ')));
   await p.screenshot({path:'tmp/grade_shorts.png'});
   await click({ksh:'law'}); console.log('short view:', await p.evaluate(()=>(document.querySelector('.kshgr')||{}).innerText));
