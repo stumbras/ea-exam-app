@@ -2,7 +2,7 @@
    Owner: "dont let just play and no study, incorporate study in all games too".
    1) Every game now needs step 1 first, has a time limit and an access-check question (before: several opened with no learning at all).
       Mine is left out: it already asks a question at every block.
-   2) After every 2 minutes of play the game pauses for one Brain Boost question, taken from the area
+   2) After every 5 minutes of play (owner: 2 was too often) the game pauses for one Brain Boost question, taken from the area
       the Genius Brain says is most due (science, math, words, maps, careers...). A right answer resumes
       the game with +20 coins and +1 minute of game time; 3 right in a row = +1 🎟️ ticket.
       A wrong answer shows the right one and its fact, then another question: one right answer is needed to go back.
@@ -18,7 +18,7 @@
     Object.assign(KLOGT,{orbit:["sf","inv","cli"],hover:["af","inv","sf"],tworld:["inv","osl","cli"],base:["inv","biz","cli"]})}catch(_){}
 })();
 const KBST_SCR={city:1,fly:1,land:1,drive:1,derby:1,col:1,chessbot:1,tworld:1,orbit:1,hover:1,base:1,poker:1,mj:1};
-const KBST_GAP=120;
+const KBST_GAP=300; /* owner Nov 30 11:28: every 2 minutes was too often, use 5 */
 function kBst(){const k=KS();k.bst=k.bst||{t:0,streak:0,n:0,ok:0,rec:[]};k.bst.rec=k.bst.rec||[];return k.bst}
 /* ---- pause: hold animation frames while a boost is open ---- */
 (function(){const raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window);let held=new Map(),fid=0;

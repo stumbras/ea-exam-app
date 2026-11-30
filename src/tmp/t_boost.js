@@ -15,7 +15,7 @@ const { chromium, devices } = require('playwright');
   await p.evaluate(()=>{KV={scr:'home'};render()}); await fake({k:'orbit'}); console.log('in game:', await p.evaluate(()=>KV.scr));
   const go = await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.dataset.korb==='go'||/launch|start/i.test(x.textContent));if(b){b.click();return b.textContent.trim().slice(0,40)}return 'no start button'}); await p.waitForTimeout(1500); console.log('started:', go);
   const coins0 = await p.evaluate(()=>KS().coins);
-  await p.evaluate(()=>{kBst().t=115}); await p.waitForTimeout(6000);
+  await p.evaluate(()=>{kBst().t=295}); await p.waitForTimeout(6000);
   console.log('boost:', await p.evaluate(()=>{const o=document.querySelector('.kbstov');return o?o.innerText.replace(/\n+/g,' | ').slice(0,300):'NONE'}), 'paused=', await p.evaluate(()=>window.kBoostOn));
   await p.screenshot({path:'tmp/k_boost.png'});
   // frames held? count rAF calls reaching the game in 1 s
