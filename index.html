@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132c48"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SL Academy"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>(function(){var T={kids:["manifest-kids.webmanifest","apple-touch-icon-kids.png","Becoming Genius","#0b1033"],course:["manifest-course.webmanifest","apple-touch-icon-course.png","Foundation","#0f7a3d"],s65:["manifest-65.webmanifest","apple-touch-icon-65.png","Series 65 Prep","#5b3fb0"],cble:["manifest-cble.webmanifest","apple-touch-icon-cble.png","Customs Broker Prep","#1f5d8c"],cit:["manifest-cit.webmanifest","apple-touch-icon-cit.png","Citizenship","#102A49"],drive:["manifest-drive.webmanifest","apple-touch-icon-drive.png","Driver's Test","#127A68"],moto:["manifest-moto.webmanifest","apple-touch-icon-moto.png","Motorcycle","#7a4a12"],cdl:["manifest-cdl.webmanifest","apple-touch-icon-cdl.png","CDL Prep","#1d4e89"],sie:["manifest-sie.webmanifest","apple-touch-icon-sie.png","SIE Prep","#2a7d4f"],txadj:["manifest-txadj.webmanifest","apple-touch-icon-txadj.png","TX Adjuster","#8a3b12"],mlo:["manifest-mlo.webmanifest","apple-touch-icon-mlo.png","MLO Prep","#0b5d7a"],edpna:["manifest-edpna.webmanifest","apple-touch-icon-edpna.png","EDPNA Prep","#a0521a"]},k="",a=null;try{var q=new URLSearchParams(location.search),pm=location.pathname.match(/\/(cit|drive|moto|cdl)-app(\.html)?$/);if(q.has("study"))k="";else{for(var x in T)if(q.has(x))k=x;if(!k&&location.hash==="#kids")k="kids";if(!k&&pm)k=pm[1];if(!k){if(localStorage.getItem("kidsLock")==="1")k="kids";else if(localStorage.getItem("courseLock")==="1")k="course";else k=localStorage.getItem("slApp")||""}}}catch(e){}a=T[k]||["manifest.webmanifest","apple-touch-icon.png","SL Academy","#132c48"];document.write('<link rel="manifest" href="'+a[0]+'"><meta name="theme-color" content="'+a[3]+'"><link rel="apple-touch-icon" href="'+a[1]+'"><meta name="apple-mobile-web-app-title" content="'+a[2].replace(/"/g,"")+'">')})()</script><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Solving Life"><meta property="og:title" content="Solving Life Academy: exam study apps"><meta property="og:description" content="Study apps for the driver&#x27;s permit, citizenship, CDL, Enrolled Agent, Series 65 and other license exams. Works on your phone, even offline."><meta property="og:image" content="https://solvinglifewith.com/og/default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <title>Solving Life Academy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -10790,7 +10790,7 @@ const KVREC={"max":["1189a49b","119aa3f1","1206b5df","124cf4b9","12d6e461","138d
 const KLINK="https://study.solvinglifewith.com/kids/";
 let KV={scr:"home"},kToast="",kRecent=[],kLastAct=Date.now(),kFx=false,kTicks=0,kAC=null,kMaster=null,kMus=null,kPend=null,kGreeted=false,kVoices=[];
 function KLOCK(){try{return localStorage.getItem("kidsLock")==="1"}catch(_){return false}}
-function kLockUI(){try{if(!KLOCK())return;document.title="Becoming Genius";const m=document.querySelector('link[rel="manifest"]');if(m)m.setAttribute("href","manifest-kids.webmanifest");const at=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(at)at.setAttribute("content","Becoming Genius")}catch(_){}}
+function kLockUI(){try{if(!KLOCK())return;document.title="Becoming Genius";const m=document.querySelector('link[rel="manifest"]');if(m)m.setAttribute("href","manifest-kids.webmanifest");const at=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(at)at.setAttribute("content","Becoming Genius");const ic=document.querySelector('link[rel="apple-touch-icon"]');if(ic)ic.setAttribute("href","apple-touch-icon-kids.png");const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content","#0b1033")}catch(_){}}
 (function(){try{const q=new URLSearchParams(location.search);if(q.has("study"))localStorage.removeItem("kidsLock");else if(q.has("kids")||location.hash==="#kids")localStorage.setItem("kidsLock","1");kLockUI()}catch(_){}})();
 const KAV=["🧑‍🚀","🦸","🥷","🧙","🤖","🐉","🦊","👾"];
 const KMON=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -16525,17 +16525,17 @@ const KIN_K="kidsInstall";
 function kInSt(){try{return JSON.parse(localStorage.getItem(KIN_K)||"{}")}catch(_){return{}}}
 function kInSet(o){try{localStorage.setItem(KIN_K,JSON.stringify(Object.assign(kInSt(),o)))}catch(_){}}
 function kInInstalled(){try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(_){return false}}
-function kInDev(){const u=navigator.userAgent||"";if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return /CriOS|FxiOS|EdgiOS/.test(u)?"ios-other":"ios";if(/Android/.test(u))return "android";return "pc"}
+function kInDev(){const u=navigator.userAgent||"";if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return /CriOS|FxiOS|EdgiOS|GSA\/|FBAN|FBAV|Instagram|Line\/|musical_ly|TikTok|Messenger|Snapchat/.test(u)?"ios-other":"ios";if(/Android/.test(u))return "android";return "pc"}
 function kInShow(){if(kInInstalled())return false;const s=kInSt();if(s.never)return false;if(s.later&&Date.now()-s.later<3*864e5)return false;return true}
 function kInCard(){if(!kInShow())return "";const d=kInDev(),bip=!!window.__bip;
   const steps=d==="ios"?["Tap the <b>Share</b> button <span class=\"kink\">⬆️</span> at the bottom of Safari","Scroll down and tap <b>Add to Home Screen</b> <span class=\"kink\">➕</span>","Tap <b>Add</b>. The 🧠 icon appears on your home screen!"]
-   :d==="ios-other"?["Open this page in <b>Safari</b> (the blue compass app)","Tap <b>Share</b> <span class=\"kink\">⬆️</span>, then <b>Add to Home Screen</b>","Tap <b>Add</b>. The 🧠 icon appears on your home screen!"]
+   :d==="ios-other"?["Tap the green button to open this page in <b>Safari</b>","In Safari tap <b>Share</b> <span class=\"kink\">⬆️</span>, then <b>Add to Home Screen</b>","Tap <b>Add</b>. The 🧠 icon appears on your home screen!"]
    :d==="android"?["Tap the <b>⋮</b> menu at the top right of Chrome","Tap <b>Install app</b> (or <b>Add to Home screen</b>)","Tap <b>Install</b>. The 🧠 icon appears with your apps!"]
    :["Click the <b>install icon</b> at the right end of the address bar (Chrome or Edge)","Or open the <b>⋮</b> menu and choose <b>Install Becoming Genius</b>","It opens in its own window, like a real app"];
   return `<div class="kcard kinst" id="kinst"><div class="kh">📲 Put Becoming Genius on your ${d==="pc"?"computer":"phone"}!</div>
    <div class="ksmall" style="margin-bottom:6px">It's free. It opens with one tap, fills the whole screen and works without internet.</div>
    ${bip?`<button class="kbtn green" style="width:100%;margin-bottom:8px" onclick="kInGo()">📲 Install now (one tap)</button><div class="ksmall" style="margin-bottom:4px">Or do it yourself:</div>`:""}
-   <ol class="kinol">${steps.map(x=>`<li>${x}</li>`).join("")}</ol>
+   ${d==="ios-other"?`<a class="kbtn green" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" href="x-safari-https://study.solvinglifewith.com/kids/">🧭 Open in Safari to install</a>`:""}${d==="ios"?`<div class="ksmall" style="margin-bottom:4px">Already have our study app? This adds Becoming Genius as its own 🧠 icon.</div>`:""}<ol class="kinol">${steps.map(x=>`<li>${x}</li>`).join("")}</ol>
    <div class="kinrow"><button class="kbtn ghost" onclick="kInLater()">Later</button><button class="kbtn ghost" onclick="kInNever()">Don't show again</button></div></div>`}
 function kInGo(){const e=window.__bip;if(!e)return;try{e.prompt();e.userChoice.then(c=>{if(c&&c.outcome==="accepted"){kInSet({never:1});const el=document.getElementById("kinst");if(el)el.remove()}window.__bip=null})}catch(_){}}
 function kInLater(){kInSet({later:Date.now()});const el=document.getElementById("kinst");if(el)el.remove()}
@@ -31862,7 +31862,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28dz";
+const BUILD="Version 28ea";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
