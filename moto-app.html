@@ -884,6 +884,7 @@ body.course .tabs.bk{display:flex}
 </div>
 
 <script>
+var HOSTED=!(window.claude&&window.claude.use);
 /* ================= QUESTION BANK ================= */
 const BANK=[];
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
@@ -12668,7 +12669,7 @@ function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAt
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",themeNow()==="dark"?"#0f2238":"#132c48")}
 try{applyTheme(localStorage.getItem("ea-theme")||"")}catch(e){applyTheme("")}
 document.getElementById("themebtn").addEventListener("click",()=>{const t=themeNow()==="dark"?"light":"dark";try{localStorage.setItem("ea-theme",t)}catch(e){}applyTheme(t)});
-const HOSTED=!(window.claude&&window.claude.use);            // opened outside Claude: installed app, website copy or a saved file
+var HOSTED=!(window.claude&&window.claude.use); /* also set at the top of this script: code that runs earlier must never hit an uninitialized HOSTED */            // opened outside Claude: installed app, website copy or a saved file
 const STANDALONE=()=>navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let offl="none",pasteOpen=false,modeDesc=false,examOpen=false,examMsg="",updMsg="";                               // offline state: none | pending | ready
