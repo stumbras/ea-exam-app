@@ -1,0 +1,22 @@
+const { chromium, devices } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const c=await b.newContext({...devices['Pixel 7']}); const p = await c.newPage();
+  const errs=[]; p.on('pageerror', e=>errs.push(String(e).slice(0,200)));
+  await p.addInitScript(()=>{try{sessionStorage.setItem('ea-part','3')}catch(e){}});
+  await p.goto('http://localhost:8765/ea-exam-app/?utm_source=qa', { waitUntil: 'load' }); await p.waitForTimeout(3500);
+  console.log('view', await p.evaluate(()=>view+' part '+part));
+  await p.evaluate(()=>{if(view!=='home'){view='home';render()}}); await p.waitForTimeout(500);
+  console.log('dist', await p.evaluate(()=>{p3Tag();const c={};BANK.filter(i=>i.p===3&&i.t==='q').forEach(i=>c[i.sub]=(c[i.sub]||0)+1);return JSON.stringify(c)}));
+  console.log('block', await p.evaluate(()=>{const e=document.getElementById('p3out');return e?e.innerText.replace(/\n+/g,' | ').slice(0,300):'NONE'}));
+  await p.evaluate(()=>{document.querySelector('#p3out details').open=true}); await p.screenshot({path:'tmp/p3out.png',fullPage:false});
+  await p.evaluate(()=>document.querySelector('[data-p3sub="2A"]').click()); await p.waitForTimeout(600);
+  console.log('after 2A', await p.evaluate(()=>p3sub+' BP3='+BP(3).length+' banner='+(document.querySelector('.p3on')||{}).innerText));
+  await p.evaluate(()=>{const b=document.querySelector('.xaquick');if(b)b.click()}); await p.waitForTimeout(900);
+  console.log('session', await p.evaluate(()=>view+' '+(sess&&sess.queue?sess.queue.length+' items, subs='+[...new Set(sess.queue.map(q=>BYID[q.id]&&BYID[q.id].sub))].join(','):'no sess')+' chip='+((document.querySelector('.p3chip')||{}).textContent||'none')));
+  await p.screenshot({path:'tmp/p3sess.png'});
+  await p.evaluate(()=>{view='home';render()}); await p.waitForTimeout(400);
+  await p.evaluate(()=>document.querySelector('.p3on [data-p3sub=""]').click()); await p.waitForTimeout(500);
+  console.log('cleared', await p.evaluate(()=>'"'+p3sub+'" BP3='+BP(3).length));
+  console.log('errors', errs.length, errs.join(' ; '));
+  await b.close();
+})();
