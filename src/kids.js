@@ -535,13 +535,13 @@ function kSetupView(v){const k=KS(),b=k.bday||{},yr=new Date().getFullYear(),av=
   <div class="kcard"><label class="kh" for="kname">Your name</label><input id="kname" class="kin" maxlength="18" autocomplete="off" value="${esc(k.name)}" placeholder="Type your name">
    <div class="kh">Your birthday</div><div class="kbd"><select id="kbm" aria-label="Birth month">${opt("","Month",!b.m)}${KMON.map((m,i)=>opt(i+1,m,b.m===i+1)).join("")}</select>
    <select id="kbdd" aria-label="Birth day">${opt("","Day",!b.d)}${Array.from({length:31},(_,i)=>opt(i+1,i+1,b.d===i+1)).join("")}</select>
-   <select id="kby" aria-label="Birth year">${opt("","Year",!b.y)}${Array.from({length:15},(_,i)=>yr-3-i).map(y=>opt(y,y,b.y===y)).join("")}</select></div>
+   <select id="kby" aria-label="Birth year">${opt("","Year",!b.y&&!k.grown)}${opt("adult","👨 Parent / grown-up",!!k.grown)}${Array.from({length:18},(_,i)=>yr-3-i).map(y=>opt(y,y,b.y===y&&!k.grown)).join("")}</select></div><div class="ksmall" style="margin-top:4px">Mom or dad playing? Pick <b>👨 Parent / grown-up</b> in Year. Month and day are not needed.</div>
    <div class="kh">Pick your avatar</div><div class="kavs">${KAV.map((a,i)=>`<button class="kavb ${i===av?"on":""}" data-kav="${i}" aria-label="Avatar ${i+1}">${a}</button>`).join("")}</div>
    ${KV.err?`<div class="kerr">${esc(KV.err)}</div>`:""}<button class="kbtn big" data-k="saveSetup">${k.setup?"Save":"🚀 Start my adventure!"}</button></div></div>`}
-function kSaveSetup(){const k=KS(),name=($("#kname").value||"").trim().slice(0,18),m=+$("#kbm").value,d=+$("#kbdd").value,y=+$("#kby").value;
+function kSaveSetup(){const k=KS(),name=($("#kname").value||"").trim().slice(0,18),grown=$("#kby").value==="adult",m=grown?0:+$("#kbm").value,d=grown?0:+$("#kbdd").value,y=grown?0:+$("#kby").value;
   if(!name){KV.err="Please type your name.";return}if((m||d||y)&&!(m&&d&&y)){KV.err="Pick the month, day and year of your birthday.";return}
-  const first=!k.setup;k.name=name;k.bday=m?{m,d,y}:null;k.avatar=KV.av!=null?KV.av:k.avatar;
-  if(first&&Object.values(k.st).every(s=>!s.n)){const a=kAge(k),L=a==null?3:a<=6?1:a===7?2:a===8?4:a===9?6:a===10?8:10;for(const s in KSUB)k.lv[s]=L;k.week.start=Object.assign({},k.lv)}
+  const first=!k.setup;k.name=name;k.bday=m?{m,d,y}:null;k.grown=grown?1:0;k.avatar=KV.av!=null?KV.av:k.avatar;
+  if(first&&Object.values(k.st).every(s=>!s.n)){const a=kAge(k),L=k.grown?14:a==null?3:a<=6?1:a===7?2:a===8?4:a===9?6:a===10?8:10;for(const s in KSUB)k.lv[s]=L;k.week.start=Object.assign({},k.lv)}
   k.setup=true;persist();KV={scr:"home"};if(first){kT(`Welcome aboard, ${name}! Open your first daily chest 🎁`);kFx=true;kBeep("up");kLine(`Welcome aboard, ${name}! Let's go!`,4)}}
 /* ---------- quiz show ---------- */
 const KCATS=[["mix","🎲","Mix it up","Every subject, picked for you",""],["flags","🏁","Flags","Countries of the world","geo"],["maps","🗺️","Maps","States, countries, continents","geo"],["space","🪐","Space","Planets, the Moon, space science","sci"],["tesla","⚡","Tesla & EVs","Electric cars, batteries, energy","sci"],["spacex","🚀","SpaceX & Rockets","Falcon, Starship, rocket physics","sci"],
@@ -1474,10 +1474,10 @@ function kidsGive(){const U="https://study.solvinglifewith.com/kids/";let o=docu
    <li><b>iPhone/iPad:</b> open the link in Safari → Share → Add to Home Screen → Add.</li>
    <li><b>Android:</b> open it in Chrome → ⋮ → Install app (or Add to Home screen).</li>
    <li>Opened inside Messenger or Facebook? Tap ••• → Open in Safari/Chrome first.</li></ul>
-  <div style="display:flex;gap:8px"><a href="${U}" target="_blank" rel="noopener" style="flex:1;text-align:center;padding:12px;border-radius:12px;background:#eef;color:#1e3a8a;font-weight:800;text-decoration:none">Try it here</a>
+  <div style="display:flex;gap:8px"><button type="button" id="kgtry" style="flex:1;text-align:center;padding:12px;border:0;border-radius:12px;background:#eef;color:#1e3a8a;font-weight:800">▶️ Open it here</button>
    <button type="button" id="kgclose" style="flex:1;padding:12px;border:0;border-radius:12px;background:#ddd;font-weight:800">Close</button></div></div>`;
   document.body.appendChild(o);
-  o.addEventListener("click",e=>{if(e.target===o||e.target.id==="kgclose")o.remove()});
+  o.addEventListener("click",e=>{if(e.target===o||e.target.id==="kgclose")o.remove();if(e.target.id==="kgtry"){o.remove();try{localStorage.removeItem("kidsLock")}catch(_){}view="kids";KV={scr:"home"};render();scrollTo(0,0)}});
   const msg="Free learning games for kids from Solving Life LLC: "+U;
   o.querySelector("#kgshare").onclick=()=>{if(navigator.share)navigator.share({title:"Becoming Genius",text:"Free learning games for kids",url:U}).catch(()=>{});else location.href="sms:?&body="+encodeURIComponent(msg)};
   o.querySelector("#kgcopy").onclick=e=>{try{navigator.clipboard.writeText(U);e.target.textContent="Copied ✓"}catch(_){prompt("Copy this link:",U)}};}
