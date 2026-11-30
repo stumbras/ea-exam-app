@@ -103,7 +103,7 @@ def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0, faqs=None, 
     open(f"pwa/company/{fn}.html", "w", encoding="utf-8").write(o)
 urls = ["citizenship-test", "drivers-license-practice-test", "motorcycle-permit-practice-test"]
 links = '<h2>Pick your state</h2><ul class="states">' + "".join(f'<li><a href="{slug(s)}">{E(s)}</a></li>' for s in STATES) + "</ul>"
-page("drivers-license-practice-test", "Free Driver's License Practice Test 2026 (All 50 States): Permit Test Questions and Answers",
+page("drivers-license-practice-test", "Free Driver's Permit Practice Test 2026: All 50 States + DC",
      "Free DMV permit practice test for every state: road signs, right-of-way, signals and safe driving questions with answers and explanations. No sign-in.",
      "Free driver's license practice test",
      "<p>Free practice for the written knowledge (permit) test. These questions cover the road signs, signals and rules of the road that are the same in every state. No sign-in.</p><p>Each state also sets its own speed limits, test length and some rules, so read your state's official driver handbook before test day.</p>",
@@ -111,7 +111,7 @@ page("drivers-license-practice-test", "Free Driver's License Practice Test 2026 
       ("How many questions are on the permit test?", "It depends on the state. Most written knowledge tests have between 18 and 50 multiple-choice questions, and most states require 70 to 88 percent to pass. Pick your state above: state pages list the number from that state's handbook where we have it."),
       ("Is the permit test the same as the learner's permit test?", "Yes. States call it the knowledge test, written test, learner's permit test or instruction permit test. It is the multiple-choice test you pass before you can practice driving with a licensed adult."),
       ("What is the best study guide for the permit test?", "Your state's official driver handbook is the study guide: every question comes from it. " + STUDY)])
-page("motorcycle-permit-practice-test", "Free Motorcycle Permit Practice Test 2026: Questions and Answers for Every State",
+page("motorcycle-permit-practice-test", "Free Motorcycle Permit Practice Test 2026, Every State",
      "Free motorcycle permit practice test: braking, turning, lane position, gear, hazards and passenger questions with answers and explanations. No sign-in.",
      "Free motorcycle permit practice test",
      "<p>Free practice for the motorcycle written knowledge test. The questions follow the safe-riding rules taught in state motorcycle operator manuals across the country. No sign-in.</p><p>Helmet laws, permit rules and test length differ by state, so read your state's official motorcycle manual too.</p>",

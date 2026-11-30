@@ -28,7 +28,7 @@ for f, name, sp, desc, qp, qn in _SHOWS:
 <details><summary>All episodes</summary><ol>{lis}</ol></details></section>''')
     _ld.append({"@type": "PodcastSeries", "name": name, "description": desc, "url": sp, "webFeed": _FEED + f,
                 "author": {"@type": "Organization", "name": "Solving Life LLC", "url": "https://solvinglifellc.com"}})
-_t = "Free Exam Prep Podcasts: Enrolled Agent (EA) and Series 65 Audio Courses"
+_t = "Free EA and Series 65 Exam Prep Podcasts"
 _d = "Two free exam prep podcasts from Solving Life LLC: an Enrolled Agent (EA) course and a Series 65 course. Listen on Spotify, YouTube or any podcast app."
 _o = f'''<!doctype html>
 <html lang="en">

@@ -7,7 +7,7 @@ B = json.load(open("/tmp/bank.json")); OUT = "pwa/company"; SITE = "https://solv
 E = html.escape
 EX = [
  dict(slug="enrolled-agent-exam-practice-questions", parts=[1,2,3], app="ea", name="Enrolled Agent (EA) Exam", n=36,
-      title="Free Enrolled Agent Exam Practice Questions (IRS SEE, all 3 parts) with Answers",
+      title="Free Enrolled Agent Exam Practice Questions, All 3 SEE Parts",
       desc="36 free Enrolled Agent exam practice questions with answers and explanations, covering Parts 1, 2 and 3 of the IRS Special Enrollment Examination.",
       facts="The IRS Special Enrollment Examination (SEE) has three parts: Individuals, Businesses, and Representation, Practices and Procedures. Each part has 100 multiple-choice questions and lasts 3.5 hours. The current window runs July 1, 2026 to February 28, 2027 and tests tax year 2025 law. The cost is $317 per part, and PSI gives the exam. There is no education or experience requirement.",
       dn={1:"Part 1 · Individuals",2:"Part 2 · Businesses",3:"Part 3 · Representation"}, bypart=True),
@@ -24,15 +24,15 @@ EX = [
       desc="30 free SAFE Mortgage Loan Originator test practice questions with answers, weighted like the NMLS content outline.",
       facts="The SAFE MLO National Test with Uniform State Content has 120 questions (115 scored, 5 unscored) in 190 minutes. You need 75% to pass, and the fee is $110. Before testing you complete 20 hours of NMLS-approved pre-licensing education."),
  dict(slug="sie-exam-practice-questions", parts=[10], app="sie", name="SIE Exam", n=30,
-      title="Free SIE Exam Practice Questions with Answers (FINRA Securities Industry Essentials)",
+      title="Free SIE Exam Practice Questions with Answers (FINRA SIE)",
       desc="30 free SIE exam practice questions with answers and explanations, weighted like the FINRA outline.",
       facts="The Securities Industry Essentials (SIE) exam has 75 scored questions in 1 hour 45 minutes. The passing score is 70 and the fee is $100. Anyone 18 or older can take it with no firm sponsor, and a pass is good for four years."),
  dict(slug="customs-broker-exam-practice-questions", parts=[9], app="cble", name="Customs Broker License Exam (CBLE)", n=30,
-      title="Free Customs Broker Exam Practice Questions (CBLE) with Official Answers",
+      title="Free Customs Broker Exam (CBLE) Practice Questions & Answers",
       desc="30 free Customs Broker License Exam practice questions, including real past CBP exam questions with the official answers and citations.",
       facts="The Customs Broker License Examination is given by U.S. Customs and Border Protection twice a year, in April and October. It has 80 questions, lasts 4.5 hours, is open book, and the passing score is 75%. The next exam is April 28, 2027. You must be a U.S. citizen and at least 21 to be licensed; no experience is required."),
  dict(slug="edpna-exam-practice-questions", parts=[6], app="edpna", name="EDPNA Exam", n=24,
-      title="Free EDPNA Exam Practice Questions with Answers (Social Security Representative)",
+      title="Free EDPNA Exam Practice Questions (Social Security Reps)",
       desc="24 free EDPNA practice questions with answers for the Social Security Administration exam for non-attorney representatives eligible for direct payment.",
       facts="EDPNA stands for Eligible for Direct Payment Non-Attorney. Passing SSA's exam lets a non-attorney representative be paid fees directly from a claimant's past-due Social Security benefits. The exam has 50 multiple-choice questions and the pass mark is 70%."),
 ]
@@ -98,7 +98,7 @@ for ex in EX:
     open(f'{OUT}/{ex["slug"]}.html', "w").write(o); print(ex["slug"], len(qs))
 # hub page
 url = SITE + "free-practice-questions"; urls.append(url)
-o = HEAD.format(title="Free License Exam Practice Questions: EA, Series 65, SIE, Customs Broker, EDPNA", desc="Free practice questions with answers for five license exams that need no degree or experience: Enrolled Agent, Series 65, SIE, Customs Broker and EDPNA.", url=url,
+o = HEAD.format(title="Free Exam Practice Questions: EA, Series 65, SIE, CBLE, EDPNA", desc="Free practice questions with answers for five license exams that need no degree or experience: Enrolled Agent, Series 65, SIE, Customs Broker and EDPNA.", url=url,
     ld=json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":"Free license exam practice questions","publisher":{"@type":"Organization","name":"Solving Life LLC","url":SITE}}))
 HUB_CSS = """<style>
 .hb{position:relative;overflow:hidden;border-radius:26px;padding:38px 26px 30px;color:#fff;background:linear-gradient(135deg,#102A49 0%,#14506A 55%,#158A7E 100%);margin:6px 0 26px}

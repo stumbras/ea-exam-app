@@ -11,13 +11,13 @@ GQ = [
 ]
 ld = json.dumps([{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in GQ]},
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE},{"@type":"ListItem","position":2,"name":"Free practice questions","item":SITE+"free-practice-questions"},{"@type":"ListItem","position":3,"name":"Enrolled agent exam guide","item":url}]}])
-o = HEAD.format(title="Enrolled Agent Exam 2026-2027: Cost, Dates, Testing Locations, Sign Up and Pass Rates",
+o = HEAD.format(title="Enrolled Agent Exam 2026-27: Cost, Dates, Locations, Pass Rates",
     desc="Enrolled agent exam guide for the 2026-2027 window: $317 per part, testing July 1, 2026 to Feb 28, 2027, PSI test centers or remote, how to sign up, and pass rates.",
     url=url, ld=ld.replace("</", "<\\/"))
 GE = ('<style>.gt{border-collapse:collapse;width:100%;margin:12px 0}.gt th,.gt td{border:1px solid #D9E0EA;padding:9px 10px;text-align:left;vertical-align:top}.gt th{background:#F3F6FA}</style>'
 '<h1>Enrolled Agent Exam 2026-2027: Cost, Dates, Where to Test and How to Sign Up</h1>'
 '<p class="muted">Checked against IRS pages on November 28, 2026. Rules change; confirm on irs.gov before you pay.</p>'
-'<p style="background:#E1F5EE;border:1px solid #0E7C66;border-radius:12px;padding:12px 14px"><b>Studying for it?</b> Try free EA practice questions for all 3 parts, or the full <a href="enrolled-agent-exam-prep-app" data-ev="app_open">EA exam prep app</a> (more than 3,100 questions with explanations, free to try).</p>'
+'<p style="background:#E1F5EE;border:1px solid #0E7C66;border-radius:12px;padding:12px 14px"><b>Studying for it?</b> Try free EA practice questions for all 3 parts, or the full <a href="enrolled-agent-exam-prep-app" data-ev="app_open">EA exam prep app</a> (more than 3,200 questions with explanations, free to try).</p>'
 '<p>The enrolled agent exam, officially the IRS Special Enrollment Examination (SEE), is the test you pass to become an enrolled agent, the tax credential the IRS issues directly. It has three parts. Since March 1, 2026 it is given by <b>PSI Services</b> instead of Prometric.</p>'
 '<h2>Quick facts</h2><table class="gt"><tr><th>Exam fee</th><td>$317 per part, paid when you schedule ($951 for all three)</td></tr>'
 '<tr><th>Testing window</th><td>July 1, 2026 to February 28, 2027 (no testing in March and April)</td></tr>'

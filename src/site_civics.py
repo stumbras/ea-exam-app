@@ -27,8 +27,8 @@ for q in Q:
     if q["n"] not in NOW: assert len(ea) == len(a), (q["n"], len(ea), len(a))
     D.append(dict(n=q["n"], q=q["q"], a=a, s=1 if q["star"] else 0, g=q["sub"], t=note, eq=eq, ea=ea))
 URL = "https://solvinglifewith.com/citizenship-test"
-TITLE = "Free U.S. Citizenship Test Practice 2026: All 128 Civics Questions and Answers"
-DESC = "Free practice for the 2025 version of the U.S. naturalization civics test: all 128 official USCIS questions and answers, a 20-question practice test, audio, and Spanish study help. No sign-in."
+TITLE = "U.S. Citizenship Test 2026: All 128 Civics Questions, Free"
+DESC = "All 128 civics questions and answers for the 2025 U.S. citizenship test, a 20-question practice test, audio and Spanish help. Free, no sign-in."
 LD = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":d["q"],"acceptedAnswer":{"@type":"Answer","text":"; ".join(d["a"])}} for d in D[:40]]+[{"@type":"Question","name":"How does the English reading and writing test work at the citizenship interview?","acceptedAnswer":{"@type":"Answer","text":"You must read one of up to three sentences correctly and write one of up to three sentences correctly. Speaking is judged from how you answer the questions about your N-400 application."}}]}).replace("</","<\\/")
 static = ""; g = None
 for d in D:
