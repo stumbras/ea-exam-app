@@ -41,7 +41,7 @@ let kLbData=null,kLbAt=0,kLbBusy=false;
 function kLbK(){const k=KS();if(!k.lb){const b=new Uint8Array(12);crypto.getRandomValues(b);k.lb={id:[...b].map(x=>x.toString(16).padStart(2,"0")).join(""),a:Math.floor(Math.random()*24),b:Math.floor(Math.random()*24),off:0};persist()}return k.lb}
 function kLbSync(force){try{if(window.slBot||/[?&]utm_source=qa/.test(location.search)||kLbBusy||!navigator.onLine)return;const k=KS();if(!k.setup)return;const L=kLbK();const xpNow=Math.round(k.xp||0);if(!force&&xpNow===window.kLbXp&&Date.now()-kLbAt<5*60000)return;window.kLbXp=xpNow;kLbBusy=true;kLbAt=Date.now();
   let g=0;try{if(k.grown)g=13;else{const b=kBrain();g=b.known?b.g:0}}catch(_){}
-  const body=L.off?null:JSON.stringify({id:L.id,a:L.a,b:L.b,av:String(k.avatar||"🧠").slice(0,8),nm:String(k.name||"").slice(0,30),xp:Math.max(0,Math.round(k.xp||0)),g});
+  const body=L.off?null:JSON.stringify({id:L.id,a:L.a,b:L.b,av:String((typeof KAV!=="undefined"&&KAV[k.avatar|0])||"🧠").slice(0,8),nm:String(k.name||"").slice(0,30),xp:Math.max(0,Math.round(k.xp||0)),g});
   fetch(KLB_URL+(L.off?"?off="+L.id:""),body?{method:"POST",headers:{"content-type":"text/plain"},body}:{method:"GET"}).then(r=>r.json()).then(j=>{kLbData=j;kLbBusy=false;const el=document.getElementById("klb");if(el)el.outerHTML=kLbCard()}).catch(()=>{kLbBusy=false})}catch(_){kLbBusy=false}}
 function kLbCard(){const k=KS();if(!k.setup)return "";const L=kLbK(),D=kLbData;
   if(L.off)return `<div class="kcard klb" id="klb"><div class="kh">🏆 Leaderboard <span class="ksmall">off</span></div><div class="ksmall">You're hidden from the leaderboard.</div><button class="kbtn ghost" style="margin-top:6px" onclick="kLbOff(0)">Show me again</button></div>`;
