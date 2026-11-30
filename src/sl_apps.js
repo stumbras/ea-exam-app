@@ -109,6 +109,10 @@ function slFreeWords(){try{if(!PARTS[part]||!PARTS[part].free)return;const v=doc
 // funnel events for the SEO autopilot report (Phase 2 step 7): signin, paywall_view, checkout_click. Same anonymous beacon, no cookies.
 window.slBot=!!(navigator.webdriver&&!/[?&]utm_source=qa/.test(location.search));
 window.slEv=function(e,l){if(window.slBot)return;try{navigator.sendBeacon("https://solvinglife-seo.linaskerbelis.workers.dev/hit",JSON.stringify({h:location.hostname,p:location.pathname,r:document.referrer,u:new URLSearchParams(location.search).get("utm_source")||"",e:e,l:String(l||"").slice(0,60)}))}catch(x){}};
+/* crash reports (owner said yes Nov 30 2026): the first 3 script errors per page load go to the beacon as event "err" with a
+   short label (message + line, no addresses, no personal data). Shown in the daily report, section 0. */
+(function(){var n=0;function s(m){if(n++>=3||window.slBot)return;try{window.slEv("err",String(m||"error").replace(/https?:\/\/\S+/g,"").replace(/\s+/g,"-").slice(0,58))}catch(_){}}
+ addEventListener("error",function(e){if(e&&e.message)s(e.message+"@"+(e.lineno||0))});addEventListener("unhandledrejection",function(e){var r=e&&e.reason;s("rej-"+(r&&r.message||r||""))})})();
 document.addEventListener("click",function(v){try{var a=v.target.closest&&v.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";if(/solvinglifellc\.com\/product-page\//.test(h))slEv("checkout_click",h.split("product-page/")[1].split("?")[0].slice(0,40))}catch(x){}},true);
 // anonymous visit count for the SEO autopilot report (no cookies, no IP stored): page, referrer, campaign
 try{if(!window.slBot&&!sessionStorage.slHit){sessionStorage.slHit=1;var slq=new URLSearchParams(location.search);navigator.sendBeacon("https://solvinglife-seo.linaskerbelis.workers.dev/hit",JSON.stringify({h:location.hostname,p:location.pathname+(location.search?"?"+location.search.slice(1).split(/[&=]/)[0]:""),r:document.referrer,u:slq.get("utm_source")||""}))}}catch(e){}
