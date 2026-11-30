@@ -39,7 +39,7 @@ addEventListener("appinstalled",()=>{kInSet({never:1});const el=document.getElem
 const KLB_URL="https://solvinglife-seo.linaskerbelis.workers.dev/lb";
 let kLbData=null,kLbAt=0,kLbBusy=false;
 function kLbK(){const k=KS();if(!k.lb){const b=new Uint8Array(12);crypto.getRandomValues(b);k.lb={id:[...b].map(x=>x.toString(16).padStart(2,"0")).join(""),a:Math.floor(Math.random()*24),b:Math.floor(Math.random()*24),off:0};persist()}return k.lb}
-function kLbSync(force){try{if(window.slBot||kLbBusy||!navigator.onLine)return;const k=KS();if(!k.setup)return;const L=kLbK();if(!force&&Date.now()-kLbAt<5*60000)return;kLbBusy=true;kLbAt=Date.now();
+function kLbSync(force){try{if(window.slBot||/[?&]utm_source=qa/.test(location.search)||kLbBusy||!navigator.onLine)return;const k=KS();if(!k.setup)return;const L=kLbK();if(!force&&Date.now()-kLbAt<5*60000)return;kLbBusy=true;kLbAt=Date.now();
   let g=0;try{if(k.grown)g=13;else{const b=kBrain();g=b.known?b.g:0}}catch(_){}
   const body=L.off?null:JSON.stringify({id:L.id,a:L.a,b:L.b,av:String(k.avatar||"🧠").slice(0,8),xp:Math.max(0,Math.round(k.xp||0)),g});
   fetch(KLB_URL+(L.off?"?off="+L.id:""),body?{method:"POST",headers:{"content-type":"text/plain"},body}:{method:"GET"}).then(r=>r.json()).then(j=>{kLbData=j;kLbBusy=false;const el=document.getElementById("klb");if(el)el.outerHTML=kLbCard()}).catch(()=>{kLbBusy=false})}catch(_){kLbBusy=false}}
@@ -56,3 +56,15 @@ function kLbOff(v){const L=kLbK();L.off=v?1:0;persist();kLbData=null;kLbAt=0;con
 (function(){const RC=kReportCard;kReportCard=function(){let h="";try{h=kInCard()}catch(_){}h+=RC();try{h+=kLbCard();setTimeout(()=>kLbSync(false),300)}catch(_){}return h};
   const st=document.createElement("style");st.textContent=`.kinst{border:2px solid #2ec27e}.kinol{margin:0 0 8px 20px;padding:0;font-size:14.5px;font-weight:700;line-height:1.5}.kinol li{margin:3px 0}.kink{display:inline-block;background:rgba(255,255,255,.18);border-radius:6px;padding:0 4px}.kinrow{display:flex;gap:8px}.kinrow .kbtn{flex:1;font-size:13px;padding:8px}
 .klbr{display:grid;grid-template-columns:30px 30px 1fr auto;gap:6px;align-items:center;padding:6px 8px;border-radius:10px;font-size:14px}.klbr:nth-child(even){background:rgba(255,255,255,.05)}.klbr.me{background:rgba(46,194,126,.22);font-weight:900}.klbr b{text-align:center}.klba{font-size:20px;text-align:center}.klbn{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.klbr em{font-style:normal;font-size:12.5px;opacity:.9;white-space:nowrap}`;document.head.appendChild(st)})();
+/* Nov 30 2026 (owner: "where is kids app leaderboard i dont see it"): the board sits under the report card, about two
+   screens down. A gold "🏆 Leaderboard" strip now shows near the top of the kids home (after the profile card); it shows
+   the kid's rank once known and jumps to the full board. */
+function kLbStrip(){const D=kLbData,L=(KS().lb||{});let t="See who's on top";
+  if(L.off)t="You're hidden · tap to see";else if(D&&D.top&&D.top.length){const r=D.top.findIndex(x=>x.me);const rank=r>=0?r+1:D.rank;t=rank?`You're #${rank} of ${D.n}`:`${D.n} players`}
+  return `<button class="klbstrip" id="klbstrip" onclick="kLbGo()"><span>🏆 Leaderboard</span><b>${t} ›</b></button>`}
+function kLbGo(){const e=document.getElementById("klb");if(e){e.scrollIntoView({behavior:"smooth",block:"start"});e.classList.add("klbflash");setTimeout(()=>e.classList.remove("klbflash"),1600)}}
+(function(){if(typeof renderKids!=="function")return;const RK=renderKids;renderKids=function(){const r=RK.apply(this,arguments);
+  try{if(KV&&KV.scr==="home"&&KS().setup&&!document.getElementById("klbstrip")){const lb=document.getElementById("klb");if(lb){const first=lb.parentNode.querySelector(".kcard");if(first&&first!==lb)first.insertAdjacentHTML("afterend",kLbStrip())}}}catch(_){}return r};
+  const st=document.createElement("style");st.textContent=`.klbstrip{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:10px 0;padding:12px 16px;border:0;border-radius:16px;background:linear-gradient(135deg,#ffd54a,#f59e0b);color:#3b2400;font:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(245,158,11,.35)}.klbstrip b{font-size:14px}.klbflash{outline:4px solid #ffd54a;outline-offset:2px;transition:outline .3s}`;document.head.appendChild(st)})();
+/* keep the strip's rank text fresh when board data arrives */
+(function(){const S0=kLbSync;kLbSync=function(f){const r=S0.apply(this,arguments);setTimeout(()=>{const s=document.getElementById("klbstrip");if(s)s.outerHTML=kLbStrip()},2500);return r}})();

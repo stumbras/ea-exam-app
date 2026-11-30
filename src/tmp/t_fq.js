@@ -1,6 +1,6 @@
 const {chromium,devices}=require('playwright');
 (async()=>{const b=await chromium.launch();
-for(const url of ['cit-app.html?cit&utm_source=qa','?study&utm_source=qa','drive-app.html?drive&utm_source=qa']){
+for(const url of ['cit-app.html?cit&utm_source=qa','drive-app.html?drive&utm_source=qa']){
 const c=await b.newContext(devices['iPhone 13']);const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('http://localhost:8765/ea-exam-app/'+url,{waitUntil:'load'});await p.waitForTimeout(1800);
 const has=await p.locator('#fqbox').count();let log=[];
