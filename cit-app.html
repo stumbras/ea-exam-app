@@ -232,7 +232,7 @@ body.kidsmode .top,body.kidsmode .tabs{display:none}
 .lthr{background:#ff8a00!important;color:#fff!important;flex:2!important;touch-action:none}.lhold{touch-action:none;user-select:none;-webkit-user-select:none}
 .kids.th-neon{background:radial-gradient(circle at 20% 0%,#062a17 0,#020a06 60%,#000 100%)}.kids.th-neon .kcard{border-color:rgba(46,242,126,.35)}.kids.th-neon .krank,.kids.th-neon .kh{color:#7dffb5}
 .kids.th-mid{background:linear-gradient(#0b1220,#020617)}.kids.th-lava{background:radial-gradient(circle at 30% 0%,#7c1d06 0,#2a0a02 60%,#0d0300 100%)}.kids.th-ocean{background:radial-gradient(circle at 30% 0%,#075985 0,#082f49 60%,#020617 100%)}
-.kids.th-pro{background:#0a0a0a}.kids.th-pro .kcard{background:#151515;border-color:#262626}.kids.th-pro .kgame{filter:saturate(.75)}
+.kids.th-bloom{background:radial-gradient(circle at 25% 0%,#9d174d 0,#4a1260 55%,#1a0626 100%)}.kids.th-bloom .kcard{border-color:rgba(249,168,212,.4)}.kids.th-bloom .kh{color:#fbcfe8}.kids.th-candy{background:radial-gradient(circle at 70% 0%,#7c3aed 0,#db2777 45%,#3b0764 100%)}.kids.th-candy .kcard{border-color:rgba(255,255,255,.3)}.kids.th-jungle{background:radial-gradient(circle at 30% 0%,#166534 0,#052e16 60%,#021208 100%)}.kids.th-jungle .kh{color:#bbf7d0}.kids.th-pro{background:#0a0a0a}.kids.th-pro .kcard{background:#151515;border-color:#262626}.kids.th-pro .kgame{filter:saturate(.75)}
 .ktop{min-width:0}.ktop b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ktop .kpill{padding:5px 8px;font-size:14px;flex-shrink:0}.ktop .kpb{padding:5px 7px}.ktop .kbtn{flex-shrink:0}
 .kgame.g5{background:linear-gradient(120deg,#c2410c,#7c2d12 60%,#1c0a05)}.kcolhero{border-radius:20px;overflow:hidden;background:linear-gradient(#1e1b4b,#7c2d12 60%,#c2410c);box-shadow:0 8px 24px rgba(194,65,12,.4)}
 .kcolsky{position:relative;min-height:110px;padding:16px 12px 30px;font-size:28px;letter-spacing:2px;line-height:1.4;background:linear-gradient(transparent 70%,#9a3412 70%)}.krover{position:absolute;bottom:4px;left:0;font-style:normal;font-size:22px;animation:krove 9s linear infinite}@keyframes krove{from{transform:translateX(-30px)}to{transform:translateX(400px)}}
@@ -12743,7 +12743,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28fk";
+const BUILD="Version 28fl";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
