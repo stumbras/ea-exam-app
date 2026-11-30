@@ -10,17 +10,17 @@ const KIN_K="kidsInstall";
 function kInSt(){try{return JSON.parse(localStorage.getItem(KIN_K)||"{}")}catch(_){return{}}}
 function kInSet(o){try{localStorage.setItem(KIN_K,JSON.stringify(Object.assign(kInSt(),o)))}catch(_){}}
 function kInInstalled(){try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(_){return false}}
-function kInDev(){const u=navigator.userAgent||"";if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return /CriOS|FxiOS|EdgiOS/.test(u)?"ios-other":"ios";if(/Android/.test(u))return "android";return "pc"}
+function kInDev(){const u=navigator.userAgent||"";if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return /CriOS|FxiOS|EdgiOS|GSA\/|FBAN|FBAV|Instagram|Line\/|musical_ly|TikTok|Messenger|Snapchat/.test(u)?"ios-other":"ios";if(/Android/.test(u))return "android";return "pc"}
 function kInShow(){if(kInInstalled())return false;const s=kInSt();if(s.never)return false;if(s.later&&Date.now()-s.later<3*864e5)return false;return true}
 function kInCard(){if(!kInShow())return "";const d=kInDev(),bip=!!window.__bip;
   const steps=d==="ios"?["Tap the <b>Share</b> button <span class=\"kink\">⬆️</span> at the bottom of Safari","Scroll down and tap <b>Add to Home Screen</b> <span class=\"kink\">➕</span>","Tap <b>Add</b>. The 🧠 icon appears on your home screen!"]
-   :d==="ios-other"?["Open this page in <b>Safari</b> (the blue compass app)","Tap <b>Share</b> <span class=\"kink\">⬆️</span>, then <b>Add to Home Screen</b>","Tap <b>Add</b>. The 🧠 icon appears on your home screen!"]
+   :d==="ios-other"?["Tap the green button to open this page in <b>Safari</b>","In Safari tap <b>Share</b> <span class=\"kink\">⬆️</span>, then <b>Add to Home Screen</b>","Tap <b>Add</b>. The 🧠 icon appears on your home screen!"]
    :d==="android"?["Tap the <b>⋮</b> menu at the top right of Chrome","Tap <b>Install app</b> (or <b>Add to Home screen</b>)","Tap <b>Install</b>. The 🧠 icon appears with your apps!"]
    :["Click the <b>install icon</b> at the right end of the address bar (Chrome or Edge)","Or open the <b>⋮</b> menu and choose <b>Install Becoming Genius</b>","It opens in its own window, like a real app"];
   return `<div class="kcard kinst" id="kinst"><div class="kh">📲 Put Becoming Genius on your ${d==="pc"?"computer":"phone"}!</div>
    <div class="ksmall" style="margin-bottom:6px">It's free. It opens with one tap, fills the whole screen and works without internet.</div>
    ${bip?`<button class="kbtn green" style="width:100%;margin-bottom:8px" onclick="kInGo()">📲 Install now (one tap)</button><div class="ksmall" style="margin-bottom:4px">Or do it yourself:</div>`:""}
-   <ol class="kinol">${steps.map(x=>`<li>${x}</li>`).join("")}</ol>
+   ${d==="ios-other"?`<a class="kbtn green" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" href="x-safari-https://study.solvinglifewith.com/kids/">🧭 Open in Safari to install</a>`:""}${d==="ios"?`<div class="ksmall" style="margin-bottom:4px">Already have our study app? This adds Becoming Genius as its own 🧠 icon.</div>`:""}<ol class="kinol">${steps.map(x=>`<li>${x}</li>`).join("")}</ol>
    <div class="kinrow"><button class="kbtn ghost" onclick="kInLater()">Later</button><button class="kbtn ghost" onclick="kInNever()">Don't show again</button></div></div>`}
 function kInGo(){const e=window.__bip;if(!e)return;try{e.prompt();e.userChoice.then(c=>{if(c&&c.outcome==="accepted"){kInSet({never:1});const el=document.getElementById("kinst");if(el)el.remove()}window.__bip=null})}catch(_){}}
 function kInLater(){kInSet({later:Date.now()});const el=document.getElementById("kinst");if(el)el.remove()}

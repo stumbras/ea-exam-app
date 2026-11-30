@@ -2,7 +2,7 @@
 const KLINK="https://study.solvinglifewith.com/kids/";
 let KV={scr:"home"},kToast="",kRecent=[],kLastAct=Date.now(),kFx=false,kTicks=0,kAC=null,kMaster=null,kMus=null,kPend=null,kGreeted=false,kVoices=[];
 function KLOCK(){try{return localStorage.getItem("kidsLock")==="1"}catch(_){return false}}
-function kLockUI(){try{if(!KLOCK())return;document.title="Becoming Genius";const m=document.querySelector('link[rel="manifest"]');if(m)m.setAttribute("href","manifest-kids.webmanifest");const at=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(at)at.setAttribute("content","Becoming Genius")}catch(_){}}
+function kLockUI(){try{if(!KLOCK())return;document.title="Becoming Genius";const m=document.querySelector('link[rel="manifest"]');if(m)m.setAttribute("href","manifest-kids.webmanifest");const at=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(at)at.setAttribute("content","Becoming Genius");const ic=document.querySelector('link[rel="apple-touch-icon"]');if(ic)ic.setAttribute("href","apple-touch-icon-kids.png");const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content","#0b1033")}catch(_){}}
 (function(){try{const q=new URLSearchParams(location.search);if(q.has("study"))localStorage.removeItem("kidsLock");else if(q.has("kids")||location.hash==="#kids")localStorage.setItem("kidsLock","1");kLockUI()}catch(_){}})();
 const KAV=["🧑‍🚀","🦸","🥷","🧙","🤖","🐉","🦊","👾"];
 const KMON=["January","February","March","April","May","June","July","August","September","October","November","December"];

@@ -1,0 +1,11 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[];
+const get=async(url,pre,dev)=>{const c=await b.newContext({...devices[dev||'iPhone 13']});const p=await c.newPage();p.on('pageerror',e=>errs.push(String(e)));if(pre){await p.goto('http://localhost:8765/ea-exam-app/version.json');await p.evaluate(pre)}
+ // read tags at DOMContentLoaded-ish, before late scripts could matter: use a route-free early probe
+ await p.addInitScript(()=>{document.addEventListener('readystatechange',()=>{if(document.readyState==='interactive'&&!window.__early){const m=document.querySelector('link[rel=manifest]');window.__early=m?m.getAttribute('href'):'none'}})});
+ await p.goto('http://localhost:8765/ea-exam-app/'+url);await p.waitForTimeout(2000);
+ const r=await p.evaluate(()=>({n:document.querySelectorAll('link[rel=manifest]').length,early:window.__early,man:document.querySelector('link[rel=manifest]').getAttribute('href'),icon:document.querySelector('link[rel="apple-touch-icon"]').getAttribute('href'),title:document.querySelector('meta[name="apple-mobile-web-app-title"]').content,theme:document.querySelector('meta[name="theme-color"]').content,view:typeof view!=='undefined'?view:''}));await c.close();return url+' '+JSON.stringify(r)};
+console.log(await get('?kids'));console.log(await get(''));console.log(await get('?study',()=>localStorage.setItem('kidsLock','1')));console.log(await get('',()=>localStorage.setItem('kidsLock','1')));console.log(await get('?s65'));console.log(await get('cit-app.html'));console.log(await get('?kids&battle=ABCD'));
+// install card in the Google app on iPhone
+const c=await b.newContext({...devices['iPhone 13'],userAgent:devices['iPhone 13'].userAgent.replace('Version/','GSA/300.0 Version/')});const p=await c.newPage();await p.goto('http://localhost:8765/ea-exam-app/?kids');await p.waitForTimeout(1500);
+await p.evaluate(()=>{const k=KS();k.name='T';k.setup=true;persist();KV={scr:'home'};render()});await p.waitForTimeout(600);console.log('card:',(await p.innerText('#kinst')).replace(/\n+/g,' | ').slice(0,330));console.log('href:',await p.getAttribute('#kinst a','href'));
+console.log('errors',errs.length,errs.slice(0,3));await b.close()})()
