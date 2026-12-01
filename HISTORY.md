@@ -2620,6 +2620,17 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
   resolv.conf, fstab, sudoers, crontab, /var/log). Tech+ (part 21, new CLB[21]): computer parts, number systems, troubleshooting
   order, cloud and network, code and data words, security words. Lab card shows "0 of 6 labs" on the Tech+ home. All apps ok.
 
+## Version 2026-12-01r — EA two-year review, round 2
+- tmp/ty26_twins.py: year shift is now uniform (every scenario year +1 so holding periods, 3-of-5-year tests and ages stay
+  right) but leaves law dates alone (ranges like 2025–2028, and years after since/before/after/through/pre-/Act/effective…).
+  Topic items whose rules did NOT change for 2026 (tips, overtime, senior, car loan, kiddie, Roth/IRA rules, RMD, CTC…) now get
+  2026 twins too: 419 twins, 537 originals 2025-only. New 2026 swaps: student loan MFJ phase-out $175,000–$205,000 (single
+  unchanged $85k–$100k), SIMPLE $17,000/$4,000, SEP $72,000/$360,000, luxury auto $20,300/$12,300 (Rev. Proc. 2026-15), QR $5,300.
+- Still open: 229 items on topics the law changed for 2026 (charity, 1099 thresholds, disaster losses, energy/EV credits,
+  dependent care, 529, gambling, mileage, estate/gift, AMT, SALT, adoption, HSA, QBI, §179…) show in both windows; next round
+  is hand-written 2026 versions.
+
+- 2026-12-01 Version 2026-12-01r: EA two-year review round 2: 419 twins, law-date-safe year shift
 - 2026-12-01 Version 2026-12-01q: Core 2 Windows/Linux labs, 6 Tech+ labs
 - 2026-12-01 Version 2026-12-01p: Tech+ bank B (187 Q), answer-length rebalance
 - 2026-12-01 Version 2026-12-01o: Kids math tracks: diagrams, worked solutions, 12 new lessons
