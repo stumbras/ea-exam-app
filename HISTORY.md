@@ -2699,8 +2699,12 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-01 CompTIA Tech+ (part 21): 103 short explanations rewritten in full (comptia_tech_a/b/c). 0 short left. Kids banks checked: facts are kid-length on purpose.
 - 2026-12-01 CompTIA A+ Core 1/2, Network+, Security+: last 37 short explanations rewritten. All CompTIA apps now 0 short explanations.
 - 2026-12-01 EA: all short explanations rewritten (Part 1: 85, Part 2: 71, Part 3: 41). Fixes: 2026 §163(j)/§448(c) threshold corrected to $32M (was $31M) in ea_ty26_twins.js Q + flashcard; 2026 65+ additional std deduction explanations corrected to $2,050/$1,650; preparer-signature explanation no longer says rubber stamps are banned (Notice 2004-54).
+- 2026-12-01 All remaining short explanations rewritten (158): bookkeeping/tax-prep 63, EDPNA 27, SIE 24, civics 14, MLO 11, TX adjuster 9, CBLE 5, moto 2, notary 2, CDL 1. Bank now has 0 explanations under 45 chars (10,099 questions). Fixed bookkeeping Schedule B question (stem now 'Taxable interest is $1,800' — the $1,500 test applies to interest or dividends separately).
+- 2026-12-01 HANDOFF: owner installed Claude Desktop on MacBook Pro. Project docs 'MASTER HANDOFF - Claude Desktop on MacBook' and 'WORK BOARD - who is doing what' written (shared by all sessions on the account). Capacitor projects pushed to repo main under native/ (no keys; build.gradle reads SL_KEYSTORE/SL_KEYPASS). tmp/ship.sh now refuses to ship when origin/main has commits this session lacks (multi-session guard). Default builder = mac; cloud claims the build on the board before shipping.
 
-- 2026-12-01 : 
+- 2026-12-01 Handoff: work board, ship guard, native projects
+- 2026-12-01 Add Capacitor native projects (Android + iOS) for Mac handoff; no keys
+- 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :

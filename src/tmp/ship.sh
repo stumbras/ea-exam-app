@@ -1,6 +1,8 @@
 #!/bin/sh
 # usage: ship.sh "Version NN" "commit message"  (after build + tests)
 set -e
+# GUARD (Dec 1 2026): several Claude sessions (cloud, Mac desktop) share this repo. Refuse to ship over newer work.
+(cd /home/claude/ea-exam-app && git fetch -q origin main && if [ -n "$(git rev-list HEAD..origin/main)" ]; then echo "STOP: origin/main has commits this session does not have. Another session shipped. Pull its src/ first (git pull, then copy src/ into the sources folder), rebuild, then ship."; exit 3; fi)
 cd /home/claude/ea-app
 # share images: og:image + twitter:card on every site page that lacks one (after any generator run)
 python3 /home/claude/ea-app/tools/og_inject.py
