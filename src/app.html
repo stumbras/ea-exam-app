@@ -909,7 +909,7 @@ const EATY=EAY-1;
 const _Y25=/15,750|31,500|23,625|176,100|\$8,550|\$4,300\b|70 cents|\b108,000|88,100|137,000|11,950|626,350|1,252,700|239,100/;
 let EA_TAGGED=0,EA_HIDDEN=0;
 for(let i=BANK.length-1;i>=0;i--){const b=BANK[i];
-  if(b.p>=1&&b.p<=3&&!b.ty){const t=[b.s,b.f,b.b,b.ex].concat(b.opts||[]).join(" ");if(_Y25.test(t)){b.ty=2025;EA_TAGGED++}}
+  if(b.p>=1&&b.p<=3&&!b.ty){const t=[b.s,b.f,b.b,b.ex].concat(b.opts||[]).join(" ");if(_Y25.test(t)||(typeof _TAG25!=="undefined"&&_TAG25.has(b.id))){b.ty=2025;EA_TAGGED++}}
   if(b.ty&&b.ty!==EATY){BANK.splice(i,1);EA_HIDDEN++}}
 function setEAY(y){if(eayLocked()&&y!==2027)return;try{localStorage.setItem("ea-eay",String(y))}catch(e){}location.reload()}
 function eayLabel(){return EAY===2027?"2026 tax law · exam window from May 2027":"2025 tax law · exam window to Feb 28, 2027"}
