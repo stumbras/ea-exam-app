@@ -5,7 +5,7 @@
    - It counts like any quiz: subject levels, grade levels, topic badges, tickets, Mission Path credit.
    - Coverage map: every knowledge area, with untouched / started / strong. Report card with grade per subject. */
 const KWARM_SEC=300,KWARM_N=10,KWARM_GAP=45*60000;
-const KWARM_BLOCK=["ast","chess","chessbot","city","cityGo","col","drive","fly","land","learn","mc","mine","mj","music","poker","powers","show","term","club","genius"];
+const KWARM_BLOCK=["ast","chess","chessbot","city","cityGo","col","drive","fly","land","learn","mc","mine","mj","music","powers","show","term","club","genius"];
 function kWarmAdult(){return (KS().adultUntil||0)>Date.now()}
 function kWarmNeeded(){const k=KS();return !!(k.setup&&k.warm&&!k.warm.done&&!kWarmAdult())}
 function kWarmCheck(){try{const k=KS();if(!k.setup)return;const now=Date.now(),gap=now-(k.lastSeen||0),day=kToday();

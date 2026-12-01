@@ -12999,7 +12999,7 @@ function kBoard(P){const b=P.state==="play"?P.b:P.b2,last=P.last||[],hint=(P.tri
   return `<div class="kboard">${b.map((p,i)=>{const r=i>>3,c=i&7,cls=["ksq",(r+c)%2?"d":"l"];if(i===P.sel)cls.push("sel");if(last.includes(i))cls.push("last");if(i===hint)cls.push("hint");if(P.state==="play"&&P.dots.includes(i))cls.push(p?"dot cap":"dot");
     return `<button class="${cls.join(" ")}" data-ksq="${i}" aria-label="${"abcdefgh"[c]}${8-r}${p?" "+(cWhite(p)?"white ":"black ")+KPN[p.toUpperCase()]:""}">${p?`<span class="${cWhite(p)?"wp":"bp"}">${KGL[p.toUpperCase()]}&#xFE0E;</span>`:""}${c===0?`<em class="krk1">${8-r}</em>`:""}${r===7?`<em class="kfl">${"abcdefgh"[c]}</em>`:""}</button>`}).join("")}</div>`}
 function kChessView(v){const g=KV,k=KS(),P=g.P;
-  const track=`<div class="kostabs"><button class="kostab on" data-k="chess">♞ Chess Quest</button><button class="kostab" data-k="chessbot">🤖 Robot Chess</button><button class="kostab" data-k="poker">🃏 Poker</button></div><div class="kcard"><div class="kh">♟️ Push your pawn to the end to make a queen!</div><div class="kptrack">${Array.from({length:g.need+1},(_,i)=>`<span class="${i<g.pawn?"on":""}">${i===g.pawn?"♙":i===g.need?"👑":""}</span>`).join("")}</div><div class="ksmall">Chess puzzles and questions take turns. Each right answer (without a hint) moves your pawn.</div></div>`;
+  const track=`<div class="kostabs"><button class="kostab on" data-k="chess">♞ Chess Quest</button><button class="kostab" data-k="chessbot">🤖 Robot Chess</button></div><div class="kcard"><div class="kh">♟️ Push your pawn to the end to make a queen!</div><div class="kptrack">${Array.from({length:g.need+1},(_,i)=>`<span class="${i<g.pawn?"on":""}">${i===g.pawn?"♙":i===g.need?"👑":""}</span>`).join("")}</div><div class="ksmall">Chess puzzles and questions take turns. Each right answer (without a hint) moves your pawn.</div></div>`;
   if(k.lessonQ&&((P&&P.state==="play")||(!P&&g.ans==null))){v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("Chess Quest","home")}${track}${kLessonCard()}</div>`;return}
   if(!P){v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("Chess Quest","home")}${track}${kQuestion(g.Q,g.ans,"cnext")}</div>`;return}
   const done=P.state!=="play",why=P.state==="won"?(P.hinted?"✅ Solved! (hint used, so no points)":P.tries<2?`✅ ${P.cheer||"Great move!"}`:"✅ You found it!"):P.state==="shown"?"Here's the answer. You'll get the next one!":"";
@@ -14890,7 +14890,7 @@ function kLandView(v){const D=kLnd,k=KS();k.spx=k.spx||{lv:0,land:0,tries:0};con
   if(D.over){v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("Booster Landing","pschool")}<div class="kcard kend"><div class="kbig2">${D.res==="ok"?D.L.ic:"💥"}</div>${D.res==="ok"?`<div class="kstars">${"⭐".repeat(D.stars)}${"☆".repeat(3-D.stars)}</div>`:""}<h2>${D.res==="ok"?(D.L.catch?"Tower catch!":D.L.moon?"The Eagle has landed!":D.L.mars?"Touchdown on Mars!":D.L.heavy?"Double landing!":D.L.flip?"Starship has landed!":"The Falcon has landed!"):"Crash!"}</h2>
     <p>${D.res==="ok"?`+${D.coins} ⚡ coins · ${Math.round(D.fuel)}% fuel left${D.rk[0].td?` · touchdown ${Math.round(D.rk[0].td.vy/4)} m/s`:""}`:esc(D.why||"")}</p>${D.res==="ok"&&D.stars<3?`<p class="ksmall">⭐ For 3 stars: land slower, closer to the center, with more fuel left.</p>`:""}
     <p class="ksmall">💡 ${esc(KLFACT[D.lv]||KLFACT[0])}</p>
-    <div class="kpad">${(k.tix||0)>0?`<button class="kbtn big green" data-kland="${D.res==="ok"?Math.min(D.lv+1,k.spx.lv,KLAND.length-1):D.lv}">${D.res==="ok"?(D.lv+1<KLAND.length?"Next landing 🚀":"Fly again 🚀"):"Try again 🚀"}</button>`:""}<button class="kbtn ghost" data-k="land">Levels</button></div>${(k.tix||0)<1?`<div class="ksmall">Out of tickets: earn more by learning (Quiz Show 4+, chess promotion, poker 4+, daily chest).</div>`:""}</div></div>`;return}
+    <div class="kpad">${(k.tix||0)>0?`<button class="kbtn big green" data-kland="${D.res==="ok"?Math.min(D.lv+1,k.spx.lv,KLAND.length-1):D.lv}">${D.res==="ok"?(D.lv+1<KLAND.length?"Next landing 🚀":"Fly again 🚀"):"Try again 🚀"}</button>`:""}<button class="kbtn ghost" data-k="land">Levels</button></div>${(k.tix||0)<1?`<div class="ksmall">Out of tickets: earn more by learning (Quiz Show 4+, chess promotion, daily chest).</div>`:""}</div></div>`;return}
   const W=Math.min(380,v.clientWidth||360)-4,H=Math.round(W*1.4),L=D.L,Q=D.Q;
   v.innerHTML=`<div class="kids">${kToastHtml()}${kTop(L.ic+" "+L.n,"home")}<div class="kdrvbox kdbbox"><canvas id="kland" width="${W}" height="${H}"></canvas>${D.pre?`<div class="kdbq"><div class="kh">📡 Mission Control check</div><div class="kdbqt" style="font-size:16px">${esc(Q.q)}</div><div class="kdbqo">${Q.o.map((o,i)=>`<button class="kbtn" data-klq="${i}" ${Q.rm&&Q.rm.includes(i)?"disabled":""}>${esc(o)}</button>`).join("")}</div><div class="kpad">${Q.rm?"":`<button class="kbtn ghost small" data-k="lqh">💡 Hint</button>`}<button class="kbtn ghost small" data-k="lskip">Skip ▶</button></div><div class="ksmall">Right answer = +15% fuel! ${esc(L.d)}</div></div>`:""}</div>
    <div class="kpad kdrvbtns"><button class="kbtn big lhold" id="lleft">◀</button><button class="kbtn big lhold lthr" id="lthr">🔥 THRUST</button><button class="kbtn big lhold" id="lright">▶</button></div>
@@ -16008,15 +16008,15 @@ function kTwBanner(){const k=KS(),n=KTW.filter(c=>(k.tw||{})[c.id]).length,mz=(k
 
 /* ================= Calmer kids home: big hub tiles + one-button Daily Genius with performance ================= */
 const KHUBS=[
- {k:"city",ic:"🌴",n:"Brick Bay City",sub:"Walk into buildings: chess, poker, mahjong, arcade, game show, hacker HQ, airport, bank vault",g:"linear-gradient(135deg,#f97316,#db2777 55%,#7c3aed)",keys:["city"]},
+ {k:"city",ic:"🌴",n:"Brick Bay City",sub:"Walk into buildings: chess, mahjong, arcade, game show, hacker HQ, airport, bank vault",g:"linear-gradient(135deg,#f97316,#db2777 55%,#7c3aed)",keys:["city"]},
  {k:"pschool",ic:"✈️",n:"Pilot School",sub:"Planes, jets, helicopters, rockets",g:"linear-gradient(135deg,#0ea5e9,#1d4ed8 60%,#1e1b4b)",keys:["pschool"]},
  {k:"learnhub",ic:"🎓",n:"Learning Center",sub:"Career Labs, Genius Hospital, Computer Academy, Quiz Show",g:"linear-gradient(135deg,#22c55e,#0f766e)",keys:["music","learn","term","mine","jobs"]},
- {k:"gameroom",ic:"🎮",n:"Game Room",sub:"Chess, Robot Chess, poker, mahjong, Mars Colony",g:"linear-gradient(135deg,#a855f7,#4338ca)",keys:["chess","poker","mj","col"]},
+ {k:"gameroom",ic:"🎮",n:"Game Room",sub:"Chess, Robot Chess, mahjong, Mars Colony",g:"linear-gradient(135deg,#a855f7,#4338ca)",keys:["chess","poker","mj","col"]},
  {k:"prog",ic:"📈",n:"My Progress",sub:"Prize goal, quests, skills, badges",g:"linear-gradient(135deg,#334155,#0f172a)",keys:[]}];
 function kHubNeg(H){try{return H.keys.some(id=>kNeglected(id))}catch(_){return false}}
 function kHubTiles(){const k=KS(),gi=kGoalInfo(),q=kQuests(),qd=q.ids.filter(id=>q.cl[id]).length;
   const info={city:k.city?`💵 $${k.city.money||0} · 💎 ${(k.city.gems||[]).length}/10`:"NEW buildings!",pschool:k.fly?`🏆 ${k.fly.pts||0} pts · ✅ ${Object.keys(k.fly.done||{}).length}/${KFLYM.length}`:"Take off!",
-   learnhub:`🎤 Quiz Show · next: ${KDEST[Math.min(k.rocket.dest,KDEST.length-1)][1]}`,gameroom:`♞ Lv ${k.chess.lv} · 🤖 Lv ${(k.cbot||{}).lv||1} · 🃏 Lv ${k.poker.lv}`,prog:`🎁 ${Math.round(gi.f*100)}% · 📜 ${qd}/${q.ids.length} quests`};
+   learnhub:`🎤 Quiz Show · next: ${KDEST[Math.min(k.rocket.dest,KDEST.length-1)][1]}`,gameroom:`♞ Lv ${k.chess.lv} · 🤖 Lv ${(k.cbot||{}).lv||1}`,prog:`🎁 ${Math.round(gi.f*100)}% · 📜 ${qd}/${q.ids.length} quests`};
   return `<div class="khubs">${KHUBS.map((H,i)=>{const neg=!KNEGPLAY.includes(H.k)&&kHubNeg(H);return `<button class="khub${i<2||i===4?" big":""}${neg?" neg":""}" data-k="${H.k}" style="--hg:${H.g}"><span class="khubic">${H.ic}</span><span class="khubt"><b>${H.n}</b><span>${H.sub}</span><em>${info[H.k]}</em></span>${neg?`<span class="khubneg">🔴 +🎟️</span>`:""}</button>`}).join("")}</div>`}
 function kGenToday(){const g=kGenDay(),r=kRot();return{c:g.cur?1:0,r:g.cre?1:0,t:g.tea?1:0,q:r.done["q:genius"]?1:0}}
 function kGenStreak(){const k=KS(),d=k.genDays||{};let n=0;for(let i=0;i<400;i++){if(d[kToday(-i)])n++;else if(i>0)break}return n}
@@ -16096,7 +16096,7 @@ const KGNAME={city:"Brick Bay",fly:"Pilot School flying",drive:"Tesla Drive",col
 const KGDK={city:"city",fly:"fly",land:"fly",drive:"drive",derby:"drive",col:"col",chessbot:"chessbot"};
 function kGLimit(){const k=KS();return k.glimit===0?0:(k.glimit||12)}
 function kGKeyNow(){if(KV.scr==="tworld"&&KV.co==="mz")return "mz";return KGSCR[KV.scr]||null}
-function kGLearnSum(){try{const r=kRot(),L=["music","learn","term","chess","poker","mj","mc","ast"];let n=0;for(const id in r.done)if(id.startsWith("q:")||L.includes(id))n+=r.done[id];return n+":"+kToday()}catch(_){return "0"}}
+function kGLearnSum(){try{const r=kRot(),L=["music","learn","term","chess","mj","mc","ast"];let n=0;for(const id in r.done)if(id.startsWith("q:")||L.includes(id))n+=r.done[id];return n+":"+kToday()}catch(_){return "0"}}
 function kGState(){const k=KS();k.gt=k.gt||{};k.rest=k.rest||{};return k}
 setInterval(()=>{try{if(typeof KS!=="function"||document.visibilityState!=="visible"||!document.querySelector(".kids"))return;const k=kGState(),ls=kGLearnSum();
   if(k.gls!==ls){if(k.gls)k.gt={},k.rest={};k.gls=ls}
@@ -16844,7 +16844,7 @@ try{const kCtE0=kCtEnter3;kCtEnter3=function(B){if(window.kCtSkip){window.kCtSki
    - It counts like any quiz: subject levels, grade levels, topic badges, tickets, Mission Path credit.
    - Coverage map: every knowledge area, with untouched / started / strong. Report card with grade per subject. */
 const KWARM_SEC=300,KWARM_N=10,KWARM_GAP=45*60000;
-const KWARM_BLOCK=["ast","chess","chessbot","city","cityGo","col","drive","fly","land","learn","mc","mine","mj","music","poker","powers","show","term","club","genius"];
+const KWARM_BLOCK=["ast","chess","chessbot","city","cityGo","col","drive","fly","land","learn","mc","mine","mj","music","powers","show","term","club","genius"];
 function kWarmAdult(){return (KS().adultUntil||0)>Date.now()}
 function kWarmNeeded(){const k=KS();return !!(k.setup&&k.warm&&!k.warm.done&&!kWarmAdult())}
 function kWarmCheck(){try{const k=KS();if(!k.setup)return;const now=Date.now(),gap=now-(k.lastSeen||0),day=kToday();
@@ -31859,6 +31859,17 @@ function chView(G){const chk=!G.w&&cInCheck(G.b,G.p===1);
     else st=KDU.vs==="bot"&&G.p===2?"🤖 Robot is thinking…":`${nm(G.p)}${KDU.vs==="bot"?": your move":"'s move"}`;
     o.innerHTML=`<div class="kbttop"><b>🎲 Brain Game Battles</b><button data-du="x">✕</button></div><div class="kbtc kdupl"><div class="kduturn${G.w?" end":""}">${st}</div>${KDU.msg?`<div class="kbterr">${esc(KDU.msg)}</div>`:""}${chView(G)}
       ${G.w?`${KDU.rw?`<div class="kbts">${KDU.rw}</div>`:""}<button class="kbtb go" data-du="again">🔁 Play again</button>`:""}<button class="kbtb" data-du="menu">◀ Games</button></div>`;kDuBotTurn()};
+})();
+
+/* ---------- Kids app is store-safe: poker removed (no simulated betting for children) ---------- */
+(function(){
+try{if(typeof KCTBG!=="undefined")for(let i=KCTBG.length-1;i>=0;i--)if(KCTBG[i][0]==="pokerroom")KCTBG.splice(i,1)}catch(_){}
+try{if(typeof KCTMENU!=="undefined")delete KCTMENU.pokerroom}catch(_){}
+const BAD=new Set(["poker","pokerroom","pkplay","pkpz"]);
+function scrub(root){try{(root.querySelectorAll?root:document).querySelectorAll("[data-k]").forEach(e=>{if(BAD.has(e.getAttribute("data-k")))e.remove()})}catch(_){}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-k]");if(t&&BAD.has(t.getAttribute("data-k"))){e.stopImmediatePropagation();e.preventDefault();t.remove()}},true);
+const start=()=>{scrub(document);new MutationObserver(m=>{for(const r of m)for(const n of r.addedNodes)if(n.nodeType===1){if(n.hasAttribute("data-k")&&BAD.has(n.getAttribute("data-k")))n.remove();else scrub(n)}}).observe(document.documentElement,{childList:true,subtree:true})};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 
 /* ================= Tap-to-explain glossary (study app and Foundation course, every section) =================
@@ -49097,7 +49108,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 2026-12-01ae";
+const BUILD="Kids: poker removed";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");

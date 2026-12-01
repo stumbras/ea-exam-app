@@ -7,7 +7,7 @@ const KGNAME={city:"Brick Bay",fly:"Pilot School flying",drive:"Tesla Drive",col
 const KGDK={city:"city",fly:"fly",land:"fly",drive:"drive",derby:"drive",col:"col",chessbot:"chessbot"};
 function kGLimit(){const k=KS();return k.glimit===0?0:(k.glimit||12)}
 function kGKeyNow(){if(KV.scr==="tworld"&&KV.co==="mz")return "mz";return KGSCR[KV.scr]||null}
-function kGLearnSum(){try{const r=kRot(),L=["music","learn","term","chess","poker","mj","mc","ast"];let n=0;for(const id in r.done)if(id.startsWith("q:")||L.includes(id))n+=r.done[id];return n+":"+kToday()}catch(_){return "0"}}
+function kGLearnSum(){try{const r=kRot(),L=["music","learn","term","chess","mj","mc","ast"];let n=0;for(const id in r.done)if(id.startsWith("q:")||L.includes(id))n+=r.done[id];return n+":"+kToday()}catch(_){return "0"}}
 function kGState(){const k=KS();k.gt=k.gt||{};k.rest=k.rest||{};return k}
 setInterval(()=>{try{if(typeof KS!=="function"||document.visibilityState!=="visible"||!document.querySelector(".kids"))return;const k=kGState(),ls=kGLearnSum();
   if(k.gls!==ls){if(k.gls)k.gt={},k.rest={};k.gls=ls}

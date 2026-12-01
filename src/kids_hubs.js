@@ -1,14 +1,14 @@
 /* ================= Calmer kids home: big hub tiles + one-button Daily Genius with performance ================= */
 const KHUBS=[
- {k:"city",ic:"🌴",n:"Brick Bay City",sub:"Walk into buildings: chess, poker, mahjong, arcade, game show, hacker HQ, airport, bank vault",g:"linear-gradient(135deg,#f97316,#db2777 55%,#7c3aed)",keys:["city"]},
+ {k:"city",ic:"🌴",n:"Brick Bay City",sub:"Walk into buildings: chess, mahjong, arcade, game show, hacker HQ, airport, bank vault",g:"linear-gradient(135deg,#f97316,#db2777 55%,#7c3aed)",keys:["city"]},
  {k:"pschool",ic:"✈️",n:"Pilot School",sub:"Planes, jets, helicopters, rockets",g:"linear-gradient(135deg,#0ea5e9,#1d4ed8 60%,#1e1b4b)",keys:["pschool"]},
  {k:"learnhub",ic:"🎓",n:"Learning Center",sub:"Career Labs, Genius Hospital, Computer Academy, Quiz Show",g:"linear-gradient(135deg,#22c55e,#0f766e)",keys:["music","learn","term","mine","jobs"]},
- {k:"gameroom",ic:"🎮",n:"Game Room",sub:"Chess, Robot Chess, poker, mahjong, Mars Colony",g:"linear-gradient(135deg,#a855f7,#4338ca)",keys:["chess","poker","mj","col"]},
+ {k:"gameroom",ic:"🎮",n:"Game Room",sub:"Chess, Robot Chess, mahjong, Mars Colony",g:"linear-gradient(135deg,#a855f7,#4338ca)",keys:["chess","poker","mj","col"]},
  {k:"prog",ic:"📈",n:"My Progress",sub:"Prize goal, quests, skills, badges",g:"linear-gradient(135deg,#334155,#0f172a)",keys:[]}];
 function kHubNeg(H){try{return H.keys.some(id=>kNeglected(id))}catch(_){return false}}
 function kHubTiles(){const k=KS(),gi=kGoalInfo(),q=kQuests(),qd=q.ids.filter(id=>q.cl[id]).length;
   const info={city:k.city?`💵 $${k.city.money||0} · 💎 ${(k.city.gems||[]).length}/10`:"NEW buildings!",pschool:k.fly?`🏆 ${k.fly.pts||0} pts · ✅ ${Object.keys(k.fly.done||{}).length}/${KFLYM.length}`:"Take off!",
-   learnhub:`🎤 Quiz Show · next: ${KDEST[Math.min(k.rocket.dest,KDEST.length-1)][1]}`,gameroom:`♞ Lv ${k.chess.lv} · 🤖 Lv ${(k.cbot||{}).lv||1} · 🃏 Lv ${k.poker.lv}`,prog:`🎁 ${Math.round(gi.f*100)}% · 📜 ${qd}/${q.ids.length} quests`};
+   learnhub:`🎤 Quiz Show · next: ${KDEST[Math.min(k.rocket.dest,KDEST.length-1)][1]}`,gameroom:`♞ Lv ${k.chess.lv} · 🤖 Lv ${(k.cbot||{}).lv||1}`,prog:`🎁 ${Math.round(gi.f*100)}% · 📜 ${qd}/${q.ids.length} quests`};
   return `<div class="khubs">${KHUBS.map((H,i)=>{const neg=!KNEGPLAY.includes(H.k)&&kHubNeg(H);return `<button class="khub${i<2||i===4?" big":""}${neg?" neg":""}" data-k="${H.k}" style="--hg:${H.g}"><span class="khubic">${H.ic}</span><span class="khubt"><b>${H.n}</b><span>${H.sub}</span><em>${info[H.k]}</em></span>${neg?`<span class="khubneg">🔴 +🎟️</span>`:""}</button>`}).join("")}</div>`}
 function kGenToday(){const g=kGenDay(),r=kRot();return{c:g.cur?1:0,r:g.cre?1:0,t:g.tea?1:0,q:r.done["q:genius"]?1:0}}
 function kGenStreak(){const k=KS(),d=k.genDays||{};let n=0;for(let i=0;i<400;i++){if(d[kToday(-i)])n++;else if(i>0)break}return n}
