@@ -2532,3 +2532,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Podcasts: Network+ Ep 3 https://youtu.be/eVaqlfW5VOM and A+ Ep 4 https://youtu.be/kiKZiG0BuQ0 live (8 of 14 done).
 - SEO Dec 1 11:25 UTC: URL Inspection shows Texas and North Carolina permit pages are now 'URL is on Google / Page is indexed', so the 'crawled - currently not indexed' list (data from Nov 27-28) is out of date. No more request-indexing needed for state pages.
 - Podcasts: A+ Ep 5 https://youtu.be/lkT10wDkgUU and Network+ Ep 2 https://youtu.be/Qp8-NR4F5yY live (10 of 14).
+- Podcasts: A+ Ep 6 https://youtu.be/xDBT9ZqoIgk and Network+ Ep 1 https://youtu.be/3H76j5ukKXI live. Network+ (3/3) and Security+ (3/3) complete; A+ 6 of 8 (7 and 8 recording).
