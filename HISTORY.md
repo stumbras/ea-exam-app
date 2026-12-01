@@ -2696,8 +2696,10 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-01 21:31Z Apple Developer Program ORG enrollment SUBMITTED (owner's personal Apple Account, owner/founder): Solving Life LLC, D-U-N-S 152806976, address from D&B (80003-6750), www.solvinglifellc.com, +1 720 432 0981, work email info@solvinglifellc.com (verified). Enrollment ID Q3A75284UW. Status: being processed; Apple emails next steps, then owner pays 99 USD. iOS projects are universal (TARGETED_DEVICE_FAMILY 1,2): need iPad screenshots for App Store.
 - 2026-12-01 Series 65: last 38 short explanations rewritten in full (s65_more, s65_quiz, s65_vehicles2); 0 short left in part 5. Next: drive (part 12, 113 short), Tech+ (part 21, 103), EA parts 1-3.
 - 2026-12-01 Drive (part 12): all 113 short explanations rewritten (state rules restated + why; no new state numbers added). 0 short left.
+- 2026-12-01 CompTIA Tech+ (part 21): 103 short explanations rewritten in full (comptia_tech_a/b/c). 0 short left. Kids banks checked: facts are kid-length on purpose.
 
 - 2026-12-01 : 
+- 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
