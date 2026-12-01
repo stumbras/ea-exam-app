@@ -35,6 +35,19 @@ EX = [
       title="Free EDPNA Exam Practice Questions (Social Security Reps)",
       desc="24 free EDPNA practice questions with answers for the Social Security Administration exam for non-attorney representatives eligible for direct payment.",
       facts="EDPNA stands for Eligible for Direct Payment Non-Attorney. Passing SSA's exam lets a non-attorney representative be paid fees directly from a claimant's past-due Social Security benefits. The exam has 50 multiple-choice questions and the pass mark is 70%."),
+ dict(slug="comptia-a-plus-practice-questions", parts=[17,18], app="ap1", url="https://study.solvinglifewith.com/?ap1", name="CompTIA A+ Exam", n=30,
+      title="Free CompTIA A+ Practice Questions: Core 1 and Core 2 (V15)",
+      desc="30 free CompTIA A+ practice questions with answers and explanations for Core 1 (220-1201) and Core 2 (220-1202).",
+      facts="CompTIA A+ V15 is two exams: Core 1 (220-1201) and Core 2 (220-1202), and you must pass both from the same version. Each has a maximum of 90 multiple-choice, drag-and-drop and performance-based questions in 90 minutes. The passing score is 675 for Core 1 and 700 for Core 2, on a scale of 100 to 900.",
+      dn={17:"Core 1 · 220-1201",18:"Core 2 · 220-1202"}, bypart=True, beta=True),
+ dict(slug="comptia-network-plus-practice-questions", parts=[19], app="netplus", url="https://study.solvinglifewith.com/?netplus", name="CompTIA Network+ Exam", n=24,
+      title="Free CompTIA Network+ Practice Questions (N10-009) with Answers",
+      desc="24 free CompTIA Network+ N10-009 practice questions with answers and explanations, across all five exam domains.",
+      facts="CompTIA Network+ V9 (N10-009) launched June 20, 2024. It has a maximum of 90 multiple-choice and performance-based questions in 90 minutes, and the passing score is 720 on a scale of 100 to 900.", beta=True),
+ dict(slug="comptia-security-plus-practice-questions", parts=[20], app="secplus", url="https://study.solvinglifewith.com/?secplus", name="CompTIA Security+ Exam", n=24,
+      title="Free CompTIA Security+ Practice Questions (SY0-801) with Answers",
+      desc="24 free CompTIA Security+ SY0-801 (V8) practice questions with answers and explanations.",
+      facts="CompTIA Security+ V8 (SY0-801) launched November 17, 2026; the English SY0-701 retires June 11, 2027. The exam has a maximum of 90 multiple-choice and performance-based questions in 90 minutes, and the passing score is 750 on a scale of 100 to 900.", beta=True),
 ]
 def h(s): return int(hashlib.md5(s.encode()).hexdigest(), 16)
 def ok(q):
@@ -70,13 +83,13 @@ HEAD = """<!doctype html>
 """
 FOOT = PROMO + """
 </main>
-<footer class="bottom"><div class="wrap"><span>© 2026 Solving Life LLC. Practice questions are written by Solving Life LLC unless marked as official exam questions. Not affiliated with the IRS, FINRA, NASAA, SSA or CBP.</span></div></footer>
+<footer class="bottom"><div class="wrap"><span>© 2026 Solving Life LLC. Practice questions are written by Solving Life LLC unless marked as official exam questions. Not affiliated with the IRS, FINRA, NASAA, SSA, CBP or CompTIA.</span></div></footer>
 </body></html>
 """
 def cta(ex):
     return (f'<div class="cta"><h2>Want the full question bank?</h2><p>The Solving Life app has the complete {E(ex["name"])} bank with adaptive drills, mock exams and audio review. '
-            f'It works on any phone, even offline. Try it free for 1 hour; $49 unlocks every exam app for 12 months.</p>'
-            f'<p><a class="btn btn-main" href="https://study.solvinglifewith.com/{ex["app"]}/">Start practicing free</a></p></div>')
+            f'It works on any phone, even offline. Try it free for 1 hour; $49 unlocks every exam app for 12 months.'+
+            (' This course is in beta: new questions, labs and simulators are added every week.' if ex.get("beta") else '')+f'</p><p><a class="btn btn-main" href="{ex.get("url") or "https://study.solvinglifewith.com/"+ex["app"]+"/"}">Start practicing free</a></p></div>')
 urls = []
 for ex in EX:
     qs = pick(ex); url = SITE + ex["slug"]; urls.append(url)
@@ -147,7 +160,7 @@ o += HUB_CSS + f"""<script type="application/ld+json">{json.dumps({"@context":"h
 <div><span class="ic">📱</span><b>Nothing to install</b><span>Works in your phone's browser. No download, no card, no trial.</span></div></div>
 <h2 class="sec">How it works</h2><ol class="hw"><li><div><b>Pick a test</b>Citizenship, driver's license or motorcycle.</div></li><li><div><b>Answer and see why</b>Each answer comes with a short explanation.</div></li><li><div><b>Repeat what you missed</b>Keep going until you pass every time.</div></li></ol>
 <h2 class="sec">Questions people ask</h2><div class="fq">{"".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q,a in FAQ)}</div>
-<h2 class="sec">Next step: a U.S. career license</h2><p>Five professional licenses you can earn by passing an exam. Each page has free questions with answers and explanations.</p><div class="ex">""" + \
+<h2 class="sec">Next step: a U.S. career license</h2><p>Professional licenses and IT certifications you can earn by passing an exam. Each page has free questions with answers and explanations.</p><div class="ex">""" + \
      "".join(f'<a href="{x["slug"]}"><b>{E(x["name"])} →</b><span>{E(x["desc"])}</span></a>' for x in EX) + '</div>\n' + \
      '<div class="tx"><h2>Need a tax return?</h2><p>We prepare U.S. tax returns from simple to complicated: individual and family, self-employed, nonresident (1040-NR), and joint returns with a non-citizen spouse. Single $60, married filing jointly $80, with kids $100, one state included. We beat any posted price by $20.</p><p><a href="https://www.solvinglifellc.com/pricing?utm_source=free_test_page&utm_medium=site&utm_campaign=practice">See tax prices at solvinglifellc.com →</a></p></div>\n' + \
      '<div class="cta"><h2>Study them all in one app</h2><p>Adaptive drills, mock exams, audio and free podcasts. Free for 1 hour, then $49 for every exam app for 12 months.</p><p><a class="btn btn-main" href="https://www.solvinglifellc.com/product-page/all-4-exam-study-apps-12-months-buy-one-get-all?utm_source=free_test_page&utm_medium=site&utm_campaign=practice">Get all apps: $49</a> <a class="btn btn-main" href="apps">See the study apps</a></p></div>\n' + FOOT
