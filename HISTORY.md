@@ -2651,6 +2651,10 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Windows: current 4,961 EA items; next 4,994. Every EA item that names tax year 2025 now has a 2026 counterpart, except 17
   waiting on unpublished/unverified 2026 figures and law-date items that stay true in both years.
 
+## Version 2026-12-01u — Tech+ Mission: step-by-step solution on every quiz question
+- kids_techplus.js: all 55 quiz questions now show a kid-friendly "How to solve it, step by step" after answering.
+
+- 2026-12-01 Version 2026-12-01u: Tech+ Mission step-by-step solutions
 - 2026-12-01 Version 2026-12-01t: EA two-year review round 4: 41 items rewritten for 2026 law
 - 2026-12-01 Version 2026-12-01s: EA two-year review round 3: changed-law topics triaged, 603 twins
 - 2026-12-01 Version 2026-12-01r: EA two-year review round 2: 419 twins, law-date-safe year shift
