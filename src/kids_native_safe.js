@@ -7,7 +7,7 @@ let nat=false;try{nat=/[?&]app=native/.test(location.search)||localStorage.getIt
 if(!nat)return;
 const off=()=>"";
 try{kBtCard=off}catch(_){} try{kBtOpen=function(){}}catch(_){}
-try{kLbCard=off}catch(_){} try{kLbStrip=off}catch(_){} try{kLbSync=function(){}}catch(_){} try{kHbPut=function(){}}catch(_){}
+try{kLbCard=off}catch(_){} try{kInCard=off}catch(_){} try{kLbStrip=off}catch(_){} try{kLbSync=function(){}}catch(_){} try{kHbPut=function(){}}catch(_){}
 try{kMbLoad=function(){}}catch(_){} try{kMbSend=function(){}}catch(_){}
 try{kBoardView=function(v){v.innerHTML=`<div class="kids">${kTop("Becoming Genius","home")}<div class="kcard"><div class="kh">📚 Keep learning!</div><div class="ksmall">Tap the home button to pick your next lesson or game.</div></div></div>`}}catch(_){}
 const BAD=new Set(["board","mbkind","mbsend"]);
