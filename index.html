@@ -18429,6 +18429,104 @@ KLESS.techplus=[
   [["How many questions should a full practice test have?",["70","7","700"],0],["What should you do with questions you got wrong?",["Redo them until you know them","Ignore them","Delete the app"],0],["Who books the real exam for a kid under 13?",["A parent, with consent on the CompTIA account","The kid alone","Nobody"],0]]]
 ];
 
+/* 🔢 Math tracks, deeper (owner Dec 1 2026: "make sure kids app pushes math", "all explained perfectly for kid and diagrams…
+   all step by step"). (1) Animated diagrams on the existing step-by-step math cards, (2) a step-by-step solution on every
+   existing math quiz question, (3) 4 more lessons in each math track (Fractions & Percents, Algebra, Geometry & Powers), all
+   with diagrams and worked solutions, so the path into AMC 8 Prep is complete. Every answer hand-checked.
+   Loaded after kids_mathsteps.js and kids_ldiag.js, before kids_amc8.js. */
+{const Y="#ffd54a",B="#7cc4ff",G="#8ee59b",P="#ffb3c7",W="#ffffff",RD="#ff7b7b",O="#ffbf7a";
+const wedge=(cx,cy,r,a0,a1,f,t)=>{const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `<path class="kda" style="animation-delay:${t}s" d="M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${a1-a0>180?1:0} 1 ${x1},${y1} Z" fill="${f}" stroke="#1d2a5a" stroke-width="2"/>`};
+KLD.mPizza=kSV(320,150,wedge(80,75,60,-90,0,Y,0.3)+wedge(80,75,60,0,90,W,0)+wedge(80,75,60,90,180,W,0)+wedge(80,75,60,180,270,W,0)+wedge(80,75,60,0,90,B,0.9)+wedge(80,75,60,90,180,B,1.3)+kST(225,50,"1/4 + 2/4",1.7,18)+kST(225,85,"= 3/4",2.1,24,"#b3261e")+kST(225,120,"same bottom: add tops",2.5,13));
+KLD.mBars=kSV(320,170,kST(20,30,"1/3",0,15,null,"start")+[0,1,2].map(i=>kSR(60+i*80,12,80,28,i<1?B:W,0.2,null)).join("")+kST(20,75,"1/4",0.5,15,null,"start")+[0,1,2,3].map(i=>kSR(60+i*60,57,60,28,i<1?P:W,0.6,null)).join("")+kST(20,122,"12ths",1.1,13,null,"start")+[...Array(12)].map((_,i)=>kSR(60+i*20,104,20,28,i<4?B:i<7?P:W,1.3+i*0.08,null)).join("")+kST(180,160,"4/12 + 3/12 = 7/12",2.6,16,"#b3261e")).replace(/rx="8"/g,'rx="3"');
+KLD.mGrid=kSV(320,170,[...Array(100)].map((_,i)=>kSR(10+(i%10)*15,10+Math.floor(i/10)*15,15,15,i<25?Y:W,i<25?0.3+i*0.03:0,null)).join("").replace(/rx="8"/g,'rx="1"')+kST(240,60,"25 of 100",1.3,16)+kST(240,90,"= 25%",1.6,22,"#b3261e")+kST(240,125,"= 1/4 = 0.25",1.9,15));
+KLD.mFracMul=kSV(320,170,[...Array(15)].map((_,i)=>{const c=i%5,r=Math.floor(i/5);return kSR(20+c*36,15+r*40,36,40,(c<3&&r<2)?"#9be3a8":(c<3?B:(r<2?Y:W)),0.2+i*0.05,null)}).join("").replace(/rx="8"/g,'rx="2"')+kST(110,150,"3/5 across · 2/3 down",1.2,12)+kST(250,60,"overlap",1.6,14)+kST(250,85,"6 of 15",1.9,18,"#b3261e")+kST(250,115,"= 6/15 = 2/5",2.2,15));
+KLD.mPemdas=kSV(320,170,["( )  Parentheses","x²  Exponents","× ÷  left to right","+ −  left to right"].map((s,i)=>kSR(20+i*18,10+i*38,220,32,[RD,O,Y,G][i],i*0.4,s,null,14)).join("")+kST(285,165,"top first",1.8,12,"#b3261e"));
+KLD.mBal1=kSV(320,160,kSP("160,130 145,155 175,155","#1d2a5a",0)+kSL(40,60,280,60,0.3,"#1d2a5a",5)+kSL(160,60,160,130,0.3,"#1d2a5a",5)+kSR(50,25,40,30,B,0.7,"x",null,16)+kSR(95,25,50,30,Y,0.9,"+7",null,15)+kSR(195,25,70,30,G,1.1,"12",null,16)+kST(160,100,"take 7 from BOTH sides",1.6,13,"#b3261e")+kST(160,122,"x = 5",2,17,"#1b7a2a"));
+KLD.mDist=kSV(320,150,kSR(60,30,150,70,B,0.2,"3 × x = 3x",null,14)+kSR(210,30,60,70,RD,0.7,"3×(−2)",null,13)+kST(30,70,"3",0.4,20)+kST(135,22,"x",0.5,15)+kST(240,22,"−2",0.8,15)+kST(165,130,"3(x − 2) = 3x − 6",1.3,17,"#b3261e"));
+KLD.mNeg=kSV(320,120,kSL(10,60,310,60,0)+[-5,-4,-3,-2,-1,0,1,2,3,4,5].map((n,i)=>kSL(20+i*28,52,20+i*28,68,0.1)+kST(20+i*28,88,n,0.1,12)).join("")+kSA(160,40,76,40,0.8,"#b3261e")+kST(118,30,"−3",1,13,"#b3261e")+kSA(76,45,132,45,1.4,"#1b7a2a")+kST(104,110,"−3 + 2 = −1",1.8,15));
+KLD.mRect=kSV(320,160,kSR(20,20,150,100,B,0,null)+kSP("20,120 170,120 170,20",Y,0.8)+kST(95,140,"base 6",0.4,13)+kST(185,75,"4",0.4,14)+kST(250,50,"Rectangle",1.2,13)+kST(250,70,"6 × 4 = 24",1.4,14)+kST(250,105,"Triangle = half",1.8,13,"#b3261e")+kST(250,125,"24 ÷ 2 = 12",2.1,14,"#b3261e"));
+KLD.mExp=kSV(320,140,[2,4,8,16,32].map((n,i)=>kSC(35+i*62,60,14+i*4,[B,G,Y,O,P][i],i*0.4,n,13+i)).join("")+[0,1,2,3].map(i=>kST(66+i*62,30,"×2",0.3+i*0.4,12,"#b3261e")).join("")+kST(160,125,"2⁵ = 2×2×2×2×2 = 32",2.2,15));
+KLD.mCirc=kSV(320,160,kSC(90,80,65,B,0)+kSC(90,80,4,"#1d2a5a",0.2)+kSL(90,80,155,80,0.6,"#b3261e",3)+kST(122,72,"r",0.8,15,"#b3261e")+kSL(25,110,155,110,1.2,"#1b7a2a",3,1)+kST(90,128,"d = 2r",1.4,13,"#1b7a2a")+kST(240,55,"around: 2πr",1.8,14)+kST(240,85,"inside: πr²",2.2,14)+kST(240,115,"π ≈ 3.14",2.5,13));
+KLD.mDec=kSV(320,120,["ones","tenths","hundredths","thousandths"].map((s,i)=>kSR(10+i*76,20,72,30,[Y,B,G,P][i],i*0.3,s,null,11)).join("")+["3",".","4","7"].map((d,i)=>kST(46+(i>1?i-1:i)*76+(i===1?38:0),88,d,1.4+i*0.2,26)).join("")+kST(160,115,"3.47 = 3 + 4/10 + 7/100",2.3,14,"#b3261e"));
+KLD.mCompare=kSV(320,140,kSR(20,20,240,30,W,0,null)+kSR(20,20,180,30,B,0.3,"3/4",null,14)+kSR(20,70,240,30,W,0.6,null)+kSR(20,70,160,30,P,0.9,"2/3",null,14)+kST(160,125,"3/4 = 9/12 is bigger than 2/3 = 8/12",1.5,13,"#b3261e"));
+KLD.mMixed=kSV(320,140,[0,1].map(i=>kSC(55+i*90,60,40,Y,i*0.3)).join("")+wedge(235,60,40,-90,90,Y,0.8)+wedge(235,60,40,90,270,W,0.8)+kST(160,125,"2 ½ = 5/2 (5 halves)",1.4,15,"#b3261e"));
+KLD.mIneq=kSV(320,110,kSL(10,50,310,50,0)+[0,1,2,3,4,5,6,7,8].map(n=>kSL(20+n*35,42,20+n*35,58,0.1)+kST(20+n*35,80,n,0.1,12)).join("")+`<circle class="kda" style="animation-delay:.6s" cx="125" cy="50" r="7" fill="white" stroke="#b3261e" stroke-width="3"/>`+kSA(132,50,300,50,1,"#b3261e")+kST(160,104,"x > 3: open dot, arrow right",1.5,13));
+KLD.mCoord=kSV(320,190,[...Array(7)].map((_,i)=>kSL(30+i*25,15,30+i*25,165,0,"#c8d0e6",1)+kSL(30,15+i*25,180,15+i*25,0,"#c8d0e6",1)).join("")+kSL(30,165,190,165,0.2,"#1d2a5a",3)+kSL(30,5,30,165,0.2,"#1d2a5a",3)+kST(190,180,"x",0.3,13)+kST(20,12,"y",0.3,13)+kSA(30,165,105,165,0.8,"#1b7a2a")+kSA(105,165,105,90,1.3,"#b3261e")+kSC(105,90,6,RD,1.7)+kST(250,70,"(3, 3)",2,18)+kST(250,100,"across 3, then up 3",2.2,12));
+KLD.mFunc=kSV(320,150,kSR(20,55,60,40,Y,0,"in 4",null,14)+kSA(82,75,110,75,0.4)+kSR(112,45,96,60,B,0.6,"× 3, + 1",null,15)+kSA(210,75,238,75,1)+kSR(240,55,62,40,G,1.2,"out 13",null,13)+kST(160,130,"rule: out = 3 × in + 1",1.7,15,"#b3261e"));
+KLD.mAngle=kSV(320,150,kSL(30,120,170,120,0,"#1d2a5a",4)+kSL(100,120,160,40,0.3,"#1d2a5a",4)+`<path class="kda" style="animation-delay:.7s" d="M130,120 A30,30 0 0 0 118,96" stroke="#b3261e" stroke-width="3" fill="none"/>`+kST(140,108,"55°",0.9,13,"#b3261e")+`<path class="kda" style="animation-delay:1.2s" d="M118,96 A30,30 0 0 0 70,120" stroke="#1b7a2a" stroke-width="3" fill="none"/>`+kST(80,100,"?",1.3,16,"#1b7a2a")+kST(245,60,"straight line",1.6,13)+kST(245,80,"= 180°",1.8,15)+kST(245,110,"? = 180 − 55 = 125°",2.2,13,"#b3261e"));
+KLD.mLshape=kSV(320,170,kSP("20,20 100,20 100,90 180,90 180,150 20,150",B,0)+kSL(100,90,20,90,0.8,"#b3261e",2,1)+kST(60,60,"8×7=56",1.1,12)+kST(100,125,"16×6=96",1.4,12)+kST(260,70,"Cut into",1.8,13)+kST(260,90,"rectangles",1.8,13)+kST(260,125,"56 + 96 = 152",2.2,14,"#b3261e"));
+KLD.mScale=kSV(320,150,kSR(20,60,60,40,B,0,"2×1",null,12)+kSR(110,30,120,80,G,0.6,"4×2",null,14)+kST(160,135,"sides ×2 → area ×4",1.2,15,"#b3261e")+kST(275,60,"map:",1.5,13)+kST(275,80,"1 cm = 5 km",1.7,12));
+KLD.amcBox2=KLD.amcBox;}
+/* (1) diagrams on existing cards */
+[["Step 3: The answer is 3/4. Picture a pizza cut in 4: 1 slice plus 2 slices is 3 slices.","mPizza"],["Step 3: Change each fraction: 1/3 = 4/12 (times 4 on top and bottom) and 1/4 = 3/12 (times 3).","mBars"],["Step 1: Percent means 'out of 100'. 25% = 25/100 = 0.25.","mGrid"],["Step 2: Simplify: 6 and 15 both divide by 3, so 6/15 = 2/5.","mFracMul"],["Step 1: Math has a rule for what to do first. Remember PEMDAS: Parentheses, Exponents, Multiply/Divide, Add/Subtract.","mPemdas"],["Step 3: Take 7 from both sides: x + 7 − 7 = 12 − 7, so x = 5.","mBal1"],["Step 1: Distribute means multiply the number outside by EACH thing inside. 3(x − 2) = 3x − 6.","mDist"],["Step 3: A triangle is half of a rectangle: area = ½ × base × height.","mRect"],["Step 2: Multiply step by step: 2, 4, 8, 16, 32. So 2⁵ = 32.","mExp"],["Step 3: Sides 3 and 4: 3² + 4² = 9 + 16 = 25.","amcPyth"],["Step 1: The radius (r) goes from the center to the edge. The diameter is 2 × r.","mCirc"]].forEach(([t,id])=>KDG(t,id));
+/* (2) step-by-step solutions on the existing quiz questions */
+(function(){const S={
+"2/5 + 1/5 = ?":"Same bottom (5): add the tops 2 + 1 = 3.\nKeep the bottom: 3/5.",
+"3/8 + 4/8 = ?":"Same bottom (8): 3 + 4 = 7.\nAnswer 7/8.",
+"When the bottoms are the same, you…":"Add the tops and keep the bottom, like adding slices of the same pizza.",
+"1/2 + 1/3 = ?":"Step 1: Common bottom 6.\nStep 2: 1/2 = 3/6 and 1/3 = 2/6.\nStep 3: 3/6 + 2/6 = 5/6.",
+"What common bottom works for 1/4 + 1/6?":"Count by 4s: 4, 8, 12. Count by 6s: 6, 12.\nThe first shared number is 12.",
+"2/3 + 1/6 = ?":"Step 1: 2/3 = 4/6.\nStep 2: 4/6 + 1/6 = 5/6.",
+"10% of 60 = ?":"10% = move the decimal one place left: 60 → 6.",
+"50% of 90 = ?":"50% is half: 90 ÷ 2 = 45.",
+"A $40 game is 25% off. How much do you save?":"25% is one quarter: $40 ÷ 4 = $10 saved.",
+"1/2 × 3/4 = ?":"Straight across: tops 1 × 3 = 3, bottoms 2 × 4 = 8 → 3/8.",
+"3/4 ÷ 1/2 = ?":"Keep 3/4, change ÷ to ×, flip 1/2 to 2/1.\n3/4 × 2/1 = 6/4 = 3/2.",
+"Simplify 8/12.":"8 and 12 both divide by 4.\n8 ÷ 4 = 2, 12 ÷ 4 = 3 → 2/3.",
+"2 + 3 × 4 = ?":"Multiply first: 3 × 4 = 12.\nThen add: 2 + 12 = 14.",
+"(2 + 3) × 4 = ?":"Parentheses first: 2 + 3 = 5.\nThen 5 × 4 = 20.",
+"10 − 6 ÷ 2 = ?":"Divide first: 6 ÷ 2 = 3.\nThen 10 − 3 = 7.",
+"x + 9 = 15. x = ?":"Take 9 from both sides: x = 15 − 9 = 6.\nCheck: 6 + 9 = 15 ✔",
+"4x = 28. x = ?":"Divide both sides by 4: x = 7.\nCheck: 4 × 7 = 28 ✔",
+"x − 5 = 10. x = ?":"Add 5 to both sides: x = 15.\nCheck: 15 − 5 = 10 ✔",
+"3x + 4 = 19. x = ?":"Step 1: Subtract 4: 3x = 15.\nStep 2: Divide by 3: x = 5.",
+"5x − 10 = 20. x = ?":"Step 1: Add 10: 5x = 30.\nStep 2: Divide by 5: x = 6.",
+"What do you undo first in 2x + 5 = 17?":"Undo in reverse order: the + 5 happened last, so undo it first.",
+"2(x + 5) = 22. x = ?":"Step 1: Distribute: 2x + 10 = 22.\nStep 2: 2x = 12.\nStep 3: x = 6.",
+"−4 × −5 = ?":"Negative times negative is positive: 4 × 5 = 20 → 20.",
+"Expand 4(x − 3).":"Multiply 4 by each part: 4 × x = 4x and 4 × (−3) = −12 → 4x − 12.",
+"Area of a 7 by 3 rectangle?":"Length × width: 7 × 3 = 21.",
+"Triangle with base 8 and height 5. Area?":"½ × 8 × 5 = 20.",
+"A square has sides of 9. Area?":"9 × 9 = 81.",
+"3⁴ = ?":"3 × 3 = 9, × 3 = 27, × 3 = 81.",
+"√64 = ?":"Which number times itself is 64? 8 × 8 = 64.",
+"10³ = ?":"10 × 10 × 10 = 1,000 (a 1 with 3 zeros).",
+"Legs 6 and 8. Hypotenuse?":"6² + 8² = 36 + 64 = 100. √100 = 10.",
+"Legs 5 and 12. Hypotenuse?":"25 + 144 = 169. √169 = 13.",
+"Which side is the hypotenuse?":"The longest side, across from the square (right) corner.",
+"Radius 5. Diameter?":"Diameter = 2 × radius = 10.",
+"Radius 10. Area (π ≈ 3.14)?":"π × 10 × 10 = 3.14 × 100 = 314.",
+"Radius 2. Circumference (π ≈ 3.14)?":"2 × 3.14 × 2 = 12.56."};
+for(const t of ["mfrac","malg","mgeo"])(KLESS[t]||[]).forEach(l=>l[2].forEach(q=>{if(!q[3]&&S[q[0]])q[3]=S[q[0]]}))})();
+/* (3) four more lessons in each math track */
+KLESS.mfrac.push(
+ ["Decimals and place value",["Step 1: Each place is 10 times smaller as you move right: ones, tenths, hundredths, thousandths.",KDG("Step 2: 3.47 means 3 ones, 4 tenths and 7 hundredths: 3 + 4/10 + 7/100.","mDec"),"Step 3: To add decimals, line up the decimal points: 2.5 + 1.25 → 2.50 + 1.25 = 3.75.","Step 4: Fractions as decimals: 1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75, 1/5 = 0.2, 1/10 = 0.1."],
+  [["What digit is in the tenths place of 6.82?",["8","6","2"],0,"Right after the decimal point is the tenths place: 8."],["2.5 + 1.25 = ?",["3.75","3.30","1.50"],0,"Line up the points: 2.50 + 1.25 = 3.75."],["Which is bigger: 0.7 or 0.65?",["0.7","0.65","They are equal"],0,"Write 0.7 as 0.70. 70 hundredths is more than 65 hundredths."],["3/4 as a decimal?",["0.75","0.34","3.4"],0,"3 ÷ 4 = 0.75 (three quarters is 75 cents)."]]],
+ ["Comparing and simplifying fractions",["Step 1: Simplify by dividing top and bottom by the same number. 6/9 → ÷3 → 2/3.",KDG("Step 2: To compare 3/4 and 2/3, give them the same bottom: 9/12 and 8/12. Now 9/12 is bigger.","mCompare"),"Step 3: Quick trick: cross-multiply. 3 × 3 = 9 and 4 × 2 = 8. The bigger product is on the side of the bigger fraction.","Step 4: Equal fractions: 1/2 = 2/4 = 3/6 = 50/100."],
+  [["Simplify 10/15.",["2/3","1/5","5/3"],0,"10 and 15 both divide by 5: 2/3."],["Which is bigger: 2/5 or 3/8?",["2/5","3/8","Equal"],0,"Cross-multiply: 2 × 8 = 16 and 3 × 5 = 15. 16 is bigger, so 2/5 is bigger."],["Which fraction equals 1/2?",["4/8","3/5","2/3"],0,"4/8 simplifies to 1/2 (divide by 4)."]]],
+ ["Mixed numbers",["Step 1: A mixed number has a whole part and a fraction: 2 ½ means 2 wholes and a half.",KDG("Step 2: Change 2 ½ into halves: 2 wholes = 4 halves, plus 1 half = 5 halves → 5/2.","mMixed"),"Step 3: Back the other way: 7/3 → 3 goes into 7 two times with 1 left → 2 ⅓.","Step 4: Add mixed numbers: 1 ½ + 2 ¼ → wholes 3, fractions ½ + ¼ = ¾ → 3 ¾."],
+  [["Write 3 ½ as an improper fraction.",["7/2","5/2","3/2"],0,"3 wholes = 6 halves, plus 1 half = 7/2."],["Write 11/4 as a mixed number.",["2 ¾","3 ¼","2 ¼"],0,"4 goes into 11 two times (8), 3 left → 2 ¾."],["1 ½ + 2 ¼ = ?",["3 ¾","3 ⅓","4"],0,"Wholes: 1 + 2 = 3. Fractions: 2/4 + 1/4 = 3/4. → 3 ¾."]]],
+ ["Ratios, rates and percent change",["Step 1: A ratio compares two amounts. 6 apples and 4 pears → 6 : 4, simplified 3 : 2.","Step 2: A unit rate is 'per 1'. $12 for 4 pens → $3 per pen.",KDG("Step 3: Ratio problems: draw boxes. 3 : 2 with 25 fruits → 5 boxes of 5 → 15 and 10.","amcRatio"),"Step 4: Percent change = change ÷ original. A price goes from $50 to $60: up $10, 10 ÷ 50 = 20% increase."],
+  [["Simplify the ratio 12 : 8.",["3 : 2","6 : 8","2 : 3"],0,"Divide both by 4: 3 : 2."],["5 apples cost $3. How much do 15 apples cost?",["$9","$15","$45"],0,"15 is 3 times 5, so 3 × $3 = $9."],["A $80 bike goes on sale for $60. What percent off?",["25%","20%","33%"],0,"Saved $20. 20 ÷ 80 = 1/4 = 25%."]]]);
+KLESS.malg.push(
+ ["Inequalities",["Step 1: An inequality says which side is bigger: > means greater than, < means less than.",KDG("Step 2: x > 3 means every number bigger than 3. Draw an open dot at 3 and an arrow to the right.","mIneq"),"Step 3: Solve like an equation: x + 4 > 10 → x > 6.","Step 4: Careful! When you multiply or divide by a NEGATIVE number, flip the sign: −2x > 8 → x < −4."],
+  [["Solve x + 5 < 12.",["x < 7","x > 7","x < 17"],0,"Subtract 5 from both sides: x < 7."],["Which number makes x > 4 true?",["5","4","3"],0,"4 is not greater than 4. Only 5 works."],["Solve −3x > 9.",["x < −3","x > −3","x > 3"],0,"Divide both sides by −3 and FLIP the sign: x < −3."]]],
+ ["The coordinate plane",["Step 1: The x-axis goes across, the y-axis goes up. They meet at (0, 0), the origin.",KDG("Step 2: A point (3, 3) means: go across 3, then up 3. Always across first, then up.","mCoord"),"Step 3: Negative x goes left, negative y goes down. (−2, 4) is 2 left and 4 up.","Step 4: Distance across a straight line: from (1, 2) to (6, 2) is 6 − 1 = 5 units."],
+  [["Point (4, 1) is…",["4 across, 1 up","1 across, 4 up","4 up, 1 down"],0,"First number across (x), second number up (y)."],["Distance from (2, 5) to (2, 11)?",["6","9","16"],0,"Same x, so count up: 11 − 5 = 6."],["Where is (−3, −2)?",["3 left, 2 down","3 right, 2 up","3 left, 2 up"],0,"Negative x is left, negative y is down."]]],
+ ["Patterns and functions",["Step 1: A function is a machine: put a number in, a rule changes it, a number comes out.",KDG("Step 2: Rule 'times 3, plus 1': in 4 → 4 × 3 + 1 = 13 out.","mFunc"),"Step 3: Finding the rule from a table: in 1 → out 5, in 2 → out 7, in 3 → out 9. Out grows by 2, so rule = 2 × in + 3.","Step 4: Check the rule on every row before you trust it!"],
+  [["Rule: out = 2 × in − 1. What comes out for in = 6?",["11","12","13"],0,"2 × 6 = 12, minus 1 = 11."],["In 1 → 4, in 2 → 7, in 3 → 10. What is the rule?",["3 × in + 1","in + 3","4 × in"],0,"Out grows by 3 each time → 3 × in. Check in 1: 3 + 1 = 4 ✔."],["Using that rule, what is out for in 10?",["31","30","13"],0,"3 × 10 + 1 = 31."]]],
+ ["Word problems into equations",["Step 1: Read it twice. Underline what you need to find and call it x.","Step 2: Translate: 'twice a number plus 6 is 20' → 2x + 6 = 20.","Step 3: Solve: 2x = 14, x = 7. Step 4: Check it makes sense in the story.",KDG("Example: Mia has 3 more stickers than Leo. Together they have 25. Leo = x, Mia = x + 3 → 2x + 3 = 25 → x = 11. Leo 11, Mia 14.","amcScale")],
+  [["A number times 4, minus 3, is 25. The number?",["7","5.5","22"],0,"4x − 3 = 25 → 4x = 28 → x = 7."],["Two brothers are 18 years old together. One is 4 years older. Ages?",["7 and 11","9 and 9","5 and 13"],0,"x + (x + 4) = 18 → 2x = 14 → x = 7. The other is 11."],["Tickets cost $6 each plus a $4 fee. Total $34. How many tickets?",["5","6","4"],0,"6x + 4 = 34 → 6x = 30 → x = 5."]]]);
+KLESS.mgeo.push(
+ ["Angles",["Step 1: Angles are measured in degrees. A square corner is 90°. Smaller is acute, bigger (up to 180°) is obtuse.",KDG("Step 2: Angles on a straight line add to 180°. If one is 55°, the other is 180 − 55 = 125°.","mAngle"),"Step 3: All the way around a point is 360°. The angles in a triangle add to 180°.","Step 4: Vertical angles (an X shape) are equal to each other."],
+  [["What kind of angle is 120°?",["Obtuse","Acute","Right"],0,"Between 90° and 180° is obtuse."],["Two angles on a straight line; one is 72°. The other?",["108°","18°","288°"],0,"180 − 72 = 108°."],["A triangle has angles 90° and 35°. The third?",["55°","65°","125°"],0,"180 − 90 − 35 = 55°."]]],
+ ["Perimeter and odd shapes",["Step 1: Perimeter = the distance all the way around. Add every side.","Step 2: Rectangle perimeter = 2 × (length + width). 8 by 5 → 2 × 13 = 26.",KDG("Step 3: For an L-shape, cut it into rectangles, find each area, and add.","mLshape"),"Step 4: Don't mix up perimeter (around, in units) and area (inside, in square units)."],
+  [["Perimeter of a 9 by 4 rectangle?",["26","36","13"],0,"2 × (9 + 4) = 26."],["A square has perimeter 36. Its area?",["81","36","144"],0,"Side 36 ÷ 4 = 9. Area 9 × 9 = 81."],["An L-shape is a 6×4 rectangle plus a 3×2 rectangle. Area?",["30","24","35"],0,"24 + 6 = 30."]]],
+ ["Volume and surface area",[KDG("Step 1: Volume = how many unit cubes fit inside. Box: length × width × height.","amcBox"),"Step 2: A 4 × 2 × 3 box holds 24 cubes.","Step 3: Surface area = the area of all 6 faces. Box: 2 × (lw + lh + wh) = 2 × (8 + 12 + 6) = 52.","Step 4: Cube with side s: volume s × s × s, surface area 6 × s × s."],
+  [["Volume of a 5 × 3 × 2 box?",["30","10","62"],0,"5 × 3 × 2 = 30."],["Volume of a cube with side 4?",["64","16","48"],0,"4 × 4 × 4 = 64."],["Surface area of a cube with side 2?",["24","8","12"],0,"One face 4, six faces 24."]]],
+ ["Scale and similar shapes",["Step 1: Similar shapes have the same shape but a different size. Every side is multiplied by the same scale factor.",KDG("Step 2: Double every side of a rectangle and its area becomes 4 times bigger (2 × 2).","mScale"),"Step 3: Maps use scale: if 1 cm = 5 km, then 7 cm = 35 km.","Step 4: Missing side: triangles with sides 3, 4, 5 and 6, 8, ? → scale ×2 → 10."],
+  [["A map says 1 cm = 20 km. 4 cm on the map is…",["80 km","24 km","5 km"],0,"4 × 20 = 80 km."],["A rectangle's sides are tripled. Its area becomes…",["9 times bigger","3 times bigger","6 times bigger"],0,"3 × 3 = 9."],["Triangles 5-12-13 and 10-24-? are similar. Missing side?",["26","25","13"],0,"Scale ×2: 13 × 2 = 26."]]]);
+
 /* 🏅 AMC 8 Prep (owner Dec 1 2026: "prepare and pass AMC 8 once regular math track in app is done"; "make sure all is explained
    perfectly for kid and diagrams, short videos if needed and all step by step"; owner's AMC 8 guide PDF folded in).
    Unlocks after the step-by-step math tracks (mfrac, malg, mgeo). Facts checked Dec 1 2026: MAA AMC 8 = 25 multiple-choice
@@ -48399,7 +48497,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 2026-12-01n";
+const BUILD="Version 2026-12-01o";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");

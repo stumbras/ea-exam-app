@@ -2597,3 +2597,11 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
   The guide's four sample problems are in mini contest #1. Guide's "under 14.5 years" not used (sources disagree).
 - kids_mathpush.js: every day's path now starts with the next unfinished math track (Fractions → Algebra → Geometry → AMC 8),
   then daily Math; a locked AMC 8 area falls back to the next math lesson.
+
+## Version 2026-12-01o — kids math tracks: diagrams, worked solutions, 12 new lessons
+- kids_math_more.js: animated diagrams on 11 existing math cards (pizza fractions, twelfths bars, percent grid, fraction-multiply
+  area model, PEMDAS ladder, balance, distributive area model, rectangle/triangle, doubling powers, Pythagoras, circle parts);
+  a step-by-step solution on all 36 existing math quiz questions; 4 new lessons per track (Fractions: decimals, comparing/
+  simplifying, mixed numbers, ratios/rates/percent change; Algebra: inequalities, coordinate plane, functions, word problems;
+  Geometry: angles, perimeter and L-shapes, volume/surface area, scale and similar shapes) — each with diagrams and worked
+  solutions. Math tracks now 8 lessons each (24 total) before AMC 8 unlocks. Answers hand-checked.
