@@ -2583,3 +2583,17 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
   sequences, algebra word problems, counting, probability, angles, area and Pythagoras, logic, two timed mini contests), all
   original problems, answers hand-checked. Locked until every lesson of Fractions & Percents, Algebra, and Geometry & Powers is
   done (kAmcReady); a locked tap shows how many math lessons are left. Gate tested both ways.
+
+## Version 2026-12-01n — kids: animated step diagrams, step-by-step solutions, AMC 8 rebuilt, math first
+- Owner: "make sure all is explained perfectly for kid and diagrams, short videos if needed and all step by step"; "make sure kids app pushes math"; AMC 8 guide PDF.
+- kids_ldiag.js: lesson cards written as KDG(text, id) show an animated SVG under the text (parts appear one by one like a short
+  video, ▶ Replay button); quiz items may carry a 4th element, a "How to solve it, step by step" box shown after answering.
+  Level names extended past 8. 26 AMC diagrams (factor tree, Venn, dice grid, grid paths, Pythagoras squares, painted cube,
+  balance scale, D=R×T triangle…) and 8 Tech+ diagrams (input-process-output, binary place values, hex, network, CIA triad,
+  flowchart, database table, troubleshooting steps). Helper names prefixed (kSV, kSR…) after a global-name clash broke kids load in test.
+- kids_amc8.js rebuilt: 24 lessons (was 14) with every guide topic added (averages/median/round-trip speed, GCF×LCM, divisibility
+  by 8 and 11, remainders, inclusion-exclusion, grid paths, complementary counting, triangle inequality, special and similar
+  triangles, 3D volume/surface/painted cubes, 16-week plan, resources) and a step-by-step solution for every quiz question.
+  The guide's four sample problems are in mini contest #1. Guide's "under 14.5 years" not used (sources disagree).
+- kids_mathpush.js: every day's path now starts with the next unfinished math track (Fractions → Algebra → Geometry → AMC 8),
+  then daily Math; a locked AMC 8 area falls back to the next math lesson.
