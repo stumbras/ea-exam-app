@@ -2536,7 +2536,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Podcasts COMPLETE Dec 1: all 14 CompTIA episodes live (A+ 8/8 incl. Ep 7 youtu.be/QkGqJU-HNvM and Ep 8 https://youtu.be/_0SdySzMLNA; Network+ 3/3; Security+ 3/3), in their 3 playlists and RSS feeds; podcast page lists all three shows. Spotify listing still needs the owner's Spotify for Creators login.
 - Dec 1 06:28 MT owner said 'yes' to the CompTIA ad caption: posted as Facebook Reel (video id 979130344992115, post 122111452779552757, processing) and YouTube Short https://youtu.be/DqZ9gl4QOZQ, video hosted at llc/media/ad-comptia-dec1.mp4. Caption says '7 days free, no card' as approved (free week ends Dec 6).
 - Version 28go (owner 'start now' 06:36 MT): SIE harder scenarios (sie_hard1.js), 29 original calculation/two-step items: Rule 144 volume (greater of 1% or 4-week average), cooling-off, current yield 5.56% at 90, premium yield order, TEY at 32%, call/put breakeven and profit, covered vs naked calls, letter of intent 13 months/90-day backdate, TIPS, duration of zeros, variable annuity dual regulation, Reg T 50% and ,000 FINRA minimum, buy stop, T+1 ex-date = record date, structuring/SAR, discretion, Rule 3210, SIPC 00k/50k cash cap, front running, churning, U4 30 days, SIE valid 4 years, MSRB, arbitration awards paid in 30 days.
+- Version 28gp: A+ Core 2 'Windows and mobile troubleshooting simulator' (6 help-desk tickets: display-driver BSOD, startup apps, adware extension, copied app missing runtimes, rogue flashlight app battery drain, corrupted profile). Core 2 now 11 labs. tmp/diag2.js covers ap2/netplus/secplus, 0 errors.
 
+- 2026-12-01 Version 28gp: A+ Core 2 troubleshooting simulator
 - 2026-12-01 Version 28go: SIE harder scenario questions
 - 2026-12-01 Media: CompTIA ad video
 - 2026-12-01 Site 2026-12-01i: Podcast page: all CompTIA episodes
