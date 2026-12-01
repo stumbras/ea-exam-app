@@ -2521,7 +2521,11 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Podcast fix Dec 1: ytdesc.py had an unterminated string from the CompTIA generalization (broke notes.py/ytdesc for ALL shows, including EA and Series 65); fixed: apps line comes from CFG['apps_line'] with the old 8-app text as default; checked import for ea, s65, aplus. CompTIA apps_line says 'free to try, no card' (not '7 days free', which ends Dec 6). A+ ep 1 and Security+ ep 3 republish via /tmp/repub.sh after that failure.
 - SEO check Dec 1 (Search Console in owner's Chrome, read only): 25 solvinglifewith.com pages 'Crawled - currently not indexed' (first detected Nov 27; last crawl Nov 28), mostly state permit pages plus mlo-exam-practice-questions. Pages are not duplicates (NC vs HI: 91 of 114 text lines unique, ~2,000 words each), so this is the normal new-site wait; next steps: more internal links from the hub/home to state pages, and URL Inspection 'Request indexing' for the top states a few per day.
 - Hub footer: 'Free permit practice tests by state' grid linking all 51 state permit pages (internal links for the 25 'crawled, not indexed' pages).
+- CompTIA A+ podcast Ep 1 live: YouTube https://youtu.be/O-Sbp1ky8Y8 (playlist PLBkxFQhAhy34), RSS podcast-aplus.xml (1 episode). publish.sh exited 1 after a successful upload because its last line was a failing grep; added a final 'true'. podcast.html now lists the A+ show (Site 2026-12-01c, with the hub state-link footer). Security+ Ep 3 publishing; other episodes running through cmp_run.sh runners (next cycle trigger trig_01FUNGF5FBKB1d1QXaXaBm4Q at 09:02 UTC restarts them if they die).
+- Security+ podcast Ep 3 live: https://youtu.be/gvEVMEE33gY (playlist PLO8QFrbzupGA); podcast page rebuilt.
 
+- 2026-12-01 Site 2026-12-01d: Podcast page lists CompTIA Security+ show
+- 2026-12-01 Media: Free CompTIA Security+ Course episode 3
 - 2026-12-01 Site 2026-12-01c: Podcast page lists CompTIA A+ show; hub footer links all state permit pages
 - 2026-12-01 Media: Free CompTIA A+ Course episode 1
 - 2026-12-01 Version 28gl: CompTIA labs set 2 (Core 2, Network+, Security+) and chess in Brain Game Battles
