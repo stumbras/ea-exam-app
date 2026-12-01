@@ -37,3 +37,8 @@ KLESS.art=[
 /* screen usage: one anonymous event per screen per visit */
 (function(){if(typeof renderKids!=="function")return;const seen={};const RK=renderKids;renderKids=function(){const r=RK.apply(this,arguments);
   try{const s=(KV&&KV.scr)||"";const key=s+(s==="learn"&&KV.ltr?":"+KV.ltr:"");if(key&&!seen[key]&&window.slEv){seen[key]=1;slEv("kscr",key.slice(0,40))}}catch(_){}return r}})();
+/* Freeze report (owner Nov 30: "kids app froze on my phone"; could not reproduce). If the page stops responding for 4+ seconds
+   while visible, send one anonymous 'hang' event with the screen name and seconds, so the frozen spot can be found. */
+(function(){let last=Date.now(),sent=0;setInterval(()=>{const now=Date.now(),gap=now-last;last=now;
+  if(gap>5000&&document.visibilityState==="visible"&&sent<3&&window.slEv){sent++;try{slEv("hang",((KV&&KV.scr)||"?")+":"+Math.round(gap/1000)+"s")}catch(_){}}},1000);
+  document.addEventListener("visibilitychange",()=>{last=Date.now()})})();

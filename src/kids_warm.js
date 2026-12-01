@@ -82,7 +82,7 @@ function kWarmOpenLes(s){const [tr,i]=String(s).split(":"),ix=+i;if(!KLESS[tr]||
 function kPathDoneN(){try{const r=kRot(),P=kPath();return P.filter(id=>r.done[id]).length}catch(_){return 0}}
 function kMust(){const k=KS();if(k.guided===false)return null;const r=kRot(),P=kPath(),nx=P.find(id=>!r.done[id]);if(!nx)return null;const w=k.warm;if(w&&w.day===kToday()&&kPathDoneN()>(w.p0||0))return null;return nx}
 function kPlanStrip(){const k=KS();if(!k.setup)return "";const w=k.warm||{},wd=!kWarmNeeded(),m=kMust(),r=kRot(),P=kPath(),nx=P.find(id=>!r.done[id]),I=nx&&kPathInfo(nx),md=!m;
-  const step=(n,ic,t,st)=>`<div class="kplan ${st}"><b>${st==="done"?"✓":n}</b><span><i>${ic}</i> ${t}</span></div>`;
+  const step=(n,ic,t,st)=>`<button type="button" class="kplan ${st}" onclick="kPlanTap(${n},'${st}')"><b>${st==="done"?"✓":n}</b><span><i>${ic}</i> ${t}</span></button>`;
   return `<div class="kplanrow">${step(1,"🌅","Warm-up",wd?"done":"now")}${step(2,"🧭",md?"Mission step":(I?esc(I.x[2]):"Mission step"),md?"done":wd?"now":"lock")}${step(3,"🎮","Your pick!",wd&&md?"now":"lock")}</div>`}
 
 /* ---------- computer login: the first time a game opens each session, answer one computer question ---------- */
@@ -102,3 +102,12 @@ function kLogAns(i){const L=KV.logQ;if(!L)return;if(i===-1){L.Q=kHeroQ(kLogTopic
   try{if(L.Q.hero)kHeroTrack(L.Q.hero,ok)}catch(_){}try{const k=KS();k.covr=k.covr||{};const id="h:"+L.Q.hero,r=k.covr[id]=k.covr[id]||{n:0,c:0};r.n++;if(ok)r.c++}catch(_){}
   if(ok){const k=KS();k.logged=k.logged||{};k.logged[L.key]=L.sid;k.coins+=3;k.logOk=(k.logOk||0)+1;if(k.logOk%5===0)kTix(1,"5 access checks passed");persist();kBeep("ok");kT(`🔓 Access granted! +3 ⚡${k.logOk%5===0?" +1 🎫":` · ${5-k.logOk%5} more for a 🎫`}`);const sv=L.d;KV.logQ=null;setTimeout(()=>{document.querySelectorAll(".kpassov").forEach(x=>x.remove());const fb=document.createElement("button");Object.assign(fb.dataset,sv);kidsClick(fb)},350)}
   else{kBeep("no");setTimeout(kLogShow,0)}}
+
+/* Nov 30 2026 (owner: "click multiple time on warmup and it not reacting"): the 1-2-3 plan tiles looked like buttons but were
+   plain boxes. Now each is a button: an open step jumps to its card (or starts the mission step), a locked step says why. */
+function kPlanTap(n,st){try{if(st==="lock"){kToast=n===2?"🔒 Do the Warm-up first, then this opens!":"🔒 Finish steps 1 and 2 first, then pick anything!";renderKids();return}
+  if(st==="done"){kToast="✅ Done! Nice work.";renderKids();return}
+  let el=null;if(n===1){el=document.querySelector(".kwarmcard");if(!el){renderKids();setTimeout(()=>{const e=document.querySelector(".kwarmcard");if(e){e.scrollIntoView({behavior:"smooth",block:"center"});e.classList.add("kflash");setTimeout(()=>e.classList.remove("kflash"),1600)}},250);return}}
+  if(n===2){const m=kMust();const b=m&&document.querySelector(`[data-rot="${m}"],[data-kpath="${m}"]`);if(b){b.click();return}el=document.querySelector(".kmust,.kpathnext,.kwarmcard")}
+  if(!el)el=document.querySelector(".kwarmcard,.kcard");if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("kflash");setTimeout(()=>el.classList.remove("kflash"),1400)}}catch(_){}}
+(function(){const st=document.createElement("style");st.textContent=".kplanrow button.kplan{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.kplanrow button.kplan:active{transform:scale(.96)}.kflash{outline:4px solid #ffd54a;outline-offset:3px;transition:outline .3s}@keyframes kpulse{0%,100%{box-shadow:0 0 0 2px #fde047,0 0 0 0 rgba(253,224,71,.7)}50%{box-shadow:0 0 0 2px #fde047,0 0 0 10px rgba(253,224,71,0)}}.kplanrow .kplan.now,.kwopt.rec{animation:kpulse 1.6s ease-in-out infinite}";document.head.appendChild(st)})();
