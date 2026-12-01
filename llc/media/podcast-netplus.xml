@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel><title>CompTIA Network+ Exam Prep: Free Network+ Course</title><link>https://solvinglifellc.com/apps</link><language>en-us</language>
+<atom:link href="https://solvinglifellc-site.linaskerbelis.workers.dev/media/podcast-netplus.xml" rel="self" type="application/rss+xml"/>
+<copyright>© 2026 Solving Life LLC</copyright><itunes:author>Solving Life LLC</itunes:author>
+<description>Free CompTIA Network+ (N10-009) exam prep in short episodes from Solving Life LLC. Maya asks, you answer in your head, Ben gives the answer, made for the car, the gym or a walk. 💻 STUDY APP (beta): the full CompTIA course with lessons, practice questions, hands-on labs and timed mock exams. free to try, no card: https://study.solvinglifewith.com/?netplus · All courses: https://solvinglifewith.com Follows the official CompTIA Network+ N10-009 exam objectives. Independent, not affiliated with CompTIA.</description><itunes:summary>Free CompTIA Network+ (N10-009) exam prep in short episodes from Solving Life LLC. Maya asks, you answer in your head, Ben gives the answer, made for the car, the gym or a walk. 💻 STUDY APP (beta): the full CompTIA course with lessons, practice questions, hands-on labs and timed mock exams. free to try, no card: https://study.solvinglifewith.com/?netplus · All courses: https://solvinglifewith.com Follows the official CompTIA Network+ N10-009 exam objectives. Independent, not affiliated with CompTIA.</itunes:summary>
+<itunes:owner><itunes:name>Solving Life LLC</itunes:name><itunes:email>info@solvinglifellc.com</itunes:email></itunes:owner>
+<itunes:image href="https://solvinglifellc-site.linaskerbelis.workers.dev/media/podcast-netplus-cover.jpg"/><image><url>https://solvinglifellc-site.linaskerbelis.workers.dev/media/podcast-netplus-cover.jpg</url><title>CompTIA Network+ Exam Prep: Free Network+ Course</title><link>https://solvinglifellc.com/apps</link></image>
+<itunes:category text="Education"><itunes:category text="Courses"/></itunes:category><itunes:category text="Business"/>
+<itunes:explicit>false</itunes:explicit><itunes:type>serial</itunes:type>
+</channel></rss>
