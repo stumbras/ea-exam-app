@@ -2566,6 +2566,16 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Sources checked today: IR-2025-103 / Rev. Proc. 2025-32, IR-2025-111 / Notice 2025-67, Notice 2026-10, IR-2026-29.
 - Still open: ~400 untagged items that mention 2025 in topics the law changed (charity, casualty, 529, QBI wording...) still show in both windows; review next.
 
+## Version 2026-12-01l — CompTIA Tech+ app + Tech+ Mission in Becoming Genius
+- Owner: add CompTIA Tech+; make Becoming Genius prepare kids (his son, 8) to pass Tech+ and partly A+; also an adult app.
+- Facts checked on comptia.org Dec 1: FC0-U71 (V6), launched Jul 16 2024, up to 70 questions (not 75), 60 min, pass 650/900,
+  FC0-U71 has no expiration (FC0-U71-CE 5 years). Domains 13/24/18/13/13/19. Under-13 candidates need parental consent (PRIVO).
+- New part 21 "techplus" (?techplus): comptia_tech_a.js 120 Q + 28 flashcards across all six domains; app.html PARTS entry,
+  section maps, sl_apps, sw short link, manifest, T+ icons, x_intro card, hub card (8,900+ total), allapps test (all 17 ok).
+- kids_techplus.js: "Tech+ Mission (real IT exam)" track, 14 lessons with quizzes covering every Tech+ objective in kid language,
+  plus an A+ sneak peek (ports, private IPs/APIPA, ipconfig, Task Manager) and a final step to the ?techplus mock exams.
+
+- 2026-12-01 Version 2026-12-01l: CompTIA Tech+ app (part 21) and Tech+ Mission kids track
 - 2026-12-01 Version 2026-12-01k: EA: 2025 and 2026 exam-year versions for every year-dependent question; owner set #4
 - 2026-12-01 Version 28ha: EA: owner's questions 26-47 with 2025 and 2026 versions
 - 2026-12-01 Version 28gz: Tinted secondary buttons app-wide (no white buttons on light backgrounds)
