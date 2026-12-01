@@ -9307,7 +9307,7 @@ Q(14,3,1,"Which gear should you use going down a long downgrade?","A low gear, s
 F(14,3,"Which gear should you use going down a long downgrade?","A low gear, shifted before starting down. Be in the right low gear before starting down the grade. Do not try to downshift after your speed has already built up.");
 Q(14,4,2,"In an air brake system, at about what pressure does the governor stop the compressor from pumping air?","Around 125 psi",["Around 60 psi", "Around 85 psi", "Around 200 psi"],"The governor cuts out the compressor at around 125 psi and cuts it back in at around 100 psi.");
 F(14,4,"In an air brake system, at about what pressure does the governor stop the compressor from pumping air?","Around 125 psi. The governor cuts out the compressor at around 125 psi and cuts it back in at around 100 psi.");
-Q(14,4,2,"At about what pressure does the governor start the compressor pumping again?","Around 100 psi",["Around 20 psi", "Around 60 psi", "Around 150 psi"],"The cut-in pressure is around 100 psi.");
+Q(14,4,2,"At about what pressure does the governor start the compressor pumping again?","Around 100 psi",["Around 20 psi", "Around 60 psi", "Around 150 psi"],"The governor stops the compressor at the cut-out pressure (about 125 psi) and restarts it at the cut-in pressure (about 100 psi). Check the vehicle's manual for its exact figures.");
 F(14,4,"At about what pressure does the governor start the compressor pumping again?","Around 100 psi. The cut-in pressure is around 100 psi.");
 Q(14,4,2,"The low air pressure warning signal must come on before pressure in the tanks falls below","55 psi",["100 psi", "80 psi", "20 psi"],"A warning signal you can see must come on before the air pressure in the tanks falls below 55 psi, or half the governor cut-out pressure on older vehicles.");
 F(14,4,"The low air pressure warning signal must come on before pressure in the tanks falls below","55 psi. A warning signal you can see must come on before the air pressure in the tanks falls below 55 psi, or half the governor cut-out pressure on older vehicles.");
@@ -15896,7 +15896,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="EA: 197 explanations rewritten + 2026 163(j) fix";
+const BUILD="158 explanations rewritten: bookkeeping, EDPNA, SIE, civics, MLO, adjuster, CBLE, moto, notary, CDL";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
