@@ -2630,6 +2630,18 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
   dependent care, 529, gambling, mileage, estate/gift, AMT, SALT, adoption, HSA, QBI, §179…) show in both windows; next round
   is hand-written 2026 versions.
 
+## Version 2026-12-01s — EA two-year review, round 3 (changed-law topics triaged)
+- 244 remaining items on changed-law topics triaged by hand (plan in /tmp/chg_plan.json, lists in tmp/ty26_twins.py):
+  186 still correct under 2026 law → year-shifted 2026 twins; 17 that depend on 2026 figures not yet published or not
+  verified (LTC limits, 2026 info-return penalties, §135 phase-out, nanny threshold, SEP $750 test, 1099-DA forms…) → 2025-only;
+  41 need new 2026 wording (gambling 90%, 20% CG thresholds, DCAP $7,500, mileage, casualty incl. state disasters, CDCC 50%,
+  energy/EV credits ended, non-itemizer charity, SALT $40,400/$505k/MFS $20,200, itemized 35% cap, 1099-NEC $2,000, SUV §179
+  $32,000, noncitizen spouse $194,000, corporate 1% floor…) → next round.
+- New 2026 swaps: noncitizen-spouse exclusion $194,000; SALT text $40,400 ($20,200 MFS), phase-down above $505,000;
+  1099-NEC explanation $2,000.
+- Twins 603, 2025-only 738. Current window 4,961 EA items, next window 4,995.
+
+- 2026-12-01 Version 2026-12-01s: EA two-year review round 3: changed-law topics triaged, 603 twins
 - 2026-12-01 Version 2026-12-01r: EA two-year review round 2: 419 twins, law-date-safe year shift
 - 2026-12-01 Version 2026-12-01q: Core 2 Windows/Linux labs, 6 Tech+ labs
 - 2026-12-01 Version 2026-12-01p: Tech+ bank B (187 Q), answer-length rebalance
