@@ -2606,6 +2606,16 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
   Geometry: angles, perimeter and L-shapes, volume/surface area, scale and similar shapes) — each with diagrams and worked
   solutions. Math tracks now 8 lessons each (24 total) before AMC 8 unlocks. Answers hand-checked.
 
+## Version 2026-12-01p — Tech+ bank B, answer-length rebalance
+- comptia_tech_b.js: 67 more Tech+ questions (conversions incl. octal/hex, throughput math, data value/monetization, SSD/PCIe/
+  UEFI, APIPA, DNS failure, hybrid/private cloud, Task Manager/Activity Monitor, file types, licensing, AI hallucination, arrays,
+  loops, CSS/JavaScript, SQL SELECT/INSERT, offline backups, social engineering, worm vs trojan, public Wi-Fi, AAA accounting).
+  Tech+ now 187 questions + 28 flashcards.
+- 33 Tech+ items rebalanced so the right answer is not the longest choice (lint: correct > 1.6× longest wrong and > 30 chars).
+- Security+ SY0-801: comptia.org V8 page checked Dec 1 — launched Nov 17 2026, up to 90 questions, 90 min, pass 750; domain
+  weights unchanged from draft v1.4 (16/24/19/27/14), so no bank changes needed.
+
+- 2026-12-01 Version 2026-12-01p: Tech+ bank B (187 Q), answer-length rebalance
 - 2026-12-01 Version 2026-12-01o: Kids math tracks: diagrams, worked solutions, 12 new lessons
 - 2026-12-01 Version 2026-12-01n: Kids: animated diagrams, step-by-step solutions, AMC 8 24 lessons, math-first path
 - 2026-12-01 Version 2026-12-01m: Becoming Genius: AMC 8 prep track, unlocks after math tracks
