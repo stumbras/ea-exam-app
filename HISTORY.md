@@ -2530,7 +2530,12 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Podcasts: Security+ Ep 1 https://youtu.be/PVeXpZAFf3U (Security+ now complete: 3 of 3) and A+ Ep 3 https://youtu.be/DGtoCja6k8s live.
 - SEO Dec 1 10:45 UTC: Search Console (owner's Chrome) 'Request indexing' done for the three new CompTIA practice pages (all were 'URL is unknown to Google'). Sitemap sitemap.xml last read Nov 30 (70 pages); live sitemap now has 73 incl. the CompTIA pages, so Google picks them up on its next read.
 - Podcasts: Network+ Ep 3 https://youtu.be/eVaqlfW5VOM and A+ Ep 4 https://youtu.be/kiKZiG0BuQ0 live (8 of 14 done).
+- SEO Dec 1 11:25 UTC: URL Inspection shows Texas and North Carolina permit pages are now 'URL is on Google / Page is indexed', so the 'crawled - currently not indexed' list (data from Nov 27-28) is out of date. No more request-indexing needed for state pages.
+- Podcasts: A+ Ep 5 https://youtu.be/lkT10wDkgUU and Network+ Ep 2 https://youtu.be/Qp8-NR4F5yY live (10 of 14).
 
+- 2026-12-01 Site 2026-12-01g: Podcast page: A+ ep 5, Network+ ep 2
+- 2026-12-01 Media: Free CompTIA Network+ Course episode 2
+- 2026-12-01 Media: Free CompTIA A+ Course episode 5
 - 2026-12-01 Site 2026-12-01f: Podcast page: Network+ show, A+ ep 4
 - 2026-12-01 Media: Free CompTIA A+ Course episode 4
 - 2026-12-01 Media: Free CompTIA Network+ Course episode 3
