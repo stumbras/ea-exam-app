@@ -865,6 +865,12 @@ body.course .tabs.bk{display:flex}
 .cjyr{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--sunk);border-radius:12px;padding:8px 12px;font-size:14px}.cjyr.ok{background:color-mix(in srgb,var(--good) 16%,var(--surface))}.cjyr>span:last-child{display:flex;flex:none}.cjyr .btn{min-width:40px;margin-left:6px}
 .cjstep{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:4px 12px}.cjstep.done{border-color:var(--good)}.cjstep.now{border:2px solid #ef4444}.cjstep details.more.nsd>summary{padding:10px 26px 10px 0}.cjstep details[open]{padding-bottom:10px;display:grid;gap:8px}
 .cjtick{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;text-align:left;width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:15px;line-height:1.4;cursor:pointer}.cjtick span:first-child{font-size:20px;line-height:1.1}.cjtick.on{background:color-mix(in srgb,var(--good) 12%,var(--surface));border-color:var(--good)}.cjtick.on span:last-child{opacity:.75}
+
+/* Dec 1 2026 owner rule: no white buttons on white/light backgrounds. Secondary buttons get a tinted fill. */
+:root{--btn2:#e2ebf6;--btn2-bd:#8aa0bb}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--btn2:#1c293b;--btn2-bd:#3b4d66}}
+:root[data-theme="dark"]{--btn2:#1c293b;--btn2-bd:#3b4d66}
+.btn:not(.pri):not(.next):not(.good):not(.bad){background:var(--btn2);border-color:var(--btn2-bd);color:var(--ink,inherit)}
 </style>
 
 </head><body>
@@ -16902,7 +16908,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28gy";
+const BUILD="Version 28gz";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
