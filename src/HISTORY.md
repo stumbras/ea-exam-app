@@ -2653,3 +2653,12 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 
 ## Version 2026-12-01u — Tech+ Mission: step-by-step solution on every quiz question
 - kids_techplus.js: all 55 quiz questions now show a kid-friendly "How to solve it, step by step" after answering.
+
+## Version 2026-12-01v — Tech+ bank C (247 Q); stop GitHub Pages pushes
+- comptia_tech_c.js: 60 scenario-style Tech+ questions (number conversions, troubleshooting order, RAM upgrades, private IPs,
+  IP conflicts, port 3389, mesh Wi-Fi, 2.4 GHz IoT, licensing, AI code review, pseudocode/loops/arrays/classes, UPDATE,
+  restore testing, smishing, hashing/integrity, least privilege). 16 rebalanced for answer length. Tech+ = 247 questions.
+- Owner got GitHub "pages build and deployment" failure emails: the Pages artifact is ~2 GB (limit 1 GB). The live sites are
+  served by Cloudflare from branch "site", so GitHub Pages isn't used. tmp/ship.sh no longer pushes main:gh-pages; main and
+  site still push (GitHub = source and backup). To silence old Pages entirely, turn Pages off in repo Settings → Pages
+  (the API path is blocked from here).

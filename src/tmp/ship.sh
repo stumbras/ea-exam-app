@@ -16,7 +16,7 @@ git -c user.name="Linas Kerbelis" -c user.email="stumbras@users.noreply.github.c
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_017Y7zWT8MhmMBQSpWCTPuco"
-git -c push.negotiate=true push -q origin main && git -c push.negotiate=true push -q origin main:gh-pages
+git -c push.negotiate=true push -q origin main  # gh-pages no longer pushed (Dec 1 2026): GitHub Pages fails over 1 GB and the live site is Cloudflare from branch site
 # branch "site" = the app only (no src/, HISTORY.md, README.md), for web hosts such as Cloudflare Pages
 sh /home/claude/ea-app/tmp/push_site.sh "$1"
 git ls-remote origin | head -3

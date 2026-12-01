@@ -8652,6 +8652,75 @@ Q(21,6,3,"Which setting helps protect a lost phone's data?","Screen lock with en
 Q(21,6,3,"An online form asks for your Social Security number to enter a giveaway. What should you do?","Don't give it; it isn't needed and could lead to identity theft",["Give it so you can win the prize faster", "Post it publicly so the contest can verify you", "Email it to friends so they can enter for you"],"Share sensitive personal data only when truly required and with trusted organizations.");
 Q(21,6,2,"Which logging part of AAA records what a user did?","Accounting",["Authentication","Authorization","Availability"],"Accounting (auditing) keeps logs of actions.");
 
+/* CompTIA Tech+ (FC0-U71) BETA bank C (Solving Life LLC, original wording). Part 21. Scenario-style questions across all six
+   V6 domains (comptia.org objectives, checked Dec 1 2026). Independent, not affiliated with CompTIA. */
+// 1. Tech concepts and terminology
+Q(21,1,2,"What is binary 0111 1111 in decimal?","127",["255","128","63"],"64 + 32 + 16 + 8 + 4 + 2 + 1 = 127.");
+Q(21,1,2,"What is decimal 255 in hexadecimal?","FF",["EE","100","F5"],"255 = 15 × 16 + 15 → F F.");
+Q(21,1,3,"Which is larger: hex 20 or decimal 30?","Hex 20 (it equals 32)",["Decimal 30","They are equal","Neither: hex can't be compared"],"Hex 20 = 2 × 16 = 32, which is more than 30.");
+Q(21,1,2,"A photo file is 3,000 KB. About how many MB is that?","3 MB",["30 MB","0.3 MB","300 MB"],"About 1,000 KB per MB.");
+Q(21,1,2,"Which unit measures the speed of a processor's clock?","GHz",["Mbps","TB","dpi"],"Hertz = cycles per second; GHz = billions per second.");
+Q(21,1,3,"A user's laptop is slow. You suspect too many startup apps, disable them, and it's fast again. What should you do next?","Verify everything works and document the fix",["Reinstall the operating system","Replace the hard drive","Close the ticket without notes"],"After implementing a fix: verify, add prevention, document.");
+Q(21,1,3,"While troubleshooting, you need a change that could affect the whole company. What should you do before acting?","Get approval and follow the change process",["Make the change right away to save time", "Ask the user to make the change themselves", "Skip testing and fix any problems later"],"Big-impact changes need a plan and approval.");
+Q(21,1,2,"Which is an example of OUTPUT?","A printer making a paper copy",["Scanning a document","Typing on a keyboard","Saving to an SSD"],"Output leaves the computer: screen, speakers, printer.");
+// 2. Infrastructure
+Q(21,2,2,"Which kind of computing device is built to run 24/7 and serve many users at once?","Server",["Tablet","Smartwatch","Game console"],"Servers have redundant parts and run services for many clients.");
+Q(21,2,2,"A laptop is slow when many apps are open, and Task Manager shows memory at 98%. Which upgrade helps most?","Add more RAM",["Add a faster network card","Use a bigger monitor","Add a second keyboard"],"Running out of RAM causes slowdowns as the system uses the disk instead.");
+Q(21,2,2,"Which storage is best for archiving old files cheaply in large amounts?","Cloud or tape archive storage",["CPU cache","RAM","GPU memory"],"Archival storage trades speed for low cost.");
+Q(21,2,2,"A monitor shows 'No signal'. What should you check first?","That the video cable is connected and the right input is selected",["That the keyboard batteries are fresh and charged", "That the printer driver is the newest version available", "That the Wi-Fi password was typed in correctly"],"Start with the simplest physical causes.");
+Q(21,2,2,"Which connection type is most reliable and fastest for a desktop near the router?","Wired Ethernet",["Bluetooth","NFC","Infrared"],"Cables avoid wireless interference.");
+Q(21,2,3,"A home has Wi-Fi dead zones upstairs. Which is the best fix?","Add a mesh node or access point upstairs",["Change the computer's wallpaper","Buy a bigger hard drive","Turn on airplane mode"],"More access points spread the signal.");
+Q(21,2,2,"What does a modem do?","Connects your home to the internet provider's line",["Stores shared files for the whole network", "Prints documents sent from every computer", "Runs several virtual machines at once"],"Modems convert the ISP's cable, fiber or DSL signal.");
+Q(21,2,2,"Which IP address is a private address used inside home networks?","192.168.1.25",["8.8.8.8","142.250.1.1","1.1.1.1"],"192.168.x.x, 10.x.x.x and 172.16–31.x.x are private ranges.");
+Q(21,2,3,"Two devices on the same network both use 192.168.1.50. What problem will happen?","An IP address conflict, so one or both lose connectivity",["Both devices get twice the speed", "Nothing happens because IPs can repeat", "The printer on that network runs out of ink"],"Each device needs a unique IP on a network; DHCP prevents conflicts.");
+Q(21,2,2,"What does a firewall rule like 'block incoming port 3389' stop?","Remote Desktop connections from outside",["All web browsing from inside", "Printing to the office printer", "Saving files to the local drive"],"RDP uses port 3389.");
+Q(21,2,3,"A company wants to stop buying servers and pay only for what it uses each month. What should it consider?","Moving workloads to the cloud",["Buying more desktops","Adding more printers","Using only USB drives"],"Cloud is pay-as-you-go and scales up and down.");
+Q(21,2,2,"Which is a benefit of storing files on a network share instead of each laptop?","Central backups and easy sharing",["No need for any network","Faster than local RAM","Files can never be deleted"],"Central storage is easier to back up and secure.");
+Q(21,2,3,"A smart doorbell keeps disconnecting. It's 2.4 GHz only and the router broadcasts only 5 GHz. What fixes it?","Turn on the router's 2.4 GHz band",["Change to a 5 GHz-only setting","Replace the doorbell's batteries every hour","Use NFC"],"Many IoT devices support only 2.4 GHz.");
+Q(21,2,2,"Which wireless standard is the newest of these?","802.11be (Wi-Fi 7)",["802.11ac (Wi-Fi 5)","802.11n (Wi-Fi 4)","802.11g"],"be = Wi-Fi 7, after ax (Wi-Fi 6).");
+// 3. Applications and software
+Q(21,3,2,"A user wants to find a lost file by name on Windows. Which tool helps?","File Explorer search",["Task Manager","Device Manager","Disk Cleanup"],"File Explorer (Finder on Mac) searches files.");
+Q(21,3,2,"Which is a common way to free disk space on Windows?","Disk Cleanup or Storage Sense",["Adding RAM","Changing the wallpaper","Turning off Wi-Fi"],"They remove temporary and unneeded files.");
+Q(21,3,2,"Which file type is a common compressed archive?",".zip",[".docx",".mp4",".exe"],"ZIP files hold compressed files.");
+Q(21,3,2,"Which is an example of a single-platform app?","An app that runs only on iOS",["A website that runs in any browser","A cross-platform game for phones and PCs","A cloud office suite"],"Single-platform software runs on one OS only.");
+Q(21,3,3,"Which licensing model charges a monthly or yearly fee to keep using software?","Subscription",["Perpetual license","Open source","Freeware"],"Stop paying and access usually ends.");
+Q(21,3,2,"A browser asks to save a password. What is the safest practice?","Use a trusted password manager and a unique password for each site",["Use the same password everywhere","Save passwords in a text file on the desktop","Share passwords with coworkers"],"Password managers store unique passwords securely.");
+Q(21,3,2,"Which software category includes email, chat and video calls?","Communication and collaboration",["Utility and maintenance", "Device driver software", "Operating system kernel"],"They help people work together.");
+Q(21,3,3,"After an OS update a scanner stops working. What's the most likely fix?","Install the updated scanner driver",["Replace the monitor and cable", "Clear the browser's cookies", "Buy more storage for the PC"],"Updates can break old drivers.");
+Q(21,3,2,"Which OS is open source?","Linux",["Windows 11","macOS","iOS"],"Linux source code is freely available.");
+Q(21,3,3,"What is the main risk of using an AI chatbot to write code for a work project?","The code may contain errors or security flaws and must be reviewed",["AI-written code always runs perfectly the first time", "AI-written code can't be copied into any project", "Using it automatically erases the hard drive"],"Treat AI output as a draft; test and review it.");
+// 4. Software development concepts
+Q(21,4,2,"Which is an integer?","−12",["3.5","\"12\"","false"],"Integers are whole numbers, positive or negative.");
+Q(21,4,3,"Which pseudocode prints numbers 1 to 3?","FOR i = 1 TO 3: PRINT i",["IF i = 3: PRINT i","PRINT 1 TO 3 ONCE","WHILE FALSE: PRINT i"],"A loop repeats PRINT for i = 1, 2, 3.");
+Q(21,4,3,"IF age >= 13 THEN 'teen' ELSE 'kid'. What prints for age 13?","teen",["kid","nothing","both"],">= means greater than OR equal, so 13 counts.");
+Q(21,4,2,"Which is an example of a scripting language often used to automate Windows tasks?","PowerShell",["HTML","CSS","SQL"],"PowerShell scripts automate admin jobs.");
+Q(21,4,3,"In object-oriented programming, a 'class' is…","A blueprint for creating objects",["A list of numbers in order", "A type of loop that repeats", "A table inside a database"],"Objects are made from classes, like cars from a design.");
+Q(21,4,2,"Which language type needs a compiler before the program runs?","C++",["Python","JavaScript","Bash"],"Compiled languages are turned into machine code first.");
+Q(21,4,3,"names = [\"Mia\", \"Leo\", \"Ava\"]. What is names[1]?","Leo",["Mia","Ava","Error"],"Index 0 is Mia, index 1 is Leo.");
+Q(21,4,3,"What does a function's return value do?","Sends a result back to the code that called it",["Deletes the function after it has run once", "Restarts the computer when the code finishes", "Prints the source code of the program"],"A function can compute and return a value.");
+// 5. Data and database fundamentals
+Q(21,5,2,"Which is an example of a non-relational (NoSQL) database use?","Storing user profiles as flexible JSON documents",["A strict table of bank transactions with keys","A printed spreadsheet","A CPU register"],"Document databases suit flexible structures.");
+Q(21,5,3,"A Students table and a Classes table are linked by StudentID in an Enrollment table. In Enrollment, StudentID is a…","Foreign key",["Primary key of Students","Report","Constant"],"It refers to the primary key in Students.");
+Q(21,5,2,"Which is a benefit of storing a database in the cloud?","It can scale and be reached from many locations",["It never needs any security or passwords", "It works without any internet connection", "It can't be backed up or copied anywhere"],"Cloud databases scale on demand.");
+Q(21,5,3,"Which SQL command changes existing data in a row?","UPDATE",["SELECT","INSERT","CREATE"],"UPDATE Students SET Grade = 4 WHERE ID = 7.");
+Q(21,5,2,"A company keeps sales data to find trends and plan next year. This is…","Data analytics for decision-making",["Data destruction and disposal", "Hardware repair and replacement", "Server virtualization planning"],"Analytics turns data into decisions.");
+Q(21,5,3,"Which backup is quickest to restore: a full backup, or a full plus five incrementals?","A single full backup",["Full plus five incrementals","They take exactly the same time","Neither can be restored"],"Incrementals must be applied in order after the full.");
+Q(21,5,2,"Before relying on a backup, what should be done?","Test a restore",["Delete the originals","Rename the backup","Turn off the backup schedule"],"An untested backup may fail when you need it.");
+Q(21,5,2,"Which is an example of structured data?","A table of names, ages and phone numbers",["A video file of a birthday party", "A voice recording of a phone call", "A photo taken on a phone camera"],"Structured data fits rows and columns.");
+// 6. Security
+Q(21,6,2,"Which is an example of 'something you have' for authentication?","A phone with an authenticator app",["A password","A fingerprint","Your mother's maiden name"],"Know (password), have (phone/key), are (biometric).");
+Q(21,6,2,"Which action helps keep a computer's data available if the drive fails?","Regular backups",["Turning off updates","Sharing passwords","Disabling antivirus"],"Backups support availability.");
+Q(21,6,2,"Hashing a file and comparing it later checks…","Integrity",["Availability","Authorization","Accounting"],"A changed file gives a different hash.");
+Q(21,6,2,"A text message says your package is held and asks you to pay $1 through a link. This is…","Smishing",["Vishing","Tailgating","Patching"],"SMS phishing = smishing.");
+Q(21,6,3,"Which is the best response to a suspicious email at work?","Don't click; report it to IT or security",["Forward it to everyone","Reply asking if it's real","Click the link to check"],"Reporting helps protect others.");
+Q(21,6,2,"Which encryption protects data while it travels between your browser and a bank?","HTTPS (TLS)",["BitLocker","FileVault","A screen lock"],"TLS encrypts data in transit.");
+Q(21,6,2,"Which protects data at rest on a Windows laptop?","BitLocker",["HTTPS","A VPN","A web filter"],"Full-disk encryption protects stored data.");
+Q(21,6,3,"Why should you avoid reusing the same password on many sites?","One breach lets attackers log into all of them",["It makes typing slower on every website", "Websites will block your IP address", "It uses more storage on the computer"],"Credential stuffing uses leaked passwords on other sites.");
+Q(21,6,2,"Which is a sign a website may be fake?","The address is misspelled, like paypa1.com",["The page loads very quickly on Wi-Fi", "The page shows the company's logo", "The address uses HTTPS and a padlock"],"Look-alike addresses are a phishing trick; HTTPS alone doesn't prove a site is honest.");
+Q(21,6,3,"Which device setting reduces the chance of malware from apps on a phone?","Only install apps from the official store",["Allow installs from unknown sources","Turn off updates","Jailbreak the phone"],"Official stores screen apps.");
+Q(21,6,2,"A company gives each employee only the access needed for their job. This is…","Least privilege",["Full access for all","Shared administrator accounts","No passwords"],"Least privilege limits damage from mistakes and attacks.");
+Q(21,6,3,"Which keeps a stolen phone's data unreadable to the thief?","Device encryption with a strong passcode",["A bright and colorful wallpaper", "Bluetooth turned on all the time", "A long and loud ringtone"],"Encryption + passcode protects data at rest.");
+
 /* ================= CompTIA BETA labs: performance-based practice (Solving Life LLC) =================
    Four lab types, all offline, all graded with explanations:
    - match: tap an item on the left, then its partner on the right (ports↔protocols, tools↔uses, attacks↔controls)
@@ -15594,7 +15663,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 2026-12-01u";
+const BUILD="Version 2026-12-01v";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
