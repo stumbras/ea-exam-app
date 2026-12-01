@@ -2544,7 +2544,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Owner 07:13 MT: says he made those 19 questions with AI himself, so they are his to use. They are live in bank_p1_owner2.js (same names, numbers, choices and answers); the 25 extra originals from bank_p1_grossinc3.js stay too. RULE update: questions the owner says he wrote (or had AI write) go in as given, only checked for current-year law.
 - Hub counts refreshed from tmp/content.json: 8,639 questions -> '8,600+' (was 8,200+).
 - Version 28gu: Network+ PBQ 'Configure a switch and router' (Cisco-style CLI, 11 steps: conf t, vlan 30 + name, access port, access vlan, port-security, trunk uplink, subinterface IP, ip helper-address, copy run start). Network+ 14 labs; scripted solve 0 errors.
+- Version 28gv: Security+ PBQ 'Windows hardening commands' (Get-FileHash, Get-LocalGroupMember / Remove-LocalGroupMember Administrators, net user guest /active:no, netsh advfirewall set allprofiles state on, manage-bde -status). Security+ 15 labs; scripted solve 0 errors.
 
+- 2026-12-01 Version 28gv: Security+ Windows hardening lab
 - 2026-12-01 Version 28gu: Network+ switch/router configuration lab
 - 2026-12-01 Site 2026-12-01j: Hub: refreshed question count 8,600+
 - 2026-12-01 Version 28gt: EA Part 1: owner's 19 gross income questions
