@@ -8,4 +8,70 @@
 <itunes:image href="https://solvinglifellc-site.linaskerbelis.workers.dev/media/podcast-secplus-cover.jpg"/><image><url>https://solvinglifellc-site.linaskerbelis.workers.dev/media/podcast-secplus-cover.jpg</url><title>CompTIA Security+ Exam Prep: Free Security+ Course</title><link>https://solvinglifellc.com/apps</link></image>
 <itunes:category text="Education"><itunes:category text="Courses"/></itunes:category><itunes:category text="Business"/>
 <itunes:explicit>false</itunes:explicit><itunes:type>serial</itunes:type>
+<item><title>CompTIA Security+ Exam Prep, Ep 3: Security Operations and Program Management</title><itunes:title>CompTIA Security+ Exam Prep, Ep 3: Security Operations and Program Management</itunes:title><itunes:episode>3</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<description><![CDATA[Free CompTIA Security+ (SY0-801) exam prep, Episode 3: Security Operations and Program Management. 33 exam facts in about 12 minutes: Maya asks, you answer in your head, Ben gives the answer. Made for the car, the gym or a walk.
+
+💻 STUDY APP (beta): the full CompTIA course with lessons, practice questions, hands-on labs and timed mock exams. free to try, no card: https://study.solvinglifewith.com/?secplus · All courses: https://solvinglifewith.com
+
+🧾 SOLVING LIFE LLC: online tax preparation, ITINs (Form W-7), nonresident returns (1040-NR), expat taxes, F-1/J-1 FICA refunds, bookkeeping and small-business returns. 100% online, Denver-based.
+🌐 https://solvinglifellc.com
+💬 Text (720) 432-0981
+✉️ info@solvinglifellc.com
+
+CHAPTERS
+0:00 Intro
+0:29 Identity and access (4.5)
+2:34 A scan flags a flaw that doesn't actually exist on the syste
+4:17 A user leaves the company. What should happen to their accou
+6:12 Before collecting evidence for court, what must be documente
+8:38 A company buys cyber insurance to cover breach costs. Which 
+10:14 Which document defines what a penetration tester may test, w
+
+General study information. Follows the CompTIA Security+ SY0-801 exam outline. Independent, not affiliated with CompTIA. Voices are computer-generated.
+#CompTIA #SecurityPlus #cybersecurity #ITcareer #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-secplus-ep03.mp3" length="8328488" type="audio/mpeg"/>
+<guid isPermaLink="false">solvinglifellc-free-secplus-ep03</guid><pubDate>Wed, 25 Nov 2026 10:00:00 GMT</pubDate><itunes:duration>693</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
+<item><title>CompTIA Security+ Exam Prep, Ep 2: Threats, Security Architecture and Operations</title><itunes:title>CompTIA Security+ Exam Prep, Ep 2: Threats, Security Architecture and Operations</itunes:title><itunes:episode>2</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<description><![CDATA[Free CompTIA Security+ (SY0-801) exam prep, Episode 2: Threats, Security Architecture and Operations. 33 exam facts in about 11 minutes: Maya asks, you answer in your head, Ben gives the answer. Made for the car, the gym or a walk.
+
+💻 STUDY APP (beta): the full CompTIA course with lessons, practice questions, hands-on labs and timed mock exams. free to try, no card: https://study.solvinglifewith.com/?secplus · All courses: https://solvinglifewith.com
+
+🧾 SOLVING LIFE LLC: online tax preparation, ITINs (Form W-7), nonresident returns (1040-NR), expat taxes, F-1/J-1 FICA refunds, bookkeeping and small-business returns. 100% online, Denver-based.
+🌐 https://solvinglifellc.com
+💬 Text (720) 432-0981
+✉️ info@solvinglifellc.com
+
+CHAPTERS
+0:00 Intro
+0:29 An employee sets up an unapproved cloud file share for the t
+2:02 An attacker captures a valid login exchange and resends it l
+3:43 Which vulnerability is created by leaving 'admin/admin' on a
+6:08 Secure network design (3.1/3.2)
+7:56 Which backup site can take over almost immediately because s
+9:32 Hardening (4.1)
+
+General study information. Follows the CompTIA Security+ SY0-801 exam outline. Independent, not affiliated with CompTIA. Voices are computer-generated.
+#CompTIA #SecurityPlus #cybersecurity #ITcareer #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-secplus-ep02.mp3" length="8201536" type="audio/mpeg"/>
+<guid isPermaLink="false">solvinglifellc-free-secplus-ep02</guid><pubDate>Wed, 25 Nov 2026 09:00:00 GMT</pubDate><itunes:duration>683</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
+<item><title>CompTIA Security+ Exam Prep, Ep 1: General Security Concepts, Threats and Attacks</title><itunes:title>CompTIA Security+ Exam Prep, Ep 1: General Security Concepts, Threats and Attacks</itunes:title><itunes:episode>1</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<description><![CDATA[Free CompTIA Security+ (SY0-801) exam prep, Episode 1: General Security Concepts, Threats and Attacks. 33 exam facts in about 12 minutes: Maya asks, you answer in your head, Ben gives the answer. Made for the car, the gym or a walk.
+
+💻 STUDY APP (beta): the full CompTIA course with lessons, practice questions, hands-on labs and timed mock exams. free to try, no card: https://study.solvinglifewith.com/?secplus · All courses: https://solvinglifewith.com
+
+🧾 SOLVING LIFE LLC: online tax preparation, ITINs (Form W-7), nonresident returns (1040-NR), expat taxes, F-1/J-1 FICA refunds, bookkeeping and small-business returns. 100% online, Denver-based.
+🌐 https://solvinglifellc.com
+💬 Text (720) 432-0981
+✉️ info@solvinglifellc.com
+
+CHAPTERS
+0:00 Intro
+0:30 The CIA triad
+2:41 Physical controls (1.1)
+5:01 Why are passwords salted before they are hashed?
+7:02 One certificate must cover www, mail and shop subdomains of 
+8:40 Which hardware stores keys inside the computer for full-disk
+10:52 AI threats (2.6, new in SY0-801)
+
+General study information. Follows the CompTIA Security+ SY0-801 exam outline. Independent, not affiliated with CompTIA. Voices are computer-generated.
+#CompTIA #SecurityPlus #cybersecurity #ITcareer #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-secplus-ep01.mp3" length="8969851" type="audio/mpeg"/>
+<guid isPermaLink="false">solvinglifellc-free-secplus-ep01</guid><pubDate>Wed, 25 Nov 2026 08:00:00 GMT</pubDate><itunes:duration>747</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
 </channel></rss>
