@@ -17224,7 +17224,7 @@ function kBtBar(){const s=KBT.srv||{},N=KBT.qs.length||KBT_N,row=(p,me)=>p?`<div
 function kBtDraw(force){const o=document.getElementById("kbt");if(!o||!KBT)return;const B=KBT;let h="";
   const top=`<div class="kbttop"><b>⚔️ Brain Battle</b><button data-bt="x">✕</button></div>`,err=B.err?`<div class="kbterr">${esc(B.err)}</div>`:"";
   if(B.st==="menu"){const M=KBT_MODES.find(m=>m.k===B.mode)||KBT_MODES[0];h=`${top}<div class="kbtc"><div class="kbth">Battle a friend, or your mom or dad!</div><div class="kbts">Two phones, same questions. Most right answers wins. A tie goes to the faster brain.</div>
-    ${(()=>{const v=kBtLive();return v?`<button class="kbtb go" style="background:#ffd54a;color:#201a00" data-bt="resume">↩️ Back to my battle ${esc(v.code)}</button>`:""})()}<button class="kbtb" data-bt="duel" style="background:#3b2a7a">🎲 Strategy games: Checkers, Connect Four, Dots &amp; Boxes</button><div class="kbtlab">1. Pick a battle</div>${[["🎉 Fun battles",1],["🧠 Brain battles",0]].map(g=>`<div class="kbtgl">${g[0]}</div><div class="kbtmodes">${KBT_MODES.filter(m=>!!m.fun==!!g[1]).map(m=>`<button data-bt="m:${m.k}" class="${m.k===M.k?"on":""}"><span>${m.ic}</span><b>${m.n}</b><i>${m.d}</i></button>`).join("")}</div>`).join("")}
+    ${(()=>{const v=kBtLive();return v?`<button class="kbtb go" style="background:#ffd54a;color:#201a00" data-bt="resume">↩️ Back to my battle ${esc(v.code)}</button>`:""})()}<button class="kbtb" data-bt="duel" style="background:#3b2a7a">🎲 Strategy games: Checkers, Connect 4, Reversi, Mancala, Dots &amp; Boxes</button><div class="kbtlab">1. Pick a battle</div>${[["🎉 Fun battles",1],["🧠 Brain battles",0]].map(g=>`<div class="kbtgl">${g[0]}</div><div class="kbtmodes">${KBT_MODES.filter(m=>!!m.fun==!!g[1]).map(m=>`<button data-bt="m:${m.k}" class="${m.k===M.k?"on":""}"><span>${m.ic}</span><b>${m.n}</b><i>${m.d}</i></button>`).join("")}</div>`).join("")}
     ${M.fun?"":`<div class="kbtlab">2. How hard?</div>`}<div class="kbtlv"${M.fun?` style="display:none"`:""}>${KBT_LV.map(l=>`<button data-bt="d:${l.k}" class="${l.k===B.df?"on":""}">${l.n}</button>`).join("")}</div>
     <div class="kbtmd">${M.ic} <b>${esc(M.n)}</b>: ${esc(M.d)} · ${M.N} questions</div><div class="kbtlab">3. Where?</div><div class="kbtwh">${[["net","📱📱","Two phones","needs internet"],["pass","🔁","One phone, take turns","works offline"],["split","↕️","One phone, split screen","works offline"],["air","✈️","Two phones, no internet","scan a QR code"]].map(w=>`<button data-bt="w:${w[0]}" class="${w[0]===B.where?"on":""}"><span>${w[1]}</span><b>${w[2]}</b><i>${w[3]}</i></button>`).join("")}</div>
     <button class="kbtb go" data-bt="new">⚔️ Start ${esc(M.n)}${B.where==="net"?" · get my code":B.where==="air"?" · show my QR":""}</button><div class="kbts" style="margin-top:16px">Got a code from someone?</div>
@@ -17249,7 +17249,7 @@ function kBtDraw(force){const o=document.getElementById("kbt");if(!o||!KBT)retur
       ${(()=>{try{return KS().setup?`<div class="kbts">+${5*B.c} ⚡ XP · +${10+(win?15:0)} coins${B.tix?" · +1 🎟️":""}</div>`:""}catch(_){return ""}})()}
       <button class="kbtb go" data-bt="again">🔁 New battle</button><button class="kbtb" data-bt="x">Done</button></div>`}}
   if(B.st==="menu"&&!force&&document.activeElement&&document.activeElement.id==="kbtcode")return;if(B.st==="menu"){const ci=document.getElementById("kbtcode");if(ci)B.join=ci.value}o.innerHTML=h}
-function kBtCard(){const v=kBtLive();return `<div class="kcard kbtcard"><div class="kh">⚔️ Brain Battle <span class="ksmall">new!</span></div><div class="ksmall">Challenge a friend, or your mom or dad, on two phones. Same questions, fastest brain wins.</div><button class="kbtn green" style="width:100%;margin-top:8px" onclick="kBtOpen()">${v?"↩️ Back to battle "+esc(v.code):"⚔️ Battle!"}</button><button class="kbtn" style="width:100%;margin-top:8px" onclick="kDuOpen()">🎲 Checkers · Connect Four · Dots &amp; Boxes</button></div>`}
+function kBtCard(){const v=kBtLive();return `<div class="kcard kbtcard"><div class="kh">⚔️ Brain Battle <span class="ksmall">new!</span></div><div class="ksmall">Challenge a friend, or your mom or dad, on two phones. Same questions, fastest brain wins.</div><button class="kbtn green" style="width:100%;margin-top:8px" onclick="kBtOpen()">${v?"↩️ Back to battle "+esc(v.code):"⚔️ Battle!"}</button><button class="kbtn" style="width:100%;margin-top:8px" onclick="kDuOpen()">🎲 Checkers · Connect 4 · Reversi · Mancala · more</button></div>`}
 /* an app update reloads the page: never in the middle of a battle (it threw players out); it is applied after */
 (function(){try{const AU=applyUpdate;applyUpdate=function(){if(KBT&&KBT.st!=="menu"&&!KBT.final){try{updateReady=null}catch(_){}setTimeout(()=>{try{checkUpdate()}catch(_){}},60000);return}return AU.apply(this,arguments)}}catch(_){}})();
 (function(){const RC=kReportCard;kReportCard=function(){let h="";try{h=kBtCard()}catch(_){}return h+RC()};
@@ -30134,10 +30134,10 @@ function kDuDraw(){const o=document.getElementById("kdu");if(!o||!KDU)return;con
     <div class="kbtlab">2. Who do you play?</div><div class="kbtlv"><button data-du="vs:bot" class="${KDU.vs==="bot"?"on":""}">🤖 The robot</button><button data-du="vs:pass" class="${KDU.vs==="pass"?"on":""}">🔁 A friend, one phone</button></div>
     ${KDU.vs==="bot"?`<div class="kbtlab">3. Robot level</div><div class="kbtlv">${KDU_LV.map(l=>`<button data-du="lv:${l[0]}" class="${KDU.lv===l[0]?"on":""}">${l[1]}</button>`).join("")}</div>`:""}
     <div class="kbtmd">${kDuRules(KDU.g)}</div><button class="kbtb go" data-du="go">▶️ Play ${g.n}</button></div>`}
-  else{const G=KDU.G,g=KDU_G.find(x=>x.k===KDU.g),col=KDU.g==="c4"?["🟡","🔴"]:KDU.g==="ck"?["🔴","⚫"]:["🔴","🔵"];let st;
+  else{const G=KDU.G,g=KDU_G.find(x=>x.k===KDU.g),col=KDU.g==="c4"?["🟡","🔴"]:KDU.g==="ck"?["🔴","⚫"]:KDU.g==="rv"?["⚫","⚪"]:KDU.g==="mc"?["⬇️","⬆️"]:["🔴","🔵"];let st;
     if(G.w){kDuReward();st=G.w===3?"🤝 It's a draw!":KDU.vs==="bot"?(G.w===1?"🏆 You beat the robot!":"🤖 The robot wins. Try again!"):`🏆 ${col[G.w-1]} Player ${G.w} wins!`}
     else st=KDU.vs==="bot"&&G.p===2?"🤖 Robot is thinking…":`${col[G.p-1]} ${KDU.vs==="bot"?"Your turn":"Player "+G.p+"'s turn"}`;
-    const view=KDU.g==="c4"?c4View(G):KDU.g==="ck"?ckView(G):dbView(G);
+    const view=KDU.g==="c4"?c4View(G):KDU.g==="ck"?ckView(G):KDU.g==="rv"?rvView(G):KDU.g==="mc"?mcView(G):dbView(G);
     h=`${top}<div class="kbtc kdupl"><div class="kduturn${G.w?" end":""}">${st}</div>${KDU.msg?`<div class="kbterr">${esc(KDU.msg)}</div>`:""}${view}
       ${G.w?`${KDU.rw?`<div class="kbts">${KDU.rw}</div>`:""}<button class="kbtb go" data-du="again">🔁 Play again</button>`:""}<button class="kbtb" data-du="menu">◀ Games</button></div>`}
   o.innerHTML=h;kDuBotTurn()}
@@ -30158,6 +30158,56 @@ function kDuRules(g){return g==="ck"?"🔴 Red moves first, diagonally forward o
 .kdbl{position:absolute;border:0;padding:0;background:transparent;z-index:2}.kdbl.h{height:30px;margin-top:-15px}.kdbl.v{width:30px;margin-left:-15px}
 .kdbl::before{content:"";position:absolute;background:rgba(255,255,255,.14);border-radius:4px}.kdbl.h::before{left:6px;right:6px;top:12px;height:6px}.kdbl.v::before{top:6px;bottom:6px;left:12px;width:6px}
 .kdbl.on.p1::before{background:#ff5a5f}.kdbl.on.p2::before{background:#4aa8ff}.kdbl.new::before{box-shadow:0 0 10px #fff}.kdbx{position:absolute;display:flex;align-items:center;justify-content:center;font-size:26px}.kdbx.b1{background:rgba(255,90,95,.25)}.kdbx.b2{background:rgba(74,168,255,.25)}`;document.head.appendChild(st)}catch(_){}})();
+
+/* 🎲 More brain game battles (owner: "4 connect, other smart games"): Reversi (Othello rules) and Mancala (Kalah rules:
+   4 seeds in 6 pits; a last seed in your store gives another turn; a last seed in your own empty pit captures the pit
+   across). Same flow as kids_duel.js: friend on one phone or robot Easy/Medium/Hard. */
+KDU_G.push({k:"rv",ic:"⚪",n:"Reversi",d:"Flip the board to your color"},{k:"mc",ic:"🫘",n:"Mancala",d:"Sow seeds, fill your store"});
+/* ---------- Reversi ---------- */
+const RVW=[100,-20,10,5,5,10,-20,100,-20,-50,-2,-2,-2,-2,-50,-20,10,-2,1,1,1,1,-2,10,5,-2,1,0,0,1,-2,5,5,-2,1,0,0,1,-2,5,10,-2,1,1,1,1,-2,10,-20,-50,-2,-2,-2,-2,-50,-20,100,-20,10,5,5,10,-20,100];
+function rvNew(){const b=Array(64).fill(0);b[27]=b[36]=2;b[28]=b[35]=1;return{b,p:1,w:0,last:-1,pass:0}}
+function rvFlips(b,i,p){if(b[i])return[];const r=i>>3,c=i&7,o=3-p,F=[];for(const[dr,dc]of[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]){const L=[];let rr=r+dr,cc=c+dc;
+    while(rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]===o){L.push(rr*8+cc);rr+=dr;cc+=dc}if(L.length&&rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]===p)F.push(...L)}return F}
+function rvMoves(b,p){const M=[];for(let i=0;i<64;i++){if(b[i])continue;const f=rvFlips(b,i,p);if(f.length)M.push([i,f])}return M}
+function rvCount(b){let a=0,z=0;for(const v of b){if(v===1)a++;else if(v===2)z++}return[a,z]}
+function rvDo(G,i){const f=rvFlips(G.b,i,G.p);if(!f.length||G.w)return false;G.b[i]=G.p;f.forEach(x=>G.b[x]=G.p);G.last=i;G.pass=0;G.p=3-G.p;
+  if(!rvMoves(G.b,G.p).length){if(!rvMoves(G.b,3-G.p).length){const[a,z]=rvCount(G.b);G.w=a>z?1:z>a?2:3}else{G.p=3-G.p;G.pass=1}}try{kBeep("ok")}catch(_){}return true}
+function rvEval(b){let s=0;for(let i=0;i<64;i++)s+=b[i]===2?RVW[i]:b[i]===1?-RVW[i]:0;return s+(rvMoves(b,2).length-rvMoves(b,1).length)*3}
+function rvMini(b,d,p,a,be){const M=rvMoves(b,p);if(!d)return rvEval(b);if(!M.length){if(!rvMoves(b,3-p).length){const[x,z]=rvCount(b);return(z-x)*1000}return rvMini(b,d-1,3-p,a,be)}
+  let v=p===2?-1e9:1e9;for(const[i,f]of M){const nb=b.slice();nb[i]=p;f.forEach(x=>nb[x]=p);const s=rvMini(nb,d-1,3-p,a,be);if(p===2){v=Math.max(v,s);a=Math.max(a,v)}else{v=Math.min(v,s);be=Math.min(be,v)}if(a>=be)break}return v}
+function rvBot(G,lv){const M=rvMoves(G.b,2);if(!M.length)return-1;if(lv==="1"&&Math.random()<.5)return M[Math.floor(Math.random()*M.length)][0];const d=lv==="1"?1:lv==="2"?3:4;let best=M[0][0],bv=-1e9;
+  for(const[i,f]of M){const nb=G.b.slice();nb[i]=2;f.forEach(x=>nb[x]=2);const v=rvMini(nb,d-1,1,-1e9,1e9)+(lv==="3"?0:Math.random()*4);if(v>bv){bv=v;best=i}}return best}
+function rvView(G){const can=new Set(KDU.vs==="bot"&&G.p===2||G.w?[]:rvMoves(G.b,G.p).map(m=>m[0])),[a,z]=rvCount(G.b);
+  return `<div class="krv">${G.b.map((v,i)=>`<button data-du="rv:${i}" class="${can.has(i)?"can":""}${i===G.last?" last":""}">${v?`<i class="d${v}"></i>`:""}</button>`).join("")}</div>
+  <div class="kbts">⚫ ${kDuWho(1)}: ${a} · ⚪ ${kDuWho(2)}: ${z}${G.pass?` · ${G.p===1?"⚪":"⚫"} had no move and passed`:""}</div>`}
+/* ---------- Mancala (Kalah) ---------- */
+function mcNew(){const b=Array(14).fill(4);b[6]=b[13]=0;return{b,p:1,w:0,last:-1,msg:""}}
+function mcSow(b,p,i){let n=b[i];b[i]=0;let j=i;const skip=p===1?13:6;while(n){j=(j+1)%14;if(j===skip)continue;b[j]++;n--}let extra=false;const store=p===1?6:13;
+  if(j===store)extra=true;else{const mine=p===1?j<6:j>6&&j<13;if(mine&&b[j]===1&&b[12-j]>0){b[store]+=b[12-j]+1;b[j]=0;b[12-j]=0}}
+  const s1=b.slice(0,6).reduce((x,y)=>x+y,0),s2=b.slice(7,13).reduce((x,y)=>x+y,0);let over=false;if(!s1||!s2){b[6]+=s1;b[13]+=s2;for(let k=0;k<6;k++){b[k]=0;b[k+7]=0}over=true}return{extra,over,j}}
+function mcDo(G,i){if(G.w)return false;const mine=G.p===1?i>=0&&i<6:i>6&&i<13;if(!mine||!G.b[i])return false;const r=mcSow(G.b,G.p,i);G.last=r.j;
+  if(r.over){G.w=G.b[6]>G.b[13]?1:G.b[13]>G.b[6]?2:3}else if(!r.extra)G.p=3-G.p;G.msg=r.extra&&!r.over?"Last seed in the store: go again!":"";try{kBeep("ok")}catch(_){}return true}
+function mcMini(b,d,p,a,be){if(!d||(b.slice(0,6).every(x=>!x)||b.slice(7,13).every(x=>!x)))return b[13]-b[6];const pits=p===1?[5,4,3,2,1,0]:[12,11,10,9,8,7];let v=p===2?-1e9:1e9;
+  for(const i of pits){if(!b[i])continue;const nb=b.slice(),r=mcSow(nb,p,i),np=r.over?p:r.extra?p:3-p,s=r.over?nb[13]-nb[6]:mcMini(nb,d-1,np,a,be);if(p===2){v=Math.max(v,s);a=Math.max(a,v)}else{v=Math.min(v,s);be=Math.min(be,v)}if(a>=be)break}return v}
+function mcBot(G,lv){const P=[12,11,10,9,8,7].filter(i=>G.b[i]);if(lv==="1"&&Math.random()<.45)return P[Math.floor(Math.random()*P.length)];const d=lv==="1"?2:lv==="2"?5:8;let best=P[0],bv=-1e9;
+  for(const i of P){const nb=G.b.slice(),r=mcSow(nb,2,i),v=(r.over?nb[13]-nb[6]:mcMini(nb,d-1,r.extra?2:1,-1e9,1e9))+(lv==="3"?0:Math.random()*.6);if(v>bv){bv=v;best=i}}return best}
+function mcView(G){const act=i=>!G.w&&!(KDU.vs==="bot"&&G.p===2)&&G.b[i]&&(G.p===1?i<6:i>6&&i<13);const pit=i=>`<button data-du="mc:${i}" class="kmncp${act(i)?" can":""}${G.last===i?" last":""}"><b>${G.b[i]}</b><span>${"•".repeat(Math.min(G.b[i],12))}</span></button>`;
+  return `<div class="kmncb"><div class="kmncs s2"><b>${G.b[13]}</b><i>${KDU.vs==="bot"?"🤖":"P2"}</i></div><div class="kmncr t">${[12,11,10,9,8,7].map(pit).join("")}</div><div class="kmncr b">${[0,1,2,3,4,5].map(pit).join("")}</div><div class="kmncs s1"><b>${G.b[6]}</b><i>${KDU.vs==="bot"?"You":"P1"}</i></div></div>
+  <div class="kbts">Your pits are the bottom row${KDU.vs==="bot"?"":" for Player 1, the top row for Player 2"}. Seeds move to the right, then around.${G.msg?` <b>${G.msg}</b>`:""}</div>`}
+/* hook into kids_duel.js */
+(function(){const S=kDuStart;kDuStart=function(){if(KDU.g==="rv"||KDU.g==="mc"){KDU.G=KDU.g==="rv"?rvNew():mcNew();KDU.st="play";KDU.msg="";KDU.paid=0;kDuDraw();try{slEv("feature",{f:"duel_"+KDU.g+"_"+KDU.vs})}catch(_){}return}return S()};
+  const C=kDuClick;kDuClick=function(a){if(KDU&&KDU.st==="play"&&(a.startsWith("rv:")||a.startsWith("mc:"))){KDU.msg="";const G=KDU.G;if(KDU.vs==="bot"&&G.p===2)return;const ok=a[0]==="r"?rvDo(G,+a.slice(3)):mcDo(G,+a.slice(3));kDuDraw();if(ok)kDuBotTurn();return}return C(a)};
+  const B=kDuBotTurn;kDuBotTurn=function(){if(!KDU||KDU.st!=="play"||(KDU.g!=="rv"&&KDU.g!=="mc"))return B();const G=KDU.G;if(KDU.vs!=="bot"||G.w||G.p!==2)return;clearTimeout(KDU.t);
+    KDU.t=setTimeout(()=>{if(!KDU||KDU.G!==G||G.w||G.p!==2)return;if(KDU.g==="rv"){const i=rvBot(G,KDU.lv);if(i<0){G.p=1}else rvDo(G,i)}else mcDo(G,mcBot(G,KDU.lv));kDuDraw()},700)};
+  const R=kDuRules;kDuRules=function(g){return g==="rv"?"⚫ Black goes first. Place a disc so it traps a line of the other color between your new disc and one of yours (across, up and down, or diagonal). Every trapped disc flips to your color. No move? You pass. Most discs at the end wins. Corners are gold!"
+    :g==="mc"?"Tap one of your pits to pick up all its seeds and drop one in each pit going around (skipping the other player's store). Last seed in your store: go again! Last seed in an empty pit on your side: capture it plus the seeds across. When one side is empty, the game ends and the store with the most seeds wins.":R(g)};
+  const st=document.createElement("style");st.textContent=`.krv{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:min(94vw,440px);margin:0 auto;background:#0d4d2a;padding:4px;border-radius:10px}
+.krv button{aspect-ratio:1;border:0;padding:0;background:#1a8a4a;display:flex;align-items:center;justify-content:center;border-radius:3px}.krv button.last{background:#23a85b}.krv button.can::after{content:"";width:22%;height:22%;border-radius:50%;background:rgba(255,255,255,.45)}
+.krv i{width:82%;height:82%;border-radius:50%}.krv i.d1{background:radial-gradient(circle at 35% 30%,#666,#111 65%);box-shadow:0 2px 0 #000}.krv i.d2{background:radial-gradient(circle at 35% 30%,#fff,#d8d8d8 65%);box-shadow:0 2px 0 #888}
+.kmncb{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:auto auto;box-sizing:border-box;gap:6px;width:min(100%,460px);margin:6px auto;padding:8px;background:#8a5a2b;border-radius:22px}
+.kmncs{grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#5e3a17;border-radius:18px;color:#ffe9b8}.kmncs.s2{grid-column:1;grid-row:1/3}.kmncs.s1{grid-column:3;grid-row:1/3}.kmncs b{font-size:24px}.kmncs i{font-style:normal;font-size:12px}
+.kmncr{grid-column:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.kmncr.t{grid-row:1}.kmncr.b{grid-row:2}.kmncp{width:100%;min-width:0;aspect-ratio:1;border:0;border-radius:50%;background:#5e3a17;color:#ffe9b8;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px}
+.kmncp b{font-size:18px}.kmncp span{font-size:9px;line-height:.9;word-break:break-all;max-width:80%;color:#ffcf6e}.kmncp.can{box-shadow:0 0 0 3px #ffd54a}.kmncp.last{background:#7a4c1f}`;document.head.appendChild(st)})();
 
 /* ================= Tap-to-explain glossary (study app and Foundation course, every section) =================
    Any abbreviation or term of art in lesson, question and explanation text gets a dotted underline. Tap it: a small sheet
@@ -44708,21 +44758,21 @@ window.refInfoGet=async function(){if(!cs)return null;try{const{st,j}=await csRe
    60 are trimmed. Shown as a small card on the study home screens and on the kids home ("Learning time"). */
 (function(){
   const KEY="slTime";let last=Date.now(),buf=0;
-  const get=()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(_){}o.a=o.a||{};o.g=o.g||{};for(const g of ["s","k"]){o.g[g]=o.g[g]||{};o.g[g].t=o.g[g].t||0;o.g[g].d=o.g[g].d||{}}return o};
+  const get=()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(_){}o.a=o.a||{};o.g=o.g||{};for(const g of ["s","k"]){o.g[g]=o.g[g]||{};o.g[g].t=o.g[g].t||0;o.g[g].d=o.g[g].d||{};if(o.g[g].n==null)o.g[g].n=Object.keys(o.g[g].d).filter(k=>o.g[g].d[k]>=60).length}return o};
   const today=()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")};
   const appKey=()=>{try{if(typeof view!=="undefined"&&view==="kids")return "kids";if(typeof SLAPP==="function"&&SLAPP())return SLAPP();if(typeof part!=="undefined"&&typeof PARTS!=="undefined"&&PARTS[part])return "p"+part}catch(_){}return "study"};
   ["pointerdown","keydown","touchstart","scroll","wheel"].forEach(n=>addEventListener(n,()=>{last=Date.now()},{passive:true,capture:true}));
-  function flush(){if(!buf)return;const o=get(),d=today(),k=appKey(),G=o.g[k==="kids"?"k":"s"];G.t+=buf;G.d[d]=(G.d[d]||0)+buf;o.a[k]=(o.a[k]||0)+buf;buf=0;
+  function flush(){if(!buf)return;const o=get(),d=today(),k=appKey(),G=o.g[k==="kids"?"k":"s"];G.t+=buf;const was=G.d[d]||0;G.d[d]=was+buf;if(was<60&&G.d[d]>=60)G.n=(G.n||0)+1;o.a[k]=(o.a[k]||0)+buf;buf=0;
     for(const g of ["s","k"]){const D=o.g[g].d,keys=Object.keys(D).sort();while(keys.length>60)delete D[keys.shift()]}try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}
   setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-last<60000){buf+=5;if(buf>=30)flush()}},5000);
   addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});addEventListener("pagehide",flush);
-  window.slTimeFmt=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} h ${m} min`:m?`${m} min`:`${s<60&&s>0?"<1":0} min`};
+  window.slTimeHrs=s=>{const h=(s||0)/3600;return h>=10?Math.round(h)+" hours":h>=1?(Math.round(h*10)/10)+" hours":Math.round((s||0)/60)+" min"};window.slTimeFmt=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} h ${m} min`:m?`${m} min`:`${s<60&&s>0?"<1":0} min`};
   window.slTimeStats=(kids)=>{flush();const O=get(),o=O.g[kids?"k":"s"],n=new Date();let wk=0;for(let i=0;i<7;i++){const x=new Date(n);x.setDate(n.getDate()-i);const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");wk+=o.d[k]||0}
     let streak=0;for(let i=0;i<60;i++){const x=new Date(n);x.setDate(n.getDate()-i);const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");if((o.d[k]||0)>=60)streak++;else if(i>0)break}
-    return{today:o.d[today()]||0,week:wk,total:o.t,streak}};
+    return{today:o.d[today()]||0,week:wk,total:o.t,streak,days:o.n||0}};
   window.slTimeCard=(kids)=>{const s=slTimeStats(kids);
-    return `<div class="sltime${kids?" kcard":""}" id="sltime"><b>⏱️ ${kids?"Learning time":"Study time"}</b><span>Today <em>${slTimeFmt(s.today)}</em></span><span>7 days <em>${slTimeFmt(s.week)}</em></span><span>Total <em>${slTimeFmt(s.total)}</em></span>${s.streak>1?`<span>🔥 ${s.streak}-day streak</span>`:""}</div>`};
-  const st=document.createElement("style");st.textContent=`.sltime{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(127,127,127,.12);font-size:14px;line-height:1.3}.sltime b{width:100%;font-size:15px}.sltime em{font-style:normal;font-weight:800}.kids .sltime{background:rgba(255,255,255,.1)}`;document.head.appendChild(st);
+    return `<div class="sltime${kids?" kcard":""}" id="sltime"><b>⏱️ ${kids?"Learning time":"Study time"}</b><div class="sltot"><strong>${s.days}</strong> ${s.days===1?"day":"days"} · <strong>${slTimeHrs(s.total)}</strong> total</div><span>Today <em>${slTimeFmt(s.today)}</em></span><span>7 days <em>${slTimeFmt(s.week)}</em></span>${s.streak>1?`<span>🔥 ${s.streak}-day streak</span>`:""}</div>`};
+  const st=document.createElement("style");st.textContent=`.sltime{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(127,127,127,.12);font-size:14px;line-height:1.3}.sltime b{width:100%;font-size:15px}.sltot{width:100%;font-size:17px}.sltot strong{font-size:22px;font-weight:900}.sltime em{font-style:normal;font-weight:800}.kids .sltime{background:rgba(255,255,255,.1)}`;document.head.appendChild(st);
   /* study app: show on the start screen and each section's home screen */
   const put=()=>{try{const v=document.getElementById("view");if(!v||document.getElementById("sltime")||(typeof view!=="undefined"&&view==="kids"))return;if(typeof view!=="undefined"&&view!=="home"&&view!=="start")return;v.insertAdjacentHTML("afterbegin",slTimeCard(false))}catch(_){}};
   try{if(typeof renderHome==="function"){const RH=renderHome;renderHome=function(){const r=RH.apply(this,arguments);put();return r}}
@@ -45536,7 +45586,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28fu";
+const BUILD="Version 28fv";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");

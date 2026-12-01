@@ -87,10 +87,10 @@ function kDuDraw(){const o=document.getElementById("kdu");if(!o||!KDU)return;con
     <div class="kbtlab">2. Who do you play?</div><div class="kbtlv"><button data-du="vs:bot" class="${KDU.vs==="bot"?"on":""}">🤖 The robot</button><button data-du="vs:pass" class="${KDU.vs==="pass"?"on":""}">🔁 A friend, one phone</button></div>
     ${KDU.vs==="bot"?`<div class="kbtlab">3. Robot level</div><div class="kbtlv">${KDU_LV.map(l=>`<button data-du="lv:${l[0]}" class="${KDU.lv===l[0]?"on":""}">${l[1]}</button>`).join("")}</div>`:""}
     <div class="kbtmd">${kDuRules(KDU.g)}</div><button class="kbtb go" data-du="go">▶️ Play ${g.n}</button></div>`}
-  else{const G=KDU.G,g=KDU_G.find(x=>x.k===KDU.g),col=KDU.g==="c4"?["🟡","🔴"]:KDU.g==="ck"?["🔴","⚫"]:["🔴","🔵"];let st;
+  else{const G=KDU.G,g=KDU_G.find(x=>x.k===KDU.g),col=KDU.g==="c4"?["🟡","🔴"]:KDU.g==="ck"?["🔴","⚫"]:KDU.g==="rv"?["⚫","⚪"]:KDU.g==="mc"?["⬇️","⬆️"]:["🔴","🔵"];let st;
     if(G.w){kDuReward();st=G.w===3?"🤝 It's a draw!":KDU.vs==="bot"?(G.w===1?"🏆 You beat the robot!":"🤖 The robot wins. Try again!"):`🏆 ${col[G.w-1]} Player ${G.w} wins!`}
     else st=KDU.vs==="bot"&&G.p===2?"🤖 Robot is thinking…":`${col[G.p-1]} ${KDU.vs==="bot"?"Your turn":"Player "+G.p+"'s turn"}`;
-    const view=KDU.g==="c4"?c4View(G):KDU.g==="ck"?ckView(G):dbView(G);
+    const view=KDU.g==="c4"?c4View(G):KDU.g==="ck"?ckView(G):KDU.g==="rv"?rvView(G):KDU.g==="mc"?mcView(G):dbView(G);
     h=`${top}<div class="kbtc kdupl"><div class="kduturn${G.w?" end":""}">${st}</div>${KDU.msg?`<div class="kbterr">${esc(KDU.msg)}</div>`:""}${view}
       ${G.w?`${KDU.rw?`<div class="kbts">${KDU.rw}</div>`:""}<button class="kbtb go" data-du="again">🔁 Play again</button>`:""}<button class="kbtb" data-du="menu">◀ Games</button></div>`}
   o.innerHTML=h;kDuBotTurn()}
