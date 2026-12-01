@@ -7560,6 +7560,42 @@ U(20,"Operations, risk and governance",/SIEM|SOAR|DLP|incident|forensic|volatili
  {h:"Risk math",v:{k:"calc",r:[["Asset value","$20,000"],["× Exposure factor","50%"],["= SLE","$10,000"],["× ARO (per year)","2"],["= ALE","$20,000",1]]},ex:"$20,000 server × 50% = $10,000 SLE; twice a year = $20,000 ALE."},
  {h:"Third parties and compliance",b:["RFI → RFP → contract (MSA, then SOW per project); SLA sets service levels.","Legal hold stops normal deletion; right to erasure has limits.","Audits: gap analysis, internal/external, frameworks like MITRE ATT&CK for testing."]}
 ],3);
+// ---- more units (one per exam domain) ----
+U(17,"Virtualization and cloud computing",/virtual|VM|hypervisor|cloud|IaaS|PaaS|SaaS|hybrid|container|VDI|sandbox|elastic|metered/i,[
+ {h:"Hypervisors and VM networking",v:{k:"cmp",a:["Hypervisor types",["Type 1: bare metal (servers)","Type 2: an app on Windows/macOS","Needs VT-x or AMD-V in UEFI"]],b:["VM network modes",["Bridged: its own LAN address","NAT: shares the host's address","Host-only: talks to the host only"]]}},
+ {h:"Cloud service models",v:{k:"tiers",r:[["SaaS","You manage users and data",30],["PaaS","You manage your code and data",55],["IaaS","You manage the OS and everything above",80],["On-premises","You manage everything",100]]},b:["Deployment: public, private, hybrid, community."]},
+ {h:"Cloud traits the exam names",b:["Rapid elasticity: grow and shrink with demand.","Metered utilization: pay for what you use (watch data egress).","Shared resources (multitenancy), high availability, file synchronization.","VDI runs desktops in the data center; containers share the host OS kernel."]}
+],4);
+U(17,"Hardware and network troubleshooting",/troubleshoot|beep|POST|overheat|BSOD|RAID|clicking|S\.M\.A\.R\.T|no signal|dead pixel|printer|jam|slow|intermittent|APIPA|169\.254/i,[
+ {h:"Symptom to likely cause",v:{k:"form",n:"Quick map",s:"What you see → check first",r:[["1","No power, no fans → PSU (use a tester)","power"],["2","Beeps, no video → RAM seating or type","POST"],["3","Random shutdowns, hot case → cooling, paste, dust","thermal"],["4","Clicking drive, S.M.A.R.T. errors → back up, replace","storage",1],["5","Clock resets → CMOS battery","firmware"]]}},
+ {h:"Displays and printers",b:["'No signal' → cable, input source, then the GPU output.","Dead pixels stay black; burn-in leaves a ghost image.","Laser: smudges = fuser; repeated mark = drum; many sheets = worn pickup/separation pad."]},
+ {h:"Network symptoms",b:["169.254.x.x = no DHCP lease; check the cable, the switch port, the DHCP server.","Wi-Fi drops when the microwave runs = 2.4 GHz interference; move to 5 GHz.","Link light flapping = bad cable or port; swap with known-good parts."]}
+],5);
+U(18,"Software troubleshooting",/troubleshoot|crash|BSOD|slow|boot|profile|update|pop-up|redirect|battery|storage|app|certificate|restore|reimage|rollback/i,[
+ {h:"Least invasive first",v:{k:"flow",r:["Restart the app or device","Check what changed (updates, new apps, drivers)","Read the logs (Event Viewer, Reliability Monitor)","Roll back the driver or update; uninstall the new app","System Restore","Repair install or reset","Reimage and restore clean data"]}},
+ {h:"Windows symptoms",b:["BSOD after a driver update → Safe Mode, roll back the driver.","Slow startup → disable startup apps in Task Manager.","Temporary profile at sign-in → corrupted profile; back up and rebuild.","'OS not found' → boot order or removable media left in."]},
+ {h:"Mobile and security symptoms",b:["Fast battery drain after an install → check battery use per app, uninstall.","Pop-ups and redirects → malicious extension or adware; remove, reset the browser.","Antivirus disabled by itself or files renamed → assume malware: isolate first."]}
+],4);
+U(19,"Network security",/attack|ARP|MAC flood|VLAN hopping|evil twin|rogue|DHCP snooping|802\.1X|NAC|port security|ACL|DMZ|screened|RADIUS|TACACS|hardening|segment/i,[
+ {h:"Layer 2 attacks and their fixes",v:{k:"form",n:"Attack → defense",s:"Switch features",r:[["1","MAC flooding → port security","CAM table"],["2","Rogue DHCP server → DHCP snooping","addressing"],["3","ARP poisoning → dynamic ARP inspection","on-path"],["4","VLAN hopping (double tag) → don't use the native VLAN for users","trunks",1]]}},
+ {h:"Access control",v:{k:"cmp",a:["Who gets on",["802.1X NAC with RADIUS","Port security / MAC filtering","Guest networks isolated"]],b:["Who administers",["TACACS+ for device admin (encrypts all)","Jump box and out-of-band management","MFA and least privilege"]]}},
+ {h:"Zones and rules",b:["Screened subnet (DMZ) for public servers; trusted and untrusted zones.","Firewall rules read top-down and end with implicit deny.","Harden devices: change defaults, disable unused ports and services, patch firmware."]}
+],4);
+U(19,"Network troubleshooting in practice",/troubleshoot|methodology|CRC|runt|giant|duplex|PoE|transceiver|attenuation|crosstalk|jitter|latency|congestion|ACL|route|gateway|subnet mask/i,[
+ {h:"The CompTIA method",v:{k:"flow",r:["Identify the problem","Establish a theory","Test the theory","Plan of action and its effects","Implement or escalate","Verify and prevent","Document"]}},
+ {h:"Interface counters",b:["CRC errors → cable, connector or interference.","Runts (under 64 bytes) and late collisions → duplex mismatch.","Err-disabled port → port security violation; fix, then re-enable.","PoE devices dead → power budget exceeded; transceiver mismatch → link won't come up."]},
+ {h:"Can reach some things, not others",b:["Same subnet only → wrong default gateway or subnet mask.","Cross-subnet blocked, logs show denies → ACL.","Branch can't reach HQ but tunnel is up → missing route."]}
+],5);
+U(20,"Security operations: identity and hardening",/IAM|MFA|passkey|SSO|federation|SAML|OAuth|RBAC|ABAC|MAC|DAC|JIT|privileged|provision|harden|EDR|DLP|NAC|SPF|DKIM|DMARC|honeytoken|vulnerability|scan|SIEM/i,[
+ {h:"Identity",v:{k:"cmp",a:["Prove who you are",["Identity proofing before accounts","MFA; passkeys resist phishing","SSO/federation (SAML, OAuth/OIDC)"]],b:["Decide what you can do",["RBAC by role, ABAC by attributes","MAC by labels; DAC by owner","JIT for privileged access; access reviews"]]}},
+ {h:"Protect the environment",b:["EDR/XDR on endpoints, DLP for data leaving, NAC (802.1X) for devices joining.","Email: SPF lists senders, DKIM signs, DMARC sets policy, BIMI shows a logo.","Deception: honeypots and honeytokens; any use of a honeytoken means an intruder."]},
+ {h:"Vulnerability management loop",v:{k:"flow",r:["Identify (scans, CSPM, pen tests, bug bounty)","Prioritize (CVSS, exposure, exploitability)","Remediate (patch, configure, compensate)","Validate (rescan)","Report"]}}
+],4);
+U(20,"Program management and oversight",/policy|standard|procedure|guideline|risk|BIA|vendor|SLA|SOW|MSA|NDA|audit|compliance|privacy|GDPR|legal hold|awareness|training|phishing simulation/i,[
+ {h:"Governance documents",v:{k:"tiers",r:[["Policy","What and why, approved by leadership",100],["Standard","Required specifics (e.g. 14-character passwords)",80],["Procedure / runbook","Exact steps",60],["Guideline","Recommended, not required",40]]}},
+ {h:"Risk treatment",v:{k:"cmp",a:["Options",["Mitigate: add controls","Transfer: insurance, contracts","Avoid: stop the activity","Accept: sign off on it"]],b:["Words",["Inherent vs residual risk","Risk appetite and tolerance","BIA sets RTO and RPO"]]}},
+ {h:"Awareness and compliance",b:["Training: onboarding, ongoing, targeted, corrective (after a failed phishing test).","Privacy rights: erasure, correction, opt-out; controller decides, processor acts for it.","Legal hold suspends deletion; non-compliance brings fines, sanctions and lost trust."]}
+],5);
 
 /* Free apps: driver's license knowledge test. Generated by gen_free_banks.py from free/car.txt and free/state/*.txt */
 Q(12,1,1,"A red, eight-sided sign means","Stop completely",["Yield to other traffic", "Slow down and proceed", "Do not enter"],"The octagon shape is used only for stop signs. Come to a full stop.");
@@ -16633,7 +16669,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 28gq";
+const BUILD="Version 28gr";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
