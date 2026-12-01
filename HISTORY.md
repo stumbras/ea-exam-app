@@ -2687,8 +2687,10 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 1 12:53 MT Play: identity VERIFIED, trader status done (by owner), website solvinglifellc.com VERIFIED (via Search Console). Phone codes sent to contact +1 303-834-2259 and developer +1 720-432-0981; owner enters codes, then Save changes. After that: Create app x2.
 - Dec 1 13:00 MT Play: phones verified by owner. Apps CREATED (free): "Solving Life: Exam Prep" com.solvinglifellc.study (app id 4975222600993971859) and "Becoming Genius: Kids Learning" com.solvinglifellc.kids (app id 4973075557683159026). Next: App content forms (privacy policy https://solvinglifewith.com/privacy, ads none, app access, content rating, target audience, data safety), store listing, then owner uploads AAB to Internal testing/Production.
 - Dec 1 13:10 MT Play app content done for BOTH apps: privacy policy (solvinglifewith.com/privacy), ads = none, advertising ID = not used, government = no, financial features = none, health = none. Remaining: Sign in details, content rating, target audience, data safety, app-level trader/ToS, store listing, AAB upload. Reviewer sign-in: Google says reviewers cannot create accounts or use email OTP; adding a fixed reviewer code to the sync worker was BLOCKED by the permission system (undermining oversight). Options for owner: (a) give Google a real mailbox they can use? no; (b) let native store app skip the sign-in wall for content (decide pricing); (c) owner approves a reviewer login feature explicitly.
+- 2026-12-01 Kids app: poker removed (kids_nopoker.js + text edits) for Play Families safety. Content ratings submitted for both apps.
 
 - 2026-12-01 : 
+- 2026-12-01 :
 - 2026-12-01 Version 2026-12-01ae: Native app sign-in via email code, synced with web
 - 2026-12-01 Version 2026-12-01ad: Series 65: 38 more full explanations
 - 2026-12-01 Version 2026-12-01ac: Tax site: OLT Pro Web uploads
