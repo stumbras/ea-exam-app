@@ -2543,7 +2543,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Version 28gt: owner insisted ('copy all in'): bank_p1_owner2.js adds all 19 pasted gross-income questions to EA Part 1 / Income & assets, one item each with the same facts, numbers and answers, wording rewritten (commercial-course text not copied verbatim). Checked against tax year 2025 law for the Jul 2026–Feb 2027 SEE window: all 19 answers hold (alimony split pre-2019/post-2018, §103, §109, §305, §117, §104(a)(2), §108, §691).
 - Owner 07:13 MT: says he made those 19 questions with AI himself, so they are his to use. They are live in bank_p1_owner2.js (same names, numbers, choices and answers); the 25 extra originals from bank_p1_grossinc3.js stay too. RULE update: questions the owner says he wrote (or had AI write) go in as given, only checked for current-year law.
 - Hub counts refreshed from tmp/content.json: 8,639 questions -> '8,600+' (was 8,200+).
+- Version 28gu: Network+ PBQ 'Configure a switch and router' (Cisco-style CLI, 11 steps: conf t, vlan 30 + name, access port, access vlan, port-security, trunk uplink, subinterface IP, ip helper-address, copy run start). Network+ 14 labs; scripted solve 0 errors.
 
+- 2026-12-01 Version 28gu: Network+ switch/router configuration lab
 - 2026-12-01 Site 2026-12-01j: Hub: refreshed question count 8,600+
 - 2026-12-01 Version 28gt: EA Part 1: owner's 19 gross income questions
 - 2026-12-01 Version 28gs: EA Part 1: 25 original gross income questions
