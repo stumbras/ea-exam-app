@@ -124,7 +124,8 @@ function acWall(kind){let w=document.getElementById("acwall");if(!kind){if(w)w.r
     try{const{st,j}=await csReq("/redeem",{code:c});if(st===200&&j.access){cs.acc=Object.assign(j,{at:Date.now()});csSave();acDraw()}else{ap.textContent=j.error||"Not valid";return}}catch(_){ap.textContent="Offline"}};
   const sw=document.getElementById("acsw");if(sw)sw.onclick=e=>{e.preventDefault();cs=null;csSave();csChip();acDraw();csModal()}}
 const AC_ON=/(^|\.)solvinglifewith\.com$|\.workers\.dev$|\.github\.io$/.test(location.hostname);
-function acDraw(){if(!AC_ON||acKids()){acWall(null);acBadge(false);return}const st=acState();
+function acDraw(){if(!AC_ON||acKids()){acWall(null);acBadge(false);return}if(Date.now()<1798786800000){acWall(null);acBadge(true);const fb=document.getElementById("acbadge");if(fb)fb.textContent=cs?"🎁 Everything free through Dec 31":"🎁 Everything free through Dec 31 · Sign in to save progress";return} // owner Dec 1 2026: every app fully free, no sign-in needed, until Dec 31 (Denver)
+const st=acState();
   if(st==="out"){if(acAnon<AC_ANON_MS&&!document.getElementById("csmodal")){acWall(null);acBadge(true);const bb=document.getElementById("acbadge");if(bb){bb.textContent=Date.now()<1796626799000?"Free week · Sign in: every app free to Dec 6":(Date.now()<1798786799000?"7 days free · Sign in: every app free for 7 days":"Try it free · "+Math.max(1,Math.ceil((AC_ANON_MS-acAnon)/60000))+" min · Sign in to save progress");bb.onclick=()=>csModal()}return}
     acBadge(false);if(!document.getElementById("csmodal"))acWall("out");else acWall(null);return}
   if(st==="expired"){acBadge(false);acWall("expired");return}

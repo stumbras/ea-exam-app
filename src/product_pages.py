@@ -9,7 +9,7 @@ _S = _j.load(open("product_samples.json"))
 _BUNDLE = "https://www.solvinglifellc.com/product-page/all-4-exam-study-apps-12-months-buy-one-get-all"
 _CDLBUY = "https://www.solvinglifellc.com/product-page/cdl-permit-prep-app-12-months"
 import time as _time
-_PROMO_END = 1796626799000  # Sun Dec 6, 2026, 11:59 PM Mountain: end of the free week
+_PROMO_END = 1798786799000  # Sun Dec 6, 2026, 11:59 PM Mountain: end of the free week
 _P = [
  dict(slug="enrolled-agent-exam-prep-app", key="ea", x="study", name="Enrolled Agent Exam Prep",
   title="Enrolled Agent Exam Prep App: 3,200+ SEE Practice Questions",
@@ -65,7 +65,7 @@ def _hq(q, start):
     shown = [opts[k] for k in order]; right = order.index(0)
     go = "location.href=" + _j.dumps(start.replace("&amp;", "&"))
     return hero_quiz("Try a real practice question now", q["q"], shown, right, q["e"], "Keep going in the free app", go,
-                     ["Free week", "No card", "Explanations for every answer", "Works on any phone"])
+                     ["Free through Dec 31", "No card", "Explanations for every answer", "Works on any phone"])
 def _sample_html(qs):
     out = []
     for i, q in enumerate(qs[:3]):
@@ -83,7 +83,7 @@ for _p in _P:
     _start = _p["start"] + ("&amp;" if "?" in _p["start"] else "?") + _u
     _buy = _p["buy"] + "?" + _u
     _free_after = "Yes, to try: sign in with Google or an email code by December 31, 2026 and every app is free for 7 days, no card. After that it is " + _p["price"] + "."  # UPDATE after Dec 31, 2026: back to the one-hour wording
-    _free_now = "Every Solving Life study app is free through Sunday, December 6, 2026: sign in with Google or an email code, no card. If you first sign in by December 31, 2026 you get every app free for 7 days. After that it is " + _p["price"] + "."
+    _free_now = "Yes. Every Solving Life study app is completely free, with full access, through December 31, 2026. No sign-in needed and no card. After that it is " + _p["price"] + "."
     _faq = [("Is it free?", _free_now if _time.time() * 1000 < _PROMO_END else _free_after),
             ("Does it work on my phone?", "Yes. It runs in the browser on iPhone, Android and computers. You can add it to your home screen, and it works offline after the first visit."),
             ("Will it guarantee I pass?", "No study app can promise that. It helps you practice and find what you still miss. The app is not affiliated with or endorsed by the IRS, NASAA, FINRA or any state."),
@@ -112,7 +112,7 @@ for _p in _P:
 <h1 class="ph1">{_h.escape(_p["h1"])}</h1>
 {_hq(_S[_p["key"]][0], _start)}
 <section class="hero"><p>{_h.escape(_p["lead"])}</p>
-<p class="fw" id="fw"><b>Free week:</b> every Solving Life study app is free through Sunday, December 6, and new sign-ups through December 31 get 7 days free. Sign in with Google or an email code. No card.</p>
+<p class="fw" id="fw"><b>Free through December 31:</b> every Solving Life study app is completely free, with full access, through Thursday, December 31, 2026. No sign-in needed and no card. Sign in only if you want your progress saved.</p>
 <a class="cta" href="{_start}">Start studying free &rarr;</a><a class="buy" href="{_buy}">Or get 12 months now: {_h.escape(_p["price"])}</a></section>
 <h2>Try more questions from the app</h2>
 {_sample_html(_S[_p["key"]][1:])}
