@@ -2523,7 +2523,12 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Hub footer: 'Free permit practice tests by state' grid linking all 51 state permit pages (internal links for the 25 'crawled, not indexed' pages).
 - CompTIA A+ podcast Ep 1 live: YouTube https://youtu.be/O-Sbp1ky8Y8 (playlist PLBkxFQhAhy34), RSS podcast-aplus.xml (1 episode). publish.sh exited 1 after a successful upload because its last line was a failing grep; added a final 'true'. podcast.html now lists the A+ show (Site 2026-12-01c, with the hub state-link footer). Security+ Ep 3 publishing; other episodes running through cmp_run.sh runners (next cycle trigger trig_01FUNGF5FBKB1d1QXaXaBm4Q at 09:02 UTC restarts them if they die).
 - Security+ podcast Ep 3 live: https://youtu.be/gvEVMEE33gY (playlist PLO8QFrbzupGA); podcast page rebuilt.
+- Version 28gm: A+ Core 1 batch C (comptia_ap1_c.js), 52 original questions + 1 fact: laptop keyboards/battery-first, docks, NFC, ActiveSync, phone location, OLED, backlight, Bluetooth pairing, antenna in lid; Zigbee/Z-Wave, cable modem, ONT, DHCP, static/reservation, crimper, T568B, SFTP, MAN; DDR5, ECC, dual channel, NVMe vs SATA M.2, 24-pin ATX, PSU sizing, Secure Boot, VT-x/AMD-V, thermal/impact printers, laser process order, 3D extruder, DisplayPort; SaaS, hybrid, Type 2, VM sandbox, bridged, metered, VDI; beep/RAM, PSU tests, thermal paste, RAM count, swollen battery, outlet flicker, Wi-Fi printer after router swap, inkjet nozzles, jams, phone Wi-Fi, fans, clicking drive. Core 1 now 185 questions.
+- Podcasts: Security+ Ep 2 https://youtu.be/Ht4DWpZkels and A+ Ep 2 https://youtu.be/Ae74ZUzh5aA live. App load check (tmp/allapps.js): all 16 app routes open with 0 page errors.
 
+- 2026-12-01 Version 28gm: A+ Core 1 batch C; podcast page update
+- 2026-12-01 Media: Free CompTIA A+ Course episode 2
+- 2026-12-01 Media: Free CompTIA Security+ Course episode 2
 - 2026-12-01 Site 2026-12-01d: Podcast page lists CompTIA Security+ show
 - 2026-12-01 Media: Free CompTIA Security+ Course episode 3
 - 2026-12-01 Site 2026-12-01c: Podcast page lists CompTIA A+ show; hub footer links all state permit pages
