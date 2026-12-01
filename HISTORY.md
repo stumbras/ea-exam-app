@@ -2701,7 +2701,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-01 EA: all short explanations rewritten (Part 1: 85, Part 2: 71, Part 3: 41). Fixes: 2026 §163(j)/§448(c) threshold corrected to $32M (was $31M) in ea_ty26_twins.js Q + flashcard; 2026 65+ additional std deduction explanations corrected to $2,050/$1,650; preparer-signature explanation no longer says rubber stamps are banned (Notice 2004-54).
 - 2026-12-01 All remaining short explanations rewritten (158): bookkeeping/tax-prep 63, EDPNA 27, SIE 24, civics 14, MLO 11, TX adjuster 9, CBLE 5, moto 2, notary 2, CDL 1. Bank now has 0 explanations under 45 chars (10,099 questions). Fixed bookkeeping Schedule B question (stem now 'Taxable interest is $1,800' — the $1,500 test applies to interest or dividends separately).
 - 2026-12-01 HANDOFF: owner installed Claude Desktop on MacBook Pro. Project docs 'MASTER HANDOFF - Claude Desktop on MacBook' and 'WORK BOARD - who is doing what' written (shared by all sessions on the account). Capacitor projects pushed to repo main under native/ (no keys; build.gradle reads SL_KEYSTORE/SL_KEYPASS). tmp/ship.sh now refuses to ship when origin/main has commits this session lacks (multi-session guard). Default builder = mac; cloud claims the build on the board before shipping.
+- 2026-12-01 Ads landing: company/apps.html got a Becoming Genius kids feature card (top), CompTIA + citizenship + driver's permit entries, and a Solving Life LLC tax card before Full access (for Meta/TikTok $25/day test ads pointing to solvinglifewith.com/apps).
 
+- 2026-12-01 Apps page: kids card, tax card, CompTIA/citizenship/permit links for ad landing
 - 2026-12-01 Handoff: work board, ship guard, native projects
 - 2026-12-01 Add Capacitor native projects (Android + iOS) for Mac handoff; no keys
 - 2026-12-01 :
