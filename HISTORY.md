@@ -2641,6 +2641,17 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
   1099-NEC explanation $2,000.
 - Twins 603, 2025-only 738. Current window 4,961 EA items, next window 4,995.
 
+## Version 2026-12-01t — EA two-year review, round 4 (41 rewritten for 2026 law)
+- bank_ty26_f.js: 2026 versions of the 41 items whose rule changed: gambling losses 90%; 20% CG thresholds ($545,500 /
+  $579,600 / $613,700 / $306,850); DCAP $7,500; 2026 mileage (72.5¢/76¢, 20.5¢/23.5¢, 14¢); casualty losses incl. state-declared
+  disasters; CDCC up to 50% (rate math); §25C/§25D/clean vehicle credits ended; non-itemizer charity $1,000/$2,000; itemized
+  35% cap and 0.5% charity floor; SALT $40,400/$505k and MFS $20,200/$252,500; 1099-NEC $2,000 (incl. attorney fees under
+  threshold) and Feb 1, 2027 due date; SUV §179 $32,000; noncitizen spouse $194,000; corporate 1% floor; refundable credits
+  (adoption $5,120); Form 1099-DA basis reporting for 2026 sales. Originals tagged 2025-only.
+- Windows: current 4,961 EA items; next 4,994. Every EA item that names tax year 2025 now has a 2026 counterpart, except 17
+  waiting on unpublished/unverified 2026 figures and law-date items that stay true in both years.
+
+- 2026-12-01 Version 2026-12-01t: EA two-year review round 4: 41 items rewritten for 2026 law
 - 2026-12-01 Version 2026-12-01s: EA two-year review round 3: changed-law topics triaged, 603 twins
 - 2026-12-01 Version 2026-12-01r: EA two-year review round 2: 419 twins, law-date-safe year shift
 - 2026-12-01 Version 2026-12-01q: Core 2 Windows/Linux labs, 6 Tech+ labs
