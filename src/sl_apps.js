@@ -13,6 +13,10 @@ const SLAPPS={
   cdl:{part:14,name:"Solving Life CDL Prep",short:"CDL Prep",man:"manifest-cdl.webmanifest",color:"#1d4e89",icon:"apple-touch-icon-cdl.png"},
   sie:{part:10,name:"Solving Life SIE Prep",short:"SIE Prep",man:"manifest-sie.webmanifest",color:"#2a7d4f",icon:"apple-touch-icon-sie.png"},
   txadj:{part:16,name:"Solving Life Texas Adjuster Prep",short:"TX Adjuster",man:"manifest-txadj.webmanifest",color:"#8a3b12",icon:"apple-touch-icon-txadj.png"},
+  ap1:{part:17,name:"Solving Life A+ Core 1 Prep",short:"A+ Core 1",man:"manifest-ap1.webmanifest",color:"#b3261e",icon:"apple-touch-icon-ap1.png"},
+  ap2:{part:18,name:"Solving Life A+ Core 2 Prep",short:"A+ Core 2",man:"manifest-ap2.webmanifest",color:"#8e1f17",icon:"apple-touch-icon-ap2.png"},
+  netplus:{part:19,name:"Solving Life Network+ Prep",short:"Network+",man:"manifest-netplus.webmanifest",color:"#1b5e9e",icon:"apple-touch-icon-netplus.png"},
+  secplus:{part:20,name:"Solving Life Security+ Prep",short:"Security+",man:"manifest-secplus.webmanifest",color:"#2e6b30",icon:"apple-touch-icon-secplus.png"},
   mlo:{part:15,name:"Solving Life MLO Prep",short:"MLO Prep",man:"manifest-mlo.webmanifest",color:"#0b5d7a",icon:"apple-touch-icon-mlo.png"},
   edpna:{part:6,name:"Solving Life EDPNA Prep",short:"EDPNA Prep",man:"manifest-edpna.webmanifest",color:"#a0521a",icon:"apple-touch-icon-edpna.png"}
 };
