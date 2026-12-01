@@ -2696,6 +2696,7 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-01 :
 - 2026-12-01 Version 2026-12-01ae: Native app sign-in via email code, synced with web
 - 2026-12-01 Version 2026-12-01ad: Series 65: 38 more full explanations
 - 2026-12-01 Version 2026-12-01ac: Tax site: OLT Pro Web uploads
