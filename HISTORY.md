@@ -2575,6 +2575,16 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - kids_techplus.js: "Tech+ Mission (real IT exam)" track, 14 lessons with quizzes covering every Tech+ objective in kid language,
   plus an A+ sneak peek (ports, private IPs/APIPA, ipconfig, Task Manager) and a final step to the ?techplus mock exams.
 
+## Version 2026-12-01m — AMC 8 Prep track in Becoming Genius
+- Owner: prepare for and pass AMC 8 once the regular math track is done.
+- Facts checked Dec 1 (maa.org + test-center pages): 25 questions, 40 minutes, grade 8 and below, no calculator, 1 point each, no
+  wrong-answer penalty; 2027 window Jan 21-27; registration only through a school or approved center (parents cannot register).
+- kids_amc8.js: "AMC 8 Math Contest Prep", 14 lessons (contest facts, strategy, number sense, ratios, primes and factors,
+  sequences, algebra word problems, counting, probability, angles, area and Pythagoras, logic, two timed mini contests), all
+  original problems, answers hand-checked. Locked until every lesson of Fractions & Percents, Algebra, and Geometry & Powers is
+  done (kAmcReady); a locked tap shows how many math lessons are left. Gate tested both ways.
+
+- 2026-12-01 Version 2026-12-01m: Becoming Genius: AMC 8 prep track, unlocks after math tracks
 - 2026-12-01 Version 2026-12-01l: CompTIA Tech+ app (part 21) and Tech+ Mission kids track
 - 2026-12-01 Version 2026-12-01k: EA: 2025 and 2026 exam-year versions for every year-dependent question; owner set #4
 - 2026-12-01 Version 28ha: EA: owner's questions 26-47 with 2025 and 2026 versions
