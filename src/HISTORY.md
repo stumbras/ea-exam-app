@@ -2698,3 +2698,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-01 Drive (part 12): all 113 short explanations rewritten (state rules restated + why; no new state numbers added). 0 short left.
 - 2026-12-01 CompTIA Tech+ (part 21): 103 short explanations rewritten in full (comptia_tech_a/b/c). 0 short left. Kids banks checked: facts are kid-length on purpose.
 - 2026-12-01 CompTIA A+ Core 1/2, Network+, Security+: last 37 short explanations rewritten. All CompTIA apps now 0 short explanations.
+- 2026-12-01 EA: all short explanations rewritten (Part 1: 85, Part 2: 71, Part 3: 41). Fixes: 2026 §163(j)/§448(c) threshold corrected to $32M (was $31M) in ea_ty26_twins.js Q + flashcard; 2026 65+ additional std deduction explanations corrected to $2,050/$1,650; preparer-signature explanation no longer says rubber stamps are banned (Notice 2004-54).
