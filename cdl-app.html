@@ -8721,6 +8721,75 @@ Q(21,6,3,"Which device setting reduces the chance of malware from apps on a phon
 Q(21,6,2,"A company gives each employee only the access needed for their job. This is…","Least privilege",["Full access for all","Shared administrator accounts","No passwords"],"Least privilege limits damage from mistakes and attacks.");
 Q(21,6,3,"Which keeps a stolen phone's data unreadable to the thief?","Device encryption with a strong passcode",["A bright and colorful wallpaper", "Bluetooth turned on all the time", "A long and loud ringtone"],"Encryption + passcode protects data at rest.");
 
+/* CompTIA Tech+ (FC0-U71) BETA bank D (Solving Life LLC, original wording). Part 21. 60 scenario and concept questions,
+   ten per V6 domain (comptia.org objectives, checked Dec 1 2026). Independent, not affiliated with CompTIA. */
+// 1. IT concepts and terminology
+Q(21,1,1,"Which unit is largest?","Terabyte",["Gigabyte","Megabyte","Kilobyte"],"KB < MB < GB < TB. Each step is about 1,000 (or 1,024) times larger.");
+Q(21,1,2,"How many bits are in one byte?","8",["4","16","10"],"A byte is 8 bits, enough to store one of 256 values (0 to 255).");
+Q(21,1,2,"Internet speed is usually advertised in…","Megabits per second",["Megabytes per hour of use","Gigahertz of processor speed","Kilobytes of RAM"],"Network throughput is quoted in bits per second (Mbps, Gbps). Divide by 8 to get bytes per second.");
+Q(21,1,2,"A CPU is rated at 3.2 GHz. What does GHz measure?","Clock speed, cycles per second",["Storage capacity in gigabytes","Screen resolution in pixels","Network latency"],"Hertz counts cycles per second; 3.2 GHz is 3.2 billion cycles each second.");
+Q(21,1,2,"Which troubleshooting step comes first?","Identify the problem",["Test a theory","Document findings","Implement the fix"],"CompTIA's method starts by identifying the problem: ask the user, reproduce it, note recent changes.");
+Q(21,1,3,"You have a theory, test it, and it is wrong. What should you do next?","Form a new theory or escalate",["Document the original theory as the fix","Reinstall the operating system","Close the ticket"],"If a theory fails, go back: establish a new theory, or escalate to someone with more access or knowledge.");
+Q(21,1,2,"Which value is the same as hexadecimal A?","Decimal 10",["Decimal 1","Decimal 11","Decimal 16"],"Hex digits run 0–9 then A=10, B=11, C=12, D=13, E=14, F=15.");
+Q(21,1,2,"Which number system do computers use internally?","Binary (base 2)",["Decimal (base 10)","Octal (base 8)","Roman numerals"],"Circuits store two states, on and off, so data is held in binary. Hex and octal are just shorthand for people.");
+Q(21,1,3,"A Wi-Fi network moves 50 MB per second. Roughly how fast is that in megabits?","400 Mbps",["50 Mbps","6.25 Mbps","100 Mbps"],"Multiply bytes by 8: 50 × 8 = 400 megabits per second.");
+Q(21,1,2,"What does the 'input' step of computing mean?","Data entering the system, such as a key press",["The result shown on the screen or printer","Saving a file to storage for later use","The CPU doing math"],"Input, processing, output and storage: input is data coming in from a keyboard, mouse, microphone or sensor.");
+// 2. Infrastructure
+Q(21,2,1,"Which part temporarily holds data while programs run and is cleared when power is off?","RAM",["SSD","Hard disk drive","USB flash drive"],"RAM is volatile working memory. SSDs, hard drives and flash drives keep data without power.");
+Q(21,2,2,"Which connector is most common for modern monitors and TVs?","HDMI",["RJ45","VGA serial","PS/2"],"HDMI carries digital video and audio. RJ45 is for network cables; PS/2 is an old keyboard and mouse port.");
+Q(21,2,2,"Which storage is fastest for starting an operating system?","NVMe SSD",["7,200 RPM hard drive","DVD drive","Network share over Wi-Fi"],"An NVMe SSD connects over PCIe and is far faster than spinning disks or optical media.");
+Q(21,2,2,"Which device connects your home network to the internet and gives devices IP addresses?","Router",["Switch","Monitor","Power supply"],"A home router routes traffic to the internet and usually runs DHCP to hand out addresses.");
+Q(21,2,3,"A laptop shows connected to Wi-Fi but no websites load, and another laptop works fine. What should you check first?","That laptop's IP settings",["Replace the router for the whole office","Call the internet provider about an outage","Buy a new network card"],"One device failing points at that device. Check its IP address, DNS and whether it has a 169.254.x.x self-assigned address.");
+Q(21,2,2,"Which wireless technology connects headphones to a phone at short range?","Bluetooth",["Ethernet","Fiber optic","DSL"],"Bluetooth is a short-range wireless standard for peripherals such as headphones, mice and keyboards.");
+Q(21,2,2,"What does a UPS do?","Gives battery power during an outage",["Speeds up internet","Cools the CPU","Prints shipping labels"],"An uninterruptible power supply keeps equipment running long enough to save work and shut down safely.");
+Q(21,2,3,"An office wants files stored in one place that every PC can reach over the network. What fits best?","A NAS or file server",["A USB drive on one desk","Each user's desktop folder","An external DVD writer"],"Network-attached storage or a file server shares one central copy that is easy to back up.");
+Q(21,2,2,"Which cloud model gives you a ready-to-use application, like web email, with nothing to install?","SaaS",["IaaS","PaaS","On-premises"],"Software as a Service delivers a finished application. IaaS gives raw servers; PaaS gives a platform to build on.");
+Q(21,2,3,"Which is the main advantage of a wired Ethernet connection over Wi-Fi?","More stable speed and less interference",["Works without any cable","Needs no network card","Always covers a larger area"],"Cables avoid radio interference and walls, so speed and latency are steadier than Wi-Fi.");
+// 3. Applications and software
+Q(21,3,1,"Which type of software manages hardware and runs other programs?","Operating system",["Spreadsheet","Web browser","Antivirus plug-in"],"The OS (Windows, macOS, Linux, Android, iOS) manages memory, files, devices and programs.");
+Q(21,3,2,"A program is free to use and its source code is published for anyone to change. What license type is this?","Open source",["Proprietary","Shareware trial","Single-seat license"],"Open-source licenses let anyone read, modify and share the code under the license terms.");
+Q(21,3,2,"Which file extension is usually a compressed archive?",".zip",[".docx",".mp3",".exe"],".zip bundles and compresses files. .docx is a Word document, .mp3 audio, .exe a Windows program.");
+Q(21,3,2,"Which application is best for a monthly budget with formulas?","Spreadsheet",["Word processor","Presentation software","Image editor"],"Spreadsheets hold rows and columns of numbers and recalculate formulas automatically.");
+Q(21,3,2,"An app keeps crashing after an update. What is a sensible first fix?","Check for a newer patch or reinstall",["Format the hard drive and start over","Replace the monitor and graphics cable","Disable the firewall"],"Start with the least disruptive fix: update or reinstall the one app before touching the whole system.");
+Q(21,3,2,"Which browser feature stops a site from remembering you after you close the window?","Private or incognito mode",["Bookmarks bar","Full-screen mode","Zoom level"],"Private browsing discards cookies and history for that session when the window closes.");
+Q(21,3,3,"A company buys one license per person who uses the software. What is this called?","Per-user licensing",["Site license","Open-source license","Concurrent license"],"Per-user (named-user) licensing counts people. A site license covers everyone at one location.");
+Q(21,3,2,"Which type of app runs inside a web browser with nothing installed?","Web application",["Local desktop app","Device driver","Firmware"],"Web apps load from a server in the browser. Desktop apps and drivers are installed on the device.");
+Q(21,3,3,"Why should you check an app's requirements before installing?","To be sure the device has enough RAM, storage and a supported OS",["To change the app's license to a cheaper per-device plan","To speed up the internet connection during the install","To make the app open source"],"Requirements list the minimum OS, CPU, RAM and storage. Installing below them causes slowness or failure.");
+Q(21,3,2,"Which tool lets several people edit the same document at the same time online?","A cloud collaboration suite",["A local text editor","A PDF printer","A disk defragmenter"],"Cloud suites save one shared copy and show each person's edits live.");
+// 4. Software development concepts
+Q(21,4,1,"Which data type stores whole numbers such as 42?","Integer",["String","Boolean","Float"],"An integer holds whole numbers. A float holds decimals, a string holds text, a Boolean holds true or false.");
+Q(21,4,2,"Which data type can only be true or false?","Boolean",["Char","Integer","Array"],"A Boolean has exactly two values and drives decisions such as IF statements.");
+Q(21,4,2,"Which language is compiled into a program before it runs?","C++",["HTML","Python script run line by line","A batch of SQL queries typed live"],"Compiled languages such as C++ are translated to machine code ahead of time. Interpreted code runs line by line.");
+Q(21,4,2,"Which is a markup language rather than a programming language?","HTML",["Java","C#","Python"],"HTML describes the structure of a web page; it has no loops or logic of its own.");
+Q(21,4,2,"What does an IF/ELSE branch do?","Runs different code depending on a condition",["Repeats the same block of code forever","Stores a list of values in order","Ends the program"],"A branch tests a condition and picks one path of code or the other.");
+Q(21,4,3,"x = 4. Then x = x * 2 + 1. What is x?","9",["8","12","10"],"Multiply first: 4 × 2 = 8, then add 1 = 9.");
+Q(21,4,2,"Which structure stores an ordered list such as [3, 7, 9]?","Array",["Boolean","Constant","Comment"],"An array (or list) keeps several values in order, each reached by its position.");
+Q(21,4,2,"Which value cannot change while a program runs?","Constant",["Variable","Loop counter","User input"],"A constant is set once, such as PI = 3.14159. A variable can be reassigned.");
+Q(21,4,3,"A flowchart diamond shape stands for…","A decision",["Start or end","A process step","Input or output"],"Diamonds are decisions (yes/no). Ovals are start/end, rectangles processes, parallelograms input/output.");
+Q(21,4,3,"A function receives two numbers and sends back their sum. What is the sum called?","The return value",["A parameter","A comment","A constant"],"Values passed in are parameters (arguments); the value sent back is the return value.");
+// 5. Data and database fundamentals
+Q(21,5,1,"In a database table, what is one row?","A record",["A field","A query","A schema"],"Each row is one record (one customer, one order). Each column is a field.");
+Q(21,5,2,"Which language is used to ask a relational database for data?","SQL",["HTML","CSS","Markdown"],"Structured Query Language reads and changes data, for example SELECT * FROM Customers.");
+Q(21,5,2,"A field in one table points to the primary key of another table. What is it?","Foreign key",["Index card","Backup key","Encryption key"],"A foreign key links tables, such as an Orders table pointing to CustomerID in Customers.");
+Q(21,5,2,"Which database type stores flexible documents rather than fixed tables?","Non-relational (NoSQL)",["Relational","Flat paper file","Spreadsheet macro"],"NoSQL databases store documents, key-value pairs or graphs without a fixed table layout.");
+Q(21,5,2,"Data copied every night to another location so it can be recovered later is a…","Backup",["Cache","Query","Report"],"Backups are copies kept separately so lost or damaged data can be restored.");
+Q(21,5,3,"Why is storing data in a database better than many separate spreadsheets for a growing shop?","Many users can query one consistent copy at once",["Databases never need backups because they repair themselves","Spreadsheets cannot do math on more than 100 rows","Databases need no security"],"A database keeps one source of truth with controlled access, while scattered spreadsheets drift apart.");
+Q(21,5,2,"Information that turns raw numbers into a decision, such as 'sales rise on Fridays', is called…","Insight from data analysis",["Raw data","A primary key","Encryption"],"Raw data becomes information and then insight once it is organized and analyzed.");
+Q(21,5,3,"Which statement adds a new row to a table?","INSERT",["SELECT","DROP","GRANT"],"INSERT adds rows. SELECT reads, DROP deletes a whole table, GRANT gives permissions.");
+Q(21,5,2,"Where does a cloud backup keep its copy?","On a provider's servers off-site",["Only in the PC's RAM","On the same drive as the original","Inside the printer"],"Off-site copies survive fire, theft or a failed drive at the main location.");
+Q(21,5,3,"A form only accepts dates in MM/DD/YYYY. What is this an example of?","Input validation",["Data encryption","Data deletion","A foreign key"],"Validation rejects badly formatted entries before they reach the database.");
+// 6. Security
+Q(21,6,1,"Which password is strongest?","A long passphrase with mixed characters",["The word password with a 1 at the end","Your birthday written as numbers","Your pet's name"],"Length and variety make passwords hard to guess. Personal facts are easy to find.");
+Q(21,6,2,"An email says your account is locked and asks you to click a link and enter your password. This is…","Phishing",["A software update","Two-factor login","A firewall alert"],"Phishing fakes a trusted sender to steal credentials. Go to the real site yourself instead of the link.");
+Q(21,6,2,"Which adds a second proof of identity after the password?","Multifactor authentication",["A longer username","Private browsing","A screen saver"],"MFA adds something you have (a code or key) or are (a fingerprint) to something you know.");
+Q(21,6,2,"Which device or software blocks unwanted network traffic?","Firewall",["Switch","Monitor","Speaker"],"A firewall allows or denies traffic based on rules.");
+Q(21,6,2,"Malware that locks your files and demands payment is…","Ransomware",["Adware","Spam","A cookie"],"Ransomware encrypts data and demands payment. Offline backups are the best defense.");
+Q(21,6,3,"Which website address shows the connection is encrypted?","One starting with https://",["One starting with http://","Any address ending in .com","Any address with www"],"HTTPS uses TLS encryption. The domain ending does not show whether the connection is secure.");
+Q(21,6,2,"Giving each employee only the access their job needs is the principle of…","Least privilege",["Full admin access","Shared passwords","Open Wi-Fi"],"Least privilege limits damage if an account is misused or stolen.");
+Q(21,6,3,"Someone follows an employee through a badge-locked door without scanning. What is this called?","Tailgating",["Phishing","Shoulder surfing","Brute force"],"Tailgating (piggybacking) is a physical social-engineering attack.");
+Q(21,6,2,"Why should software updates be installed promptly?","They patch security holes",["They always add new games","They make passwords optional","They delete old files for space"],"Updates fix known vulnerabilities that attackers look for.");
+Q(21,6,3,"A public coffee-shop Wi-Fi has no password. What is the safest choice?","Use a VPN or your phone's hotspot",["Log in to your bank as usual and move on","Turn off the firewall so the page loads faster","Share files with everyone"],"Open networks can be watched. A VPN encrypts traffic; a personal hotspot avoids the shared network.");
+
 /* ================= CompTIA BETA labs: performance-based practice (Solving Life LLC) =================
    Four lab types, all offline, all graded with explanations:
    - match: tap an item on the left, then its partner on the right (ports↔protocols, tools↔uses, attacks↔controls)
@@ -15817,7 +15886,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 2026-12-01v";
+const BUILD="Version 2026-12-01y";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
