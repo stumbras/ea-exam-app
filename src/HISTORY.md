@@ -2614,3 +2614,8 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 33 Tech+ items rebalanced so the right answer is not the longest choice (lint: correct > 1.6× longest wrong and > 30 chars).
 - Security+ SY0-801: comptia.org V8 page checked Dec 1 — launched Nov 17 2026, up to 90 questions, 90 min, pass 750; domain
   weights unchanged from draft v1.4 (16/24/19/27/14), so no bank changes needed.
+
+## Version 2026-12-01q — labs: Windows tools + Linux config files (A+ Core 2), 6 Tech+ labs
+- comptia_labs2.js: Core 2 "Which Windows tool?" (10 .msc tools) and "Linux config files" (/etc/passwd, shadow, hosts,
+  resolv.conf, fstab, sudoers, crontab, /var/log). Tech+ (part 21, new CLB[21]): computer parts, number systems, troubleshooting
+  order, cloud and network, code and data words, security words. Lab card shows "0 of 6 labs" on the Tech+ home. All apps ok.
