@@ -3,7 +3,7 @@
    again after any learning round (quiz, Genius Quiz, lesson, chess puzzle, hacker mission...). A Free Pass or the
    grown-up unlock still works. Warnings come 2 minutes before. */
 const KGSCR={city:"city",fly:"fly",land:"fly",drive:"drive",derby:"drive",col:"col",chessbot:"chessbot"};
-const KGNAME={city:"Brick Bay",fly:"Pilot School flying",drive:"Tesla Drive",col:"Mars Colony",chessbot:"Robot Chess",mz:"Mechazilla Catch"};
+const KGNAME={city:"Brick Bay",fly:"Pilot School flying",drive:"EV Drive",col:"Mars Colony",chessbot:"Robot Chess",mz:"Tower Catch"};
 const KGDK={city:"city",fly:"fly",land:"fly",drive:"drive",derby:"drive",col:"col",chessbot:"chessbot"};
 function kGLimit(){const k=KS();return k.glimit===0?0:(k.glimit||12)}
 function kGKeyNow(){if(KV.scr==="tworld"&&KV.co==="mz")return "mz";return KGSCR[KV.scr]||null}

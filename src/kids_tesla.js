@@ -1,4 +1,4 @@
-/* ================= Tesla World: Elon Musk's companies in one hub =================
+/* ================= Future Tech World: Elon Musk's companies in one hub =================
    Tesla, SpaceX (with xAI since February 2026), The Boring Company and Neuralink are separate companies with the
    same leader. Facts checked November 2026: Vegas Loop 14 stations open by September 2026, plan to double to 28 by the
    end of 2026, 123 stations approved; Prufrock-2 record 2.28-mile tunnel (March 2026); tunneling in Las Vegas, Nashville
@@ -6,17 +6,17 @@
    (February 2026); Starship Flight 15 (November 13, 2026) orbited Earth 14 times on a 22-hour flight; Starlink 11,000+
    satellites; first Cybercab built at Gigafactory Texas (2026); Optimus production starting slowly. */
 const KTW=[
- {id:"tesla",ic:"⚡",n:"Tesla",c:"#cc0000",sub:"Electric cars, robotaxis, robots, batteries",f:[
+ {id:"tesla",ic:"⚡",n:"Electric car",c:"#cc0000",sub:"Electric cars, robotaxis, robots, batteries",f:[
   ["🚗","Electric cars","Model 3, Model Y, Model S, Model X and the stainless-steel Cybertruck run on batteries, not gas."],
   ["🚕","Cybercab","A robotaxi with no steering wheel and no pedals: the car drives itself. The first one was built at Gigafactory Texas in 2026."],
-  ["🤖","Optimus","A humanoid robot that walks and uses its hands. Tesla started building the first ones slowly in 2026."],
+  ["🤖","Robo Helper","A humanoid robot that walks and uses its hands. Tesla started building the first ones slowly in 2026."],
   ["🔋","Megapack","Giant batteries that store electricity from the sun and wind for whole towns."],
   ["⚡","Superchargers","Fast chargers along highways that refill a Tesla in about the time of a snack stop."]]},
- {id:"spacex",ic:"🚀",n:"SpaceX",c:"#1d4ed8",sub:"Rockets, Starship, Starlink, robot arms, and xAI",f:[
+ {id:"spacex",ic:"🚀",n:"Rockets",c:"#1d4ed8",sub:"Rockets, Starship, Starlink, robot arms, and xAI",f:[
   ["🚀","Falcon 9","A rocket that flies to space, then lands itself standing up, so it can fly again."],
   ["👩‍🚀","Dragon","The capsule that carries astronauts to the International Space Station."],
   ["🛸","Starship","The biggest rocket ever flown. On November 13, 2026, Flight 15 went around Earth 14 times on a 22-hour trip."],
-  ["🦾","Mechazilla's chopsticks","Giant robot arms on the launch tower that catch the Super Heavy booster in the air when it comes back."],
+  ["🦾","the tower's catch arms","Giant robot arms on the launch tower that catch the Super Heavy booster in the air when it comes back."],
   ["🛰️","Starlink","More than 11,000 satellites that send internet from space, even to boats and farms."],
   ["🧠","xAI joins SpaceX","In February 2026 SpaceX and xAI, the company that makes the Grok AI, became one company."]]},
  {id:"boring",ic:"🚇",n:"The Boring Company",c:"#7c4a1e",sub:"Tunnels where Tesla cars skip the traffic",f:[
@@ -29,23 +29,23 @@ const KTW=[
   ["🧠","The chip","A coin-sized chip placed in the skull by a robot surgeon. It reads signals from the brain."],
   ["🖱️","Thinking = clicking","It helps people who can't move their arms or legs control a computer just by thinking."],
   ["🦾","The surgeon robot","A special robot sews the super-thin wires in place, more precisely than a human hand."]]}];
-// quiz questions for the Tesla & EVs category: [tier, question, right, wrong, wrong, wrong, fact]
+// quiz questions for the Electric cars category: [tier, question, right, wrong, wrong, wrong, fact]
 KEV.push(
- [1,"Which company makes the Cybertruck?","Tesla","SpaceX","The Boring Company","Neuralink","The Cybertruck is Tesla's stainless-steel electric pickup."],
+ [1,"Which company makes the Cybertruck?","Electric car","Rockets","The Boring Company","Neuralink","The Cybertruck is Tesla's stainless-steel electric pickup."],
  [1,"What does the Boring Company dig?","Tunnels","Rockets","Batteries","Satellites","It digs tunnels so cars can skip traffic."],
- [1,"Which company launches rockets?","SpaceX","Tesla","Neuralink","The Boring Company","SpaceX builds Falcon 9 and Starship."],
+ [1,"Which company launches rockets?","Rockets","Electric car","Neuralink","The Boring Company","SpaceX builds Falcon 9 and Starship."],
  [1,"Optimus is a…","Humanoid robot","Rocket","Tunnel","Battery","Optimus is Tesla's walking robot with hands."],
  [2,"Which city has the Vegas Loop tunnels?","Las Vegas","New York","Denver","Miami","The Vegas Loop runs under Las Vegas."],
  [2,"What drives people through the Vegas Loop?","Tesla cars","Subway trains","Gas buses","Bicycles","Tesla cars carry riders through the tunnels."],
  [2,"What is Starlink?","Internet from satellites","A Tesla car","A tunnel machine","A brain chip","Starlink beams internet from thousands of satellites."],
- [2,"What are the 'chopsticks' on SpaceX's tower?","Robot arms that catch the booster","Food sticks for astronauts","Antennas","Fuel pipes","Mechazilla's chopsticks catch the giant booster when it returns."],
+ [2,"What are the 'chopsticks' on SpaceX's tower?","Robot arms that catch the booster","Food sticks for astronauts","Antennas","Fuel pipes","the tower's catch arms catch the giant booster when it returns."],
  [2,"What is special about the Cybercab?","No steering wheel or pedals","It can fly","It digs tunnels","It's a boat","The Cybercab drives itself, so it has no wheel or pedals."],
  [3,"Which is the biggest rocket ever flown?","Starship","Falcon 9","Space Shuttle","A firework","Starship with its Super Heavy booster is the biggest rocket ever flown."],
  [3,"What does Neuralink make?","A brain chip for controlling computers by thinking","Electric scooters","Rocket fuel","Tunnels","Neuralink's chip reads brain signals."],
  [3,"What can a Falcon 9 booster do after launch?","Land and fly again","Only fly once","Dig a tunnel","Turn into a car","Landing and reusing rockets makes space trips cheaper."],
- [3,"What's the name of the Boring Company's tunnel machine?","Prufrock","Mechazilla","Optimus","Dragon","Prufrock is named after a snail, a joke because tunneling is slow."],
- [3,"Which capsule carries astronauts to the space station?","Dragon","Cybertruck","Prufrock","Megapack","Dragon flies astronauts to the International Space Station."],
- [4,"In 2026, SpaceX joined with which AI company?","xAI","Neuralink","Tesla","The Boring Company","xAI, which makes Grok, became part of SpaceX in February 2026."],
+ [3,"What's the name of the Boring Company's tunnel machine?","Prufrock","Tower Catch","Robo Helper","Dragon","Prufrock is named after a snail, a joke because tunneling is slow."],
+ [3,"Which capsule carries astronauts to the space station?","Dragon","Steel Truck","Prufrock","Megapack","Dragon flies astronauts to the International Space Station."],
+ [4,"In 2026, SpaceX joined with which AI company?","xAI","Neuralink","Electric car","The Boring Company","xAI, which makes Grok, became part of SpaceX in February 2026."],
  [4,"What does a Tesla Megapack do?","Stores lots of electricity","Launches satellites","Digs tunnels","Drives itself","Megapacks store energy for the power grid."],
  [4,"About how many Starlink satellites were in orbit in late 2026?","More than 11,000","About 50","About 500","Just 1","Starlink passed 11,000 satellites in 2026."],
  [4,"Starship Flight 15 (November 2026) went around Earth how many times?","14","1","100","3","It orbited 14 times on a 22-hour flight."],
@@ -66,29 +66,29 @@ function kTworldView(v){const k=KS(),seen=k.tw||{};if(KV.co==="mz")return kMzVie
     if(!seen[co.id]){seen[co.id]=1;k.tw=seen;persist()}
     v.innerHTML=`<div class="kids">${kToastHtml()}${kTop(co.ic+" "+co.n,"tworld")}<div class="kcard" style="background:linear-gradient(135deg,${co.c},#111827);color:#fff"><div class="kcityt">${co.ic} ${esc(co.n.toUpperCase())}</div><div class="ksmall" style="color:#fff">${esc(co.sub)}</div></div>
      ${co.id==="boring"?`<div class="kcard">${kTwMap()}</div>`:""}<div class="kcard">${fs}</div>
-     <div class="kcard"><div class="kh">🎟️ Earn tickets</div><div class="ksmall" style="margin-bottom:8px">Read the facts, then win a Tesla World quiz round. Tickets come from learning!</div><button class="kbtn green" data-kcat="tesla" style="width:100%">⚡ Tesla World quiz</button></div>
+     <div class="kcard"><div class="kh">🎟️ Earn tickets</div><div class="ksmall" style="margin-bottom:8px">Read the facts, then win a Future Tech quiz round. Tickets come from learning!</div><button class="kbtn green" data-kcat="tesla" style="width:100%">⚡ Future Tech quiz</button></div>
      <button class="kbtn ghost" data-k="tworld" style="width:100%">⬅ All companies</button></div>`;return}
   const n=KTW.filter(c=>seen[c.id]).length;
-  v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("⚡ Tesla World","home")}<div class="kcard" style="background:linear-gradient(135deg,#111827,#cc0000 70%,#ff6b6b);color:#fff"><div class="kcityt">⚡ TESLA WORLD</div><div class="ksmall" style="color:#fff">Elon Musk's companies: cars, robots, rockets, tunnels and brain chips. They're separate companies with the same leader, and xAI is now part of SpaceX.</div><div class="ksmall" style="color:#fff;margin-top:6px">🔎 Explored ${n} of ${KTW.length}</div></div>
-   <div class="kh" style="margin:12px 4px 8px">🎮 Tesla games</div><div class="ktwgames">
-    <button class="ktwg" data-k="drive" style="--g:linear-gradient(135deg,#cc0000,#7f1d1d)"><span>🚗</span><b>Tesla Drive & Derby</b><em>${(k.tix||0)>0?`🎟️ ${k.tix}: tap to drive!`:"Costs 🎟️: earn them in quizzes"}${k.drive&&k.drive.best?` · best ${k.drive.best} mi`:""}</em></button>
-    <button class="ktwg" data-ktw="mz" style="--g:linear-gradient(135deg,#0b1d3a,#1d4ed8 60%,#f6a04d)"><span>🦾</span><b>Mechazilla Catch</b><em>${(k.mz||{}).best?`🏆 level ${k.mz.best}`:"Catch the booster!"}</em></button>
-    <button class="ktwg" data-kcat="tesla" style="--g:linear-gradient(135deg,#16a34a,#065f46)"><span>⚡</span><b>Tesla World Quiz</b><em>Earns 🎟️ tickets</em></button>
-    <button class="ktwg" data-ktw="hack" style="--g:linear-gradient(135deg,#111827,#374151)"><span>💻</span><b>Tesla Hacker</b><em>Code the car's lights and horn</em></button>
+  v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("⚡ Future Tech World","home")}<div class="kcard" style="background:linear-gradient(135deg,#111827,#cc0000 70%,#ff6b6b);color:#fff"><div class="kcityt">⚡ TESLA WORLD</div><div class="ksmall" style="color:#fff">Elon Musk's companies: cars, robots, rockets, tunnels and brain chips. They're separate companies with the same leader, and xAI is now part of SpaceX.</div><div class="ksmall" style="color:#fff;margin-top:6px">🔎 Explored ${n} of ${KTW.length}</div></div>
+   <div class="kh" style="margin:12px 4px 8px">🎮 EV games</div><div class="ktwgames">
+    <button class="ktwg" data-k="drive" style="--g:linear-gradient(135deg,#cc0000,#7f1d1d)"><span>🚗</span><b>EV Drive & Derby</b><em>${(k.tix||0)>0?`🎟️ ${k.tix}: tap to drive!`:"Costs 🎟️: earn them in quizzes"}${k.drive&&k.drive.best?` · best ${k.drive.best} mi`:""}</em></button>
+    <button class="ktwg" data-ktw="mz" style="--g:linear-gradient(135deg,#0b1d3a,#1d4ed8 60%,#f6a04d)"><span>🦾</span><b>Tower Catch</b><em>${(k.mz||{}).best?`🏆 level ${k.mz.best}`:"Catch the booster!"}</em></button>
+    <button class="ktwg" data-kcat="tesla" style="--g:linear-gradient(135deg,#16a34a,#065f46)"><span>⚡</span><b>Future Tech Quiz</b><em>Earns 🎟️ tickets</em></button>
+    <button class="ktwg" data-ktw="hack" style="--g:linear-gradient(135deg,#111827,#374151)"><span>💻</span><b>Car Hacker</b><em>Code the car's lights and horn</em></button>
    </div>
    <div class="kh" style="margin:14px 4px 0">🏢 The companies</div>
    <div class="ktwtree"><div class="ktwroot">👤 Elon Musk</div><div class="ktwbr">${KTW.map(c=>`<button class="ktwco${seen[c.id]?" seen":""}" data-ktw="${c.id}" style="--c:${c.c}"><span class="ktwic">${c.ic}</span><b>${esc(c.n)}</b><span class="ksmall">${esc(c.sub)}</span>${seen[c.id]?`<span class="ktwok">✓</span>`:""}</button>`).join("")}</div></div>
-   <div class="kcard"><div class="kh">🚇 Where are the Boring tunnels?</div><div class="ksmall" style="margin-bottom:8px">Under Las Vegas! Tesla cars drive people through them. Watch the car ride the Loop.</div>${kTwMap()}<button class="kbtn" data-ktw="boring" style="width:100%;margin-top:8px">🚇 More about the tunnels</button></div>
-   <div class="kcard"><div class="kh">🚀 More SpaceX</div><button class="kbtn" data-k="pschool" style="width:100%">🚀 Rockets and Starship in Pilot School</button></div></div>`}
+   <div class="kcard"><div class="kh">🚇 Where are the car tunnels?</div><div class="ksmall" style="margin-bottom:8px">Under Las Vegas! Tesla cars drive people through them. Watch the car ride the Loop.</div>${kTwMap()}<button class="kbtn" data-ktw="boring" style="width:100%;margin-top:8px">🚇 More about the tunnels</button></div>
+   <div class="kcard"><div class="kh">🚀 More rockets</div><button class="kbtn" data-k="pschool" style="width:100%">🚀 Rockets and Starship in Pilot School</button></div></div>`}
 
-/* ---------- Mechazilla Catch: land the booster in the tower's chopsticks ---------- */
+/* ---------- Tower Catch: land the booster in the tower's chopsticks ---------- */
 let MZ=null;
 function kMzQ(lv){const pool=KEV.slice(-21).filter(x=>x[0]<=Math.min(5,lv+1));const it=pool[Math.floor(Math.random()*pool.length)];const o=kShuf([it[2],it[3],it[4],it[5]]);return{q:it[1],o,a:o.indexOf(it[2]),f:it[6]}}
 function kShuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function kMzNew(keepLv){const k=KS();const lv=keepLv||1;MZ={lv,phase:"q",q:kMzQ(lv),msg:"",streak:MZ&&keepLv?MZ.streak:0}}
 function kMzLaunch(){const lv=MZ.lv,W=340;MZ.phase="fly";MZ.x=W/2-90+Math.random()*120;MZ.cy=-170;MZ.vy=2.6+lv*0.35;MZ.vx=(Math.random()-.5)*(0.4+lv*0.12);MZ.wind=(Math.random()-.5)*0.006*lv;MZ.fuel=100;MZ.burn=0;MZ.L=0;MZ.R=0;MZ.t=0;MZ.arm=0}
 function kMzView(v){const k=KS();if(!MZ)kMzNew();const e=esc,best=(k.mz||{}).best||0;
-  let top=`<div class="kids">${kToastHtml()}${kTop("🦾 Mechazilla Catch","tworld")}`;
+  let top=`<div class="kids">${kToastHtml()}${kTop("🦾 Tower Catch","tworld")}`;
   if(MZ.phase==="q"){const Q=MZ.q;v.innerHTML=top+`<div class="kcard" style="background:linear-gradient(135deg,#0b1d3a,#1d4ed8);color:#fff"><div class="kcityt">⛽ FUEL CHECK · LEVEL ${MZ.lv}</div><div class="ksmall" style="color:#fff">Answer right to fuel the booster for launch. ${best?`Best: level ${best}.`:""}</div></div>
      <div class="kcard"><div class="kh" style="margin-bottom:10px">${e(Q.q)}</div>${Q.o.map((o,i)=>`<button class="kbtn ${MZ.pick===i?(i===Q.a?"green":"red"):""}" data-kmz="ans" data-i="${i}" style="width:100%;margin-top:6px;text-align:left">${e(o)}</button>`).join("")}
      ${MZ.pick!=null&&MZ.pick!==Q.a?`<div class="ksmall" style="margin-top:8px">💡 ${e(Q.f)}</div><button class="kbtn" data-kmz="newq" style="width:100%;margin-top:8px">Try another question</button>`:""}</div>
@@ -117,7 +117,7 @@ function kMzStep(){const g=0.055;MZ.t++;let ay=g,ax=MZ.wind;
   if(MZ.cy+130>=MZG.ground){MZ.phase="crash"}}
 function kMzEnd(){const k=KS();k.mz=k.mz||{best:0,catches:0};
   if(MZ.phase==="caught"){k.mz.catches++;MZ.streak=(MZ.streak||0)+1;if(MZ.lv>k.mz.best)k.mz.best=MZ.lv;MZ.msg=`🦾 CAUGHT! Level ${MZ.lv} complete!`;MZ.tip=`Speed at the arms: ${Math.round(MZ.res.spd*6)} m/s, off-center ${Math.round(MZ.res.dx/1.85)} m. SpaceX did its first real booster catch in October 2024.`;kBeep("yes");kLine("Caught it with the chopsticks!",3);
-    if(k.mz.catches>=1)kTrophy("mz1","🦾","Chopstick catcher!","Caught a Super Heavy booster with Mechazilla.");if(MZ.lv>=5)kTrophy("mz5","🚀","Mechazilla master!","Caught the booster at level 5.")}
+    if(k.mz.catches>=1)kTrophy("mz1","🦾","Chopstick catcher!","Caught a Super Heavy booster with the launch tower's arms.");if(MZ.lv>=5)kTrophy("mz5","🚀","Tower Catch master!","Caught the booster at level 5.")}
   else{MZ.streak=0;MZ.msg=MZ.phase==="lost"?"🚀 It flew away!":"💥 Splash! Missed the arms.";MZ.tip=MZ.phase==="lost"?"Too much burn: let gravity pull it down, then brake near the arms.":MZ.missWhy==="fast"?"Too fast at the arms. Burn earlier and longer to slow down.":MZ.missWhy==="side"?"Not lined up. Use ◀ ▶ early, then hold steady under the arms.":MZ.missWhy==="drift"?"Still sliding sideways. Tap the opposite arrow to stop the drift.":"Line up under the arms and slow down before you reach them.";kBeep("no")}
   persist();render()}
 function kMzDraw(c){const x=c.getContext("2d"),{W,H,ground,armY,tx}=MZG;
@@ -154,4 +154,4 @@ function kMzClick(d){if(!MZ)kMzNew();
   KROT.push(["q:genius","🧠","Genius Quiz","kcat","genius"])})();
 
 function kTwBanner(){const k=KS(),n=KTW.filter(c=>(k.tw||{})[c.id]).length,mz=(k.mz||{}).best||0;
-  return `<button class="ktwban" data-k="tworld"><span class="ktwbi">⚡🚀🚇🤖</span><span class="ktwbt"><b>TESLA WORLD</b><span>Tesla Drive · Mechazilla Catch · Tesla Hacker · SpaceX · Boring tunnels · robots</span><span class="ktwbs">${n<KTW.length?`🔎 ${n}/${KTW.length} explored`:"✅ all explored"}${mz?` · 🦾 level ${mz}`:" · NEW game!"}</span></span><span class="ktwbgo">▶</span></button>`}
+  return `<button class="ktwban" data-k="tworld"><span class="ktwbi">⚡🚀🚇🤖</span><span class="ktwbt"><b>TESLA WORLD</b><span>EV Drive · Tower Catch · Car Hacker · SpaceX · Boring tunnels · robots</span><span class="ktwbs">${n<KTW.length?`🔎 ${n}/${KTW.length} explored`:"✅ all explored"}${mz?` · 🦾 level ${mz}`:" · NEW game!"}</span></span><span class="ktwbgo">▶</span></button>`}

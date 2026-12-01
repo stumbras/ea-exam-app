@@ -3,7 +3,7 @@
    at the very bottom. This pass keeps what he acts on at the top and folds reference text away (one tap to open):
    - Brick Bay: Drive button right under the title; how-to and building list folded
    - Sky Pilot: missions first as short rows (only the next one shows its lesson); flight manual and settings folded
-   - Tesla Drive: garage (paint, horn, mods) folded; the "earn a ticket" card only when tickets are low
+   - EV Drive: garage (paint, horn, mods) folded; the "earn a ticket" card only when tickets are low
    - Learning Center: activities first; the 67-tile Explorer map becomes a one-line bar
    - Daily Genius: the 34-topic performance list folded under its three numbers
    - Home: Mission Path shows the next step big and the other two as one-line rows */

@@ -2,11 +2,11 @@
    Game buildings open a door menu; the city waits (paused) and a "Back to Brick Bay" button brings him back.
    Hack buildings (Bank Vault, City Control) use Computer Lab skills. During a police chase, the Airport is the getaway. */
 const KCTBG=[["chessclub","♟️","Chess Club","Chess puzzles and Robot Chess"],["pokerroom","🃏","Poker Room","Texas Hold'em table"],["mjparlor","🀄","Mahjong Parlor","Manila mahjong"],
- ["arcade","🕹️","Arcade","Tesla Drive, Mechazilla, Block Miner, Mars Colony"],["studio","🎤","Game Show Studio","Quiz Show and Genius Quiz"],["school","🎓","School","Lessons, Spelling Bee, Daily Genius"],
- ["hackhq","💻","Hacker HQ","Computer Academy and Tesla Hacker"],["airport","🛫","Airport","Fly a mission"],["vault","🔐","Bank Vault","Hack the vault: 3 code puzzles"],["ctrl","🚦","City Control","Hack the city: turn every light green"]];
+ ["arcade","🕹️","Arcade","EV Drive, Tower Catch, Block Miner, Mars Colony"],["studio","🎤","Game Show Studio","Quiz Show and Genius Quiz"],["school","🎓","School","Lessons, Spelling Bee, Daily Genius"],
+ ["hackhq","💻","Hacker HQ","Computer Academy and Car Hacker"],["airport","🛫","Airport","Fly a mission"],["vault","🔐","Bank Vault","Hack the vault: 3 code puzzles"],["ctrl","🚦","City Control","Hack the city: turn every light green"]];
 const KCTMENU={chessclub:[["chess","","♞ Chess Quest (puzzles)"],["chessbot","","🤖 Robot Chess (full games)"]],pokerroom:[["poker","","🃏 Poker Academy"]],mjparlor:[["mj","","🀄 Filipino Mahjong"]],
- arcade:[["drive","","🚗 Tesla Drive & Derby"],["","mz","🦾 Mechazilla Catch"],["mine","","⛏️ Block Miner"],["col","","🔴 Mars Colony"]],studio:[["show","","🎤 Quiz Show"],["genius","","🧠 Daily Genius & Genius Quiz"]],
- school:[["learn","","🎓 Genius Lessons"],["genius","","🧠 Daily Genius"],["learnhub","","📚 Learning Center"]],hackhq:[["term","","💻 Computer Academy"],["","hack","🚗 Tesla Hacker"]],airport:[["fly","","✈️ Sky Pilot"],["pschool","","🚀 Pilot School"]]};
+ arcade:[["drive","","🚗 EV Drive & Derby"],["","mz","🦾 Tower Catch"],["mine","","⛏️ Block Miner"],["col","","🔴 Mars Colony"]],studio:[["show","","🎤 Quiz Show"],["genius","","🧠 Daily Genius & Genius Quiz"]],
+ school:[["learn","","🎓 Genius Lessons"],["genius","","🧠 Daily Genius"],["learnhub","","📚 Learning Center"]],hackhq:[["term","","💻 Computer Academy"],["","hack","🚗 Car Hacker"]],airport:[["fly","","✈️ Sky Pilot"],["pschool","","🚀 Pilot School"]]};
 function kCtEnter3(B){const D=kCt;if(KCTMENU[B.k]){D.inside={B,menu:1};D.joy=null;kBeep("click");kLine(`Welcome to the ${B.nm}!`,2);render();return true}return false}
 function kCtMenuHtml(D){const I=D.inside,B=I.B,chase=B.k==="airport"&&D.cops&&D.cops.length;const k=KS();
   return `<div class="kdbq kctin kctmenu"><div class="kh">${B.ic} ${esc(B.nm)}</div><div class="ksmall">${esc(B.desc)}. Brick Bay waits for you while you play.</div>

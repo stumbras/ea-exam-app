@@ -11,7 +11,7 @@
 (function(){
   try{Object.assign(KGSCR,{orbit:"orbit",hover:"hover",tworld:"tworld",base:"base"});
     Object.assign(KGDK,{orbit:"orbit",hover:"hover",tworld:"tworld",base:"base"});
-    Object.assign(KGNAME,{orbit:"Orbit Docking",hover:"Hover Roadster",tworld:"Tesla World",base:"Base Builder",poker:"Poker",mj:"Mahjong"});
+    Object.assign(KGNAME,{orbit:"Orbit Docking",hover:"Hover Roadster",tworld:"Future Tech World",base:"Base Builder",poker:"Poker",mj:"Mahjong"});
     Object.assign(KLOGK,{derby:"drive",land:"fly",orbit:"orbit",hover:"hover",tworld:"tworld",base:"base"});
     /* these games were missing from the step-1 gate, so they opened before any learning */
     ["fly","land","orbit","hover","tworld","base","chessbot"].forEach(x=>{if(!KNEGPLAY.includes(x))KNEGPLAY.push(x)});

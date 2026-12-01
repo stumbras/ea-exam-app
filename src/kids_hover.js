@@ -3,7 +3,7 @@ function kFxBuzz(p){try{if(KS().sound!==false&&navigator.vibrate)navigator.vibra
 function kFxFlash(D,col,a){if(D)D.fl={c:col||"255,255,255",a:a||.6}}
 function kFxPaint(c,D,W,H,dt){if(D&&D.fl&&D.fl.a>0){c.fillStyle=`rgba(${D.fl.c},${D.fl.a})`;c.fillRect(0,0,W,H);D.fl.a=Math.max(0,D.fl.a-dt*2.2)}}
 /* ================= 🚀 Roadster Thrusters: the flying Tesla Roadster =================
-   Side-view game for the new Roadster with the "SpaceX package": small cold-gas (compressed air) thrusters, the idea
+   Side-view game for the new Roadster with the "Rocket package": small cold-gas (compressed air) thrusters, the idea
    Elon Musk described for the Roadster, used here to jump canyons and fly. Cold gas means white puffs, not fire.
    Hold ⬆️ LIFT to fire the bottom thrusters, tap 🚀 BOOST for the rear thruster. The air tank refills while you drive
    on the road (a compressor). Fly over canyons, through rings, around drones. Real physics: gravity, thrust, drag. */
@@ -74,7 +74,7 @@ function kHvRoadster(c,D){const t=D.wheel;c.save();
   c.fillStyle="rgba(255,255,255,.28)";c.beginPath();c.moveTo(-6,-29);c.quadraticCurveTo(2,-34,10,-32);c.lineTo(4,-27);c.closePath();c.fill();
   c.strokeStyle="rgba(0,0,0,.25)";c.lineWidth=1;c.beginPath();c.moveTo(4,-24);c.lineTo(6,-4);c.stroke();
   c.fillStyle="#f8fafc";c.fillRect(44,-14,8,2.5);c.fillStyle="#ff2a3a";c.fillRect(-51,-15,5,3);
-  // thruster nozzles (SpaceX package)
+  // thruster nozzles (Rocket package)
   c.fillStyle="#334155";c.fillRect(-29,-3,9,4);c.fillRect(19,-3,9,4);c.fillRect(-53,-10,4,6);
   // wheels with turning rims
   for(const wx of[-30,30]){c.fillStyle="#0b0c10";c.beginPath();c.arc(wx,0,10,0,7);c.fill();c.fillStyle="#9ca3af";c.beginPath();c.arc(wx,0,6,0,7);c.fill();c.strokeStyle="#4b5563";c.lineWidth=1.5;for(let i=0;i<5;i++){const a=t+i*1.2566;c.beginPath();c.moveTo(wx,0);c.lineTo(wx+Math.cos(a)*6,Math.sin(a)*6);c.stroke()}}
@@ -121,7 +121,7 @@ function kHvLoop(ts){const D=kHv,cv=document.getElementById("khov");if(!D||KV.sc
   kHvDraw(c,D,cv.width,cv.height);kFxPaint(c,D,cv.width,cv.height,dt);if(D.lift&&D.air>0&&Math.random()<.08)kFxBuzz(12);if(!D.over||D.lives>0)requestAnimationFrame(kHvLoop);else{kHvDraw(c,D,cv.width,cv.height)}}
 function kHvView(v){const s=kHvState(),k=KS(),D=kHv;
   if(!D||D.over){v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("🚀 Roadster Thrusters","pschool")}
-    <div class="kcard kcityhero" style="background:linear-gradient(135deg,#1e1b4b,#7c3aed 55%,#f97316)"><div class="kcityt">🚀 ROADSTER THRUSTERS</div><div class="ksmall" style="color:#fff">The new Tesla Roadster with the SpaceX package: little cold-air thrusters that make it jump and fly! Fly over canyons, through gold rings, and dodge the drones.</div></div>
+    <div class="kcard kcityhero" style="background:linear-gradient(135deg,#1e1b4b,#7c3aed 55%,#f97316)"><div class="kcityt">🚀 ROADSTER THRUSTERS</div><div class="ksmall" style="color:#fff">The new Tesla Roadster with the Rocket package: little cold-air thrusters that make it jump and fly! Fly over canyons, through gold rings, and dodge the drones.</div></div>
     ${D&&D.over?`<div class="kcard kend"><div class="kbig2">${D.newBest?"🏆":"💨"}</div><h2>${D.newBest?"New record!":esc(D.why||"Run over")}</h2><p>📏 ${Math.round(D.dist/10)} m · ⭕ ${D.rings} rings · score ${D.score} · +${D.pts} pilot points</p></div>`:""}
     <div class="kcard"><div class="ksmall">🏆 Best score: <b>${s.best}</b> · runs: ${s.runs}</div><div class="ksmall">⬆️ <b>LIFT</b> fires the bottom thrusters · 🚀 <b>BOOST</b> fires the back thruster · 💨 the air tank refills when you drive on the road · ⭕ rings give air back</div></div>
     <div class="kpad">${(k.tix||0)>0?`<button class="kbtn big green" data-khv="go">🚀 Drive! (1 🎟️ · you have ${k.tix||0})</button>`:`<div class="ksmall">Out of tickets: earn more by learning.</div>`}</div>
@@ -139,7 +139,7 @@ function kHvTiltOn(){const D=kHv;if(!D)return;const on=()=>{D.tilt=true;D.t0=nul
   try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){DeviceOrientationEvent.requestPermission().then(r=>{if(r==="granted")on();else kT("Tilt was not allowed.")}).catch(()=>kT("Tilt needs permission."))}else on()}catch(_){on()}}
 window.addEventListener("deviceorientation",e=>{const D=kHv;if(!D||!D.tilt||e.beta==null)return;const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0;const b=ang===90?-e.gamma:(ang===-90||ang===270)?e.gamma:e.beta,g=ang===90?e.beta:(ang===-90||ang===270)?-e.beta:e.gamma;
   if(D.t0==null)D.t0=b;D.tb=(D.tb==null?b:D.tb*.7+b*.3);D.tLift=Math.max(0,Math.min(1,(D.t0-D.tb-4)/18));D.tBoost=g>14});
-function kHvClick(d){const k=KS();if(kHv&&kHv.pre&&/^q\d$/.test(d.khv)){const D=kHv,i=+d.khv.slice(1),Q=D.Q,ok=i===Q.a;try{kAnswer(Q.s||"sci",ok,Q)}catch(_){}if(ok){D.airMax=125;D.air=125;D.lives=4;kT("🧠 Correct! Bigger air tank and a 4th ❤️!")}else kT(`Answer: ${Q.o[Q.a]}. No bonus this time.`);D.pre=0;render();return}if(kHv&&kHv.pre&&d.khv==="qskip"){kHv.pre=0;render();return}if(d.khv==="flip")return kHvFlip();if(d.khv==="tilt"){if(kHv&&kHv.tilt){kHv.tilt=false;const b=document.getElementById("khvtilt");if(b)b.textContent="📱 Tilt off";return}return kHvTiltOn()}if(d.khv==="go"){if((k.tix||0)<1){kT("You need a 🎟️ ticket. Learn to earn one!");render();return}k.tix--;kHvNew();kBeep("click");kLine("Roadster with SpaceX package. Thrusters armed. Go!",2);render()}}
+function kHvClick(d){const k=KS();if(kHv&&kHv.pre&&/^q\d$/.test(d.khv)){const D=kHv,i=+d.khv.slice(1),Q=D.Q,ok=i===Q.a;try{kAnswer(Q.s||"sci",ok,Q)}catch(_){}if(ok){D.airMax=125;D.air=125;D.lives=4;kT("🧠 Correct! Bigger air tank and a 4th ❤️!")}else kT(`Answer: ${Q.o[Q.a]}. No bonus this time.`);D.pre=0;render();return}if(kHv&&kHv.pre&&d.khv==="qskip"){kHv.pre=0;render();return}if(d.khv==="flip")return kHvFlip();if(d.khv==="tilt"){if(kHv&&kHv.tilt){kHv.tilt=false;const b=document.getElementById("khvtilt");if(b)b.textContent="📱 Tilt off";return}return kHvTiltOn()}if(d.khv==="go"){if((k.tix||0)<1){kT("You need a 🎟️ ticket. Learn to earn one!");render();return}k.tix--;kHvNew();kBeep("click");kLine("Roadster with rocket package. Thrusters armed. Go!",2);render()}}
 const kHvH={};document.addEventListener("pointerdown",e=>{try{if(view!=="kids"||KV.scr!=="hover"||!kHv)return;const b=e.target.closest&&e.target.closest(".hvhold");if(!b)return;e.preventDefault();const m={khv_l:"lift",khv_b:"boost"}[b.id];if(!m)return;kHv[m]=true;kHvH[e.pointerId]=m}catch(_){}});
 ["pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,e=>{if(!kHv)return;const m=kHvH[e.pointerId];if(m){kHv[m]=false;delete kHvH[e.pointerId]}},true));
 document.addEventListener("keydown",e=>{if(typeof view==="undefined"||view!=="kids"||KV.scr!=="hover"||!kHv)return;if(e.key===" "||e.key==="ArrowUp"){e.preventDefault();kHv.lift=true}if(e.key==="ArrowRight")kHv.boost=true;if(e.key==="f"||e.key==="F")kHvFlip()});

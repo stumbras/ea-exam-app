@@ -1,4 +1,4 @@
-/* ================= Tesla Drive 3: real car feel =================
+/* ================= EV Drive 3: real car feel =================
    Physics: the car has sideways momentum (spring + damping), so it leans into lane changes and slides wider on wet
    and snowy roads; regen braking is weaker on low grip. Traffic thinks: cars signal with a blinker for a second, then
    change lanes only when there is room; a car you come up behind shows brake lights. Looking ahead is rewarded
