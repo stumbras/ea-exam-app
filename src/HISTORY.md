@@ -2697,3 +2697,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-01 Series 65: last 38 short explanations rewritten in full (s65_more, s65_quiz, s65_vehicles2); 0 short left in part 5. Next: drive (part 12, 113 short), Tech+ (part 21, 103), EA parts 1-3.
 - 2026-12-01 Drive (part 12): all 113 short explanations rewritten (state rules restated + why; no new state numbers added). 0 short left.
 - 2026-12-01 CompTIA Tech+ (part 21): 103 short explanations rewritten in full (comptia_tech_a/b/c). 0 short left. Kids banks checked: facts are kid-length on purpose.
+- 2026-12-01 CompTIA A+ Core 1/2, Network+, Security+: last 37 short explanations rewritten. All CompTIA apps now 0 short explanations.
