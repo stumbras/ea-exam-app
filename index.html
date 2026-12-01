@@ -13075,7 +13075,7 @@ function tAcademy(fs,H){const k=KS(),A=H+"/academy";fs[A]={t:"d"};const lv=Objec
   fs[A+"/garage.txt"]={t:"f",d:KCARS.map(C=>`${C[2]} ${C[1].padEnd(16)} ${C[7](k)?"UNLOCKED":"locked: "+C[8]}`).join("\n")+`\nBest drive: ${(k.drive&&k.drive.best)||0} miles`};
   fs[A+"/trophies.txt"]={t:"f",d:Object.values(k.troph||{}).map(t=>`${t.e} ${t.t}`).join("\n")||"No trophies yet."}}
 function tInit(){const k=KS(),H="/home/"+tUser();if(!k.term.os)k.term.os="linux";if(!k.term.fs||!k.term.fs[H])k.term.fs={};tBase(k.term.fs,H);tAcademy(k.term.fs,H);if(k.term.os==="tesla")tTeslaFs(k.term.fs,H);if(k.term.os==="termux")tTermuxFs(k.term.fs,H);if(!k.term.cwd||!k.term.fs[k.term.cwd])k.term.cwd=H;
-  const o=tOS();KV={scr:"term",T:{lines:[{h:`<span class="tok">${o==="win"?"Windows PowerShell (Becoming Genius edition)":o==="mac"?"Mac Terminal · zsh":o==="tesla"?"🚗 TESLA CAR COMPUTER · Linux · connected":"Space Station Linux 1.0"}</span>`},{h:`Type <b>${o==="win"?"Get-Help":"help"}</b> to see commands. Your mission is below.`}],hist:[],hi:0,hinted:false,done:false}}}
+  const o=tOS();KV={scr:"term",T:{lines:[{h:`<span class="tok">${o==="win"?"Windows PowerShell (Becoming Genius edition)":o==="mac"?"Mac Terminal · zsh":o==="tesla"?"🚗 ELECTRIC CAR COMPUTER · Linux · connected":"Space Station Linux 1.0"}</span>`},{h:`Type <b>${o==="win"?"Get-Help":"help"}</b> to see commands. Your mission is below.`}],hist:[],hi:0,hinted:false,done:false}}}
 function tPar(p){const i=p.lastIndexOf("/");return i<=0?"/":p.slice(0,i)}
 function tRes(arg){const k=KS(),H="/home/"+tUser();let p=arg||"";if(p==="~"||p.startsWith("~/"))p=H+p.slice(1);else if(!p.startsWith("/"))p=(k.term.cwd==="/"?"":k.term.cwd)+"/"+p;const out=[];for(const s of p.split("/")){if(!s||s===".")continue;if(s==="..")out.pop();else out.push(s)}return "/"+out.join("/")}
 function tKids(dir){const fs=KS().term.fs;return Object.keys(fs).filter(p=>p!=="/"&&tPar(p)===dir).map(p=>p.split("/").pop()).sort()}
@@ -14141,7 +14141,7 @@ const KTTES=[
  ["ELITE 2: Save the evidence","Save every person detection into a new file named report.txt.","Use grep and > together.","> can save ANY command's answer into a file.","grep person autopilot/detect.log > report.txt",c=>/person/.test(c.read(c.home+"/tesla/report.txt"))],
  ["ELITE BOSS: Your own script","Write a script named hello.sh that prints hi, then run it.","Write it with echo and >, then run it with bash hello.sh","echo echo hi > hello.sh writes a script. bash runs a script even without +x. You're a real scripter now!","echo echo hi > hello.sh   then   bash hello.sh",c=>(c.cmd==="bash"||c.cmd==="sh")&&/echo/.test(c.read(c.home+"/tesla/hello.sh"))]];
 function tTeslaFs(fs,H){const T=H+"/tesla";for(const d of[T,T+"/autopilot",T+"/logs",T+"/lights",T+"/garage",T+"/garage/glovebox"])if(!fs[d])fs[d]={t:"d"};
-  const f={[T+"/dashboard.txt"]:"TESLA · your car\nBattery: 81%\nRange: 254 miles\nGear: P (parked)\nSoftware: 2026.44\nFun fact: real Teslas get new software over Wi-Fi, like a phone!",
+  const f={[T+"/dashboard.txt"]:"EV · your car\nBattery: 81%\nRange: 254 miles\nGear: P (parked)\nSoftware: 2026.44\nFun fact: real Teslas get new software over Wi-Fi, like a phone!",
    [T+"/.easter_eggs"]:"🥚 SECRET MENU\n- Rainbow Road\n- Emissions Testing Mode\n- Santa Mode\n- Boombox horns\nTip: settings live in .cfg files. Change them with echo!",
    [T+"/horn.cfg"]:"sound=horn",[T+"/mode.cfg"]:"drive=chill\nlights=auto",[T+"/firmware.txt"]:"Tesla firmware 2026.44\nDO NOT EDIT\nchecksum: 7f3a9c",
    [T+"/autopilot/cameras.txt"]:"front main\nfront wide\nfront narrow\nleft pillar\nright pillar\nleft repeater\nright repeater\nrear",
@@ -14180,7 +14180,7 @@ function tByteHtml(){const T=KV.T;if(!T)return "";const m=tMis()[tLv()];let h=""
 function tAuto(){const T=KV.T,m=tMis()[tLv()],inp=$("#tin");if(!m||!inp||T.typing)return;const steps=m[4].split(/\s+then\s+/).map(x=>x.trim()).filter(Boolean),s=steps[Math.min(T.autoStep||0,steps.length-1)].replace(/\s*\(.*\)\s*$/,"").split(/,\s*| or /)[0];T.autoStep=(T.autoStep||0)+1;
   if(!T.hinted){T.hinted=true;T.hmis=tLv();KS().hints++;const ms=$("#tmstrip");if(ms)ms.innerHTML=tMisHtml()}inp.value="";T.typing=1;let i=0;
   const tick=()=>{if(!inp.isConnected){T.typing=0;return}inp.value=s.slice(0,++i);kBeep("key");if(i<s.length)setTimeout(tick,60);else{T.typing=0;const g=$("#tgo");if(g)g.classList.add("pulse");T.nudge="Now press <b>⏎ Run</b>!";const by=$("#tbyte");if(by)by.innerHTML=tByteHtml()}};tick()}
-function tMatrix(cv,dur){const c=cv.getContext("2d"),W=cv.width=innerWidth,H=cv.height=innerHeight,cols=Math.ceil(W/14),y=Array.from({length:cols},()=>Math.random()*-40),t0=performance.now(),ch="01TESLA⚡#$%&<>/*";c.fillStyle="#000";c.fillRect(0,0,W,H);
+function tMatrix(cv,dur){const c=cv.getContext("2d"),W=cv.width=innerWidth,H=cv.height=innerHeight,cols=Math.ceil(W/14),y=Array.from({length:cols},()=>Math.random()*-40),t0=performance.now(),ch="01EVCAR⚡#$%&<>/*";c.fillStyle="#000";c.fillRect(0,0,W,H);
   const f=()=>{if(!cv.isConnected||performance.now()-t0>dur)return;c.fillStyle="rgba(0,0,0,.12)";c.fillRect(0,0,W,H);c.fillStyle="#22ff66";c.font="14px monospace";for(let i=0;i<cols;i++){c.fillText(ch[Math.floor(Math.random()*ch.length)],i*14,y[i]*14);y[i]=y[i]*14>H&&Math.random()>.95?0:y[i]+1}requestAnimationFrame(f)};f()}
 function kHackSnd(){if(!kAudio()||KS().sound===false)return;const t=kAC.currentTime;[523,659,784,1047,1319,1568].forEach((f,i)=>kTone(f,t+i*.07,.12,"square",.05));kTone(2093,t+.45,.4,"triangle",.06)}
 function tGranted(HR,target){const d=document.createElement("div");d.className="thack";d.innerHTML=`<canvas></canvas><div class="thackin"><div class="thg">ACCESS GRANTED</div><div class="tht">🔓 ${esc(target)}</div>${HR?`<div class="thr"><span>${HR[1]}</span><div>Unlocked: <b>${esc(HR[2])}</b><small>${esc(HR[3]||"")}</small></div></div>`:""}<div class="ksmall">tap to continue</div></div>`;document.body.appendChild(d);tMatrix(d.querySelector("canvas"),3200);kHackSnd();kVib([30,40,30]);d.onclick=()=>d.remove();setTimeout(()=>d.remove(),3400)}
@@ -15919,7 +15919,7 @@ function kTworldView(v){const k=KS(),seen=k.tw||{};if(KV.co==="mz")return kMzVie
      <div class="kcard"><div class="kh">🎟️ Earn tickets</div><div class="ksmall" style="margin-bottom:8px">Read the facts, then win a Future Tech quiz round. Tickets come from learning!</div><button class="kbtn green" data-kcat="tesla" style="width:100%">⚡ Future Tech quiz</button></div>
      <button class="kbtn ghost" data-k="tworld" style="width:100%">⬅ All companies</button></div>`;return}
   const n=KTW.filter(c=>seen[c.id]).length;
-  v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("⚡ Future Tech World","home")}<div class="kcard" style="background:linear-gradient(135deg,#111827,#cc0000 70%,#ff6b6b);color:#fff"><div class="kcityt">⚡ TESLA WORLD</div><div class="ksmall" style="color:#fff">Elon Musk's companies: cars, robots, rockets, tunnels and brain chips. They're separate companies with the same leader, and xAI is now part of SpaceX.</div><div class="ksmall" style="color:#fff;margin-top:6px">🔎 Explored ${n} of ${KTW.length}</div></div>
+  v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("⚡ Future Tech World","home")}<div class="kcard" style="background:linear-gradient(135deg,#111827,#cc0000 70%,#ff6b6b);color:#fff"><div class="kcityt">⚡ FUTURE TECH WORLD</div><div class="ksmall" style="color:#fff">The future of cars, robots, rockets, tunnels and brain chips: learn how real companies build them, then play.</div><div class="ksmall" style="color:#fff;margin-top:6px">🔎 Explored ${n} of ${KTW.length}</div></div>
    <div class="kh" style="margin:12px 4px 8px">🎮 EV games</div><div class="ktwgames">
     <button class="ktwg" data-k="drive" style="--g:linear-gradient(135deg,#cc0000,#7f1d1d)"><span>🚗</span><b>EV Drive & Derby</b><em>${(k.tix||0)>0?`🎟️ ${k.tix}: tap to drive!`:"Costs 🎟️: earn them in quizzes"}${k.drive&&k.drive.best?` · best ${k.drive.best} mi`:""}</em></button>
     <button class="ktwg" data-ktw="mz" style="--g:linear-gradient(135deg,#0b1d3a,#1d4ed8 60%,#f6a04d)"><span>🦾</span><b>Tower Catch</b><em>${(k.mz||{}).best?`🏆 level ${k.mz.best}`:"Catch the booster!"}</em></button>
@@ -15927,7 +15927,7 @@ function kTworldView(v){const k=KS(),seen=k.tw||{};if(KV.co==="mz")return kMzVie
     <button class="ktwg" data-ktw="hack" style="--g:linear-gradient(135deg,#111827,#374151)"><span>💻</span><b>Car Hacker</b><em>Code the car's lights and horn</em></button>
    </div>
    <div class="kh" style="margin:14px 4px 0">🏢 The companies</div>
-   <div class="ktwtree"><div class="ktwroot">👤 Elon Musk</div><div class="ktwbr">${KTW.map(c=>`<button class="ktwco${seen[c.id]?" seen":""}" data-ktw="${c.id}" style="--c:${c.c}"><span class="ktwic">${c.ic}</span><b>${esc(c.n)}</b><span class="ksmall">${esc(c.sub)}</span>${seen[c.id]?`<span class="ktwok">✓</span>`:""}</button>`).join("")}</div></div>
+   <div class="ktwtree"><div class="ktwroot">🚀 Future tech</div><div class="ktwbr">${KTW.map(c=>`<button class="ktwco${seen[c.id]?" seen":""}" data-ktw="${c.id}" style="--c:${c.c}"><span class="ktwic">${c.ic}</span><b>${esc(c.n)}</b><span class="ksmall">${esc(c.sub)}</span>${seen[c.id]?`<span class="ktwok">✓</span>`:""}</button>`).join("")}</div></div>
    <div class="kcard"><div class="kh">🚇 Where are the car tunnels?</div><div class="ksmall" style="margin-bottom:8px">Under Las Vegas! Tesla cars drive people through them. Watch the car ride the Loop.</div>${kTwMap()}<button class="kbtn" data-ktw="boring" style="width:100%;margin-top:8px">🚇 More about the tunnels</button></div>
    <div class="kcard"><div class="kh">🚀 More rockets</div><button class="kbtn" data-k="pschool" style="width:100%">🚀 Rockets and Starship in Pilot School</button></div></div>`}
 
@@ -16004,7 +16004,7 @@ function kMzClick(d){if(!MZ)kMzNew();
   KROT.push(["q:genius","🧠","Genius Quiz","kcat","genius"])})();
 
 function kTwBanner(){const k=KS(),n=KTW.filter(c=>(k.tw||{})[c.id]).length,mz=(k.mz||{}).best||0;
-  return `<button class="ktwban" data-k="tworld"><span class="ktwbi">⚡🚀🚇🤖</span><span class="ktwbt"><b>TESLA WORLD</b><span>EV Drive · Tower Catch · Car Hacker · SpaceX · Boring tunnels · robots</span><span class="ktwbs">${n<KTW.length?`🔎 ${n}/${KTW.length} explored`:"✅ all explored"}${mz?` · 🦾 level ${mz}`:" · NEW game!"}</span></span><span class="ktwbgo">▶</span></button>`}
+  return `<button class="ktwban" data-k="tworld"><span class="ktwbi">⚡🚀🚇🤖</span><span class="ktwbt"><b>FUTURE TECH WORLD</b><span>EV Drive · Tower Catch · Car Hacker · Rockets · Tunnels · Robots</span><span class="ktwbs">${n<KTW.length?`🔎 ${n}/${KTW.length} explored`:"✅ all explored"}${mz?` · 🦾 level ${mz}`:" · NEW game!"}</span></span><span class="ktwbgo">▶</span></button>`}
 
 /* ================= Calmer kids home: big hub tiles + one-button Daily Genius with performance ================= */
 const KHUBS=[
@@ -49127,7 +49127,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Kids: brand names replaced";
+const BUILD="Kids: Future Tech World labels";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");

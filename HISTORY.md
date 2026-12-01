@@ -2690,8 +2690,10 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-01 Kids app: poker removed (kids_nopoker.js + text edits) for Play Families safety. Content ratings submitted for both apps.
 - 2026-12-01 kids_native_safe.js: in Play/App Store kids app (?app=native) Message Board, live Brain Battle and online leaderboard are off (Families/COPPA). Kids target audience 6-15 + Teacher Approved saved. Adult content rating redone (no purchases).
 - 2026-12-01 Owner: everything free through Dec 31 everywhere. cloud_sync acDraw: no wall until 1798786800000 (Jan 1 2027 00:00 MT); landing pages, apps.html, home banner updated; product_pages.py _PROMO_END=Dec 31. Privacy updated (email-code sign-in, store kids app), new /delete-account page.
+- 2026-12-01 Kids: brand names replaced in UI (Tesla World->Future Tech World, Tesla Drive->EV Drive, Tesla Hacker->Car Hacker, Mechazilla->Tower Catch, Cybertruck->Steel Truck, Optimus->Robo Helper, SpaceX labels->Rockets); factual trivia kept. Kids native: no install card, name note. Play: both apps released to internal testing (Team list: info@ + linaskerbelis@gmail.com); kids listing complete (Education, video dhO6o7-MzUY); adult listing text ASO title 'Exam Prep: DMV Permit, CDL, EA' + video qdRVHuHzlwg; graphics in Drive folder 1vZtbgN-xtHbP_eVMfFBTq5rn4B_sjABG and pwa/company/store/.
 
 - 2026-12-01 : 
+- 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :

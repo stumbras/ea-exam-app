@@ -69,7 +69,7 @@ function kTworldView(v){const k=KS(),seen=k.tw||{};if(KV.co==="mz")return kMzVie
      <div class="kcard"><div class="kh">🎟️ Earn tickets</div><div class="ksmall" style="margin-bottom:8px">Read the facts, then win a Future Tech quiz round. Tickets come from learning!</div><button class="kbtn green" data-kcat="tesla" style="width:100%">⚡ Future Tech quiz</button></div>
      <button class="kbtn ghost" data-k="tworld" style="width:100%">⬅ All companies</button></div>`;return}
   const n=KTW.filter(c=>seen[c.id]).length;
-  v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("⚡ Future Tech World","home")}<div class="kcard" style="background:linear-gradient(135deg,#111827,#cc0000 70%,#ff6b6b);color:#fff"><div class="kcityt">⚡ TESLA WORLD</div><div class="ksmall" style="color:#fff">Elon Musk's companies: cars, robots, rockets, tunnels and brain chips. They're separate companies with the same leader, and xAI is now part of SpaceX.</div><div class="ksmall" style="color:#fff;margin-top:6px">🔎 Explored ${n} of ${KTW.length}</div></div>
+  v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("⚡ Future Tech World","home")}<div class="kcard" style="background:linear-gradient(135deg,#111827,#cc0000 70%,#ff6b6b);color:#fff"><div class="kcityt">⚡ FUTURE TECH WORLD</div><div class="ksmall" style="color:#fff">The future of cars, robots, rockets, tunnels and brain chips: learn how real companies build them, then play.</div><div class="ksmall" style="color:#fff;margin-top:6px">🔎 Explored ${n} of ${KTW.length}</div></div>
    <div class="kh" style="margin:12px 4px 8px">🎮 EV games</div><div class="ktwgames">
     <button class="ktwg" data-k="drive" style="--g:linear-gradient(135deg,#cc0000,#7f1d1d)"><span>🚗</span><b>EV Drive & Derby</b><em>${(k.tix||0)>0?`🎟️ ${k.tix}: tap to drive!`:"Costs 🎟️: earn them in quizzes"}${k.drive&&k.drive.best?` · best ${k.drive.best} mi`:""}</em></button>
     <button class="ktwg" data-ktw="mz" style="--g:linear-gradient(135deg,#0b1d3a,#1d4ed8 60%,#f6a04d)"><span>🦾</span><b>Tower Catch</b><em>${(k.mz||{}).best?`🏆 level ${k.mz.best}`:"Catch the booster!"}</em></button>
@@ -77,7 +77,7 @@ function kTworldView(v){const k=KS(),seen=k.tw||{};if(KV.co==="mz")return kMzVie
     <button class="ktwg" data-ktw="hack" style="--g:linear-gradient(135deg,#111827,#374151)"><span>💻</span><b>Car Hacker</b><em>Code the car's lights and horn</em></button>
    </div>
    <div class="kh" style="margin:14px 4px 0">🏢 The companies</div>
-   <div class="ktwtree"><div class="ktwroot">👤 Elon Musk</div><div class="ktwbr">${KTW.map(c=>`<button class="ktwco${seen[c.id]?" seen":""}" data-ktw="${c.id}" style="--c:${c.c}"><span class="ktwic">${c.ic}</span><b>${esc(c.n)}</b><span class="ksmall">${esc(c.sub)}</span>${seen[c.id]?`<span class="ktwok">✓</span>`:""}</button>`).join("")}</div></div>
+   <div class="ktwtree"><div class="ktwroot">🚀 Future tech</div><div class="ktwbr">${KTW.map(c=>`<button class="ktwco${seen[c.id]?" seen":""}" data-ktw="${c.id}" style="--c:${c.c}"><span class="ktwic">${c.ic}</span><b>${esc(c.n)}</b><span class="ksmall">${esc(c.sub)}</span>${seen[c.id]?`<span class="ktwok">✓</span>`:""}</button>`).join("")}</div></div>
    <div class="kcard"><div class="kh">🚇 Where are the car tunnels?</div><div class="ksmall" style="margin-bottom:8px">Under Las Vegas! Tesla cars drive people through them. Watch the car ride the Loop.</div>${kTwMap()}<button class="kbtn" data-ktw="boring" style="width:100%;margin-top:8px">🚇 More about the tunnels</button></div>
    <div class="kcard"><div class="kh">🚀 More rockets</div><button class="kbtn" data-k="pschool" style="width:100%">🚀 Rockets and Starship in Pilot School</button></div></div>`}
 
@@ -154,4 +154,4 @@ function kMzClick(d){if(!MZ)kMzNew();
   KROT.push(["q:genius","🧠","Genius Quiz","kcat","genius"])})();
 
 function kTwBanner(){const k=KS(),n=KTW.filter(c=>(k.tw||{})[c.id]).length,mz=(k.mz||{}).best||0;
-  return `<button class="ktwban" data-k="tworld"><span class="ktwbi">⚡🚀🚇🤖</span><span class="ktwbt"><b>TESLA WORLD</b><span>EV Drive · Tower Catch · Car Hacker · SpaceX · Boring tunnels · robots</span><span class="ktwbs">${n<KTW.length?`🔎 ${n}/${KTW.length} explored`:"✅ all explored"}${mz?` · 🦾 level ${mz}`:" · NEW game!"}</span></span><span class="ktwbgo">▶</span></button>`}
+  return `<button class="ktwban" data-k="tworld"><span class="ktwbi">⚡🚀🚇🤖</span><span class="ktwbt"><b>FUTURE TECH WORLD</b><span>EV Drive · Tower Catch · Car Hacker · Rockets · Tunnels · Robots</span><span class="ktwbs">${n<KTW.length?`🔎 ${n}/${KTW.length} explored`:"✅ all explored"}${mz?` · 🦾 level ${mz}`:" · NEW game!"}</span></span><span class="ktwbgo">▶</span></button>`}
