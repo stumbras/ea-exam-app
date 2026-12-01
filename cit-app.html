@@ -14892,6 +14892,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 async function refClaimNow(){try{const r=localStorage.getItem("slRef");if(!r||!cs||localStorage.getItem("slRefDone"))return;const{st}=await csReq("/ref/claim",{ref:r});if(st===200)localStorage.setItem("slRefDone","1")}catch(_){}}
 setTimeout(refClaimNow,4000);
 window.refInfoGet=async function(){if(!cs)return null;try{const{st,j}=await csReq("/ref");return st===200?j:null}catch(_){return null}};
+/* ---------- Group promo codes in links: ?code=MONTHFREE is kept until the person signs in, then redeemed once (Dec 1 2026) ---------- */
+(function(){try{const c=new URLSearchParams(location.search).get("code");if(c&&/^[A-Za-z0-9-]{4,24}$/.test(c))localStorage.setItem("slCode",c.toUpperCase())}catch(_){}})();
+async function codeRedeemNow(){try{const c=localStorage.getItem("slCode");if(!c||!cs)return;const{st,j}=await csReq("/redeem",{code:c});
+  if(st===200&&j.access){cs.acc=Object.assign(j,{at:Date.now()});csSave();localStorage.removeItem("slCode");if(typeof acDraw==="function")acDraw();codeToast("🎉 Code "+c+" applied: "+(j.days?j.days+" days":j.added+" minutes")+" of full access to every study app.")}
+  else if(st&&st!==401){localStorage.removeItem("slCode");codeToast("Code "+c+": "+((j&&j.error)||"not valid"))}}catch(_){}}
+function codeToast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;background:#0f2e47;color:#fff;padding:12px 18px;border-radius:14px;font:700 15px system-ui;max-width:92vw;box-shadow:0 6px 24px #0005";document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}
+setTimeout(codeRedeemNow,3000);setInterval(codeRedeemNow,15000);
 
 /* ================= Total study time, every app (owner Nov 30 2026: "add total study time too in apps") =================
    Counts only real study: the page is visible AND the person tapped, typed or scrolled in the last 60 seconds. Stored on the
@@ -15732,7 +15739,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 2026-12-01y";
+const BUILD="Version 2026-12-01z";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");

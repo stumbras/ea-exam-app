@@ -149,3 +149,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 async function refClaimNow(){try{const r=localStorage.getItem("slRef");if(!r||!cs||localStorage.getItem("slRefDone"))return;const{st}=await csReq("/ref/claim",{ref:r});if(st===200)localStorage.setItem("slRefDone","1")}catch(_){}}
 setTimeout(refClaimNow,4000);
 window.refInfoGet=async function(){if(!cs)return null;try{const{st,j}=await csReq("/ref");return st===200?j:null}catch(_){return null}};
+/* ---------- Group promo codes in links: ?code=MONTHFREE is kept until the person signs in, then redeemed once (Dec 1 2026) ---------- */
+(function(){try{const c=new URLSearchParams(location.search).get("code");if(c&&/^[A-Za-z0-9-]{4,24}$/.test(c))localStorage.setItem("slCode",c.toUpperCase())}catch(_){}})();
+async function codeRedeemNow(){try{const c=localStorage.getItem("slCode");if(!c||!cs)return;const{st,j}=await csReq("/redeem",{code:c});
+  if(st===200&&j.access){cs.acc=Object.assign(j,{at:Date.now()});csSave();localStorage.removeItem("slCode");if(typeof acDraw==="function")acDraw();codeToast("🎉 Code "+c+" applied: "+(j.days?j.days+" days":j.added+" minutes")+" of full access to every study app.")}
+  else if(st&&st!==401){localStorage.removeItem("slCode");codeToast("Code "+c+": "+((j&&j.error)||"not valid"))}}catch(_){}}
+function codeToast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;background:#0f2e47;color:#fff;padding:12px 18px;border-radius:14px;font:700 15px system-ui;max-width:92vw;box-shadow:0 6px 24px #0005";document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}
+setTimeout(codeRedeemNow,3000);setInterval(codeRedeemNow,15000);
