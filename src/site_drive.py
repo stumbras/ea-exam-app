@@ -152,10 +152,10 @@ for s in STATES:
               (f"Is this the same as the {s} learner's permit test?", f"Yes. The written knowledge test for {'an' if s[0] in 'AEIOU' else 'a'} {s} learner's permit (also called an instruction permit) covers the rules in the {s} handbook plus the road signs and rules used in every state. That is what this practice test covers."),
               (f"How should I study for the {s} permit test?", f"Use the {src} as your study guide. " + STUDY)]
         lp = "Learner's Permit" if s in ("Maryland", "Massachusetts") else "Permit"
-        page(slug(s), f"Free {s} DMV Permit Practice Test 2026 ({len(ST)} Questions)",
-             f"Free {s} permit practice test 2026: {len(ST)} questions on {s} laws from the official handbook, plus road signs. Answers explained, no sign-in.",
+        page(slug(s), f"Free {s} DMV Permit Practice Test 2026 ({len(ST)+len(CAR)+len(_SG)} Questions)",
+             f"Free {s} permit practice test 2026: {len(ST)+len(CAR)+len(_SG)} questions, {len(ST)} on {s} laws from the official handbook plus road signs and rules. Answers explained, no sign-in.",
              f"Free {s} {lp.lower()} practice test",
-             f"<p>Free practice for the {E(s)} written knowledge test (the learner's permit test): {len(ST)} questions on rules that {E(s)} sets itself, plus the road signs, signals and rules of the road used in every state. No sign-in.</p><p class=\"prog\">{E(s)} questions are based on the {E(src)}. Laws change, so check the current handbook before test day.</p>",
+             f"<p>Free practice for the {E(s)} written knowledge test (the learner's permit test): {len(ST)+len(CAR)+len(_SG)} questions in all: {len(ST)} on rules that {E(s)} sets itself, plus {len(CAR)+len(_SG)} on the road signs, signals and rules of the road used in every state. No sign-in.</p><p class=\"prog\">{E(s)} questions are based on the {E(src)}. Laws change, so check the current handbook before test day.</p>",
              ST + CAR, 25, ST, ns=len(ST), faqs=fq, extra=f'<p>Riding a motorcycle in {E(s)}? Try the <a href="motorcycle-permit-practice-test">motorcycle permit practice test</a>.</p>', st=s)
         urls.append(slug(s)); print("state bank:", s, len(ST)); continue
     rot = sorted(CAR, key=lambda d: h(s + d["q"]))[:25]

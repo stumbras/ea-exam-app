@@ -3413,7 +3413,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): SEO: permit page titles now say "DMV Permit Practice Test" (people search "dmv practice test <state>"); all under 70 characters.
 - Dec 2 (cloud): CompTIA Tech+ quality: 38 questions where the right answer was clearly the longest choice now have a wrong choice of similar length (comptia_tech_b.js 33→19 longest, comptia_tech_c.js 32→18). Backups tmp/comptia_tech_*.before-len.js.
 - Dec 2 (cloud): SEO: schema.org data added to /apps (CollectionPage + FAQPage) and /giveaway (WebPage).
+- Dec 2 (cloud): Driving permit tests: 122 new questions on rules used in every state (free/car.txt 81→203, distractors written to similar length). Every state page now draws from about 250 questions (its own handbook questions + 203 rules + 29 sign pictures), and titles show the real total, e.g. California 260.
 
+- 2026-12-02 Permit Dec 2e: 122 new all-state driving questions; titles show full totals (about 250 per state)
 - 2026-12-02 SEO Dec 2d: Schema on /apps and /giveaway
 - 2026-12-02 Quality Dec 2c: CompTIA Tech+: 38 answer-length giveaways removed
 - 2026-12-02 SEO Dec 2b: Permit pages: DMV keyword in titles
