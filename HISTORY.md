@@ -3435,7 +3435,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): HOME PAGE (owner: 'where are visual improvements'): course cards now show exam photos instead of emoji (tmp/home_photos.py patches the LIVE pwa/company/index.html in place; tmp/hub.py is STALE, do not regenerate with it), counts refreshed (driver 1,800+, CDL 380+, total 9,400+), 'Free tax tools' card added in the tax section.
 - Dec 2 (cloud): NEW secure client upload (owner request; 'as easy as possible, only what is legally needed'): tmp/upload/Code.gs = Google Apps Script web app for the firm's Workspace (creates 'LASTNAME, First - 2026' + 4 subfolders, saves the typed-name signed agreement as PDF, emails the client a copy, saves PDFs/photos to '1 - Uploads from client', notifies the office; HMAC session token, 25 files x 15 MB, honeypot). Page pwa/company/upload.html built by tmp/upload/build_upload.py (3 steps; shows 'Opening soon' until ENDPOINT is set). Tested end to end against a mock endpoint. WAITING ON LINAS: deploy the script (Execute as Me, access Anyone) and send the /exec URL; then set ENDPOINT, rebuild, ship, and add Wix redirect /upload.
 - Dec 2 (cloud): state permit banks grown from the official handbooks: Minnesota 26 to 54, Indiana 23 to 47, Nevada 25 to 47 law questions (every row written from a sentence in the state's manual text in /home/claude/dmv/dl; backups tmp/<state>.before-expand.txt).
+- Dec 2 (cloud): Utah 25 to 50 and Oklahoma 23 to 44 state-law questions, each from a sentence in the official manual text (backups tmp/<state>.before-expand.txt).
 
+- 2026-12-02 Permit Dec 2aa: UT and OK state law banks doubled from official manuals
 - 2026-12-02 Permit Dec 2z: MN, IN, NV state law banks roughly doubled from official manuals
 - 2026-12-02 Upload Dec 2y: Secure upload page (closed until endpoint is set) and Apps Script source
 - 2026-12-02 Home Dec 2x: Home page course cards with photos, fresh counts, tax tools card
