@@ -3439,3 +3439,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): Kentucky 24 to 45 and Louisiana 24 to 46 state-law questions, each from a sentence in the official manual text (backups tmp/<state>.before-expand.txt).
 - Dec 2 (cloud): South Carolina 20 to 37 and Connecticut 21 to 41 state-law questions, each from a sentence in the official manual text (backups tmp/<state>.before-expand.txt).
 - Dec 2 (cloud): Kansas 24 to 44 and Nebraska 24 to 45 state-law questions, each from a sentence in the official manual text (backups tmp/<state>.before-expand.txt).
+- Dec 2 (cloud): New Mexico 24 to 39 and Idaho 25 to 40 state-law questions from the official manual text. End of the 8-hour push: 27 states expanded today, driving app about 2,020 questions. Still thin (20 to 30 law questions): AL, AK, AZ, AR, DE, GA, HI, IA, ME, MD, MA, MS, MO, MT, NH, ND, OH, RI, SD, TN, VT, WV, WY.
