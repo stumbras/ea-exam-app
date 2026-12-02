@@ -3432,7 +3432,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): Permit tests: Virginia +20 (25→45) and North Carolina +24 (25→49) from the saved handbook texts.
 - Dec 2 (cloud): Permit tests: Pennsylvania +18 (26→44) and New Jersey +20 (28→48) from saved handbook texts.
 - Dec 2 (cloud): Permit tests: Oregon +18 (23→41) and Wisconsin +11 (21→32) from saved handbook texts (dmv/dl/or.txt, wi.txt).
+- Dec 2 (cloud): HOME PAGE (owner: 'where are visual improvements'): course cards now show exam photos instead of emoji (tmp/home_photos.py patches the LIVE pwa/company/index.html in place; tmp/hub.py is STALE, do not regenerate with it), counts refreshed (driver 1,800+, CDL 380+, total 9,400+), 'Free tax tools' card added in the tax section.
 
+- 2026-12-02 Home Dec 2x: Home page course cards with photos, fresh counts, tax tools card
 - 2026-12-02 Permit Dec 2w: Oregon +18, Wisconsin +11 handbook questions
 - 2026-12-02 Permit Dec 2v: Pennsylvania +18, New Jersey +20 handbook questions
 - 2026-12-02 Permit Dec 2u: Virginia +20, North Carolina +24 handbook questions
