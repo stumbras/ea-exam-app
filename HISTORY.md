@@ -3440,7 +3440,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): South Carolina 20 to 37 and Connecticut 21 to 41 state-law questions, each from a sentence in the official manual text (backups tmp/<state>.before-expand.txt).
 - Dec 2 (cloud): Kansas 24 to 44 and Nebraska 24 to 45 state-law questions, each from a sentence in the official manual text (backups tmp/<state>.before-expand.txt).
 - Dec 2 (cloud): New Mexico 24 to 39 and Idaho 25 to 40 state-law questions from the official manual text. End of the 8-hour push: 27 states expanded today, driving app about 2,020 questions. Still thin (20 to 30 law questions): AL, AK, AZ, AR, DE, GA, HI, IA, ME, MD, MA, MS, MO, MT, NH, ND, OH, RI, SD, TN, VT, WV, WY.
+- Dec 2 (cloud): home page driver card count 1,800+ to 2,000+ (bank is 2,022).
 
+- 2026-12-02 Home Dec 2af: Driver card count 2,000+
 - 2026-12-02 Permit Dec 2ae: NM and ID state law banks grown from official manuals
 - 2026-12-02 Permit Dec 2ad: KS and NE state law banks roughly doubled from official manuals
 - 2026-12-02 Permit Dec 2ac: SC and CT state law banks roughly doubled from official manuals
