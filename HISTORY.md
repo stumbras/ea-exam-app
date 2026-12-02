@@ -3415,7 +3415,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): SEO: schema.org data added to /apps (CollectionPage + FAQPage) and /giveaway (WebPage).
 - Dec 2 (cloud): Driving permit tests: 122 new questions on rules used in every state (free/car.txt 81→203, distractors written to similar length). Every state page now draws from about 250 questions (its own handbook questions + 203 rules + 29 sign pictures), and titles show the real total, e.g. California 260.
 - Dec 2 (cloud): Colorado permit test: 28 new questions from the Colorado Driver Handbook DR 2337 (12/05/24) (signals, passing, bicyclists, child seats, DUI/DWAI, THC, speeds, work zones). Colorado state bank 28→56.
+- Dec 2 (cloud): Permit tests: Texas +22 questions (DL-7: move over, zero tolerance, insurance fines, exams, renewals, equipment) and New York +12 (dmv.ny.gov point system, PIRP, probation, revocations). Texas 25→47, New York 23→35. Florida handbook PDF unreachable from here; still to do.
 
+- 2026-12-02 Permit Dec 2g: Texas +22, New York +12 handbook questions
 - 2026-12-02 Permit Dec 2f: Colorado: 28 new handbook questions
 - 2026-12-02 Permit Dec 2e: 122 new all-state driving questions; titles show full totals (about 250 per state)
 - 2026-12-02 SEO Dec 2d: Schema on /apps and /giveaway
