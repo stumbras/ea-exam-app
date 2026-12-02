@@ -95,6 +95,7 @@ def cta(ex):
             f'It works on any phone, even offline. Try it free for 1 hour; $49 unlocks every exam app for 12 months.'+
             (' This course is in beta: new questions, labs and simulators are added every week.' if ex.get("beta") else '')+f'</p><p><a class="btn btn-main" href="{ex.get("url") or "https://study.solvinglifewith.com/"+ex["app"]+"/"}">Start practicing free</a></p></div>')
 urls = []
+_HERO='<img src="img/exam/%s.webp" alt="" width="640" height="300" style="display:block;width:100%%;height:auto;aspect-ratio:32/15;object-fit:cover;border-radius:18px;margin:6px 0 16px;box-shadow:0 8px 22px rgba(16,42,73,.14)">'
 for ex in EX:
     qs = pick(ex); url = SITE + ex["slug"]; urls.append(url)
     ld = json.dumps({"@context":"https://schema.org","@type":"Quiz","name":ex["title"],"about":{"@type":"Thing","name":ex["name"]},"educationalLevel":"professional certification",
@@ -102,7 +103,7 @@ for ex in EX:
         "hasPart":[{"@type":"Question","eduQuestionType":"Multiple choice","text":q["s"],"acceptedAnswer":{"@type":"Answer","text":q["c"],"answerExplanation":{"@type":"Comment","text":q["e"]}},
                     "suggestedAnswer":[{"@type":"Answer","text":w} for w in q["w"]]} for _, q in qs]})
     o = HEAD.format(title=E(ex["title"]), desc=E(ex["desc"]), url=url, ld=ld.replace("</", "<\\/"))
-    o += f'<h1>{E(ex["title"])}</h1>\n<p>{E(ex["facts"])}</p>\n<p>Below are {len(qs)} free practice questions. Pick your answer, then tap <b>Show answer</b>.</p>\n'
+    o += f'<h1>{E(ex["title"])}</h1>\n'+_HERO % {"65":"s65"}.get(ex["app"],ex["app"])+f'\n<p>{E(ex["facts"])}</p>\n<p>Below are {len(qs)} free practice questions. Pick your answer, then tap <b>Show answer</b>.</p>\n'
     if ex["app"] == "ea": o += '<p><a href="enrolled-agent-exam-guide"><b>Full guide: EA exam cost, dates, testing locations and how to sign up →</b></a></p>\n'
     last = None
     for i, (g, q) in enumerate(qs, 1):
@@ -165,7 +166,7 @@ o += HUB_CSS + f"""<script type="application/ld+json">{json.dumps({"@context":"h
 <h2 class="sec">How it works</h2><ol class="hw"><li><div><b>Pick a test</b>Citizenship, driver's license or motorcycle.</div></li><li><div><b>Answer and see why</b>Each answer comes with a short explanation.</div></li><li><div><b>Repeat what you missed</b>Keep going until you pass every time.</div></li></ol>
 <h2 class="sec">Questions people ask</h2><div class="fq">{"".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q,a in FAQ)}</div>
 <h2 class="sec">Next step: a U.S. career license</h2><p>Professional licenses and IT certifications you can earn by passing an exam. Each page has free questions with answers and explanations.</p><div class="ex">""" + \
-     "".join(f'<a href="{x["slug"]}"><b>{E(x["name"])} →</b><span>{E(x["desc"])}</span></a>' for x in EX) + '</div>\n' + \
+     "".join(f'<a href="{x["slug"]}"><img src="img/exam/{ {"65":"s65"}.get(x["app"],x["app"]) }.webp" alt="" loading="lazy" width="640" height="300" style="display:block;width:100%;height:auto;aspect-ratio:32/15;object-fit:cover;border-radius:12px;margin-bottom:10px"><b>{E(x["name"])} →</b><span>{E(x["desc"])}</span></a>' for x in EX) + '</div>\n' + \
      '<div class="tx"><h2>Need a tax return?</h2><p>We prepare U.S. tax returns from simple to complicated: individual and family, self-employed, nonresident (1040-NR), and joint returns with a non-citizen spouse. Single $60, married filing jointly $80, with kids $100, one state included. We beat any posted price by $20.</p><p><a href="https://www.solvinglifellc.com/pricing?utm_source=free_test_page&utm_medium=site&utm_campaign=practice">See tax prices at solvinglifellc.com →</a></p></div>\n' + \
      '<div class="cta"><h2>Study them all in one app</h2><p>Adaptive drills, mock exams, audio and free podcasts. Free for 1 hour, then $49 for every exam app for 12 months.</p><p><a class="btn btn-main" href="https://www.solvinglifellc.com/product-page/all-4-exam-study-apps-12-months-buy-one-get-all?utm_source=free_test_page&utm_medium=site&utm_campaign=practice">Get all apps: $49</a> <a class="btn btn-main" href="apps">See the study apps</a></p></div>\n' + FOOT
 open(f"{OUT}/free-practice-questions.html", "w").write(o)

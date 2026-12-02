@@ -26,7 +26,8 @@ function slAppUI(){try{const a=SLAPPS[SLAPP()];if(!a)return;document.title=a.nam
   const m=document.querySelector('link[rel="manifest"]');if(m)m.setAttribute("href",a.man);
   const at=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(at)at.setAttribute("content",a.short);
   const ic=document.querySelector('link[rel="apple-touch-icon"]');if(ic)ic.setAttribute("href",a.icon);
-  const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",a.color)}catch(_){}}
+  const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",a.color);
+  const tp=document.querySelector("header.top");if(tp){tp.style.backgroundColor="#0d203a";tp.style.backgroundImage="linear-gradient(105deg,rgba(13,32,58,.95) 0%,rgba(13,32,58,.84) 55%,rgba(13,32,58,.38) 100%),url(https://solvinglifewith.com/img/exam/"+SLAPP()+".webp)";tp.style.backgroundSize="cover";tp.style.backgroundPosition="center"}}catch(_){}}
 (function(){try{const sm=location.pathname.match(/\/(ea|65|edpna|kids|cble|sie|mlo|txadj|cdl|citizenship|driving|motorcycle)\/(index\.html)?$/);if(sm){location.replace("../?"+({ea:"study","65":"s65",edpna:"edpna",kids:"kids",cble:"cble",sie:"sie",mlo:"mlo",txadj:"txadj",cdl:"cdl",citizenship:"cit",driving:"drive",motorcycle:"moto"})[sm[1]]+location.hash);return}}catch(_){}})();
 (function(){try{const q=new URLSearchParams(location.search);
   if(q.has("study")||q.has("kids")||q.has("course"))localStorage.removeItem("slApp");

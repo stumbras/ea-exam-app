@@ -73,6 +73,7 @@ page = f"""<!doctype html>
 <header class="top"><div class="wrap"><a class="brand" href="./">Solving Life LLC</a><nav class="main" aria-label="Main"><a href="./">Home</a><a href="drivers-license-practice-test">Driver's test</a><a href="free-practice-questions">License exams</a></nav></div></header>
 <main class="page">
 <h1>Free U.S. citizenship test practice</h1>
+<img src="img/exam/cit.webp" alt="" width="640" height="300" style="display:block;width:100%;height:auto;aspect-ratio:32/15;object-fit:cover;border-radius:18px;margin:6px 0 16px;box-shadow:0 8px 22px rgba(16,42,73,.14)">
 {HQ}
 <div class="herocta"><button class="main" onclick="slStartDemo('test')">Take the full 20-question practice test &rarr;</button><a href="https://study.solvinglifewith.com/cit-app?cit&amp;utm_source=lp_cit&amp;utm_medium=hero&amp;utm_campaign=cit" data-ev="app_open">Or open the free app: flashcards and mock tests</a></div>
 <p>All 128 official civics questions and answers for the <b>2025 version</b> of the naturalization test, from USCIS. Free, no sign-in.</p>

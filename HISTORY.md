@@ -3421,7 +3421,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): State pages polish: clean SVG icons in colored tiles (no emoji), 3-across facts, test area hidden until a test is picked, sign-in box no longer pushed into the middle on pages with test cards (promo.py).
 - Dec 2 (cloud): State permit pages: free Unsplash photos on every test card (pwa/company/img/drive/*.webp, credits in CREDITS.txt), icon badge over the photo.
 - Dec 2 (cloud): Driver's test hub: 'What are you studying for?' photo cards (Car / Motorcycle / CDL), state picker, and the same test cards (Exam Simulator, topics, Mistakes Bank). Motorcycle page: test cards with motorcycle photo.
+- Dec 2 (cloud): Graphics pass: Unsplash photo banners (pwa/company/img/exam/*.webp, credits file inside) on all 11 practice-question pages, 3 product pages, EA guide, citizenship page, and thumbnails on /free-practice-questions (tmp/add_photos.py, idempotent; generators site_practice.py/product_pages.py/site_civics.py patched too). App header shows the exam's photo behind the title for each single-exam app (sl_apps.js slAppUI; falls back to solid navy offline).
 
+- 2026-12-02 Graphics Dec 2m: Exam photos on all practice/product pages and app headers
 - 2026-12-02 Permit Dec 2l: Driver hub vehicle cards + state picker; motorcycle test cards
 - 2026-12-02 Permit Dec 2k: Photos on state page test cards
 - 2026-12-02 Permit Dec 2j: State pages: SVG icons, cleaner layout, topic test fix

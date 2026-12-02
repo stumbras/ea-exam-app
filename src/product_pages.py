@@ -78,6 +78,7 @@ _JS = """<script>(function(){var n=0;document.querySelectorAll('.sq').forEach(fu
 b.querySelectorAll('button').forEach(function(x){if(x.dataset.ok==='1')x.className='ok'});if(t.dataset.ok!=='1')t.className='no';
 n++;try{if(window.slEv){if(n===1)slEv('demo_start',location.pathname.split('/').pop());if(n===document.querySelectorAll('.sq').length)slEv('demo_done',location.pathname.split('/').pop())}}catch(_){}})});
 var fw=document.getElementById('fw');if(Date.now()>=%d){if(fw)fw.innerHTML=Date.now()<1798786799000?'<b>7 days free:</b> sign in with Google or an email code by December 31 and every Solving Life study app is free for 7 days. No card.':'Try it free: sign in with Google or an email code and study free for one hour. No card.';var q0=document.getElementById('fq0');if(q0&&q0.dataset.after)q0.textContent=q0.dataset.after}})()</script>""" % _PROMO_END
+_HERO='<img src="img/exam/%s.webp" alt="" width="640" height="300" style="display:block;width:100%%;height:auto;aspect-ratio:32/15;object-fit:cover;border-radius:18px;margin:6px 0 16px;box-shadow:0 8px 22px rgba(16,42,73,.14)">'
 for _p in _P:
     _u = f"utm_source=lp_{_p['key']}&amp;utm_medium=landing&amp;utm_campaign={_p['key']}"
     _start = _p["start"] + ("&amp;" if "?" in _p["start"] else "?") + _u
@@ -110,6 +111,7 @@ for _p in _P:
 <header class="top"><div class="wrap"><a class="brand" href="./">Solving Life LLC</a><nav class="main" aria-label="Main"><a href="./">Home</a><a href="apps">Study apps</a><a href="free-practice-questions">Free practice questions</a></nav></div></header>
 <main class="page">
 <h1 class="ph1">{_h.escape(_p["h1"])}</h1>
+{_HERO % ("ea" if "enrolled" in _p["slug"] else "s65" if "series-65" in _p["slug"] else "cdl")}
 {_hq(_S[_p["key"]][0], _start)}
 <section class="hero"><p>{_h.escape(_p["lead"])}</p>
 <p class="fw" id="fw"><b>Free through December 31:</b> every Solving Life study app is completely free, with full access, through Thursday, December 31, 2026. No sign-in needed and no card. Sign in only if you want your progress saved.</p>
