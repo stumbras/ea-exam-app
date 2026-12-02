@@ -24,7 +24,7 @@ function ui(){if(tok){box.innerHTML='<b>✓ Your progress is saved</b><p>Signed 
   document.getElementById("slmb").innerHTML='<input id="slcode" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code"><button id="slver">Sign in</button>';
   document.getElementById("slver").onclick=function(){note("Checking…");req("/mail/verify",{email:mailTo,code:document.getElementById("slcode").value,src:SRC}).then(function(y){if(y.st!==200)return note(y.j.error||"Wrong code");done(y.j)})}})};
  document.getElementById("slgb").onclick=gpop}
-var tl=document.querySelector(".tool");if(tl&&tl.parentNode)tl.parentNode.insertBefore(box,tl.nextSibling);
+var tl=document.querySelector(".tool");if(tl&&tl.parentNode&&!document.querySelector(".tc"))tl.parentNode.insertBefore(box,tl.nextSibling);
 ui();last=tok?snap():"";setInterval(function(){push(false)},30000);document.addEventListener("visibilitychange",function(){if(document.hidden)push(true)})})();</script>
 <section class="sl" aria-label="More from Solving Life LLC">
 <h2>More from Solving Life LLC</h2>

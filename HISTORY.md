@@ -3418,7 +3418,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): Permit tests: Texas +22 questions (DL-7: move over, zero tolerance, insurance fines, exams, renewals, equipment) and New York +12 (dmv.ny.gov point system, PIRP, probation, revocations). Texas 25→47, New York 23→35. Florida handbook PDF unreachable from here; still to do.
 - Dec 2 (cloud): Florida permit test +34 questions from the Official Florida Driver License Handbook rev. 08/2023 (PDF uploaded by Linas): speed limits, points, suspensions, DUI penalties, zero tolerance, child seats, GDL, TLSAE, stopping distances. Florida 27→61.
 - Dec 2 (cloud): State permit pages redesigned: facts strip (total questions, official test length/pass mark where the state publishes both), 'Choose a test' cards: Exam Simulator (no hints, pass/fail), Practice Test, <State> Laws, Road Signs & Signals, Right-of-Way, Alcohol/Drugs/Penalties, Speed/Distance/Parking, Mistakes Bank. site_drive.py (backup tmp/site_drive.before-cards.py).
+- Dec 2 (cloud): State pages polish: clean SVG icons in colored tiles (no emoji), 3-across facts, test area hidden until a test is picked, sign-in box no longer pushed into the middle on pages with test cards (promo.py).
 
+- 2026-12-02 Permit Dec 2j: State pages: SVG icons, cleaner layout, topic test fix
 - 2026-12-02 Permit Dec 2i: State pages: test cards, Exam Simulator, topic tests, Mistakes Bank
 - 2026-12-02 Permit Dec 2h: Florida +34 handbook questions
 - 2026-12-02 Permit Dec 2g: Texas +22, New York +12 handbook questions
