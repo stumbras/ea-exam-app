@@ -4123,3 +4123,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWT8MhmMBQSpWCTPuco
 - 2026-11-17 Version 41: one-tap audio, clearer look, dashboard on top, smart session, update notice
 - 2026-11-17 Add EA Exam APP: installable offline study app
 - 2026-11-17 Initial commit
+- 2026-12-01 (Mac session) Site review fixes: one free offer everywhere (free through Dec 31, 2026): home badge was "7 DAYS FREE", timed Dec 7 banner swap to a 7-day offer removed (home + /apps), in-app sign-in popup said "free through Dec 6", "Try free for 1 hour, then $49" fixed on 71 pages plus 23 practice-page CTAs and /free-practice-questions; info@solvinglifewith.com replaced by info@solvinglifellc.com (4 pages); /apps title for search; /free-practice-questions title and description (11 exams, not five).
