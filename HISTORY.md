@@ -3429,7 +3429,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): CDL bank → 382 (hazmat placards/parking/loading/emergencies, air brake parts and tests, combination air lines and coupling); 2 rows dropped because the manual text did not confirm them.
 - Dec 2 (cloud): Permit tests: California +39 (28→67) and Illinois +32 (31→63) questions, each written from a sentence in the state's official handbook text saved in /home/claude/dmv (ca/flat.txt, il/flat.txt).
 - Dec 2 (cloud): Permit tests: Michigan +19 (27→46) and Washington +26 (27→53), each from a sentence in the state's handbook text in /home/claude/dmv.
+- Dec 2 (cloud): Permit tests: Virginia +20 (25→45) and North Carolina +24 (25→49) from the saved handbook texts.
 
+- 2026-12-02 Permit Dec 2u: Virginia +20, North Carolina +24 handbook questions
 - 2026-12-02 Permit Dec 2t: Michigan +19, Washington +26 handbook questions
 - 2026-12-02 Permit Dec 2s: California +39, Illinois +32 handbook questions
 - 2026-12-02 CDL Dec 2r: Hazmat, air brake and combination questions
