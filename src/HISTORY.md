@@ -3428,3 +3428,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): CDL bank → 343 questions (inspection, basic control, seeing/communicating, speed, hazards, distracted and drowsy driving, skills test), all regex-checked against the manual.
 - Dec 2 (cloud): CDL bank → 382 (hazmat placards/parking/loading/emergencies, air brake parts and tests, combination air lines and coupling); 2 rows dropped because the manual text did not confirm them.
 - Dec 2 (cloud): Permit tests: California +39 (28→67) and Illinois +32 (31→63) questions, each written from a sentence in the state's official handbook text saved in /home/claude/dmv (ca/flat.txt, il/flat.txt).
+- Dec 2 (cloud): Permit tests: Michigan +19 (27→46) and Washington +26 (27→53), each from a sentence in the state's handbook text in /home/claude/dmv.
