@@ -22,13 +22,20 @@ CSS = """.cta{background:#0F1B2D;color:#fff;border-radius:14px;padding:22px;marg
 JS = """const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let S,M=[];try{M=JSON.parse(localStorage.getItem("drv-miss")||"[]")}catch(e){}function svM(){try{localStorage.setItem("drv-miss",JSON.stringify(M.slice(-60)))}catch(e){}}
-function start(){try{window.slEv&&slEv("demo_start",(location.pathname.split("/").pop()||"drive").slice(0,40))}catch(_){}const mm=shuf(B.filter(d=>M.includes(d.q))).slice(0,8),st=shuf(B.slice(0,NS)).slice(0,Math.min(NS,15)),rest=shuf(B.slice(NS)),all=[];mm.concat(st,rest).forEach(d=>{if(!all.includes(d))all.push(d)});S={qs:shuf(all.slice(0,N)),i:0,ok:0,bad:[]};show()}
+const TOP={signs:/\b(sign|signs|signal|signals|light|arrow|lines?|marking|painted|crosswalk|diamond|octagon|triangle|pennant|crossbuck|chevron)\b/i,row:/(right-of-way|yield|four-way|intersection|pedestrian|emergency vehicle|school bus|roundabout|funeral|crossing guard)/i,dui:/(alcohol|blood alcohol|BAC|\bBAL\b|drug|DUI|DWI|DWAI|impair|points|suspen|revok|revoc|fine|insurance|consent|zero tolerance|marijuana|THC)/i,speed:/(speed|mph|park|hydrant|curb|feet of|following distance)/i};
+function start(m){m=m||"p";try{window.slEv&&slEv("demo_start",((location.pathname.split("/").pop()||"drive").slice(0,32)+":"+m))}catch(_){}let qs;
+ if(m==="state")qs=shuf(B.slice(0,NS));
+ else if(m==="miss"){qs=shuf(B.filter(d=>M.includes(d.q)));if(!qs.length){$("quiz").innerHTML='<h2>Your Mistakes Bank is empty</h2><p>Questions you miss in any test here are saved on this phone. Take a practice test first.</p><button class="go" onclick="start()">Start a practice test</button>';go();return}}
+ else if(TOP[m])qs=shuf(B.filter(d=>TOP[m].test(d.q+" "+d.c))).slice(0,30);
+ else{const mm=shuf(B.filter(d=>M.includes(d.q))).slice(0,m==="sim"?0:8),st=shuf(B.slice(0,NS)).slice(0,Math.min(NS,m==="sim"?Math.round(SIM[0]/3):15)),rest=shuf(B.slice(NS)),all=[];mm.concat(st,rest).forEach(d=>{if(!all.includes(d))all.push(d)});qs=shuf(all.slice(0,m==="sim"?SIM[0]:N))}
+ S={qs:qs,i:0,ok:0,bad:[],sim:m==="sim"};show();go()}
+function go(){var q=$("quiz");if(!q)return;var t=q.getBoundingClientRect().top;if(t<0||t>innerHeight*.6)q.scrollIntoView({behavior:"smooth",block:"start"})}
 function show(){const d=S.qs[S.i];S.o=shuf([d.c].concat(d.w));S.done=0;
- $("quiz").innerHTML='<p class="prog">Question '+(S.i+1)+' of '+S.qs.length+' · correct: '+S.ok+'</p><h2>'+esc(d.q)+'</h2>'+S.o.map((t,k)=>'<button onclick="pick('+k+')">'+esc(t)+'</button>').join('')+'<div id="fb"></div>'}
-function pick(k){if(S.done)return;S.done=1;const d=S.qs[S.i],bs=$("quiz").querySelectorAll("button"),r=S.o.indexOf(d.c);bs[r].className="ok";if(k===r){S.ok++;M=M.filter(x=>x!==d.q)}else{bs[k].className="no";S.bad.push(d);if(!M.includes(d.q))M.push(d.q)}svM();
+ $("quiz").innerHTML='<p class="prog">'+(S.sim?'Exam Simulator · no hints until the end · ':'')+'Question '+(S.i+1)+' of '+S.qs.length+(S.sim?'':' · correct: '+S.ok)+'</p><h2>'+esc(d.q)+'</h2>'+S.o.map((t,k)=>'<button onclick="pick('+k+')">'+esc(t)+'</button>').join('')+'<div id="fb"></div>'}
+function pick(k){if(S.done)return;S.done=1;const d=S.qs[S.i],bs=$("quiz").querySelectorAll("button"),r=S.o.indexOf(d.c);if(S.sim){if(k===r){S.ok++;M=M.filter(x=>x!==d.q)}else{S.bad.push(d);if(!M.includes(d.q))M.push(d.q)}svM();return next()}bs[r].className="ok";if(k===r){S.ok++;M=M.filter(x=>x!==d.q)}else{bs[k].className="no";S.bad.push(d);if(!M.includes(d.q))M.push(d.q)}svM();
  $("fb").innerHTML='<p>'+esc(d.e)+'</p><button class="go" onclick="next()">'+(S.i+1<S.qs.length?'Next question':'See my score')+'</button>'}
 function next(){S.i++;if(S.i<S.qs.length)return show();const p=Math.round(100*S.ok/S.qs.length);try{window.slEv&&slEv("demo_done",(location.pathname.split("/").pop()||"drive").slice(0,30)+":"+p)}catch(_){}
- $("quiz").innerHTML='<h2>Your score: '+S.ok+' of '+S.qs.length+' ('+p+'%)</h2><p>'+(p>=80?'Good. Most states require between 70% and 88% to pass.':'Keep practicing. Most states require between 70% and 88% to pass.')+'</p>'+
+ $("quiz").innerHTML='<h2>Your score: '+S.ok+' of '+S.qs.length+' ('+p+'%)</h2>'+(S.sim?'<p style="font-size:20px;font-weight:800;color:'+(p>=SIM[1]?'#127A68">PASS':'#B42318">NOT YET')+' (pass mark '+SIM[1]+'%)</p>':'')+'<p>'+(p>=80?'Good. Most states require between 70% and 88% to pass.':'Keep practicing. Most states require between 70% and 88% to pass.')+'</p>'+
  (S.bad.length?'<p><b>Review:</b></p><ul>'+S.bad.map(d=>'<li>'+esc(d.q)+' <i>'+esc(d.c)+'</i></li>').join('')+'</ul>':'')+'<button class="go" onclick="start()">Try a new test</button>'+((a=>a?'<a href="'+a.href+(a.href.includes('?')?'&':'?')+'utm_source=free_test_page&utm_medium=score" style="display:block;text-align:center;text-decoration:none;margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#158A7E;color:#fff;font-weight:800">Keep practicing in the free app: it repeats what you miss →</a>':'')(document.querySelector('a[href*="study.solvinglifewith.com"]')))}"""
 CTA = ('<div class="cta"><h2>Going for a CDL?</h2><p>CDL Permit Prep covers General Knowledge, Air Brakes, Combination Vehicles and every endorsement, for all 50 states. $10 for 12 months.</p>'
        '<p><a class="btn btn-main" href="https://www.solvinglifellc.com/product-page/cdl-permit-prep-app-12-months?utm_source=free_test_page&utm_medium=site&utm_campaign=drive">Get CDL Prep</a></p>'
@@ -53,6 +60,25 @@ SIGNS_GAL=('<h2>Road signs and signals you must know</h2><p>Tap a sign to see wh
  '<script>'+open("signs.js").read()+'window.SIGNQ='+_json.dumps({r[1]:r[0] for r in _SG})+';'
  '(function(){var L='+_json.dumps([[r[1],r[2]] for r in _SG]+[[r[0],r[1]] for r in _CAR])+';var g=document.getElementById("signgal"),h="";'
  'L.forEach(function(x){var pic=signPic(x[0]);if(!pic)return;h+=\'<details style="border:1px solid #D9E0EA;border-radius:12px;padding:10px;background:#fff;text-align:center"><summary style="list-style:none;cursor:pointer">\'+pic+\'<div style="font-size:13px;color:#44546A;margin-top:4px">What does it mean?</div></summary><div style="font-weight:700;margin-top:6px">\'+x[1].replace(/</g,"&lt;")+\'</div></details>\'});g.innerHTML=h})();</script>')
+
+import re as _re
+_TOP={"signs":r"\b(sign|signs|signal|signals|light|arrow|lines?|marking|painted|crosswalk|diamond|octagon|triangle|pennant|crossbuck|chevron)\b","row":r"(right-of-way|yield|four-way|intersection|pedestrian|emergency vehicle|school bus|roundabout|funeral|crossing guard)","dui":r"(alcohol|blood alcohol|BAC|\bBAL\b|drug|DUI|DWI|DWAI|impair|points|suspen|revok|revoc|fine|insurance|consent|zero tolerance|marijuana|THC)","speed":r"(speed|mph|park|hydrant|curb|feet of|following distance)"}
+def _tc(bank,k): return sum(1 for d in bank if _re.search(_TOP[k],d["q"]+" "+d["c"],_re.I))
+# Official test length and pass mark, only where the state's own handbook or agency gives both (see free/state/*.txt and TESTFACT)
+SIMF={"Florida":(50,80),"Georgia":(20,75),"Illinois":(35,80),"Massachusetts":(25,72),"Missouri":(25,80),"New Jersey":(50,80),"New York":(20,70),"Ohio":(40,75),"Pennsylvania":(18,83),"Wisconsin":(15,80),"Arizona":(30,80),"Oregon":(35,80),"Washington":(40,80)}
+CARD_CSS=".tc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 8px}.tc button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:16px;background:#fff;border:1px solid #D9E0EA;box-shadow:0 2px 8px rgba(16,42,73,.06);min-height:128px}.tc button:hover{border-color:#158A7E;box-shadow:0 6px 18px rgba(16,42,73,.12)}.tc .i{font-size:28px;line-height:1}.tc b{font-size:16px;color:#102A49}.tc span{font-size:13px;color:#44546A;line-height:1.35}.tc em{font-style:normal;font-size:13px;font-weight:800;color:#127A68;margin-top:auto}.tc .sim{background:linear-gradient(135deg,#102A49,#158A7E);border:0}.tc .sim b,.tc .sim span,.tc .sim em{color:#fff}.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.facts div{flex:1 1 140px;background:#F1F6F9;border-radius:14px;padding:12px 14px}.facts b{display:block;font-size:22px;color:#102A49}.facts span{font-size:13px;color:#44546A}"
+def cards(bank, ns, st, sim):
+    sq, sp = sim; real = st in SIMF
+    c=[("sim","⏱️","Exam Simulator",f"{sq} questions, {sp}% to pass. No hints until the end." if real else f"{sq} questions, {sp}% to pass. Full-test practice.","Start exam")]
+    c.append(("p","📝","Practice Test","25 mixed questions with answers explained after each one.","Start test"))
+    if ns: c.append(("state","🏛️",f"{st} Laws",f"All {ns} questions on rules that {st} sets itself, from its handbook.","Start test"))
+    for k,ic,t,dsc in [("signs","🛑","Road Signs & Signals","Shapes, colors, lights and pavement markings."),("row","🚸","Right-of-Way","Intersections, pedestrians, school buses, emergency vehicles."),("dui","🍺","Alcohol, Drugs & Penalties","Limits, points, suspensions and insurance."),("speed","🅿️","Speed, Distance & Parking","Speed rules, following distance and where not to park.")]:
+        n=_tc(bank,k); c.append((k,ic,t,dsc,f"{min(n,30)} of {n} questions"))
+    c.append(("miss","🔁","Mistakes Bank","Re-drill only the questions you missed. Saved on this phone.","Review mistakes"))
+    facts=(f'<div class="facts"><div><b>{len(bank)+len(_SG)}</b><span>practice questions for {E(st)}</span></div>'
+           +(f'<div><b>{sq} / {sp}%</b><span>real test: questions / pass mark</span></div>' if real else '<div><b>Free</b><span>no sign-in, no ads to pay off</span></div>')
+           +f'<div><b>{len(_SG)}</b><span>road sign pictures</span></div></div>')
+    return facts+'<h2 style="margin-top:6px">Choose a test</h2><div class="tc">'+"".join(f'<button class="{"sim" if k=="sim" else ""}" onclick="start(\'{k}\')" data-ev="test_{k}"><i class="i">{ic}</i><b>{E(t)}</b><span>{E(d)}</span><em>{E(a)} →</em></button>' for k,ic,t,d,a in c)+'</div>'
 def static(qs):
     o = ""
     for i, d in enumerate(qs, 1):
@@ -72,7 +98,7 @@ def ld(fn, h1, faqs):
     if faqs: g.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 STUDY = "Read the official handbook once from start to finish, then learn the road signs by shape and color. Take practice tests until you score at least 85 to 90 percent several times in a row, and go back over every question you miss. Most mistakes are on numbers: following distance, how far ahead to signal, parking distances, speed limits and blood alcohol limits."
-def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0, faqs=None, st=""):
+def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0, faqs=None, st="", tests="", sim=(25,80)):
     url = SITE + fn
     o = f"""<!doctype html>
 <html lang="en">
@@ -86,13 +112,14 @@ def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0, faqs=None, 
 <link rel="stylesheet" href="style.css">
 {ld(fn, h1, faqs)}
 <style>{CSS}
-{PROMO_CSS}</style>
+{PROMO_CSS}{CARD_CSS}</style>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="./">Solving Life LLC</a><nav class="main" aria-label="Main"><a href="drivers-license-practice-test">Driver's test</a><a href="motorcycle-permit-practice-test">Motorcycle test</a><a href="citizenship-test">Citizenship test</a></nav></div></header>
 <main class="page">
 <h1>{E(h1)}</h1>
-{HQM if fn.startswith("motorcycle") else HQD}
+{tests}
+{'' if tests else (HQM if fn.startswith("motorcycle") else HQD)}
 <div class="tool"><div id="quiz"><button class="go" onclick="start()">Start a free {n}-question practice test &rarr;</button><p class="prog">No sign-in. Answers and explanations after every question.</p></div></div>
 {intro}
 {APPBTN_M if fn.startswith("motorcycle") else (APPBTN_D.replace("drive-app?drive","drive-app?drive&amp;st="+st.replace(" ","+")) if st else APPBTN_D)}
@@ -107,7 +134,7 @@ def page(fn, title, desc, h1, intro, bank, n, shown, extra="", ns=0, faqs=None, 
 <p>More free practice: <a href="drivers-license-practice-test">driver's license test, all states</a> · <a href="motorcycle-permit-practice-test">motorcycle permit test</a> · <a href="citizenship-test">U.S. citizenship test</a></p>
 </main>
 <footer class="bottom"><div class="wrap"><span>© 2026 Solving Life LLC. Practice questions are written by Solving Life LLC and are not official test questions. Not affiliated with any state DMV. Always study your state's official handbook.</span></div></footer>
-<script>const B={json.dumps(bank, ensure_ascii=False).replace("</", "<\\/")},N={n},NS={ns};
+<script>const B={json.dumps(bank, ensure_ascii=False).replace("</", "<\\/")},N={n},NS={ns},SIM={list(sim)};
 {JS}</script>
 </body></html>
 """
@@ -156,7 +183,7 @@ for s in STATES:
              f"Free {s} permit practice test 2026: {len(ST)+len(CAR)+len(_SG)} questions, {len(ST)} on {s} laws from the official handbook plus road signs and rules. Answers explained, no sign-in.",
              f"Free {s} {lp.lower()} practice test",
              f"<p>Free practice for the {E(s)} written knowledge test (the learner's permit test): {len(ST)+len(CAR)+len(_SG)} questions in all: {len(ST)} on rules that {E(s)} sets itself, plus {len(CAR)+len(_SG)} on the road signs, signals and rules of the road used in every state. No sign-in.</p><p class=\"prog\">{E(s)} questions are based on the {E(src)}. Laws change, so check the current handbook before test day.</p>",
-             ST + CAR, 25, ST, ns=len(ST), faqs=fq, extra=f'<p>Riding a motorcycle in {E(s)}? Try the <a href="motorcycle-permit-practice-test">motorcycle permit practice test</a>.</p>', st=s)
+             ST + CAR, 25, ST, ns=len(ST), faqs=fq, tests=cards(ST + CAR, len(ST), s, SIMF.get(s,(25,80))), sim=SIMF.get(s,(25,80)), extra=f'<p>Riding a motorcycle in {E(s)}? Try the <a href="motorcycle-permit-practice-test">motorcycle permit practice test</a>.</p>', st=s)
         urls.append(slug(s)); print("state bank:", s, len(ST)); continue
     rot = sorted(CAR, key=lambda d: h(s + d["q"]))[:25]
     page(slug(s), f"Free {s} DMV Permit Practice Test 2026 with Answers",
