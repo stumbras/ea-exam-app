@@ -3414,3 +3414,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): CompTIA Tech+ quality: 38 questions where the right answer was clearly the longest choice now have a wrong choice of similar length (comptia_tech_b.js 33→19 longest, comptia_tech_c.js 32→18). Backups tmp/comptia_tech_*.before-len.js.
 - Dec 2 (cloud): SEO: schema.org data added to /apps (CollectionPage + FAQPage) and /giveaway (WebPage).
 - Dec 2 (cloud): Driving permit tests: 122 new questions on rules used in every state (free/car.txt 81→203, distractors written to similar length). Every state page now draws from about 250 questions (its own handbook questions + 203 rules + 29 sign pictures), and titles show the real total, e.g. California 260.
+- Dec 2 (cloud): Colorado permit test: 28 new questions from the Colorado Driver Handbook DR 2337 (12/05/24) (signals, passing, bicyclists, child seats, DUI/DWAI, THC, speeds, work zones). Colorado state bank 28→56.
