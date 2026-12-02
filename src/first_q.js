@@ -14,7 +14,7 @@ function pick(pp){pp=pp||part;const pool=BANK.filter(q=>q.p===pp&&q.t==="q"&&q.o
   if(pool.length<5)return null;pool.sort((a,b)=>(a.lv-b.lv)||(Math.random()-.5));
   const easy=pool.slice(0,Math.min(pool.length,40)).sort(()=>Math.random()-.5).slice(0,5);
   return easy.map(it=>{const o=it.opts.map((_,j)=>j);for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]]}return{it,order:o}})}
-const CH=[["ea",1,"🧾 Enrolled Agent"],["s65",5,"📈 Series 65"],["cit",11,"🇺🇸 Citizenship"],["drive",12,"🚗 Driver's test"],["cdl",14,"🚛 CDL permit"]];
+const CH=[["ea",1,"🧾 Enrolled Agent"],["s65",5,"📈 Series 65"],["cit",11,"🇺🇸 Citizenship"],["drive",12,"🚗 Driver's test"],["cdl",14,"🚛 CDL permit"],["ap1",17,"💻 CompTIA A+"],["netplus",19,"🌐 CompTIA Network+"],["secplus",20,"🛡️ CompTIA Security+"],["techplus",21,"🖥️ CompTIA Tech+"]];
 function chooser(){return `<div class="fq"><div class="fqk">⚡ Try 5 questions now · no sign-in</div><div class="fqq">What are you studying for?</div><div class="fqo">${CH.filter(c=>BANK.some(q=>q.p===c[1]&&q.t==="q")).map(c=>`<button data-fq="sec:${c[0]}">${c[2]}</button>`).join("")}</div></div>`}
 function html(){if(!FQ)return chooser();const f=FQ,n=f.items.length;
   if(f.i>=n){return `<div class="fq"><div class="fqk">✅ Done: ${f.right} of ${n} right</div>
@@ -37,7 +37,7 @@ function draw(){const v=document.getElementById("view");if(!v)return;let box=doc
     else if(a.startsWith("sec:")){const c=CH.find(x=>x[0]===a.slice(4));const items=c&&pick(c[1]);if(items){FQ={part:"start",sec:c[0],items,i:0,picked:null,right:0};ev("demo_start","start_"+c[0]);draw()}}}))}
 /* Daily reminder: a calendar file (.ics), every day at 7 PM local time, 10 minutes, with the link back to this course.
    No account or server needed; works with iPhone Calendar, Google Calendar and Outlook. */
-function fqCal(f){try{const sec=f.sec||(PARTS[part]&&PARTS[part].x)||"study",nm=(f.sec?{ea:"Enrolled Agent",s65:"Series 65",cit:"Citizenship test",drive:"Driver's test",cdl:"CDL permit"}[f.sec]:PARTS[part].short)||"exam",
+function fqCal(f){try{const sec=f.sec||(PARTS[part]&&PARTS[part].x)||"study",nm=(f.sec?{ea:"Enrolled Agent",s65:"Series 65",cit:"Citizenship test",drive:"Driver's test",cdl:"CDL permit",ap1:"CompTIA A+",netplus:"CompTIA Network+",secplus:"CompTIA Security+",techplus:"CompTIA Tech+"}[f.sec]:PARTS[part].short)||"exam",
   url=location.origin+location.pathname+"?"+(sec==="ea"?"study":sec),d=new Date();d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,"0"),day=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`,now=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Solving Life LLC//Study reminder//EN","BEGIN:VEVENT","UID:"+now+"-"+sec+"@solvinglifewith.com","DTSTAMP:"+now,"DTSTART:"+day+"T190000","DTEND:"+day+"T191000","RRULE:FREQ=DAILY","SUMMARY:📚 10 min: "+nm+" practice","DESCRIPTION:Open your practice app: "+url,"URL:"+url,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Time for 10 minutes of "+nm+" practice","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const bl=new Blob([ics],{type:"text/calendar"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="study-reminder.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}catch(_){}}
