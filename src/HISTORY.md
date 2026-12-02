@@ -3410,3 +3410,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-01 (Mac session) TEMPORARY (owner yes, for the Apple organization enrollment): business address 6350 Quitman Ct, Arvada, CO 80003 added to all 78 solvinglifewith.com page footers, wrapped in <!--ADDR-TEMP--> markers. Remove around Dec 15 2026.
 - Dec 1 2026: Security+ SY0-801: +41 scenario questions (comptia_sec_c.js), mostly domains 4.0 Operations and 2.0 Threats, to move toward official V8 weights; none give away the answer by length. Audit: 57% of existing CompTIA questions had the right answer as the longest choice (to fix next).
 - Dec 2 (cloud): SEO: shorter titles and meta descriptions on the home page and all permit test pages (were cut off in Google: titles over 70, descriptions over 170 characters).
+- Dec 2 (cloud): SEO: permit page titles now say "DMV Permit Practice Test" (people search "dmv practice test <state>"); all under 70 characters.
