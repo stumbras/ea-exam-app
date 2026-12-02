@@ -3437,3 +3437,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): state permit banks grown from the official handbooks: Minnesota 26 to 54, Indiana 23 to 47, Nevada 25 to 47 law questions (every row written from a sentence in the state's manual text in /home/claude/dmv/dl; backups tmp/<state>.before-expand.txt).
 - Dec 2 (cloud): Utah 25 to 50 and Oklahoma 23 to 44 state-law questions, each from a sentence in the official manual text (backups tmp/<state>.before-expand.txt).
 - Dec 2 (cloud): Kentucky 24 to 45 and Louisiana 24 to 46 state-law questions, each from a sentence in the official manual text (backups tmp/<state>.before-expand.txt).
+- Dec 2 (cloud): South Carolina 20 to 37 and Connecticut 21 to 41 state-law questions, each from a sentence in the official manual text (backups tmp/<state>.before-expand.txt).
