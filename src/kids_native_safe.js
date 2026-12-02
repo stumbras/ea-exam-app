@@ -5,6 +5,7 @@
 (function(){
 let nat=false;try{nat=/[?&]app=native/.test(location.search)||localStorage.getItem("slNative")==="1"}catch(_){}
 if(!nat)return;
+try{const st=document.createElement("style");st.textContent="#instcard{display:none!important}";(document.head||document.documentElement).appendChild(st)}catch(_){}
 const off=()=>"";
 try{kBtCard=off}catch(_){} try{kBtOpen=function(){}}catch(_){}
 try{kLbCard=off}catch(_){} try{kInCard=off}catch(_){} try{kLbStrip=off}catch(_){} try{kLbSync=function(){}}catch(_){} try{kHbPut=function(){}}catch(_){}

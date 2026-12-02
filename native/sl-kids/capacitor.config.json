@@ -2,6 +2,22 @@
   "appId": "com.solvinglifellc.kids",
   "appName": "Becoming Genius",
   "webDir": "www",
-  "server": { "url": "https://study.solvinglifewith.com/?kids&app=native", "cleartext": false, "allowNavigation": ["study.solvinglifewith.com","solvinglifewith.com","sync.solvinglifewith.com"] },
-  "plugins": { "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#2a1f6b" } }
+  "server": {
+    "url": "https://study.solvinglifewith.com/?kids&app=native",
+    "cleartext": false,
+    "allowNavigation": [
+      "study.solvinglifewith.com",
+      "solvinglifewith.com",
+      "sync.solvinglifewith.com"
+    ]
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#2a1f6b"
+    }
+  },
+  "ios": {
+    "backgroundColor": "#2a1f6b"
+  }
 }
