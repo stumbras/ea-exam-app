@@ -3441,7 +3441,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): Kansas 24 to 44 and Nebraska 24 to 45 state-law questions, each from a sentence in the official manual text (backups tmp/<state>.before-expand.txt).
 - Dec 2 (cloud): New Mexico 24 to 39 and Idaho 25 to 40 state-law questions from the official manual text. End of the 8-hour push: 27 states expanded today, driving app about 2,020 questions. Still thin (20 to 30 law questions): AL, AK, AZ, AR, DE, GA, HI, IA, ME, MD, MA, MS, MO, MT, NH, ND, OH, RI, SD, TN, VT, WV, WY.
 - Dec 2 (cloud): home page driver card count 1,800+ to 2,000+ (bank is 2,022).
+- Dec 2 16:20 MT (cloud) KIDS SYNC BUG (owner: Android app signed in with the same email showed no kid progress). Cause: the child's device signed in with Google on Nov 24, before the email-to-account map existed for that address; the Android app's email-code sign-in today then created a second, empty account for the same email. Server fix (KV, no deploy): e:<email> now points to the Google account, both copies backed up under bak:u:<sub>:<ms>, saved copy's upd bumped so the phone pulls it; a:<mail sub> alias written for a future worker change (not used yet). Only this one email was split (checked all 10 accounts). Client fix cloud_sync.js: csScore now counts kids xp and time, and csDecide pulls the saved copy whenever it has far more progress than the device, whatever the timestamps say (before, a fresh phone with a newer timestamp could overwrite a child's saved progress because kids progress scored 0).
 
+- 2026-12-02 Sync Dec 2ag: Kids progress counts in cloud sync decisions; fresh device can no longer replace a richer saved copy
 - 2026-12-02 Home Dec 2af: Driver card count 2,000+
 - 2026-12-02 Permit Dec 2ae: NM and ID state law banks grown from official manuals
 - 2026-12-02 Permit Dec 2ad: KS and NE state law banks roughly doubled from official manuals

@@ -14,7 +14,8 @@ setTimeout(async()=>{const h=location.hash;if(!/[#&]gsi(err)?=/.test(h))return;c
   try{const{st,j}=await csReq("/gsi/claim",{code:m[1]});if(st!==200||!j.token){csMsg=j.error||"Sign-in did not work. Please try again.";return csModal()}await csDone(j)}catch(_){csMsg="No connection. Please try again.";csModal()}},0);
 let csT=0,csBusy=false,csMsg="";
 const csSave=()=>{try{cs?localStorage.setItem(CS_K,JSON.stringify(cs)):localStorage.removeItem(CS_K)}catch(_){}};
-const csScore=o=>{try{return typeof spScore==="function"?spScore(o):JSON.stringify(o).length/1000}catch(_){return 0}};
+const csScore=o=>{try{const k=o&&o.kids||{};return (typeof spScore==="function"?spScore(o):JSON.stringify(o).length/1000)+(+k.xp||0)/20+(+k.secs||0)/60}catch(_){return 0}}; // kids progress counts too (Dec 2 2026: a fresh phone must never replace a child's saved progress)
+
 function csChip(){const el=document.getElementById("sync"),tx=document.getElementById("synctext");if(!el||!tx)return;
   el.style.cursor="pointer";el.title=cs?"Progress saved to your Google account":"Sign in with Google to keep your progress on every device";
   el.classList.toggle("ok",!!cs);tx.textContent=cs?("☁️ Saved to "+(cs.email||"your account")):"☁️ Sign in to save progress"}
@@ -25,7 +26,8 @@ async function csReq(path,body){const r=await fetch(CS_URL+path,{method:body?"PO
   const j=await r.json().catch(()=>({}));if(r.status===401&&path!=="/login"){cs=null;csSave();csChip()}return{st:r.status,j}}
 function csDecide(saved){ // newer cloud copy with at least as much progress wins; otherwise this device's copy is pushed
   if(!saved||!saved.data)return"push";let o=null;try{o=JSON.parse(saved.data)}catch(_){return"push"}
-  if((saved.upd||0)<=(S.upd||0)+3000)return"push";return csScore(o)>=csScore(S)*0.9?"pull":"push"}
+  const a=csScore(o),b=csScore(S);if(a>b*1.5+5)return"pull"; // the saved copy has far more progress than this device: take it, whatever the clocks say
+  if((saved.upd||0)<=(S.upd||0)+3000)return"push";return a>=b*0.9?"pull":"push"}
 async function csPush(){if(!cs||csBusy)return;csBusy=true;try{S.upd=S.upd||Date.now();
   const{st,j}=await csReq("/save",{upd:S.upd,data:JSON.stringify(S)});
   if(st===409&&j.saved){if(csDecide(j.saved)==="pull")return csApply(j.saved.data);S.upd=Date.now();try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(_){}await csReq("/save",{upd:S.upd,data:JSON.stringify(S)})}
