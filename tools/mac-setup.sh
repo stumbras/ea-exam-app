@@ -14,7 +14,7 @@ grep -q 'brew shellenv' ~/.zprofile 2>/dev/null || echo 'eval "$(/opt/homebrew/b
 brew update
 
 log "2/8 Developer tools"
-for p in git gh node python@3.12 uv tmux cocoapods ffmpeg poppler tesseract jq wget ollama; do
+for p in git gh node python@3.12 uv tmux cocoapods ffmpeg poppler tesseract jq wget; do
   brew list "$p" >/dev/null 2>&1 || brew install "$p" || echo "skip $p"
 done
 
@@ -39,21 +39,29 @@ if [ ! -d "/Applications/UI TARS.app" ] && [ ! -d "/Applications/UI-TARS.app" ];
   fi
 fi
 
-log "6/8 Local AI models (Ollama) - large downloads, ~30 GB total"
-brew services start ollama >/dev/null 2>&1; sleep 5
-ollama pull qwen2.5vl:7b    || echo "vision model skipped"      # reads W-2 / 1099 / statements (images + scans)
-ollama pull qwen3.6:35b     || echo "text model skipped"        # private Q&A, categorizing, summaries
-# UI-TARS model: in LM Studio search "UI-TARS-1.5-7B", download, start Local Server (port 1234).
+log "6/8 ONE local AI model for everything: UI-TARS-1.5-7B in LM Studio"
+# One vision model does both jobs: controls the screen (UI-TARS Desktop) AND reads tax documents (extract.py).
+# Claude (your Max plan) does the hard thinking and the review. ~8 GB download.
+open -a "LM Studio" 2>/dev/null; sleep 8
+LMS="$HOME/.lmstudio/bin/lms"; [ -x "$LMS" ] || LMS="$(command -v lms || true)"
+if [ -n "$LMS" ]; then
+  "$LMS" bootstrap >/dev/null 2>&1 || true
+  "$LMS" get "UI-TARS-1.5-7B" --yes || echo "In LM Studio: search UI-TARS-1.5-7B and click Download"
+  "$LMS" server start --port 1234 || true
+else
+  echo "Open LM Studio once, search UI-TARS-1.5-7B, Download, then Developer > Start Server (port 1234)"
+fi
 
 log "7/8 Tax workflow scripts in ~/sl/taxflow  (client data stays on this Mac)"
 mkdir -p ~/sl/taxflow ~/TaxIntake/{inbox,out,done}
 cat > ~/sl/taxflow/extract.py <<'PY'
 #!/usr/bin/env python3
-"""Reads every PDF/JPG/PNG in ~/TaxIntake/inbox/<CLIENT>/ with the LOCAL vision model (Ollama)
+"""Reads every PDF/JPG/PNG in ~/TaxIntake/inbox/<CLIENT>/ with the LOCAL vision model (LM Studio, UI-TARS-1.5-7B)
 and writes ~/TaxIntake/out/<CLIENT>/worksheet.json + worksheet.csv. Nothing leaves the Mac."""
 import base64, csv, json, os, subprocess, sys, tempfile, urllib.request, glob, shutil
 HOME=os.path.expanduser('~'); INBOX=f'{HOME}/TaxIntake/inbox'; OUT=f'{HOME}/TaxIntake/out'
-MODEL=os.environ.get('TAX_VISION_MODEL','qwen2.5vl:7b')
+MODEL=os.environ.get('TAX_VISION_MODEL','ui-tars-1.5-7b')
+API=os.environ.get('TAX_AI_URL','http://localhost:1234/v1/chat/completions')
 PROMPT=("You read U.S. tax documents. Identify the form (W-2, 1099-NEC, 1099-INT, 1099-DIV, 1099-B, 1099-R, "
  "1099-G, 1099-K, 1098, 1098-T, SSA-1099, 1095-A, K-1, bank statement, other). Return ONLY JSON: "
  '{"form":"...","tax_year":"...","payer":"...","recipient_name":"...","boxes":{"<box number or label>":"<value as printed>"}}. '
@@ -65,10 +73,12 @@ def pages(path):
     return [path]
 def ask(img):
     b=base64.b64encode(open(img,'rb').read()).decode()
-    body=json.dumps({"model":MODEL,"stream":False,"format":"json",
-        "messages":[{"role":"user","content":PROMPT,"images":[b]}]}).encode()
-    r=urllib.request.urlopen(urllib.request.Request('http://localhost:11434/api/chat',body,{'Content-Type':'application/json'}),timeout=600)
-    try: return json.loads(json.loads(r.read())['message']['content'])
+    body=json.dumps({"model":MODEL,"temperature":0,"messages":[{"role":"user","content":[
+        {"type":"text","text":PROMPT},{"type":"image_url","image_url":{"url":"data:image/png;base64,"+b}}]}]}).encode()
+    try:
+        r=urllib.request.urlopen(urllib.request.Request(API,body,{'Content-Type':'application/json'}),timeout=600)
+        txt=json.loads(r.read())['choices'][0]['message']['content']
+        return json.loads(txt[txt.index('{'):txt.rindex('}')+1])
     except Exception as e: return {"form":"unreadable","error":str(e)}
 def run(client):
     src=f'{INBOX}/{client}'; dst=f'{OUT}/{client}'; os.makedirs(dst,exist_ok=True); rows=[]
@@ -133,7 +143,8 @@ cat <<'TXT'
  4. Google Drive app: sign in as info@solvinglifewith.com
  5. System Settings > Privacy & Security: allow Accessibility + Screen
     Recording for Claude and UI TARS.
- 6. LM Studio: download "UI-TARS-1.5-7B", start Local Server.
+ 6. UI TARS app > Settings: provider OpenAI-compatible, URL http://localhost:1234/v1,
+    model ui-tars-1.5-7b  (same model LM Studio serves to the tax scripts).
  7. FileVault ON: System Settings > Privacy & Security > FileVault.
 
  TAX WORKFLOW (test with FAKE documents first):
