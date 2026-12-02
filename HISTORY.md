@@ -3412,7 +3412,9 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 (cloud): SEO: shorter titles and meta descriptions on the home page and all permit test pages (were cut off in Google: titles over 70, descriptions over 170 characters).
 - Dec 2 (cloud): SEO: permit page titles now say "DMV Permit Practice Test" (people search "dmv practice test <state>"); all under 70 characters.
 - Dec 2 (cloud): CompTIA Tech+ quality: 38 questions where the right answer was clearly the longest choice now have a wrong choice of similar length (comptia_tech_b.js 33→19 longest, comptia_tech_c.js 32→18). Backups tmp/comptia_tech_*.before-len.js.
+- Dec 2 (cloud): SEO: schema.org data added to /apps (CollectionPage + FAQPage) and /giveaway (WebPage).
 
+- 2026-12-02 SEO Dec 2d: Schema on /apps and /giveaway
 - 2026-12-02 Quality Dec 2c: CompTIA Tech+: 38 answer-length giveaways removed
 - 2026-12-02 SEO Dec 2b: Permit pages: DMV keyword in titles
 - 2026-12-02 SEO Dec 2: Shorter titles and meta descriptions: home page and all 54 permit pages
