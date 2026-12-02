@@ -3409,11 +3409,11 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-01 (Mac session) Kids app uses the full iPad width (was a phone-width column): body.kidsmode .wrap max-width 1180px at 820px and wider.
 - 2026-12-01 (Mac session) TEMPORARY (owner yes, for the Apple organization enrollment): business address 6350 Quitman Ct, Arvada, CO 80003 added to all 78 solvinglifewith.com page footers, wrapped in <!--ADDR-TEMP--> markers. Remove around Dec 15 2026.
 - Dec 1 2026: Security+ SY0-801: +41 scenario questions (comptia_sec_c.js), mostly domains 4.0 Operations and 2.0 Threats, to move toward official V8 weights; none give away the answer by length. Audit: 57% of existing CompTIA questions had the right answer as the longest choice (to fix next).
+- Dec 2 (cloud): SEO: shorter titles and meta descriptions on the home page and all permit test pages (were cut off in Google: titles over 70, descriptions over 170 characters).
 
+- 2026-12-02 SEO Dec 2: Shorter titles and meta descriptions: home page and all 54 permit pages
+- 2026-12-01 Site review: one free offer (through Dec 31) everywhere, one email, better /apps title
 - 2026-12-01 Security+ batch C: Security+ SY0-801: +41 scenario questions toward official domain weights; no long-answer giveaways
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_017Y7zWT8MhmMBQSpWCTPuco
 - 2026-12-01 TEMPORARY: business address in solvinglifewith.com footers for Apple enrollment (remove ~Dec 15)
 - 2026-12-01 Kids app: full width on iPad and other tablets
 - 2026-12-01 CompTIA in the quick picker, Tech+ on the home list, fix course cards showing the EDPNA description
@@ -4123,4 +4123,3 @@ Claude-Session: https://claude.ai/code/session_017Y7zWT8MhmMBQSpWCTPuco
 - 2026-11-17 Version 41: one-tap audio, clearer look, dashboard on top, smart session, update notice
 - 2026-11-17 Add EA Exam APP: installable offline study app
 - 2026-11-17 Initial commit
-- 2026-12-01 (Mac session) Site review fixes: one free offer everywhere (free through Dec 31, 2026): home badge was "7 DAYS FREE", timed Dec 7 banner swap to a 7-day offer removed (home + /apps), in-app sign-in popup said "free through Dec 6", "Try free for 1 hour, then $49" fixed on 71 pages plus 23 practice-page CTAs and /free-practice-questions; info@solvinglifewith.com replaced by info@solvinglifellc.com (4 pages); /apps title for search; /free-practice-questions title and description (11 exams, not five).
