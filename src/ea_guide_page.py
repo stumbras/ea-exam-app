@@ -24,7 +24,7 @@ GE = ('<style>.gt{border-collapse:collapse;width:100%;margin:12px 0}.gt th,.gt t
 '<h1>Enrolled Agent Exam 2026-2027: Cost, Dates, Where to Test and How to Sign Up</h1>'
 '<p class="muted">Checked against IRS pages on November 28, 2026. Rules change; confirm on irs.gov before you pay.</p>'
 +_EAHQ+
-'<p style="background:#E1F5EE;border:1px solid #0E7C66;border-radius:12px;padding:12px 14px"><b>Studying for it?</b> Try free EA practice questions for all 3 parts, or the full <a href="enrolled-agent-exam-prep-app" data-ev="app_open">EA exam prep app</a> (more than 3,200 questions with explanations, free to try).</p>'
+'<p style="background:#E1F5EE;border:1px solid #0E7C66;border-radius:12px;padding:12px 14px"><b>Studying for it?</b> Try free EA practice questions for all 3 parts, or the full <a href="enrolled-agent-exam-prep-app" data-ev="app_open">EA exam prep app</a> (more than 3,600 questions with explanations, free to try).</p>'
 '<p>The enrolled agent exam, officially the IRS Special Enrollment Examination (SEE), is the test you pass to become an enrolled agent, the tax credential the IRS issues directly. It has three parts. Since March 1, 2026 it is given by <b>PSI Services</b> instead of Prometric.</p>'
 '<h2>Quick facts</h2><table class="gt"><tr><th>Exam fee</th><td>$317 per part, paid when you schedule ($951 for all three)</td></tr>'
 '<tr><th>Testing window</th><td>July 1, 2026 to February 28, 2027 (no testing in March and April)</td></tr>'
