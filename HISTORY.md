@@ -3451,3 +3451,758 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 2 18:00 MT (phone): Google Business Profile: 14 products added with pictures from the website price list (simple $60, married $80, with children $100, gig from $120, advanced from $80, gambling, 1040-NR $170, expat $200, 1065/1120-S $250, 1040-X, 1040-ES, ITIN W-7 $150 per owner's direct request, IRS notice review without price, bookkeeping from $150); product images in /home/claude/gbp (mk.py). Facebook link on the profile changed from facebook.com/solvinglifewith to the Page profile.php?id=61596582715644 (pending Google review). Manager invite sent to cristyesplanada@gmail.com at owner's request. First profile post (W-2 picture) drafted, waiting for owner's yes. To check with owner: profile shows 'Black-owned', 'Onsite services available', 'QuickBooks ProAdvisor', Sunday 6 AM.
 - Dec 2 18:10 MT (phone): owner approved the first Google profile post (W-2 picture). Image staged at /company/gbp/post1.html (noindex) so the browser can capture it for upload.
 - Dec 2 18:15 MT (phone): first Google profile post submitted with the W-2 picture (owner approved; Google shows Pending). Two office photos uploaded to the profile gallery with the website shown on the monitor (screen contents and a shipping label blurred first). Drive check: connector account linaskerbelis@gmail.com also reaches the business folder 'All Solving Life LLC business'; Hub message left for Mac to confirm on its side.
+- Dec 2 19:35 MT (phone): OLT Episode 7 (onboarding + remote signature, Form 8879 Rev. Dec 2026) delivered. OLT training PDFs published at solvinglifewith.com/olt/ for YouTube descriptions. Before public YouTube upload: preparer name and OLT account ID blurred in ep01 shots 01,20,21,22 and ep02 shot 13 (originals kept as .orig), scenes re-rendered with /tmp/vid/redo.py; fixed ep01/ep02 videos hosted at /olt/episode-01.mp4 and -02.mp4.
+
+- 2026-12-02 OLT packets Dec 2al: OLT training PDFs for YouTube descriptions
+- 2026-12-02 HISTORY: first Google post, office photos, Drive check
+- 2026-12-02 GBP post image Dec 2ak: W-2 post image for Google profile
+- 2026-12-02 HISTORY: Google profile products, Facebook link, manager invite
+- 2026-12-02 HISTORY: OLT Episode 6, Google profile and Bing notes
+- 2026-12-02 Remove ITIN local page until CAA approval
+- 2026-12-02 Local Dec 2aj: Local pages: remove ITIN page until CAA approval, no in-person wording, all 50 states
+- 2026-12-02 Local Dec 2ai: Local pages: organic search phrases and more FAQs
+- 2026-12-02 Local Dec 2ah: Six local service pages: tax preparation Denver/Arvada/Aurora/Lakewood, ITIN Denver, bookkeeping Denver
+- 2026-12-02 Sync Dec 2ag: Kids progress counts in cloud sync decisions; fresh device can no longer replace a richer saved copy
+- 2026-12-02 Home Dec 2af: Driver card count 2,000+
+- 2026-12-02 Permit Dec 2ae: NM and ID state law banks grown from official manuals
+- 2026-12-02 Permit Dec 2ad: KS and NE state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2ac: SC and CT state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2ab: KY and LA state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2aa: UT and OK state law banks doubled from official manuals
+- 2026-12-02 Permit Dec 2z: MN, IN, NV state law banks roughly doubled from official manuals
+- 2026-12-02 Upload Dec 2y: Secure upload page (closed until endpoint is set) and Apps Script source
+- 2026-12-02 Home Dec 2x: Home page course cards with photos, fresh counts, tax tools card
+- 2026-12-02 Permit Dec 2w: Oregon +18, Wisconsin +11 handbook questions
+- 2026-12-02 Permit Dec 2v: Pennsylvania +18, New Jersey +20 handbook questions
+- 2026-12-02 Permit Dec 2u: Virginia +20, North Carolina +24 handbook questions
+- 2026-12-02 Permit Dec 2t: Michigan +19, Washington +26 handbook questions
+- 2026-12-02 Permit Dec 2s: California +39, Illinois +32 handbook questions
+- 2026-12-02 CDL Dec 2r: Hazmat, air brake and combination questions
+- 2026-12-02 CDL Dec 2q: More manual-checked CDL questions
+- 2026-12-02 Graphics Dec 2p: Course cards with exam photos in the app
+- 2026-12-02 CDL Dec 2o: CDL bank grown with manual-checked questions; solvinglifellc.com/tax-tools redirect
+- 2026-12-02 Tax tools Dec 2n: New /tax-tools hub: 6 calculators, deadlines, checklist
+- 2026-12-02 Graphics Dec 2m: Exam photos on all practice/product pages and app headers
+- 2026-12-02 Permit Dec 2l: Driver hub vehicle cards + state picker; motorcycle test cards
+- 2026-12-02 Permit Dec 2k: Photos on state page test cards
+- 2026-12-02 Permit Dec 2j: State pages: SVG icons, cleaner layout, topic test fix
+- 2026-12-02 Permit Dec 2i: State pages: test cards, Exam Simulator, topic tests, Mistakes Bank
+- 2026-12-02 Permit Dec 2h: Florida +34 handbook questions
+- 2026-12-02 Permit Dec 2g: Texas +22, New York +12 handbook questions
+- 2026-12-02 Permit Dec 2f: Colorado: 28 new handbook questions
+- 2026-12-02 Permit Dec 2e: 122 new all-state driving questions; titles show full totals (about 250 per state)
+- 2026-12-02 SEO Dec 2d: Schema on /apps and /giveaway
+- 2026-12-02 Quality Dec 2c: CompTIA Tech+: 38 answer-length giveaways removed
+- 2026-12-02 SEO Dec 2b: Permit pages: DMV keyword in titles
+- 2026-12-02 SEO Dec 2: Shorter titles and meta descriptions: home page and all 54 permit pages
+- 2026-12-01 Site review: one free offer (through Dec 31) everywhere, one email, better /apps title
+- 2026-12-01 Security+ batch C: Security+ SY0-801: +41 scenario questions toward official domain weights; no long-answer giveaways
+- 2026-12-01 TEMPORARY: business address in solvinglifewith.com footers for Apple enrollment (remove ~Dec 15)
+- 2026-12-01 Kids app: full width on iPad and other tablets
+- 2026-12-01 CompTIA in the quick picker, Tech+ on the home list, fix course cards showing the EDPNA description
+- 2026-12-01 push_site.sh: keep CLAUDE.md (internal notes) off the public site branch
+- 2026-12-01 iOS apps: support iOS 15+ (Capacitor 8), fix iOS 15 script crash, notch padding, hide install card in apps
+- 2026-12-01 AI search: llms.txt, About page with FAQ schema, robots.txt for AI bots
+- 2026-12-01 mac-setup: one local model (UI-TARS-1.5-7B via LM Studio) for screen control + document reading
+- 2026-12-01 tools/mac-setup.sh: one-command MacBook setup (dev tools, local AI, tax workflow scripts)
+- 2026-12-01 CLAUDE.md: every Claude session coordinates via the Claude Team Hub
+- 2026-12-01 Apps page: kids card, tax card, CompTIA/citizenship/permit links for ad landing
+- 2026-12-01 Handoff: work board, ship guard, native projects
+- 2026-12-01 Add Capacitor native projects (Android + iOS) for Mac handoff; no keys
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 Version 2026-12-01ae: Native app sign-in via email code, synced with web
+- 2026-12-01 Version 2026-12-01ad: Series 65: 38 more full explanations
+- 2026-12-01 Version 2026-12-01ac: Tax site: OLT Pro Web uploads
+- 2026-12-01 Version 2026-12-01ab: Series 65: 35 fuller explanations
+- 2026-12-01 Version 2026-12-01aa: Tax site copy: email, text, WhatsApp first
+- 2026-12-01 Version 2026-12-01z: Group promo code links (?code=), USA-wide wording
+- 2026-12-01 Version 2026-12-01y: Tech+ bank D: 307 questions
+- 2026-12-01 Version 2026-12-01x: SEO: free CompTIA Tech+ practice questions page
+- 2026-12-01 Version 2026-12-01w: Cross-link solvinglifellc.com and solvinglifewith.com
+- 2026-12-01 Version 2026-12-01v: Tech+ bank C (247 Q); stop gh-pages pushes
+- 2026-12-01 Version 2026-12-01u: Tech+ Mission step-by-step solutions
+- 2026-12-01 Version 2026-12-01t: EA two-year review round 4: 41 items rewritten for 2026 law
+- 2026-12-01 Version 2026-12-01s: EA two-year review round 3: changed-law topics triaged, 603 twins
+- 2026-12-01 Version 2026-12-01r: EA two-year review round 2: 419 twins, law-date-safe year shift
+- 2026-12-01 Version 2026-12-01q: Core 2 Windows/Linux labs, 6 Tech+ labs
+- 2026-12-01 Version 2026-12-01p: Tech+ bank B (187 Q), answer-length rebalance
+- 2026-12-01 Version 2026-12-01o: Kids math tracks: diagrams, worked solutions, 12 new lessons
+- 2026-12-01 Version 2026-12-01n: Kids: animated diagrams, step-by-step solutions, AMC 8 24 lessons, math-first path
+- 2026-12-01 Version 2026-12-01m: Becoming Genius: AMC 8 prep track, unlocks after math tracks
+- 2026-12-01 Version 2026-12-01l: CompTIA Tech+ app (part 21) and Tech+ Mission kids track
+- 2026-12-01 Version 2026-12-01k: EA: 2025 and 2026 exam-year versions for every year-dependent question; owner set #4
+- 2026-12-01 Version 28ha: EA: owner's questions 26-47 with 2025 and 2026 versions
+- 2026-12-01 Version 28gz: Tinted secondary buttons app-wide (no white buttons on light backgrounds)
+- 2026-12-01 Version 28gy: CompTIA lab list redesign and icon fix
+- 2026-12-01 Version 28gx: A+ Core 2: full objective coverage batch and Linux lab
+- 2026-12-01 Version 28gw: CompTIA: objective gap questions and exam-style PBQ labs
+- 2026-12-01 Version 28gv: Security+ Windows hardening lab
+- 2026-12-01 Version 28gu: Network+ switch/router configuration lab
+- 2026-12-01 Site 2026-12-01j: Hub: refreshed question count 8,600+
+- 2026-12-01 Version 28gt: EA Part 1: owner's 19 gross income questions
+- 2026-12-01 Version 28gs: EA Part 1: 25 original gross income questions
+- 2026-12-01 Version 28gr: CompTIA lessons: one unit per exam domain
+- 2026-12-01 Version 28gq: CompTIA lesson units
+- 2026-12-01 Version 28gp: A+ Core 2 troubleshooting simulator
+- 2026-12-01 Version 28go: SIE harder scenario questions
+- 2026-12-01 Media: CompTIA ad video
+- 2026-12-01 Site 2026-12-01i: Podcast page: all CompTIA episodes
+- 2026-12-01 Media: Free CompTIA A+ Course episode 8
+- 2026-12-01 Media: Free CompTIA A+ Course episode 7
+- 2026-12-01 Site 2026-12-01h: Podcast page: Network+ complete, A+ ep 6
+- 2026-12-01 Media: Free CompTIA Network+ Course episode 1
+- 2026-12-01 Media: Free CompTIA A+ Course episode 6
+- 2026-12-01 Site 2026-12-01g: Podcast page: A+ ep 5, Network+ ep 2
+- 2026-12-01 Media: Free CompTIA Network+ Course episode 2
+- 2026-12-01 Media: Free CompTIA A+ Course episode 5
+- 2026-12-01 Site 2026-12-01f: Podcast page: Network+ show, A+ ep 4
+- 2026-12-01 Media: Free CompTIA A+ Course episode 4
+- 2026-12-01 Media: Free CompTIA Network+ Course episode 3
+- 2026-12-01 Site 2026-12-01e: Podcast page: Security+ complete, A+ ep 3
+- 2026-12-01 Media: Free CompTIA A+ Course episode 3
+- 2026-12-01 Media: Free CompTIA Security+ Course episode 1
+- 2026-12-01 Version 28gn: Network+ and Security+ troubleshooting simulators
+- 2026-12-01 Version 28gm: A+ Core 1 batch C; podcast page update
+- 2026-12-01 Media: Free CompTIA A+ Course episode 2
+- 2026-12-01 Media: Free CompTIA Security+ Course episode 2
+- 2026-12-01 Site 2026-12-01d: Podcast page lists CompTIA Security+ show
+- 2026-12-01 Media: Free CompTIA Security+ Course episode 3
+- 2026-12-01 Site 2026-12-01c: Podcast page lists CompTIA A+ show; hub footer links all state permit pages
+- 2026-12-01 Media: Free CompTIA A+ Course episode 1
+- 2026-12-01 Version 28gl: CompTIA labs set 2 (Core 2, Network+, Security+) and chess in Brain Game Battles
+- 2026-12-01 Version 28gi: Network+ batch B: 78 questions on N10-009
+- 2026-12-01 Version 28gh: Security+ batch B: 78 questions on SY0-801 objectives
+- 2026-12-01 Site 2026-12-01b: CompTIA A+, Network+ and Security+ free practice question pages; podcast page ready for CompTIA shows; hub cards link the free pages
+- 2026-12-01 Version 28gg: Learning Hub premium redesign
+- 2026-12-01 Version 28gg: Hub: readable dark secondary buttons
+- 2026-12-01 Version 28gg: A+ hands-on simulators
+- 2026-12-01 Version 28gf: 25 original EA questions on Circular 230 and sole proprietorships
+- 2026-12-01 Version 28ge: A+ Core 1 batch B
+- 2026-11-30 Version 28gd: CompTIA labs and performance-based practice
+- 2026-11-30 Version 28gc: Security+ batch A
+- 2026-11-30 Version 28gb: Network+ batch A
+- 2026-11-30 Version 28ga: A+ Core 2 batch A
+- 2026-11-30 Version 28fz: A+ Core 1 batch A
+- 2026-11-30 Version 28fy: Mega Mix battle; tax services on the Learning Hub
+- 2026-11-30 Version 28fx: CompTIA A+, Network+, Security+ beta sections
+- 2026-11-30 Version 28fw: solvinglifewith.com home becomes the Learning Hub
+- 2026-11-30 Version 28fw: Kids track: Terminals, Servers and AI
+- 2026-11-30 Version 28fv: Total days and hours; Reversi and Mancala
+- 2026-11-30 Version 28fu: Brain game battles: checkers, Connect Four, dots and boxes
+- 2026-11-30 Version 28ft: No-internet QR battles between two phones
+- 2026-11-30 Version 28fs: Kids message board with grown-up moderation
+- 2026-11-30 Version 28fr: Genius levels for Government, Cyber, Crypto
+- 2026-11-30 Version 28fq: Badge on the board; genius-level lessons
+- 2026-11-30 Version 28fp: Creator badge always shows; 16 deeper lessons
+- 2026-11-30 Version 28fo: Kids: 83 more lesson questions, 80% pass
+- 2026-11-30 Version 28fn: Citizenship videos, 123 kids questions, Tomas App Creator badge
+- 2026-11-30 Version 28fm: Kids plan tiles tap and pulse; freeze report; 15 EA gross income questions
+- 2026-11-30 Version 28fl: Kids: best phone voice picker, voice tip, 3 new themes
+- 2026-11-30 Version 28fk: Kids: more avatars, 3 new tracks, screen usage, leaderboard avatars
+- 2026-11-30 Version 28fj: EA landing page goes straight into 5 questions
+- 2026-11-30 Version 28fi: Daily study reminder after the first 5 questions
+- 2026-11-30 Version 28fh: Kids setup: leaderboard name hint
+- 2026-11-30 Version 28fg: Kids leaderboard: top 5 and See all
+- 2026-11-30 Version 28ff: Kids: 5 advanced tracks, lessons ordered by age and performance
+- 2026-11-30 Version 28fe: Kids leaderboard shows the name typed in the app
+- 2026-11-30 Version 28fd: Kids: leaderboard strip near the top
+- 2026-11-30 Version 28fc: Study app start screen: one tap into 5 questions
+- 2026-11-30 Version 28fb: Free apps open with a live question for new visitors
+- 2026-11-30 Version 28fa: build id bump so installed apps pick up the crash guard
+- 2026-11-30 Version 28fa: EA advising questions; citizenship app early-start crash guard
+- 2026-11-30 Version 28ez: EA Part 1: 14 new advising questions
+- 2026-11-30 Version 28ey: EA Part 1: 11 new taxation questions
+- 2026-11-30 Version 28ex: CDL tread question: equal-length choices
+- 2026-11-30 Version 28ew: question card on EA, Series 65, CDL and EA guide pages
+- 2026-11-30 Version 28ev: EA Part 1: 13 new information return questions
+- 2026-11-30 Version 28eu: landing pages: try-a-question hero card, trust chips, fresher design
+- 2026-11-30 Version 28et: kids step-by-step math lessons; study time card in all apps
+- 2026-11-30 Version 28es: EA Part 1: 12 new tax computation questions
+- 2026-11-30 Version 28er: EA Part 1: 12 new advising questions
+- 2026-11-30 Version 28eq: EA Part 1: 14 new filing requirement and deadline questions
+- 2026-11-30 Version 28ep: EA Part 1: 13 new taxation questions
+- 2026-11-30 Version 28eo: EA Part 1: 14 new advising questions
+- 2026-11-30 Version 28en: EA Part 1: 18 new filing status and dependent questions
+- 2026-11-30 Version 28em: EA Part 1: 16 new taxation questions
+- 2026-11-30 Version 28el: EA Part 1: 17 new advising questions
+- 2026-11-30 Version 28ek: Series 65: 24 new investment vehicle questions
+- 2026-11-30 Version 28ej: EA Part 1: 20 new taxation questions
+- 2026-11-30 Version 28ei: EA Part 1: 22 new advising questions
+- 2026-11-30 Version 28eh: Series 65: 23 new client strategy questions
+- 2026-11-30 Version 28eg: EA Part 1: 21 new residency and due diligence questions
+- 2026-11-30 Version 28ef: Series 65: 24 new economics and business information questions
+- 2026-11-30 Version 28ee: EA Part 1: 26 new Taxation and Advising questions
+- 2026-11-30 Version 28ed: Series 65: 26 new section III questions on outline gaps
+- 2026-11-30 Version 28ec: crash reports from visitors' phones (max 3 per load)
+- 2026-11-30 Version 28eb: kids: new icon, open kids inside study app, own-icon guide, parent profile, leaderboard from 1 player
+- 2026-11-30 Version 28ea: iPhone: install identity written early in head (kids app installs as its own app); Open in Safari button
+- 2026-11-30 Version 28dz: battle: 9 fun modes (party, cool kid facts, friend smarts, emoji, riddles, weird but true, odd one out, count, scramble)
+- 2026-11-29 Version 28dy: battle: offline one-phone modes (take turns, split screen)
+- 2026-11-29 Version 28dx: battle: fix question error and kick-out, 8 modes, resume after reload, card on top
+- 2026-11-29 Version 28dw: kids Brain Battle: two phones, same 7 questions, live
+- 2026-11-29 Version 28dv: Kids: first-open install guide and leaderboard (hero names, opens at 5 players)
+- 2026-11-29 Version 28du: SEO: shorter titles and descriptions; EA question count corrected to 3,200+
+- 2026-11-29 Version 28dt: Kids: Genius Shorts and reward reels work offline (auto-save when watched, Save all button)
+- 2026-11-29 Version 28ds: Kids: 121 Genius Shorts (season 6)
+- 2026-11-29 Version 28dr: Kids: 103 Genius Shorts; Shorts card titles readable (dark on white)
+- 2026-11-29 Version 28dq: Kids: 89 Genius Shorts (season 4 + start of season 5); EDPNA: 22 new questions on thin topics
+- 2026-11-29 Version 28dp: Kids: Genius Shorts season 3 (61 total) and Reward Theater with 10 reels
+- 2026-11-29 Version 28do: Kids: estimated grade levels on Shorts, Explorer map and report card; Brain Scan shows grade card again
+- 2026-11-29 Version 28dm: Genius Shorts season 2 (20 dialog shorts with a new cast), mid-video prediction pauses, shorts inside lessons and quizzes
+- 2026-11-29 Version 28dl: Genius Shorts quick check: dark text on white so the question and answers are easy to read
+- 2026-11-29 Version 28dk: EA Part 3: 20 more questions in the owner's preferred exam style (Appeals, record keeping, building the case)
+- 2026-11-29 Version 28dj: EA Part 3: questions on the refund-deadline, conflict-of-interest, preparer-penalty and levy traps, plus IRS outline topic drills (1A-4C)
+- 2026-11-29 Version 28di: Customs Broker: 18 new questions on the thinnest exam areas (records, rulings, TIB, partner agencies, Chapter 98)
+- 2026-11-29 Version 28dh: EA Part 3: 22 questions on the taxpayer's financial situation (collection standards, RCP, 433 forms)
+- 2026-11-29 Version 28dg: Brain Boost questions every 5 minutes of play instead of 2
+- 2026-11-29 Version 28df: Texas Adjuster: 29 new questions on the thinnest official topics, verified Texas rules, fairer answer lengths
+- 2026-11-29 Version 28de: Genius Shorts (21 anime-style fact videos with quick checks) and Brain Boost study breaks inside every game
+- 2026-11-29 Version 28dd: Becoming Genius: Genius Coach (explains its choices, reacts to pace and mistakes) and AI and Robots lessons
+- 2026-11-29 Version 28dc: Becoming Genius: daily path rotates through every learning area with spaced review
+- 2026-11-29 Version 28db: EA Parts 1 and 2: 20 new questions on the thin official-sample topics
+- 2026-11-29 Version 28da: MLO: 20 new questions on thin topics
+- 2026-11-29 Version 28cz: SIE: 23 new questions on thin topics
+- 2026-11-29 Version 28cy: Becoming Genius: 49 new quiz questions (science, coding, English, geography)
+- 2026-11-29 Version 28cx: Series 65: 22 new questions on thin topics
+- 2026-11-29 Version 28cw: EA Part 3: 14 more questions (partnership audits, third party designee, burden of proof, jeopardy)
+- 2026-11-29 Version 28cv: Driver test: fairer answer choices on 13 general questions
+- 2026-11-29 Version 28cu: EA Part 3: 18 new questions on Circular 230 proceedings, CDP, installment agreements, CAF
+- 2026-11-29 Version 28ct: Motorcycle set 2: fairer answer choices
+- 2026-11-29 Version 28cs: Motorcycle test: fairer answer choices on 27 questions
+- 2026-11-29 Version 28cr: CDL: fairer answer choices on 35 more questions
+- 2026-11-29 Version 28cq: CDL: fairer answer choices on 40 questions; EA Part 3 duplicate question fixed
+- 2026-11-29 Version 28cp: Site: compact phone header so the headline shows on the first screen
+- 2026-11-29 Version 28co: State permit pages: official test length for North Carolina, Nevada, Indiana
+- 2026-11-29 Version 28cn: Home and apps banner: 7 days free offer after Dec 6 until Dec 31
+- 2026-11-29 Version 28cm: State permit pages: official test length for Virginia, Arizona, Oregon
+- 2026-11-29 Version 28cl: State permit pages: official test length and passing score for Washington and California
+- 2026-11-29 Version 28ck: Product and podcast pages: sign-in box styled and inside the page
+- 2026-11-29 Version 28cj: Citizenship page: style the main Start button (was unstyled grey)
+- 2026-11-29 Version 28ci: Special announcement episode (7 days free, incl. Becoming Genius) in the EA and Series 65 audio lists
+- 2026-11-29 Media: special announcement adds Becoming Genius kids app
+- 2026-11-29 Media: special announcement, every study app free for 7 days (podcast bonus episode + video)
+- 2026-11-29 Version 28ch: 7 days free: everyone who signs in by Dec 31 gets every app free for 7 days (server rule + wording)
+- 2026-11-29 Version 28cg: Citizenship page: app link inside 'Study all 128' from question 11 on (was only at the end of 128)
+- 2026-11-29 Version 28cf: Study app pages: link-preview tags (og title, description, image) for the full app and the citizenship, permit, motorcycle and CDL light pages
+- 2026-11-29 Version 28ce: Share image for solvinglifellc.com (og/llc.png) hosted on solvinglifewith.com
+- 2026-11-29 Version 28cd: Share images (og:image 1200x630 + twitter card) on all 72 site pages: citizenship, permit, motorcycle, EA, Series 65, CDL, default
+- 2026-11-29 Version 28cc: SEO: shorter titles on 51 state permit pages and the EA/CDL landing pages so Google shows them whole
+- 2026-11-29 Version 28cb: Landing pages: FAQ 'Is it free?' switches to the 1-hour wording after Dec 6 (build-time and in-page)
+- 2026-11-29 Version 28ca: Tracking: skip automated browsers, add engaged event (15 s + real interaction)
+- 2026-11-29 Version 28bz: Landing pages for EA, Series 65, CDL; hero CTAs; funnel events
+- 2026-11-29 Version 28by: Light single-app pages for citizenship, driving, motorcycle, CDL (61% smaller first download)
+- 2026-11-29 Version 28bx: Fix dead Facebook links (Page has no username)
+- 2026-11-29 Version 28bw: Free-week wording on sign-in badge and modal; journey test
+- 2026-11-29 Version 28bv: Podcast page
+- 2026-11-29 Media: Free Series 65 Course episode 12
+- 2026-11-29 Version 28bu: Home free-tools section; learner's permit titles MD/MA
+- 2026-11-29 Media: Free Series 65 Course episode 11
+- 2026-11-29 Media: Free Series 65 Course episode 10
+- 2026-11-29 Media: Free Series 65 Course episode 9
+- 2026-11-29 Media: Free Series 65 Course episode 8
+- 2026-11-29 Media: Free Series 65 Course episode 7
+- 2026-11-29 Version 28bt: Score-screen app button on free tests; state pages open app on that state
+- 2026-11-29 Version 28bs: Loading message while the app downloads
+- 2026-11-29 Site 2026-11-29e: Short links keep tracking tags
+- 2026-11-29 Media: Free Series 65 Course episode 6
+- 2026-11-29 Version 28br: 10-minute taste before sign-in on paid apps
+- 2026-11-29 Site 2026-11-29d: State permit FAQ: official test lengths for FL, IL, NY
+- 2026-11-29 Media: Free Series 65 Course episode 5
+- 2026-11-29 Media: Free Series 65 Course episode 4
+- 2026-11-29 Site 2026-11-29c: Investigation fixes: admin link, apps wording, giveaway, canonicals, grammar
+- 2026-11-28 Social 2026-11-29b: Stop automatic TikTok drafts; log investigation actions
+- 2026-11-28 Version 28bq: Motorcycle bank to 130; civics number format
+- 2026-11-28 Version 28bp: MLO bank to 232, 2027 loan limits
+- 2026-11-28 Version 28bo: EA due dates fixed; Texas adjuster bank to 186
+- 2026-11-28 Version 28bn: Landing page matches the all-services ad
+- 2026-11-28 Version 28bm: All-services ad video
+- 2026-11-28 Version 28bl: Videos with original beats
+- 2026-11-28 Media: EA Part 3 bonus episode
+- 2026-11-28 Version 28bk: Music-free ad videos
+- 2026-11-28 Version 28bj: Game show episode; smaller trailer
+- 2026-11-28 Version 28bi: Career apps free sketch video
+- 2026-11-28 Version 28bh: Free week trailer video
+- 2026-11-28 Version 28bg: Free week: all study apps free with sign-in through Dec 6
+- 2026-11-28 Version 28bf: 45-second promo video
+- 2026-11-28 Version 28be: Quiz posting plan
+- 2026-11-28 Version 28bd: Quiz videos for Shorts and Reels
+- 2026-11-28 Version 28bc: App audio re-recorded: EA spoken as enrolled agent, acronyms spelled clearly
+- 2026-11-28 Version 28bb: Enrolled agent exam guide page; store category SEO
+- 2026-11-28 Version 28ba: Tax season 2027 vertical video
+- 2026-11-28 Version 28az: Tax season 2027 social images
+- 2026-11-28 Version 28ay: Free printable PDF of the 128 civics questions with Spanish (tools/cit_pdf.py), linked from the citizenship page
+- 2026-11-28 Version 28ax: SEO: FAQ and breadcrumb structured data on 52 permit pages (state test length from handbooks), learner's permit wording, study guide; citizenship English test section; meta descriptions for apps and giveaway; giveaway linked from home
+- 2026-11-28 Version 2026-11-29a · Nov 29: SEO autopilot: anonymous visit counter on free pages and apps, privacy note
+- 2026-11-28 Version 2026-11-28aw · Nov 28: SEO: direct internal links (no .html redirects) on free pages
+- 2026-11-28 Version 2026-11-28av · Nov 28: IndexNow key; Texas Adjuster round 2
+- 2026-11-28 Version 2026-11-28au · Nov 28: Texas Adjuster round 2
+- 2026-11-28 Version 2026-11-28at · Nov 28: New app: Texas Adjuster Prep
+- 2026-11-28 Version 2026-11-28as · Nov 28: MLO in bundle lists
+- 2026-11-28 Version 2026-11-28ar · Nov 28: MLO Prep round 2
+- 2026-11-28 Version 2026-11-28aq · Nov 28: New app: MLO Prep (SAFE MLO test)
+- 2026-11-28 Version 2026-11-28ap · Nov 28: Driver test: SD, ME, NH deeper
+- 2026-11-28 Version 2026-11-28ao · Nov 28: Driver test: AL, SC, WI deeper
+- 2026-11-28 Version 2026-11-28an · Nov 28: Remove duplicate CT question
+- 2026-11-28 Version 2026-11-28am · Nov 28: Driver test: CT, MS, NE deeper
+- 2026-11-28 Version 2026-11-28al · Nov 28: Driver test: VT, WV, WY deeper
+- 2026-11-28 Version 2026-11-28ak · Nov 28: Driver test: RI and UT deeper
+- 2026-11-28 Version 2026-11-28aj · Nov 28: Driver test: ND and OR deeper
+- 2026-11-28 Version 2026-11-28ai · Nov 28: Motorcycle and CDL diagrams
+- 2026-11-28 Version 2026-11-28ah · Nov 28: Driver test: LA, MT, HI deeper
+- 2026-11-28 Version 2026-11-28ag · Nov 28: Driver test: ID, AR, DE deeper
+- 2026-11-28 Version 2026-11-28af · Nov 28: Driver test: AK, KS, NV, NM deeper
+- 2026-11-28 Version 2026-11-28ae · Nov 28: EA Part 2 and 3: 27 scenario questions from the charts
+- 2026-11-28 Version 2026-11-28ad · Nov 28: iPhone: audio keeps playing with the screen locked
+- 2026-11-28 Version 2026-11-28ac · Nov 28: EA Part 2 and 3 key charts
+- 2026-11-28 Version 2026-11-28ab · Nov 28: Social links in every app
+- 2026-11-28 Version 2026-11-28aa · Nov 28: Invite 2 friends, get CDL Prep free
+- 2026-11-28 Version 2026-11-28z · Nov 28: Sign pictures, support banner, share prompts
+- 2026-11-28 Version 2026-11-28y · Nov 28: Free apps and pages link to tax services and paid apps
+- 2026-11-28 Version 2026-11-28x · Nov 28: Visuals: road sign pictures, real app icons in header
+- 2026-11-28 Version 2026-11-28w · Nov 28: Driver test: Kentucky and Oklahoma deeper
+- 2026-11-28 Version 2026-11-28v · Nov 28: Driver test: +26 shared questions
+- 2026-11-28 Version 2026-11-28u · Nov 28: Driver test: 5 states rechecked vs official manuals
+- 2026-11-28 Version 2026-11-28t · Nov 28: Iowa crash question wording
+- 2026-11-28 Version 2026-11-28s · Nov 28: Driver test: Iowa and Alabama fuller
+- 2026-11-28 Version 2026-11-28r · Nov 28: Driver test: fuller sets for 7 thin states
+- 2026-11-28 Version 2026-11-28q · Nov 28: Driver test: all 50 states
+- 2026-11-28 Version 2026-11-28p · Nov 28: Driver test: 8 more states (45 total)
+- 2026-11-27 Version 2026-11-28o · Nov 28: CDL: pre-trip checklist, more doubles and tanker questions
+- 2026-11-27 Version 2026-11-28n · Nov 28: Podcast: byte ranges for iPhone, current part first
+- 2026-11-27 Version 2026-11-28m · Nov 28: Recorded voice: tap-to-start fix and no-sound watchdog; Podcast button in the top bar
+- 2026-11-27 Version 2026-11-28l · Nov 28: CDL: pre-trip inspection questions from the handbook
+- 2026-11-27 Version 2026-11-28k · Nov 28: Tax site: approved price list, comparison column, price-beat guarantee
+- 2026-11-27 Version 2026-11-28j · Nov 28: CDL app: all endorsements, pre-trip, Texas rules, chooser
+- 2026-11-27 Version 2026-11-28i · Nov 28: Access PDFs match the email; refund removes access; wording
+- 2026-11-27 Version 2026-11-28h · Nov 28: Diagnostic test can be left and continued later
+- 2026-11-27 Version 2026-11-28g · Nov 28: Access instruction PDFs for the two store products
+- 2026-11-27 Version 2026-11-28f · Nov 28: Cover images for the two store products; history notes
+- 2026-11-27 Version 2026-11-28e · Nov 28: Hub page: state picker, CDL card, FAQ; driving app accepts a chosen state
+- 2026-11-27 Version 2026-11-28d · Nov 28: CDL app can be bought alone: per-app access and paywall
+- 2026-11-27 Version 2026-11-28c · Nov 28: CDL Permit Prep app: general knowledge, air brakes, combination vehicles
+- 2026-11-27 Version 2026-11-28b · Nov 28: Driving: Wisconsin, Oregon, Oklahoma, Kentucky, Nevada, Utah, South Carolina
+- 2026-11-27 Version 2026-11-28a · Nov 28: Driving: Kansas, Mississippi, Idaho, Alaska, Montana, Connecticut, Hawaii
+- 2026-11-27 Version 2026-11-27s · Nov 27: Driving: Alabama and Iowa from official manuals
+- 2026-11-27 Version 2026-11-27r · Nov 27: Driving: Indiana and Minnesota from official manuals
+- 2026-11-27 Version 2026-11-27q · Nov 27: Driving: Arizona, Massachusetts and Tennessee from official manuals
+- 2026-11-27 Version 2026-11-27p · Nov 27: Driving: Maryland and Missouri; own icons for the free apps
+- 2026-11-27 Version 2026-11-27o · Nov 27: Driving app: choose your state, test wording, direct app links
+- 2026-11-27 Version 2026-11-27n · Nov 27: Free app links open the app directly so older saved copies update first
+- 2026-11-27 Version 2026-11-27m · Nov 27: Driving: Virginia and Washington questions from official manuals
+- 2026-11-27 Version 2026-11-27l · Nov 27: Driving: New Jersey questions from 2026 Driver Manual
+- 2026-11-27 Version 2026-11-27k · Nov 27: Motorcycle: 8 more Texas questions from TDLR manual
+- 2026-11-27 Version 2026-11-27j · Nov 27: Driving: Illinois questions from Rules of the Road 2026
+- 2026-11-27 Version 2026-11-27i · Nov 27: Motorcycle: Texas questions from the TDLR manual (Rev. 01/07/2025)
+- 2026-11-27 Version 2026-11-27h · Nov 27: Driving: Michigan (SOS-133 Rev. 10/2026) and North Carolina questions
+- 2026-11-27 Version 2026-11-27g · Nov 27: Motorcycle questions checked against the California DL 665 handbook as well
+- 2026-11-27 Version 2026-11-27f · Nov 27: Motorcycle questions rebuilt on the official Georgia Motorcycle Operators Manual
+- 2026-11-27 Version 2026-11-27e · Nov 27: Motorcycle: 72 questions, and a motorcycle add-on section inside the driving app
+- 2026-11-27 Version 2026-11-27d · Nov 27: Driving: Ohio and Georgia questions from the official manuals
+- 2026-11-27 Version 2026-11-27c · Nov 27: Driving: Pennsylvania questions (PUB 95)
+- 2026-11-27 Version 2026-11-27b · Nov 27: Free apps in the study engine: citizenship, driving, motorcycle
+- 2026-11-27 Version 2026-11-27a · Nov 27: free tests page redesign; driving test repeats missed questions; new voices in anchor videos
+- 2026-11-27 Version 2026-11-27a · Nov 27: free tests: sign-in window path; notes
+- 2026-11-27 Version 2026-11-27a · Nov 27: ads: combined free-tests video and paid services video
+- 2026-11-27 Version 2026-11-27a · Nov 27: free tests: Google sign-in window, hub features free tests; videos use solvinglifellc.com
+- 2026-11-27 Version 2026-11-27a · Nov 27: free tests: save-progress sign-in; admin: customers, email all, free tests, videos
+- 2026-11-27 Version 2026-11-27a · Nov 27: ads: game show videos
+- 2026-11-27 Version 2026-11-27a · Nov 27: ads: five promo videos
+- 2026-11-26 Version 2026-11-27a: Site: share button handles blocked clipboard
+- 2026-11-26 Version 2026-11-27a: Site: free pages ask for a like, share and follow, with a share button; tax questions and preparation card
+- 2026-11-26 Version 2026-11-27a: Site: full tax services wording on free pages; ad images
+- 2026-11-26 Version 2026-11-27a: Site: ad images (JPEG) and slideshow video
+- 2026-11-26 Version 2026-11-27a: Site: ad images for social posts
+- 2026-11-26 Version 2026-11-27a: Site: every free page ends with a block linking tax help, study apps, podcasts and social accounts
+- 2026-11-26 Version 2026-11-27a: Site: citizenship test page also points to the study apps
+- 2026-11-26 Version 2026-11-27a: Site: state-specific permit questions for Florida and New York
+- 2026-11-26 Version 2026-11-27a: Site: state-specific permit questions for Colorado, California and Texas from the official handbooks
+- 2026-11-26 Version 2026-11-27a: Site: free U.S. citizenship test, driver's license and motorcycle permit practice tests (all states)
+- 2026-11-26 Version 2026-11-27a: Site: IndexNow key file
+- 2026-11-26 Version 2026-11-27a: Site: canonical and sitemap addresses without .html
+- 2026-11-26 Version 2026-11-27a: EA exam-year switch with tax year 2026 items; Customs: 278 official past exam questions (2024-2025); free practice-question pages and sitemap; faster home screen
+- 2026-11-26 Version 2026-11-26z: Customs Broker: 33 original questions on GRIs, valuation, entry types, liquidation, protests and bonds
+- 2026-11-26 Version 2026-11-26y: SIE: 85 new questions (round 4), Part 3 duplicate lien question reworded, HISTORY notes for the Nov 26 work block
+- 2026-11-26 Version 2026-11-26x: Reddit helper: one task at a time with 3 big steps, daily goal dots, done/skip return to today
+- 2026-11-26 Site: free exam podcasts section with Spotify, YouTube, Pocket Casts and RSS links
+- 2026-11-26 Media: Free EA Course episode 24
+- 2026-11-26 Version 2026-11-26w: Reddit helper: daily limits, 9:1 helpful-to-promo meter, 14-day per-group promo spacing, rules checkbox before posts, skip button, this-week search
+- 2026-11-26 Media: Free EA Course episode 23
+- 2026-11-26 Media: Free EA Course episode 22
+- 2026-11-26 Media: Free EA Course episode 21
+- 2026-11-26 Media: Free EA Course episode 20
+- 2026-11-26 Media: Free EA Course episode 14
+- 2026-11-26 Media: Free EA Course episode 13
+- 2026-11-26 Media: Free EA Course episode 12
+- 2026-11-26 Media: Free EA Course episode 11
+- 2026-11-26 Media: Free EA Course episode 10
+- 2026-11-26 Media: Free EA Course episode 9
+- 2026-11-26 Media: Free EA Course episode 8
+- 2026-11-25 Media: Free EA Course episode 7
+- 2026-11-25 Media: Free EA Course episode 6
+- 2026-11-25 Media: Free EA Course episode 5
+- 2026-11-25 Media: Free EA Course episode 4
+- 2026-11-25 Media: Free EA Course episode 3
+- 2026-11-25 Media: Free EA Course episode 2
+- 2026-11-25 Version 2026-11-26v: Round 5: 20 Part 2 + 16 Part 3 scenario questions for thinnest topics
+- 2026-11-25 Media: Free EA Course episode 1
+- 2026-11-25 Media: Free EA Course episode 19
+- 2026-11-25 Version 2026-11-26u · Nov 26: Part 2: 34 questions on the least-covered PSI outline topics
+- 2026-11-25 Version 2026-11-26t · Nov 26: Part 2 and 3: GPT batch 2 questions, exam-day tactics
+- 2026-11-25 Media: Free EA Course episode 18
+- 2026-11-25 Media: Free EA Course episode 17
+- 2026-11-25 Media: smaller episode 15 and 16 videos (under the 25 MB file limit)
+- 2026-11-25 Media: Free EA Course episode 16
+- 2026-11-25 Version 2026-11-26s · Nov 26: Part 3: 53 questions from GPT batch 1, checked and balanced
+- 2026-11-25 Media: Free EA Course episode 15
+- 2026-11-25 Version 2026-11-26r · Nov 26: Part 3: 50-question diagnostic set added
+- 2026-11-25 Version 2026-11-26q · Nov 26: Part 3: lien/levy code sections, data theft, Safeguards Rule, closing agreements
+- 2026-11-25 Version 2026-11-26p · Nov 26: Enrolled Agent Part 3: 36 new questions on the least-covered topics
+- 2026-11-25 Version 2026-11-26o · Nov 26: Podcast episodes button on each course home
+- 2026-11-25 Version 2026-11-26n · Nov 26: All 239 forms save for offline use; forms never spin forever; kids games lock zoom
+- 2026-11-25 Version 2026-11-26m · Nov 26: Enrolled Agent story questions: wrong answers balanced
+- 2026-11-25 Version 2026-11-26l · Nov 26: Clearer explanations on 84 questions across the exam apps
+- 2026-11-25 Version 2026-11-26k · Nov 26: Enrolled Agent: about 460 questions fixed so the right answer no longer stands out by length
+- 2026-11-25 Version 2026-11-26j · Nov 26: Series 65: 220 questions fixed so the right answer no longer stands out by length
+- 2026-11-25 Version 2026-11-26i · Nov 26: SIE, Customs Broker, EDPNA: wrong answers rewritten so the right answer no longer stands out by length
+- 2026-11-25 Version 2026-11-26h · Nov 26: Notary and CAA: 38 questions get wrong answers as long as the right one
+- 2026-11-25 Version 2026-11-26g · Nov 26: Kids: learning questions before Orbit Lab and Roadster Thrusters launches (bonus fuel / air tank + extra life)
+- 2026-11-25 Version 2026-11-26f · Nov 26: Kids: Roadster Thrusters (flying Roadster, traffic hops, upside-down tunnels, tilt), Cybercab + Semi, Tesla traffic, Starman, rumble/flash effects
+- 2026-11-25 Version 2026-11-26e · Nov 26: Kids: new Orbit Lab — real orbital physics, Moon trip, encounter predictor, re-entry heat, parachute, time warp
+- 2026-11-25 Version 2026-11-26d · Nov 26: Series 65: 12 economics questions; balanced answer lengths in new vehicle questions
+- 2026-11-25 Version 2026-11-26c · Nov 26: Series 65: 62 new questions (investment vehicles + ratios) to match NASAA weights
+- 2026-11-25 Version 2026-11-26b · Nov 26: Podcasts in every app: guest deep-dives in EDPNA, Customs Broker and SIE; Spotify links
+- 2026-11-25 Media: Free EA Course episode 14
+- 2026-11-25 Version 2026-11-26a · Nov 26: EDPNA: 28 new questions and 4 cards on conduct, sanctions, the 5-day rule, appeals and fees
+- 2026-11-25 Version 2026-11-25l · Nov 25: SIE and Customs Broker: stronger wrong answers so the right one never stands out by length
+- 2026-11-25 Media: Free Series 65 Course episode 3
+- 2026-11-25 Version 2026-11-25k · Nov 25: Podcast list: guest episodes and EA ep 13
+- 2026-11-25 Guest deep-dive episodes: EDPNA, Customs Broker, Enrolled Agent, Series 65, SIE; EA ep 13
+- 2026-11-25 Media: Free EA Course episode 13
+- 2026-11-25 Version 2026-11-25j · Nov 25: Customs Broker: 82 new questions and 5 study cards
+- 2026-11-25 Version 2026-11-25i · Nov 25: SIE: 129 new questions and 17 study cards (pool doubled)
+- 2026-11-25 Allow cross-site reads of podcast media
+- 2026-11-25 Media: Free Series 65 Course episode 2
+- 2026-11-25 Media: Free EA Course episode 12
+- 2026-11-25 Version 2026-11-25h · Nov 25: Bonus podcast episode in app feeds
+- 2026-11-25 Bonus episode: why these exams are worth it
+- 2026-11-25 Version 2026-11-25g: In-app podcast: EA and Series 65 audio screens list the free course episodes with a player (feeds copied next to the app); links to YouTube and Spotify
+- 2026-11-25 Media: Free EA Course episode 11
+- 2026-11-25 Media: Free Series 65 Course episode 1
+- 2026-11-25 Media: Free EA Course episode 10
+- 2026-11-25 Media: Free EA Course episode 9
+- 2026-11-25 Media: Free EA Course episode 8
+- 2026-11-25 Media: Free EA Course promo Short
+- 2026-11-25 Media: Free EA Course episode 7
+- 2026-11-24 Media: Free EA Course episode 6
+- 2026-11-24 Media: Free EA Course episode 5
+- 2026-11-24 Version 2026-11-25f: Audio screen links the Free EA Course podcast on YouTube; HISTORY notes for Nov 25
+- 2026-11-24 Media: Free EA Course episode 4
+- 2026-11-24 Podcast: RSS feed and cover for the Free EA Course
+- 2026-11-24 Media: Free EA Course episode 3
+- 2026-11-24 Media: Free EA Course episode 2
+- 2026-11-24 Version 2026-11-25e: Recorded voice: all 1,315 EA facts back, dollar amounts now spoken as words in every recording
+- 2026-11-24 Media: Free EA Course episode 1 (podcast MP3 + YouTube MP4)
+- 2026-11-24 Version 2026-11-25d: Cloud saves batched to once a minute and trial-time reports every 3 minutes; sync worker writes to KV only on change (stays under Cloudflare free daily limits)
+- 2026-11-24 Version 2026-11-25c: Recorded voice: 73 facts re-recorded with dollar amounts as words; 150 not yet re-recorded are paused (not played) until redone
+- 2026-11-24 Version 2026-11-25b: Audio smart mix: topics mixed randomly each time (weaker areas a bit more often) instead of always starting in the same section
+- 2026-11-24 Version 2026-11-25a: Fix: builds had a fixed version id, so installed apps never saw updates; every build now gets its own id
+- 2026-11-24 Version|App updates itself on the audio screen unless a review is playing: Allow updates on the audio setup screen; hold only while audio plays
+- 2026-11-24 Version|Audio: dollars and abbreviations read correctly; recorded voice (keeps playing in background) is now the default: Audio: speak dollar amounts as words, spell abbreviations letter by letter, default to background-capable recorded voice
+- 2026-11-24 Media: Form 1040-NR long video for YouTube upload
+- 2026-11-24 Version|Site update: Audio: all 3,767 read-aloud texts checked; fractions, cents, U.S., Rev. Proc., SSR, <, >, ½, bullets and nested parentheses read cleanly; no splits inside numbers
+- 2026-11-24 Version|Site update: Audio no longer cut off by automatic updates or cloud sync; update waits until audio or lesson ends
+- 2026-11-24 Version|Site update: Audio reads money and big numbers as words (one hundred thousand dollars), decimals as point
+- 2026-11-24 Version|Site update: Bundle now 5 apps (SIE added) on paywall and apps page
+- 2026-11-24 Version|Site update: SIE: 26 more cards and 46 more questions
+- 2026-11-24 Version|Site update: New SIE Prep course (FINRA Securities Industry Essentials) at /sie/
+- 2026-11-24 Version|Site update: Customs and bookkeeping 2027 dates and fees, paywall shows app name, HISTORY section 17
+- 2026-11-24 Version|Site update: Kids: Brick Bay drifting (skid marks, drift cash, Drift King trophies); cleaner session chips and a smaller parents button on phones
+- 2026-11-24 Version|Site update: EDPNA: 2027 COLA figures (SGA, TWP, SSI, QC, student exclusion) and the $128 user-fee cap from Dec 2026
+- 2026-11-24 Version|Site update: Series 65: Reg BI, dual registrants, accredited investor via license, exam basics and 2027 retest rules
+- 2026-11-24 Reddit helper: X/Facebook short version with filled-in X post link
+- 2026-11-24 Reddit helper: watch links for tax questions and ITIN
+- 2026-11-24 Reddit helper: exam talk watch links for every exam and next-app candidates
+- 2026-11-24 Reddit helper: areas, rules reminder, and Mark done brings the next topic from a pool
+- 2026-11-24 Version: Brick Bay: fireball explosions with embers, crumbled buildings catch cartoon fire and firefighters put it out, visible car damage (dents, cracked glass, loose bumper, smoke, flames)
+- 2026-11-24 Version: Brick Bay: crashes trigger at normal driving speed; bumping cops and the bandit also sends bricks flying
+- 2026-11-24 Version: EA: 2026-27 exam window cards (PSI, $317 per part, tax year 2025 law, Form 23); 2025 OBBBA figures verified
+- 2026-11-24 Version: Installed app: full-width Sign in with Google button (Google redirect sign-in)
+- 2026-11-24 Sync /gsi: also accept id_token from the OAuth form post
+- 2026-11-24 Version: Installed app: Google sign-in uses redirect mode (iPhone home-screen apps can't use the pop-up)
+- 2026-11-24 Sync server: Google redirect sign-in for installed iPhone apps (/gsi, /gsi/claim)
+- 2026-11-24 Version: Brick Bay: crash physics, cartoon explosions, toy-brick buildings crack and crumble (builders fix them), flying bricks, smoke, damaged cars fixed at the Spray Shop
+- 2026-11-24 Version: Home: CAA and Colorado Notary moved behind an EXTRA button
+- 2026-11-24 Version: Sign-in box: always light and readable in dark mode, Google button in English
+- 2026-11-24 Version: Paywall: Buy button goes straight to the 9 checkout and reminds buyers to use their sign-in email; sign-in button mentions email codes
+- 2026-11-24 Site update: TikTok captions page for inbox drafts; admin Social tab links it
+- 2026-11-24 Site update: HISTORY: launch day notes (sign-in, payments, admin, brand)
+- 2026-11-24 Sync server: check Wix orders right away when a buyer without access opens the app
+- 2026-11-24 Version: Admin dashboard at /admin (Google or email-code sign-in for info@solvinglifewith.com), Admin links on solvinglifewith.com, 41 new Customs Broker cards and 26 practice questions
+- 2026-11-24 Sync server: admin dashboard data route and social link storage
+- 2026-11-24 Version: Reopen the last section used; updates install automatically when no quiz is running
+- 2026-11-24 Version: Brand: Solving Life Academy name, shield logo and new install icons
+- 2026-11-24 Version: Sign-in box: email code option next to Google (works inside Messenger and Facebook)
+- 2026-11-24 Sync server: email-code sign-in (Resend), one account per email shared with Google sign-in
+- 2026-11-23 Version: In Messenger/Facebook/Instagram browsers the sign-in shows Open in Safari/Chrome instead of the Google button
+- 2026-11-23 Version: Service worker: never hand a failed or redirected page to the browser; fall back to the network
+- 2026-11-23 Version: Force https so Google sign-in origin always matches
+- 2026-11-23 Version: Copies on github.io and other preview hosts redirect to study.solvinglifewith.com so Google sign-in works
+- 2026-11-23 Version: Kids app: clear Sign in with Google button for parents
+- 2026-11-23 Version: Install card with button, Kids button shares the separate Kids app, EA card names Enrolled Agent and IRS SEE, apps page explains buying and installing
+- 2026-11-23 Version: Customs Broker card: own color and description on the home screen
+- 2026-11-23 Social: Reddit helper page with prefilled post links and copy-ready replies (Reddit API needs manual approval)
+- 2026-11-23 Site update: Media: early-access story videos
+- 2026-11-23 Site update: Media: kids Becoming Genius ad
+- 2026-11-23 Restore sync worker with Wix order access (overwritten by a site ship)
+- 2026-11-23 Restore Facebook story support (overwritten by a site ship)
+- 2026-11-23 Site update: Media: 4 amazing exams video
+- 2026-11-23 Social: daily Facebook Page video story with each day's Reel; facebook_post story option
+- 2026-11-23 Site update: Apps page: Buy one, get all four, Wix checkout button with automatic access
+- 2026-11-23 Sync server: automatic 12-month app access from paid Wix store orders (bundle product), hub field for the Wix API key, grants with end dates
+- 2026-11-23 Site update: New site: business structured data for Google and AI search, X link; history: listings and X setup
+- 2026-11-23 Social: X posts weekly from KV xw (Wednesdays 02:07 UTC) instead of daily; xw_get/xw_replace/xw_run actions
+- 2026-11-23 Social connector: X (Twitter) sign-in with PKCE, x_post tool with video upload, daily cross-post to X
+- 2026-11-23 Version 232: Free preview with Google sign-in, full access for paying users, promo codes, owner access hub
+- 2026-11-23 Sync server: adjustable preview length, extra minutes, promo codes
+- 2026-11-23 Sync server: app access (grants by email, 60-minute preview per Google account) and owner hub
+- 2026-11-23 Fun app ads (EA, Series 65, Customs Broker, kids)
+- 2026-11-24 Version 231: business payment plan fix, Form 3520 card, Forms 656 and 433-F explained, 28 Part 1 questions
+- 2026-11-23 Version 230: simple payment plan fix, Forms 9465 and 12153 explained, 56 questions for untested cards
+- 2026-11-23 Version 229: Forms 2553 and 8832 explained, 28 Part 3 representation questions, stale-fact audit
+- 2026-11-23 Version 228: 24 Part 3 questions on the filing process, reviewed before release; two cards re-recorded
+- 2026-11-23 Version 227: Form 1120 explained box by box, reviewed before release
+- 2026-11-23 Version 226: 26 worked Part 2 questions, reviewed before release
+- 2026-11-23 Version 225: 27 more story questions on the owner's weak topics, reviewed before release
+- 2026-11-23 Version 224: Second read of the six form explanations: fixes
+- 2026-11-23 Version 223: Form 1120-S explained box by box
+- 2026-11-23 Version 222: Form 1065 explained box by box
+- 2026-11-23 Version 221: Form 706 explained box by box
+- 2026-11-23 Version 220: Form 1041 explained box by box
+- 2026-11-23 Version 219: Form 709 explained box by box
+- 2026-11-23 Version 218: Form 8867 explained box by box; review of Part 1 set 16; FBAR penalty amounts
+- 2026-11-23 Version 217: Second-reader review of the 52 new questions: 3 fixes
+- 2026-11-23 Version 216: 35 story questions on the owner's weak topics
+- 2026-11-23 Version 215: 52 new exam questions for untested rules; study site and TikTok send fixes kept in source
+- 2026-11-23 Fix: study site opens again on Cloudflare (offline cache), TikTok send reads Drive directly; history notes
+- 2026-11-23 Version 214: Customs Broker Prep: 141 real CBP exam questions with official answers
+- 2026-11-23 Version 213: Becoming Genius gets its own app icon
+- 2026-11-23 Version 212: Google sign-in saves progress across devices for every Solving Life app
+- 2026-11-23 Site: grand opening bar, apostilles, payroll, social links, study apps, giveaway
+- 2026-11-23 History: restore the full notes (an earlier notes commit dropped older lines) and keep the new social sections
+- 2026-11-23 Grand opening v3: bookkeeping, payroll, small business, apostilles
+- 2026-11-23 Grand opening video v2: apps, all socials, website
+- 2026-11-23 Grand opening video
+- 2026-11-23 Giveaway rules: start when first posted on Instagram (Nov 23)
+- 2026-11-23 Giveaway video v2: animated, voiced, with a tax quiz
+- 2026-11-23 Giveaway rules: Instagram entries too
+- 2026-11-23 Giveaway video; cross-post can skip Facebook per item
+- 2026-11-23 Company site: official rules for the free tax prep giveaway (YouTube and TikTok)
+- 2026-11-23 Social: daily cross-post of each day's video to Facebook Reels and TikTok inbox when it goes public on YouTube
+- 2026-11-23 History: YouTube autopilot and app ads
+- 2026-11-23 Social: youtube_queue tool to view and fill the daily upload queue
+- 2026-11-23 Social: daily cron uploads the next 5 queued YouTube videos (KV ytq, log in ytlog)
+- 2026-11-23 Social: post Drive videos directly (drive_id on YouTube upload, signed public stream for Facebook/TikTok); Google sign-in asks Drive read access
+- 2026-11-23 Social: schedule YouTube uploads (publish_at) and add to a playlist
+- 2026-11-23 Social: youtube_api tool for playlists, titles and channel branding (needs full youtube scope)
+- 2026-11-23 Social: read TikTok tokens whether TikTok nests them under data
+- 2026-11-23 Social: show TikTok token errors instead of saving an empty token
+- 2026-11-23 Social: refresh TikTok token and retry once when TikTok says it is invalid
+- 2026-11-23 Social video EP1 for posting
+- 2026-11-23 Notes: social accounts connected
+- 2026-11-23 Social setup page: pick the Google client file to fill in YouTube keys
+- 2026-11-22 Social connector: Instagram posts through the Facebook Page sign-in; optional Meta login configuration; deploy by Workers Builds
+- 2026-11-22 Version 211 · Nov 23: Version 211: real SSA forms in the form viewer with exam notes
+- 2026-11-22 Version 210 · Nov 23: Version 210: Series 65 and EDPNA forms and acronyms drill, glossary, form cards and questions
+- 2026-11-22 Tax site: blog posts copied from Wix at the same /post/ addresses, Blog page and nav
+- 2026-11-22 Keep connector and generator sources out of the study site
+- 2026-11-22 Own social posting connector source (no secrets) and tax-site page generator
+- 2026-11-22 Site preview: New solvinglifellc.com as a coded site in llc/ (preview only; domain unchanged)
+- 2026-11-22 Version 209: Four Solving Life apps from one engine: Enrolled Agent Prep, Series 65 Prep, EDPNA Prep, Becoming Genius; short links /ea /65 /edpna /kids
+- 2026-11-22 Company site: keep wrangler temp files out of the upload
+- 2026-11-22 Version 208: Review of Part 2 set 5 and Part 3 set 5; one repeated question replaced; app names on the company site
+- 2026-11-22 Version 207: Review of Part 3 set 4 and Part 1 set 13; 30 Part 3 stories; company site in company/
+- 2026-11-22 Version 206: Review of Part 3 sets 2 and 3 (one explanation extended); 36 Part 2 stories on partners, corporations, payroll, trusts, exempt organizations, plans and farms
+- 2026-11-22 Version 205: Review of Part 2 set 4 and Part 3 set 1 (one due date fix); 30 Part 1 stories on income, assets and advising
+- 2026-11-22 Cloudflare Workers static site settings (wrangler.jsonc, .assetsignore)
+- 2026-11-22 Version 204: Version 204: review of Part 2 sets 2 and 3 (no errors), 31 Part 3 stories (bank_p3_gap5.js), app-only branch site for Cloudflare
+- 2026-11-22 Version 203: Version 203: review of Part 1 set 12 and Part 2 set 1 (no errors), 32 Part 2 stories (bank_p2_gap5.js), one repeated IRA question renumbered
+- 2026-11-22 Version 202: Version 202: review of Part 1 sets 10 and 11 (no errors), 33 Part 1 calculation stories (bank_p1_gap13.js)
+- 2026-11-22 Version 201: Version 201: review of Part 1 sets 8 and 9 (no errors), 43 Part 3 stories (bank_p3_gap4.js), Wix plan notes in HISTORY
+- 2026-11-22 Version 200: EA: second-reader review of sets 6 and 7 (two fixes); 31 Part 2 worked story questions
+- 2026-11-22 Version 199: Forms and acronyms drill with a gauge (all EA parts); product plan recorded in HISTORY.md
+- 2026-11-22 Version 198: EA: second-reader review of sets 4 and 5 (no errors); 30 retirement income story questions
+- 2026-11-22 Version 197: EA Part 3: 34 story questions on penalties, Circular 230 duties, interviews, courts, collection and e-file rules
+- 2026-11-22 Version 196: EA Part 2: 33 worked story questions on the core calculations (basis, distributions, recapture, exchanges, deposits, plans)
+- 2026-11-22 Version 195: EA Part 1: 30 story questions on the topics missed in outside practice (EIC, AMT, gifts, stock dividends, disaster losses, basis)
+- 2026-11-22 Version 194: EA Part 1: 30 story questions on Preliminary work (dependents, filing status, residency, who must file)
+- 2026-11-22 Version 193 notes: history: irs.gov re-check of the 2025 law items, next sets listed
+- 2026-11-22 Version 193: EA Part 1: 28 story questions on Taxation and Advising
+- 2026-11-22 Version 192: EA Part 3: 31 more exam-style questions on terms and forms; two date fixes
+- 2026-11-22 Version 191: EA Part 2: 38 more exam-style questions on forms and terms; Quick 10 in Parts 2 and 3 forces story questions, not AMT or EIC
+- 2026-11-22 Version 190: EA Part 3: 71 exam-style questions on rules that had none; Part 3 now has story questions
+- 2026-11-22 Version 189: EA Part 2: 65 exam-style questions on rules that had none; Part 2 now has story questions
+- 2026-11-22 Version 188: EA Part 1: 48 exam-style questions on the forms and terms of Income and Deductions (gap set 5)
+- 2026-11-22 Version 187: EA Part 1: 45 exam-style questions on Specialized returns rules that had none (gap set 4)
+- 2026-11-22 Version 186: EA Part 1: 45 exam-style questions on Preliminary work, Taxation and Advising rules that had none (gap set 3)
+- 2026-11-22 Version 185: EA Part 1: 43 exam-style questions on Deductions and credits rules that had none (gap set 2)
+- 2026-11-22 Version 184: EA Part 1: 76 exam-style questions on Income and assets rules that had none (gap set 1)
+- 2026-11-22 Version 183: EA: readiness counts untouched material; Quick 10 spreads over topics; HISTORY.md and src/ ship with the app
+- 2026-11-22 Version 182: EA: outside practice calibrates readiness; 12 more story questions on rules that had no exam question; coverage gap measured
+- 2026-11-22 Version 181: EA Part 1: readiness leans on long story questions; EIC set; 37 story questions; AMT, EIC and stories rotate into Quick 10
+- 2026-11-22 Version 180: EA Part 1: 23 story-style questions, AMT set, both pushed into Quick 10; excess IRA, bad debt, gift return and stock dividend questions
+- 2026-11-22 Version 179: EA Part 1: four questions added (AMT add-backs, capital gain distributions without Schedule D, military state residence)
+- 2026-11-22 Version 178: EA Part 1: new exam calculation, interest deductible on Schedule A (investment interest limit, second home, personal interest)
+- 2026-11-22 Version 177: Audio: Part 3 recorded voice (all EA parts recorded); Forms 2848 and 8821 explained box by box
+- 2026-11-22 Version 176: Forms: every box explained on Form W-7 and Form 4868
+- 2026-11-22 Version 175: Audio: Part 2 recorded voice (281 facts), plays with the phone locked
+- 2026-11-22 Version 174: Forms: every box explained on Schedules 2, 3, A, B and SE
+- 2026-11-22 Version 173: Forms: written box-by-box explanations for W-2, Schedule 1, Schedule C, 1099-NEC and 1099-INT
+- 2026-11-22 Version 172: Real IRS forms: 227 forms with every box tappable, form names are links, Form 1040 explained box by box with fill-in practice
+- 2026-11-22 Version 171: EA: Audio 10 on top (keep-going, covers every fact), 2 s before auto-advance, glitch fixes after the fast-pace updates
+- 2026-11-21 Version 170: EA readiness: count every question, with cautions for length-cued answers and thin data; shows what the figure rests on and compares with mocks
+- 2026-11-21 Version 169: EA: readiness by first tries (never rises on a miss), 48 exam-style calculations, Explain it how-to, 67 fuller explanations, 58 length giveaways removed
+- 2026-11-21 Version 168: EA Parts 1-3: pace control, one-tap answers, New 10, Quick 10 exam questions only
+- 2026-11-21 Version 167: EA Parts 1-3: readiness on top, Quick 10 adaptive drill, predicted score, ask-first learning, Diagnosis page, look-alike questions
+- 2026-11-21 Version 166: EA Parts 1-3: adaptive diagnostic, lesson checks, lesson-by-lesson path, question-only accuracy, smart drill fix
+- 2026-11-21 Version 165: CAA refresher and client checklist; lessons for EA Parts 2 and 3
+- 2026-11-21 Version 164: review release - study path for every exam section, automatic safety copies of progress, balanced mock exams, section terms, fixes
+- 2026-11-20 Version 163: QuickBooks, Tax Return and Business Tax Bootcamps; simpler step lists; one-tap reason check after a wrong answer
+- 2026-11-20 Version 162: mistake notebook, terms page with my looked-up list, Bootcamp certificate
+- 2026-11-20 Version 161: kids: fix warm-up / Mission Path deadlock, fix Lv undefined in warm-up header
+- 2026-11-20 Version 160: Bookkeeping Bootcamp - module 2 rebuilt as 13 learn-then-do steps with a month-end close capstone
+- 2026-11-20 Version 159: tap-to-explain glossary in every study section, pinned Back button on inner screens
+- 2026-11-20 Version 158: Smart review fix - missed-then-right questions no longer due forever, 10-minute rest before a repeat
+- 2026-11-20 Version 157: tidy pass - shorter start pages, Go button first, folded reference sections, notary path one step at a time, clipped badge and sideways scroll fixes
+- 2026-11-20 Version 156: Chess coach, hoverslam landing computer, Brick Bay traffic lights, EA Part 2 and 3 exam-style packs
+- 2026-11-20 Version 155: Sky Pilot 3 (real climb and turn physics, airport, town, PAPI, sunset), Tesla Drive 3 (grip, traffic signals, trip computer), retina-sharp game canvases
+- 2026-11-20 Version 154: Guided next-step button, EA exam-style pack, notary path with links, Kids Career Labs, Genius Hospital, Desktop Lab, progress safety
+- 2026-11-19 Version 153: Kids: realistic Sky Pilot with honest landings, weather, emergencies, ATC radio, crash physics
+- 2026-11-19 Version 152: Kids: Brick Bay buildings for every game, vault and city hacking, police escape by plane, quick decision stats
+- 2026-11-19 Version 151: Kids: hubs home, Daily Genius one button with performance, Robot Chess 12 levels, game time limits
+- 2026-11-19 Version 150: Kids: Tesla World banner near the top, all Tesla games inside the hub
+- 2026-11-19 Version 149: Kids: one Genius Quiz with achievement badges instead of 13 topic tiles
+- 2026-11-19 Version 148: Kids: Tesla World hub, Vegas Loop map, Mechazilla Catch game, 21 quiz questions
+- 2026-11-19 Version 147: Kids: Free Pass and grown-up 30-minute unlock, guided mode stays strict
+- 2026-11-19 Version 146: Foundation Course app: welcome screen, skills map, Journal Entry Lab, Run Solving Life LLC, daily workout
+- 2026-11-19 Version 145: Calculations as 4-choice questions with worked examples, step hints and teach-me retries
+- 2026-11-19 Version 144: Smart drill v2: no repeats, harder faster, more calculations, 53 hard P2/P3 questions
+- 2026-11-19 Version 143: EA: smart spaced-repetition drills + 20 drill sets from the 2026 course slides
+- 2026-11-19 Version 142: Rocket Genius: Manila mahjong, guided must-do chain, all activities connected
+- 2026-11-19 Version 141: Rocket Genius: Poker Academy (No-Limit Hold'em from zero), Today's Mission Path
+- 2026-11-19 Version 140: Rocket Genius: real aircraft per mission, cockpit six-pack, checklists, Pilot School hub; fix quiz generator name clash
+- 2026-11-19 Version 139: Rocket Genius: GPS grid, map, Navigator mission, pilot instruments
+- 2026-11-19 Version 138: Rocket Genius: skipped activities flash red with bonus tickets, faster chess difficulty
+- 2026-11-19 Version 137: Rocket Genius: helicopter, drone, missiles, history, stricter rotation
+- 2026-11-19 Version 136: Rocket Genius: Air Force/Space Force/Cyber skills, formation, sound barrier, search & rescue, booster return
+- 2026-11-19 Version 135: Rocket Genius: Genius Path (6 hero skills, daily curiosity/creativity/teaser, new lessons, Invention Workshop)
+- 2026-11-19 Version 134: Rocket Genius: fix sound/update buttons covering the back button
+- 2026-11-19 README: tidy rotation and lessons entries
+- 2026-11-19 Version 133: Rocket Genius: Brick Bay jets, Sky Pilot fighter jet, Law track, rotation tied to every game
+- 2026-11-19 Version 132: Rocket Genius: Sky Pilot flight simulator
+- 2026-11-19 Version 131: Rocket Genius: Termux missions, Brick Bay on-foot/buildings/combos
+- 2026-11-19 Version 129: EA: 9 new quick-decision drills; Kids renamed Rocket Genius: smart rotation, Genius Lessons, Music Lab with mic, Phone Powers, Spelling Bee on home, tilt fix
+- 2026-11-19 Version 128: Kids link suggests the name Space Academy when added to an iPhone home screen
+- 2026-11-19 Version 128: Cyber Tank: treads + turret in Road Trip (crush + fire), Derby (cannon), Brick Bay
+- 2026-11-18 Version 127: Space Mission: rocket builder (TWR, kN, tonnes) + launch, Mach 1, Max-Q, staging, Karman line, orbit, docking, re-entry, landing; multi-touch hold fix
+- 2026-11-18 Version 126: Booster Landing 2.0: 10 levels (night, Moon, Mars, flip, asteroids, Falcon Heavy), legs, stars, Mission Control fuel question
+- 2026-11-18 Version 125: README for Brick Bay and derby shooting
+- 2026-11-18 Version 125: Brick Bay toy-brick city game, derby shooting + fixed joystick, coach off by default
+- 2026-11-18 Version 124: Derby: tap-to-drive plus thumbstick, car keeps rolling, coach waits for first touch
+- 2026-11-18 Version 123: Faster adaptive climb: double level-ups on perfect streaks, chess to level 25 with expert first-try mode
+- 2026-11-18 Version 122: Derby rules screen, Rules button, step-by-step coach with on/off switch
+- 2026-11-18 Version 121: Derby rebuilt as Smash Arena: thumbstick, boost button, follow camera, mini-map, respawns, score goal, spins, flying parts, bombs
+- 2026-11-18 Version 120: Tesla Hacker pack (20 Linux missions + ELITE), Byte helper with map, typo fixes, auto-type, ACCESS GRANTED rewards for Tesla Drive, README
+- 2026-11-18 Version 119: Tesla Drive 2.5: real Tesla designs, Model X, Demolition Derby, hints, ramps, Boring tunnel, Easter eggs
+- 2026-11-18 Version 118: Kids: Tesla Drive Brain Gates, Autopilot view with detection boxes, turn-signal and chime sounds, bolt combos, sparks, smoke and rain; tycoon sounds (dice, cash register, building, asteroid booms, dome alarm, Mars wind)
+- 2026-11-18 Version 117: Kids: Mars Colony Tycoon (build, idle income, Mars science facts), Mission Control learning credits, Asteroid Defense math-facts arcade, Mars Empire board game; README updated
+- 2026-11-18 Version 116: Kids: natural voice for poker lessons and the new SpaceX and poker lines
+- 2026-11-18 Version 115: Kids: all natural-voice recordings (spelling bee words, letters, lessons)
+- 2026-11-18 Version 114: Kids: Poker School in a new Strategy Club, SpaceX quiz and Booster Landing game, natural recorded voices (Kokoro), answer by voice, themes, faster terminal with word chips and launch commands, real progress files in the terminal; README updated
+- 2026-11-18 Version 113: Kids: Computer Academy (Linux, Windows PowerShell and Mac terminals plus Windows, Mac and Linux Mint shortcut missions), Tesla Drive 2.0 (5 models, paint, Autopilot, Plaid, Superchargers, regen braking, day and night, landscapes, missions, tilt steering, vibration), top-bar update button, automatic progress backup
+- 2026-11-18 Version 112: Kids: Tesla Drive reward rides with tickets, flying Rocket Roadster with space phase, rocket launch cutscene, Rocket Roadster cartoon video, expert Tesla and EV questions
+- 2026-11-18 Version 111: Kids: guarantee 4 different answer choices on every picture question
+- 2026-11-18 Version 110: Kids: game-show Quiz Show with maps, flags, planets, Tesla and spelling bee, Hacker Terminal (Linux), Brain Scan gauge, power-up lessons, review of mistakes, no-points hints, trophies and certificates, voices, sounds, music, update button
+- 2026-11-18 Version 109: Kids: Block Miner and Chess Quest games, daily chest and quests, base building, prize goals, profile with birthday, kids-only link, grown-up progress corner
+- 2026-11-18 Version 108: Kids Space Academy: red Kids button on the start page, 3 games across math, English, science, code and geography with adaptive levels, ranks, badges and a grown-up corner
+- 2026-11-18 Version 107: Cleaner study page: progress card, Quick drill (5, 10 or 20, adaptive: smart, redo misses, common mistakes, weakest area, new material), Quick decisions with progress bars (new drills: basis, taxable or not, capital or ordinary, dependents, due dates, which IRS form), practice cases with progress; all other modes, progress details and settings folded
+- 2026-11-18 Version 106: Part 3: 2026 SEE user fee cut from $99 to $66 per part (T.D. 10045)
+- 2026-11-18 Version 105: EA Part 1: education credit case (AOTC expenses, amount and refundable part). CO Notary: commission problems case (stolen journal, name change, resignation, stamp and journal)
+- 2026-11-18 Version 104: EA Part 2: 3 more business cases (S corporation basis and excess distribution, partner K-1 with guaranteed payment and basis-limited loss, an estate's first Form 1041)
+- 2026-11-18 Version 103: EA Part 1: Prepare a return step by step, 4 practice cases for 2025 (head of household and child credits, tips and overtime on Schedule 1-A, senior deduction with the per-spouse phase-out, home sale exclusion)
+- 2026-11-18 Version 102: EA Part 3: Represent a client step by step (5 cases: audit and Forms 2848, 30-day letter, 90-day letter and Tax Court, CDP and payment plans, trust fund penalty). EA Part 2: Advise a business step by step (3 cases: entity and S election, 2025 bonus and §179, payroll setup)
+- 2026-11-18 Version 101: Series 65: Advise a client step by step, 5 practice cases (new client onboarding, custody exceptions, state or SEC registration, wash sale basis, agency cross, loans and testimonials)
+- 2026-11-18 Version 100: EDPNA: Work a claim step by step, 5 practice cases with 2026 amounts (appointment and appeal deadline, SGA with IRWE, hearing and Appeals Council, fee cap and direct-payment assessment, SSI payment and resources)
+- 2026-11-18 Version 99: CAA · ITIN: 3 more Fill a Form W-7 cases (Exception 3 mortgage, U.S. military dependent with notarized copies, Canadian retiree with Exception 1(d) treaty pension). FTA card notes the 2027 switch to automatic relief
+- 2026-11-18 Version 98: IRS paper refund check phase-out (Executive Order 14247, FS-2026-02): CP53E, online account, 6-week paper check fallback; Part 3 answer lengths rebalanced
+- 2026-11-18 Version 97: Calculation trainer: 8 new Part 2 problems (§1245 and unrecaptured §1250 gain, 40% bonus plus MACRS, employer FICA, excess business loss, DNI, built-in gains tax, partner SE income) and 4 new Part 3 problems (failure to file and pay, minimum late-filing penalty, trust fund recovery penalty, information return penalties)
+- 2026-11-18 Version 96: Slide lessons for EA Part 2 (7 units: entities, partnerships, S and C corporations, 2025 depreciation, payroll and information returns, trusts, exempt organizations and plans) and Part 3 (7 units: practice rights, Circular 230 duties, sanctions and penalties, Forms 2848 and 8821, exams and appeals, collection, e-file and refunds)
+- 2026-11-18 Version 95: Slide lessons for CAA · ITIN (5 units) and Colorado Notary (5 units) with form examples, document tables and flows
+- 2026-11-18 Version 94: Colorado Notary: Notarize step by step, 6 practice cases (deed acknowledgment, jurat with affirmation, representative capacity, copy certification, interpreter and signature by direction, remote notarization). Practice answers rebalanced so length gives nothing away
+- 2026-11-18 Version 93: CAA: Form W-7 line-by-line cards and 9 questions (lines 1a, 1b, 2, 6a, 6b, 6g, signing by mark, treaty country, office code). Notary: 10 identity, interpreter and refusal questions from C.R.S. 24-21-507 to 510
+- 2026-11-18 Version 92: Series 65: outline gaps (geopolitical risk, manager tenure and style drift, annualized and real returns, HFT, marking the close, sharing in accounts) and NASAA's May 4, 2026 recordkeeping amendments; IAR CE deficiency rule
+- 2026-11-18 Version 91: Bookkeeping: 35 medium and hard questions (payroll limits, safe harbor, adjusting entries, bank reconciliation, COGS, QuickBooks deposits, bills, closing date, 1099 card payments, 2025 OBBBA deductions and credits)
+- 2026-11-18 Version 90: EA Part 2 and Part 3 reach 400 questions for 4 full mocks: OPR proceedings, 2025 information return and late-filing penalties, ex parte, Form 8938 statute, IRA levy, §704(c), disguised sales, ESBT, farm FICA
+- 2026-11-18 Version 89: EA Part 2 (26 questions, 12 cards) and Part 3 (37 questions, 16 cards): OBBBA QSBS, BOI after March 2025, related parties, §1446, PTET, §45S, refund lookback, IDR, SFR, passports, collection standards, payment plan fees, PATH hold, AEP 2026 update
+- 2026-11-18 Version 88: CAA · ITIN: Fill a Form W-7 practice (8 cases), Form W-7-COA (Rev. 8-2025), Exception 1(a) partnership papers from June 1, 2026, Pub 1915 (Rev. 12-2025) records checklists
+- 2026-11-18 Version 87: Colorado Notary: official SOS rules (8 CCR 1505-11), petition circulator affidavits (C.R.S. 1-40-111) and real property acknowledgments (Title 38)
+- 2026-11-18 Version 86: new Colorado Notary course (C.R.S. 24-21-501, SOS handbook, Oct 2026 checklist, fee schedule): 54 flashcards, 65 questions, 40-question mocks; 18 new EA Part 2 questions
+- 2026-11-18 Version 85: EA Part 1: 31 new 2025-law questions (SSN rule for the child tax credit, senior/tips/car-loan phase-outs, SALT phase-down, credits that ended, Roth conversions, 529-to-Roth, QCD, HSA)
+- 2026-11-18 Version 84: EDPNA: medical expert handbook (June 2024), SSI vs SSDI work incentives 2026, CDR and age-18 rules, HALLEX renumbering
+- 2026-11-18 Version 83: OLT office practice follows the Nov 18 Remote Client Process: portal invite after Personal Info, 30-minute link, DM Docs, invoice rule, bank consents, four 8879 signing ways, quick fixes
+- 2026-11-18 Version 82: EDPNA 2026 updates from SSA Pub 17-008 (SSI 2026) and Pub 05-10029 (Disability Benefits, July 2026) and the 2024 conduct rules
+- 2026-11-18 Version 81: new CAA · ITIN section from IRS Pub 4520, Pub 5726 and Form W-7 instructions: 57 flashcards, 57 questions, mocks
+- 2026-11-18 Version 80: 73 new EA Part 2 and Part 3 questions; rewrote 68 thin imported Series 65 and EDPNA questions
+- 2026-11-18 Version 79: balanced Bookkeeping answer choices, bias guard, exam-accurate pace hint
+- 2026-11-18 Version 78: balanced answer choices in EA Part 1 and Part 2
+- 2026-11-18 Version 77: advice from people who passed, mocks draw unseen questions first
+- 2026-11-18 Version 76: EA Part 3 answer choices rebalanced
+- 2026-11-18 Version 75: Series 65 answer choices rebalanced
+- 2026-11-18 Version 74: EDPNA answer choices rebalanced (right answer no longer the longest give-away)
+- 2026-11-18 Version 73: practice tax software uses tax year 2026 amounts
+- 2026-11-18 Version 72: Certificate of Accuracy is Form W-7 (COA)
+- 2026-11-18 Version 71: retiree (Social Security, RMD, QCD, senior deduction) and amended return (1040-X) cases
+- 2026-11-18 Version 70: input-box look in field maps, drills linked from the EA home
+- 2026-11-18 Version 69: decision drills (filing status, above or below the line, standard or itemized, which return)
+- 2026-11-18 Version 68: practice returns show decisions, field-by-field maps, the finished return and a software check; 8 new returns
+- 2026-11-18 Version 67: office steps follow the Nov 17 process update, security and privacy questions
+- 2026-11-18 Version 66: EDPNA case bank and three lessons, two Series 65 lessons
+- 2026-11-18 Version 65: tax practice follows the OLT Pro Web workflow, with OLT videos
+- 2026-11-18 Version 64: QuickBooks client jobs with realistic screens, Intuit training links, more Series 65 questions
+- 2026-11-18 Version 63: section intros, harder Series 65 and EDPNA questions
+- 2026-11-18 Version 62: usable items from the PASS READY document, corrected and updated
+- 2026-11-18 Version 61: bigger Series 65 and EDPNA banks, calculation trainers, imported practice questions
+- 2026-11-18 Version 60: Series 65 and EDPNA exam sections
+- 2026-11-18 Version 59: interactive simulators - interview, tap-to-fill W-2, entry feedback, reviewer drill, try-it-yourself bookkeeping
+- 2026-11-18 Version 58: lesson and flashcards on the firm's five tools
+- 2026-11-18 Version 57: firm name shown as Solving Life LLC everywhere
+- 2026-11-18 Version 56: office workflow in the tax simulator, 10 office practice returns, month-end close
+- 2026-11-18 Version 55: practice tax software and practice QuickBooks company simulators
+- 2026-11-18 Version 54: course book PDF opens from inside the course
+- 2026-11-18 Version 53: Bookkeeping, QuickBooks, Taxes foundation course; section chooser at start
+- 2026-11-17 Version 52: all 757 Part 1 facts recorded for background audio
+- 2026-11-17 Version 51: form numbers read as 'ten forty'; more recorded facts
+- 2026-11-17 Version 50: more recorded facts for background audio
+- 2026-11-17 Version 49: recorded voice for audio review, plays in the background (first batch of recordings)
+- 2026-11-17 Version 48: Slides tile near the top, Check for update button
+- 2026-11-17 Version 47: 18 Part 1 unit lessons with form examples and diagrams
+- 2026-11-17 Version 46: one-tap Save progress and Load progress, 10 new Part 1 questions
+- 2026-11-17 Version 45: exam dates on the home screen, Random 10 mixed mode
+- 2026-11-17 Version 44: Lessons section (slide view of every fact by topic)
+- 2026-11-17 Version 43: 100 new Part 2 and 108 new Part 3 questions
+- 2026-11-17 Version 42: simple Easy style, 142 new Part 1 teaching questions
+- 2026-11-17 Version 41: one-tap audio, clearer look, dashboard on top, smart session, update notice
+- 2026-11-17 Add EA Exam APP: installable offline study app
+- 2026-11-17 Initial commit
