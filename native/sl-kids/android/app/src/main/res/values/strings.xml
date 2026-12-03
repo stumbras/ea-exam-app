@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">Becoming Genius</string>
-    <string name="title_activity_main">Becoming Genius</string>
-    <string name="package_name">com.solvinglifellc.kids</string>
-    <string name="custom_url_scheme">com.solvinglifellc.kids</string>
-</resources>
