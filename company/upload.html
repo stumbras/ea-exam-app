@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure Document Upload | Solving Life LLC</title>
+<meta name="description" content="Send tax documents to Solving Life LLC safely: PDFs and photos go straight to our private business storage. No account needed.">
+<link rel="canonical" href="https://solvinglifewith.com/upload">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.up-hero{border-radius:22px;padding:26px 22px;margin:8px 0 18px;background:linear-gradient(135deg,#102A49,#158A7E);color:#fff}
+.up-hero h1{color:#fff;margin:10px 0 8px;font-size:30px;line-height:1.12}.up-hero p{color:#DCEBF5;margin:0;font-size:16.5px;line-height:1.5}
+.up-hero .k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#F6C744;color:#1b1400;border-radius:999px;padding:5px 12px}
+.card{background:#fff;border:1px solid #D9E0EA;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(16,42,73,.06);margin:0 0 14px}
+.card h2{margin:0 0 6px;font-size:20px}.card label{display:block;font-size:13px;font-weight:700;color:#102A49;margin:12px 0 4px}
+.card input[type=text],.card input[type=email],.card input[type=tel],.card select,.card textarea{box-sizing:border-box;width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #C9D3DF;border-radius:10px;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hp{position:absolute;left:-9999px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;text-align:center;font-weight:800;border-radius:12px;padding:13px 20px;background:#127A68;color:#fff;margin-top:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}.btn.g{background:#EEF2F6;color:#102A49}
+.steps3{display:flex;gap:8px;margin:0 0 14px}.steps3 span{flex:1;text-align:center;font-size:13px;font-weight:700;padding:8px 4px;border-radius:999px;background:#EEF2F6;color:#5A6B7D}.steps3 span.on{background:#102A49;color:#fff}.steps3 span.ok{background:#DDF3EC;color:#0E5C4D}
+.modal{position:fixed;inset:0;background:rgba(8,18,32,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}.modal.show{display:flex}
+.sheet{background:#fff;border-radius:20px 20px 0 0;max-width:720px;width:100%;max-height:92vh;display:flex;flex-direction:column}
+.sheet h2{margin:0;padding:16px 18px 8px;font-size:19px}.agt{overflow:auto;padding:0 18px;font-size:14.5px;line-height:1.5;color:#1F2D3D;white-space:pre-wrap;border-top:1px solid #E6ECF2;border-bottom:1px solid #E6ECF2;flex:1}
+.sign{padding:12px 18px 18px}.sign label.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;margin:8px 0}.sign input[type=checkbox]{width:20px;height:20px;flex:none;margin-top:2px}
+.drop{border:2px dashed #9FB3C8;border-radius:16px;padding:22px 14px;text-align:center;background:#F7FAFC;font-size:15px;color:#44546A}.drop b{display:block;color:#102A49;font-size:17px;margin-bottom:4px}
+.fl{list-style:none;padding:0;margin:12px 0 0}.fl li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #E6ECF2;font-size:14.5px}.fl li span:last-child{flex:none;font-weight:700}
+.okc{color:#0E5C4D}.bad{color:#B42318}.msg{font-size:14.5px;margin:10px 0 0;min-height:20px}.small{font-size:13px;color:#5A6B7D;line-height:1.5}
+.safe{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.safe span{font-size:13px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 11px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="https://www.solvinglifellc.com/">Solving Life LLC</a><nav class="main" aria-label="Main"><a href="https://www.solvinglifellc.com/pricing">Pricing</a><a href="tax-tools">Tax tools</a><a href="https://www.solvinglifellc.com/contact">Contact</a></nav></div></header>
+<main class="page">
+<div class="up-hero"><span class="k">Secure upload</span><h1>Send us your documents safely</h1><p>PDFs and phone photos go straight to our private business storage. No account and no app needed. It takes about two minutes.</p>
+<div class="safe"><span>✓ Private folder made for you</span><span>✓ Encrypted in transit</span><span>✓ Never sent by email</span></div></div>
+<div class="steps3"><span id="s1" class="on">1 · Your details</span><span id="s2">2 · Agree and sign</span><span id="s3">3 · Upload</span></div>
+<div id="closed" class="card" style="display:none"><h2>Opening soon</h2><p>Secure upload is being set up. Until then, please contact us and we will send you a secure link: <a href="https://www.solvinglifellc.com/contact">contact page</a> or text (720) 432-0981. Please do not email tax documents.</p></div>
+<form id="f1" class="card" autocomplete="on"><h2>Your details</h2>
+<div class="row2"><div><label for="first">First name</label><input id="first" type="text" required maxlength="40" autocomplete="given-name"></div><div><label for="last">Last name</label><input id="last" type="text" required maxlength="40" autocomplete="family-name"></div></div>
+<label for="email">Email (we send your signed copy here)</label><input id="email" type="email" required maxlength="120" autocomplete="email">
+<label for="phone">Phone (optional)</label><input id="phone" type="tel" maxlength="30" autocomplete="tel">
+<label for="service">What do you need?</label><select id="service"><option>Individual tax return</option><option>Self-employed or small business return</option><option>ITIN application or renewal</option><option>Expat or nonresident return</option><option>Bookkeeping</option><option>IRS letter</option><option>Something else</option></select>
+<input class="hp" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">Continue</button><p class="small">Please do not type a Social Security number anywhere on this form.</p></form>
+<div id="p3" class="card" style="display:none"><h2>Upload your documents</h2><p class="small" id="who"></p>
+<label class="drop" for="files"><b>Tap to choose files or take photos</b>PDF, JPG, PNG or HEIC. Up to 25 files, 15 MB each.<input id="files" type="file" multiple accept="application/pdf,image/*" style="display:none"></label>
+<p class="small"><b>Helpful to include:</b> W-2 and 1099 forms, last year's return, and a photo ID (front and back). The ID is needed before we e-file a return, not to get a quote.</p>
+<ul class="fl" id="fl"></ul><p class="msg" id="m3"></p>
+<label for="note">Note for us (optional)</label><textarea id="note" rows="2" maxlength="500"></textarea>
+<button class="btn" id="finish" type="button" disabled>I'm done</button></div>
+<div id="p4" class="card" style="display:none"><h2 class="okc">✓ Received. Thank you.</h2><p id="m4"></p><p>We will contact you by email or text, usually within one business day. A copy of your signed agreement is in your inbox.</p><a class="btn g" href="https://www.solvinglifellc.com/">Back to the website</a></div>
+<p class="small">Solving Life LLC · 6350 Quitman Ct, Arvada, CO 80003 · info@solvinglifellc.com · (720) 432-0981. <a href="privacy">Privacy</a></p>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet"><h2 id="mh">Secure Upload Agreement and Privacy Notice</h2><div class="agt" id="agt" tabindex="0"></div>
+<div class="sign"><label class="ck"><input type="checkbox" id="agree"><span>I have read and agree to this agreement.</span></label>
+<label for="sig" style="font-size:13px;font-weight:700">Type your full name to sign</label><input id="sig" type="text" maxlength="90" autocomplete="off" style="box-sizing:border-box;width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #C9D3DF;border-radius:10px">
+<p class="msg bad" id="m2"></p><button class="btn" id="signbtn" type="button">Sign and continue</button> <button class="btn g" id="cancel" type="button">Back</button></div></div></div>
+<script>
+(function(){var EP="",VER="2026-12-02",AG="This agreement is between you and Solving Life LLC (\"we\"). It covers documents you send us through this upload page.\n\n1. Electronic records and signature. You agree to receive this agreement and related notices electronically and to sign by typing your name. Your typed name has the same effect as a handwritten signature. You can ask for a paper copy at any time.\n\n2. What you are sending and why. You are sending documents so we can review your situation, give you a price, and, if you hire us, prepare your tax return or other requested service. You confirm the documents are yours or that you have permission to send them, and that they are accurate to the best of your knowledge.\n\n3. No engagement yet. Uploading documents does not by itself make you a client. Tax preparation starts only after you accept our engagement letter and fee.\n\n4. How we protect your information. Your files go directly to our business Google Workspace storage, in a private folder that only Solving Life LLC staff can open. We use and disclose tax return information only as allowed by federal law (Internal Revenue Code section 7216) and our written information security plan. We do not sell your information.\n\n5. Keeping and deleting. If you hire us, we keep copies of your return and supporting records for at least three years, as tax rules require. If you do not hire us, you may ask us to delete your uploaded files, and we will do so unless the law requires us to keep them.\n\n6. Safe sending. Please do not send Social Security numbers, bank numbers or tax documents by regular email or text message. Use this page or our tax software portal.\n\n7. Contact. Solving Life LLC, 6350 Quitman Ct, Arvada, CO 80003. info@solvinglifellc.com. (720) 432-0981.",$=function(i){return document.getElementById(i)},S={},sent=0,busy=0;
+if(!EP){$("closed").style.display="";$("f1").style.display="none";return}
+$("agt").textContent=AG;
+function post(o){return fetch(EP,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o),redirect:"follow"}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"Something went wrong");return j})}
+function step(n){["s1","s2","s3"].forEach(function(id,i){$(id).className=i+1<n?"ok":i+1===n?"on":""})}
+$("f1").addEventListener("submit",function(e){e.preventDefault();$("modal").className="modal show";step(2);$("agt").focus()});
+$("cancel").onclick=function(){$("modal").className="modal";step(1)};
+$("signbtn").onclick=function(){var sig=$("sig").value.trim();if(!$("agree").checked||sig.length<3){$("m2").textContent="Tick the box and type your full name to sign.";return}
+ $("m2").textContent="";this.disabled=true;this.textContent="Saving…";var b=this;
+ post({action:"start",first:$("first").value,last:$("last").value,email:$("email").value,phone:$("phone").value,service:$("service").value,signature:sig,agree:true,agreement:AG,version:VER,website:$("website").value}).then(function(j){S=j;$("modal").className="modal";$("f1").style.display="none";$("p3").style.display="";$("who").textContent="Signed. A copy is on its way to "+$("email").value+".";step(3);try{window.slEv&&slEv("upload_signed","")}catch(_){}}).catch(function(err){$("m2").textContent=err.message;b.disabled=false;b.textContent="Sign and continue"})};
+function b64(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(file)})}
+$("files").addEventListener("change",function(){var list=[].slice.call(this.files);this.value="";var chain=Promise.resolve();busy++;$("finish").disabled=true;
+ list.forEach(function(f){var li=document.createElement("li"),a=document.createElement("span"),c=document.createElement("span");a.textContent=f.name;c.textContent="Waiting";li.appendChild(a);li.appendChild(c);$("fl").appendChild(li);
+  chain=chain.then(function(){if(f.size>15*1024*1024)throw new Error("Over 15 MB");var t=f.type||(/\.pdf$/i.test(f.name)?"application/pdf":/\.hei[cf]$/i.test(f.name)?"image/heic":"");c.textContent="Uploading…";return b64(f).then(function(d){return post({action:"file",id:S.id,token:S.token,name:f.name,type:t,data:d})})}).then(function(){sent++;c.textContent="✓ Sent";c.className="okc"}).catch(function(err){c.textContent=err.message;c.className="bad"})});
+ chain.then(function(){busy--;$("finish").disabled=busy>0||sent<1;$("m3").textContent=sent+" file"+(sent===1?"":"s")+" received. Add more or tap I'm done."})});
+$("finish").onclick=function(){this.disabled=true;post({action:"done",id:S.id,token:S.token,note:$("note").value}).catch(function(){}).then(function(){$("p3").style.display="none";$("p4").style.display="";$("m4").textContent=sent+" file"+(sent===1?"":"s")+" saved in your private folder.";try{window.slEv&&slEv("upload_done",String(sent))}catch(_){}})};
+})();
+</script>
+<script>(function(){window.slEv=function(){};try{if(navigator.webdriver&&!/[?&]utm_source=qa/.test(location.search))return;var B="https://solvinglife-seo.linaskerbelis.workers.dev/hit",U=new URLSearchParams(location.search).get("utm_source")||"";function S(o){o.h=location.hostname;o.p=location.pathname;o.r=document.referrer;o.u=U;navigator.sendBeacon(B,JSON.stringify(o))}S({});window.slEv=function(e,l){try{S({e:e,l:l||""})}catch(x){}};var t=0,a=0,s=0;function c(){if(!s&&a&&t>=15){s=1;slEv("engaged",location.pathname.slice(0,40))}}["scroll","pointerdown","keydown","touchstart"].forEach(function(n){addEventListener(n,function(){a=1;c()},{passive:true,once:true})});var i=setInterval(function(){if(document.visibilityState==="visible")t++;c();if(s||t>600)clearInterval(i)},1000)}catch(e){}})()</script><script>document.addEventListener("click",function(v){try{var a=v.target.closest&&v.target.closest("a,[data-ev]");if(!a)return;var h=a.getAttribute("href")||"";if(a.getAttribute("data-ev")){slEv(a.getAttribute("data-ev"),h.split("?")[0].split("/").pop().slice(0,40));return}if(/solvinglifellc\.com\/product-page\//.test(h))slEv("checkout_click",h.split("product-page/")[1].split("?")[0].slice(0,40));else if(/study\.solvinglifewith\.com/.test(h))slEv("app_open",(h.split("?")[1]||"").split(/[&=]/)[0].slice(0,20))}catch(x){}},true)</script>
+</body>
+</html>

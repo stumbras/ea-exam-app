@@ -1,0 +1,30 @@
+{
+ "name": "Solving Life Becoming Genius",
+ "short_name": "Becoming Genius",
+ "description": "Learning games for kids: math, English, science, code, geography and chess.",
+ "start_url": "./?kids",
+ "id": "./?kids",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0b1033",
+ "theme_color": "#0b1033",
+ "icons": [
+  {
+   "src": "icon-kids-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-kids-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-kids-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
