@@ -915,7 +915,7 @@ for(let i=BANK.length-1;i>=0;i--){const b=BANK[i];
   if(b.p>=1&&b.p<=3&&!b.ty){const t=[b.s,b.f,b.b,b.ex].concat(b.opts||[]).join(" ");if(_Y25.test(t)||(typeof _TAG25!=="undefined"&&_TAG25.has(b.id))){b.ty=2025;EA_TAGGED++}}
   if(b.ty&&b.ty!==EATY){BANK.splice(i,1);EA_HIDDEN++}}
 function setEAY(y){if(eayLocked()&&y!==2027)return;try{localStorage.setItem("ea-eay",String(y))}catch(e){}location.reload()}
-function eayLabel(){return EAY===2027?"2026 tax law · exam window from May 2027":"2025 tax law · exam window to Feb 28, 2027"}
+function eayLabel(){return EAY===2027?"2026 tax law · next exam window (2027–28)":"2025 tax law · exam window to Feb 28, 2027"}
 
 /* ================= EXAM STRUCTURE ================= */
 const PARTS={
@@ -1144,7 +1144,7 @@ function examDate(p){return S.set.exam[p]||""}
 function daysTo(d){return d?Math.ceil((new Date(d+"T12:00")-new Date())/86400000):null}
 function examNote(d){if(!d)return "";const m=+d.slice(5,7);  // the exam is given May 1 through the end of February; this app covers the window that ends Feb 28, 2027
   if(m===3||m===4)return "The exam is not given in March or April. Pick a date from May through February.";
-  if(EAY===2026&&d>"2027-02-28")return "From May 2027 the exam tests tax year 2026. Tap Exam year at the top and pick From May 2027.";
+  if(EAY===2026&&d>"2027-02-28")return "After Feb 28, 2027 the next window tests tax year 2026. Tap Exam year at the top and pick Next window.";
   if(EAY===2027&&d<"2027-03-01"&&daysTo(d)>=0)return "This date is in the window that tests tax year 2025. Tap Exam year at the top and pick Now to Feb 28, 2027.";
   if(EAY===2027&&d>"2028-02-29")return "The window that tests tax year 2026 ends Feb 29, 2028.";
   if(daysTo(d)<0)return "This date has passed.";return ""}
@@ -1189,7 +1189,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function eayPick(){const lk=eayLocked();const o=document.createElement("div");o.className="eaymodal";o.onclick=e=>{if(e.target===o)o.remove()};
   o.innerHTML='<div class="eaybox"><b>Which exam window are you taking?</b>'+
   '<button '+(lk?'disabled ':'')+'class="'+(EAY===2026?'on':'')+'" onclick="setEAY(2026)">Now to Feb 28, 2027<small>Tests tax year 2025 law'+(lk?' · window closed':'')+'</small></button>'+
-  '<button class="'+(EAY===2027?'on':'')+'" onclick="setEAY(2027)">From May 2027<small>Tests tax year 2026 law and amounts (new window expected May 1, 2027 to Feb 29, 2028)</small></button>'+
+  '<button class="'+(EAY===2027?'on':'')+'" onclick="setEAY(2027)">Next window (2027–28)<small>Tests tax year 2026 law and amounts. The IRS and PSI have not announced the dates yet; the current PSI window runs July 1, 2026 to Feb 28, 2027.</small></button>'+
   '<p>Your progress is kept either way. Questions with year-specific amounts switch to the year you pick.</p><button class="ghost" onclick="this.closest(\'.eaymodal\').remove()">Close</button></div>';
   document.body.appendChild(o)}
 function renderTabs(){
