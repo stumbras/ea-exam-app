@@ -344,6 +344,12 @@ body.kidsmode .top,body.kidsmode .tabs{display:none}
 .opt:disabled{cursor:default}
 .explain{background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:16px;line-height:1.55}
 .explain b{display:block;margin-bottom:4px}
+.exaws{display:grid;gap:10px;margin-top:8px}
+.exbit{display:grid;gap:2px;min-width:0}
+.exlab{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.exbit span:last-child{font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.exsrc .exlab{color:var(--muted)}
+.exsrc span:last-child{font-size:14.5px;color:var(--muted)}
 .steps{margin:6px 0 0;padding-left:22px;display:grid;gap:5px}.steps li{padding-left:2px}.steps li::marker{color:var(--accent);font-weight:800;font-size:14px}
 .trap{margin-top:8px;padding:8px 10px;border-left:3px solid var(--warn,#b7791f);background:var(--warn-soft);color:var(--fg);border-radius:0 8px 8px 0;font-size:15px}.trap b{display:inline;margin:0}
 .cloze{font-size:17.5px;line-height:1.55;background:var(--sunk);border-radius:12px;padding:12px 14px}
@@ -2238,7 +2244,12 @@ function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 const ABBR=/(?:U\.S|e\.g|i\.e|vs|No|Sec|Pub|Rev|Proc|Reg|Inc|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|St|Mr|Mrs|Ms|Dr)\.$/;
 function splitSteps(t){const raw=String(t).replace(/([.!?])\s+(?=[A-Z$(0-9])/g,"$1\n").split("\n"),out=[];
   for(const x of raw){if(out.length&&(ABBR.test(out[out.length-1])||/\(\S*$/.test(out[out.length-1])||out[out.length-1].length<12))out[out.length-1]+=" "+x;else out.push(x)}return out}
-function stepsHtml(t){t=String(t||"");let L=t.indexOf("\n")>=0?t.split("\n").filter(Boolean):null;
+function stepsHtml(t){t=String(t||"");
+  if(/^Answer:/m.test(t)&&/^Why:/m.test(t)&&/^Source:/m.test(t)){
+    const grab=k=>{const m=t.match(new RegExp("(?:^|\\n)"+k+":\\s*([\\s\\S]*?)(?=\\n(?:Answer|Why|Source):|$)"));return m?m[1].replace(/\s+/g," ").trim():""};
+    const row=(lab,cls,x)=>`<div class="exbit ${cls}"><span class="exlab">${lab}</span><span>${esc(x)}</span></div>`;
+    return `<div class="exaws">${row("Answer","exans",grab("Answer"))}${row("Why","exwhy",grab("Why"))}${row("Source","exsrc",grab("Source"))}</div>`}
+  let L=t.indexOf("\n")>=0?t.split("\n").filter(Boolean):null;
   if(!L){if(!/[=×÷]/.test(t))return esc(t);L=splitSteps(t);if(L.length<2)return esc(t)}
   const note=L.filter(x=>x.startsWith("Watch out:")),st=L.filter(x=>!x.startsWith("Watch out:"));
   return `<ol class="steps">${st.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${note.map(x=>`<div class="trap"><b>Watch out:</b>${esc(x.slice(10))}</div>`).join("")}`}
