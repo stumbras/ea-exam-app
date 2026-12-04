@@ -12,6 +12,7 @@ Owner: Linas Kerbelis, Solving Life LLC. Several Claude sessions work on this re
 
 ## Repo rules
 - `main` is the only source of truth. Always `git pull --rebase` before pushing. Never force-push.
+- Never deploy `company/`. It targets the production Worker `solvinglife-site` (solvinglifewith.com). The config is `company/wrangler.jsonc.DO_NOT_DEPLOY`. Ship the study app only by committing to `main` so Cloudflare Workers Builds deploys `ea-exam-app`. Do not run `wrangler deploy`.
 - `src/tmp/ship.sh` refuses to ship when origin has commits you lack.
 - Log every change as one bullet at the end of `HISTORY.md`.
 - Full context: project docs "MASTER HANDOFF - Claude Desktop on MacBook" and "WORK BOARD", plus `HISTORY.md`.
