@@ -1,6 +1,7 @@
 /* Google sign-in progress sync (web, installed app and store apps). One saved copy per Google account at
-   sync.solvinglifewith.com; same origin for EA, Series 65, EDPNA and kids, so one sign-in saves all of them.
-   Local progress stays the main copy; the cloud copy is pushed a few seconds after changes and pulled on start. */
+   sync.solvinglifewith.com, found by the sign-in email, so the same Google account shares one copy on every device.
+   On sign-in and each open, this device is merged with the saved copy: every answered item is kept, attempt counts
+   and ladder progress take the higher number, and the newer answer time is kept. A thinner copy never replaces a fuller one. */
 (function(){
 function csInit(){
 if(typeof HOSTED==="undefined"||!HOSTED)return;
@@ -15,6 +16,25 @@ setTimeout(async()=>{const h=location.hash;if(!/[#&]gsi(err)?=/.test(h))return;c
 let csT=0,csBusy=false,csMsg="";
 const csSave=()=>{try{cs?localStorage.setItem(CS_K,JSON.stringify(cs)):localStorage.removeItem(CS_K)}catch(_){}};
 const csScore=o=>{try{const k=o&&o.kids||{};return (typeof spScore==="function"?spScore(o):JSON.stringify(o).length/1000)+(+k.xp||0)/20+(+k.secs||0)/60}catch(_){return 0}}; // kids progress counts too (Dec 2 2026: a fresh phone must never replace a child's saved progress)
+function csRich(o){const it=(o&&o.it)||{},k=(o&&o.kids)||{};let n=0,att=0,box=0,ok=0;for(const id in it){n++;const r=it[id]||[];att+=+r[2]||0;box+=+r[0]||0;ok+=+r[3]||0}return{n,att,box,ok,xp:+k.xp||0,secs:+k.secs||0,score:csScore(o)}}
+function csBehind(a,b){return a.n<b.n||a.att<b.att||a.box<b.box||a.ok<b.ok||a.xp+0.5<b.xp||a.secs+1<b.secs||a.score+0.5<b.score}
+function csItemBehind(a,b){return a.n<b.n||a.att<b.att||a.box<b.box||a.ok<b.ok}
+let csReady=false,csMerging=0;
+function csRecoverLocal(){try{const prev=localStorage.getItem("ea-drill-before-restore");if(!prev||typeof mergeState!=="function")return;const o=JSON.parse(prev);if(!o||typeof o!=="object"||!csItemBehind(csRich(S),csRich(o)))return;S=mergeState(S,o);S.upd=Date.now();localStorage.setItem(LKEY,JSON.stringify(S))}catch(_){}}
+async function csReconcile(saved){if(csMerging>2)return false;csRecoverLocal();
+  if(!saved||typeof saved.data!=="string"){csReady=true;await csPush();return false}
+  let remote;try{remote=JSON.parse(saved.data)}catch(_){csReady=true;await csPush();return false}
+  if(!remote||typeof remote!=="object"||typeof mergeState!=="function"){csReady=true;await csPush();return false}
+  const localR=csRich(S),far=csRich(remote);let merged;try{merged=mergeState(S,remote)}catch(_){return false}
+  const both=csRich(merged);
+  if(csItemBehind(both,localR)||csItemBehind(both,far)){if(csItemBehind(localR,far)&&!csItemBehind(far,localR)){csApply(saved.data);return true}return false}
+  const grew=csBehind(localR,both),serverNeeds=csBehind(far,both);
+  S=merged;if(serverNeeds)S.upd=Date.now();else S.upd=Math.max(+S.upd||0,+saved.upd||0,+remote.upd||0);
+  try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(_){}
+  cs.serverScore=both.score;cs.serverN=both.n;csSave();csReady=true;
+  if(serverNeeds){csMerging++;try{await csPush()}finally{csMerging--}}
+  if(grew){try{sessionStorage.setItem("slCloudPulled","1")}catch(_){}location.reload();return true}
+  return false}
 
 function csChip(){const el=document.getElementById("sync"),tx=document.getElementById("synctext");if(!el||!tx)return;
   el.style.cursor="pointer";el.title=cs?"Progress saved to your Google account":"Sign in with Google to keep your progress on every device";
@@ -24,14 +44,13 @@ function csApply(data){try{localStorage.setItem("ea-drill-before-restore",localS
   try{localStorage.setItem(LKEY,data);sessionStorage.setItem("slCloudPulled","1")}catch(_){}location.reload()}
 async function csReq(path,body){const r=await fetch(CS_URL+path,{method:body?"POST":"GET",headers:Object.assign({"content-type":"application/json"},cs&&cs.token?{authorization:"Bearer "+cs.token}:{}),body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>({}));if(r.status===401&&path!=="/login"){cs=null;csSave();csChip()}return{st:r.status,j}}
-function csDecide(saved){ // newer cloud copy with at least as much progress wins; otherwise this device's copy is pushed
-  if(!saved||!saved.data)return"push";let o=null;try{o=JSON.parse(saved.data)}catch(_){return"push"}
-  const a=csScore(o),b=csScore(S);if(a>b*1.5+5)return"pull"; // the saved copy has far more progress than this device: take it, whatever the clocks say
-  if((saved.upd||0)<=(S.upd||0)+3000)return"push";return a>=b*0.9?"pull":"push"}
-async function csPush(){if(!cs||csBusy)return;csBusy=true;try{S.upd=S.upd||Date.now();
+async function csPush(){if(!cs||csBusy||!csReady)return;csBusy=true;try{
+  const mine=csRich(S);
+  if((cs.serverN&&!mine.n&&cs.serverN>0)||(cs.serverScore&&mine.score+0.5<cs.serverScore)){csBusy=false;if(csMerging>2)return;csMerging++;try{const{st,j}=await csReq("/load");if(st===200&&j.saved&&j.saved.data)return await csReconcile(j.saved)}finally{csMerging--}return}
+  S.upd=S.upd||Date.now();
   const{st,j}=await csReq("/save",{upd:S.upd,data:JSON.stringify(S)});
-  if(st===409&&j.saved){if(csDecide(j.saved)==="pull")return csApply(j.saved.data);S.upd=Date.now();try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(_){}await csReq("/save",{upd:S.upd,data:JSON.stringify(S)})}
-  if(st===200){cs.last=Date.now();csSave()}}catch(_){}finally{csBusy=false}}
+  if(st===409&&j.saved){csBusy=false;if(csMerging>2)return;csMerging++;try{return await csReconcile(j.saved)}finally{csMerging--}}
+  if(st===200){cs.last=Date.now();cs.serverScore=mine.score;cs.serverN=mine.n;csSave()}}catch(_){}finally{csBusy=false}}
 function csLater(ms){if(!cs)return;if(ms){clearTimeout(csT);csT=setTimeout(()=>{csT=0;csPush()},ms);return}if(csT)return;csT=setTimeout(()=>{csT=0;csPush()},60000)} // at most one cloud save a minute while studying (plus one when the app is closed or hidden)
 const _persist=window.persist;if(typeof _persist==="function")window.persist=function(){const r=_persist.apply(this,arguments);csLater();return r};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&cs){clearTimeout(csT);csT=0;csPush()}});
@@ -41,10 +60,11 @@ async function csOnCred(resp){csMsg="Checking your Google account…";csModal();
   catch(_){csMsg="No connection. Please try again when you're online.";csModal()}}
 async function csDone(j){
     try{window.slEv&&slEv("signin",(typeof acApp==="function"&&acApp())||(typeof SLAPP==="function"&&SLAPP())||"app")}catch(_){}
-    cs={token:j.token,email:j.email,name:j.name,last:0,acc:j.access?{access:j.access,usedMs:j.usedMs,limitMs:j.limitMs,at:Date.now()}:null};csSave();csChip();setTimeout(acDraw,50);
+    cs={token:j.token,email:j.email,name:j.name,last:0,serverScore:0,serverN:0,acc:j.access?{access:j.access,usedMs:j.usedMs,limitMs:j.limitMs,at:Date.now()}:null};csSave();csChip();setTimeout(acDraw,50);
     try{refClaimNow()}catch(_){}
-    if(csDecide(j.saved)==="pull"){csMsg="Found your saved progress. Loading it…";csModal();return setTimeout(()=>csApply(j.saved.data),600)}
-    await csPush();csMsg="Done! Your progress is now saved to "+j.email+". Sign in with the same email on any phone or computer to continue.";csModal()}
+    csRecoverLocal();
+    if(j.saved&&j.saved.data){csMsg="Found your saved progress. Combining it with this device…";csModal();const re=await csReconcile(j.saved);if(re)return;csMsg="Done! Progress on this device and in "+j.email+" is now one copy. Open the app on your other device and it will match.";csModal();return}
+    csReady=true;await csPush();csMsg="Done! Your progress is now saved to "+j.email+". Sign in with the same email on any phone or computer to continue.";csModal()}
 let csMailTo="",csMailSent=false;
 function csMailHtml(){return csMailSent?`<div style="margin-top:12px"><p style="margin:0 0 6px">We emailed a 6-digit code to <b>${esc(csMailTo)}</b>. Check inbox and spam.</p><input id="cscode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="width:100%;box-sizing:border-box;font-size:22px;letter-spacing:6px;text-align:center;padding:10px;border-radius:12px;border:1px solid #9aa7b2;background:#fff;color:#10202e;-webkit-text-fill-color:#10202e"><div style="display:flex;gap:8px;margin-top:8px"><button id="csverify" style="background:#0f766e;color:#fff;border:0;border-radius:12px;padding:13px 16px;font:700 16px system-ui;flex:1">Sign in</button><button id="csback" style="background:#e3ebf0;color:#10202e;border:1px solid #c9d3db;border-radius:12px;padding:12px 14px;font:700 15px system-ui">Change email</button></div></div>`
   :`<div style="margin-top:12px"><p style="margin:0 0 6px;font-weight:700">Or sign in with an email code</p><input id="csmail" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(csMailTo)}" style="width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:12px;border:1px solid #9aa7b2;background:#fff;color:#10202e;-webkit-text-fill-color:#10202e"><button id="cssend" style="background:#0f766e;color:#fff;border:0;border-radius:12px;padding:13px 16px;font:700 16px system-ui;width:100%;margin-top:8px">Email me a code</button></div>`}
@@ -139,8 +159,8 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 window.slAccess={check:acCheck,draw:acDraw};
 window.slCloudOpen=csModal;
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("#sync");if(c){e.stopImmediatePropagation();csModal()}},true);
-async function csStart(){csChip();try{acDraw()}catch(_){}if(!cs)return;acCheck();try{if(sessionStorage.getItem("slCloudPulled")){sessionStorage.removeItem("slCloudPulled");return csLater(2000)}}catch(_){}
-  try{const{st,j}=await csReq("/load");if(st!==200)return;if(csDecide(j.saved)==="pull")return csApply(j.saved.data);csLater(3000)}catch(_){}}
+async function csStart(){csChip();try{acDraw()}catch(_){}if(!cs)return;acCheck();csRecoverLocal();try{if(sessionStorage.getItem("slCloudPulled")){sessionStorage.removeItem("slCloudPulled");csReady=true;return csLater(8000)}}catch(_){}
+  try{const{st,j}=await csReq("/load");if(st!==200){if(cs.serverScore&&csRich(S).score+0.5>=cs.serverScore)csReady=true;return}if(j.saved&&j.saved.data){await csReconcile(j.saved);return}csReady=true;csLater(3000)}catch(_){}}
 function csKid(){const k=document.body.classList.contains("kidsmode");let b=document.getElementById("cskid");
   if(!k){if(b)b.remove();return}if(!b){b=document.createElement("button");b.id="cskid";b.style.cssText="position:fixed;left:10px;bottom:10px;z-index:50;border:0;border-radius:999px;padding:8px 12px;font:600 13px system-ui;background:rgba(255,255,255,.92);color:#123;box-shadow:0 4px 14px rgba(0,0,0,.25)";b.onclick=e=>{e.stopPropagation();csModal()};document.body.appendChild(b)}
   b.textContent=cs?("☁️ Saved"):"🔐 Parents: save progress";b.title=cs?("Saved to "+(cs.email||"Google")):"Sign in with Google to save progress";b.style.background=cs?"rgba(255,255,255,.85)":"#1a73e8";b.style.color=cs?"#123":"#fff";b.style.padding=cs?"6px 10px":"9px 13px";b.style.fontSize=cs?"12px":"13.5px";b.style.opacity=cs?".8":"1";document.body.style.paddingBottom="56px"}

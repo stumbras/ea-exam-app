@@ -1011,11 +1011,11 @@ function restoreFrom(text){try{let o=JSON.parse(text.trim());if(o&&o.state)o=o.s
 function setSync(ok,txt){remoteOk=ok;const el=document.getElementById("sync");if(!el)return;el.classList.toggle("ok",ok);document.getElementById("synctext").textContent=txt||(ok?"Synced to your account":"Saved on this device")}
 // Merge two copies of progress (for example phone and computer): keep the fuller record of every fact.
 function mergeState(a,b){const newer=(b.upd||0)>(a.upd||0)?b:a,older=newer===a?b:a;const out=Object.assign(blank(),older,newer);if(a.kids||b.kids)out.kids=((a.kids&&a.kids.xp)||0)>=((b.kids&&b.kids.xp)||0)?a.kids:b.kids;
-  // each fact: the most recently answered record wins, and attempt counts never go down
-  const pick=(x,y)=>{const tx=x[7]||0,ty=y[7]||0;let w;
+  // each fact: union of both copies. The newest answer time keeps the schedule; attempts, correct answers, misses and ladder progress never go down
+  const pick=(x,y)=>{const tx=+x[7]||0,ty=+y[7]||0;let w;
     if(tx||ty)w=ty>tx?y:tx>ty?x:((y[2]||0)>=(x[2]||0)?y:x);
     else w=((y[2]||0)>(x[2]||0)||((y[2]||0)===(x[2]||0)&&(y[1]||0)>=(x[1]||0)))?y:x;
-    const o=w.slice();o[2]=Math.max(x[2]||0,y[2]||0);o[3]=Math.max(x[3]||0,y[3]||0);return o};
+    const o=w.slice();o[0]=Math.max(+x[0]||0,+y[0]||0);o[2]=Math.max(+x[2]||0,+y[2]||0);o[3]=Math.max(+x[3]||0,+y[3]||0);o[6]=Math.max(+x[6]||0,+y[6]||0);o[7]=Math.max(tx,ty);return o};
   {const ea=(a.set&&a.set.examT)||0,eb=(b.set&&b.set.examT)||0,src=eb>ea?b:ea>eb?a:newer;out.set=Object.assign({},out.set,{exam:Object.assign({1:"",2:"",3:""},(src.set&&src.set.exam)||{}),examT:Math.max(ea,eb)});if(!out.set.examT)delete out.set.examT}
   out.it=Object.assign({},older.it||{});for(const [id,r] of Object.entries(newer.it||{})){const o=out.it[id];out.it[id]=o?pick(o,r):r}
   const seen=new Set(),h=[];for(const x of [...(older.hist||[]),...(newer.hist||[])]){const k=x.t+"|"+x.m+"|"+x.n;if(!seen.has(k)){seen.add(k);h.push(x)}}out.hist=h.sort((x,y)=>x.t-y.t).slice(-200);
@@ -1024,6 +1024,12 @@ function mergeState(a,b){const newer=(b.upd||0)>(a.upd||0)?b:a,older=newer===a?b
   const A=domNorm({dom:Object.assign({},a.dom||{}),dd:JSON.parse(JSON.stringify(a.dd||{})),upd:a.upd}),B=domNorm({dom:Object.assign({},b.dom||{}),dd:JSON.parse(JSON.stringify(b.dd||{})),upd:b.upd});
   out.dom={};out.dd={};for(const k of new Set([...Object.keys(A.dd),...Object.keys(B.dd)])){const g={};for(const src of [A.dd[k]||{},B.dd[k]||{}])for(const [d,e] of Object.entries(src)){const o=g[d];if(!o||(e[0]||0)>(o[0]||0)||((e[0]||0)===(o[0]||0)&&(e[2]||0)>(o[2]||0)))g[d]=e}out.dd[k]=g;domJoin(out,k)}
   const days={};for(const src of [a.days||{},b.days||{}])for(const [d,v] of Object.entries(src)){const o=days[d]||[0,0];days[d]=[Math.max(o[0],v[0]||0),Math.max(o[1],v[1]||0)]}out.days=days;
+  const les={};for(const src of [(a.set&&a.set.les)||{},(b.set&&b.set.les)||{}])for(const k in src){if(les[k]==null||(+src[k]||0)>(+les[k]||0))les[k]=src[k]}
+  if(Object.keys((a.set&&a.set.les)||{}).length||Object.keys((b.set&&b.set.les)||{}).length)out.set.les=les;
+  const gls=Object.assign({},(a.set&&a.set.gls)||{});for(const [k,v] of Object.entries((b.set&&b.set.gls)||{})){const o=gls[k];if(!o||(+v.n||0)>(+o.n||0)||((+v.n||0)===(+o.n||0)&&(+v.t||0)>(+o.t||0)))gls[k]=v}if(Object.keys(gls).length)out.set.gls=gls;
+  if((a.set&&a.set.labs)||(b.set&&b.set.labs)){const labs={};for(const src of [(a.set&&a.set.labs)||{},(b.set&&b.set.labs)||{}])for(const id in src){const v=src[id],o=labs[id];if(!o||(+v[0]||0)>(+o[0]||0))labs[id]=v}out.set.labs=labs}
+  for(const key of ["camp","campqb","campt1","campt2"]){const A=a.set&&a.set[key],B=b.set&&b.set[key];if(!A&&!B)continue;const st={};for(const src of [(A&&A.st)||{},(B&&B.st)||{}])for(const id in src){const v=src[id]||{},o=st[id];st[id]=o?Object.assign({},o,v,{n:Math.max(+o.n||0,+v.n||0),best:Math.max(+o.best||0,+v.best||0),l:(o.l||v.l)?1:0,ok:(o.ok||v.ok)?1:0}):Object.assign({},v)}const miss={};for(const src of [(A&&A.miss)||{},(B&&B.miss)||{}])for(const id in src)miss[id]=Math.max(+miss[id]||0,+src[id]||0);const seen=Object.assign({},(A&&A.seen)||{},(B&&B.seen)||{});const x=(A&&A.cap)||{},y=(B&&B.cap)||{};out.set[key]={st,miss,seen,cap:Object.assign({},x,y,{ok:Math.max(+x.ok||0,+y.ok||0),n:Math.max(+x.n||0,+y.n||0),best:Math.max(+x.best||0,+y.best||0),i:Math.max(+x.i||0,+y.i||0),done:(x.done||y.done)?1:0})}}
+  for(const key of ["qbo","tax"]){if(!out.set[key]){const o=(a.set&&a.set[key])||(b.set&&b.set[key]);if(o)out.set[key]=o}}
   out.ex=Object.assign({},a.ex||{},b.ex||{});out.upd=Math.max(a.upd||0,b.upd||0);return out}
 async function pull(){if(!mainRef)return false;
   const [ms,is]=await Promise.race([Promise.all([mainRef.get(),itemRef.get()]),new Promise((_,r)=>setTimeout(()=>r({code:"timeout"}),10000))]);
