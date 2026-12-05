@@ -1,0 +1,53 @@
+"""Illustrative partner stories for /partners. First names only. Not testimonials."""
+import html
+
+E = html.escape
+IMG = '<img src="/img/persona-placeholder.svg" width="1080" height="1350" alt="">'
+
+GROUPS = [
+    ("panel-start", "tab-start", False, [
+        ("Maya", "Student", "Maya is in college and wants seasonal work around class. She gets her PTIN, works through the free training, and starts with her family's returns. When friends ask, she chooses which returns to do as a favor and which to charge for. She sets her prices and keeps her preparation fees. After she has her own EFIN, she can e-file for others. She can study for the Enrolled Agent exam over the summer and grow the next season at her own pace."),
+        ("Jordan", "Recent grad", "Jordan just finished school and wants a portable side practice. He gets a PTIN, completes the course, and helps his parents and siblings first. Friends come next. He decides what to charge, keeps those fees, and we take no cut. Once his EFIN is approved, he can e-file for others. He can grow as much as he wants, or keep it small, and use the free exam prep later."),
+        ("Diego", "Gig worker", "Diego wants a seasonal practice he can run on his own schedule. He gets his PTIN, trains on evenings, and starts with his household and close family. Then he helps friends and coworkers from his gigs, some as a favor and some at a price he sets. He keeps his preparation fees. After he has his own EFIN, he can e-file for others from January through mid-April, and decide later whether to grow or add Enrolled Agent study."),
+        ("Priya", "Between jobs", "Priya wants a focused, seasonal start. She gets her PTIN, uses the free training, and begins with her family's returns. As friends and former coworkers ask, she sets her prices and keeps the fees. She applies for her own EFIN so she can e-file for others. If she takes a new job, she can keep a smaller side practice, or grow it, at her own pace. The skills stay with her either way."),
+        ("Tyler", "Seasonal worker", "Tyler already works seasonally and wants a tax-season practice that fits the same rhythm. He gets his PTIN, finishes the course, and starts with family. From January through mid-April he helps friends and his wider network, free or paid. He keeps his preparation fees, and there is no bureau fee on returns without a bank product. After his EFIN arrives he can e-file for others. Off-season he can study for the Enrolled Agent exam or keep the practice small."),
+    ]),
+    ("panel-career", "tab-career", True, [
+        ("Marcus", "Career professional, side work", "Marcus has a full-time job and wants a side practice, not a sudden leap. He gets his PTIN, trains after work, and starts with family. Then he helps coworkers and friends, as a favor or as paying clients. He sets his prices and keeps his preparation fees. Once he has his own EFIN, he e-files for others on evenings and weekends from January to mid-April. He can keep it as a side practice, or later scale toward full-time work or Enrolled Agent study, his own way."),
+        ("Elena", "Nurse", "Elena can take client work on evenings and weekends during tax season, January through mid-April, not in a summer rush of returns. She gets her PTIN, uses the free training, and starts with her family's returns. Then she helps friends and coworkers, at prices she sets, and she keeps those fees. After her EFIN is issued she can e-file for others. In the summer she can study for the Enrolled Agent exam or add year-round bookkeeping, if she chooses."),
+        ("Chris", "Teacher", "Chris can prepare returns on evenings and weekends from January to mid-April. Summer is for rest, Enrolled Agent study, or year-round bookkeeping, not a pile of summer returns. He gets his PTIN, completes the course, and starts with family. Then he helps fellow teachers and families from his community, free or paid. He sets his prices and keeps his fees. After he has his own EFIN, he can e-file for others and grow at his own pace."),
+        ("Alicia", "Real-estate agent", "Alicia wants a seasonal tax practice beside her license. She gets her PTIN, trains, and starts with her own family. She may help clients and coworkers who ask, as a favor or at a price she sets, and she keeps her preparation fees. She needs her own EFIN to e-file for others. She can keep the practice small during busy listing months, or grow it in tax season, her own way."),
+        ("Sam", "Remote worker", "Sam wants a side practice that stays remote. Sam gets a PTIN, trains online, and starts with family, then friends and a wider network by video and a branded client link. Sam decides which returns to do as a favor and which to charge for, and keeps the preparation fees. After Sam's own EFIN is approved, Sam can e-file for others. The practice can stay seasonal, or grow, with no cap from us on how many clients Sam serves."),
+        ("Nadia", "Small business owner", "Nadia wants to understand her own return better, then help people around her. She gets her PTIN, uses the training, and starts with her household and family, so she can prepare those returns herself instead of sending them out. Friends, vendors and coworkers may ask next. She sets her prices, keeps her fees, and we take no cut. After her EFIN is approved she can e-file for others, and she can add Enrolled Agent prep if she wants year-round representation skills."),
+    ]),
+    ("panel-field", "tab-field", True, [
+        ("Patricia", "Experienced tax pro, switching bureaus", "Patricia already has a PTIN and an EFIN and already serves clients. She is looking for published fees and a bureau that does not touch her clients. She moves her office to Solving Life Tax, keeps her own pricing, and keeps her preparation fees; we take no cut. Her clients stay hers. She can add the free Enrolled Agent exam prep for herself or her staff, and she can grow as much as she wants. Additional offices, if she wants them, are at the same published per-office price."),
+        ("Denise", "Bookkeeper and office manager", "Denise already keeps books and runs an office. She gets or renews her PTIN, takes the preparer course, and starts with family and a few people from work who ask. She sets her prices and keeps her preparation fees. Once she has her own EFIN, she can e-file for others during tax season. She can keep tax work seasonal beside bookkeeping, or later study for the Enrolled Agent exam and widen what she offers."),
+        ("Rosa", "Bilingual community member", "Rosa is often the person neighbors call when a form is confusing. She gets her PTIN, trains in the software, and starts with her own family. Then she helps friends, coworkers and her wider network, in the language they prefer, as a favor or at a price she sets. She keeps her preparation fees. After she has her own EFIN, she can e-file for others. She can grow at her own pace, and the free exam prep is there if she later wants to study toward representation work."),
+        ("Grace", "Church and community volunteer", "Grace already helps people in her congregation with paperwork and wants a careful, seasonal practice. She gets her PTIN, completes the training, and starts with family. Members and friends may ask next. She can do a return as a favor or as a paying client; she sets the price and keeps the fee. She applies for her own EFIN so she can e-file for others. She can keep the practice small, or grow it, and use summer for Enrolled Agent study if she chooses."),
+    ]),
+    ("panel-life", "tab-life", True, [
+        ("Hannah", "Stay-at-home parent", "Hannah wants a seasonal practice she can run from home around school hours. She gets her PTIN, trains during naps and evenings, and starts with her own family's returns. Then she helps friends, classmates' parents and her wider network, free or paid. She sets her prices and keeps her preparation fees. After her EFIN is approved, she can e-file for others from January to mid-April. She can keep it as a side practice, or grow it, at her own pace. The skills stay with her."),
+        ("Owen", "Side-hustling parent", "Owen wants a side practice with a clear season. He gets his PTIN, uses the free training, and starts with household and family returns. Friends and coworkers come next, as a favor or at a price he sets. He keeps his preparation fees, and we take no cut. Once he has his own EFIN he can e-file for others. He can stay part-time, or later grow toward full-time work or Enrolled Agent study, his own way."),
+        ("Frank", "Retiree", "Frank wants a flexible, seasonal practice, not a new full-time job unless he later chooses one. He gets his PTIN, works through the training, and starts with his own and his family's returns, so he can prepare them with confidence instead of sending them out. He may help friends and neighbors next, free or paid, at prices he sets. After his EFIN arrives he can e-file for others. He can keep it small, or grow a retirement career, at his own pace."),
+        ("Linda", "Early retiree from finance or the military", "Linda left a long career and wants a practice she controls. She gets her PTIN, then uses the course to learn this software. She starts with family, then her network, and she sets her prices and keeps her fees. After she has her own EFIN, she can e-file for others during tax season. She can keep the work seasonal, or grow it into a retirement career, and use the free Enrolled Agent exam prep if she wants to add representation skills."),
+        ("Aisha", "Military spouse", "Aisha moves often and needs a practice that can move with her. She gets her PTIN, trains online, and starts with family, then friends and other families in her network, by phone or video. She sets her prices, keeps her preparation fees, and works remotely with a branded client link. After she has her own EFIN she can e-file for others from wherever she is stationed, during tax season. She can grow the practice, or keep it small through a move. The skills stay with her."),
+    ]),
+]
+
+
+def personas_html():
+    parts = []
+    for panel_id, tab_id, hidden, people in GROUPS:
+        cards = []
+        for name, role, text in people:
+            cards.append(
+                f'<article class="card persona-card">{IMG}<h3>{E(name)}</h3>'
+                f'<p class="role">{E(role)}</p><p>{E(text)}</p></article>'
+            )
+        flag = " hidden" if hidden else ""
+        parts.append(
+            f'<div class="persona-grid" role="tabpanel" id="{panel_id}" aria-labelledby="{tab_id}"{flag}>'
+            + "".join(cards) + "</div>"
+        )
+    return "".join(parts)
