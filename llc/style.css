@@ -119,6 +119,19 @@ body.partners .btn-main:hover{background:#0b4fd4}
 .phone-flow small{color:#5c6b7a}
 .phone figcaption{color:#d6e4ff;font-size:14px;margin:12px 0 0}
 .fee-calc{max-width:520px}
+.story{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.story li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.story h3{margin:0 0 6px}
+.persona-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.persona-tabs [role=tab]{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;color:var(--ink)}
+.persona-tabs [aria-selected=true]{background:#1d6bff;color:#fff;border-color:#1d6bff}
+.persona-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.persona-grid[hidden]{display:none}
+.persona-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#e7eef6}
+.persona-card .role{margin:0;color:var(--muted);font-size:14px}
+@media(max-width:600px){
+  .persona-grid{grid-template-columns:1fr}
+}
 .fee-calc p{margin:8px 0}
 @media(max-width:600px){
   .partner table.prices thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

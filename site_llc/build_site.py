@@ -4,7 +4,8 @@
 Blog text and links come from site_llc/wix/, captured from the live Wix site
 on December 5, 2026. Run from the repo root: python3 site_llc/build_site.py
 """
-import ast, html, json, os, re
+import ast, html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "llc")
 WIX = os.path.join(os.path.dirname(__file__), "wix")
@@ -588,12 +589,12 @@ def build_pages():
     cards = "".join("<article class=\"card\"><h2>" + E(title) + "</h2><ul class=\"list\">" + "".join(f"<li>{E(i)}</li>" for i in items) + "</ul></article>" for title, items in groups)
     page("/what-to-bring", "What to Bring for Your Tax Return | Solving Life LLC",
          "Checklist of documents to upload for your tax return: IDs, W-2s, 1099s, last year's return, and records for kids, a business, or investments.",
-         f"""<section class="block"><div class="wrap"><div class="head">{h1("What to bring: document checklists")}<p>Everything is online. Find the cards that fit you and upload what applies through the secure portal. Missing something? Send what you have and we will tell you what else we need. We use Solving Life Taxes for tax documents. Do not email these documents.</p></div><div class="grid">{cards}</div></div></section>""")
+         f"""<section class="block"><div class="wrap"><div class="head">{h1("What to bring: document checklists")}<p>Everything is online. Find the cards that fit you and upload what applies through the secure portal. Missing something? Send what you have and we will tell you what else we need. We use Solving Life Tax for tax documents. Do not email these documents.</p></div><div class="grid">{cards}</div></div></section>""")
 
     page("/tax-preparation", "Individual Tax Returns | Solving Life LLC",
          "Federal and state tax preparation for families and individuals, from $60 with the state return included. Fully online, all 50 states.",
          f"""<section class="block"><div class="wrap"><div class="head">{h1("Individual tax returns")}<p>Professional preparation for families and individuals. W-2 jobs, retirees and students. From $60, with one state return included.</p></div>
-<h2>What's included</h2><ul class="list"><li>Federal Form 1040 and one state return</li><li>E-file and direct deposit</li><li>A review of credits and deductions you qualify for</li><li>A plain-language explanation of the result</li><li>Copies in the encrypted client portal (uploaded through Solving Life Taxes)</li><li>Help understanding an IRS letter, if one arrives ($75 if you want a written response drafted)</li></ul>
+<h2>What's included</h2><ul class="list"><li>Federal Form 1040 and one state return</li><li>E-file and direct deposit</li><li>A review of credits and deductions you qualify for</li><li>A plain-language explanation of the result</li><li>Copies in the encrypted client portal (uploaded through Solving Life Tax)</li><li>Help understanding an IRS letter, if one arrives ($75 if you want a written response drafted)</li></ul>
 <h2>Price</h2>{price_table()}
 <p>The IRS often issues e-filed refunds with direct deposit in less than 21 days. Refunds that include the earned income credit or the additional child tax credit cannot be released before mid-February. Timing is set by the IRS, not by us. We do not take our fee out of your refund.</p>
 {cta()}</div></section>""")
@@ -886,7 +887,16 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
 </div></section>""")
 
     partner_states = "".join(f'<option value="{E(s)}">{E(STATE_NAMES[s])}</option>' for s in STATES if s != "Outside the US")
-    partner_body = open(os.path.join(os.path.dirname(__file__), "partners_body.html"), encoding="utf-8").read().replace("%%STATES%%", partner_states)
+    # Partner hero. Change the headline and subhead here. The rest of /partners stays in site_llc/partners_body.html.
+    PARTNER_HERO_H1 = "Start a side tax practice this season. Begin with family."
+    PARTNER_HERO_SUB = [
+        "Start with family. Then help friends, coworkers and your whole network, as a favor or as paying clients. You set the price and keep the fee. You set your prices. You keep your preparation fees. We take no cut. The knowledge is permanent. The income is optional: even if you stop preparing returns, the skills stay with you. Grow as much as you want, at your own pace, your own way. We put no cap on how many clients you serve. Scale to full-time work, or a career you can take into retirement, whenever you choose.",
+        "Prepare your own and your family's returns with confidence instead of paying someone else, and understand the credits and deductions your family may qualify for. One season fee covers the software, training, support and the full toolkit. There is no bureau fee on returns without a bank product. For many families, that alone can make the fee worth it.",
+        "A PTIN is $18.75. Start for $25 a month, with free training and free Enrolled Agent exam prep. Filing season opens in late January, and an EFIN can take up to 45 days, so apply now. Anyone who prepares returns for pay needs a PTIN, and e-filing for others requires your own EFIN. Use skills you already have, from numbers and bookkeeping to customer service, teaching or military experience.",
+    ]
+    hero_sub = "".join(f'<p class="lead">{E(p)}</p>' for p in PARTNER_HERO_SUB)
+    from partner_personas import personas_html
+    partner_body = open(os.path.join(os.path.dirname(__file__), "partners_body.html"), encoding="utf-8").read().replace("%%STATES%%", partner_states).replace("%%HERO_H1%%", E(PARTNER_HERO_H1)).replace("%%HERO_SUB%%", hero_sub).replace("%%PERSONAS%%", personas_html())
     page("/partners", "Become a Tax Office Partner | Solving Life Tax",
          "Professional tax software, bank-product enrollment help, training and support for independent preparers. Every fee is published. Join the founding-partner list.",
          partner_body)
