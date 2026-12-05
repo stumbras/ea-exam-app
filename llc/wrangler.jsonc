@@ -1,10 +1,29 @@
 {
-  // Cloudflare Workers static site: the new solvinglifellc.com (preview until the owner says switch). Root directory "llc".
-  // worker.js runs only for /media/* to add byte-range support (needed by iPhone Safari for audio and video).
+  // Cloudflare Workers static site for the solvinglifellc.com preview.
+  // Workers Builds deploys this folder (root directory /llc) on every push to main.
+  // Do not attach solvinglifellc.com here. The owner does that on Dec 18, 2026.
+  // worker.js serves /media/* (byte ranges for iPhone) and /api/intake (forms).
   "name": "solvinglifellc-site",
   "compatibility_date": "2026-11-01",
   "main": "worker.js",
-  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/media/*"] },
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/media/*", "/api/*", "/product-page/*", "/profile/*"]
+  },
   "workers_dev": true,
-  "preview_urls": false
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "solvinglifellc-intake",
+      "database_id": "de9cd240-026d-4e29-bbaf-8d4235575f70"
+    }
+  ],
+  "vars": {
+    "MAIL_FROM": "Solving Life LLC <info@solvinglifewith.com>",
+    "NOTIFY_EMAIL": "info@solvinglifellc.com"
+  }
 }

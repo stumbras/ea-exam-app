@@ -1,0 +1,22 @@
+# Existing Wix SEO redirects. This file is a static asset (not listed in .assetsignore), so every deploy ships it.
+/giveaway https://solvinglifewith.com/giveaway 301
+/citizenship https://solvinglifewith.com/citizenship-test 301
+/driving https://solvinglifewith.com/drivers-license-practice-test 301
+/motorcycle https://solvinglifewith.com/motorcycle-permit-practice-test 301
+/free https://solvinglifewith.com/free-practice-questions 301
+/tax-tools https://solvinglifewith.com/tax-tools 301
+/tools https://solvinglifewith.com/tax-tools 301
+/admin https://study.solvinglifewith.com/admin/ 301
+/kids https://study.solvinglifewith.com/kids/ 301
+# Letters page is the relevant service. It does not offer representation.
+/irs-representation /irs-letters 301
+/snize-search-results-page / 301
+/blog/categories/tax-tips /blog 301
+/services /tax-preparation 301
+# Extensionless URLs are canonical. html_handling also redirects these; these rules make the status 301.
+/index.html / 301
+/*.html /:splat 301
+/post/*.html /post/:splat 301
+/product-page/*.html /product-page/:splat 301
+/category/*.html /category/:splat 301
+/blog/categories/*.html /blog/categories/:splat 301
