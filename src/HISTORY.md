@@ -3469,3 +3469,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 5, 2026: /partners uses the family-first side-practice copy, a six-beat story, and illustrative first-name examples in tabs. The hero headline lives in one block in site_llc/build_site.py. The fee calculator still says it shows published fees, not earnings.
 - Dec 5, 2026: The tax software name is Solving Life Tax. Service worker cache is ea-app-v3. Version string is Dec 5 2026 · Solving Life Tax name. Progress sync code is unchanged.
 - Dec 5, 2026: On /partners only, the top bar, contact band, footer and Quick reach use info@solvinglifewith.com and do not state hours or offer text or Messenger. Consumer pages are unchanged.
+- Dec 5, 2026: The /partners hero headline is "Your clients, your pricing, your practice." The subhead is unchanged. The page title stays "Become a Tax Office Partner | Solving Life Tax" because it did not use the old headline.
