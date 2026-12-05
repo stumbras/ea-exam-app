@@ -67,12 +67,12 @@ KB.code.push(
  [1,"What do you call a mistake in a computer program?","A bug","A byte","A mouse","A pixel","Fixing bugs is called debugging."],
  [1,"Which part of a computer shows pictures?","Screen","Keyboard","Mouse","Speaker","The screen is also called a monitor or display."],
  [1,"What do you use to type letters?","Keyboard","Monitor","Printer","Webcam","The QWERTY layout is named after the first six letters on the top row."],
- [2,"What is the internet?","Computers around the world connected together","One giant computer","A video game","A type of cable TV","Data travels in small packets between connected computers."],
- [2,"What does 'Wi-Fi' let you do?","Connect to the internet without a cable","Print photos","Charge a phone","Make the screen brighter","Wi-Fi uses radio waves."],
+ [2,"What is the internet?","Computers around the world connected together","One giant computer in a secret building","A video game that everyone plays together","A kind of cable TV with extra channels","Data travels in small packets between connected computers."],
+ [2,"What does 'Wi-Fi' let you do?","Connect to the internet without a cable","Print photos without any paper","Charge a phone without a plug","Make the screen much brighter","Wi-Fi uses radio waves."],
  [2,"Which is the safest password?","T!ger7#Moon42","password","123456","your name","Long passwords mixing letters, numbers and symbols are hardest to guess."],
  [3,"In code, what does a loop do?","Repeats instructions","Deletes the program","Turns off the computer","Draws a circle","Loops save writing the same code again and again."],
  [3,"What does 'if … else' do in code?","Makes a decision","Repeats forever","Saves a file","Plays music","If the condition is true, do one thing; else do another."],
- [3,"What is a pixel?","A tiny dot of color on a screen","A computer bug","A kind of cable","A game controller","Screens have millions of pixels."],
+ [3,"What is a pixel?","A tiny dot of color on a screen","A bug inside a computer","A kind of charging cable","A small game controller","Screens have millions of pixels."],
  [4,"How many bits are in a byte?","8","2","10","16","A kilobyte is about 1,000 bytes."],
  [4,"What is binary 101 in regular numbers?","5","101","3","7","4 + 0 + 1 = 5."],
  [4,"What does HTML make?","Web pages","Video games only","Photos","Music","HTML stands for HyperText Markup Language."],
@@ -127,9 +127,9 @@ KB.eng.push(
  [5,"What is the setting of a story?","Where and when it happens","The main character","The problem","The ending","The setting can change during a story."]);
 KB.code.push(
  [2,"What does a web browser do?","Opens websites","Cooks food","Charges batteries","Prints money","Chrome, Safari and Firefox are browsers."],
- [3,"What should you do if a stranger online asks for your address?","Don't share it and tell a grown-up","Share it","Send a photo","Ask for theirs","Never share personal information online."],
+ [3,"What should you do if a stranger online asks for your address?","Don't share it and tell a grown-up","Share it if they seem friendly","Send a photo of your house instead","Ask for their address first","Never share personal information online."],
  [3,"What is a 'URL'?","A website's address","A kind of virus","A computer part","A game","solvinglifewith.com is part of a URL."],
  [4,"Which symbol often means 'equals' when comparing in code?","==","=+","<>","**","A single = stores a value; == compares two values."],
- [4,"What does RAM do?","Holds data the computer is using right now","Stores files forever","Shows pictures","Connects to Wi-Fi","RAM is cleared when the computer turns off."],
+ [4,"What does RAM do?","Holds data the computer is using right now","Stores your files forever, even when off","Shows the pictures on the screen","Connects the computer to Wi-Fi","RAM is cleared when the computer turns off."],
  [5,"What is binary 1111 1111 in regular numbers?","255","11111111","256","128","8 bits can store 256 values: 0 to 255."],
- [5,"What is debugging?","Finding and fixing errors in code","Cleaning a keyboard","Making a game","Deleting all files","The word comes from a real moth found in an early computer."]);
+ [5,"What is debugging?","Finding and fixing errors in code","Cleaning dust out of a keyboard","Making a brand-new video game","Deleting all files on a computer","The word comes from a real moth found in an early computer."]);
