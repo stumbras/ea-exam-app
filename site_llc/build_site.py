@@ -34,7 +34,7 @@ PLACES = [
     ("/tax-preparation-denver", "Tax preparation in Denver"),
     ("/tax-preparation-lakewood", "Tax preparation in Lakewood"),
 ]
-NAV = [("/", "Home"), ("/tax-preparation", "Taxes"), ("/pricing", "Pricing"), ("/about", "About"), ("/faq", "FAQ"), ("/blog", "Blog"), ("/contact", "Contact")]
+NAV = [("/", "Home"), ("/tax-preparation", "Taxes"), ("/pricing", "Pricing"), ("/blog", "Blog"), ("/videos", "Videos"), ("/partners", "Partners"), ("/contact", "Contact")]
 
 STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","Outside the US"]
 STATE_NAMES = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","DC":"District of Columbia","FL":"Florida","GA":"Georgia","HI":"Hawaii","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"New Hampshire","NJ":"New Jersey","NM":"New Mexico","NY":"New York","NC":"North Carolina","ND":"North Dakota","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","RI":"Rhode Island","SC":"South Carolina","SD":"South Dakota","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"West Virginia","WI":"Wisconsin","WY":"Wyoming","Outside the US":"Outside the United States"}
@@ -98,7 +98,9 @@ JSONLD = {
         "https://www.tiktok.com/@solvinglifellc",
         "https://www.instagram.com/solvinglifellc/",
         "https://www.facebook.com/profile.php?id=61596582715644",
-        "https://x.com/solvinglifellc"
+        "https://x.com/solvinglifellc",
+        "https://www.google.com/maps?cid=8785043262364146768",
+        "https://g.page/r/CVBcp01Nvup5ECE/review"
     ]
 }
 
@@ -133,9 +135,8 @@ def page(path, title, desc, body, robots=""):
 <meta property="og:site_name" content="Solving Life LLC">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap">
+<link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{json.dumps(JSONLD, ensure_ascii=False)}</script>
 </head>
@@ -145,7 +146,7 @@ def page(path, title, desc, body, robots=""):
 <header class="top"><div class="wrap">
 <a class="brand" href="/">{LOGO}Solving Life LLC</a>
 <nav class="main" aria-label="Main">{nav}<details><summary>Services</summary><div class="menu">{menu}</div></details></nav>
-<a class="btn btn-main" href="/get-started">Start your return</a>
+<div class="head-cta"><a class="btn btn-line" href="sms:{TEL}">Text us {PHONE}</a><a class="btn btn-main" href="/get-started">Start your return</a></div>
 </div></header>
 <main id="content">
 {body}
@@ -160,10 +161,31 @@ def page(path, title, desc, body, robots=""):
 <nav aria-label="Services" style="display:flex;flex-direction:column;gap:8px"><b>Services</b>{foot_s}</nav>
 <nav aria-label="Places" style="display:flex;flex-direction:column;gap:8px"><b>Metro Denver, online</b>{foot_p}<a href="/what-to-bring">What to bring</a><a href="/pay-an-invoice">Pay an invoice</a><a href="/apps">Free apps</a></nav>
 <nav aria-label="More" style="display:flex;flex-direction:column;gap:8px"><b>Solving Life</b>
-<a href="/about">About</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/accessibility">Accessibility</a><a href="https://study.solvinglifewith.com/">Study apps</a></nav>
+<a href="/about">About</a><a href="/partners">Partners</a><a href="/videos">Videos</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/accessibility">Accessibility</a><a href="https://study.solvinglifewith.com/">Study apps</a></nav>
+</div>
+<div class="socials" aria-label="Social profiles">
+<a href="https://www.youtube.com/@solvinglifellc" aria-label="YouTube">▶</a>
+<a href="https://www.instagram.com/solvinglifellc/" aria-label="Instagram">◎</a>
+<a href="https://www.facebook.com/profile.php?id=61596582715644" aria-label="Facebook">f</a>
+<a href="https://www.tiktok.com/@solvinglifellc" aria-label="TikTok">♪</a>
+<a href="https://x.com/solvinglifellc" aria-label="X">𝕏</a>
+<a href="https://www.google.com/maps?cid=8785043262364146768" aria-label="Google Business">G</a>
 </div>
 <span>© 2026 Solving Life LLC, a Colorado limited liability company. Not a law firm and not affiliated with the IRS. General information, not tax or legal advice. Online only, no in-person visits. Every day, 5:00 AM to 11:00 PM Mountain Time.</span>
 </div></footer>
+<script>
+document.querySelectorAll("button.yt").forEach(function (b) {{
+  b.addEventListener("click", function () {{
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1";
+    f.title = b.getAttribute("aria-label") || "Video";
+    f.allow = "autoplay; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true;
+    f.style.cssText = "width:100%;aspect-ratio:16/9;border:0;border-radius:16px";
+    b.replaceWith(f);
+  }});
+}});
+</script>
 </body>
 </html>
 """
@@ -260,11 +282,14 @@ def build_pages():
     page("/", "Online Tax Prep & Bookkeeping | Arvada & Denver",
          "Federal and state returns from $60, prepared online in all 50 states. Your price is in writing before we start. Start your return online.",
          f"""<section class="hero"><div class="wrap">
-<p class="kicker">Online-first tax practice · open for the 2027 tax season</p>
+<div>
+<p class="kicker">Online-first tax practice · Arvada and Denver</p>
 {h1("Tax preparation and bookkeeping in Arvada and Denver.")}
-<p class="lead">Online, personalized tax preparation, ITIN help and bookkeeping for families, the self-employed, investors, immigrants, expats and nonresidents. Upload securely, then review your return with us by email, text or WhatsApp.</p>
-<p>100% online · Secure uploads · Email, text and WhatsApp · Posted prices · All 50 states</p>
-<div class="row"><a class="btn btn-main" href="/get-started">Start your return online</a><a class="btn btn-line" href="/pricing">See prices</a></div>
+<p class="lead">Online, personalized tax preparation and bookkeeping for families, the self-employed, investors, and small businesses. From $60, with your price in writing before we start.</p>
+<div class="row"><a class="btn btn-main" href="/get-started">Start your return online</a><a class="btn btn-line" href="sms:{TEL}">Text us {PHONE}</a></div>
+<div class="trust"><div><b>$60</b><span>simple returns, from</span></div><div><b>50</b><span>states, online</span></div><div><b>5–11</b><span>every day, Mountain</span></div></div>
+</div>
+<figure><img src="/img/hero.webp" width="1600" height="666" alt="A Solving Life LLC bookkeeper at her desk, with charts on the monitor"></figure>
 </div></section>
 <section class="block"><div class="wrap">
 <div class="head"><h2>What do you need help with?</h2><p>Every service is handled online. The price below is a starting point. You get your price in writing before we begin.</p></div>
@@ -278,7 +303,25 @@ def build_pages():
 <a class="card" href="/investments-crypto-taxes"><h3>Investments and crypto</h3><p>Stocks, funds, day trading and crypto, including Form 1099-DA.</p><span class="price">Stocks +$25 · crypto from +$50</span></a>
 <a class="card" href="/irs-letters"><h3>IRS letters</h3><p>We explain the notice and draft a response for you to sign and send.</p><span class="price">$75</span></a>
 <a class="card" href="/bookkeeping"><h3>Bookkeeping</h3><p>Monthly QuickBooks Online books, payroll add-on and catch-up.</p><span class="price">From $150 a month</span></a>
-</div></div></section>
+</div>
+<div class="photos" style="margin-top:28px">
+<img src="/img/bookkeeper.webp" width="900" height="376" alt="Solving Life LLC bookkeeper with a dashboard on the monitor" loading="lazy">
+<img src="/img/p03.webp" width="800" height="800" alt="A person reviewing paperwork at a desk" loading="lazy">
+<img src="/img/p11.webp" width="800" height="800" alt="Photo from the Solving Life LLC site" loading="lazy">
+<img src="/img/p13.webp" width="800" height="800" alt="Photo from the Solving Life LLC site" loading="lazy">
+<img src="/img/p17.webp" width="800" height="800" alt="Photo from the Solving Life LLC site" loading="lazy">
+<img src="/img/p24.webp" width="800" height="800" alt="Photo from the Solving Life LLC site" loading="lazy">
+</div>
+</div></section>
+<section class="block alt"><div class="wrap">
+<div class="head"><h2>Videos</h2><p>Short walk-throughs from our YouTube channel.</p></div>
+<div class="grid">
+<button class="yt" type="button" data-yt="f-ehtHOIoKQ" aria-label="Play the contractor bookkeeping video"><img src="/img/yt/f-ehtHOIoKQ.webp" width="640" height="360" alt=""><span>▶</span></button>
+<button class="yt" type="button" data-yt="OCh7EJj8PQw" aria-label="Play the organizer video"><img src="/img/yt/OCh7EJj8PQw.webp" width="640" height="360" alt=""><span>▶</span></button>
+<button class="yt" type="button" data-yt="NhELFHhFvak" aria-label="Play the bookkeeping sheet video"><img src="/img/yt/NhELFHhFvak.webp" width="640" height="360" alt=""><span>▶</span></button>
+</div>
+<p><a href="/videos">All videos</a></p>
+</div></section>
 <section class="block alt" id="how"><div class="wrap">
 <div class="head"><h2>How it works</h2><p>Everything is online. We do not see clients in person.</p></div>
 <div class="steps">
@@ -623,6 +666,24 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
 <p>If something is hard to use, text {PHONE} or email {EMAIL}. We will help you complete the task another way, including by text or email if the website gets in the way.</p>
 </div></section>""", robots="noindex, follow")
 
+    yt = """<button class="yt" type="button" data-yt="{id}" aria-label="{label}"><img src="/img/yt/{id}.webp" width="640" height="360" alt="" loading="lazy"><span>▶</span></button>"""
+    page("/videos", "Videos | Solving Life LLC",
+         "Short videos from Solving Life LLC: bookkeeping walk-throughs and how to install the free organizer.",
+         f"""<section class="block"><div class="wrap">{h1("Videos")}
+<p>These are the videos published on our site. Tap to play. They load from YouTube only after you press play.</p>
+<div class="grid">
+{yt.format(id="f-ehtHOIoKQ", label="Play the contractor app video")}
+{yt.format(id="OCh7EJj8PQw", label="Play the organizer install video")}
+{yt.format(id="NhELFHhFvak", label="Play the bookkeeping sheet video")}
+</div>
+<p class="note">A longer introduction video is hosted on the previous site's video file. That file is not available for download from here. Watch the channel at <a href="https://www.youtube.com/@solvinglifellc">youtube.com/@solvinglifellc</a>.</p>
+</div></section>""")
+
+    partner_states = "".join(f'<option value="{E(s)}">{E(STATE_NAMES[s])}</option>' for s in STATES if s != "Outside the US")
+    partner_body = open(os.path.join(os.path.dirname(__file__), "partners_body.html"), encoding="utf-8").read().replace("%%STATES%%", partner_states)
+    page("/partners", "Become a Tax Office Partner | Solving Life Tax",
+         "Professional tax software, bank-product enrollment help, training and support for independent preparers. Every fee is published. Join the founding-partner list.",
+         partner_body)
     page("/404", "Page not found | Solving Life LLC",
          "That page is not on the Solving Life LLC site.",
          f"""<section class="block"><div class="wrap">{h1("Page not found")}<p>Try the <a href="/">home page</a>, <a href="/pricing">pricing</a>, or <a href="/get-started">start your return</a>.</p></div></section>""",
@@ -814,13 +875,21 @@ def build_posts(posts):
                 joined.append(bit)
         flush()
         desc = re.sub(r"\s+", " ", first_p)[:155]
-        body = f'<article class="post wrap"><p class="meta"><a href="/blog">Blog</a> · <time datetime="{date}">{date}</time></p>{h1(title)}{"".join(joined)}<p class="note">General information, not tax or legal advice.</p><p><a href="/get-started">Start your return</a> · <a href="/blog">More from the blog</a></p></article>'
+        feat = f"/img/posts/{slug}.webp"
+        feat_tag = ""
+        if os.path.exists(os.path.join(ROOT, "img", "posts", slug + ".webp")):
+            feat_tag = f'<p><img src="{feat}" width="1200" height="630" alt="{E(title)}" loading="lazy"></p>'
+        body = f'<article class="post wrap"><p class="meta"><a href="/blog">Blog</a> · <time datetime="{date}">{date}</time></p>{h1(title)}{feat_tag}{"".join(joined)}<p class="note">General information, not tax or legal advice.</p><p><a href="/get-started">Start your return</a> · <a href="/blog">More from the blog</a></p></article>'
         page(f"/post/{slug}", f"{title} | Solving Life LLC", desc or title, body)
         cards.append((date, slug, title, desc))
         if not any(k in slug for k in ("permit", "citizenship", "enrolled-agent", "nmls", "customs-broker", "series-65", "sie-exam", "adjuster", "exam-prep", "study-app")):
             tax_slugs.append(slug)
     cards.sort(reverse=True)
-    grid = "".join(f'<a class="card post-card" href="/post/{slug}"><span class="meta">{date}</span><h2>{E(title)}</h2><p>{E(desc)}</p></a>' for date, slug, title, desc in cards)
+    def card_img(slug):
+        if os.path.exists(os.path.join(ROOT, "img", "posts", slug + ".webp")):
+            return f'<img src="/img/posts/{slug}.webp" width="640" height="360" alt="" loading="lazy">'
+        return ""
+    grid = "".join(f'<a class="card post-card" href="/post/{slug}">{card_img(slug)}<span class="meta">{date}</span><h2>{E(title)}</h2><p>{E(desc)}</p></a>' for date, slug, title, desc in cards)
     page("/blog", "Blog | Solving Life LLC",
          "Tax guides and free practice notes from Solving Life LLC: deadlines, ITINs, expats, and exam practice.",
          f"""<section class="hero"><div class="wrap">{h1("Blog")}<p class="lead">Plain-English notes from the same team that prepares returns.</p></div></section>

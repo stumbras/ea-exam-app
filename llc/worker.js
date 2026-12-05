@@ -24,6 +24,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === "/api/intake") return intake(req, env);
+    if (url.pathname === "/api/partner") return partnerLead(req, env);
     if (url.pathname.startsWith("/media/")) return media(req, env);
     if (url.pathname.startsWith("/product-page/")) return productPage(req, env, url.pathname);
     if (url.pathname.startsWith("/profile/")) return gone();
@@ -75,7 +76,14 @@ async function ensureSchema(env) {
         email_notify TEXT
       )`),
       env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_intakes_ip ON intakes (ip_hash, created_at)"),
-      env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_intakes_email ON intakes (email, created_at)")
+      env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_intakes_email ON intakes (email, created_at)"),
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS partner_leads (
+        id TEXT PRIMARY KEY, created_at TEXT NOT NULL, name TEXT NOT NULL, business TEXT,
+        email TEXT NOT NULL, phone TEXT, city TEXT, state TEXT, has_ptin TEXT, has_efin TEXT,
+        preparers TEXT, heard TEXT, message TEXT, agree INTEGER NOT NULL DEFAULT 0,
+        review_flag INTEGER NOT NULL DEFAULT 0, ip_hash TEXT, email_notify TEXT
+      )`),
+      env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_partner_email ON partner_leads (email, created_at)")
     ]).catch((err) => {
       schemaReady = null;
       throw err;
@@ -95,6 +103,87 @@ async function productPage(req, env, pathname) {
   const path = pathname.replace(/\/+$/, "").replace(/\.html$/, "") || "/";
   if (GONE_DEMOS.has(path)) return gone();
   return env.ASSETS.fetch(req);
+}
+
+const RESTRICTED_STATES = new Set(["AR", "CT", "IL", "ME", "MD", "NY"]);
+const PTIN_OK = new Set(["yes", "applying", "not_yet"]);
+const EFIN_OK = new Set(["yes", "applied", "not_yet"]);
+
+async function partnerLead(req, env) {
+  if (req.method !== "POST") return html("Join the founding-partner list", "<p>Use the form on the <a href=\"/partners\">partners page</a>.</p>", 405);
+  const host = new URL(req.url).host;
+  const origin = req.headers.get("origin");
+  if (origin) {
+    try { if (new URL(origin).host !== host) return html("Could not send", "<p>Open the form on this site and try again.</p>", 403); }
+    catch { return html("Could not send", "<p>Open the form on this site and try again.</p>", 403); }
+  }
+  let form;
+  try { form = await req.formData(); } catch { return html("Could not read the form", "<p>Please try again.</p>", 400); }
+  const trap = String(form.get("company_website") || "").trim();
+  const started = Number(form.get("started") || 0);
+  if (trap || (started && Date.now() - started < 1500)) {
+    return html("Thanks! We'll be in touch by email.", "<p>Thanks! We'll be in touch by email.</p>", 200);
+  }
+  const name = clean(form.get("name"), 120);
+  const business = clean(form.get("business"), 160);
+  const email = String(form.get("email") || "").trim().toLowerCase().slice(0, 190);
+  const phone = clean(form.get("phone"), 40);
+  const city = clean(form.get("city"), 80);
+  const state = String(form.get("state") || "").trim();
+  const hasPtin = String(form.get("has_ptin") || "");
+  const hasEfin = String(form.get("has_efin") || "");
+  const preparers = clean(form.get("preparers"), 20);
+  const heard = clean(form.get("heard"), 160);
+  const message = clean(form.get("message"), 2000);
+  const agree = form.get("agree") === "yes" ? 1 : 0;
+  const errors = [];
+  if (name.length < 2) errors.push("Enter your name.");
+  if (business.length < 2) errors.push("Enter the office or business name.");
+  if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email)) errors.push("Enter a valid email address.");
+  if (phone && phone.replace(/\D/g, "").length < 10) errors.push("Check the phone number.");
+  if (!STATES.includes(state) || state === "Outside the US") errors.push("Choose a state.");
+  if (!PTIN_OK.has(hasPtin)) errors.push("Say whether you have a PTIN.");
+  if (!EFIN_OK.has(hasEfin)) errors.push("Say whether you have an EFIN.");
+  if (!agree) errors.push("Agree to be contacted by email.");
+  if (/\b\d{3}-?\d{2}-?\d{4}\b/.test(message)) errors.push("Do not include a Social Security number or an EFIN.");
+  if (errors.length) return html("Please check the form", `<ul>${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul><p><a href="/partners#join">Back to the form</a></p>`, 400);
+  const siteKey = String(env.TURNSTILE_SITE_KEY || "").trim();
+  const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
+  if (siteKey || secret) {
+    if (!siteKey || !secret) return html("Form protection is not finished", `<p><a href="mailto:info@solvinglifewith.com?subject=Founding%20partner">Email info@solvinglifewith.com</a></p>`, 503);
+    if (!(await verifyTurnstile(secret, String(form.get("cf-turnstile-response") || ""), req.headers.get("cf-connecting-ip") || ""))) {
+      return html("Please confirm you are a person", "<p>The check did not pass. Try the form again.</p>", 400);
+    }
+  }
+  if (!env.DB) return html("The form is not ready yet", `<p><a href="mailto:info@solvinglifewith.com?subject=Founding%20partner">Email info@solvinglifewith.com</a></p>`, 503);
+  const ipHash = await hashIp(req.headers.get("cf-connecting-ip") || "unknown", env.RATE_SALT || "solvinglifellc-intake");
+  await ensureSchema(env);
+  const dayAgo = new Date(Date.now() - 86400000).toISOString();
+  const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM partner_leads WHERE email = ? AND created_at > ?").bind(email, dayAgo).first();
+  if (n && n.n >= 4) return html("Please wait", "<p>We already have a recent note from this email.</p>", 429);
+  const id = crypto.randomUUID();
+  const created = new Date().toISOString();
+  const review = RESTRICTED_STATES.has(state) ? 1 : 0;
+  const row = { id, created_at: created, name, business, email, phone, city, state, has_ptin: hasPtin, has_efin: hasEfin, preparers, heard, message, agree, review_flag: review };
+  await env.DB.prepare(`INSERT INTO partner_leads (id, created_at, name, business, email, phone, city, state, has_ptin, has_efin, preparers, heard, message, agree, review_flag, ip_hash, email_notify)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+    id, created, name, business, email, phone, city, state, hasPtin, hasEfin, preparers, heard, message, agree, review, ipHash, "pending"
+  ).run();
+  let status = "skipped";
+  const notify = "info@solvinglifewith.com";
+  const subject = (review ? "[Review: restricted state] " : "") + `Partner lead: ${business} — ${name}`;
+  const text = ["New founding-partner form.", "", ...Object.entries(row).map(([k, v]) => k + ": " + v)].join("\n");
+  if (env.RESEND_API_KEY) {
+    const cfg = siteConfig(env);
+    const mail = await sendMail(env, { ...cfg, notify }, notify, subject, text);
+    status = mail.ok ? "sent" : "failed";
+  }
+  const hook = String(env.PARTNER_SHEET_WEBHOOK_URL || "");
+  if (hook.startsWith("https://")) {
+    await fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(row) }).catch(() => null);
+  }
+  await env.DB.prepare("UPDATE partner_leads SET email_notify = ? WHERE id = ?").bind(status, id).run();
+  return html("Thanks! We'll be in touch by email.", `<p>Thanks! We'll be in touch by email.</p><p>Prefer email? <a href="mailto:info@solvinglifewith.com?subject=Founding%20partner">info@solvinglifewith.com</a></p>`, 200);
 }
 
 async function intake(req, env) {

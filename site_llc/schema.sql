@@ -19,3 +19,23 @@ CREATE TABLE IF NOT EXISTS intakes (
 );
 CREATE INDEX IF NOT EXISTS idx_intakes_ip ON intakes (ip_hash, created_at);
 CREATE INDEX IF NOT EXISTS idx_intakes_email ON intakes (email, created_at);
+CREATE TABLE IF NOT EXISTS partner_leads (
+  id TEXT PRIMARY KEY,
+  created_at TEXT NOT NULL,
+  name TEXT NOT NULL,
+  business TEXT,
+  email TEXT NOT NULL,
+  phone TEXT,
+  city TEXT,
+  state TEXT,
+  has_ptin TEXT,
+  has_efin TEXT,
+  preparers TEXT,
+  heard TEXT,
+  message TEXT,
+  agree INTEGER NOT NULL DEFAULT 0,
+  review_flag INTEGER NOT NULL DEFAULT 0,
+  ip_hash TEXT,
+  email_notify TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_partner_email ON partner_leads (email, created_at);

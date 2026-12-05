@@ -76,6 +76,25 @@ The study app still grants access from Wix orders inside `sync/worker.js`. A new
 
 Shown everywhere as `(720) 432-0981`. Change `TEXT_NUMBER_DISPLAY` and `TEXT_NUMBER_TEL` in `llc/config.js` if the text number changes. The primary buttons say “Text or email us” and “Start your return.” A phone call is only the “Request a call” checkbox on the form.
 
-## 8. Prices
+## 8. Partner leads sheet (optional)
+
+The `/partners` form stores rows in D1 table `partner_leads` and emails `info@solvinglifewith.com`. States AR, CT, IL, ME, MD and NY are saved with `review_flag` 1 and the email subject starts with `[Review: restricted state]`.
+
+`FEE_SCHEDULE_URL` in `llc/config.js` stays empty until a public fee-schedule page exists. The link stays hidden.
+
+To also append each lead to the Partner Leads Google Sheet (`1YsADG9mTGLs9_b99JwJnHwNIPj3-4Mh8lh2oQO2ZLZ0`), deploy this Apps Script as a web app (execute as you, anyone with the link) and set the Worker secret or variable `PARTNER_SHEET_WEBHOOK_URL` to the web app URL.
+
+```javascript
+function doPost(e) {
+  var sheet = SpreadsheetApp.openById("1YsADG9mTGLs9_b99JwJnHwNIPj3-4Mh8lh2oQO2ZLZ0").getSheets()[0];
+  var data = JSON.parse(e.postData.contents);
+  var headers = ["created_at","name","business","email","phone","city","state","has_ptin","has_efin","preparers","heard","message","agree","review_flag","id"];
+  if (sheet.getLastRow() === 0) sheet.appendRow(headers);
+  sheet.appendRow(headers.map(function (key) { return data[key] == null ? "" : data[key]; }));
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
+```
+
+## 9. Prices
 
 Posted prices are on `/pricing` and in `SERVICES` inside `llc/config.js`. The form and the confirmation email read `SERVICES`. If you change a price, change the pricing page and `SERVICES` together, then run `python3 site_llc/build_site.py` so the pages match.
