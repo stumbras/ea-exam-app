@@ -8,6 +8,13 @@
 /** HTTPS page where clients upload tax documents. Not a file-upload form on this site. */
 export const SECURE_UPLOAD_URL = "";
 
+/**
+ * Client portal link in the header. The live Wix site prints "Client portal"
+ * in the footer and does not attach a URL. Paste the same HTTPS address clients
+ * already use. When this is empty, the header uses SECURE_UPLOAD_URL, then the contact page.
+ */
+export const CLIENT_PORTAL_URL = "";
+
 /** QuickBooks / Intuit (or other) page where a client pays an invoice. One link for the public pay page. */
 export const INVOICE_PAY_URL = "";
 
@@ -16,6 +23,9 @@ export const CHECKOUT_URLS = {
   bundle: "",
   cdl: ""
 };
+
+/** Public fee-schedule URL for /partners. Hidden when empty. */
+export const FEE_SCHEDULE_URL = "";
 
 /** Cloudflare Turnstile site key (public). The secret is the Worker secret TURNSTILE_SECRET_KEY. */
 export const TURNSTILE_SITE_KEY = "";

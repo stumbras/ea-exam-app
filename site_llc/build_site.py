@@ -12,6 +12,11 @@ SITE = "https://www.solvinglifellc.com"
 PHONE = "(720) 432-0981"
 TEL = "+17204320981"
 EMAIL = "info@solvinglifellc.com"
+WA = "https://wa.me/17204320981"
+WA_ICON = '<svg class="wa" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10.1 10.1 0 0 0 4.65 1.12h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 14.15c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.41-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.15-4.9-4.34-.14-.2-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.28.64-.41 1.02-.41.12 0 .23 0 .33.01.3.01.44.03.64.5.24.58.82 2 .89 2.15.07.14.12.32.02.51-.1.2-.14.32-.28.49-.14.17-.29.37-.42.5-.14.14-.28.28-.12.55.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.12.6-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.26.09 1.62.76 1.9.9.28.14.46.2.53.32.07.12.07.68-.17 1.36z"/></svg>'
+CHECK = '<svg class="tick" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.6 13 14 7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+TRUST = f'<ul class="trust-row"><li>{CHECK} IRS Annual Filing Season Program participant</li><li>{CHECK} Authorized IRS e-file provider</li><li>{CHECK} Registered tax preparer (PTIN)</li></ul>'
+INTRO_VIDEO = "OCh7EJj8PQw"
 E = html.escape
 
 LOGO = '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" stroke="#0F1B2D" stroke-width="2"/><path d="M11 23c2 2 4 3 7 3 4 0 7-2 7-5 0-6-13-3-13-9 0-3 3-5 6-5 3 0 5 1 6 3" stroke="#0E7C66" stroke-width="2.4" stroke-linecap="round"/></svg>'
@@ -34,7 +39,7 @@ PLACES = [
     ("/tax-preparation-denver", "Tax preparation in Denver"),
     ("/tax-preparation-lakewood", "Tax preparation in Lakewood"),
 ]
-NAV = [("/", "Home"), ("/tax-preparation", "Taxes"), ("/pricing", "Pricing"), ("/about", "About"), ("/faq", "FAQ"), ("/blog", "Blog"), ("/contact", "Contact")]
+NAV = [("/", "Home"), ("/pricing", "Pricing"), ("/blog", "Blog"), ("/partners", "Partners"), ("/contact", "Contact")]
 
 STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","Outside the US"]
 STATE_NAMES = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","DC":"District of Columbia","FL":"Florida","GA":"Georgia","HI":"Hawaii","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"New Hampshire","NJ":"New Jersey","NM":"New Mexico","NY":"New York","NC":"North Carolina","ND":"North Dakota","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","RI":"Rhode Island","SC":"South Carolina","SD":"South Dakota","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"West Virginia","WI":"Wisconsin","WY":"Wyoming","Outside the US":"Outside the United States"}
@@ -88,7 +93,7 @@ JSONLD = {
     "telephone": "+1-720-432-0981",
     "email": EMAIL,
     "image": SITE + "/media/shorts/money.jpg",
-    "description": "Online tax preparation, ITIN help and bookkeeping. No in-person visits. Serving all 50 states from Arvada, Colorado.",
+    "description": "Online tax preparation and bookkeeping for all 50 states, from a family-run practice in Arvada, Colorado.",
     "priceRange": "$60-$250",
     "address": {"@type": "PostalAddress", "streetAddress": "6350 Quitman Ct", "addressLocality": "Arvada", "addressRegion": "CO", "postalCode": "80003", "addressCountry": "US"},
     "areaServed": {"@type": "Country", "name": "United States"},
@@ -98,7 +103,9 @@ JSONLD = {
         "https://www.tiktok.com/@solvinglifellc",
         "https://www.instagram.com/solvinglifellc/",
         "https://www.facebook.com/profile.php?id=61596582715644",
-        "https://x.com/solvinglifellc"
+        "https://x.com/solvinglifellc",
+        "https://www.google.com/maps?cid=8785043262364146768",
+        "https://g.page/r/CVBcp01Nvup5ECE/review"
     ]
 }
 
@@ -113,8 +120,14 @@ def cta():
 
 def page(path, title, desc, body, robots=""):
     canon = SITE + ("/" if path == "/" else path)
-    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a>' for h, t in NAV)
-    menu = "".join(f'<a href="{h}">{E(t)}</a>' for h, t in SERVICES)
+    nav_bits = []
+    for h, t in NAV:
+        current = ' aria-current="page"' if h == path else ""
+        nav_bits.append(f'<a href="{h}"{current}>{t}</a>')
+        if h == "/":
+            menu = "".join(f'<a href="{sh}">{E(st)}</a>' for sh, st in SERVICES)
+            nav_bits.append(f'<details><summary>Services</summary><div class="menu">{menu}</div></details>')
+    nav = "".join(nav_bits)
     foot_s = "".join(f'<a href="{h}">{E(t)}</a>' for h, t in SERVICES)
     foot_p = "".join(f'<a href="{h}">{E(t)}</a>' for h, t in PLACES)
     robots_tag = f'<meta name="robots" content="{robots}">' if robots else ""
@@ -133,37 +146,139 @@ def page(path, title, desc, body, robots=""):
 <meta property="og:site_name" content="Solving Life LLC">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap">
+<link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{json.dumps(JSONLD, ensure_ascii=False)}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<div class="bar">Open for the 2027 tax season · <a href="sms:{TEL}" style="color:#fff">Text {PHONE}</a> · <a href="mailto:{EMAIL}" style="color:#fff">{EMAIL}</a></div>
+<div class="bar">We answer 7 days a week, 5 AM to 11 PM Mountain · <a href="sms:{TEL}">Text {PHONE}</a> · <a href="{WA}">WhatsApp</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="/">{LOGO}Solving Life LLC</a>
-<nav class="main" aria-label="Main">{nav}<details><summary>Services</summary><div class="menu">{menu}</div></details></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="main" id="site-nav" aria-label="Main">{nav}</nav>
+<div class="head-cta">
+<a class="icon-btn" href="sms:{TEL}" aria-label="Text us {PHONE}">Text</a>
+<a class="icon-btn wa-btn" href="{WA}" aria-label="WhatsApp">{WA_ICON}<span>WhatsApp</span></a>
+<a class="portal" id="client-portal" href="/contact">Client portal</a>
 <a class="btn btn-main" href="/get-started">Start your return</a>
+</div>
 </div></header>
 <main id="content">
 {body}
 </main>
 <section class="contact"><div class="wrap">
-<div class="col"><h2>Text or email us</h2><p>Tell us what you need. We reply by text or email. Every day, 5:00 AM to 11:00 PM Mountain Time. Online only, no in-person visits.</p>
-<div class="row"><a class="btn btn-main" href="/get-started">Start your return</a><a class="btn btn-line" href="/contact">Text or email us</a></div></div>
-<div class="col"><h3>Contact</h3><a class="big" href="mailto:{EMAIL}">{EMAIL}</a><a class="big" href="sms:{TEL}">{PHONE} · text</a><p>Solving Life LLC<br>6350 Quitman Ct, Arvada, CO 80003<br>Online only. All 50 states.</p></div>
+<div class="col"><h2>Text, WhatsApp or email</h2><p>We answer 7 days a week, 5 AM to 11 PM Mountain.</p>
+<div class="row"><a class="btn btn-main" href="/get-started">Get a written quote</a><a class="btn btn-line" href="sms:{TEL}">Text us</a><a class="btn btn-line wa-btn" href="{WA}">{WA_ICON} WhatsApp</a></div></div>
+<div class="col"><h3>Contact</h3><a class="big" href="mailto:{EMAIL}">{EMAIL}</a><a class="big" href="sms:{TEL}">{PHONE} · text</a><a class="big" href="{WA}">WhatsApp</a><p>Solving Life LLC<br>6350 Quitman Ct, Arvada, CO 80003<br>All 50 states.</p><p><a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a></p></div>
 </div></section>
 <footer class="bottom"><div class="wrap" style="flex-direction:column;gap:18px">
 <div style="display:flex;flex-wrap:wrap;gap:36px">
 <nav aria-label="Services" style="display:flex;flex-direction:column;gap:8px"><b>Services</b>{foot_s}</nav>
 <nav aria-label="Places" style="display:flex;flex-direction:column;gap:8px"><b>Metro Denver, online</b>{foot_p}<a href="/what-to-bring">What to bring</a><a href="/pay-an-invoice">Pay an invoice</a><a href="/apps">Free apps</a></nav>
 <nav aria-label="More" style="display:flex;flex-direction:column;gap:8px"><b>Solving Life</b>
-<a href="/about">About</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/accessibility">Accessibility</a><a href="https://study.solvinglifewith.com/">Study apps</a></nav>
+<a href="/about">About</a><a href="/partners">Partners</a><a href="/videos">Videos</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/accessibility">Accessibility</a><a href="https://study.solvinglifewith.com/">Study apps</a></nav>
 </div>
-<span>© 2026 Solving Life LLC, a Colorado limited liability company. Not a law firm and not affiliated with the IRS. General information, not tax or legal advice. Online only, no in-person visits. Every day, 5:00 AM to 11:00 PM Mountain Time.</span>
+<div class="socials" aria-label="Social profiles">
+<a href="https://www.youtube.com/@solvinglifellc" aria-label="YouTube">▶</a>
+<a href="https://www.instagram.com/solvinglifellc/" aria-label="Instagram">◎</a>
+<a href="https://www.facebook.com/profile.php?id=61596582715644" aria-label="Facebook">f</a>
+<a href="https://www.tiktok.com/@solvinglifellc" aria-label="TikTok">♪</a>
+<a href="https://x.com/solvinglifellc" aria-label="X">𝕏</a>
+<a href="https://www.google.com/maps?cid=8785043262364146768" aria-label="Google Business">G</a>
+<a href="{WA}" aria-label="WhatsApp">{WA_ICON}</a>
+</div>
+<p><a href="sms:{TEL}">Text {PHONE}</a> · <a href="{WA}">WhatsApp</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a></p>
+<span>© 2026 Solving Life LLC, a Colorado limited liability company. Not a law firm and not affiliated with the IRS. General information, not tax or legal advice. We answer 7 days a week, 5 AM to 11 PM Mountain.</span>
 </div></footer>
+<div class="reach">
+<button class="reach-toggle btn btn-main" type="button" aria-expanded="false" aria-controls="reach-panel">Quick reach</button>
+<div class="reach-panel" id="reach-panel" hidden>
+<a href="sms:{TEL}">Text us</a>
+<a href="{WA}">{WA_ICON} WhatsApp</a>
+<a href="mailto:{EMAIL}">Email</a>
+<a href="/get-started">Get a written quote</a>
+</div>
+</div>
+<dialog class="yt-modal" id="yt-modal"><button type="button" class="yt-close">Close</button><div id="yt-slot"></div></dialog>
+<script>
+function ytFrame(id, title) {{
+  var f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+  f.title = title || "Video";
+  f.allow = "autoplay; encrypted-media; picture-in-picture";
+  f.allowFullscreen = true;
+  return f;
+}}
+document.querySelectorAll("button.yt").forEach(function (b) {{
+  b.addEventListener("click", function () {{
+    if (b.getAttribute("data-modal") === "1") {{
+      var slot = document.getElementById("yt-slot");
+      var modal = document.getElementById("yt-modal");
+      slot.replaceChildren(ytFrame(b.getAttribute("data-yt"), b.getAttribute("aria-label")));
+      modal.showModal();
+      return;
+    }}
+    b.replaceWith(ytFrame(b.getAttribute("data-yt"), b.getAttribute("aria-label")));
+  }});
+}});
+var modal = document.getElementById("yt-modal");
+if (modal) modal.addEventListener("close", function () {{ document.getElementById("yt-slot").replaceChildren(); }});
+var closer = document.querySelector(".yt-close");
+if (closer) closer.addEventListener("click", function () {{ modal.close(); }});
+var toggle = document.querySelector(".nav-toggle");
+var siteNav = document.getElementById("site-nav");
+if (toggle && siteNav) toggle.addEventListener("click", function () {{
+  var open = siteNav.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+}});
+var reachBtn = document.querySelector(".reach-toggle");
+var reachPanel = document.getElementById("reach-panel");
+function setReach(open) {{
+  if (open) reachPanel.removeAttribute("hidden"); else reachPanel.setAttribute("hidden", "");
+  reachBtn.setAttribute("aria-expanded", open ? "true" : "false");
+}}
+if (reachBtn && reachPanel) {{
+  reachBtn.addEventListener("click", function () {{ setReach(reachPanel.hasAttribute("hidden")); }});
+  if (location.hash === "#reach") setReach(true);
+}}
+document.querySelectorAll("form.stack").forEach(function (form) {{
+  var started = form.querySelector("input[name=started]");
+  if (started && !started.value) started.value = String(Date.now());
+}});
+document.querySelectorAll("form.estimator").forEach(function (form) {{
+  function money(n) {{ return "$" + n; }}
+  function total() {{
+    var n = Number(form.querySelector("[name=base]").value || 60);
+    form.querySelectorAll("[data-add]").forEach(function (box) {{ if (box.checked) n += Number(box.getAttribute("data-add")); }});
+    form.querySelectorAll("[data-each]").forEach(function (input) {{ n += Number(input.value || 0) * Number(input.getAttribute("data-each")); }});
+    return n;
+  }}
+  function labels() {{
+    var bits = [form.querySelector("[name=base]").selectedOptions[0].text];
+    form.querySelectorAll("[data-add]").forEach(function (box) {{ if (box.checked) bits.push(box.parentNode.textContent.trim()); }});
+    form.querySelectorAll("[data-each]").forEach(function (input) {{ if (Number(input.value) > 0) bits.push(input.parentNode.textContent.trim() + " x " + input.value); }});
+    return bits.join("; ");
+  }}
+  function paint() {{
+    var n = total();
+    var out = form.querySelector("[data-total]");
+    if (out) out.textContent = money(n);
+    var link = form.querySelector("[data-quote]");
+    if (link) link.href = "/get-started?service=individual&note=" + encodeURIComponent("Estimate " + money(n) + ": " + labels() + ". This is an estimate from the posted prices.");
+  }}
+  form.addEventListener("change", paint);
+  form.addEventListener("input", paint);
+  paint();
+}});
+</script>
+<script type="module">
+import {{ CLIENT_PORTAL_URL, SECURE_UPLOAD_URL }} from "/config.js";
+var portal = document.getElementById("client-portal");
+var url = (CLIENT_PORTAL_URL || SECURE_UPLOAD_URL || "");
+if (portal && url.indexOf("https://") === 0) portal.href = url;
+</script>
 </body>
 </html>
 """
@@ -195,11 +310,16 @@ document.querySelectorAll("form.stack").forEach(function (form) {
 import { TURNSTILE_SITE_KEY, SERVICES } from "/config.js";
 var price = document.getElementById("price");
 var select = document.getElementById("service");
+var params = new URLSearchParams(location.search);
+if (select && params.get("service")) select.value = params.get("service");
+var situation = document.getElementById("situation");
+if (situation && params.get("note") && !situation.value) situation.value = params.get("note");
 if (select && SERVICES) {
   select.addEventListener("change", function () {
     var row = SERVICES.find(function (s) { return s.id === select.value; });
     if (price) price.textContent = row ? row.price : "";
   });
+  select.dispatchEvent(new Event("change"));
 }
 if (TURNSTILE_SITE_KEY) {
   var s = document.createElement("script");
@@ -256,59 +376,157 @@ def contact_form():
 <button class="btn btn-main" type="submit">Send message</button>
 </form>"""
 
+def ico(inner):
+    return f'<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#ECFDF5"/>{inner}</svg>'
+
+def svc(href, title, text, price, icon, accent=False):
+    klass = "card accent" if accent else "card"
+    return f'<article class="{klass}">{icon}<h3>{title}</h3><p>{text}</p><span class="price">{price}</span><a href="{href}">See details and start</a></article>'
+
+def estimator(compact=False):
+    extra = "" if compact else """<label class="check"><input type="checkbox" data-add="20"> Itemized deductions, +$20 added to an individual return</label>"""
+    return f"""<form class="estimator card">
+<p class="kicker">Estimate</p>
+<label>Return<select name="base"><option value="60">Single, simple W-2 · $60</option><option value="80">Married filing jointly · $80</option><option value="100">Return with children · $100</option></select></label>
+<label class="check"><input type="checkbox" data-add="60"> Gig work or Schedule C, +$60 added to an individual return</label>
+<label class="check"><input type="checkbox" data-add="25"> Stocks, +$25 added to an individual return</label>
+<label class="check"><input type="checkbox" data-add="50"> Crypto, from +$50 added to an individual return</label>
+<label>Rental properties, +$40 each <input type="number" min="0" max="8" value="0" data-each="40"></label>
+<label>Extra state returns, +$20 each <input type="number" min="0" max="5" value="0" data-each="20"></label>
+{extra}
+<p class="est-total">Estimate <b data-total>$60</b></p>
+<p class="note">This is an estimate from the prices on this site. The final price is confirmed in writing before we start.</p>
+<a class="btn btn-main" data-quote href="/get-started">Get this price in writing</a>
+</form>"""
+
+def video_card(vid, dur, title, modal=False):
+    flag = ' data-modal="1"' if modal else ""
+    return f'<article class="vid-card"><button class="yt" type="button" data-yt="{vid}"{flag} aria-label="Play {E(title)}"><img src="/img/yt/{vid}.webp" width="640" height="360" alt=""><b class="dur">{dur}</b><span>▶</span></button><h3>{E(title)}</h3></article>'
+
 def build_pages():
+    people = ico('<circle cx="24" cy="18" r="6" fill="#A7F3D0" stroke="#0F766E" stroke-width="1.6"/><path d="M14 36c1.5-6 5-9 10-9s8.5 3 10 9" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>')
+    brief = ico('<rect x="12" y="16" width="24" height="16" rx="3" fill="#A7F3D0" stroke="#0F766E" stroke-width="1.6"/><path d="M20 16v-2h8v2" fill="none" stroke="#0F766E" stroke-width="1.6"/>')
+    book = ico('<path d="M14 14h14a6 6 0 0 1 6 6v14H20a6 6 0 0 0-6 6z" fill="#A7F3D0" stroke="#0F766E" stroke-width="1.6"/><path d="M14 14v26" stroke="#0F766E" stroke-width="1.6"/>')
+    plane = ico('<path d="M14 28 34 16l-6 16-6-4-4 6" fill="#A7F3D0" stroke="#0F766E" stroke-width="1.6" stroke-linejoin="round"/>')
+    form = ico('<rect x="14" y="12" width="20" height="24" rx="2" fill="#A7F3D0" stroke="#0F766E" stroke-width="1.6"/><path d="M18 20h12M18 26h12M18 32h8" stroke="#0F766E" stroke-width="1.6"/>')
+    cards = "".join([
+        svc("/tax-preparation", "Individual and family taxes", "W-2 jobs, families, retirees and students. One state return and e-file are included.", "Single $60 · married filing jointly $80 · with children $100", people, True),
+        svc("/self-employed", "Self-employed and business", "Gig work: +$60 added to your individual return. A partnership or S corporation is its own return.", "Gig +$60 added · entity $250 on its own", brief, True),
+        svc("/bookkeeping", "Bookkeeping", "Monthly books, a payroll add-on and catch-up. This price stands on its own.", "From $150 a month", book, True),
+        svc("/itin-services", "ITIN services", "Form W-7 with a return we prepare. Opening soon. This price stands on its own.", "$150 first · $100 renewal", form),
+        svc("/expat-taxes", "Expat taxes", "U.S. citizens and green-card holders abroad. This price stands on its own. The FBAR is included when it is required.", "From $200", plane),
+        svc("/nonresident-tax", "Nonresident returns", "Form 1040-NR for visa holders, students and others who are not U.S. tax residents. This price stands on its own.", "$170", form),
+        svc("/gambling-taxes", "Casino and gambling taxes", "W-2G, losses and Form 1042-S. A U.S. return uses the individual price. A foreign visitor's price is confirmed first.", "Ask for a quote", form),
+        svc("/investments-crypto-taxes", "Investments and crypto", "Stocks: +$25 added to your individual return. Crypto: from +$50 added to your individual return.", "Stocks +$25 · crypto from +$50", form),
+        svc("/irs-letters", "IRS letters", "We explain the notice and draft a response for you to sign and send. This price stands on its own. We do not represent you before the IRS.", "$75", form),
+    ])
+    vids = video_card("OCh7EJj8PQw", "2:27", "How to install the free tax organizer") + video_card("NhELFHhFvak", "5:00", "Contractor and 1099 bookkeeping sheet") + video_card("f-ehtHOIoKQ", "4:24", "Free contractor and 1099 manager")
     page("/", "Online Tax Prep & Bookkeeping | Arvada & Denver",
          "Federal and state returns from $60, prepared online in all 50 states. Your price is in writing before we start. Start your return online.",
          f"""<section class="hero"><div class="wrap">
-<p class="kicker">Online-first tax practice · open for the 2027 tax season</p>
-{h1("Tax preparation and bookkeeping in Arvada and Denver.")}
-<p class="lead">Online, personalized tax preparation, ITIN help and bookkeeping for families, the self-employed, investors, immigrants, expats and nonresidents. Upload securely, then review your return with us by email, text or WhatsApp.</p>
-<p>100% online · Secure uploads · Email, text and WhatsApp · Posted prices · All 50 states</p>
-<div class="row"><a class="btn btn-main" href="/get-started">Start your return online</a><a class="btn btn-line" href="/pricing">See prices</a></div>
+<div>
+<p class="kicker">Family-run · Arvada and Denver</p>
+{h1("Online tax prep and bookkeeping, from $60.")}
+<p class="lead">Family-run in Arvada and Denver, serving all 50 states and U.S. expats worldwide. Your price in writing before we start.</p>
+<div class="row"><a class="btn btn-main" href="/get-started">Start your return online</a><a class="btn btn-line" href="sms:{TEL}">Text us {PHONE}</a><a class="btn btn-line wa-btn" href="{WA}">{WA_ICON} WhatsApp</a></div>
+{TRUST}
+</div>
+<figure class="hero-collage">
+<div class="hero-main"><img src="/img/hero-desk.webp" width="900" height="1241" alt="A Solving Life LLC bookkeeper at her desk, with charts on the monitor"><button class="yt play-intro" type="button" data-modal="1" data-yt="{INTRO_VIDEO}" aria-label="Watch the intro">Watch the intro</button></div>
+<img src="/img/p03.webp" width="1400" height="1400" alt="A person reviewing paperwork at a desk" loading="lazy">
+<img src="/img/p10.webp" width="1400" height="1866" alt="A family going through papers together at the kitchen table" loading="lazy">
+</figure>
 </div></section>
 <section class="block"><div class="wrap">
-<div class="head"><h2>What do you need help with?</h2><p>Every service is handled online. The price below is a starting point. You get your price in writing before we begin.</p></div>
-<div class="grid">
-<a class="card" href="/tax-preparation"><h3>Individual and family taxes</h3><p>W-2 jobs, families, retirees and students. Federal and one state return, e-filed.</p><span class="price">From $60</span></a>
-<a class="card" href="/self-employed"><h3>Self-employed and business</h3><p>Schedule C, partnerships and S corporations.</p><span class="price">Gig +$60 · entity $250</span></a>
-<a class="card" href="/itin-services"><h3>ITIN services</h3><p>Form W-7 applications and renewals, prepared with the tax return. Opening soon.</p><span class="price">$150 first · $100 renewal</span></a>
-<a class="card" href="/expat-taxes"><h3>Expat taxes</h3><p>U.S. citizens and green-card holders abroad. FBAR included when it is required.</p><span class="price">From $200</span></a>
-<a class="card" href="/nonresident-tax"><h3>Nonresident returns</h3><p>Form 1040-NR for visa holders, students and others who are not U.S. tax residents.</p><span class="price">$170</span></a>
-<a class="card" href="/gambling-taxes"><h3>Casino and gambling taxes</h3><p>W-2G, losses and Form 1042-S refunds for foreign visitors.</p><span class="price">Ask for a quote</span></a>
-<a class="card" href="/investments-crypto-taxes"><h3>Investments and crypto</h3><p>Stocks, funds, day trading and crypto, including Form 1099-DA.</p><span class="price">Stocks +$25 · crypto from +$50</span></a>
-<a class="card" href="/irs-letters"><h3>IRS letters</h3><p>We explain the notice and draft a response for you to sign and send.</p><span class="price">$75</span></a>
-<a class="card" href="/bookkeeping"><h3>Bookkeeping</h3><p>Monthly QuickBooks Online books, payroll add-on and catch-up.</p><span class="price">From $150 a month</span></a>
-</div></div></section>
-<section class="block alt" id="how"><div class="wrap">
-<div class="head"><h2>How it works</h2><p>Everything is online. We do not see clients in person.</p></div>
+<div class="head"><h2>What do you need help with?</h2><p>The price below is a starting point. You get your price in writing before we begin. Add-ons say so. Other prices stand on their own.</p></div>
+<div class="grid cols-3">{cards}</div>
+</div></section>
+<section class="block alt"><div class="wrap split">
+<div>{estimator(True)}<p><a href="/pricing#estimate">Full estimator on the pricing page</a></p></div>
+<div class="about-band">
+<img src="/img/hero-desk-2.webp" width="900" height="1286" alt="A Solving Life LLC bookkeeper at her desk, with charts on the monitor" loading="lazy">
+<div>
+<h2>A person on the other end</h2>
+<p>Solving Life LLC is family-run in Arvada, Colorado. Linas Kerbelis founded the practice and has 25 years of experience. We do not represent clients before the IRS.</p>
+<p><a class="btn btn-line" href="/about">About the practice</a></p>
+</div>
+</div>
+</div></section>
+<section class="block"><div class="wrap">
+<div class="photos">
+<img src="/img/p11.webp" width="1400" height="1866" alt="A person reviewing a document on a laptop at home" loading="lazy">
+<img src="/img/p31.webp" width="1400" height="1866" alt="A person working through paperwork on a laptop, with a calculator nearby" loading="lazy">
+<img src="/img/p10.webp" width="1400" height="1866" alt="A family going through papers together at the kitchen table" loading="lazy">
+</div>
+</div></section>
+<section class="block alt"><div class="wrap">
+<div class="head"><h2>Latest videos and walkthroughs</h2><p>Tax, bookkeeping and small-business videos from our channel. Exam-prep videos stay on the study site.</p></div>
+<div class="grid cols-3">{vids}</div>
+<p><a href="/videos">All videos</a></p>
+</div></section>
+<section class="block" id="how"><div class="wrap">
+<div class="head"><h2>How it works</h2><p>No office visits or waiting rooms. Work with the same family-run preparer from your phone or laptop, by text, WhatsApp or email.</p></div>
 <div class="steps">
-<div class="step"><h3>Text or email us</h3><p>Use the start form, a text, or an email. We reply within one business day with the price.</p></div>
-<div class="step"><h3>Upload securely</h3><p>Send documents through the encrypted portal. We use OLT Pro Web for tax documents. Never by plain email.</p></div>
+<div class="step"><h3>Text, WhatsApp or email</h3><p>Use the start form or a message. We answer 7 days a week, 5 AM to 11 PM Mountain. You get the price in writing before we start.</p></div>
+<div class="step"><h3>Upload securely</h3><p>Send documents through the client portal. Never by plain email.</p></div>
 <div class="step"><h3>Review together</h3><p>Questions go by email, text or WhatsApp, or a short video call if you want one.</p></div>
 <div class="step"><h3>E-sign, then e-file</h3><p>You approve and sign. We e-file federal and state. Your copies stay in the portal.</p></div>
 </div></div></section>
-<section class="block"><div class="wrap">
+<section class="block alt"><div class="wrap">
 <div class="head"><h2>Why clients choose us</h2></div>
-<div class="grid">
-<div class="card"><h3>PTIN-holding preparer</h3><p>A real person reviews the return and explains the result in plain language. QuickBooks ProAdvisor for the books.</p></div>
-<div class="card"><h3>All 50 states</h3><p>Federal and state e-file. You do not come to an office. The address in Arvada is where the business is based.</p></div>
+<div class="grid cols-3">
+<div class="card"><h3>A real person</h3><p>Someone at the practice reviews the return and explains the result in plain language.</p></div>
+<div class="card"><h3>All 50 states</h3><p>Federal and state e-file from Arvada, for clients anywhere in the country and for U.S. expats.</p></div>
 <div class="card"><h3>Price before work</h3><p>Posted prices. The final number is confirmed in writing before we start, and it is never a share of your refund.</p></div>
 </div>
-<p class="note"><a href="/faq">Common questions</a> · <a href="/what-to-bring">What to upload</a> · <a href="/apps">Free apps from the same team</a></p>
+<div class="magnet">
+<div>
+<h2>2027 tax document checklist</h2>
+<p>Leave your email and we'll send the checklist for the return you file in 2027. The same lists are on <a href="/what-to-bring">What to bring</a>.</p>
+<form class="stack" action="/api/waitlist" method="post">
+<p class="hp"><label for="company_website_c">Company website</label><input id="company_website_c" name="company_website" tabindex="-1" autocomplete="off"></p>
+<input type="hidden" name="started" value="">
+<input type="hidden" name="service" value="checklist-2027">
+<input type="hidden" name="page" value="/">
+<label for="clist">Email</label><input id="clist" name="email" type="email" required maxlength="190" autocomplete="email">
+<button class="btn btn-main" type="submit">Email me the checklist</button>
+</form>
+<p class="note">Please don't send a Social Security number.</p>
+</div>
+<p><a href="https://solvinglifewith.com/bookkeeper/">Free contractor and 1099 app</a> for small crews, on solvinglifewith.com.</p>
+</div>
+<p><a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a></p>
+</div></section>
+<section class="block" id="inquiry"><div class="wrap">
+<h2>Quick question</h2>
+<p>Tell us what you need. Please don't send a Social Security number, bank details, or documents.</p>
+<form class="stack" action="/api/intake" method="post">
+<p class="hp"><label for="company_website_q">Company website</label><input id="company_website_q" name="company_website" tabindex="-1" autocomplete="off"></p>
+<input type="hidden" name="kind" value="inquiry">
+<input type="hidden" name="page" value="/">
+<input type="hidden" name="contact_pref" value="email">
+<input type="hidden" name="started" value="">
+<label for="qname">Name</label><input id="qname" name="name" required maxlength="120" autocomplete="name">
+<label for="qemail">Email</label><input id="qemail" name="email" type="email" required maxlength="190" autocomplete="email">
+<label for="qphone">Phone (optional)</label><input id="qphone" name="mobile" type="tel" maxlength="40" autocomplete="tel">
+<label for="qservice">Service</label><select id="qservice" name="service" required><option value="">Choose a service</option>{"".join(f'<option value="{i}">{E(l)}</option>' for i, l in FORM_SERVICES)}</select>
+<label for="qmsg">Message</label><textarea id="qmsg" name="message" required maxlength="2000"></textarea>
+<button class="btn btn-main" type="submit">Send</button>
+</form>
 </div></section>""")
 
     page("/pricing", "Pricing | Solving Life LLC",
          "Tax return prices from $60 with your state return included. Posted prices for W-2, self-employed, nonresident and ITIN returns, all online.",
-         f"""<section class="block"><div class="wrap"><div class="head">{h1("Tax preparation and bookkeeping prices")}<p>Flat posted prices. Every individual return price includes your federal return, one state return and e-filing of both. You get your price in writing before any work starts. Our fee is never based on the size of your refund.</p></div>
-{price_table()}
-{cta()}
+         f"""<section class="block" id="estimate"><div class="wrap"><div class="head">{h1("Tax preparation and bookkeeping prices")}<p>Flat posted prices. Every individual return price includes your federal return, one state return and e-filing of both. You get your price in writing before any work starts. Our fee is never based on the size of your refund.</p></div>
+<div class="split">{estimator(False)}<div>{price_table()}{cta()}</div></div>
 </div></section>""")
 
     page("/about", "About Solving Life LLC | Arvada Tax Prep & Bookkeeping",
-         "Family-run tax preparation and bookkeeping in Arvada, Colorado, online for all 50 states. Founder Linas Kerbelis has 25 years of experience and holds an IRS PTIN.",
+         "Family-run tax preparation and bookkeeping in Arvada, Colorado, online for all 50 states. Founder Linas Kerbelis has 25 years of experience.",
          f"""<section class="block"><div class="wrap" style="max-width:820px">{h1("About Solving Life LLC")}
-<p>Solving Life LLC is a family-run tax preparation and bookkeeping practice based at 6350 Quitman Ct in Arvada, Colorado. Clients do not come to the house. The work is online, and we serve people in all 50 states the same way: a short form or a text, a price in writing, a secure upload, and e-file when the return is ready.</p>
-<p>Linas Kerbelis founded the practice. He has 25 years of professional experience and is an IRS PTIN holder. A PTIN is the preparer tax identification number the IRS issues. We do not publish that number on this site. Solving Life LLC is not a law firm and does not represent clients before the IRS.</p>
+{TRUST}
+<p>Solving Life LLC is a family-run tax preparation and bookkeeping practice based at 6350 Quitman Ct in Arvada, Colorado. No office visits or waiting rooms. Work with the same family-run preparer from your phone or laptop, by text, WhatsApp or email. A short form, a price in writing, a secure upload, and e-file when the return is ready. We serve people in all 50 states the same way.</p>
+<p>Linas Kerbelis founded the practice. He has 25 years of professional experience. Solving Life LLC is not a law firm and does not represent clients before the IRS.</p>
 <p>We prepare individual and family returns, from $60 with one state return included; self-employed and gig returns; partnership and S corporation returns; expat returns, including the FBAR when it applies; nonresident Form 1040-NR; gambling winnings, including foreign visitors with Form 1042-S; stocks, funds, and crypto; and monthly QuickBooks Online bookkeeping. ITIN help on Form W-7 is opening soon and is prepared only together with a return. An IRS letter review is $75. We explain the notice and draft a response for you to sign and send.</p>
 <p>Tax documents do not travel by ordinary email. The firm keeps a Written Information Security Plan under the FTC Safeguards Rule and follows the safeguards described in IRS Publication 4557, including multi-factor sign-in on the systems that hold client files. You get the price in writing before any work starts. The fee is never a share of the refund.</p>
 <p>We are the local preparer for Arvada, and we work the same way with households and small businesses in Denver, Aurora, and Lakewood. Hours are every day, 5:00 AM to 11:00 PM Mountain Time. Text {PHONE} or email {EMAIL}, or start your return on this site.</p>
@@ -371,8 +589,18 @@ def build_pages():
          "Form W-7 ITIN applications and renewals prepared with your tax return. $150 for the first person and $100 to renew. Opening soon.",
          f"""<section class="block"><div class="wrap">{h1("ITIN applications and renewals")}<p>Opening soon. $150 for the first person on a return we prepare. A renewal is $100 per person.</p>
 <h2>What an ITIN is</h2><p>An Individual Taxpayer Identification Number is a tax processing number issued by the IRS for people who need to file a U.S. tax return and cannot get a Social Security number. It is for federal tax only. It does not give permission to work and it does not change immigration status.</p>
-<p>We help with Form W-7 preparation and explain how to submit documents. We do not certify identification documents for the IRS, and we do not review original passports in person.</p>
+<p>We help with Form W-7 preparation and explain how to submit documents. We do not certify identification documents for the IRS, and we do not review original passports.</p>
 <h2>Document safety</h2><ul class="list"><li>We explain the safest way to submit documents before you send anything.</li><li>We do not collect passports or Social Security numbers on this website.</li><li>The W-7 package is tracked when it is mailed to the IRS.</li></ul>
+<h2>Notify me when ITIN service opens</h2>
+<form class="stack" action="/api/waitlist" method="post">
+<p class="hp"><label for="company_website_i">Company website</label><input id="company_website_i" name="company_website" tabindex="-1" autocomplete="off"></p>
+<input type="hidden" name="started" value="">
+<input type="hidden" name="service" value="itin">
+<input type="hidden" name="page" value="/itin-services">
+<label for="itin-email">Email</label><input id="itin-email" name="email" type="email" required maxlength="190" autocomplete="email">
+<button class="btn btn-main" type="submit">Notify me when ITIN service opens</button>
+</form>
+<p class="note">Please don't send a Social Security number or a passport.</p>
 {cta()}</div></section>""")
 
     page("/expat-taxes", "Expat Taxes | Solving Life LLC",
@@ -422,7 +650,7 @@ def build_pages():
     page("/bookkeeping", "Monthly Bookkeeping in QuickBooks Online | Solving Life LLC",
          "Monthly QuickBooks Online bookkeeping from $150, payroll from $250, and catch-up at $40 an hour. Online for small businesses in all 50 states.",
          f"""<section class="block"><div class="wrap">{h1("Monthly bookkeeping in QuickBooks Online")}
-<p>Books closed every month so tax time is calmer and you can see profit. QuickBooks ProAdvisor. 100% online.</p>
+<p>Books closed every month so tax time is calmer and you can see profit. The work is online.</p>
 <h2>What's included monthly</h2><ul class="list"><li>Bank and card reconciliation</li><li>Categorizing transactions</li><li>Receipts matched</li><li>Monthly profit and loss and balance sheet</li><li>A short check-in by text or email</li><li>A year-end package ready for the tax return</li></ul>
 <h2>Add-ons</h2><ul class="list"><li>Payroll through QuickBooks Payroll, from $250 a month including the books</li><li>1099 tracking and filing, $15 per contractor</li><li>Catch-up for past months at $40 an hour</li><li>QuickBooks setup for a new business, $150</li></ul>
 <h2>Who it's for</h2><p>One-person LLCs, contractors and crews, cleaners, drivers, small shops and rentals.</p>
@@ -432,14 +660,14 @@ def build_pages():
     page("/bookkeeping-services-denver", "Bookkeeping for Denver-Area Small Businesses | Solving Life LLC",
          "Online bookkeeping for Denver-area businesses from $150 a month, including the Denver occupational privilege tax on the books. Based in Arvada. No office visits.",
          f"""<section class="block"><div class="wrap">{h1("Bookkeeping for Denver-area small businesses")}
-<p>Clean books every month, by a QuickBooks ProAdvisor who also prepares tax returns. Based in Arvada. Fully online, including for shops in Denver.</p>
+<p>Clean books every month, from the same practice that prepares tax returns. Based in Arvada, including for shops in Denver.</p>
 <h2>Denver payroll detail</h2><p>Employers with staff working in Denver withhold the $5.75 monthly occupational privilege tax and pay $4.00 per employee. Owners and partners owe the $4.00 business portion too. We keep those amounts on the books.</p>
 <h2>What it costs</h2><p>Monthly close from $150. Cleanup of past months is $40 an hour. You get a written quote first. 1099 filing, payroll records and a tax-ready profit and loss can go to the same practice that prepares the return.</p>
 <h2>Questions</h2>
 <details><summary>Which software do you use?</summary><p>QuickBooks Online. We can work in your file or set up a new one. Setup is $150.</p></details>
 <details><summary>How much does a bookkeeper cost in Denver?</summary><p>Monthly bookkeeping starts at $150. Cleanup is $40 an hour. You get a written quote before we start.</p></details>
 <details><summary>Can you fix a year of messy books?</summary><p>Yes. Cleanup is $40 an hour and we tell you the estimate before starting.</p></details>
-<details><summary>Do I have to come to an office?</summary><p>No. We do not see clients in person. Upload, text and email cover the work, with a video call if you want one.</p></details>
+<details><summary>Do I have to come to an office?</summary><p>No. Upload, text, WhatsApp and email cover the work, with a video call if you want one.</p></details>
 {cta()}</div></section>""")
 
     cities = [
@@ -475,7 +703,7 @@ def build_pages():
 <details><summary>Can I drop off paper documents?</summary><p>No. We do not take walk-ins or paper drop-offs. Documents go through the secure upload, and we never ask you to email tax documents.</p></details>
 <details><summary>What do I need to upload?</summary><p>Photo ID, Social Security cards or ITIN letters for everyone on the return, W-2 and 1099 forms, Form 1095-A if you had Marketplace insurance, last year's return, and bank details entered in the portal. Self-employed clients add income and expense totals and a mileage log.</p></details>
 <details><summary>Can you file prior-year or amended returns?</summary><p>Yes. We prepare late and prior-year returns and amended returns (Form 1040-X), federal and Colorado.</p></details>
-<details><summary>Do I have to come to an office?</summary><p>No. We do not see clients in person. Everything is online. That is also how we serve clients in all 50 states.</p></details>"""
+<details><summary>Do I have to come to an office?</summary><p>No. You can do the whole return from your phone or laptop, by text, WhatsApp or email. That is also how we serve clients in all 50 states.</p></details>"""
     for path, title, desc, heading, intro, sections in cities:
         body = f'<section class="block"><div class="wrap">{h1(heading)}<p>{E(intro)}</p>'
         body += "".join(f"<h2>{E(h)}</h2><p>{E(p)}</p>" for h, p in sections)
@@ -485,7 +713,7 @@ def build_pages():
     page("/get-started", "Get Started with Your Tax Return | Solving Life LLC",
          "Start your tax return with Solving Life LLC. Pick a service, see the posted price, and tell us whether to reply by text or email.",
          f"""<section class="block"><div class="wrap">{h1("Let's get started")}
-<p>Pick a service, see the posted price, and tell us how to reach you. We reply within one business day. This is not a phone appointment. We call only if you check the box.</p>
+<p>Pick a service, see the posted price, and tell us how to reach you. We answer 7 days a week, 5 AM to 11 PM Mountain. This is not a phone appointment. We call only if you check the box.</p>
 {intake_form("/get-started")}
 {form_script()}
 </div></section>""")
@@ -501,7 +729,7 @@ def build_pages():
     page("/contact", "Contact Solving Life LLC | Tax Preparation and Bookkeeping",
          "Questions about a tax return, ITIN or bookkeeping? Text (720) 432-0981 or email info@solvinglifellc.com. Online in all 50 states.",
          f"""<section class="block"><div class="wrap">{h1("Get in touch")}
-<div class="grid"><div class="card"><h2>Text</h2><p><a href="sms:{TEL}">{PHONE}</a></p></div><div class="card"><h2>Email</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div><div class="card"><h2>Hours</h2><p>Every day, 5:00 AM to 11:00 PM Mountain Time</p></div></div>
+<div class="grid cols-2"><div class="card"><h2>Text</h2><p><a href="sms:{TEL}">{PHONE}</a></p></div><div class="card"><h2>WhatsApp</h2><p><a href="{WA}">{WA_ICON} Message us on WhatsApp</a></p></div><div class="card"><h2>Email</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div><div class="card"><h2>Hours</h2><p>We answer 7 days a week, 5 AM to 11 PM Mountain.</p></div></div>
 <p>Solving Life LLC, 6350 Quitman Ct, Arvada, CO 80003. Service area: all 50 states, online. No in-person visits.</p>
 <h2>Send a message</h2>
 {contact_form()}
@@ -546,7 +774,7 @@ if (INVOICE_PAY_URL && INVOICE_PAY_URL.indexOf("https://") === 0 && INVOICE_PAY_
     page("/category/all-products", "Study Apps | Solving Life LLC",
          "Solving Life study apps: every exam app for $49 for 12 months, or the CDL permit app alone for $10.",
          f"""<section class="block"><div class="wrap">{h1("All products")}
-<div class="grid">
+<div class="grid cols-2">
 <a class="card" href="/product-page/all-4-exam-study-apps-12-months-buy-one-get-all"><h2>All exam study apps, 12 months</h2><p>One purchase unlocks every Solving Life exam app.</p><span class="price">$49</span></a>
 <a class="card" href="/product-page/cdl-permit-prep-app-12-months"><h2>CDL permit prep, 12 months</h2><p>The CDL knowledge tests only.</p><span class="price">$10</span></a>
 </div></div></section>""")
@@ -623,6 +851,23 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
 <p>If something is hard to use, text {PHONE} or email {EMAIL}. We will help you complete the task another way, including by text or email if the website gets in the way.</p>
 </div></section>""", robots="noindex, follow")
 
+    page("/videos", "Videos | Solving Life LLC",
+         "Tax, bookkeeping and small-business videos from Solving Life LLC. Tap to play. Exam-prep videos stay on the study site.",
+         f"""<section class="block"><div class="wrap">{h1("Videos")}
+<p>Tax, bookkeeping and small-business walkthroughs from <a href="https://www.youtube.com/@solvinglifellc">@SolvingLifeLLC</a>. Exam-prep videos are not on this site. Tap to play. The video loads only after you press play.</p>
+<div class="grid cols-3">
+{video_card("OCh7EJj8PQw", "2:27", "How to install the free tax organizer")}
+{video_card("NhELFHhFvak", "5:00", "Contractor and 1099 bookkeeping sheet")}
+{video_card("f-ehtHOIoKQ", "4:24", "Free contractor and 1099 manager")}
+</div>
+<p class="note">A longer file from the previous site could not be downloaded. More of the channel is at <a href="https://www.youtube.com/@solvinglifellc">youtube.com/@solvinglifellc</a>.</p>
+</div></section>""")
+
+    partner_states = "".join(f'<option value="{E(s)}">{E(STATE_NAMES[s])}</option>' for s in STATES if s != "Outside the US")
+    partner_body = open(os.path.join(os.path.dirname(__file__), "partners_body.html"), encoding="utf-8").read().replace("%%STATES%%", partner_states)
+    page("/partners", "Become a Tax Office Partner | Solving Life Tax",
+         "Professional tax software, bank-product enrollment help, training and support for independent preparers. Every fee is published. Join the founding-partner list.",
+         partner_body)
     page("/404", "Page not found | Solving Life LLC",
          "That page is not on the Solving Life LLC site.",
          f"""<section class="block"><div class="wrap">{h1("Page not found")}<p>Try the <a href="/">home page</a>, <a href="/pricing">pricing</a>, or <a href="/get-started">start your return</a>.</p></div></section>""",
@@ -637,7 +882,7 @@ def scrub(text):
     text = text.replace("call or text", "text or email")
     text = text.replace("Book a time", "Start your return")
     text = text.replace("Book an appointment", "Start your return")
-    text = text.replace("including the in-person options above", "including the IRS submission options above. We do not meet clients in person")
+    text = text.replace("including the in-person options above", "including the IRS submission options above")
     return text
 
 SKIP_LABELS = {
@@ -814,17 +1059,57 @@ def build_posts(posts):
                 joined.append(bit)
         flush()
         desc = re.sub(r"\s+", " ", first_p)[:155]
-        body = f'<article class="post wrap"><p class="meta"><a href="/blog">Blog</a> · <time datetime="{date}">{date}</time></p>{h1(title)}{"".join(joined)}<p class="note">General information, not tax or legal advice.</p><p><a href="/get-started">Start your return</a> · <a href="/blog">More from the blog</a></p></article>'
+        feat = f"/img/posts/{slug}.webp"
+        feat_tag = ""
+        if os.path.exists(os.path.join(ROOT, "img", "posts", slug + ".webp")):
+            feat_tag = f'<p><img src="{feat}" width="1200" height="630" alt="{E(title)}" loading="lazy"></p>'
+        post_videos = {
+            "free-solving-life-organizer-app-how-to-install": ("OCh7EJj8PQw", "2:27", "How to install the free tax organizer"),
+            "contractor-1099-bookkeeping-sheet-video-tutorial": ("NhELFHhFvak", "5:00", "Contractor and 1099 bookkeeping sheet"),
+            "free-contractor--1099-manager-app-for-small-crews": ("f-ehtHOIoKQ", "4:24", "Free contractor and 1099 manager"),
+        }
+        vid_tag = video_card(*post_videos[slug]) if slug in post_videos else ""
+        body = f'<article class="post wrap"><p class="meta"><a href="/blog">Blog</a> · <time datetime="{date}">{date}</time></p>{h1(title)}{vid_tag}{feat_tag}{"".join(joined)}<p class="note">General information, not tax or legal advice.</p><p><a href="/get-started">Start your return</a> · <a href="/blog">More from the blog</a></p></article>'
         page(f"/post/{slug}", f"{title} | Solving Life LLC", desc or title, body)
-        cards.append((date, slug, title, desc))
+        tab = "videos" if slug in post_videos else "expat" if any(k in slug for k in ("expat", "nonresident", "f-1", "itin", "abroad", "non-u", "1040-nr", "foreign", "casino")) else "business" if any(k in slug for k in ("contractor", "1099", "bookkeep", "crew")) else "checklist" if any(k in slug for k in ("checklist", "deadline", "tax-move", "refund", "document", "calendar")) else "other"
+        cards.append((date, slug, title, desc, tab))
         if not any(k in slug for k in ("permit", "citizenship", "enrolled-agent", "nmls", "customs-broker", "series-65", "sie-exam", "adjuster", "exam-prep", "study-app")):
             tax_slugs.append(slug)
     cards.sort(reverse=True)
-    grid = "".join(f'<a class="card post-card" href="/post/{slug}"><span class="meta">{date}</span><h2>{E(title)}</h2><p>{E(desc)}</p></a>' for date, slug, title, desc in cards)
-    page("/blog", "Blog | Solving Life LLC",
-         "Tax guides and free practice notes from Solving Life LLC: deadlines, ITINs, expats, and exam practice.",
-         f"""<section class="hero"><div class="wrap">{h1("Blog")}<p class="lead">Plain-English notes from the same team that prepares returns.</p></div></section>
-<section class="block"><div class="wrap"><div class="grid">{grid}</div></div></section>""")
+    def card_img(slug):
+        if os.path.exists(os.path.join(ROOT, "img", "posts", slug + ".webp")):
+            return f'<img src="/img/posts/{slug}.webp" width="640" height="360" alt="" loading="lazy">'
+        return ""
+    grid = "".join(f'<a class="card post-card" data-tab="{tab}" href="/post/{slug}">{card_img(slug)}<span class="meta">{date}</span><h2>{E(title)}</h2><p>{E(desc)}</p></a>' for date, slug, title, desc, tab in cards)
+    video_row = video_card("OCh7EJj8PQw", "2:27", "How to install the free tax organizer") + video_card("NhELFHhFvak", "5:00", "Contractor and 1099 bookkeeping sheet") + video_card("f-ehtHOIoKQ", "4:24", "Free contractor and 1099 manager")
+    page("/blog", "Blog and Vlog | Solving Life LLC",
+         "Tax checklists, small-business tools, expat notes and short videos from Solving Life LLC.",
+         f"""<section class="hero"><div class="wrap">{h1("Blog and Vlog")}<p class="lead">Tax, bookkeeping and small-business notes, plus short videos. Exam-prep videos stay on the study site.</p></div></section>
+<section class="block"><div class="wrap">
+<div class="tabs" role="tablist">
+<button type="button" data-filter="videos" aria-pressed="false">Videos</button>
+<button type="button" data-filter="checklist" aria-pressed="false">Tax checklists</button>
+<button type="button" data-filter="business" aria-pressed="false">Small business tools</button>
+<button type="button" data-filter="expat" aria-pressed="false">Expat and nonresident</button>
+</div>
+<div class="grid cols-3" id="vlog-row">{video_row}</div>
+<div class="grid" id="post-grid">{grid}</div>
+</div></section>
+<script>
+document.querySelectorAll(".tabs button").forEach(function (btn) {{
+  btn.addEventListener("click", function () {{
+    var on = btn.getAttribute("aria-pressed") === "true";
+    document.querySelectorAll(".tabs button").forEach(function (b) {{ b.setAttribute("aria-pressed", "false"); }});
+    var filter = on ? "" : btn.getAttribute("data-filter");
+    if (!on) btn.setAttribute("aria-pressed", "true");
+    document.querySelectorAll("#post-grid .post-card").forEach(function (card) {{
+      card.hidden = filter && filter !== "videos" && card.getAttribute("data-tab") !== filter;
+    }});
+    var row = document.getElementById("vlog-row");
+    if (row) row.hidden = filter && filter !== "videos";
+  }});
+}});
+</script>""")
 def write_sitemap():
     # De-duplicate while keeping order.
     seen = set()
