@@ -1,0 +1,8 @@
+# City and bookkeeping landers now live on the tax-practice site.
+# /itin-application-denver keeps its existing target.
+/itin-application-denver /tax-preparation-denver 301
+/tax-preparation-arvada https://www.solvinglifellc.com/tax-preparation-arvada 301
+/tax-preparation-aurora https://www.solvinglifellc.com/tax-preparation-aurora 301
+/tax-preparation-denver https://www.solvinglifellc.com/tax-preparation-denver 301
+/tax-preparation-lakewood https://www.solvinglifellc.com/tax-preparation-lakewood 301
+/bookkeeping-services-denver https://www.solvinglifellc.com/bookkeeping-services-denver 301
