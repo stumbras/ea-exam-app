@@ -13,6 +13,7 @@ SITE = "https://www.solvinglifellc.com"
 PHONE = "(720) 432-0981"
 TEL = "+17204320981"
 EMAIL = "info@solvinglifellc.com"
+PARTNER_EMAIL = "info@solvinglifewith.com"
 FB = "https://www.facebook.com/solvinglifellc"
 MSG = "https://m.me/solvinglifellc"
 MSG_ICON = '<svg class="msg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.2c0 2.9 1.45 5.5 3.72 7.18V22l3.36-1.85c.93.26 1.91.4 2.92.4 5.64 0 10-4.13 10-9.35S17.64 2 12 2zm1.05 12.55-2.55-2.72-4.98 2.72 5.48-5.82 2.61 2.72 4.92-2.72-5.48 5.82z"/></svg>'
@@ -142,6 +143,21 @@ def page(path, title, desc, body, robots=""):
     reach_link = '<a href="#join">Join the list</a>' if partner else '<a href="/get-started">Get a written quote</a>'
     review_p = "" if partner else '<p><a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a></p>'
     review_line = "" if partner else ' · <a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a>'
+    bar = f'<div class="bar"><a href="mailto:{PARTNER_EMAIL}">{PARTNER_EMAIL}</a></div>' if partner else f'<div class="bar">We answer 7 days a week, 5 AM to 11 PM Mountain · <a href="sms:{TEL}">Text {PHONE}</a> · <a href="{MSG}">Messenger</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>'
+    text_btn = "" if partner else f'<a class="icon-btn" href="sms:{TEL}" aria-label="Text us {PHONE}">Text</a>'
+    contact_block = f'''<section class="contact"><div class="wrap">
+<div class="col"><h2>Email us</h2>
+<div class="row">{quote_link}<a class="btn btn-line" href="mailto:{PARTNER_EMAIL}">Email {PARTNER_EMAIL}</a></div></div>
+<div class="col"><h3>Contact</h3><a class="big" href="mailto:{PARTNER_EMAIL}">{PARTNER_EMAIL}</a><p>Solving Life LLC<br>Colorado</p></div>
+</div></section>''' if partner else f'''<section class="contact"><div class="wrap">
+<div class="col"><h2>Text, Messenger or email</h2><p>We answer 7 days a week, 5 AM to 11 PM Mountain.</p>
+<div class="row">{quote_link}<a class="btn btn-line" href="sms:{TEL}">Text us</a><a class="btn btn-line msg-btn" href="{MSG}">{MSG_ICON} Messenger</a></div></div>
+<div class="col"><h3>Contact</h3><a class="big" href="mailto:{EMAIL}">{EMAIL}</a><a class="big" href="sms:{TEL}">{PHONE} · text</a><a class="big" href="{MSG}">Messenger</a><p>Solving Life LLC<br>6350 Quitman Ct, Arvada, CO 80003<br>All 50 states.</p>{review_p}</div>
+</div></section>'''
+    foot_contacts = f'<p><a href="mailto:{PARTNER_EMAIL}">{PARTNER_EMAIL}</a></p>' if partner else f'<p><a href="sms:{TEL}">Text {PHONE}</a> · <a href="{MSG}">Messenger</a> · <a href="mailto:{EMAIL}">{EMAIL}</a>{review_line}</p>'
+    foot_note = "General information, not tax or legal advice." if partner else "General information, not tax or legal advice. We answer 7 days a week, 5 AM to 11 PM Mountain."
+    reach_bits = f'<a href="mailto:{PARTNER_EMAIL}">Email</a>' if partner else f'<a href="sms:{TEL}">Text us</a>\n<a href="{MSG}">{MSG_ICON} Messenger</a>\n<a href="mailto:{EMAIL}">Email</a>'
+    msg_social = "" if partner else f'<a href="{MSG}" aria-label="Messenger">{MSG_ICON}</a>'
     ld = {
         "@context": "https://schema.org",
         "@type": "Service",
@@ -176,13 +192,13 @@ def page(path, title, desc, body, robots=""):
 </head>
 <body{body_class}>
 <a class="skip" href="#content">Skip to content</a>
-<div class="bar">We answer 7 days a week, 5 AM to 11 PM Mountain · <a href="sms:{TEL}">Text {PHONE}</a> · <a href="{MSG}">Messenger</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
+{bar}
 <header class="top"><div class="wrap">
 <a class="brand" href="/">{LOGO}Solving Life LLC</a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav class="main" id="site-nav" aria-label="Main">{nav}</nav>
 <div class="head-cta">
-<a class="icon-btn" href="sms:{TEL}" aria-label="Text us {PHONE}">Text</a>
+{text_btn}
 {msg_link}
 {portal_link}
 {head_join}
@@ -191,11 +207,7 @@ def page(path, title, desc, body, robots=""):
 <main id="content">
 {body}
 </main>
-<section class="contact"><div class="wrap">
-<div class="col"><h2>Text, Messenger or email</h2><p>We answer 7 days a week, 5 AM to 11 PM Mountain.</p>
-<div class="row">{quote_link}<a class="btn btn-line" href="sms:{TEL}">Text us</a><a class="btn btn-line msg-btn" href="{MSG}">{MSG_ICON} Messenger</a></div></div>
-<div class="col"><h3>Contact</h3><a class="big" href="mailto:{EMAIL}">{EMAIL}</a><a class="big" href="sms:{TEL}">{PHONE} · text</a><a class="big" href="{MSG}">Messenger</a><p>Solving Life LLC<br>6350 Quitman Ct, Arvada, CO 80003<br>All 50 states.</p>{review_p}</div>
-</div></section>
+{contact_block}
 <footer class="bottom"><div class="wrap" style="flex-direction:column;gap:18px">
 <div style="display:flex;flex-wrap:wrap;gap:36px">
 <nav aria-label="Services" style="display:flex;flex-direction:column;gap:8px"><b>Services</b>{foot_s}</nav>
@@ -210,17 +222,15 @@ def page(path, title, desc, body, robots=""):
 <a href="https://www.tiktok.com/@solvinglifellc" aria-label="TikTok">♪</a>
 <a href="https://x.com/solvinglifellc" aria-label="X">𝕏</a>
 <a href="https://www.google.com/maps?cid=8785043262364146768" aria-label="Google Business">G</a>
-<a href="{MSG}" aria-label="Messenger">{MSG_ICON}</a>
+{msg_social}
 </div>
-<p><a href="sms:{TEL}">Text {PHONE}</a> · <a href="{MSG}">Messenger</a> · <a href="mailto:{EMAIL}">{EMAIL}</a>{review_line}</p>
-<span>© 2026 Solving Life LLC, a Colorado limited liability company. Not a law firm and not affiliated with the IRS. General information, not tax or legal advice. We answer 7 days a week, 5 AM to 11 PM Mountain.</span>
+{foot_contacts}
+<span>© 2026 Solving Life LLC, a Colorado limited liability company. Not a law firm and not affiliated with the IRS. {foot_note}</span>
 </div></footer>
 <div class="reach">
 <button class="reach-toggle btn btn-main" type="button" aria-expanded="false" aria-controls="reach-panel">Quick reach</button>
 <div class="reach-panel" id="reach-panel" hidden>
-<a href="sms:{TEL}">Text us</a>
-<a href="{MSG}">{MSG_ICON} Messenger</a>
-<a href="mailto:{EMAIL}">Email</a>
+{reach_bits}
 {reach_link}
 </div>
 </div>
