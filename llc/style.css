@@ -101,12 +101,14 @@ fieldset{border:1px solid var(--line);border-radius:14px;margin:14px 0}
 .trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
 .trust b{display:block;font-family:Fraunces,serif;font-size:28px}
 .partner .hero{background:#071833}
+.partner .hero p.line{margin:14px 0 4px;font-size:20px;line-height:1.35;color:#fff;max-width:36rem}
 .partner .btn-main{background:#1d6bff}
 .partner .btn-main:hover{background:#0b4fd4}
 .partner .trustline{color:#d6e4ff;font-weight:600}
 .partner .footnote{font-size:13px;font-style:italic;color:#5c6b7a}
 .partner-foot{max-width:760px}
 body.partners .head-cta .msg-btn,body.partners .portal{display:none}
+body.partners .partner-login{display:inline-flex;align-items:center;min-height:42px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
 body.partners .btn-main{background:#1d6bff}
 body.partners .btn-main:hover{background:#0b4fd4}
 .phone{margin:0}

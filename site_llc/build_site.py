@@ -158,6 +158,8 @@ def page(path, title, desc, body, robots=""):
     foot_note = "General information, not tax or legal advice." if partner else "General information, not tax or legal advice. We answer 7 days a week, 5 AM to 11 PM Mountain."
     reach_bits = f'<a href="mailto:{PARTNER_EMAIL}">Email</a>' if partner else f'<a href="sms:{TEL}">Text us</a>\n<a href="{MSG}">{MSG_ICON} Messenger</a>\n<a href="mailto:{EMAIL}">Email</a>'
     msg_social = "" if partner else f'<a href="{MSG}" aria-label="Messenger">{MSG_ICON}</a>'
+    login_head = '<span id="partner-login-head"></span>' if partner else ""
+    login_foot = '<span id="partner-login-foot"></span>' if partner else ""
     ld = {
         "@context": "https://schema.org",
         "@type": "Service",
@@ -200,7 +202,7 @@ def page(path, title, desc, body, robots=""):
 <div class="head-cta">
 {text_btn}
 {msg_link}
-{portal_link}
+{portal_link}{login_head}
 {head_join}
 </div>
 </div></header>
@@ -213,7 +215,7 @@ def page(path, title, desc, body, robots=""):
 <nav aria-label="Services" style="display:flex;flex-direction:column;gap:8px"><b>Services</b>{foot_s}</nav>
 <nav aria-label="Places" style="display:flex;flex-direction:column;gap:8px"><b>Metro Denver, online</b>{foot_p}<a href="/what-to-bring">What to bring</a><a href="/pay-an-invoice">Pay an invoice</a><a href="/apps">Free apps</a></nav>
 <nav aria-label="More" style="display:flex;flex-direction:column;gap:8px"><b>Solving Life</b>
-<a href="/about">About</a><a href="/partners">Partners</a><a href="/videos">Videos</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/accessibility">Accessibility</a><a href="https://study.solvinglifewith.com/">Study apps</a></nav>
+<a href="/about">About</a><a href="/partners">Partners</a><a href="/videos">Videos</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/accessibility">Accessibility</a><a href="https://study.solvinglifewith.com/">Study apps</a>{login_foot}</nav>
 </div>
 <div class="socials" aria-label="Social profiles">
 <a href="https://www.youtube.com/@solvinglifellc" aria-label="YouTube">▶</a>
@@ -900,7 +902,7 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
     # Partner hero. Change the headline and subhead here. The rest of /partners stays in site_llc/partners_body.html.
     PARTNER_HERO_H1 = "Your clients, your pricing, your practice."
     PARTNER_HERO_SUB = [
-        "Start with family. Then help friends, coworkers and your whole network, as a favor or as paying clients. You set the price and keep the fee. You set your prices. You keep your preparation fees. We take no cut. The knowledge is permanent. The income is optional: even if you stop preparing returns, the skills stay with you. Grow as much as you want, at your own pace, your own way. We put no cap on how many clients you serve. Scale to full-time work, or a career you can take into retirement, whenever you choose.",
+        "Start with family. Then help friends, coworkers and your whole network, as a favor or as paying clients. You set your prices. You keep your preparation fees. We take no cut. The knowledge is permanent. The income is optional: even if you stop preparing returns, the skills stay with you. Grow as much as you want, at your own pace, your own way. We put no cap on how many clients you serve. Scale to full-time work, or a career you can take into retirement, whenever you choose.",
         "Prepare your own and your family's returns with confidence instead of paying someone else, and understand the credits and deductions your family may qualify for. One season fee covers the software, training, support and the full toolkit. There is no bureau fee on returns without a bank product. For many families, that alone can make the fee worth it.",
         "A PTIN is $18.75. Start for $25 a month, with free training and free Enrolled Agent exam prep. Filing season opens in late January, and an EFIN can take up to 45 days, so apply now. Anyone who prepares returns for pay needs a PTIN, and e-filing for others requires your own EFIN. Use skills you already have, from numbers and bookkeeping to customer service, teaching or military experience.",
     ]
