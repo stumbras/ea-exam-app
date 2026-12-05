@@ -248,7 +248,7 @@ F(4,5,"Does an ITIN allow a person to work or give immigration status?","No. It 
 F(4,5,"What do notarized copies of ID do for a Form W-7?","Nothing; they are rejected. Send originals, copies certified by the issuing agency, or use a Certifying Acceptance Agent.");
 F(4,5,"Solving Life LLC: what is Google Workspace used for?","Business email, Google eSignature for the engagement letter and Consent Form, and the shared drive where client records are kept.");
 F(4,5,"Solving Life LLC: what is Google Voice used for?","The business phone line for calls and texts with clients. Never for IDs or tax documents.");
-F(4,5,"Solving Life LLC: what is Solving Life Taxes?","Our tax software, used in a browser, with a client portal for uploads, messages and Form 8879 signature, and e-file.");
+F(4,5,"Solving Life LLC: what is Solving Life Tax?","Our tax software, used in a browser, with a client portal for uploads, messages and Form 8879 signature, and e-file.");
 F(4,5,"Solving Life LLC: what is Verifyle for?","Kept for later: signing by a texted code for a client who cannot print and cannot use the tax software's e-signature.");
 F(4,5,"Solving Life LLC: what does the website do, and not do?","It explains the firm, shows how to contact us and carries the Privacy Notice. It does not collect tax documents.");
 F(4,5,"Solving Life LLC: where do client records live?","In the Google shared drive IMPORTANT DOCUMENTS STORAGE, never in a personal Drive or on a personal phone.");
