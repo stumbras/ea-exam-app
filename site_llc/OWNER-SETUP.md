@@ -1,0 +1,81 @@
+# What to set before December 18, 2026
+
+The site in `llc/` replaces Wix after you merge this branch to `main`. Workers Builds is already watching `main`, with root directory `/llc` and deploy command `npx wrangler deploy`. A merge redeploys Worker `solvinglifellc-site`. Do not attach `solvinglifellc.com` in this pull request. Do that on December 18.
+
+Nothing below is filled in yet. The forms still save to D1. Confirmation email waits on the Resend secret. Upload and payment buttons stay on “text or email us” until you paste HTTPS links.
+
+## 1. Resend (confirmation and notification email)
+
+The zone `solvinglifewith.com` already has `resend._domainkey`. Send from an address on that domain until `solvinglifellc.com` is verified in Resend.
+
+In the Cloudflare dashboard: Workers & Pages → `solvinglifellc-site` → Settings → Variables and Secrets.
+
+- Secret `RESEND_API_KEY` — the Resend API key. Do not put it in git.
+- Variable `MAIL_FROM` — already in `llc/wrangler.jsonc` as `Solving Life LLC <info@solvinglifewith.com>`. Change it if Resend rejects that sender.
+- Variable `NOTIFY_EMAIL` — already `info@solvinglifellc.com`. Every form sends a copy here.
+
+Each client email is sent with Reply-To set to `NOTIFY_EMAIL`.
+
+Until the secret exists, a submission is stored and the thank-you page shows the checklist, and the page says email is not turned on yet.
+
+## 2. D1 (where submissions are stored)
+
+Database `solvinglifellc-intake`, id `de9cd240-026d-4e29-bbaf-8d4235575f70`, binding `DB`, already in `llc/wrangler.jsonc`. The Worker creates the `intakes` table on the first submission (`site_llc/schema.sql` is the same statement).
+
+The table stores name, email, mobile, state, service, the price that was shown, the situation text, whether they asked for a call, and a hash of the IP. It does not store Social Security numbers, bank details, or files.
+
+To read submissions after deploy:
+
+```
+npx wrangler d1 execute solvinglifellc-intake --remote --command "SELECT created_at, kind, name, email, service, request_call FROM intakes ORDER BY created_at DESC LIMIT 20"
+```
+
+Run that from the `llc/` directory.
+
+## 3. Turnstile (optional extra check)
+
+The form always has a hidden honeypot field and a limit of 5 submissions an hour per IP and 6 a day per email.
+
+To add Turnstile:
+
+1. Create a Turnstile widget in the Cloudflare dashboard for the preview host and, on December 18, for `www.solvinglifellc.com`.
+2. Paste the site key into `TURNSTILE_SITE_KEY` in `llc/config.js` (it is public).
+3. Set the secret `TURNSTILE_SECRET_KEY` on the Worker.
+
+If you set only one of the two, the form refuses submissions so unchecked requests are not accepted. Leave both empty to run on the honeypot and the rate limit only.
+
+## 4. Secure document upload
+
+`SECURE_UPLOAD_URL` in `llc/config.js`. Paste the HTTPS portal address (the same place clients upload today). The confirmation email and the thank-you page link to it.
+
+Leave it empty until you have the address. The email then says you will send the link, and tells the client not to email documents. This site does not accept file uploads.
+
+You can also set a Worker variable `SECURE_UPLOAD_URL` to override the file without editing it. Use the same value in both places if you set both.
+
+## 5. Invoice payment
+
+The Wix pay page says QuickBooks (Intuit) processes the card and that you never store the card number. The live button did not expose a public PayPal, Stripe, or QuickBooks URL. Each invoice is its own link that you text or email.
+
+`INVOICE_PAY_URL` in `llc/config.js` is the single public “Pay your invoice” button. Paste an HTTPS QuickBooks (or other) link if you want one button for every client. Leave it empty and the page tells the client to text `(720) 432-0981` for a replacement link.
+
+Worker variable `INVOICE_PAY_URL` overrides the file.
+
+## 6. Study-app checkout (the two Wix products)
+
+These URLs stay:
+
+- `/product-page/all-4-exam-study-apps-12-months-buy-one-get-all` ($49)
+- `/product-page/cdl-permit-prep-app-12-months` ($10)
+- `/category/all-products`
+
+Wix checkout cannot be copied. `CHECKOUT_URLS.bundle` and `CHECKOUT_URLS.cdl` in `llc/config.js` are the HTTPS payment links. While they are empty, the button says “Text or email us to buy.”
+
+The study app still grants access from Wix orders inside `sync/worker.js`. A new checkout will not grant access by itself until that connection is pointed at the new payment source. This pull request does not change `sync/worker.js`.
+
+## 7. Text number
+
+Shown everywhere as `(720) 432-0981`. Change `TEXT_NUMBER_DISPLAY` and `TEXT_NUMBER_TEL` in `llc/config.js` if the text number changes. The primary buttons say “Text or email us” and “Start your return.” A phone call is only the “Request a call” checkbox on the form.
+
+## 8. Prices
+
+Posted prices are on `/pricing` and in `SERVICES` inside `llc/config.js`. The form and the confirmation email read `SERVICES`. If you change a price, change the pricing page and `SERVICES` together, then run `python3 site_llc/build_site.py` so the pages match.

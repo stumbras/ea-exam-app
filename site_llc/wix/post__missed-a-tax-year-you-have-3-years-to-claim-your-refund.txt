@@ -1,0 +1,94 @@
+PATH /post/missed-a-tax-year-you-have-3-years-to-claim-your-refund
+STATUS 200
+FINAL https://www.solvinglifellc.com/post/missed-a-tax-year-you-have-3-years-to-claim-your-refund
+TITLE Missed a tax year? You have 3 years to claim your refund
+DESC Missed filing a tax year? You have 3 years to claim your refund before the Treasury keeps it. Here is how the deadline works and how to file.
+CANON https://www.solvinglifellc.com/post/missed-a-tax-year-you-have-3-years-to-claim-your-refund
+H1 ['Missed a tax year? You have 3 years to claim your refund']
+PAY []
+LINKS [{"href": "https://www.facebook.com/profile.php?id=61596582715644", "label": ""}, {"href": "https://www.solvinglifellc.com/bookkeeping", "label": "Bookkeeping"}, {"href": "https://www.solvinglifellc.com/bookkeeping", "label": "Bookkeeping"}, {"href": "https://www.facebook.com/profile.php?id=61596582715644", "label": ""}]
+
+li: --> Missed a tax year? You have 3 years to claim your refund top of pageNow booking for the 2027 tax seasonText (720) 432-0981 · info@solvinglifellc.com
+li: Home
+li: ServicesIndividual Tax Returns
+li: Self-Employed & Small Business
+li: ITIN Applications & Renewals
+li: Expat Taxes
+li: Nonresident Returns (1040-NR)
+li: Gambling & Poker Taxes
+li: IRS Letters & Notices
+li: Bookkeeping
+li: Investments & Crypto
+li: IRS Representation
+li: Individual Tax Returns
+li: Self-Employed & Small Business
+li: ITIN Applications & Renewals
+li: Expat Taxes
+li: Nonresident Returns (1040-NR)
+li: Gambling & Poker Taxes
+li: IRS Letters & Notices
+li: Bookkeeping
+li: Investments & Crypto
+li: IRS Representation
+li: Pricing
+li: Free Apps
+li: About
+li: FAQ
+li: Blog
+li: Contact
+li: IRS Representation
+p: Contact UsAll PostsTax TipsMissed a tax year? You have 3 years to claim your refundSolving Life LLCNov 122 min readUpdated: 6 days ago
+p: If you skipped a tax year and the IRS owes you money, the refund is still yours, but only for three years. After that, the Treasury keeps it.
+h2: The 3-year rule
+p: The IRS says you must file your return to claim a refund "within 3 years of the return due date." The same limit applies to credits such as the Earned Income Credit.
+p: Tax year
+p: Return was due
+p: Last day to claim the refund
+p: 2023
+p: April 15, 2024
+p: April 15, 2027
+p: 2024
+p: April 15, 2025
+p: Mid-April 2028
+p: 2025
+p: April 15, 2026
+p: Mid-April 2029
+h2: Who usually has money waiting
+li: You had federal tax taken out of your paychecks but earned too little to owe tax. Look at box 2 of your Form W-2.
+li: You were a student, worked part-time, or had a first job.
+li: You qualified for a refundable credit, such as the Earned Income Credit, and never claimed it.
+h2: Reasons to file even without a refund
+li: Social Security credit. If you are self-employed and do not file, the IRS says "you will not receive credits toward Social Security retirement or disability benefits."
+li: The IRS can file for you. If you do not file, the IRS may file a substitute return, and it will not include the deductions and credits you could have claimed.
+li: Held refunds. The IRS holds refunds when its records show a past-due return.
+h2: If you owe instead
+p: A tax bill does not expire the way a refund does, and interest and penalties keep growing. The IRS advice is to "file your past due return and pay now to limit interest charges and late payment penalties." Payment plans are available.
+h2: Lost your W-2?
+p: Your IRS online account shows a wage and income transcript for each year. You can also request it with Form 4506-T by checking the box on line 8.
+h2: How we help
+p: Solving Life prepares past-due returns for 2023, 2024 and 2025 together with your current return. Text (720) 432-0981 or send an inquiry at solvinglifellc.com.
+h2: Sources:
+p: IRS: Filing past due tax returns
+p: Taxpayer Advocate Service: Filing past due tax returns before the refund statute date expires
+p: General information, not tax advice for your situation
+li: Tax Tips
+h2: Recent Posts
+p: © 2026 Solving Life LLC, a Colorado limited liability company · Privacy & Security · Terms · Disclaimer · Accessibility · Not a law firm; not affiliated with the IRS.
+p: Sensitive documents are accepted only through our encrypted client portal. IRS representation services are coming March 2027.
+p: Solving Life LLC is an online, personalized tax practice for individuals, families, and small businesses: tax returns, ITIN, bookkeeping, and IRS help, start to finish by secure upload and email, text or WhatsApp. Video calls are available if you prefer.
+p: QuickBooks ProAdvisor
+p: Individual & family taxesSelf-employed & businessITIN servicesInternational taxesCasino & gambling taxesInvestments & cryptoIRS helpBookkeepingIRS representation (Mar 2027)
+p: How it works
+p: Pricing
+p: What to bring
+p: FAQ
+p: Client portal
+p: Contact Us
+p: Pay an invoice
+p: Contact
+p: Text (720) 432-0981
+p: info@solvinglifellc.com​
+p: Solving Life LLC, 6350 Quitman Ct, Arvada, CO 80003
+p: Online by email, text and WhatsApp, nationwide
+p: Hours (Mountain Time)
+p: Every day: 5:00 AM – 11:00 PM

@@ -1,25 +1,375 @@
-// Solving Life LLC site: static files are served by Cloudflare as they are. This small Worker runs only for /media/* and adds
-// byte-range support (206 Partial Content), which Workers static assets do not give. iPhone Safari will not play audio or video
-// from a host without it, so the podcast episodes and videos need this.
+// Solving Life LLC site worker.
+// Static pages are Cloudflare assets. This worker:
+//   /media/*  — byte ranges so iPhone Safari can play audio and video
+//   /api/intake — start-your-return and contact forms (store in D1, email via Resend)
+import { CHECKLISTS, EMAIL, INVOICE_PAY_URL, SECURE_UPLOAD_URL, SERVICES, STATES, TEXT_NUMBER_DISPLAY } from "./config.js";
+
+const SECURITY = {
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "content-security-policy": "frame-ancestors 'none'",
+  "x-frame-options": "DENY",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()"
+};
+
+const SERVICE_BY_ID = Object.fromEntries(SERVICES.map((s) => [s.id, s]));
+const LIVE_PRODUCTS = new Set([
+  "/product-page/all-4-exam-study-apps-12-months-buy-one-get-all",
+  "/product-page/cdl-permit-prep-app-12-months"
+]);
+let schemaReady = null;
+
 export default {
   async fetch(req, env) {
-    const range = req.headers.get("Range");
-    const res = await env.ASSETS.fetch(new Request(req.url, { method: "GET" }));
-    if (res.status !== 200) return res;
-    const h = new Headers(res.headers);
-    h.set("Accept-Ranges", "bytes");
-    h.set("Access-Control-Allow-Origin", "*");
-    const size = +h.get("Content-Length") || 0;
-    if (req.method === "HEAD") return new Response(null, { status: 200, headers: h });
-    const m = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
-    if (!m || (m[1] === "" && m[2] === "")) return new Response(res.body, { status: 200, headers: h });
-    const buf = await res.arrayBuffer(), total = buf.byteLength || size;
-    let start, end;
-    if (m[1] === "") { const n = Math.min(+m[2], total); start = total - n; end = total - 1; }
-    else { start = +m[1]; end = m[2] === "" ? total - 1 : Math.min(+m[2], total - 1); }
-    if (start >= total || start > end) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + total, "Accept-Ranges": "bytes" } });
-    h.set("Content-Range", "bytes " + start + "-" + end + "/" + total);
-    h.set("Content-Length", String(end - start + 1));
-    return new Response(buf.slice(start, end + 1), { status: 206, headers: h });
+    const url = new URL(req.url);
+    if (url.pathname === "/api/intake") return intake(req, env);
+    if (url.pathname.startsWith("/media/")) return media(req, env);
+    if (url.pathname.startsWith("/product-page/")) return productPage(req, env, url.pathname);
+    if (url.pathname.startsWith("/profile/")) return gone();
+    return env.ASSETS.fetch(req);
   }
 };
+
+function httpsUrl(value) {
+  const v = String(value || "").trim();
+  if (!v) return "";
+  try {
+    const u = new URL(v);
+    return u.protocol === "https:" ? u.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+function siteConfig(env) {
+  return {
+    upload: httpsUrl(env.SECURE_UPLOAD_URL || SECURE_UPLOAD_URL),
+    pay: httpsUrl(env.INVOICE_PAY_URL || INVOICE_PAY_URL),
+    from: String(env.MAIL_FROM || "Solving Life LLC <info@solvinglifewith.com>").replace(/[\r\n]/g, ""),
+    notify: String(env.NOTIFY_EMAIL || EMAIL).trim(),
+    text: TEXT_NUMBER_DISPLAY
+  };
+}
+
+async function ensureSchema(env) {
+  if (!env.DB) return;
+  if (!schemaReady) {
+    schemaReady = env.DB.batch([
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS intakes (
+        id TEXT PRIMARY KEY,
+        created_at TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL,
+        mobile TEXT,
+        state TEXT,
+        service TEXT,
+        price_shown TEXT,
+        situation TEXT,
+        contact_pref TEXT,
+        request_call INTEGER NOT NULL DEFAULT 0,
+        source_path TEXT,
+        ip_hash TEXT,
+        email_client TEXT,
+        email_notify TEXT
+      )`),
+      env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_intakes_ip ON intakes (ip_hash, created_at)"),
+      env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_intakes_email ON intakes (email, created_at)")
+    ]).catch((err) => {
+      schemaReady = null;
+      throw err;
+    });
+  }
+  await schemaReady;
+}
+
+function gone() {
+  return new Response("This page is gone.\n", {
+    status: 410,
+    headers: { ...SECURITY, "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" }
+  });
+}
+
+async function productPage(req, env, pathname) {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  if (!LIVE_PRODUCTS.has(path)) return gone();
+  return env.ASSETS.fetch(req);
+}
+
+async function intake(req, env) {
+  if (req.method !== "POST") return html("Start your return", "<p>Send the form from the <a href=\"/get-started\">start page</a>.</p>", 405);
+  const len = Number(req.headers.get("content-length") || 0);
+  if (len > 20000) return html("That message is too long", "<p>Please shorten it, or text us.</p>", 413);
+  const host = new URL(req.url).host;
+  const origin = req.headers.get("origin");
+  if (origin) {
+    try {
+      if (new URL(origin).host !== host) return html("Could not send", "<p>Open the form on this site and try again.</p>", 403);
+    } catch {
+      return html("Could not send", "<p>Open the form on this site and try again.</p>", 403);
+    }
+  }
+  let form;
+  try { form = await req.formData(); } catch { return html("Could not read the form", "<p>Please try again.</p>", 400); }
+
+  // Honeypot and too-fast submits get the same thank-you and are not stored or emailed.
+  const trap = String(form.get("company_website") || "").trim();
+  const started = Number(form.get("started") || 0);
+  if (trap || (started && Date.now() - started < 1500)) {
+    return html("Request received", "<p>Thank you. If we need anything else we will reply by text or email.</p>", 200);
+  }
+
+  const kind = form.get("kind") === "contact" ? "contact" : "intake";
+  const name = clean(form.get("name"), 120);
+  const email = String(form.get("email") || "").trim().toLowerCase().slice(0, 190);
+  const mobile = clean(form.get("mobile"), 40);
+  const state = String(form.get("state") || "").trim();
+  const serviceId = String(form.get("service") || "").trim();
+  const situation = clean(form.get("situation") || form.get("message"), 2000);
+  const pref = form.get("contact_pref") === "email" ? "email" : "text";
+  const requestCall = form.get("request_call") === "yes" ? 1 : 0;
+  const source = clean(form.get("page"), 80);
+  const errors = [];
+  if (name.length < 2) errors.push("Enter your name.");
+  if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email)) errors.push("Enter a valid email address.");
+  if (kind === "intake") {
+    if (!SERVICE_BY_ID[serviceId]) errors.push("Choose a service.");
+    if (!STATES.includes(state)) errors.push("Choose a state.");
+    if (mobile.replace(/\D/g, "").length < 10) errors.push("Enter a mobile number we can text.");
+    if (situation.length < 10) errors.push("Tell us a bit about your situation (at least a sentence).");
+  } else if (situation.length < 5) {
+    errors.push("Enter a message.");
+  }
+  if (/\b\d{3}-?\d{2}-?\d{4}\b/.test(situation) || /\b\d{3}-?\d{2}-?\d{4}\b/.test(name)) {
+    errors.push("Do not include a Social Security number. Send that only through the secure upload link we send you.");
+  }
+  if (errors.length) {
+    return html("Please check the form", `<ul>${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul><p><a href="${kind === "contact" ? "/contact" : "/get-started"}">Back to the form</a></p>`, 400);
+  }
+
+  const siteKey = String(env.TURNSTILE_SITE_KEY || "").trim();
+  const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
+  if (siteKey || secret) {
+    if (!siteKey || !secret) return html("Form protection is not finished", "<p>Text or email us and we will take your request directly.</p>", 503);
+    const token = String(form.get("cf-turnstile-response") || "");
+    const ok = await verifyTurnstile(secret, token, req.headers.get("cf-connecting-ip") || "");
+    if (!ok) return html("Please confirm you are a person", `<p>The check did not pass. Try the form again, or text ${esc(TEXT_NUMBER_DISPLAY)}.</p>`, 400);
+  }
+
+  if (!env.DB) {
+    return html("The form is not ready yet", mailtoFallback(kind, name, email, mobile, situation), 503);
+  }
+
+  const ipHash = await hashIp(req.headers.get("cf-connecting-ip") || "unknown", env.RATE_SALT || "solvinglifellc-intake");
+  try {
+    await ensureSchema(env);
+    const hourAgo = new Date(Date.now() - 3600000).toISOString();
+    const dayAgo = new Date(Date.now() - 86400000).toISOString();
+    const ipHour = await env.DB.prepare("SELECT COUNT(*) AS n FROM intakes WHERE ip_hash = ? AND created_at > ?").bind(ipHash, hourAgo).first();
+    const emailDay = await env.DB.prepare("SELECT COUNT(*) AS n FROM intakes WHERE email = ? AND created_at > ?").bind(email, dayAgo).first();
+    if ((ipHour && ipHour.n >= 5) || (emailDay && emailDay.n >= 6)) {
+      return html("Please wait and try again", `<p>We already have a recent message from you. Text ${esc(TEXT_NUMBER_DISPLAY)} or email ${esc(EMAIL)} if it is urgent.</p>`, 429);
+    }
+  } catch (err) {
+    return html("We could not save that", `<p>Please text ${esc(TEXT_NUMBER_DISPLAY)} or email ${esc(EMAIL)}. We did not store this submission.</p>`, 500);
+  }
+
+  const service = SERVICE_BY_ID[serviceId] || null;
+  const cfg = siteConfig(env);
+  const id = crypto.randomUUID();
+  const created = new Date().toISOString();
+  const price = service ? service.price : "";
+  let clientStatus = "skipped";
+  let notifyStatus = "skipped";
+  try {
+    await env.DB.prepare(`INSERT INTO intakes (id, created_at, kind, name, email, mobile, state, service, price_shown, situation, contact_pref, request_call, source_path, ip_hash, email_client, email_notify)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+      id, created, kind, name, email, mobile, state || "", serviceId, price, situation, pref, requestCall, source, ipHash, "pending", "pending"
+    ).run();
+  } catch {
+    return html("We could not save that", `<p>Please text ${esc(TEXT_NUMBER_DISPLAY)} or email ${esc(EMAIL)}.</p>`, 500);
+  }
+
+  const checklist = checklistFor(service);
+  if (env.RESEND_API_KEY) {
+    const clientMail = await sendMail(env, cfg, email, clientSubject(kind, service), clientBody({ name, kind, service, price, checklist, pref, requestCall, cfg }));
+    clientStatus = clientMail.ok ? "sent" : "failed";
+    const notifyMail = await sendMail(env, cfg, cfg.notify, `New ${kind}: ${service ? service.label : "message"} — ${name}`, notifyBody({ id, name, email, mobile, state, service, price, situation, pref, requestCall, source }));
+    notifyStatus = notifyMail.ok ? "sent" : "failed";
+    await env.DB.prepare("UPDATE intakes SET email_client = ?, email_notify = ? WHERE id = ?").bind(clientStatus, notifyStatus, id).run();
+  } else {
+    await env.DB.prepare("UPDATE intakes SET email_client = ?, email_notify = ? WHERE id = ?").bind("skipped", "skipped", id).run();
+  }
+
+  return html("Request received", thankYou({ name, kind, service, price, checklist, pref, requestCall, cfg, clientStatus }), 200);
+}
+
+function checklistFor(service) {
+  if (!service) return CHECKLISTS.everyone;
+  const items = [];
+  for (const key of service.lists || []) items.push(...(CHECKLISTS[key] || []));
+  return items;
+}
+
+function clientSubject(kind, service) {
+  if (kind === "contact") return "We received your message — Solving Life LLC";
+  return `Next step for your ${service ? service.label.toLowerCase() : "request"} — Solving Life LLC`;
+}
+
+function clientBody({ name, kind, service, price, checklist, pref, requestCall, cfg }) {
+  const lines = [
+    `Hello ${name},`,
+    "",
+    kind === "contact"
+      ? "We received your message to Solving Life LLC. We reply by text or email."
+      : "We received your request to start with Solving Life LLC. This is an automatic reply so you have the next steps right away.",
+    ""
+  ];
+  if (service) {
+    lines.push(`Service: ${service.label}`, `Posted price: ${price}`, "Itemized deductions are +$20. Each extra state return is +$20. You get the full price in writing before we start.", "");
+  }
+  lines.push(pref === "email" ? "You asked us to reply by email." : "You asked us to reply by text.", "");
+  if (requestCall) lines.push("You asked for a phone call. We will use that only because you checked the box. Most of the work still happens by text and email.", "");
+  if (kind === "intake") {
+    lines.push("Documents to gather (send only what applies to you):", ...checklist.map((item) => `- ${item}`), "");
+    lines.push("What happens next:",
+      "1. We reply by text or email, usually within one business day.",
+      "2. You get the price in writing before any work starts.",
+      cfg.upload ? `3. Upload documents only at this secure page: ${cfg.upload}` : "3. We will send a secure upload link. Do not email or text Social Security numbers, bank details, or tax documents.",
+      "4. We prepare the work and go through it with you by text or email.",
+      cfg.pay ? `5. You pay the invoice here before we e-file: ${cfg.pay}` : "5. We text or email a QuickBooks payment link. You pay that invoice before we e-file. We do not take our fee out of your refund.",
+      "");
+  }
+  lines.push(
+    "This message is general information about our process, not tax or legal advice.",
+    "",
+    `Solving Life LLC`,
+    `${cfg.text} (text)`,
+    EMAIL,
+    "6350 Quitman Ct, Arvada, CO 80003",
+    "Online only. No in-person visits. Every day, 5:00 AM to 11:00 PM Mountain Time."
+  );
+  return lines.join("\n");
+}
+
+function notifyBody(row) {
+  return [
+    "New website form submission.",
+    "",
+    `Id: ${row.id}`,
+    `Name: ${row.name}`,
+    `Email: ${row.email}`,
+    `Mobile: ${row.mobile || ""}`,
+    `State: ${row.state || ""}`,
+    `Service: ${row.service ? row.service.label : ""}`,
+    `Price shown: ${row.price || ""}`,
+    `Preferred contact: ${row.pref}`,
+    `Requested a call: ${row.requestCall ? "YES" : "no"}`,
+    `Page: ${row.source || ""}`,
+    "",
+    "Situation:",
+    row.situation,
+    "",
+    "Do not ask the client to email Social Security numbers or documents."
+  ].join("\n");
+}
+
+function thankYou({ name, kind, service, price, checklist, pref, requestCall, cfg, clientStatus }) {
+  const mailNote = clientStatus === "sent"
+    ? "We also emailed you the same checklist and next steps."
+    : clientStatus === "failed"
+      ? "We saved your request, but the confirmation email did not send. The checklist is below, and we still have your message."
+      : "We saved your request. Confirmation email is not turned on yet, so keep the checklist below. We still have your message.";
+  const items = checklist.map((item) => `<li>${esc(item)}</li>`).join("");
+  return `<p>Thank you, ${esc(name)}. ${esc(mailNote)}</p>
+  ${service ? `<p><b>${esc(service.label)}</b><br>${esc(price)}</p>` : ""}
+  <p>We will reply by ${pref === "email" ? "email" : "text"}${requestCall ? ", and you asked for a call" : ""}.</p>
+  ${kind === "intake" ? `<h2>Documents to gather</h2><ul>${items}</ul>
+  <p>${cfg.upload ? `Upload documents only on the <a href="${esc(cfg.upload)}">secure upload page</a>.` : "We will send a secure upload link. Do not email or text Social Security numbers, bank details, or tax documents."}</p>
+  <p>${cfg.pay ? `When the invoice is ready, pay it on the <a href="${esc(cfg.pay)}">payment page</a>.` : "We will text or email a QuickBooks payment link. You pay before we e-file. We do not take our fee out of your refund."}</p>` : ""}
+  <p><a href="/">Back to the home page</a></p>`;
+}
+
+function mailtoFallback(kind, name, email, mobile, situation) {
+  const subject = encodeURIComponent(kind === "contact" ? "Website message" : "Start my return");
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nMobile: ${mobile}\n\n${situation}\n`);
+  return `<p>The form store is not connected yet. Your answers were not saved on the server.</p>
+  <p><a href="mailto:${esc(EMAIL)}?subject=${subject}&amp;body=${body}">Email this request to ${esc(EMAIL)}</a> or text ${esc(TEXT_NUMBER_DISPLAY)}.</p>
+  <p>Do not include a Social Security number or documents in that email.</p>`;
+}
+
+async function sendMail(env, cfg, to, subject, text) {
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify({
+        from: cfg.from,
+        to: [to],
+        reply_to: cfg.notify,
+        subject: subject.replace(/[\r\n]/g, " "),
+        text
+      })
+    });
+    if (res.ok) return { ok: true };
+    return { ok: false };
+  } catch {
+    return { ok: false };
+  }
+}
+
+async function verifyTurnstile(secret, token, ip) {
+  if (!token) return false;
+  const body = new URLSearchParams({ secret, response: token });
+  if (ip) body.set("remoteip", ip);
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
+    const data = await res.json();
+    return !!data.success;
+  } catch {
+    return false;
+  }
+}
+
+async function hashIp(ip, salt) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + "|" + ip));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
+
+function clean(value, max) {
+  return String(value || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, max);
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function html(title, body, status) {
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} | Solving Life LLC</title><link rel="stylesheet" href="/style.css"></head><body><main class="page"><h1>${esc(title)}</h1>${body}<p class="muted">General information, not tax or legal advice.</p></main></body></html>`, {
+    status,
+    headers: { ...SECURITY, "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }
+  });
+}
+
+async function media(req, env) {
+  const range = req.headers.get("Range");
+  const res = await env.ASSETS.fetch(new Request(req.url, { method: "GET" }));
+  if (res.status !== 200) return res;
+  const h = new Headers(res.headers);
+  for (const [k, v] of Object.entries(SECURITY)) h.set(k, v);
+  h.set("Accept-Ranges", "bytes");
+  h.set("Access-Control-Allow-Origin", "*");
+  const size = +h.get("Content-Length") || 0;
+  if (req.method === "HEAD") return new Response(null, { status: 200, headers: h });
+  const m = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (!m || (m[1] === "" && m[2] === "")) return new Response(res.body, { status: 200, headers: h });
+  const buf = await res.arrayBuffer(), total = buf.byteLength || size;
+  let start, end;
+  if (m[1] === "") { const n = Math.min(+m[2], total); start = total - n; end = total - 1; }
+  else { start = +m[1]; end = m[2] === "" ? total - 1 : Math.min(+m[2], total - 1); }
+  if (start >= total || start > end) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + total, "Accept-Ranges": "bytes" } });
+  h.set("Content-Range", "bytes " + start + "-" + end + "/" + total);
+  h.set("Content-Length", String(end - start + 1));
+  return new Response(buf.slice(start, end + 1), { status: 206, headers: h });
+}

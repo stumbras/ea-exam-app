@@ -1,0 +1,95 @@
+PATH /post/married-to-a-non-u-s--citizen-you-can-file-a-joint-return-while-the-green-card-is-pending
+STATUS 200
+FINAL https://www.solvinglifellc.com/post/married-to-a-non-u-s--citizen-you-can-file-a-joint-return-while-the-green-card-is-pending
+TITLE Married to a non-U.S. citizen? You can file a joint return while the green card is pending
+DESC Married to a non-U.S. citizen whose green card is pending? How to file a joint return, get an ITIN for your spouse, and claim the bigger refund.
+CANON https://www.solvinglifellc.com/post/married-to-a-non-u-s--citizen-you-can-file-a-joint-return-while-the-green-card-is-pending
+H1 ['Married to a non-U.S. citizen? You can file a joint return while the green card is pending']
+PAY []
+LINKS [{"href": "https://www.facebook.com/profile.php?id=61596582715644", "label": ""}, {"href": "https://www.solvinglifellc.com/bookkeeping", "label": "Bookkeeping"}, {"href": "https://www.solvinglifellc.com/bookkeeping", "label": "Bookkeeping"}, {"href": "https://www.facebook.com/profile.php?id=61596582715644", "label": ""}]
+
+li: --> Married to a non-U.S. citizen? You can file a joint return while the green card is pending top of pageNow booking for the 2027 tax seasonText (720) 432-0981 · info@solvinglifellc.com
+li: Home
+li: ServicesIndividual Tax Returns
+li: Self-Employed & Small Business
+li: ITIN Applications & Renewals
+li: Expat Taxes
+li: Nonresident Returns (1040-NR)
+li: Gambling & Poker Taxes
+li: IRS Letters & Notices
+li: Bookkeeping
+li: Investments & Crypto
+li: IRS Representation
+li: Individual Tax Returns
+li: Self-Employed & Small Business
+li: ITIN Applications & Renewals
+li: Expat Taxes
+li: Nonresident Returns (1040-NR)
+li: Gambling & Poker Taxes
+li: IRS Letters & Notices
+li: Bookkeeping
+li: Investments & Crypto
+li: IRS Representation
+li: Pricing
+li: Free Apps
+li: About
+li: FAQ
+li: Blog
+li: Contact
+li: IRS Representation
+p: Contact UsAll PostsTax TipsMarried to a non-U.S. citizen? You can file a joint return while the green card is pendingSolving Life LLCNov 123 min readUpdated: 6 days ago
+p: You are a U.S. citizen. Your wife or husband is from the Philippines, or any other country, and the green card case is still pending. There is no Social Security number yet. Many couples think they must file "married filing separately" or wait. They do not have to.
+h2: The rule
+p: The IRS says that when one spouse is a U.S. citizen or resident and the other is not, "you can choose to treat the nonresident spouse as a U.S. resident for tax purposes." That choice lets you file one joint return.
+h2: No Social Security number? Use an ITIN
+p: For a joint return, the IRS says "your spouse must have either a Social Security Number (SSN) or an Individual Taxpayer Identification Number (ITIN)." The ITIN application, Form W-7, has a box for exactly this case: a spouse who "is electing to file a U.S. federal tax return jointly with a spouse who is a U.S. citizen or resident alien." Form W-7 goes to the IRS together with the joint return.
+p: One exception. The IRS says: "Don't complete Form W-7 if you have an SSN or if you're eligible to get an SSN." If your spouse already has a work permit, they can usually get a Social Security number, and you use that instead.
+h2: Living in the U.S. or abroad: both work
+li: Your spouse is still abroad, waiting for the visa. The rule looks at who you are married to on the last day of the year, not where your spouse lives. You can still file jointly.
+li: You both live abroad. Same answer. A U.S. citizen files a U.S. return from anywhere, and it can be a joint one.
+li: Your spouse is already in the U.S. Your spouse may already count as a tax resident by days of presence. If that started partway through the year, IRS Publication 519 has a second choice that treats your spouse as a resident for the whole year, and "you and your spouse must file a joint return for the year of the choice."
+h2: How the choice is made
+li: Publication 519 says to "check the box in the Filing Status section of Form 1040 or 1040-SR."
+li: "Attach a statement, signed by both spouses, to your joint return for the first tax year for which the choice applies."
+li: If an ITIN is needed, Form W-7 and the passport verification go in with the return, on paper.
+p: After the first year, the IRS says "you and your spouse can file joint or separate returns in later years."
+h2: What to weigh before you choose
+li: Worldwide income. "Each spouse must report their entire worldwide income for the year you make the choice." If your spouse earns money abroad, it goes on the U.S. return. The foreign earned income exclusion or the foreign tax credit can lower the tax on it.
+li: Joint is usually cheaper. For 2026 the standard deduction is $32,200 on a joint return and $16,100 on a separate one.
+li: Not every credit opens up. Some credits, such as the Earned Income Credit, need Social Security numbers.
+li: It is a one-time choice. If the choice is ended, the IRS says "neither spouse can make this choice in any later tax year."
+li: Without the choice. You file as married filing separately, or as head of household if you support a child or other qualifying relative.
+li: Immigration. The IRS says ITINs are "for federal income tax purposes only." An ITIN does not change immigration status.
+h2: How we help
+p: For couples in this situation we:
+li: Compare joint, separate and head of household before you file, so you see the numbers first.
+li: Prepare the ITIN application (Form W-7) with your joint return and explain the safest way to submit the documents: by mail, at an IRS Taxpayer Assistance Center, or through an IRS-authorized acceptance agent. If your spouse is abroad, we explain the options, such as a certified copy from the agency that issued the passport.
+li: Write the statement both spouses sign and prepare the joint return.
+li: Handle the foreign side: foreign income, the exclusion or foreign tax credit, and the FBAR if it applies.
+p: All online, in any time zone. Text (720) 432-0981 or send an inquiry at solvinglifellc.com.
+h2: Sources:
+p: IRS: Nonresident spouse
+p: IRS Publication 519, U.S. Tax Guide for Aliens
+p: IRS: Instructions for Form W-7
+p: General information, not tax advice for your situation
+li: Tax Tips
+h2: Recent Posts
+p: © 2026 Solving Life LLC, a Colorado limited liability company · Privacy & Security · Terms · Disclaimer · Accessibility · Not a law firm; not affiliated with the IRS.
+p: Sensitive documents are accepted only through our encrypted client portal. IRS representation services are coming March 2027.
+p: Solving Life LLC is an online, personalized tax practice for individuals, families, and small businesses: tax returns, ITIN, bookkeeping, and IRS help, start to finish by secure upload and email, text or WhatsApp. Video calls are available if you prefer.
+p: QuickBooks ProAdvisor
+p: Individual & family taxesSelf-employed & businessITIN servicesInternational taxesCasino & gambling taxesInvestments & cryptoIRS helpBookkeepingIRS representation (Mar 2027)
+p: How it works
+p: Pricing
+p: What to bring
+p: FAQ
+p: Client portal
+p: Contact Us
+p: Pay an invoice
+p: Contact
+p: Text (720) 432-0981
+p: info@solvinglifellc.com​
+p: Solving Life LLC, 6350 Quitman Ct, Arvada, CO 80003
+p: Online by email, text and WhatsApp, nationwide
+p: Hours (Mountain Time)
+p: Every day: 5:00 AM – 11:00 PM

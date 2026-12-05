@@ -1,0 +1,15 @@
+# Existing Wix SEO redirects. Keep these when the domain moves off Wix.
+/giveaway https://solvinglifewith.com/giveaway 301
+/citizenship https://solvinglifewith.com/citizenship-test 301
+/driving https://solvinglifewith.com/drivers-license-practice-test 301
+/motorcycle https://solvinglifewith.com/motorcycle-permit-practice-test 301
+/free https://solvinglifewith.com/free-practice-questions 301
+/tax-tools https://solvinglifewith.com/tax-tools 301
+/tools https://solvinglifewith.com/tax-tools 301
+/admin https://study.solvinglifewith.com/admin/ 301
+/kids https://study.solvinglifewith.com/kids/ 301
+/irs-representation / 301
+# Wix search-app artifact. Not a real page.
+/snize-search-results-page / 301
+# Old preview hub. The live service URLs are the individual pages.
+/services /tax-preparation 301

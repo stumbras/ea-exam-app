@@ -1,0 +1,115 @@
+// Public site settings for solvinglifellc.com. This file is served to the browser and
+// bundled into the Worker. Do not put API keys or other secrets here.
+//
+// Paste the secure document portal and payment links when you have them.
+// Leave a string empty until then. The pages and the confirmation email
+// explain the fallback (text or email us) when a link is empty.
+
+/** HTTPS page where clients upload tax documents. Not a file-upload form on this site. */
+export const SECURE_UPLOAD_URL = "";
+
+/** QuickBooks / Intuit (or other) page where a client pays an invoice. One link for the public pay page. */
+export const INVOICE_PAY_URL = "";
+
+/** Store checkout links that replace the Wix cart. Empty until a checkout is connected. */
+export const CHECKOUT_URLS = {
+  bundle: "",
+  cdl: ""
+};
+
+/** Cloudflare Turnstile site key (public). The secret is the Worker secret TURNSTILE_SECRET_KEY. */
+export const TURNSTILE_SITE_KEY = "";
+
+export const TEXT_NUMBER_DISPLAY = "(720) 432-0981";
+export const TEXT_NUMBER_TEL = "+17204320981";
+export const EMAIL = "info@solvinglifellc.com";
+
+export const CHECKLISTS = {
+  everyone: [
+    "Photo ID for you and your spouse, if you file together",
+    "Social Security cards or ITIN letters",
+    "Dates of birth",
+    "Last year's tax return",
+    "Bank details for direct deposit (enter these only in the secure upload, never by email or text)",
+    "IRS IP PIN and any IRS or state letters"
+  ],
+  w2: [
+    "All Forms W-2, 1099-G and 1099-INT",
+    "Children's Social Security numbers and birth dates",
+    "Child-care provider name, identification number and amounts paid",
+    "Form 1098 for mortgage interest, and property-tax records"
+  ],
+  self: [
+    "Forms 1099-NEC and 1099-K",
+    "Income and expense records",
+    "Mileage log",
+    "Home-office details",
+    "Estimated tax payments already made"
+  ],
+  business: [
+    "EIN and formation documents",
+    "Profit and loss and balance sheet",
+    "Bank and card statements",
+    "Payroll reports and Forms 1099 you issued",
+    "Records of equipment or other assets you bought"
+  ],
+  itin: [
+    "A valid passport",
+    "Visa or entry documents, if you have them",
+    "Proof of a foreign address, if you live abroad",
+    "The tax return, or the reason a Form W-7 is needed"
+  ],
+  abroad: [
+    "Foreign income statements",
+    "A list of days in and out of the United States",
+    "Highest balances of foreign accounts, if an FBAR may apply",
+    "Records of foreign taxes paid"
+  ],
+  student: [
+    "Forms 1098-T and 1098-E",
+    "Scholarship and grant records",
+    "Visa type and Form I-20 or DS-2019, if you have one",
+    "U.S. entry and travel dates"
+  ],
+  casino: [
+    "All Forms W-2G and 1099-MISC",
+    "Casino win/loss statements",
+    "Online sportsbook or casino annual statements",
+    "Foreign visitors: Form 1042-S, passport, visa or ESTA, and travel dates"
+  ],
+  invest: [
+    "Forms 1099-B, 1099-DA, 1099-DIV and 1099-INT",
+    "Year-end brokerage statements",
+    "Cost basis that was not reported on a form",
+    "Exchange and wallet CSV exports",
+    "Last year's return if you have a loss carryover"
+  ],
+  books: [
+    "QuickBooks Online access, if you already have a file",
+    "Bank and credit-card statements",
+    "Receipts and invoices",
+    "Loan statements",
+    "Prior financial reports"
+  ]
+};
+
+/** Prices match /pricing and the service pages. The intake form and confirmation email use this list. */
+export const SERVICES = [
+  { id: "individual", label: "Individual or family return", price: "$60 single, $80 married filing jointly, or $100 if the return includes children. One state return and e-file are included.", lists: ["everyone", "w2"] },
+  { id: "self-employed", label: "Self-employed or gig income (Schedule C)", price: "+$60 added to the individual return. A partnership (Form 1065) or S corporation (Form 1120-S) is $250.", lists: ["everyone", "self"] },
+  { id: "investments", label: "Investments, stock sales, or crypto", price: "Stocks, ETFs and funds are +$25. Crypto sales, swaps and staking start at +$50. High-volume day trading starts at $250. A trader tax-status review starts at $150.", lists: ["everyone", "invest"] },
+  { id: "rental", label: "Rental property (Schedule E)", price: "+$40 for each rental property, added to the return.", lists: ["everyone", "w2"] },
+  { id: "nonresident", label: "Nonresident return (Form 1040-NR)", price: "$170.", lists: ["everyone", "student"] },
+  { id: "expat", label: "Expat return", price: "From $200, including the FBAR when one is required.", lists: ["everyone", "abroad"] },
+  { id: "business-return", label: "Partnership (1065) or S corporation (1120-S)", price: "$250.", lists: ["business"] },
+  { id: "itin", label: "ITIN (Form W-7) with a return we prepare", price: "$150 for the first person. A renewal is $100 per person.", lists: ["itin"] },
+  { id: "gambling", label: "Casino or gambling winnings", price: "For a U.S. return, winnings are included in the Form 1040 price, from $60. For a foreign visitor, the treaty review is free, an ITIN is $150, and Form 1040-NR is $170. We confirm the price before work starts.", lists: ["casino"] },
+  { id: "irs-letter", label: "IRS notice review", price: "$75 to review the letter and draft a response for you to sign and send.", lists: ["everyone"] },
+  { id: "bookkeeping", label: "Monthly bookkeeping", price: "From $150 a month. Bookkeeping with payroll starts at $250 a month. Form 1099-NEC filing is $15 per contractor.", lists: ["books"] },
+  { id: "cleanup", label: "Bookkeeping cleanup", price: "$40 an hour. QuickBooks Online setup is $150.", lists: ["books"] },
+  { id: "other", label: "Something else", price: "We confirm the price in writing before any work starts.", lists: ["everyone"] }
+];
+
+export const STATES = [
+  "AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","Outside the US"
+];

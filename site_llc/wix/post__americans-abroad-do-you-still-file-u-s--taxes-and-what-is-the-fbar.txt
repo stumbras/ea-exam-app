@@ -1,0 +1,86 @@
+PATH /post/americans-abroad-do-you-still-file-u-s--taxes-and-what-is-the-fbar
+STATUS 200
+FINAL https://www.solvinglifellc.com/post/americans-abroad-do-you-still-file-u-s--taxes-and-what-is-the-fbar
+TITLE Americans abroad: do you still file U.S. taxes, and what is the FBAR?
+DESC Americans living abroad still file U.S. taxes. What you must file, the foreign earned income exclusion, and when you also need an FBAR.
+CANON https://www.solvinglifellc.com/post/americans-abroad-do-you-still-file-u-s--taxes-and-what-is-the-fbar
+H1 ['Americans abroad: do you still file U.S. taxes, and what is the FBAR?']
+PAY []
+LINKS [{"href": "https://www.facebook.com/profile.php?id=61596582715644", "label": ""}, {"href": "https://www.solvinglifellc.com/bookkeeping", "label": "Bookkeeping"}, {"href": "https://www.solvinglifellc.com/bookkeeping", "label": "Bookkeeping"}, {"href": "https://www.facebook.com/profile.php?id=61596582715644", "label": ""}]
+
+li: --> Americans abroad: do you still file U.S. taxes, and what is the FBAR? top of pageNow booking for the 2027 tax seasonText (720) 432-0981 · info@solvinglifellc.com
+li: Home
+li: ServicesIndividual Tax Returns
+li: Self-Employed & Small Business
+li: ITIN Applications & Renewals
+li: Expat Taxes
+li: Nonresident Returns (1040-NR)
+li: Gambling & Poker Taxes
+li: IRS Letters & Notices
+li: Bookkeeping
+li: Investments & Crypto
+li: IRS Representation
+li: Individual Tax Returns
+li: Self-Employed & Small Business
+li: ITIN Applications & Renewals
+li: Expat Taxes
+li: Nonresident Returns (1040-NR)
+li: Gambling & Poker Taxes
+li: IRS Letters & Notices
+li: Bookkeeping
+li: Investments & Crypto
+li: IRS Representation
+li: Pricing
+li: Free Apps
+li: About
+li: FAQ
+li: Blog
+li: Contact
+li: IRS Representation
+p: Contact UsAll PostsTax TipsAmericans abroad: do you still file U.S. taxes, and what is the FBAR?Solving Life LLCNov 122 min readUpdated: 6 days ago
+p: Moving abroad does not end your U.S. tax filing. U.S. citizens and green card holders are taxed on their worldwide income wherever they live. Many expats end up owing little or nothing, but only if they file and claim the benefits.
+h2: Your deadlines
+li: June 15. If you live and work outside the U.S. on April 15, you get an automatic 2-month extension. Interest on any tax you owe still runs from April 15.
+li: October 15. File Form 4868 if you need more time.
+h2: Two ways to lower or erase the tax
+p: Foreign earned income exclusion. The IRS says: "For 2026, the maximum exclusion amount has increased to $132,900." To qualify, you must be a bona fide resident of a foreign country or be physically present abroad for 330 full days in a 12-month period. Three things to know:
+li: It covers earned income only, such as wages and self-employment. Pensions, interest and dividends do not count.
+li: It is not automatic. You get it only by filing a return with Form 2555.
+li: Skip the return and you lose the exclusion for that year's filing.
+p: Foreign tax credit. If you pay income tax to the country you live in, Form 1116 can give you a credit for it against your U.S. tax.
+h2: The FBAR: a separate report
+p: The FBAR is a report of your foreign bank and financial accounts. You must file it if the combined value of those accounts "exceeded $10,000 at any time during the calendar year." Combined means added together. Three accounts holding $4,000 each count.
+li: It is FinCEN Form 114. The IRS says: "You must file the FBAR electronically through FinCEN's BSA E-Filing System." It does not go in with your tax return.
+li: It is due April 15, and "you're allowed an automatic extension to October 15."
+li: No tax is due with an FBAR, but there are civil penalties for not filing one.
+li: With larger balances, Form 8938 may also be required with your tax return.
+h2: Behind on filing?
+p: Many Americans abroad find out years later that they should have been filing. Do not ignore it. We look at the years you missed and explain your options for catching up.
+h2: How we help
+p: Solving Life prepares expat returns with Form 2555 or Form 1116 and files the FBAR, all online, in any time zone. Text (720) 432-0981 or send an inquiry at solvinglifellc.com.
+h2: Sources:
+p: IRS: U.S. citizens and resident aliens abroad
+p: IRS: Instructions for Form 2555
+p: IRS: Report of Foreign Bank and Financial Accounts (FBAR)
+p: General information, not tax advice for your situation
+li: Tax Tips
+h2: Recent Posts
+p: © 2026 Solving Life LLC, a Colorado limited liability company · Privacy & Security · Terms · Disclaimer · Accessibility · Not a law firm; not affiliated with the IRS.
+p: Sensitive documents are accepted only through our encrypted client portal. IRS representation services are coming March 2027.
+p: Solving Life LLC is an online, personalized tax practice for individuals, families, and small businesses: tax returns, ITIN, bookkeeping, and IRS help, start to finish by secure upload and email, text or WhatsApp. Video calls are available if you prefer.
+p: QuickBooks ProAdvisor
+p: Individual & family taxesSelf-employed & businessITIN servicesInternational taxesCasino & gambling taxesInvestments & cryptoIRS helpBookkeepingIRS representation (Mar 2027)
+p: How it works
+p: Pricing
+p: What to bring
+p: FAQ
+p: Client portal
+p: Contact Us
+p: Pay an invoice
+p: Contact
+p: Text (720) 432-0981
+p: info@solvinglifellc.com​
+p: Solving Life LLC, 6350 Quitman Ct, Arvada, CO 80003
+p: Online by email, text and WhatsApp, nationwide
+p: Hours (Mountain Time)
+p: Every day: 5:00 AM – 11:00 PM
