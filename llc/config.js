@@ -30,6 +30,13 @@ export const FEE_SCHEDULE_URL = "";
 /** Partner agreement URL. The link stays hidden until this is an https address. */
 export const PARTNER_AGREEMENT_URL = "";
 
+/**
+ * Partner login, shown on /partners only. The header and footer links stay
+ * hidden until this is an https address, the same way the agreement link works.
+ * Staging URL. Replace this with the production URL before launch.
+ */
+export const PARTNER_LOGIN_URL = "https://sltax-partner-staging-web.linaskerbelis.workers.dev/partner/login";
+
 /** Cloudflare Turnstile site key (public). The secret is the Worker secret TURNSTILE_SECRET_KEY. */
 export const TURNSTILE_SITE_KEY = "";
 
