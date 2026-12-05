@@ -67,7 +67,7 @@ P10.push(
 /* Field maps, decision points, the return lines and the rechecks, by case number (0-based, in P10 order).
    m: [step, source and box, amount, software screen and field, where it lands, note]
    fm: forms with [line, description, amount, comes from]  (amount null = the software figures it from IRS tables)
-   Menu names follow our office's OLT guide; if a screen uses different words, look for the same form. */
+   Menu names follow our office's Solving Life Taxes guide; if a screen uses different words, look for the same form. */
 const P10M=[
 /* 1 Emily */{dp:[
  {q:"Filing status",o:["Single","Head of household","Married filing separately"],a:0,w:"Never married and no qualifying person of her own. Being someone's dependent does not change filing status; it limits the standard deduction."},

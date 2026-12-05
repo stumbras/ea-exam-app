@@ -153,7 +153,7 @@ const GL={
 "EFTPS":["Electronic Federal Tax Payment System","The free Treasury system for paying federal taxes online or by phone, including payroll tax deposits."],
 "VITA":["Volunteer Income Tax Assistance","An IRS-sponsored program in which trained volunteers prepare basic returns for free."],
 "WISP":["Written information security plan","The written data-protection plan every tax preparer must have under the FTC Safeguards Rule."],
-"OLT":["OnLine Taxes","The professional tax software that the practice tax-software screens in this app are modeled on."],
+"Solving Life Taxes":["Our tax software","The professional tax software our office uses in a browser, with a client portal for uploads, messages, Form 8879 signature and e-file."],
 /* ---- ITIN and acceptance agent work ---- */
 "CAA":["Certifying Acceptance Agent","A person or firm approved by the IRS to check an ITIN applicant's identity documents and send Form W-7 with a Certificate of Accuracy, so the applicant keeps most original documents."],
 "COA":["Certificate of Accuracy","Form W-7 (COA). The CAA's signed statement that it reviewed the applicant's original documents and that they prove identity and foreign status."],
