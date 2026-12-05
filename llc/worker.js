@@ -128,7 +128,7 @@ async function partnerLead(req, env) {
   const trap = String(form.get("company_website") || "").trim();
   const started = Number(form.get("started") || 0);
   if (trap || (started && Date.now() - started < 1500)) {
-    return html("Thanks! We'll be in touch by email.", "<p>Thanks! We'll be in touch by email.</p>", 200);
+    return html("Thanks. We got your note and will be in touch by email.", "<p>Thanks. We got your note and will be in touch by email.</p>", 200);
   }
   const name = clean(form.get("name"), 120);
   const business = clean(form.get("business"), 160);
@@ -189,7 +189,7 @@ async function partnerLead(req, env) {
     await fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(row) }).catch(() => null);
   }
   await env.DB.prepare("UPDATE partner_leads SET email_notify = ? WHERE id = ?").bind(status, id).run();
-  return html("Thanks! We'll be in touch by email.", `<p>Thanks! We'll be in touch by email.</p><p>Prefer email? <a href="mailto:info@solvinglifewith.com?subject=Founding%20partner">info@solvinglifewith.com</a></p>`, 200);
+  return html("Thanks. We got your note and will be in touch by email.", `<p>Thanks. We got your note and will be in touch by email.</p><p>Prefer email? <a href="mailto:info@solvinglifewith.com?subject=Founding%20partner">info@solvinglifewith.com</a></p>`, 200);
 }
 
 async function waitlist(req, env) {

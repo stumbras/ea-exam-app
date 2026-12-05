@@ -27,6 +27,9 @@ export const CHECKOUT_URLS = {
 /** Public fee-schedule URL for /partners. Hidden when empty. */
 export const FEE_SCHEDULE_URL = "";
 
+/** Partner agreement URL. The link stays hidden until this is an https address. */
+export const PARTNER_AGREEMENT_URL = "";
+
 /** Cloudflare Turnstile site key (public). The secret is the Worker secret TURNSTILE_SECRET_KEY. */
 export const TURNSTILE_SITE_KEY = "";
 

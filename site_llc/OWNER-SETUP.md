@@ -82,6 +82,8 @@ The `/partners` form stores rows in D1 table `partner_leads` and emails `info@so
 
 `FEE_SCHEDULE_URL` in `llc/config.js` stays empty until a public fee-schedule page exists. The link stays hidden.
 
+`PARTNER_AGREEMENT_URL` in `llc/config.js` stays empty until the partner agreement is a public https page. The Privacy and Terms links on `/partners` use the existing site pages. The Partner agreement link stays hidden until that address is set.
+
 To also append each lead to the Partner Leads Google Sheet (`1YsADG9mTGLs9_b99JwJnHwNIPj3-4Mh8lh2oQO2ZLZ0`), deploy this Apps Script as a web app (execute as you, anyone with the link) and set the Worker secret or variable `PARTNER_SHEET_WEBHOOK_URL` to the web app URL.
 
 ```javascript
