@@ -12,8 +12,9 @@ SITE = "https://www.solvinglifellc.com"
 PHONE = "(720) 432-0981"
 TEL = "+17204320981"
 EMAIL = "info@solvinglifellc.com"
-WA = "https://wa.me/17204320981"
-WA_ICON = '<svg class="wa" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10.1 10.1 0 0 0 4.65 1.12h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 14.15c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.41-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.15-4.9-4.34-.14-.2-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.28.64-.41 1.02-.41.12 0 .23 0 .33.01.3.01.44.03.64.5.24.58.82 2 .89 2.15.07.14.12.32.02.51-.1.2-.14.32-.28.49-.14.17-.29.37-.42.5-.14.14-.28.28-.12.55.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.12.6-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.26.09 1.62.76 1.9.9.28.14.46.2.53.32.07.12.07.68-.17 1.36z"/></svg>'
+FB = "https://www.facebook.com/solvinglifellc"
+MSG = "https://m.me/solvinglifellc"
+MSG_ICON = '<svg class="msg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.2c0 2.9 1.45 5.5 3.72 7.18V22l3.36-1.85c.93.26 1.91.4 2.92.4 5.64 0 10-4.13 10-9.35S17.64 2 12 2zm1.05 12.55-2.55-2.72-4.98 2.72 5.48-5.82 2.61 2.72 4.92-2.72-5.48 5.82z"/></svg>'
 CHECK = '<svg class="tick" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.6 13 14 7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 TRUST = f'<ul class="trust-row"><li>{CHECK} IRS Annual Filing Season Program participant</li><li>{CHECK} Authorized IRS e-file provider</li><li>{CHECK} Registered tax preparer (PTIN)</li></ul>'
 INTRO_VIDEO = "OCh7EJj8PQw"
@@ -102,7 +103,7 @@ JSONLD = {
         "https://www.youtube.com/@solvinglifellc",
         "https://www.tiktok.com/@solvinglifellc",
         "https://www.instagram.com/solvinglifellc/",
-        "https://www.facebook.com/profile.php?id=61596582715644",
+        FB,
         "https://x.com/solvinglifellc",
         "https://www.google.com/maps?cid=8785043262364146768",
         "https://g.page/r/CVBcp01Nvup5ECE/review"
@@ -153,14 +154,14 @@ def page(path, title, desc, body, robots=""):
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<div class="bar">We answer 7 days a week, 5 AM to 11 PM Mountain · <a href="sms:{TEL}">Text {PHONE}</a> · <a href="{WA}">WhatsApp</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
+<div class="bar">We answer 7 days a week, 5 AM to 11 PM Mountain · <a href="sms:{TEL}">Text {PHONE}</a> · <a href="{MSG}">Messenger</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="/">{LOGO}Solving Life LLC</a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav class="main" id="site-nav" aria-label="Main">{nav}</nav>
 <div class="head-cta">
 <a class="icon-btn" href="sms:{TEL}" aria-label="Text us {PHONE}">Text</a>
-<a class="icon-btn wa-btn" href="{WA}" aria-label="WhatsApp">{WA_ICON}<span>WhatsApp</span></a>
+<a class="icon-btn msg-btn" href="{MSG}" aria-label="Messenger">{MSG_ICON}<span>Messenger</span></a>
 <a class="portal" id="client-portal" href="/contact">Client portal</a>
 <a class="btn btn-main" href="/get-started">Start your return</a>
 </div>
@@ -169,9 +170,9 @@ def page(path, title, desc, body, robots=""):
 {body}
 </main>
 <section class="contact"><div class="wrap">
-<div class="col"><h2>Text, WhatsApp or email</h2><p>We answer 7 days a week, 5 AM to 11 PM Mountain.</p>
-<div class="row"><a class="btn btn-main" href="/get-started">Get a written quote</a><a class="btn btn-line" href="sms:{TEL}">Text us</a><a class="btn btn-line wa-btn" href="{WA}">{WA_ICON} WhatsApp</a></div></div>
-<div class="col"><h3>Contact</h3><a class="big" href="mailto:{EMAIL}">{EMAIL}</a><a class="big" href="sms:{TEL}">{PHONE} · text</a><a class="big" href="{WA}">WhatsApp</a><p>Solving Life LLC<br>6350 Quitman Ct, Arvada, CO 80003<br>All 50 states.</p><p><a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a></p></div>
+<div class="col"><h2>Text, Messenger or email</h2><p>We answer 7 days a week, 5 AM to 11 PM Mountain.</p>
+<div class="row"><a class="btn btn-main" href="/get-started">Get a written quote</a><a class="btn btn-line" href="sms:{TEL}">Text us</a><a class="btn btn-line msg-btn" href="{MSG}">{MSG_ICON} Messenger</a></div></div>
+<div class="col"><h3>Contact</h3><a class="big" href="mailto:{EMAIL}">{EMAIL}</a><a class="big" href="sms:{TEL}">{PHONE} · text</a><a class="big" href="{MSG}">Messenger</a><p>Solving Life LLC<br>6350 Quitman Ct, Arvada, CO 80003<br>All 50 states.</p><p><a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a></p></div>
 </div></section>
 <footer class="bottom"><div class="wrap" style="flex-direction:column;gap:18px">
 <div style="display:flex;flex-wrap:wrap;gap:36px">
@@ -183,20 +184,20 @@ def page(path, title, desc, body, robots=""):
 <div class="socials" aria-label="Social profiles">
 <a href="https://www.youtube.com/@solvinglifellc" aria-label="YouTube">▶</a>
 <a href="https://www.instagram.com/solvinglifellc/" aria-label="Instagram">◎</a>
-<a href="https://www.facebook.com/profile.php?id=61596582715644" aria-label="Facebook">f</a>
+<a href="{FB}" aria-label="Facebook">f</a>
 <a href="https://www.tiktok.com/@solvinglifellc" aria-label="TikTok">♪</a>
 <a href="https://x.com/solvinglifellc" aria-label="X">𝕏</a>
 <a href="https://www.google.com/maps?cid=8785043262364146768" aria-label="Google Business">G</a>
-<a href="{WA}" aria-label="WhatsApp">{WA_ICON}</a>
+<a href="{MSG}" aria-label="Messenger">{MSG_ICON}</a>
 </div>
-<p><a href="sms:{TEL}">Text {PHONE}</a> · <a href="{WA}">WhatsApp</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a></p>
+<p><a href="sms:{TEL}">Text {PHONE}</a> · <a href="{MSG}">Messenger</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a></p>
 <span>© 2026 Solving Life LLC, a Colorado limited liability company. Not a law firm and not affiliated with the IRS. General information, not tax or legal advice. We answer 7 days a week, 5 AM to 11 PM Mountain.</span>
 </div></footer>
 <div class="reach">
 <button class="reach-toggle btn btn-main" type="button" aria-expanded="false" aria-controls="reach-panel">Quick reach</button>
 <div class="reach-panel" id="reach-panel" hidden>
 <a href="sms:{TEL}">Text us</a>
-<a href="{WA}">{WA_ICON} WhatsApp</a>
+<a href="{MSG}">{MSG_ICON} Messenger</a>
 <a href="mailto:{EMAIL}">Email</a>
 <a href="/get-started">Get a written quote</a>
 </div>
@@ -428,7 +429,7 @@ def build_pages():
 <p class="kicker">Family-run · Arvada and Denver</p>
 {h1("Online tax prep and bookkeeping, from $60.")}
 <p class="lead">Family-run in Arvada and Denver, serving all 50 states and U.S. expats worldwide. Your price in writing before we start.</p>
-<div class="row"><a class="btn btn-main" href="/get-started">Start your return online</a><a class="btn btn-line" href="sms:{TEL}">Text us {PHONE}</a><a class="btn btn-line wa-btn" href="{WA}">{WA_ICON} WhatsApp</a></div>
+<div class="row"><a class="btn btn-main" href="/get-started">Start your return online</a><a class="btn btn-line" href="sms:{TEL}">Text us {PHONE}</a><a class="btn btn-line msg-btn" href="{MSG}">{MSG_ICON} Messenger</a></div>
 {TRUST}
 </div>
 <figure class="hero-collage">
@@ -465,11 +466,11 @@ def build_pages():
 <p><a href="/videos">All videos</a></p>
 </div></section>
 <section class="block" id="how"><div class="wrap">
-<div class="head"><h2>How it works</h2><p>No office visits or waiting rooms. Work with the same family-run preparer from your phone or laptop, by text, WhatsApp or email.</p></div>
+<div class="head"><h2>How it works</h2><p>No office visits or waiting rooms. Work with the same family-run preparer from your phone or laptop, by text, Messenger or email.</p></div>
 <div class="steps">
-<div class="step"><h3>Text, WhatsApp or email</h3><p>Use the start form or a message. We answer 7 days a week, 5 AM to 11 PM Mountain. You get the price in writing before we start.</p></div>
+<div class="step"><h3>Text, Messenger or email</h3><p>Use the start form or a message. We answer 7 days a week, 5 AM to 11 PM Mountain. You get the price in writing before we start.</p></div>
 <div class="step"><h3>Upload securely</h3><p>Send documents through the client portal. Never by plain email.</p></div>
-<div class="step"><h3>Review together</h3><p>Questions go by email, text or WhatsApp, or a short video call if you want one.</p></div>
+<div class="step"><h3>Review together</h3><p>Questions go by text, Messenger or email, or a short video call if you want one.</p></div>
 <div class="step"><h3>E-sign, then e-file</h3><p>You approve and sign. We e-file federal and state. Your copies stay in the portal.</p></div>
 </div></div></section>
 <section class="block alt"><div class="wrap">
@@ -525,7 +526,7 @@ def build_pages():
          "Family-run tax preparation and bookkeeping in Arvada, Colorado, online for all 50 states. Founder Linas Kerbelis has 25 years of experience.",
          f"""<section class="block"><div class="wrap" style="max-width:820px">{h1("About Solving Life LLC")}
 {TRUST}
-<p>Solving Life LLC is a family-run tax preparation and bookkeeping practice based at 6350 Quitman Ct in Arvada, Colorado. No office visits or waiting rooms. Work with the same family-run preparer from your phone or laptop, by text, WhatsApp or email. A short form, a price in writing, a secure upload, and e-file when the return is ready. We serve people in all 50 states the same way.</p>
+<p>Solving Life LLC is a family-run tax preparation and bookkeeping practice based at 6350 Quitman Ct in Arvada, Colorado. No office visits or waiting rooms. Work with the same family-run preparer from your phone or laptop, by text, Messenger or email. A short form, a price in writing, a secure upload, and e-file when the return is ready. We serve people in all 50 states the same way.</p>
 <p>Linas Kerbelis founded the practice. He has 25 years of professional experience. Solving Life LLC is not a law firm and does not represent clients before the IRS.</p>
 <p>We prepare individual and family returns, from $60 with one state return included; self-employed and gig returns; partnership and S corporation returns; expat returns, including the FBAR when it applies; nonresident Form 1040-NR; gambling winnings, including foreign visitors with Form 1042-S; stocks, funds, and crypto; and monthly QuickBooks Online bookkeeping. ITIN help on Form W-7 is opening soon and is prepared only together with a return. An IRS letter review is $75. We explain the notice and draft a response for you to sign and send.</p>
 <p>Tax documents do not travel by ordinary email. The firm keeps a Written Information Security Plan under the FTC Safeguards Rule and follows the safeguards described in IRS Publication 4557, including multi-factor sign-in on the systems that hold client files. You get the price in writing before any work starts. The fee is never a share of the refund.</p>
@@ -667,7 +668,7 @@ def build_pages():
 <details><summary>Which software do you use?</summary><p>QuickBooks Online. We can work in your file or set up a new one. Setup is $150.</p></details>
 <details><summary>How much does a bookkeeper cost in Denver?</summary><p>Monthly bookkeeping starts at $150. Cleanup is $40 an hour. You get a written quote before we start.</p></details>
 <details><summary>Can you fix a year of messy books?</summary><p>Yes. Cleanup is $40 an hour and we tell you the estimate before starting.</p></details>
-<details><summary>Do I have to come to an office?</summary><p>No. Upload, text, WhatsApp and email cover the work, with a video call if you want one.</p></details>
+<details><summary>Do I have to come to an office?</summary><p>No. Upload, text, Messenger and email cover the work, with a video call if you want one.</p></details>
 {cta()}</div></section>""")
 
     cities = [
@@ -703,7 +704,7 @@ def build_pages():
 <details><summary>Can I drop off paper documents?</summary><p>No. We do not take walk-ins or paper drop-offs. Documents go through the secure upload, and we never ask you to email tax documents.</p></details>
 <details><summary>What do I need to upload?</summary><p>Photo ID, Social Security cards or ITIN letters for everyone on the return, W-2 and 1099 forms, Form 1095-A if you had Marketplace insurance, last year's return, and bank details entered in the portal. Self-employed clients add income and expense totals and a mileage log.</p></details>
 <details><summary>Can you file prior-year or amended returns?</summary><p>Yes. We prepare late and prior-year returns and amended returns (Form 1040-X), federal and Colorado.</p></details>
-<details><summary>Do I have to come to an office?</summary><p>No. You can do the whole return from your phone or laptop, by text, WhatsApp or email. That is also how we serve clients in all 50 states.</p></details>"""
+<details><summary>Do I have to come to an office?</summary><p>No. You can do the whole return from your phone or laptop, by text, Messenger or email. That is also how we serve clients in all 50 states.</p></details>"""
     for path, title, desc, heading, intro, sections in cities:
         body = f'<section class="block"><div class="wrap">{h1(heading)}<p>{E(intro)}</p>'
         body += "".join(f"<h2>{E(h)}</h2><p>{E(p)}</p>" for h, p in sections)
@@ -729,7 +730,7 @@ def build_pages():
     page("/contact", "Contact Solving Life LLC | Tax Preparation and Bookkeeping",
          "Questions about a tax return, ITIN or bookkeeping? Text (720) 432-0981 or email info@solvinglifellc.com. Online in all 50 states.",
          f"""<section class="block"><div class="wrap">{h1("Get in touch")}
-<div class="grid cols-2"><div class="card"><h2>Text</h2><p><a href="sms:{TEL}">{PHONE}</a></p></div><div class="card"><h2>WhatsApp</h2><p><a href="{WA}">{WA_ICON} Message us on WhatsApp</a></p></div><div class="card"><h2>Email</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div><div class="card"><h2>Hours</h2><p>We answer 7 days a week, 5 AM to 11 PM Mountain.</p></div></div>
+<div class="grid cols-2"><div class="card"><h2>Text</h2><p><a href="sms:{TEL}">{PHONE}</a></p></div><div class="card"><h2>Messenger</h2><p><a href="{MSG}">{MSG_ICON} Message us on Messenger</a></p></div><div class="card"><h2>Email</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div><div class="card"><h2>Hours</h2><p>We answer 7 days a week, 5 AM to 11 PM Mountain.</p></div></div>
 <p>Solving Life LLC, 6350 Quitman Ct, Arvada, CO 80003. Service area: all 50 states, online. No in-person visits.</p>
 <h2>Send a message</h2>
 {contact_form()}
@@ -876,6 +877,7 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
     # Also keep it out of the public sitemap (robots noindex path still added? we passed robots so not added). Good.
 
 def scrub(text):
+    text = text.replace("WhatsApp", "Messenger")
     text = text.replace("Price-beat guarantee:", "")
     text = re.sub(r"\bofficial IRS\b", "IRS", text, flags=re.I)
     text = text.replace("Call or text", "Text or email")
