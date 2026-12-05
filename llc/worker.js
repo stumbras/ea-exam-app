@@ -14,9 +14,9 @@ const SECURITY = {
 };
 
 const SERVICE_BY_ID = Object.fromEntries(SERVICES.map((s) => [s.id, s]));
-const LIVE_PRODUCTS = new Set([
-  "/product-page/all-4-exam-study-apps-12-months-buy-one-get-all",
-  "/product-page/cdl-permit-prep-app-12-months"
+const GONE_DEMOS = new Set([
+  "/product-page/compact-bluetooth-speaker-1",
+  "/product-page/sculpted-candle-1"
 ]);
 let schemaReady = null;
 
@@ -92,8 +92,8 @@ function gone() {
 }
 
 async function productPage(req, env, pathname) {
-  const path = pathname.replace(/\/+$/, "") || "/";
-  if (!LIVE_PRODUCTS.has(path)) return gone();
+  const path = pathname.replace(/\/+$/, "").replace(/\.html$/, "") || "/";
+  if (GONE_DEMOS.has(path)) return gone();
   return env.ASSETS.fetch(req);
 }
 

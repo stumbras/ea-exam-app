@@ -257,11 +257,11 @@ def contact_form():
 </form>"""
 
 def build_pages():
-    page("/", "Online Tax Prep from $60 | Solving Life LLC",
+    page("/", "Online Tax Prep & Bookkeeping | Arvada & Denver",
          "Federal and state returns from $60, prepared online in all 50 states. Your price is in writing before we start. Start your return online.",
          f"""<section class="hero"><div class="wrap">
 <p class="kicker">Online-first tax practice · open for the 2027 tax season</p>
-{h1("Taxes, ITINs and bookkeeping, done right.")}
+{h1("Tax preparation and bookkeeping in Arvada and Denver.")}
 <p class="lead">Online, personalized tax preparation, ITIN help and bookkeeping for families, the self-employed, investors, immigrants, expats and nonresidents. Upload securely, then review your return with us by email, text or WhatsApp.</p>
 <p>100% online · Secure uploads · Email, text and WhatsApp · Posted prices · All 50 states</p>
 <div class="row"><a class="btn btn-main" href="/get-started">Start your return online</a><a class="btn btn-line" href="/pricing">See prices</a></div>
@@ -304,11 +304,11 @@ def build_pages():
 {cta()}
 </div></section>""")
 
-    page("/about", "About Solving Life LLC | Arvada Tax Prep",
+    page("/about", "About Solving Life LLC | Arvada Tax Prep & Bookkeeping",
          "Family-run tax preparation and bookkeeping in Arvada, Colorado, online for all 50 states. Founder Linas Kerbelis has 25 years of experience and holds an IRS PTIN.",
          f"""<section class="block"><div class="wrap" style="max-width:820px">{h1("About Solving Life LLC")}
 <p>Solving Life LLC is a family-run tax preparation and bookkeeping practice based at 6350 Quitman Ct in Arvada, Colorado. Clients do not come to the house. The work is online, and we serve people in all 50 states the same way: a short form or a text, a price in writing, a secure upload, and e-file when the return is ready.</p>
-<p>Linas Kerbelis founded the practice. He has 25 years of professional experience and is an IRS PTIN holder. A PTIN is the preparer tax identification number the IRS issues. We do not publish that number on this site. He is not an Enrolled Agent, a CPA, or a Certifying Acceptance Agent, and Solving Life LLC does not represent clients before the IRS.</p>
+<p>Linas Kerbelis founded the practice. He has 25 years of professional experience and is an IRS PTIN holder. A PTIN is the preparer tax identification number the IRS issues. We do not publish that number on this site. Solving Life LLC is not a law firm and does not represent clients before the IRS.</p>
 <p>We prepare individual and family returns, from $60 with one state return included; self-employed and gig returns; partnership and S corporation returns; expat returns, including the FBAR when it applies; nonresident Form 1040-NR; gambling winnings, including foreign visitors with Form 1042-S; stocks, funds, and crypto; and monthly QuickBooks Online bookkeeping. ITIN help on Form W-7 is opening soon and is prepared only together with a return. An IRS letter review is $75. We explain the notice and draft a response for you to sign and send.</p>
 <p>Tax documents do not travel by ordinary email. The firm keeps a Written Information Security Plan under the FTC Safeguards Rule and follows the safeguards described in IRS Publication 4557, including multi-factor sign-in on the systems that hold client files. You get the price in writing before any work starts. The fee is never a share of the refund.</p>
 <p>We are the local preparer for Arvada, and we work the same way with households and small businesses in Denver, Aurora, and Lakewood. Hours are every day, 5:00 AM to 11:00 PM Mountain Time. Text {PHONE} or email {EMAIL}, or start your return on this site.</p>
@@ -321,7 +321,7 @@ def build_pages():
         ("Can the price change?", "You get your price in writing before any work starts. It changes only if you add forms or services, and we tell you the new price first."),
         ("Do you prepare state returns?", "Yes. We prepare federal and state returns for clients in all 50 states."),
         ("Do you prepare expat returns?", "Yes. We help U.S. citizens and green-card holders living abroad with Form 1040, Form 2555 and Form 1116, including the FBAR and the foreign tax credit when they apply."),
-        ("How do ITIN applications work?", "Ask us before you mail anything. We explain the safest way to submit documents. Solving Life LLC is not an IRS Certifying Acceptance Agent. ITIN help is opening soon."),
+        ("How do ITIN applications work?", "Ask us before you mail anything. We explain the safest way to submit documents. We do not certify identification documents for the IRS. ITIN help is opening soon."),
         ("When can I file?", "The IRS usually opens e-file in late January. Send documents earlier and we prepare so you can file when e-file opens."),
         ("Is everything online?", "Yes. The form, secure upload, review by text or email, e-sign and e-file all happen online. A video call is available if you want one. We do not take walk-ins or paper drop-offs."),
         ("Can you deal with the IRS for me?", "We explain IRS letters and draft a response or a payment-plan request for you to sign and send. We do not represent you before the IRS."),
@@ -368,10 +368,10 @@ def build_pages():
 {cta()}</div></section>""")
 
     page("/itin-services", "ITIN Applications and Renewals | Solving Life LLC",
-         "Form W-7 ITIN applications and renewals prepared with your tax return. $150 for the first person and $100 to renew. Opening soon. Not a Certifying Acceptance Agent.",
+         "Form W-7 ITIN applications and renewals prepared with your tax return. $150 for the first person and $100 to renew. Opening soon.",
          f"""<section class="block"><div class="wrap">{h1("ITIN applications and renewals")}<p>Opening soon. $150 for the first person on a return we prepare. A renewal is $100 per person.</p>
 <h2>What an ITIN is</h2><p>An Individual Taxpayer Identification Number is a tax processing number issued by the IRS for people who need to file a U.S. tax return and cannot get a Social Security number. It is for federal tax only. It does not give permission to work and it does not change immigration status.</p>
-<p>We help with Form W-7 preparation and explain how to submit documents. Solving Life LLC is not an IRS Certifying Acceptance Agent. We do not review original passports in person.</p>
+<p>We help with Form W-7 preparation and explain how to submit documents. We do not certify identification documents for the IRS, and we do not review original passports in person.</p>
 <h2>Document safety</h2><ul class="list"><li>We explain the safest way to submit documents before you send anything.</li><li>We do not collect passports or Social Security numbers on this website.</li><li>The W-7 package is tracked when it is mailed to the IRS.</li></ul>
 {cta()}</div></section>""")
 
@@ -394,7 +394,7 @@ def build_pages():
 <h2>If you live in the U.S.</h2><ul class="list"><li>Forms W-2G for jackpots and larger wins</li><li>Form 1099-MISC for prizes and drawings</li><li>Winnings with no form, which are still taxable</li><li>Losses if you itemize</li><li>Professional gambler returns on Schedule C</li><li>State tax on winnings</li></ul>
 <p>All gambling winnings are taxable, even without a W-2G. For 2026 returns, slot, bingo and keno jackpots under $2,000 generally do not get a W-2G, and they are still income. Deductible gambling losses are limited and cannot exceed winnings, and you must itemize. Check the rules for the year you are filing. Included in the Form 1040 price, from $60.</p>
 <h2>If you are a foreign visitor</h2><p>U.S. casinos usually withhold 30% of a nonresident's slot, keno, bingo or poker-tournament winnings and issue Form 1042-S. A tax treaty may let you claim some or all of it back. Blackjack, baccarat, craps, roulette and big-6 wheel winnings generally are not withheld for nonresidents.</p>
-<ul class="list"><li>We check whether your country's treaty allows a claim before you pay anything beyond the review. That review is free.</li><li>ITIN (Form W-7) is $150 if you need one. Solving Life LLC is not a Certifying Acceptance Agent.</li><li>Form 1040-NR with the treaty claim is $170.</li><li>Bring Form 1042-S, your passport, visa or ESTA, travel dates, and a casino win/loss statement if you are a resident of Canada.</li></ul>
+<ul class="list"><li>We check whether your country's treaty allows a claim before you pay anything beyond the review. That review is free.</li><li>ITIN (Form W-7) is $150 if you need one. We do not certify identification documents for the IRS.</li><li>Form 1040-NR with the treaty claim is $170.</li><li>Bring Form 1042-S, your passport, visa or ESTA, travel dates, and a casino win/loss statement if you are a resident of Canada.</li></ul>
 {cta()}</div></section>""")
 
     page("/investments-crypto-taxes", "Taxes on Stocks, Day Trading and Crypto | Solving Life LLC",
@@ -455,7 +455,7 @@ def build_pages():
          "Aurora households work with us fully online: secure upload from your phone, your price in writing first, and help by text or email from 5:00 AM to 11:00 PM.",
          [("Aurora's head tax ended", "Aurora repealed its $2 monthly occupational privilege tax effective January 1, 2025. If it still shows on a pay stub after that date, ask your employer about it."),
           ("Several states in one year", "Moved to Colorado mid-year, or keeping a different home state? Each extra state return is +$20."),
-          ("Returns with ITIN holders", "We prepare returns for families where a spouse or dependent uses an ITIN instead of a Social Security number. We are not an IRS Certifying Acceptance Agent.")]),
+          ("Returns with ITIN holders", "We prepare returns for families where a spouse or dependent uses an ITIN instead of a Social Security number. We do not certify identification documents for the IRS.")]),
         ("/tax-preparation-denver", "Tax Preparation in Denver | Solving Life LLC",
          "Online federal and Colorado tax preparation for Denver households, gig workers and small businesses. From $60. No office visits.",
          "Tax preparation for Denver",
@@ -623,11 +623,6 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
 <p>If something is hard to use, text {PHONE} or email {EMAIL}. We will help you complete the task another way, including by text or email if the website gets in the way.</p>
 </div></section>""", robots="noindex, follow")
 
-    page("/blog/categories/tax-tips", "Tax Tips | Solving Life LLC",
-         "Tax tips from Solving Life LLC: deadlines, document checklists, ITINs, expats, and nonresident returns.",
-         f"""<section class="hero"><div class="wrap">{h1("Tax tips")}<p class="lead">Guides to the tax questions clients ask. Exam and permit posts are on the <a href="/blog" style="color:#fff">full blog</a>.</p></div></section>
-<section class="block"><div class="wrap"><div class="grid" id="tax-tips"></div></div></section>""")
-
     page("/404", "Page not found | Solving Life LLC",
          "That page is not on the Solving Life LLC site.",
          f"""<section class="block"><div class="wrap">{h1("Page not found")}<p>Try the <a href="/">home page</a>, <a href="/pricing">pricing</a>, or <a href="/get-started">start your return</a>.</p></div></section>""",
@@ -654,7 +649,9 @@ SKIP_LABELS = {
 
 def rewrite_href(href):
     if "irs-representation" in href:
-        return "/"
+        return "/irs-letters"
+    if "/blog/categories/tax-tips" in href:
+        return "/blog"
     if href.startswith("https://www.solvinglifellc.com"):
         path = href.split("solvinglifellc.com", 1)[1] or "/"
         if path.startswith("/profile/"):
@@ -828,14 +825,6 @@ def build_posts(posts):
          "Tax guides and free practice notes from Solving Life LLC: deadlines, ITINs, expats, and exam practice.",
          f"""<section class="hero"><div class="wrap">{h1("Blog")}<p class="lead">Plain-English notes from the same team that prepares returns.</p></div></section>
 <section class="block"><div class="wrap"><div class="grid">{grid}</div></div></section>""")
-    # Fill the tax-tips page, which was generated with an empty grid, by rewriting is harder.
-    # Write it fully here instead.
-    tax_cards = "".join(f'<a class="card post-card" href="/post/{slug}"><span class="meta">{date}</span><h2>{E(title)}</h2><p>{E(desc)}</p></a>' for date, slug, title, desc in cards if slug in tax_slugs)
-    page("/blog/categories/tax-tips", "Tax Tips | Solving Life LLC",
-         "Tax tips from Solving Life LLC: deadlines, document checklists, ITINs, expats and nonresident returns.",
-         f"""<section class="hero"><div class="wrap">{h1("Tax tips")}<p class="lead">Tax guides. Exam and permit posts are listed on the <a href="/blog" style="color:#fff">full blog</a>.</p></div></section>
-<section class="block"><div class="wrap"><div class="grid">{tax_cards}</div></div></section>""")
-
 def write_sitemap():
     # De-duplicate while keeping order.
     seen = set()
