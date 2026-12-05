@@ -566,12 +566,12 @@ def build_pages():
     cards = "".join("<article class=\"card\"><h2>" + E(title) + "</h2><ul class=\"list\">" + "".join(f"<li>{E(i)}</li>" for i in items) + "</ul></article>" for title, items in groups)
     page("/what-to-bring", "What to Bring for Your Tax Return | Solving Life LLC",
          "Checklist of documents to upload for your tax return: IDs, W-2s, 1099s, last year's return, and records for kids, a business, or investments.",
-         f"""<section class="block"><div class="wrap"><div class="head">{h1("What to bring: document checklists")}<p>Everything is online. Find the cards that fit you and upload what applies through the secure portal. Missing something? Send what you have and we will tell you what else we need. We use OLT Pro Web for tax documents. Do not email these documents.</p></div><div class="grid">{cards}</div></div></section>""")
+         f"""<section class="block"><div class="wrap"><div class="head">{h1("What to bring: document checklists")}<p>Everything is online. Find the cards that fit you and upload what applies through the secure portal. Missing something? Send what you have and we will tell you what else we need. We use Solving Life Taxes for tax documents. Do not email these documents.</p></div><div class="grid">{cards}</div></div></section>""")
 
     page("/tax-preparation", "Individual Tax Returns | Solving Life LLC",
          "Federal and state tax preparation for families and individuals, from $60 with the state return included. Fully online, all 50 states.",
          f"""<section class="block"><div class="wrap"><div class="head">{h1("Individual tax returns")}<p>Professional preparation for families and individuals. W-2 jobs, retirees and students. From $60, with one state return included.</p></div>
-<h2>What's included</h2><ul class="list"><li>Federal Form 1040 and one state return</li><li>E-file and direct deposit</li><li>A review of credits and deductions you qualify for</li><li>A plain-language explanation of the result</li><li>Copies in the encrypted client portal (OLT Pro Web for uploads)</li><li>Help understanding an IRS letter, if one arrives ($75 if you want a written response drafted)</li></ul>
+<h2>What's included</h2><ul class="list"><li>Federal Form 1040 and one state return</li><li>E-file and direct deposit</li><li>A review of credits and deductions you qualify for</li><li>A plain-language explanation of the result</li><li>Copies in the encrypted client portal (uploaded through Solving Life Taxes)</li><li>Help understanding an IRS letter, if one arrives ($75 if you want a written response drafted)</li></ul>
 <h2>Price</h2>{price_table()}
 <p>The IRS often issues e-filed refunds with direct deposit in less than 21 days. Refunds that include the earned income credit or the additional child tax credit cannot be released before mid-February. Timing is set by the IRS, not by us. We do not take our fee out of your refund.</p>
 {cta()}</div></section>""")

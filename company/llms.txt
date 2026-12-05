@@ -101,5 +101,5 @@ Key facts:
 
 ## Tax services (sister site)
 
-- [Solving Life LLC tax practice](https://www.solvinglifellc.com/): online tax return preparation for individuals, families, self-employed and gig workers, investors, nonresidents and expats in all 50 states; ITIN application help; QuickBooks bookkeeping; help answering IRS letters. Work is done by email, text and WhatsApp, with documents uploaded through secure professional tax software (OLT Pro Web).
+- [Solving Life LLC tax practice](https://www.solvinglifellc.com/): online tax return preparation for individuals, families, self-employed and gig workers, investors, nonresidents and expats in all 50 states; ITIN application help; QuickBooks bookkeeping; help answering IRS letters. Work is done by email, text and WhatsApp, with documents uploaded through Solving Life Taxes.
 - [Prices](https://www.solvinglifellc.com/pricing)
