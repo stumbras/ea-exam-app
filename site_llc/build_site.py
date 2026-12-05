@@ -132,6 +132,27 @@ def page(path, title, desc, body, robots=""):
     foot_s = "".join(f'<a href="{h}">{E(t)}</a>' for h, t in SERVICES)
     foot_p = "".join(f'<a href="{h}">{E(t)}</a>' for h, t in PLACES)
     robots_tag = f'<meta name="robots" content="{robots}">' if robots else ""
+    partner = path == "/partners"
+    body_class = ' class="partners"' if partner else ""
+    head_join = '<a class="btn btn-main" href="#join">Join the founding-partner list</a>' if partner else '<a class="btn btn-main" href="/get-started">Start your return</a>'
+    portal_link = "" if partner else '<a class="portal" id="client-portal" href="/contact">Client portal</a>'
+    msg_link = "" if partner else f'<a class="icon-btn msg-btn" href="{MSG}" aria-label="Messenger">{MSG_ICON}<span>Messenger</span></a>'
+    quote_link = '<a class="btn btn-main" href="#join">Join the list</a>' if partner else '<a class="btn btn-main" href="/get-started">Get a written quote</a>'
+    reach_link = '<a href="#join">Join the list</a>' if partner else '<a href="/get-started">Get a written quote</a>'
+    review_p = "" if partner else '<p><a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a></p>'
+    review_line = "" if partner else ' · <a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a>'
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Solving Life Tax office package",
+        "provider": {"@type": "Organization", "name": "Solving Life LLC"},
+        "areaServed": "US",
+        "description": "Professional tax software, bank-product enrollment help, training and support for independent tax offices. $300 per office per season, or $25 a month for 12 months.",
+        "offers": [
+            {"@type": "Offer", "name": "Office package", "price": "300", "priceCurrency": "USD", "description": "$300 per office, per season"},
+            {"@type": "Offer", "name": "Monthly plan", "price": "25", "priceCurrency": "USD", "description": "$25 a month for 12 months, no interest"}
+        ]
+    } if partner else JSONLD
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -150,9 +171,9 @@ def page(path, title, desc, body, robots=""):
 <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{json.dumps(JSONLD, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
-<body>
+<body{body_class}>
 <a class="skip" href="#content">Skip to content</a>
 <div class="bar">We answer 7 days a week, 5 AM to 11 PM Mountain · <a href="sms:{TEL}">Text {PHONE}</a> · <a href="{MSG}">Messenger</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <header class="top"><div class="wrap">
@@ -161,9 +182,9 @@ def page(path, title, desc, body, robots=""):
 <nav class="main" id="site-nav" aria-label="Main">{nav}</nav>
 <div class="head-cta">
 <a class="icon-btn" href="sms:{TEL}" aria-label="Text us {PHONE}">Text</a>
-<a class="icon-btn msg-btn" href="{MSG}" aria-label="Messenger">{MSG_ICON}<span>Messenger</span></a>
-<a class="portal" id="client-portal" href="/contact">Client portal</a>
-<a class="btn btn-main" href="/get-started">Start your return</a>
+{msg_link}
+{portal_link}
+{head_join}
 </div>
 </div></header>
 <main id="content">
@@ -171,8 +192,8 @@ def page(path, title, desc, body, robots=""):
 </main>
 <section class="contact"><div class="wrap">
 <div class="col"><h2>Text, Messenger or email</h2><p>We answer 7 days a week, 5 AM to 11 PM Mountain.</p>
-<div class="row"><a class="btn btn-main" href="/get-started">Get a written quote</a><a class="btn btn-line" href="sms:{TEL}">Text us</a><a class="btn btn-line msg-btn" href="{MSG}">{MSG_ICON} Messenger</a></div></div>
-<div class="col"><h3>Contact</h3><a class="big" href="mailto:{EMAIL}">{EMAIL}</a><a class="big" href="sms:{TEL}">{PHONE} · text</a><a class="big" href="{MSG}">Messenger</a><p>Solving Life LLC<br>6350 Quitman Ct, Arvada, CO 80003<br>All 50 states.</p><p><a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a></p></div>
+<div class="row">{quote_link}<a class="btn btn-line" href="sms:{TEL}">Text us</a><a class="btn btn-line msg-btn" href="{MSG}">{MSG_ICON} Messenger</a></div></div>
+<div class="col"><h3>Contact</h3><a class="big" href="mailto:{EMAIL}">{EMAIL}</a><a class="big" href="sms:{TEL}">{PHONE} · text</a><a class="big" href="{MSG}">Messenger</a><p>Solving Life LLC<br>6350 Quitman Ct, Arvada, CO 80003<br>All 50 states.</p>{review_p}</div>
 </div></section>
 <footer class="bottom"><div class="wrap" style="flex-direction:column;gap:18px">
 <div style="display:flex;flex-wrap:wrap;gap:36px">
@@ -190,7 +211,7 @@ def page(path, title, desc, body, robots=""):
 <a href="https://www.google.com/maps?cid=8785043262364146768" aria-label="Google Business">G</a>
 <a href="{MSG}" aria-label="Messenger">{MSG_ICON}</a>
 </div>
-<p><a href="sms:{TEL}">Text {PHONE}</a> · <a href="{MSG}">Messenger</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="https://g.page/r/CVBcp01Nvup5ECE/review">Read our Google reviews</a></p>
+<p><a href="sms:{TEL}">Text {PHONE}</a> · <a href="{MSG}">Messenger</a> · <a href="mailto:{EMAIL}">{EMAIL}</a>{review_line}</p>
 <span>© 2026 Solving Life LLC, a Colorado limited liability company. Not a law firm and not affiliated with the IRS. General information, not tax or legal advice. We answer 7 days a week, 5 AM to 11 PM Mountain.</span>
 </div></footer>
 <div class="reach">
@@ -199,7 +220,7 @@ def page(path, title, desc, body, robots=""):
 <a href="sms:{TEL}">Text us</a>
 <a href="{MSG}">{MSG_ICON} Messenger</a>
 <a href="mailto:{EMAIL}">Email</a>
-<a href="/get-started">Get a written quote</a>
+{reach_link}
 </div>
 </div>
 <dialog class="yt-modal" id="yt-modal"><button type="button" class="yt-close">Close</button><div id="yt-slot"></div></dialog>
