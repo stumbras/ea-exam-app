@@ -125,7 +125,7 @@ fieldset{border:1px solid var(--line);border-radius:14px;margin:14px 0}
 .lines span:nth-child(3){width:84%}
 .nav-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600}
 .icon-btn,.portal{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
-.wa-btn{color:#128C7E}
+.msg-btn{color:#0084FF}
 .trust-row{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0 0;padding:0;list-style:none}
 .trust-row li{display:flex;align-items:center;gap:6px;font-size:14px}
 .hero .trust-row{color:#d7e0ea}
@@ -156,7 +156,7 @@ fieldset{border:1px solid var(--line);border-radius:14px;margin:14px 0}
   nav.main{display:none;width:100%;order:4;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px}
   nav.main.open{display:flex}
   .head-cta{margin-left:auto}
-  .wa-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .msg-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .icon-btn{position:relative;width:42px;justify-content:center;padding:8px}
 }
 @media(max-width:1040px) and (min-width:801px){
