@@ -898,7 +898,7 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
 
     partner_states = "".join(f'<option value="{E(s)}">{E(STATE_NAMES[s])}</option>' for s in STATES if s != "Outside the US")
     # Partner hero. Change the headline and subhead here. The rest of /partners stays in site_llc/partners_body.html.
-    PARTNER_HERO_H1 = "Start a side tax practice this season. Begin with family."
+    PARTNER_HERO_H1 = "Your clients, your pricing, your practice."
     PARTNER_HERO_SUB = [
         "Start with family. Then help friends, coworkers and your whole network, as a favor or as paying clients. You set the price and keep the fee. You set your prices. You keep your preparation fees. We take no cut. The knowledge is permanent. The income is optional: even if you stop preparing returns, the skills stay with you. Grow as much as you want, at your own pace, your own way. We put no cap on how many clients you serve. Scale to full-time work, or a career you can take into retirement, whenever you choose.",
         "Prepare your own and your family's returns with confidence instead of paying someone else, and understand the credits and deductions your family may qualify for. One season fee covers the software, training, support and the full toolkit. There is no bureau fee on returns without a bank product. For many families, that alone can make the fee worth it.",
