@@ -287,13 +287,17 @@ def build_pages():
 {h1("Tax preparation and bookkeeping in Arvada and Denver.")}
 <p class="lead">Online, personalized tax preparation and bookkeeping for families, the self-employed, investors, and small businesses. From $60, with your price in writing before we start.</p>
 <div class="row"><a class="btn btn-main" href="/get-started">Start your return online</a><a class="btn btn-line" href="sms:{TEL}">Text us {PHONE}</a></div>
-<div class="trust"><div><b>$60</b><span>simple returns, from</span></div><div><b>50</b><span>states, online</span></div><div><b>5–11</b><span>every day, Mountain</span></div></div>
+<div class="trust"><div><b>$60</b><span>simple returns, from</span></div><div><b>50</b><span>states, online</span></div><div><b>5 AM–11 PM</b><span>every day, Mountain</span></div></div>
 </div>
-<figure><img src="/img/hero.webp" width="1600" height="666" alt="A Solving Life LLC bookkeeper at her desk, with charts on the monitor"></figure>
+<figure class="hero-collage">
+<img src="/img/hero-desk.webp" width="900" height="1241" alt="A Solving Life LLC bookkeeper at her desk, with charts on the monitor">
+<img src="/img/p03.webp" width="1400" height="1400" alt="A person reviewing paperwork at a desk" loading="lazy">
+<img src="/img/p10.webp" width="1400" height="1866" alt="A family going through papers together at the kitchen table" loading="lazy">
+</figure>
 </div></section>
 <section class="block"><div class="wrap">
 <div class="head"><h2>What do you need help with?</h2><p>Every service is handled online. The price below is a starting point. You get your price in writing before we begin.</p></div>
-<div class="grid">
+<div class="grid cols-3">
 <a class="card" href="/tax-preparation"><h3>Individual and family taxes</h3><p>W-2 jobs, families, retirees and students. Federal and one state return, e-filed.</p><span class="price">From $60</span></a>
 <a class="card" href="/self-employed"><h3>Self-employed and business</h3><p>Schedule C, partnerships and S corporations.</p><span class="price">Gig +$60 · entity $250</span></a>
 <a class="card" href="/itin-services"><h3>ITIN services</h3><p>Form W-7 applications and renewals, prepared with the tax return. Opening soon.</p><span class="price">$150 first · $100 renewal</span></a>
@@ -304,18 +308,25 @@ def build_pages():
 <a class="card" href="/irs-letters"><h3>IRS letters</h3><p>We explain the notice and draft a response for you to sign and send.</p><span class="price">$75</span></a>
 <a class="card" href="/bookkeeping"><h3>Bookkeeping</h3><p>Monthly QuickBooks Online books, payroll add-on and catch-up.</p><span class="price">From $150 a month</span></a>
 </div>
-<div class="photos" style="margin-top:28px">
-<img src="/img/bookkeeper.webp" width="900" height="376" alt="Solving Life LLC bookkeeper with a dashboard on the monitor" loading="lazy">
-<img src="/img/p03.webp" width="800" height="800" alt="A person reviewing paperwork at a desk" loading="lazy">
-<img src="/img/p11.webp" width="800" height="800" alt="Photo from the Solving Life LLC site" loading="lazy">
-<img src="/img/p13.webp" width="800" height="800" alt="Photo from the Solving Life LLC site" loading="lazy">
-<img src="/img/p17.webp" width="800" height="800" alt="Photo from the Solving Life LLC site" loading="lazy">
-<img src="/img/p24.webp" width="800" height="800" alt="Photo from the Solving Life LLC site" loading="lazy">
+</div></section>
+<section class="block alt"><div class="wrap about-band">
+<img src="/img/hero-desk-2.webp" width="900" height="1286" alt="A Solving Life LLC bookkeeper at her desk, with charts on the monitor" loading="lazy">
+<div>
+<h2>A person on the other end</h2>
+<p>Solving Life LLC is family-run in Arvada, Colorado. Linas Kerbelis founded the practice. He has 25 years of experience and holds an IRS PTIN. The work is online, for clients in all 50 states. We do not represent clients before the IRS.</p>
+<p><a class="btn btn-line" href="/about">About the practice</a></p>
+</div>
+</div></section>
+<section class="block"><div class="wrap">
+<div class="photos">
+<img src="/img/p11.webp" width="1400" height="1866" alt="A person reviewing a document on a laptop at home" loading="lazy">
+<img src="/img/p31.webp" width="1400" height="1866" alt="A person working through paperwork on a laptop, with a calculator nearby" loading="lazy">
+<img src="/img/p10.webp" width="1400" height="1866" alt="A family going through papers together at the kitchen table" loading="lazy">
 </div>
 </div></section>
 <section class="block alt"><div class="wrap">
 <div class="head"><h2>Videos</h2><p>Short walk-throughs from our YouTube channel.</p></div>
-<div class="grid">
+<div class="grid cols-3">
 <button class="yt" type="button" data-yt="f-ehtHOIoKQ" aria-label="Play the contractor bookkeeping video"><img src="/img/yt/f-ehtHOIoKQ.webp" width="640" height="360" alt=""><span>▶</span></button>
 <button class="yt" type="button" data-yt="OCh7EJj8PQw" aria-label="Play the organizer video"><img src="/img/yt/OCh7EJj8PQw.webp" width="640" height="360" alt=""><span>▶</span></button>
 <button class="yt" type="button" data-yt="NhELFHhFvak" aria-label="Play the bookkeeping sheet video"><img src="/img/yt/NhELFHhFvak.webp" width="640" height="360" alt=""><span>▶</span></button>
@@ -332,7 +343,7 @@ def build_pages():
 </div></div></section>
 <section class="block"><div class="wrap">
 <div class="head"><h2>Why clients choose us</h2></div>
-<div class="grid">
+<div class="grid cols-3">
 <div class="card"><h3>PTIN-holding preparer</h3><p>A real person reviews the return and explains the result in plain language. QuickBooks ProAdvisor for the books.</p></div>
 <div class="card"><h3>All 50 states</h3><p>Federal and state e-file. You do not come to an office. The address in Arvada is where the business is based.</p></div>
 <div class="card"><h3>Price before work</h3><p>Posted prices. The final number is confirmed in writing before we start, and it is never a share of your refund.</p></div>
@@ -544,7 +555,7 @@ def build_pages():
     page("/contact", "Contact Solving Life LLC | Tax Preparation and Bookkeeping",
          "Questions about a tax return, ITIN or bookkeeping? Text (720) 432-0981 or email info@solvinglifellc.com. Online in all 50 states.",
          f"""<section class="block"><div class="wrap">{h1("Get in touch")}
-<div class="grid"><div class="card"><h2>Text</h2><p><a href="sms:{TEL}">{PHONE}</a></p></div><div class="card"><h2>Email</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div><div class="card"><h2>Hours</h2><p>Every day, 5:00 AM to 11:00 PM Mountain Time</p></div></div>
+<div class="grid cols-3"><div class="card"><h2>Text</h2><p><a href="sms:{TEL}">{PHONE}</a></p></div><div class="card"><h2>Email</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div><div class="card"><h2>Hours</h2><p>Every day, 5:00 AM to 11:00 PM Mountain Time</p></div></div>
 <p>Solving Life LLC, 6350 Quitman Ct, Arvada, CO 80003. Service area: all 50 states, online. No in-person visits.</p>
 <h2>Send a message</h2>
 {contact_form()}
@@ -589,7 +600,7 @@ if (INVOICE_PAY_URL && INVOICE_PAY_URL.indexOf("https://") === 0 && INVOICE_PAY_
     page("/category/all-products", "Study Apps | Solving Life LLC",
          "Solving Life study apps: every exam app for $49 for 12 months, or the CDL permit app alone for $10.",
          f"""<section class="block"><div class="wrap">{h1("All products")}
-<div class="grid">
+<div class="grid cols-2">
 <a class="card" href="/product-page/all-4-exam-study-apps-12-months-buy-one-get-all"><h2>All exam study apps, 12 months</h2><p>One purchase unlocks every Solving Life exam app.</p><span class="price">$49</span></a>
 <a class="card" href="/product-page/cdl-permit-prep-app-12-months"><h2>CDL permit prep, 12 months</h2><p>The CDL knowledge tests only.</p><span class="price">$10</span></a>
 </div></div></section>""")
@@ -671,7 +682,7 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
          "Short videos from Solving Life LLC: bookkeeping walk-throughs and how to install the free organizer.",
          f"""<section class="block"><div class="wrap">{h1("Videos")}
 <p>These are the videos published on our site. Tap to play. They load from YouTube only after you press play.</p>
-<div class="grid">
+<div class="grid cols-3">
 {yt.format(id="f-ehtHOIoKQ", label="Play the contractor app video")}
 {yt.format(id="OCh7EJj8PQw", label="Play the organizer install video")}
 {yt.format(id="NhELFHhFvak", label="Play the bookkeeping sheet video")}
