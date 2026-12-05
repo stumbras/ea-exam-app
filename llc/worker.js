@@ -24,6 +24,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === "/api/intake") return intake(req, env);
+    if (url.pathname === "/api/waitlist") return waitlist(req, env);
     if (url.pathname === "/api/partner") return partnerLead(req, env);
     if (url.pathname.startsWith("/media/")) return media(req, env);
     if (url.pathname.startsWith("/product-page/")) return productPage(req, env, url.pathname);
@@ -83,7 +84,12 @@ async function ensureSchema(env) {
         preparers TEXT, heard TEXT, message TEXT, agree INTEGER NOT NULL DEFAULT 0,
         review_flag INTEGER NOT NULL DEFAULT 0, ip_hash TEXT, email_notify TEXT
       )`),
-      env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_partner_email ON partner_leads (email, created_at)")
+      env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_partner_email ON partner_leads (email, created_at)"),
+      env.DB.prepare(`CREATE TABLE IF NOT EXISTS waitlist (
+        id TEXT PRIMARY KEY, created_at TEXT NOT NULL, email TEXT NOT NULL,
+        service TEXT NOT NULL, source_path TEXT, ip_hash TEXT, email_notify TEXT
+      )`),
+      env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_waitlist_email ON waitlist (email, created_at)")
     ]).catch((err) => {
       schemaReady = null;
       throw err;
@@ -186,6 +192,73 @@ async function partnerLead(req, env) {
   return html("Thanks! We'll be in touch by email.", `<p>Thanks! We'll be in touch by email.</p><p>Prefer email? <a href="mailto:info@solvinglifewith.com?subject=Founding%20partner">info@solvinglifewith.com</a></p>`, 200);
 }
 
+async function waitlist(req, env) {
+  if (req.method !== "POST") return html("Email list", "<p>Use the form on the site.</p>", 405);
+  const host = new URL(req.url).host;
+  const origin = req.headers.get("origin");
+  if (origin) {
+    try { if (new URL(origin).host !== host) return html("Could not send", "<p>Open the form on this site and try again.</p>", 403); }
+    catch { return html("Could not send", "<p>Open the form on this site and try again.</p>", 403); }
+  }
+  let form;
+  try { form = await req.formData(); } catch { return html("Could not read the form", "<p>Please try again.</p>", 400); }
+  const trap = String(form.get("company_website") || "").trim();
+  const started = Number(form.get("started") || 0);
+  if (trap || (started && Date.now() - started < 1500)) {
+    return html("You're on the list", "<p>Thanks. We'll email you.</p>", 200);
+  }
+  const email = String(form.get("email") || "").trim().toLowerCase().slice(0, 190);
+  const service = clean(form.get("service"), 40);
+  const source = clean(form.get("page"), 80);
+  const allowed = new Set(["itin", "checklist-2027"]);
+  const errors = [];
+  if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email)) errors.push("Enter a valid email address.");
+  if (!allowed.has(service)) errors.push("Choose a list.");
+  if (errors.length) return html("Please check the form", `<ul>${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul><p><a href="/">Back</a></p>`, 400);
+  const siteKey = String(env.TURNSTILE_SITE_KEY || "").trim();
+  const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
+  if (siteKey || secret) {
+    if (!siteKey || !secret) return html("Form protection is not finished", `<p><a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a></p>`, 503);
+    if (!(await verifyTurnstile(secret, String(form.get("cf-turnstile-response") || ""), req.headers.get("cf-connecting-ip") || ""))) {
+      return html("Please confirm you are a person", "<p>The check did not pass. Try the form again.</p>", 400);
+    }
+  }
+  if (!env.DB) return html("The form is not ready yet", `<p><a href="mailto:${esc(EMAIL)}">Email ${esc(EMAIL)}</a></p>`, 503);
+  const ipHash = await hashIp(req.headers.get("cf-connecting-ip") || "unknown", env.RATE_SALT || "solvinglifellc-intake");
+  await ensureSchema(env);
+  const dayAgo = new Date(Date.now() - 86400000).toISOString();
+  const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM waitlist WHERE email = ? AND service = ? AND created_at > ?").bind(email, service, dayAgo).first();
+  if (n && n.n >= 3) return html("You're already on the list", "<p>We already have this email for that note.</p>", 200);
+  const id = crypto.randomUUID();
+  const created = new Date().toISOString();
+  await env.DB.prepare("INSERT INTO waitlist (id, created_at, email, service, source_path, ip_hash, email_notify) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, created, email, service, source, ipHash, "pending").run();
+  let status = "skipped";
+  if (env.RESEND_API_KEY) {
+    const cfg = siteConfig(env);
+    const subject = service === "itin" ? "ITIN waitlist" : "2027 tax checklist request";
+    const mail = await sendMail(env, cfg, cfg.notify, `${subject}: ${email}`, `Id: ${id}\nEmail: ${email}\nService: ${service}\nPage: ${source}\n`);
+    status = mail.ok ? "sent" : "failed";
+    if (service === "checklist-2027") {
+      await sendMail(env, cfg, email, "Your 2027 tax document checklist — Solving Life LLC", [
+        "Here is the checklist from Solving Life LLC.",
+        "",
+        "Everyone: photo ID, Social Security cards or ITIN letters, dates of birth, last year's return, bank details entered only in the secure upload, IRS IP PIN and letters.",
+        "W-2 and families: W-2s, 1099-G, 1099-INT, children's information, child-care amounts, Form 1098.",
+        "Self-employed: 1099-NEC, 1099-K, income and expenses, mileage, home office, estimated payments.",
+        "",
+        "The full lists are on https://www.solvinglifellc.com/what-to-bring",
+        "This is general information, not tax or legal advice.",
+        "We answer 7 days a week, 5 AM to 11 PM Mountain."
+      ].join("\n"));
+    }
+  }
+  await env.DB.prepare("UPDATE waitlist SET email_notify = ? WHERE id = ?").bind(status, id).run();
+  if (service === "itin") {
+    return html("You're on the list", "<p>Thanks. We'll email you when ITIN service opens. Please don't send a passport or a Social Security number.</p>", 200);
+  }
+  return html("Checklist sent", `<p>Thanks. The 2027 document checklist is on <a href="/what-to-bring">What to bring</a>. If email is turned on, a copy is on its way.</p>`, 200);
+}
+
 async function intake(req, env) {
   if (req.method !== "POST") return html("Start your return", "<p>Send the form from the <a href=\"/get-started\">start page</a>.</p>", 405);
   const len = Number(req.headers.get("content-length") || 0);
@@ -209,7 +282,8 @@ async function intake(req, env) {
     return html("Request received", "<p>Thank you. If we need anything else we will reply by text or email.</p>", 200);
   }
 
-  const kind = form.get("kind") === "contact" ? "contact" : "intake";
+  const kindRaw = String(form.get("kind") || "");
+  const kind = kindRaw === "contact" ? "contact" : kindRaw === "inquiry" ? "inquiry" : "intake";
   const name = clean(form.get("name"), 120);
   const email = String(form.get("email") || "").trim().toLowerCase().slice(0, 190);
   const mobile = clean(form.get("mobile"), 40);
@@ -227,6 +301,10 @@ async function intake(req, env) {
     if (!STATES.includes(state)) errors.push("Choose a state.");
     if (mobile.replace(/\D/g, "").length < 10) errors.push("Enter a mobile number we can text.");
     if (situation.length < 10) errors.push("Tell us a bit about your situation (at least a sentence).");
+  } else if (kind === "inquiry") {
+    if (!SERVICE_BY_ID[serviceId]) errors.push("Choose a service.");
+    if (situation.length < 5) errors.push("Enter a message.");
+    if (mobile && mobile.replace(/\D/g, "").length < 10) errors.push("Check the phone number.");
   } else if (situation.length < 5) {
     errors.push("Enter a message.");
   }
@@ -323,7 +401,7 @@ function clientBody({ name, kind, service, price, checklist, pref, requestCall, 
   if (kind === "intake") {
     lines.push("Documents to gather (send only what applies to you):", ...checklist.map((item) => `- ${item}`), "");
     lines.push("What happens next:",
-      "1. We reply by text or email, usually within one business day.",
+      "1. We answer 7 days a week, 5 AM to 11 PM Mountain. There is no promised reply time.",
       "2. You get the price in writing before any work starts.",
       cfg.upload ? `3. Upload documents only at this secure page: ${cfg.upload}` : "3. We will send a secure upload link. Do not email or text Social Security numbers, bank details, or tax documents.",
       "4. We prepare the work and go through it with you by text or email.",
@@ -337,7 +415,7 @@ function clientBody({ name, kind, service, price, checklist, pref, requestCall, 
     `${cfg.text} (text)`,
     EMAIL,
     "6350 Quitman Ct, Arvada, CO 80003",
-    "Online only. No in-person visits. Every day, 5:00 AM to 11:00 PM Mountain Time."
+    "We answer 7 days a week, 5 AM to 11 PM Mountain."
   );
   return lines.join("\n");
 }

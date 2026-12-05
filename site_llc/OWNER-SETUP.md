@@ -98,3 +98,7 @@ function doPost(e) {
 ## 9. Prices
 
 Posted prices are on `/pricing` and in `SERVICES` inside `llc/config.js`. The form and the confirmation email read `SERVICES`. If you change a price, change the pricing page and `SERVICES` together, then run `python3 site_llc/build_site.py` so the pages match.
+
+## 10. Client portal and email lists
+
+The live Wix site prints "Client portal" and does not attach a URL. Set `CLIENT_PORTAL_URL` in `llc/config.js` (or `SECURE_UPLOAD_URL`) to the HTTPS address clients already use. `/api/waitlist` stores emails in D1 table `waitlist` with a service of `itin` or `checklist-2027` and notifies info@solvinglifellc.com when Resend is on.
