@@ -17,7 +17,7 @@ function kBsS(){const k=KS();if(!k.bts||typeof k.bts!=="object")k.bts={n:0,w:0,l
   ["n","w","l","t","cur","best","right","asked","perf","fast"].forEach(f=>{if(!(s[f]>=0))s[f]=0});if(!s.modes||typeof s.modes!=="object")s.modes={};["riv","bd","h"].forEach(f=>{if(!Array.isArray(s[f]))s[f]=[]});return s}
 /* called once, when both players have finished an online battle */
 function kBsRecord(){if(!KBT||!KBT.srv||KBT.bsDone)return;const k=KS();if(!k.setup)return;const me=KBT.me===1?KBT.srv.p1:KBT.srv.p2,op=KBT.me===1?KBT.srv.p2:KBT.srv.p1;if(!me||!op)return;KBT.bsDone=1;
-  const s=kBsS(),N=Math.max(1,(KBT.qs||[]).length),r=me.c>op.c?"w":me.c<op.c?"l":me.ms<op.ms?"w":me.ms>op.ms?"l":"t",mode=String((KBT.srv&&KBT.srv.mode)||KBT.mode||"all").slice(0,16),nick=String(op.nick||"Player").slice(0,40);
+  const s=kBsS(),N=Math.max(1,(KBT.qs||[]).length),r=me.c>op.c?"w":me.c<op.c?"l":me.ms<op.ms?"w":me.ms>op.ms?"l":"t",mode=String((KBT.srv&&KBT.srv.mode)||KBT.mode||"all").slice(0,16),nick=String((typeof KON!=="undefined"&&KON.vs&&KON.vs.code===KBT.code&&KON.vs.nick)||op.nick||"Player").slice(0,40);
   s.n++;s[r]++;if(r==="w"){s.cur++;if(s.cur>s.best)s.best=s.cur}else if(r==="l")s.cur=0;s.right+=Math.min(N,me.c||0);s.asked+=N;if((me.c||0)>=N)s.perf++;if(r==="w"&&(me.ms||0)>0&&me.ms/N<4000)s.fast++;
   s.modes[mode]=(s.modes[mode]||0)+1;if(s.riv.indexOf(nick)<0&&s.riv.length<60)s.riv.push(nick);
   s.h.unshift({d:Date.now(),r,m:mode,c:me.c||0,oc:op.c||0,n:N,o:nick,oa:String(op.av||"🧠").slice(0,8)});if(s.h.length>30)s.h.length=30;

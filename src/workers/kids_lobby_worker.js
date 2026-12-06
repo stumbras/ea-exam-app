@@ -8,6 +8,10 @@ const cors = { "access-control-allow-origin": "*", "access-control-allow-methods
 const H = { ...cors, "content-type": "application/json", "cache-control": "no-store" };
 const J = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: H });
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|monitor|curl|wget|python|^$/i;
+// Owner Dec 5 2026: "in online use our real nicknames". The name typed in the app is shown, cleaned here:
+// letters, digits, spaces only, 16 characters, one or two words, rude words refused. Anything else falls back to the hero name.
+const BADW = /(fuck|shit|bitch|cunt|pussy|nigg|nazi|hitler|porn|penis|vagina|whore|slut|rape|bastard|retard|asshole)|^(ass|dick|cock|fag|sex|kill|damn|crap|piss|boob|boobs|tit|tits|butt|poop|poo|pee)$/;
+const cleanName = x => { const t = String(x == null ? "" : x).normalize("NFKC").replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").trim().slice(0, 16).trim(); if (t.length < 2 || /\d{3,}/.test(t) || t.split(" ").length > 2) return ""; if (t.toLowerCase().split(" ").some(w => BADW.test(w)) || BADW.test(t.toLowerCase().replace(/ /g, "")) && /fuck|shit|bitch|cunt|nigg|nazi|porn|whore|slut|rape/.test(t.toLowerCase().replace(/ /g, ""))) return ""; return t; };
 const LIVE = 40000, INV = 90000, MAXP = 500;
 
 export class Lobby {
@@ -26,7 +30,7 @@ export class Lobby {
     let me = this.P.get(id);
     if (op === "hi") {
       if (!me) { if (this.P.size >= MAXP) return J({ ok: 1, on: [], inv: [], n: this.P.size }); me = { k: await this.key(id), ch: 0 }; this.P.set(id, me); }
-      me.nick = LBA[Math.abs(b.a | 0) % LBA.length] + " " + LBB[Math.abs(b.b | 0) % LBB.length];
+      me.nick = cleanName(b.name) || (LBA[Math.abs(b.a | 0) % LBA.length] + " " + LBB[Math.abs(b.b | 0) % LBB.length]);
       me.av = /^[^\x00-\x7F]{1,8}$/.test(String(b.av || "")) ? String(b.av) : "\u{1F9E0}";
       me.busy = b.busy ? 1 : 0; me.t = now;
       const on = []; for (const [pid, p] of this.P) if (pid !== id) on.push({ k: p.k, nick: p.nick, av: p.av, busy: p.busy });
@@ -64,7 +68,7 @@ export default {
     const u = new URL(req.url);
     if (u.pathname !== "/p" || req.method !== "POST") return J({ err: "bad" }, 404);
     if (BOT.test(req.headers.get("user-agent") || "")) return J({ err: "bad" });
-    const len = +(req.headers.get("content-length") || 0); if (len > 600) return J({ err: "big" }, 413);
+    const len = +(req.headers.get("content-length") || 0); if (len > 700) return J({ err: "big" }, 413);
     return env.LOBBY.get(env.LOBBY.idFromName("kids")).fetch(req);
   }
 };

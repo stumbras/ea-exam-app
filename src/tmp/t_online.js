@@ -8,7 +8,7 @@ const wait=async(p,f,ms=20000)=>{const t=Date.now();while(Date.now()-t<ms){if(aw
 await A.evaluate(()=>kOnTick(true));await B.evaluate(()=>kOnTick(true));
 T("A sees someone online",await wait(A,()=>!!document.querySelector(".kbthero .konp button[data-kon^='c:']")));
 T("B sees someone online",await wait(B,()=>KON.on.length>0));
-const nameB=await B.evaluate(()=>KON.me&&KON.me.nick);T("hero names only",/^[A-Z][a-z]+ [A-Z][a-z]+$/.test(nameB||""));
+const nameB=await B.evaluate(()=>KON.me&&KON.me.nick);T("own nickname shown",nameB==="Ben");
 T("no overflow on home",await A.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
 await A.screenshot({path:'tmp/on_home.jpg',type:'jpeg',quality:80});
 // A challenges B (pick B by name in case other real players are online)

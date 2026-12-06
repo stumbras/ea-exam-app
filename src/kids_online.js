@@ -1,7 +1,7 @@
 /* ================= Kids: who is online + challenge to a battle (owner Dec 5 2026) =================
    "in app add ability to see who is online and ability to challenge them for battle".
-   Server: the small kids-lobby Worker (source in workers/kids_lobby_worker.js). It only ever shows the hero nickname
-   (built on the server from two fixed word lists), the avatar emoji and a short key. No free text, no chat, nothing saved:
+   Server: the small kids-lobby Worker (source in workers/kids_lobby_worker.js). It shows the player's own nickname (owner Dec 5: "use our real nicknames"), cleaned on the server
+   (letters and digits only, 16 characters, rude words refused, hero name as the fallback), the avatar emoji and a short key. No chat, nothing saved:
    a player drops off the list about 40 seconds after closing the app. A child or parent can hide with one tap.
    A challenge just makes a normal battle code and hands it to the other player, who can accept or say "Not now". */
 const KON_URL="https://kids-lobby.linaskerbelis.workers.dev/p";
@@ -9,7 +9,7 @@ let KON={on:[],n:0,inv:[],me:null,at:0,busy:0,timer:0,skip:{},sent:null,msg:""};
 function kOnOk(){try{if(window.slBot||/[?&]utm_source=qa/.test(location.search)||!navigator.onLine||document.visibilityState!=="visible")return false;const k=KS();if(!k.setup)return false;return !!(document.querySelector(".kids")||document.getElementById("kbt"))}catch(_){return false}}
 function kOnHidden(){try{return !!KS().onoff}catch(_){return false}}
 function kOnApi(body){const L=kLbK();let av="🧠";try{const i=KS().avatar;av=typeof KAV!=="undefined"&&KAV[i||0]?String(KAV[i||0]):String(i||"🧠")}catch(_){}
-  return fetch(KON_URL,{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify(Object.assign({id:L.id,a:L.a,b:L.b,av},body))}).then(r=>r.json())}
+  return fetch(KON_URL,{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify(Object.assign({id:L.id,a:L.a,b:L.b,av,name:(()=>{try{return String(KS().name||"").slice(0,24)}catch(_){return ""}})()},body))}).then(r=>r.json())}
 function kOnBusy(){try{return KBT&&KBT.st&&KBT.st!=="menu"&&!KBT.final?1:0}catch(_){return 0}}
 function kOnTick(force){if(KON.busy||!kOnOk())return;const now=Date.now(),gap=document.getElementById("kbt")?5000:10000;if(!force&&now-KON.at<gap)return;KON.busy=1;KON.at=now;
   kOnApi({op:"hi",off:kOnHidden()?1:0,busy:kOnBusy()}).then(j=>{KON.busy=0;if(!j||!j.ok)return;const sig=JSON.stringify([KON.on,KON.inv]);KON.on=Array.isArray(j.on)?j.on:[];KON.n=j.n||KON.on.length;KON.me=j.me||null;KON.inv=(Array.isArray(j.inv)?j.inv:[]).filter(x=>!KON.skip[x.k+x.code]);
@@ -33,12 +33,12 @@ function kOnInvPaint(){let el=document.getElementById("koninv");const v=(KON.inv
   const key=v.k+v.code;if(el&&el.dataset.key===key)return;if(!el){el=document.createElement("div");el.id="koninv";el.setAttribute("role","alertdialog");document.body.appendChild(el);el.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-kon]");if(b)kOnClick(b.dataset.kon)})}
   el.dataset.key=key;el.innerHTML=`<div class="konit">${esc(v.av||"🧠")} ${esc(v.nick)} challenges you!</div><div class="konis">⚔️ ${esc(kOnMode(v.mode))} · same questions, fastest brain wins</div><div class="konib"><button class="y" data-kon="yes">⚔️ Accept</button><button class="n" data-kon="no">Not now</button></div>`;try{if(navigator.vibrate)navigator.vibrate(120)}catch(_){}}
 function kOnChallenge(k){const p=(KON.on||[]).find(x=>x.k===k);if(!p)return;if(!document.getElementById("kbt")||!KBT||KBT.st!=="menu")kBtOpen();if(!KBT)return;KBT.where="net";KON.sent={k,nick:p.nick,t:Date.now(),done:0};kBtNew();
-  const iv=setInterval(()=>{const S=KON.sent;if(!S||S.done||!KBT||Date.now()-S.t>20000){clearInterval(iv);return}if(KBT.st==="wait"&&KBT.code){S.done=1;clearInterval(iv);
+  const iv=setInterval(()=>{const S=KON.sent;if(!S||S.done||!KBT||Date.now()-S.t>20000){clearInterval(iv);return}if(KBT.st==="wait"&&KBT.code){S.done=1;clearInterval(iv);KON.vs={code:KBT.code,nick:S.nick};
     kOnApi({op:"ch",to:S.k,code:KBT.code,mode:KBT.mode}).then(j=>{if(!KBT||KBT.st!=="wait")return;KBT.err=j&&j.ok?"Challenge sent to "+S.nick+"! The battle starts when they accept.":j&&j.err==="busy"?S.nick+" is in a battle right now. Try someone else.":j&&j.err==="left"?S.nick+" just left. Try someone else, or share your code.":"Could not send the challenge. Share your code instead.";kBtDraw(true)}).catch(()=>{})}},250)}
 function kOnClick(a){if(a==="hide"||a==="show"){try{KS().onoff=a==="hide"?1:0;persist()}catch(_){}KON.on=[];KON.inv=[];KON.at=0;kOnPaint();return kOnTick(true)}
   if(a==="all")return kBtOpen();if(a.slice(0,2)==="c:")return kOnChallenge(a.slice(2));
   const v=(KON.inv||[])[0];if(!v)return;KON.skip[v.k+v.code]=1;KON.inv=KON.inv.slice(1);const el=document.getElementById("koninv");if(el)el.remove();
-  if(a==="yes"){kOnApi({op:"yes",from:v.k}).catch(()=>{});kBtOpen(v.code)}else{kOnApi({op:"no",from:v.k}).catch(()=>{});kOnInvPaint()}}
+  if(a==="yes"){KON.vs={code:v.code,nick:v.nick};kOnApi({op:"yes",from:v.k}).catch(()=>{});kBtOpen(v.code)}else{kOnApi({op:"no",from:v.k}).catch(()=>{});kOnInvPaint()}}
 (function(){try{
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".konbox [data-kon]");if(b){e.preventDefault();e.stopPropagation();kOnClick(b.dataset.kon)}},true);
   const H=kBtHero;kBtHero=function(){const h=H.apply(this,arguments);try{if(h){setTimeout(()=>{kOnPaint();kOnTick()},0)}}catch(_){}return h};
