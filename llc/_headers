@@ -8,3 +8,8 @@
 
 /media/*
   Access-Control-Allow-Origin: *
+
+# Keep the private preview out of search engines. This rule matches the workers.dev host only,
+# so it stops applying by itself once solvinglifellc.com is attached. Nothing to remove at launch.
+https://solvinglifellc-site.linaskerbelis.workers.dev/*
+  X-Robots-Tag: noindex
