@@ -39,3 +39,10 @@ Use only these checked facts in lessons. Re-check before each release. Never nam
 - Use all the material already in Google Drive (videos, training files, the tax software tutorial and workflow doc in the project). Search Drive first, then create what is missing, as realistic as possible.
 - For real screenshots Linas will let Claude control Chrome while he is signed in to QuickBooks and to the tax software. Ask him for a time; do not sign in for him. Every real screenshot needs his approval before it goes in the course, and no client data may appear in one.
 - The vendor is still not named in the course text ("professional web tax software").
+
+## Drive material found Dec 6 2026 (searched with the connected personal account)
+- Nine training videos, Episode00 to Episode08 (info@ Drive, folders 1u1vkFxuW_4EW7qCFp5PZA3DxyR00SFXe and 1fgYbA8UsYk0pNE386j3LemTe9xhLjYCc), each with a PDF handout: invented client, practice data, steps, an answer key from a real software run for tax year 2025, and "what tripped us up".
+- Handouts read so far: Episode 1 (single, one W-2), 2 (head of household, child, EITC), 6 (Marketplace 1095-A), 8 (map of all other returns). Unit 3 of the course is built from them. Not read yet: Episode 0 (client intake), 3 (married, interest, unemployment), 4 (homeowner, itemized), 5 (gig worker, Schedule C), 7 (remote signature).
+- The videos show and say the software vendor's name. The owner's locked rule (Video handoff, Dec 5 2026): never show or say the vendor; a rebrand of all nine is pending with listed fixes (Ep4 SALT cap, Ep5 mileage rate, Ep8 wording, Ep2 and Ep5 save bugs, Ep0 and Ep7 office-specific steps). So the videos are NOT linked in the course until they are rebranded.
+- The Solving Life Tax Drive folder (1S1F9HEMoQiGDGWvFQSgouzluoSwByIuD: Training Guide, Visual Workflow Guide, Course Build Notes) is not shared with the connected account, so it could not be read.
+- Owner rules from the Tax Systems handoff that apply to the course: no income claims or guarantees; avoid "easy" and "free" unless truly free; brand is "Solving Life Tax"; never mention the vendor.
