@@ -5,9 +5,9 @@
 <style>
 :root{--ink:#10202e;--mut:#5b6b78;--bg:#eef3f6;--card:#fff;--line:#dbe3ea;--brand:#0f766e;--navy:#0b2a4a;--gold:#e9a72b}
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,var(--navy),var(--brand));color:#fff;padding:18px 16px;display:flex;gap:12px;align-items:center}
+header{background:linear-gradient(135deg,var(--navy),var(--brand));color:#fff;padding:18px 16px;padding-top:calc(18px + env(safe-area-inset-top));display:flex;gap:12px;align-items:center}
 header img{width:48px;height:48px;border-radius:12px}header h1{font-size:20px;margin:0}header p{margin:0;opacity:.8;font-size:13px}
-main{max-width:980px;margin:0 auto;padding:14px}
+main{max-width:980px;margin:0 auto;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 h2{font-size:17px;margin:0 0 10px}.mut{color:var(--mut);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
@@ -15,25 +15,43 @@ h2{font-size:17px;margin:0 0 10px}.mut{color:var(--mut);font-size:14px}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .links a{display:block;padding:12px;border-radius:12px;background:#f6fafb;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
 .links a small{display:block;font-weight:400;color:var(--mut)}
-.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;background:var(--brand);color:#fff;cursor:pointer}.ghost{background:#e3ebf0;color:var(--ink)}
-input{font:inherit;padding:11px;border:1px solid #bbb;border-radius:12px;width:100%}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;background:var(--brand);color:#fff;cursor:pointer;min-height:44px;touch-action:manipulation}.ghost{background:#e3ebf0;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;padding:11px;border:1px solid #bbb;border-radius:12px;width:100%;background:#fff;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 .ok{color:#0f766e;font-weight:700}.bad{color:#a33;font-weight:700}
 iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;background:#fff}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}.tabs button.on{background:var(--navy);color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px;touch-action:manipulation}.tabs button.on{background:var(--navy);color:#fff}
 #msg{font-weight:600}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+@media(min-width:720px){.filters{grid-template-columns:repeat(4,1fr)}}
+.flab{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut)}
+.flab select{min-height:44px}
+.ibox{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#f6fafb}
+.ibox h3{font-size:17px;margin:8px 0 4px;overflow-wrap:anywhere}
+.ibox h3 a{color:var(--navy)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:4px 8px;background:#e7eef3;color:var(--ink)}
+.pill.hi{background:#fde8e8;color:#9b1c1c}.pill.md{background:#fff4d6;color:#8a5a00}.pill.lo{background:#e7f6ef;color:#0f766e}
+.pill.new{background:#e7eefc;color:#1e3a8a}.pill.badge{background:var(--gold);color:#10202e}
+.reason{margin:6px 0}.savemsg{min-height:1.2em;font-size:13px;font-weight:700}
+.rowbtns{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+@media(min-width:560px){.rowbtns{flex-direction:row}.rowbtns .btn, .rowbtns a.btn{flex:1}}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.toprow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toprow .btn{flex:1}
 </style></head><body>
-<header><img src="../icon-192.png" alt=""><div><h1>Admin · Solving Life Academy</h1><p>Access, sales, sign-ins, social media and products in one place</p></div></header>
+<header><img src="../icon-192.png" alt=""><div><h1>Admin · Solving Life Academy</h1><p>Access, sales, sign-ins, threads and products in one place</p></div></header>
 <main>
 <div id="login" class="card">
  <h2>Sign in</h2><p class="mut">Only the business Google account (info@solvinglifewith.com) can open this dashboard.</p>
- <div id="gbtn" style="min-height:44px"></div>
+ <div id="gbtn" style="min-height:44px;max-width:100%;overflow:hidden"></div>
  <p class="mut" style="margin:14px 0 6px">Or get a sign-in code by email</p>
  <div id="mailbox"><input id="em" type="email" placeholder="info@solvinglifewith.com" autocomplete="email"><button class="btn" id="send" style="margin-top:8px;width:100%">Email me a code</button></div>
  <p id="msg"></p>
 </div>
 <div id="app" hidden>
- <div class="tabs"><button data-t="over" class="on">Overview</button><button data-t="cust">Customers &amp; email</button><button data-t="free">Free tests</button><button data-t="access">Access control</button><button data-t="social">Social media</button><button data-t="sales">Products &amp; sales</button><button data-t="tools">All tools</button><button id="out" style="margin-left:auto">Sign out</button></div>
+ <div class="tabs"><button data-t="over" class="on">Overview</button><button data-t="cust">Customers &amp; email</button><button data-t="free">Free tests</button><button data-t="access">Access control</button><button data-t="social">Social media</button><button data-t="threads">Threads</button><button data-t="mentions">Mentions</button><button data-t="sales">Products &amp; sales</button><button data-t="tools">All tools</button><button id="out" style="margin-left:auto">Sign out</button></div>
  <section data-p="over">
   <div class="card"><h2>Today at a glance</h2><div class="grid" id="stats"></div><p class="mut" id="who"></p></div>
   <div class="card"><h2>Systems</h2><div id="sys"></div></div>
@@ -48,12 +66,15 @@ iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;ba
  <section data-p="free" hidden><div class="card"><h2>Free tests</h2><p class="mut" id="finfo"></p><div class="links" id="fr"></div></div><div class="card"><h2>Promo videos</h2><div class="links" id="vid"></div></div></section>
  <section data-p="access" hidden><div class="card"><h2>Access control</h2><p class="mut">Give or remove full access, set the free preview, extra minutes, promo codes, Wix and email settings.</p><iframe id="hub" title="Access control"></iframe></div></section>
  <section data-p="social" hidden><div class="card"><h2>Social media</h2><div class="links" id="soc"></div></div></section>
+ <section data-p="threads" hidden><div class="card inbox-host" id="threads-host"></div></section>
+ <section data-p="mentions" hidden><div class="card inbox-host" id="mentions-host"></div></section>
  <section data-p="sales" hidden><div class="card"><h2>Products &amp; sales</h2><div class="links" id="sal"></div></div></section>
  <section data-p="tools" hidden><div class="card"><h2>All tools</h2><div class="links" id="tl"></div></div></section>
 </div>
 </main>
 <script>
 const API="https://sync.solvinglifewith.com",CID="184315933690-kq6qmc1qjsi177ht716s3ignsn0osd4u.apps.googleusercontent.com",K="slAdmin",WIX="8124ca47-5a9e-4015-ad89-7bb92faaf4bf";
+const SHEET="16sfxWo_ySlIMdf-Zl9HcRYGiyLd9vOLco9CT11G2rpw",SHEET_SCOPE="https://www.googleapis.com/auth/spreadsheets";
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 let tok=null;try{tok=localStorage.getItem(K)}catch(_){}
 const msg=t=>{$("#msg").textContent=t||""};
@@ -85,12 +106,13 @@ async function load(){if(!tok){$("#login").hidden=false;$("#app").hidden=true;re
   $("#fr").innerHTML=L(SW+"citizenship-test","U.S. citizenship test","All 128 official questions")+L(SW+"drivers-license-practice-test","Driver's license practice test","All states, 51 state pages")+L(SW+"motorcycle-permit-practice-test","Motorcycle permit test","30 questions")+L(SW+"free-practice-questions","License exam practice questions","EA, Series 65, SIE, Customs, EDPNA")+L(SW+"colorado-permit-practice-test","Colorado permit test","Example state page")+L("https://search.google.com/u/1/search-console","Google Search Console","See how many people find the free tests");
   $("#vid").innerHTML=["america-entry-exam","adulting-in-america","moving-to-usa-free-prep","driving-game-show","citizenship-game-show","citizenship-quiz","driving-quiz","waiting-for-k1","study-apps","tax-services"].map(v=>L(SW+"ads/"+v+".mp4",v.replace(/-/g," "),"Open, then save or share")).join("");
   $("#hub").src=j.hub;
-  $("#soc").innerHTML=(j.social?L(j.social,"Auto-posting control","Connect accounts, queues, posting status"):'<a href="#" onclick="document.querySelector(\'[data-t=access]\').click();return false">Auto-posting control<small>Paste your social setup link once in Access control → Social media control link</small></a>')
-   +(j.social?L(j.social.replace(/\/?$/,"/")+"reddit","Reddit helper","Ready-to-post drafts"):"")
+  $("#soc").innerHTML='<a href="#threads" data-go="threads">Threads inbox<small>Read threads, set a status, keep private notes. Nothing is posted from here.</small></a>'
+   +'<a href="#mentions" data-go="mentions">Mentions<small>Places the name came up. Nothing is posted from here.</small></a>'
+   +(j.social?L(j.social,"Auto-posting control","Connect accounts, queues, posting status"):'<a href="#" onclick="document.querySelector(\'[data-t=access]\').click();return false">Auto-posting control<small>Paste your social setup link once in Access control → Social media control link</small></a>')
    +(j.social?L(j.social.replace(/\/?$/,"/")+"tiktok","TikTok captions","Copy the caption for each daily TikTok draft"):"")
    +L("https://studio.youtube.com","YouTube Studio","Videos, Shorts, analytics")+L("https://business.facebook.com","Meta Business Suite","Facebook and Instagram posts, inbox")
    +L("https://www.tiktok.com/tiktokstudio","TikTok Studio","Drafts to post")+L("https://x.com/solvinglifellc","X @solvinglifellc","Weekly tax quiz posts")
-   +L("https://www.reddit.com/user/SolvingLifeLLC","Reddit u/SolvingLifeLLC","Profile and Reddit Pro")+L("https://business.google.com","Google Business Profile","Reviews, posts, info");
+   +L("https://www.reddit.com/user/SolvingLifeLLC","Reddit u/SolvingLifeLLC","Profile")+L("https://business.google.com","Google Business Profile","Reviews, posts, info");
   const W="https://manage.wix.com/dashboard/"+WIX+"/";
   $("#sal").innerHTML=L(W+"ecom-platform/orders-list","Wix orders","Every sale")+L(W+"wix-stores/products/product/3dcbe428-b0f3-4b32-ae59-70a38b0f2279","$49 bundle product","Price, description, photos")
    +L(W+"wix-stores/products","All Wix products","Catalog")+L(W+"wix-cashier/payments","Payments and payouts","Wix Payments, bank, PayPal")
@@ -98,8 +120,237 @@ async function load(){if(!tok){$("#login").hidden=false;$("#app").hidden=true;re
    +L("https://solvinglifewith.com/apps","Apps page","solvinglifewith.com/apps")+L("https://study.solvinglifewith.com/","Open the study app","Solving Life Academy")+L("https://study.solvinglifewith.com/kids/","Open the Kids app","Becoming Genius");
   $("#tl").innerHTML=L(W+"home","Wix dashboard","solvinglifellc.com")+L("https://dash.cloudflare.com","Cloudflare","Hosting, DNS, servers")+L("https://resend.com/emails","Resend","Sign-in code emails")
    +L("https://github.com/stumbras/ea-exam-app","GitHub","App code")+L("https://console.x.com","X developer console","API credits")+L("https://console.cloud.google.com/apis/credentials","Google Cloud","Google sign-in setup")
-   +L("https://mail.google.com","Gmail","info@ mailbox")+L("https://business.apple.com","Apple Business Connect","Maps listing")}
-document.querySelectorAll(".tabs [data-t]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs [data-t]").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("[data-p]").forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)});
-$("#out").onclick=()=>{tok=null;try{localStorage.removeItem(K)}catch(_){}$("#hub").src="about:blank";load()};
+   +L("https://mail.google.com","Gmail","info@ mailbox")+L("https://business.apple.com","Apple Business Connect","Maps listing");
+  if(!inboxBooted){inboxBooted=true;const h=location.hash.replace("#","");if(h==="threads"||h==="mentions"){const b=document.querySelector('.tabs [data-t="'+h+'"]');if(b)b.click()}}}
+document.querySelectorAll(".tabs [data-t]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs [data-t]").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("[data-p]").forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);if(b.dataset.t==="threads"||b.dataset.t==="mentions")inboxOpen(b.dataset.t)});
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-go]");if(!a)return;e.preventDefault();const b=document.querySelector('.tabs [data-t="'+a.dataset.go+'"]');if(b)b.click()});
+$("#out").onclick=()=>{tok=null;gtok=null;gtokExp=0;inboxRows=[];try{localStorage.removeItem(K)}catch(_){}$("#hub").src="about:blank";$("#threads-host").innerHTML="";$("#mentions-host").innerHTML="";load()};
+
+/* Threads inbox + Mentions. Reads and writes one Google Sheet in the browser.
+   The only writes are status, status_at and notes on that sheet. */
+const STATUSES=["New","Replied","Skipped","Follow up"];
+const TAGS=["Moving","Taxes","Gambling"];
+const PRIOS=["High","Medium","Low"];
+const SOURCES=["Reddit","Two Plus Two","Quora","X","Craigslist","Other"];
+const NEED=["id","kind","found_at","source","board","title","url","tag","priority","reason","status","status_at","notes","last_reply_at"];
+let gtok=null,gtokExp=0,tokenClient=null,sheetWait=null,inboxRows=[],sheetCols=null,inboxErr="",inboxLoading=false,inboxTab="",inboxBooted=false,inboxLoaded=false,inboxSilent=false,silentPromise=null;
+const filters={threads:{status:"",tag:"",priority:"",source:""},mentions:{status:"",tag:"",priority:"",source:""}};
+const noteTimers=new Map(),saveChain=new Map();
+function timeMs(v){
+  if(v==null||v==="")return NaN;
+  if(typeof v==="number"&&isFinite(v)){if(v>20000&&v<100000)return Math.round((v-25569)*86400000);return NaN}
+  const s=String(v).trim();
+  if(/^-?\d+(\.\d+)?$/.test(s)){const n=Number(s);if(n>20000&&n<100000)return Math.round((n-25569)*86400000)}
+  const t=Date.parse(s);return t;
+}
+function fmtTime(v){const t=timeMs(v);if(!Number.isFinite(t))return v==null||v===""?"":String(v);return new Date(t).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
+function isoTime(v){const t=timeMs(v);return Number.isFinite(t)?new Date(t).toISOString():String(v||"")}
+function newReplies(row){if(String(row.status).trim().toLowerCase()!=="follow up")return false;const a=timeMs(row.last_reply_at),b=timeMs(row.status_at);if(!Number.isFinite(a))return false;if(!Number.isFinite(b))return true;return a>b}
+function colLetter(i){let n=i+1,s="";while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+function canon(list,s){const hit=list.find(x=>x.toLowerCase()===String(s||"").trim().toLowerCase());return hit||String(s||"").trim()}
+function same(a,b){return String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase()}
+function safeUrl(u){const s=String(u||"").trim();if(!s)return "";try{const x=new URL(s);if(x.protocol==="https:"||x.protocol==="http:")return x.href}catch(e){}return ""}
+function sortRows(list){
+  const rank=p=>{const i=["high","medium","low"].indexOf(String(p||"").trim().toLowerCase());return i<0?9:i};
+  return list.slice().sort((a,b)=>{
+    const an=same(a.status,"New")?0:1,bn=same(b.status,"New")?0:1;if(an!==bn)return an-bn;
+    const ar=rank(a.priority),br=rank(b.priority);if(ar!==br)return ar-br;
+    const at=timeMs(a.found_at),bt=timeMs(b.found_at);const af=Number.isFinite(at)?at:0,bf=Number.isFinite(bt)?bt:0;
+    if(bf!==af)return bf-af;return (a._row||0)-(b._row||0);
+  });
+}
+function parseSheet(values){
+  const rowsIn=values||[],header=(rowsIn[0]||[]).map(h=>String(h==null?"":h).replace(/^\uFEFF/,"").trim().toLowerCase()),col={};
+  header.forEach((h,i)=>{if(h&&col[h]==null)col[h]=i});
+  const missing=NEED.filter(h=>col[h]==null);
+  if(!rowsIn.length||!header.some(Boolean))return{error:"The sheet is empty. Row 1 must be the header: "+NEED.join(", ")+".",rows:[],col:null};
+  if(missing.length)return{error:"The sheet header is missing: "+missing.join(", ")+".",rows:[],col:null};
+  const rows=[];
+  for(let i=1;i<rowsIn.length;i++){
+    const cells=rowsIn[i]||[],get=k=>{const v=cells[col[k]];return v==null?"":v};
+    const id=String(get("id")).trim();if(!id)continue;
+    const status=canon(STATUSES,get("status"))||"New";
+    const row={_row:i+1,id,kind:String(get("kind")).trim().toLowerCase(),found_at:get("found_at"),source:String(get("source")).trim(),board:String(get("board")).trim(),title:String(get("title")).trim(),url:String(get("url")).trim(),tag:String(get("tag")).trim(),priority:String(get("priority")).trim(),reason:String(get("reason")).trim(),status,status_at:get("status_at"),notes:get("notes")==null?"":String(get("notes")),last_reply_at:get("last_reply_at")};
+    row._savedStatus=status;row._savedStatusAt=row.status_at;row._savedNotes=row.notes;row._msg="";
+    rows.push(row);
+  }
+  return{rows,col,error:""};
+}
+function filterRows(list,kind,f){
+  return list.filter(r=>same(r.kind,kind)&&( !f.status||same(r.status,f.status))&&(!f.tag||same(r.tag,f.tag))&&(!f.priority||same(r.priority,f.priority))&&(!f.source||same(r.source,f.source)));
+}
+function explainSheet(e){
+  const m=String(e&&e.message||e||"");
+  if(/has not been used|it is disabled|accessNotConfigured|SERVICE_DISABLED|sheets.googleapis.com/i.test(m))return "Turn on the Google Sheets API for this Google Cloud project, then connect again.";
+  if(/insufficient|permission|forbidden|403/i.test(m))return "This Google account cannot edit the sheet. Share the sheet with that account as an Editor, then connect again.";
+  if(/401|invalid authentication|unauthenticated|expired/i.test(m))return "Google Sheets access expired. Connect again.";
+  if(/popup_closed|access_denied|interaction_required|popup_failed/i.test(m))return "Google Sheets was not connected. Tap Connect Google Sheets and allow access.";
+  return m||"Could not reach Google Sheets.";
+}
+function sheetFetch(path,opt){
+  return fetch("https://sheets.googleapis.com/v4/spreadsheets/"+SHEET+path,{method:(opt&&opt.method)||"GET",headers:{Authorization:"Bearer "+gtok,"Content-Type":"application/json"},body:opt&&opt.body}).then(async r=>{
+    const text=await r.text();let j={};try{j=text?JSON.parse(text):{}}catch(_){}
+    if(r.status===401){gtok=null;gtokExp=0}
+    if(!r.ok){const err=new Error((j.error&&(j.error.message||j.error.status))||text.slice(0,180)||("HTTP "+r.status));err.status=r.status;throw err}
+    return j;
+  });
+}
+function requestToken(prompt){
+  return new Promise((resolve,reject)=>{
+    const fail=e=>reject(e instanceof Error?e:new Error(String(e&&(e.message||e.type)||e||"Google did not connect")));
+    const arm=()=>{
+      if(!window.google||!google.accounts||!google.accounts.oauth2)return fail(new Error("Google sign-in library did not load. Open this page in Safari and try again."));
+      if(!tokenClient){
+        tokenClient=google.accounts.oauth2.initTokenClient({
+          client_id:CID,
+          scope:SHEET_SCOPE,
+          callback:resp=>{
+            const w=sheetWait;sheetWait=null;
+            if(!w)return;
+            if(!resp||resp.error)return w.reject(new Error(resp&&resp.error||"access_denied"));
+            gtok=resp.access_token;gtokExp=Date.now()+((+resp.expires_in||3600)-90)*1000;
+            w.resolve(gtok);
+          },
+          error_callback:err=>{const w=sheetWait;sheetWait=null;if(w)w.reject(new Error(err&&(err.type||err.message)||"popup_failed"))}
+        });
+      }
+      sheetWait={resolve,reject:fail};
+      try{tokenClient.requestAccessToken({prompt:prompt||""})}catch(e){sheetWait=null;fail(e)}
+    };
+    if(window.google&&google.accounts&&google.accounts.oauth2)arm();
+    else{let n=0;const t=setInterval(()=>{n++;if(window.google&&google.accounts&&google.accounts.oauth2){clearInterval(t);arm()}else if(n>80){clearInterval(t);fail(new Error("Google sign-in library did not load. Open this page in Safari and try again."))}},50)}
+  });
+}
+async function ensureSheet(interactive){
+  if(gtok&&Date.now()<gtokExp)return gtok;
+  if(!interactive){try{return await requestToken("")}catch(e){return null}}
+  return requestToken("consent");
+}
+async function loadSheet(){
+  inboxLoading=true;inboxErr="";renderInbox();
+  try{
+    const j=await sheetFetch("/values/"+encodeURIComponent("A:ZZ")+"?valueRenderOption=UNFORMATTED_VALUE");
+    const parsed=parseSheet(j.values||[]);
+    if(parsed.error){inboxErr=parsed.error;inboxRows=[];sheetCols=null}
+    else{inboxRows=parsed.rows;sheetCols=parsed.col;inboxLoaded=true}
+  }catch(e){inboxErr=explainSheet(e);if(e.status===401)inboxLoaded=false}
+  inboxLoading=false;renderInbox();
+}
+function enqueueSave(row){
+  const prev=saveChain.get(row._row)||Promise.resolve();
+  const next=prev.then(()=>writeLatest(row),()=>writeLatest(row));
+  saveChain.set(row._row,next);return next;
+}
+async function writeLatest(row){
+  if(!sheetCols)throw new Error("The sheet is not loaded.");
+  const changed=!same(row.status,row._savedStatus);
+  const payload={status:row.status||"New",status_at:changed?new Date().toISOString():(row._savedStatusAt==null?"":row._savedStatusAt),notes:row.notes==null?"":String(row.notes)};
+  row.status_at=payload.status_at;
+  const data=["status","status_at","notes"].map(k=>({range:colLetter(sheetCols[k])+row._row,values:[[payload[k]]]}));
+  row._msg="Saving…";setMsg(row._row,"Saving…");
+  await sheetFetch("/values:batchUpdate",{method:"POST",body:JSON.stringify({valueInputOption:"RAW",data})});
+  row._savedStatus=payload.status;row._savedStatusAt=payload.status_at;row._savedNotes=payload.notes;row._msg="Saved";
+  if(changed)renderInbox();else setMsg(row._row,"Saved");
+}
+function setMsg(rowNum,text){const el=document.querySelector('[data-inbox-card="'+rowNum+'"] .savemsg');if(el)el.textContent=text||""}
+function host(){return inboxTab==="mentions"?$("#mentions-host"):$("#threads-host")}
+function uniq(list,key,canonList){
+  const seen=[],add=v=>{const s=String(v||"").trim();if(!s)return;if(seen.some(x=>same(x,s)))return;seen.push(canon(canonList,s)||s)};
+  canonList.forEach(add);list.forEach(r=>add(r[key]));return seen;
+}
+function opt(val,label,sel){return `<option value="${esc(val)}"${same(val,sel)?" selected":""}>${esc(label)}</option>`}
+function renderInbox(){
+  const el=host();if(!el)return;
+  const kind=inboxTab==="mentions"?"mention":"thread";
+  const title=kind==="mention"?"Mentions":"Threads";
+  const noun=kind==="mention"?"mentions":"threads";
+  if(inboxSilent){el.innerHTML=`<h2>${title}</h2><p class="mut">Checking Google Sheets access…</p>`;return}
+  if(!gtok||Date.now()>=gtokExp){
+    el.innerHTML=`<h2>${title}</h2><p class="mut">Connect the business Google account that can edit the sheet. Status and private notes save back to that sheet. This page never posts, comments, votes, or sends a message.</p><button type="button" class="btn" data-act="connect">Connect Google Sheets</button><p class="savemsg">${esc(inboxErr)}</p>`;
+    return;
+  }
+  if(inboxLoading&&!inboxLoaded){el.innerHTML=`<h2>${title}</h2><p class="mut">Loading the sheet…</p>`;return}
+  if(inboxErr&&!inboxLoaded){el.innerHTML=`<h2>${title}</h2><p class="bad">${esc(inboxErr)}</p><div class="toprow"><button type="button" class="btn" data-act="connect">Connect Google Sheets</button><button type="button" class="btn ghost" data-act="refresh">Refresh</button></div>`;return}
+  const f=filters[inboxTab]||filters.threads;
+  const mine=inboxRows.filter(r=>same(r.kind,kind));
+  const shown=sortRows(filterRows(inboxRows,kind,f));
+  const sel=(name,list,cur)=>`<label class="flab">${esc(name)}<select data-filter="${esc(name.toLowerCase())}">${opt("","All",cur)}${list.map(v=>opt(v,v,cur)).join("")}</select></label>`;
+  const cards=shown.map(r=>{
+    const href=safeUrl(r.url),p=String(r.priority||"").toLowerCase(),pc=p==="high"?"hi":p==="medium"?"md":p==="low"?"lo":"";
+    const pills=`<span class="pill">${esc(r.source||"Source")}</span>${r.board?`<span class="pill">${esc(r.board)}</span>`:""}${r.tag?`<span class="pill">${esc(r.tag)}</span>`:""}${r.priority?`<span class="pill ${pc}">${esc(r.priority)}</span>`:""}${same(r.status,"New")?`<span class="pill new">New</span>`:""}${newReplies(r)?`<span class="pill badge">new replies</span>`:""}`;
+    const titleHtml=href?`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(r.title||href)}</a>`:`${esc(r.title||"(no title)")}`;
+    const open=href?`<a class="btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Open thread</a>`:`<button type="button" class="btn" disabled>Open thread</button>`;
+    const statuses=uniq([r], "status", STATUSES);
+    return `<article class="ibox" data-inbox-card="${r._row}"><div class="pills">${pills}</div><h3>${titleHtml}</h3><p class="reason">${esc(r.reason||"")}</p><p class="mut">Found ${esc(fmtTime(r.found_at)||"—")}</p><label class="flab">Status<select data-status="${r._row}">${statuses.map(s=>opt(s,s,r.status)).join("")}</select></label><label class="flab" style="margin-top:8px">Private notes<textarea class="inotes" data-notes="${r._row}" rows="3" autocomplete="off" spellcheck="true">${esc(r.notes||"")}</textarea></label><p class="savemsg" aria-live="polite">${esc(r._msg||"")}</p><div class="rowbtns">${open}<button type="button" class="btn ghost" data-copy="${r._row}">Copy my notes</button></div></article>`;
+  }).join("");
+  el.innerHTML=`<h2>${title}</h2><p class="mut">Private notes and status save to the sheet. This page never posts, comments, votes, or sends a message.</p><div class="toprow"><button type="button" class="btn ghost" data-act="refresh">Refresh</button><button type="button" class="btn ghost" data-act="switch">Switch Google account</button></div><p class="mut">${shown.length} of ${mine.length} ${noun}. New first, then priority, then newest.</p>${inboxErr?`<p class="bad">${esc(inboxErr)}</p>`:""}<div class="filters">${sel("Status",uniq(mine,"status",STATUSES),f.status)}${sel("Tag",uniq(mine,"tag",TAGS),f.tag)}${sel("Priority",uniq(mine,"priority",PRIOS),f.priority)}${sel("Source",uniq(mine,"source",SOURCES),f.source)}</div>${cards||`<p class="mut">No ${noun} match.</p>`}`;
+}
+function silentOnce(){
+  if(gtok&&Date.now()<gtokExp)return Promise.resolve(gtok);
+  if(!silentPromise)silentPromise=ensureSheet(false).then(t=>t||null).catch(()=>null);
+  return silentPromise;
+}
+async function inboxOpen(tab){
+  inboxTab=tab;
+  if(!(gtok&&Date.now()<gtokExp)){
+    inboxSilent=true;renderInbox();
+    await silentOnce();
+    inboxSilent=false;
+    if(inboxTab!==tab)return;
+  }
+  renderInbox();
+  if(gtok&&Date.now()<gtokExp&&!inboxLoaded&&!inboxLoading)loadSheet();
+}
+function rowBy(n){return inboxRows.find(r=>r._row===n)}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true}catch(e){}
+  const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.left="-9999px";document.body.appendChild(ta);ta.focus();ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok;
+}
+$("#app").addEventListener("click",async e=>{
+  const act=e.target.closest&&e.target.closest("[data-act]");
+  if(act){
+    const name=act.dataset.act;
+    if(name==="connect"||name==="switch"){
+      inboxErr="";if(name==="switch"){gtok=null;gtokExp=0;silentPromise=null}
+      try{await requestToken(name==="switch"?"select_account":"consent");inboxErr="";inboxLoaded=false;await loadSheet()}catch(err){inboxErr=explainSheet(err);renderInbox()}
+      return;
+    }
+    if(name==="refresh"){inboxErr="";try{await loadSheet()}catch(err){inboxErr=explainSheet(err);renderInbox()}return}
+  }
+  const copy=e.target.closest&&e.target.closest("[data-copy]");
+  if(!copy)return;
+  const row=rowBy(+copy.dataset.copy);if(!row)return;
+  const card=copy.closest("[data-inbox-card]");const ta=card&&card.querySelector("textarea");
+  if(ta)row.notes=ta.value;
+  clearTimeout(noteTimers.get(row._row));noteTimers.delete(row._row);
+  enqueueSave(row).catch(err=>{row._msg=explainSheet(err);setMsg(row._row,row._msg)});
+  const text=row.notes||"";
+  const ok=await copyText(text);
+  copy.textContent=ok?(text?"Copied":"Notes are empty"):"Copy failed";
+  setTimeout(()=>{copy.textContent="Copy my notes"},1600);
+});
+$("#app").addEventListener("change",e=>{
+  const f=e.target.closest&&e.target.closest("[data-filter]");
+  if(f){const key=f.dataset.filter;if(filters[inboxTab]&&Object.prototype.hasOwnProperty.call(filters[inboxTab],key)){filters[inboxTab][key]=f.value;renderInbox()}return}
+  const st=e.target.closest&&e.target.closest("[data-status]");
+  if(!st)return;
+  const row=rowBy(+st.dataset.status);if(!row)return;
+  row.status=st.value;row._msg="Saving…";
+  clearTimeout(noteTimers.get(row._row));noteTimers.delete(row._row);
+  enqueueSave(row).catch(err=>{row.status=row._savedStatus;row.status_at=row._savedStatusAt;row._msg=explainSheet(err);renderInbox()});
+});
+$("#app").addEventListener("input",e=>{
+  const ta=e.target.closest&&e.target.closest("[data-notes]");if(!ta)return;
+  const row=rowBy(+ta.dataset.notes);if(!row)return;
+  row.notes=ta.value;row._msg="Saving…";setMsg(row._row,"Saving…");
+  clearTimeout(noteTimers.get(row._row));
+  noteTimers.set(row._row,setTimeout(()=>{enqueueSave(row).catch(err=>{row._msg=explainSheet(err);setMsg(row._row,row._msg)})},600));
+});
+$("#app").addEventListener("focusout",e=>{
+  const ta=e.target.closest&&e.target.closest("[data-notes]");if(!ta)return;
+  const row=rowBy(+ta.dataset.notes);if(!row)return;
+  if(noteTimers.has(row._row)){clearTimeout(noteTimers.get(row._row));noteTimers.delete(row._row);enqueueSave(row).catch(err=>{row._msg=explainSheet(err);setMsg(row._row,row._msg)})}
+});
+window.SLInbox={timeMs,newReplies,colLetter,safeUrl,sortRows,parseSheet,filterRows,canon,same};
 gis();wireMail();load();
 </script></body></html>
