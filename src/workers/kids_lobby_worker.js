@@ -69,6 +69,6 @@ export default {
     if (u.pathname !== "/p" || req.method !== "POST") return J({ err: "bad" }, 404);
     if (BOT.test(req.headers.get("user-agent") || "")) return J({ err: "bad" });
     const len = +(req.headers.get("content-length") || 0); if (len > 700) return J({ err: "big" }, 413);
-    return env.LOBBY.get(env.LOBBY.idFromName("kids")).fetch(req);
+    return env.LOBBY.get(env.LOBBY.idFromName(u.searchParams.get("r") === "qa" ? "qa" : "kids") /* ?r=qa is a separate room for automated tests, so test players never show to real players */).fetch(req);
   }
 };
