@@ -801,7 +801,7 @@ function kHome(v,sec){const k=KS(),ri=kRank(k.xp),cur=KRANKS[ri],next=KRANKS[ri+
   const bads=KBAD.slice().sort((a,c)=>(k.badges[c[0]]?1:0)-(k.badges[a[0]]?1:0)).slice(0,14),nb=KBAD.filter(x=>k.badges[x[0]]).length;
   const HUBT={learn:"🎓 Learning Center",games:"🎮 Game Room",prog:"📈 My Progress",genius:"🧠 Daily Genius"};
   if(sec==="genius"){v.innerHTML=`<div class="kids">${kToastHtml()}${kTop(HUBT.genius,"home")}${kGeniusHtml()}${typeof kGeniusStats==="function"?kGeniusStats():""}</div>`;return}
-  v.innerHTML=`<div class="kids">${kToastHtml()}${sec?kTop(HUBT[sec],"home"):kTop(k.name?`Hi, ${k.name}!`:"Becoming Genius")}${sec?"":kUpdBtn()}
+  v.innerHTML=`<div class="kids">${kToastHtml()}${sec?kTop(HUBT[sec],"home"):kTop(k.name?`Hi, ${k.name}!`:"Becoming Genius")}${sec?"":kUpdBtn()}${!sec&&typeof kBtHero==="function"?kBtHero():""}
   ${!sec?`   ${kIsBday(k)?`<div class="kcard kbday">🎂 <b>Happy Birthday, ${esc(k.name)}!</b>${age!=null?` You're ${age} today!`:""}</div>`:""}${bdayGift?`<button class="kchest" data-k="bday">🎁 Open your birthday present!</button>`:""}
    ${g.ms[100]?`<div class="kcard kwin"><div class="kh">🏆 You finished your prize goal!</div><div>Show a grown-up to get your prize${g.prize?`: <b>${esc(g.prize)}</b>`:""}.</div></div>`:""}
    <button class="kcard kpilot" data-k="profile"><div class="kav">${KAV[k.avatar||0]}</div><div><div class="kname">${esc(k.name)}${age!=null?` <span class="ksmall">· age ${age}</span>`:""}</div><div class="krank">${esc(cur[1])}</div>${kBar(pct)}<div class="ksmall">${k.xp} XP${next?` · ${next[0]-k.xp} XP to ${esc(next[1])}`:" · top rank!"}</div></div></button>
