@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Fail if a user-facing file still names the tax-software vendor.
-# Looks for OLT, OLTPRO, OLT Pro, OLT Pro Web, OnLine Taxes, Online Taxes,
+# Fail if a user-facing file still names the tax-software vendor,
+# or still uses the retired plural product name "Solving Life Taxes".
+# Vendor names: OLT, OLTPRO, OLT Pro, OLT Pro Web, OnLine Taxes, Online Taxes,
 # olt.com, and MyTaxOffice. Word boundaries skip bolt, volt, revolt, and Thunderbolt.
 # The CSS class ".olt" (and class="olt") is an internal identifier and is ignored.
+# "Solving Life Tax" (singular) is the current name and is allowed.
 set -eu
 cd "$(dirname "$0")/.."
 python3 - << 'PY'
@@ -15,7 +17,8 @@ pat = re.compile(
     r"online\s+taxes|"
     r"olt\.com|"
     r"mytaxoffice|"
-    r"olt"
+    r"olt|"
+    r"solving\s+life\s+taxes"
     r")(?![A-Za-z])"
 )
 skip_dirs = {".git", "node_modules", ".wrangler"}
@@ -50,8 +53,8 @@ for dirpath, dirs, files in os.walk(root):
                     continue
                 hits.append(f"{rel}:{i}: {m.group()}")
 if hits:
-    print(f"vendor name found in {len(hits)} place(s):")
+    print(f"vendor name or retired product name found in {len(hits)} place(s):")
     print("\n".join(hits))
     sys.exit(1)
-print("ok: no vendor name in user-facing files")
+print("ok: no vendor name or retired product name in user-facing files")
 PY

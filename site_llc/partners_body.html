@@ -3,6 +3,7 @@
 <div>
 <p class="kicker">Solving Life Tax</p>
 <h1>%%HERO_H1%%</h1>
+<p class="line">Set your own prices and keep your fees. Start with family, friends and coworkers.</p>
 %%HERO_SUB%%
 <a class="btn btn-main" href="#join">Join the founding-partner list</a>
 <p class="note">Sign-up is open now. Service starts when the bureau is activated for the 2027 filing season.</p>
@@ -126,7 +127,9 @@
 <section class="block alt"><div class="wrap">
 <h2>What's included</h2>
 <ul class="list">
-<li>Professional tax software under your office's co-branded login. Individual returns including Schedule C, partnerships, corporations, S corporations, trusts and estates, nonprofits and extensions, in all 50 states and DC. No extra charge per business return.</li>
+<li>Set your own prices and keep your fees</li>
+<li>All return types: individual and business, every state, amended and prior-year.</li>
+<li>Online, in person, or both. Your way.</li>
 <li>Client portal and mobile app with your branding: document upload, messaging and e-signing.</li>
 <li>Printed client copies and invoices.</li>
 <li>Bank-product enrollment help. Optional for your clients, with every fee shown first.</li>
@@ -136,6 +139,11 @@
 <li>Support: message us, or call the software vendor's support line directly.</li>
 <li>A written setup checklist from payment to your first filed return.</li>
 </ul>
+</div></section>
+
+<section class="block" id="your-way"><div class="wrap">
+<h2>Online, in person, or both. Your way.</h2>
+<p>Partners can serve clients online through the branded portal and app, in person, or both. The portal and app show the office name, so clients can upload documents, sign, and start a return from the office link. The office chooses the mix.</p>
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -256,7 +264,7 @@
 </div></section>
 </div>
 <script type="module">
-import { FEE_SCHEDULE_URL, PARTNER_AGREEMENT_URL, TURNSTILE_SITE_KEY } from "/config.js";
+import { FEE_SCHEDULE_URL, PARTNER_AGREEMENT_URL, PARTNER_LOGIN_URL, TURNSTILE_SITE_KEY } from "/config.js";
 function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
 function paintFees() {
   var funded = Math.max(0, Number(document.getElementById("funded").value) || 0);
@@ -275,6 +283,18 @@ if (fundedInput && restrictedInput) {
   fundedInput.addEventListener("input", paintFees);
   restrictedInput.addEventListener("change", paintFees);
   paintFees();
+}
+if (PARTNER_LOGIN_URL && PARTNER_LOGIN_URL.indexOf("https://") === 0) {
+  ["partner-login-head", "partner-login-foot"].forEach(function (id) {
+    var slot = document.getElementById(id);
+    if (!slot) return;
+    var link = document.createElement("a");
+    link.href = PARTNER_LOGIN_URL;
+    link.rel = "nofollow";
+    link.textContent = "Partner login";
+    if (id === "partner-login-head") link.className = "partner-login";
+    slot.appendChild(link);
+  });
 }
 if (PARTNER_AGREEMENT_URL && PARTNER_AGREEMENT_URL.indexOf("https://") === 0) {
   var slot = document.getElementById("partner-agreement");
