@@ -1,6 +1,6 @@
 // Offline support for EA Exam APP: the whole app is cached on first open, then served from the device.
 // When there is a connection, a newer copy is fetched in the background and used on the next open.
-const CACHE="ea-app-v3",FONTS="ea-fonts-v1",AUDIO="ea-audio-v1",FORMS="ea-forms-v1",SHORTS="kids-shorts-v1"; // SHORTS: kids Genius Shorts and Reward reels, saved when watched or by "Save all", kept across updates
+const CACHE="ea-app-v4",FONTS="ea-fonts-v1",AUDIO="ea-audio-v1",FORMS="ea-forms-v1",SHORTS="kids-shorts-v1"; // SHORTS: kids Genius Shorts and Reward reels, saved when watched or by "Save all", kept across updates
  // FORMS: IRS/SSA form pages, saved by the app for offline use, kept across updates // AUDIO is filled and read by the app itself
 const BASE=self.registration.scope,INDEX=BASE; // the folder address, not index.html: Cloudflare redirects /index.html to /, and a saved redirected copy cannot open a page ("This site can't be reached")
 // light single-app pages (/cit-app /drive-app /moto-app /cdl-app): kept under their own address, not as the full app
