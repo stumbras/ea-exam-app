@@ -573,8 +573,11 @@ def build_pages():
 <li><a href="/get-started">Tax preparation</a> for individuals, families, gig workers and small businesses</li>
 <li><a href="/bookkeeping">Bookkeeping</a> and payroll for small businesses</li>
 <li><a href="/courses">Courses and study apps</a>, including Enrolled Agent exam practice</li>
-<li>Moving Systems business software and Local Quotes (coming soon)</li>
+<li>Moving Systems: CRM software for moving companies and other service businesses</li>
+<li>Marketing for service businesses: Google profile setup, local SEO and social media posting</li>
+<li>Local Quotes: homeowner quote requests for local movers, handymen and cleaners</li>
 </ul>
+<p>Our websites: <a href="https://solvinglifellc.com">solvinglifellc.com</a> (taxes, bookkeeping, Solving Life Tax), <a href="https://study.solvinglifewith.com">study.solvinglifewith.com</a> (courses and study apps), <a href="https://solvinglifewith.com/apps">solvinglifewith.com</a> (apps and free practice tests) and <a href="https://localmovequotes.com">localmovequotes.com</a> (moving quotes).</p>
 <p>Follow Cristy on <a href="https://www.tiktok.com/@xty_anne" rel="noopener">TikTok</a> and <a href="https://www.facebook.com/xtyjazz" rel="noopener">Facebook</a>. Follow Solving Life LLC on <a href="https://www.facebook.com/solvinglifellc" rel="noopener">Facebook</a>, <a href="https://www.instagram.com/solvinglifellc/" rel="noopener">Instagram</a>, <a href="https://www.tiktok.com/@solvinglifellc" rel="noopener">TikTok</a>, <a href="https://www.youtube.com/@solvinglifellc" rel="noopener">YouTube</a> and <a href="https://x.com/solvinglifellc" rel="noopener">X</a>.</p>
 </div>
 </div>
