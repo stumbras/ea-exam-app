@@ -1,2 +1,15 @@
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 /media/*
   Access-Control-Allow-Origin: *
+
+# Keep the private preview out of search engines. This rule matches the workers.dev host only,
+# so it stops applying by itself once solvinglifellc.com is attached. Nothing to remove at launch.
+https://solvinglifellc-site.linaskerbelis.workers.dev/*
+  X-Robots-Tag: noindex

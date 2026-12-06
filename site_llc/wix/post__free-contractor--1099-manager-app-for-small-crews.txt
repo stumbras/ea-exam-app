@@ -1,0 +1,90 @@
+PATH /post/free-contractor--1099-manager-app-for-small-crews
+STATUS 200
+FINAL https://www.solvinglifellc.com/post/free-contractor--1099-manager-app-for-small-crews
+TITLE Free Contractor & 1099 Manager App | Solving Life LLC
+DESC Free Solving Life Books app for small crews and freelance teams: jobs and profit, a team calendar, worker pay and 1099s, receipts, and contracts you can sign on a phone.
+CANON https://www.solvinglifellc.com/post/free-contractor--1099-manager-app-for-small-crews
+H1 ['Free Contractor & 1099 Manager App for Small Crews']
+PAY []
+LINKS [{"href": "https://www.facebook.com/profile.php?id=61596582715644", "label": ""}, {"href": "https://www.solvinglifellc.com/bookkeeping", "label": "Bookkeeping"}, {"href": "https://www.solvinglifellc.com/bookkeeping", "label": "Bookkeeping"}, {"href": "https://solvinglifewith.com/bookkeeper/", "label": "Open the app"}, {"href": "https://solvinglifewith.com/bookkeeper/#demo", "label": "Try the demo"}, {"href": "https://solvinglifewith.com/bookkeeper/install/", "label": "solvinglifewith.com/bookkeeper/install"}, {"href": "https://solvinglifewith.com/bookkeeper/install/", "label": "Install the app"}, {"href": "https://solvinglifewith.com/bookkeeper/#demo", "label": "Try the demo"}, {"href": "https://www.solvinglifellc.com/book-online", "label": "Book a time"}, {"href": "https://www.solvinglifellc.com/book-online", "label": "Book a time"}, {"href": "https://www.facebook.com/profile.php?id=61596582715644", "label": ""}]
+
+li: --> Free Contractor & 1099 Manager App | Solving Life LLC top of pageNow booking for the 2027 tax seasonText (720) 432-0981 · info@solvinglifellc.com
+li: Home
+li: ServicesIndividual Tax Returns
+li: Self-Employed & Small Business
+li: ITIN Applications & Renewals
+li: Expat Taxes
+li: Nonresident Returns (1040-NR)
+li: Gambling & Poker Taxes
+li: IRS Letters & Notices
+li: Bookkeeping
+li: Investments & Crypto
+li: IRS Representation
+li: Individual Tax Returns
+li: Self-Employed & Small Business
+li: ITIN Applications & Renewals
+li: Expat Taxes
+li: Nonresident Returns (1040-NR)
+li: Gambling & Poker Taxes
+li: IRS Letters & Notices
+li: Bookkeeping
+li: Investments & Crypto
+li: IRS Representation
+li: Pricing
+li: Free Apps
+li: About
+li: FAQ
+li: Blog
+li: Contact
+li: IRS Representation
+p: Contact UsAll PostsTax TipsFree Contractor & 1099 Manager App for Small CrewsLinas Kerbelis21 hours ago2 min readSolving Life Books is a free Contractor & 1099 Manager for small crews and freelance teams. It keeps jobs and profit, a team calendar, worker pay and 1099 tracking, receipt photos, and customer contracts in one place, on your phone. It works offline and syncs automatically. There is no app store.
+h2: Watch the tutorial
+p: A 4-minute walkthrough of how to install and use the app: Watch on YouTube.
+h2: What it does
+li: Jobs and profit: add a job with the date, time, address and price, assign workers, and see profit after pay and expenses.
+li: Team calendar: list, day, week and month views. Jobs that still need a worker are easy to spot. Workers can add their own jobs to their phone calendar with a private link you can turn off.
+li: Your team, your rules: invite people by Google email. Choose Owner, Manager, Bookkeeper, Scheduler, Staff, Worker/Contractor or Viewer. The server enforces what each role can see. Bigger actions, such as paying workers or exporting, can wait for the owner's one-tap approval.
+li: Worker pay and 1099s: track money in, worker pay, expenses with receipt photos, and owner draws. The app keeps W-9 status, masks tax IDs to the last four digits, and exports a year-end 1099 summary to CSV or Google Sheets.
+li: Contracts and e-signature: turn a job into a contract with the built-in template or your own PDF. Your customer can sign with a finger on your phone, or use an expiring link sent by text or email, with no account needed.
+li: Always in sync: there is no sync button. Changes send right away, your team's updates arrive within about 30 seconds, and anything you do offline sends when you are back online.
+h2: How to install
+p: Start at solvinglifewith.com/bookkeeper/install.
+h3: iPhone or iPad
+li: Open solvinglifewith.com/bookkeeper in Safari (on iOS 16.4 or newer, Chrome works too).
+li: Tap the Share button (square with an arrow up).
+li: Scroll down and tap Add to Home Screen, then Add.
+li: Open SL Books from your Home Screen and tap Sign in with Google.
+h3: Android
+li: Open solvinglifewith.com/bookkeeper in Chrome.
+li: Tap Install when Chrome offers it, or open the menu and choose Install app (or Add to Home screen).
+li: Open SL Books and tap Sign in with Google. If you received an invite, sign in with the same Google account it was sent to.
+h3: Windows, Mac or Chromebook
+li: Open solvinglifewith.com/bookkeeper in Chrome or Edge.
+li: Click the install icon in the address bar, then Install. On a Mac with Safari 17 or newer, use File, then Add to Dock.
+li: Sign in with the same Google account you use on your phone so your entries sync both ways.
+h2: Scan to install
+p: Want to look around first? Try the demo with sample data from a made-up small service business. You can switch roles to see what a manager, bookkeeper, scheduler or worker sees.
+p: Solving Life LLC in Arvada, Colorado, also prepares tax returns and does bookkeeping. We open for the 2027 tax season in February. Book a time.
+p: Solving Life Books is a record-keeping tool. It is not tax or legal advice, and it does not file forms.
+li: Tax Tips
+h2: Recent Posts
+p: Free practice for the 2025 U.S. citizenship civics test: all 128 official questions and answers, audio, and Spanish study help. No sign-in.
+p: © 2026 Solving Life LLC, a Colorado limited liability company · Privacy & Security · Terms · Disclaimer · Accessibility · Not a law firm; not affiliated with the IRS.
+p: Sensitive documents are accepted only through our encrypted client portal. IRS representation services are coming March 2027.
+p: Solving Life LLC is an online, personalized tax practice for individuals, families, and small businesses: tax returns, ITIN, bookkeeping, and IRS help, start to finish by secure upload and email, text or WhatsApp. Video calls are available if you prefer.
+p: QuickBooks ProAdvisor
+p: Individual & family taxesSelf-employed & businessITIN servicesInternational taxesCasino & gambling taxesInvestments & cryptoIRS helpBookkeepingIRS representation (Mar 2027)
+p: How it works
+p: Pricing
+p: What to bring
+p: FAQ
+p: Client portal
+p: Contact Us
+p: Pay an invoice
+p: Contact
+p: Text (720) 432-0981
+p: info@solvinglifellc.com​
+p: Solving Life LLC, 6350 Quitman Ct, Arvada, CO 80003
+p: Online by email, text and WhatsApp, nationwide
+p: Hours (Mountain Time)
+p: Every day: 5:00 AM – 11:00 PM
