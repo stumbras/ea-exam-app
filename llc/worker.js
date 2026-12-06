@@ -27,6 +27,8 @@ export default {
     if (url.pathname === "/api/waitlist") return waitlist(req, env);
     if (url.pathname === "/api/partner") return partnerLead(req, env);
     if (url.pathname === "/api/tp-signup") return tpSignup(req, env);
+    if (url.pathname === "/api/pay/partner") return payPartner(req, env);
+    if (url.pathname === "/api/stripe/webhook") return stripeWebhook(req, env);
     if (url.pathname.startsWith("/media/")) return media(req, env);
     if (url.pathname.startsWith("/product-page/")) return productPage(req, env, url.pathname);
     if (url.pathname.startsWith("/profile/")) return gone();
@@ -247,6 +249,99 @@ async function tpSignup(req, env) {
   }
   await env.DB.prepare("UPDATE tp_leads SET email_notify = ? WHERE id = ?").bind(status, id).run();
   return out({ ok: true }, 200);
+}
+
+// Stripe payments (Dec 6, 2026). Inactive until the owner stores STRIPE_SECRET_KEY and
+// STRIPE_WEBHOOK_SECRET as Worker secrets and sets STRIPE_PRICE_PARTNER / STRIPE_PRICE_PARTNER_FLAT.
+// The card or bank details are entered only on Stripe's own checkout page, never here.
+async function stripeApi(env, path, params) {
+  const body = new URLSearchParams();
+  for (const [k, v] of Object.entries(params || {})) if (v !== undefined && v !== null && v !== "") body.append(k, String(v));
+  const res = await fetch("https://api.stripe.com/v1/" + path, {
+    method: "POST",
+    headers: { authorization: "Bearer " + env.STRIPE_SECRET_KEY, "content-type": "application/x-www-form-urlencoded" },
+    body
+  });
+  const json = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, json };
+}
+async function payPartner(req, env) {
+  const origin = req.headers.get("origin") || "";
+  const allowed = TP_ORIGINS.has(origin) || (origin && (() => { try { return new URL(origin).host === new URL(req.url).host; } catch { return false; } })());
+  const cors = { "access-control-allow-origin": allowed ? origin : "https://study.solvinglifewith.com", "vary": "origin", "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+  const out = (obj, status) => new Response(JSON.stringify(obj), { status, headers: cors });
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors, "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type" } });
+  if (req.method !== "POST") return out({ ok: false, error: "Use the payment button on the site." }, 405);
+  if (origin && !allowed) return out({ ok: false, error: "Open the payment page on our site and try again." }, 403);
+  const priceStd = String(env.STRIPE_PRICE_PARTNER || "").trim();
+  const priceFlat = String(env.STRIPE_PRICE_PARTNER_FLAT || "").trim();
+  if (!env.STRIPE_SECRET_KEY || !priceStd) return out({ ok: false, error: "Online payment is not open yet. Write to info@solvinglifellc.com." }, 503);
+  let d;
+  try { const raw = await req.text(); if (raw.length > 4000) throw 0; d = JSON.parse(raw); } catch { return out({ ok: false, error: "Could not read the form." }, 400); }
+  const email = String((d && d.email) || "").trim().toLowerCase().slice(0, 190);
+  const name = clean(d && d.name, 120);
+  const state = String((d && d.state) || "").trim().toUpperCase().slice(0, 2);
+  if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email)) return out({ ok: false, error: "Enter a valid email address." }, 400);
+  if (!/^[A-Z]{2}$/.test(state)) return out({ ok: false, error: "Choose your state." }, 400);
+  const flat = RESTRICTED_STATES.has(state);
+  if (flat && !priceFlat) return out({ ok: false, error: "For your state we set this up by email. Write to info@solvinglifellc.com." }, 409);
+  const base = new URL(req.url).origin;
+  const r = await stripeApi(env, "checkout/sessions", {
+    mode: "payment",
+    "line_items[0][price]": flat ? priceFlat : priceStd,
+    "line_items[0][quantity]": 1,
+    customer_email: email,
+    success_url: base + "/partners?paid=1",
+    cancel_url: base + "/partners?paid=0",
+    "metadata[kind]": flat ? "partner_fee_flat" : "partner_fee",
+    "metadata[state]": state,
+    "metadata[name]": name,
+    "payment_intent_data[description]": "Solving Life Tax partner program, season fee"
+  });
+  if (!r.ok || !r.json.url) return out({ ok: false, error: "Could not open the payment page. Please try again." }, 502);
+  return out({ ok: true, url: r.json.url }, 200);
+}
+async function stripeSigOk(secret, header, payload, nowMs) {
+  const parts = Object.create(null);
+  for (const kv of String(header || "").split(",")) { const i = kv.indexOf("="); if (i > 0) (parts[kv.slice(0, i).trim()] ||= []).push(kv.slice(i + 1).trim()); }
+  const t = Number((parts.t || [])[0]);
+  if (!t || Math.abs(nowMs / 1000 - t) > 300) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(t + "." + payload)));
+  const hex = [...mac].map((b) => b.toString(16).padStart(2, "0")).join("");
+  let match = false;
+  for (const v of parts.v1 || []) {
+    if (v.length !== hex.length) continue;
+    let diff = 0;
+    for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ v.charCodeAt(i);
+    if (diff === 0) match = true;
+  }
+  return match;
+}
+async function stripeWebhook(req, env) {
+  const plain = (text, status) => new Response(text, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+  if (req.method !== "POST") return plain("POST only", 405);
+  const secret = String(env.STRIPE_WEBHOOK_SECRET || "");
+  if (!secret || !env.DB) return plain("not configured", 503);
+  const payload = await req.text();
+  if (payload.length > 300000) return plain("too large", 413);
+  if (!(await stripeSigOk(secret, req.headers.get("stripe-signature"), payload, Date.now()))) return plain("bad signature", 400);
+  let ev;
+  try { ev = JSON.parse(payload); } catch { return plain("bad json", 400); }
+  const type = String(ev.type || "");
+  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded" || type === "checkout.session.async_payment_failed") {
+    const o = (ev.data && ev.data.object) || {};
+    const md = o.metadata || {};
+    const status = type.endsWith("failed") ? "failed" : o.payment_status === "paid" ? "paid" : "pending";
+    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS payments (session_id TEXT PRIMARY KEY, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, kind TEXT, email TEXT, name TEXT, state TEXT, amount INTEGER, currency TEXT, status TEXT, livemode INTEGER)`).run();
+    const now = new Date().toISOString();
+    await env.DB.prepare(`INSERT INTO payments (session_id, created_at, updated_at, kind, email, name, state, amount, currency, status, livemode) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(session_id) DO UPDATE SET updated_at = excluded.updated_at, status = excluded.status`).bind(
+      String(o.id || "").slice(0, 200), now, now, clean(md.kind, 40), String(o.customer_email || (o.customer_details && o.customer_details.email) || "").toLowerCase().slice(0, 190),
+      clean(md.name, 120), clean(md.state, 2), Number(o.amount_total || 0), String(o.currency || "usd").slice(0, 8), status, ev.livemode ? 1 : 0
+    ).run();
+  }
+  return plain("ok", 200);
 }
 
 async function waitlist(req, env) {
