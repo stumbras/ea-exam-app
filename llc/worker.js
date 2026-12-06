@@ -26,6 +26,7 @@ export default {
     if (url.pathname === "/api/intake") return intake(req, env);
     if (url.pathname === "/api/waitlist") return waitlist(req, env);
     if (url.pathname === "/api/partner") return partnerLead(req, env);
+    if (url.pathname === "/api/tp-signup") return tpSignup(req, env);
     if (url.pathname.startsWith("/media/")) return media(req, env);
     if (url.pathname.startsWith("/product-page/")) return productPage(req, env, url.pathname);
     if (url.pathname.startsWith("/profile/")) return gone();
@@ -190,6 +191,62 @@ async function partnerLead(req, env) {
   }
   await env.DB.prepare("UPDATE partner_leads SET email_notify = ? WHERE id = ?").bind(status, id).run();
   return html("Thanks! We'll email you.", `<p>Thanks! We'll email you.</p><p>Prefer email? <a href="mailto:info@solvinglifewith.com?subject=Founding%20partner">info@solvinglifewith.com</a></p>`, 200);
+}
+
+// Tax Preparer Path sign-up (Dec 6, 2026). The form lives in the study app, so this endpoint
+// answers JSON to a short list of our own origins. Rows go to D1 table tp_leads; an email
+// notice is sent only when RESEND_API_KEY is set.
+const TP_ORIGINS = new Set(["https://study.solvinglifewith.com", "https://solvinglifewith.com", "https://www.solvinglifewith.com", "https://solvinglifellc.com", "https://www.solvinglifellc.com"]);
+const TP_WHO = new Set(["new", "preparer", "office", "other"]);
+async function tpSignup(req, env) {
+  const origin = req.headers.get("origin") || "";
+  const allowed = TP_ORIGINS.has(origin) || (origin && (() => { try { return new URL(origin).host === new URL(req.url).host; } catch { return false; } })());
+  const cors = { "access-control-allow-origin": allowed ? origin : "https://study.solvinglifewith.com", "vary": "origin", "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+  const out = (obj, status) => new Response(JSON.stringify(obj), { status, headers: cors });
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors, "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type" } });
+  if (req.method !== "POST") return out({ ok: false, error: "Use the form in the app." }, 405);
+  if (origin && !allowed) return out({ ok: false, error: "Open the form in the app and try again." }, 403);
+  let d;
+  try { const raw = await req.text(); if (raw.length > 8000) throw 0; d = JSON.parse(raw); } catch { return out({ ok: false, error: "Could not read the form." }, 400); }
+  if (!d || typeof d !== "object") return out({ ok: false, error: "Could not read the form." }, 400);
+  const started = Number(d.started || 0);
+  if (String(d.company_website || "").trim() || (started && Date.now() - started < 1500)) return out({ ok: true }, 200);
+  const name = clean(d.name, 120);
+  const email = String(d.email || "").trim().toLowerCase().slice(0, 190);
+  const phone = clean(d.phone, 40);
+  const state = String(d.state || "").trim().toUpperCase().slice(0, 2);
+  const who = TP_WHO.has(String(d.who)) ? String(d.who) : "other";
+  const ptin = PTIN_OK.has(String(d.ptin)) ? String(d.ptin) : "not_yet";
+  const message = clean(d.message, 1500);
+  const source = clean(d.source, 40);
+  if (name.length < 2) return out({ ok: false, error: "Enter your name." }, 400);
+  if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email)) return out({ ok: false, error: "Enter a valid email address." }, 400);
+  if (!/^[A-Z]{2}$/.test(state)) return out({ ok: false, error: "Choose your state." }, 400);
+  if (phone && phone.replace(/\D/g, "").length < 10) return out({ ok: false, error: "Check the phone number." }, 400);
+  if (!d.agree) return out({ ok: false, error: "Tick the box so we may email you." }, 400);
+  if (/\b\d{3}-?\d{2}-?\d{4}\b/.test(message)) return out({ ok: false, error: "Please remove the Social Security number." }, 400);
+  if (!env.DB) return out({ ok: false, error: "The form is not ready yet. Write to info@solvinglifellc.com." }, 503);
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS tp_leads (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, name TEXT, email TEXT, phone TEXT, state TEXT, who TEXT, ptin TEXT, message TEXT, source TEXT, review_flag INTEGER, ip_hash TEXT, email_notify TEXT)`).run();
+  const ipHash = await hashIp(req.headers.get("cf-connecting-ip") || "unknown", env.RATE_SALT || "solvinglifellc-intake");
+  const now = Date.now();
+  const byEmail = await env.DB.prepare("SELECT COUNT(*) AS n FROM tp_leads WHERE email = ? AND created_at > ?").bind(email, new Date(now - 86400000).toISOString()).first();
+  const byIp = await env.DB.prepare("SELECT COUNT(*) AS n FROM tp_leads WHERE ip_hash = ? AND created_at > ?").bind(ipHash, new Date(now - 3600000).toISOString()).first();
+  if ((byEmail && byEmail.n >= 3) || (byIp && byIp.n >= 8)) return out({ ok: true }, 200);
+  const id = crypto.randomUUID();
+  const created = new Date(now).toISOString();
+  const review = RESTRICTED_STATES.has(state) ? 1 : 0;
+  const row = { id, created_at: created, name, email, phone, state, who, ptin, message, source, review_flag: review };
+  await env.DB.prepare("INSERT INTO tp_leads (id, created_at, name, email, phone, state, who, ptin, message, source, review_flag, ip_hash, email_notify) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(id, created, name, email, phone, state, who, ptin, message, source, review, ipHash, "pending").run();
+  let status = "skipped";
+  if (env.RESEND_API_KEY) {
+    const cfg = siteConfig(env);
+    const text = ["New Tax Preparer Path sign-up.", "", ...Object.entries(row).map(([k, v]) => k + ": " + v)].join("\n");
+    const mail = await sendMail(env, cfg, cfg.notify, (review ? "[Review: restricted state] " : "") + `Tax Preparer Path sign-up: ${name} (${state})`, text).catch(() => ({ ok: false }));
+    status = mail && mail.ok ? "sent" : "failed";
+  }
+  await env.DB.prepare("UPDATE tp_leads SET email_notify = ? WHERE id = ?").bind(status, id).run();
+  return out({ ok: true }, 200);
 }
 
 async function waitlist(req, env) {
