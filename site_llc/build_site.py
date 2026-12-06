@@ -96,7 +96,7 @@ JSONLD = {
     "telephone": "+1-720-432-0981",
     "email": EMAIL,
     "image": SITE + "/media/shorts/money.jpg",
-    "description": "Online tax preparation and bookkeeping for all 50 states, from a family-run practice in Arvada, Colorado.",
+    "description": "Online tax preparation and bookkeeping for all 50 states, from a Filipino-American, family-owned practice in Arvada, Colorado.",
     "priceRange": "$60-$250",
     "address": {"@type": "PostalAddress", "streetAddress": "6350 Quitman Ct", "addressLocality": "Arvada", "addressRegion": "CO", "postalCode": "80003", "addressCountry": "US"},
     "areaServed": {"@type": "Country", "name": "United States"},
@@ -482,7 +482,7 @@ def build_pages():
 <img src="/img/hero-desk-2.webp" width="900" height="1286" alt="A Solving Life LLC bookkeeper at her desk, with charts on the monitor" loading="lazy">
 <div>
 <h2>A person on the other end</h2>
-<p>Solving Life LLC is a family-run business based in Arvada, Colorado. Co-owner Cristy Esplanada leads client service; she holds her own IRS PTIN and is listed in the IRS Directory of Federal Tax Return Preparers (Annual Filing Season Program). We do not represent clients before the IRS.</p>
+<p>Solving Life LLC is a Filipino-American, family-owned business based in Arvada, Colorado. Co-owner Cristy Esplanada leads client service; she holds her own IRS PTIN and is listed in the IRS Directory of Federal Tax Return Preparers (Annual Filing Season Program). We do not represent clients before the IRS.</p>
 <p><a class="btn btn-line" href="/about">About the practice</a></p>
 </div>
 </div>
@@ -557,10 +557,10 @@ def build_pages():
 </div></section>""")
 
     page("/about", "About Solving Life LLC | Arvada Tax Prep & Bookkeeping",
-         "Family-run tax preparation and bookkeeping based in Arvada, Colorado, online for all 50 states. Co-owner Cristy Esplanada leads client service.",
+         "Filipino-American, family-owned tax preparation and bookkeeping based in Arvada, Colorado, online for all 50 states. Co-owner Cristy Esplanada leads client service.",
          f"""<section class="block"><div class="wrap" style="max-width:820px">{h1("About Solving Life LLC")}
 {TRUST}
-<p>Solving Life LLC is a family-run tax preparation and bookkeeping practice based at 6350 Quitman Ct in Arvada, Colorado. No office visits or waiting rooms. Work with the same family-run preparer from your phone or laptop, by text, Messenger or email. A short form, a price in writing, a secure upload, and e-file when the return is ready. We serve people in all 50 states the same way.</p>
+<p>Solving Life LLC is a Filipino-American, family-owned tax preparation and bookkeeping practice based at 6350 Quitman Ct in Arvada, Colorado. No office visits or waiting rooms. Work with the same family-run preparer from your phone or laptop, by text, Messenger or email. A short form, a price in writing, a secure upload, and e-file when the return is ready. We serve people in all 50 states the same way.</p>
 <p>Co-owner Cristy Esplanada leads client service. She holds her own IRS PTIN and is listed in the IRS Directory of Federal Tax Return Preparers as an Annual Filing Season Program participant. Solving Life LLC is not a law firm and does not represent clients before the IRS.</p>
 <p>Follow Cristy on <a href="https://www.tiktok.com/@xty_anne" rel="noopener">TikTok</a> and <a href="https://www.facebook.com/xtyjazz" rel="noopener">Facebook</a>.</p>
 <p>We prepare individual and family returns, from $60 with one state return included; self-employed and gig returns; partnership and S corporation returns; expat returns, including the FBAR when it applies; nonresident Form 1040-NR; gambling winnings, including foreign visitors with Form 1042-S; stocks, funds, and crypto; and monthly QuickBooks Online bookkeeping. ITIN help on Form W-7 is opening soon and is prepared only together with a return. An IRS letter review is $75. We explain the notice and draft a response for you to sign and send.</p>
