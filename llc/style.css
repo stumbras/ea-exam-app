@@ -217,3 +217,69 @@ body.partners .btn-main:hover{background:#0b4fd4}
 }
 
 .post-card img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:12px;background:#e7eef6}
+
+/* ===== Polish pass Dec 7 2026: no white/outline buttons on light, cleaner mobile header ===== */
+:root{--tint:#E3F1EE;--tint-2:#CFE7E2}
+header.top{background:rgba(250,248,244,.95)}
+.icon-btn,.portal,.nav-toggle{background:var(--tint);border:1px solid transparent;color:var(--brand-2)}
+.icon-btn:hover,.portal:hover,.nav-toggle:hover{background:var(--tint-2)}
+.msg-btn{color:#0866D6}
+.btn-line{background:var(--tint);color:var(--brand-2);border:1px solid transparent}
+.btn-line:hover{background:var(--tint-2);border-color:transparent}
+.hero .row a.btn-line,.contact .btn-line,.hero .btn-line{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.hero .row a.btn-line:hover,.contact .btn-line:hover{background:rgba(255,255,255,.2)}
+.btn-main{box-shadow:0 8px 20px rgba(15,118,110,.28);transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+.btn-main:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(15,118,110,.34)}
+.tabs button,.persona-tabs [role=tab]{background:var(--tint);border-color:transparent;color:var(--brand-2)}
+.yt-close{background:var(--tint)}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(215,181,106,.16),transparent 60%),linear-gradient(160deg,#0d1c2e,#173a33)}
+.hero h1{letter-spacing:-.025em}
+.card{border-radius:18px}
+.card.accent{border-top:4px solid var(--brand)}
+.head h2{letter-spacing:-.025em}
+section.alt{background:linear-gradient(180deg,#F4F8F7,#F8FAFC)}
+/* owner band inside the half-width column: stack it so the text has room */
+.split .about-band{grid-template-columns:1fr;gap:18px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.split .about-band img{height:340px;border-radius:16px}
+.split .about-band h2{margin:4px 0 8px;font-size:clamp(24px,3vw,32px)}
+/* contact band: one link per line, readable review link */
+.contact a.big{display:block;margin:2px 0 6px;text-decoration:none}
+.contact a.big:hover{text-decoration:underline}
+.contact p a{color:#9FE3D6}
+.contact h3{color:#d7b56a;font-family:Outfit,sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+footer.bottom a{color:#24414f;text-decoration:none}
+footer.bottom a:hover{color:var(--brand);text-decoration:underline}
+footer.bottom b{color:var(--ink)}
+.socials a{background:var(--tint);border-color:transparent;color:var(--brand-2)}
+.reach-toggle{box-shadow:0 10px 28px rgba(15,23,42,.25)}
+@media(max-width:800px){
+  .bar{font-size:12.5px;padding:6px 10px}
+  header.top .wrap{gap:10px;min-height:0}
+  .brand{font-size:18px}
+  .nav-toggle{margin-left:auto}
+  .head-cta{display:flex;width:100%;gap:8px}
+  .head-cta .portal{display:none}
+  .head-cta .icon-btn{flex:0 0 46px;height:46px}
+  .head-cta .btn{flex:1;min-height:46px}
+  .hero .row{display:grid;grid-template-columns:1fr;gap:8px}
+  .hero .row .btn{width:100%;min-height:46px;white-space:nowrap}
+  .split .about-band img{height:300px}
+}
+#inquiry .wrap{max-width:760px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px 40px;box-shadow:0 18px 44px rgba(15,23,42,.08)}
+#inquiry h2{margin:0;font-size:clamp(28px,4vw,38px)}
+#inquiry form.stack{max-width:none}
+#inquiry{background:linear-gradient(180deg,#fff,#EEF6F4)}
+@media(max-width:800px){#inquiry .wrap{margin:0 14px;padding:24px 20px}}
+/* inner pages: soft branded band at the top, tables and forms as cards */
+main#content > section.block:first-of-type{background:radial-gradient(900px 320px at 90% 0,rgba(215,181,106,.14),transparent 60%),linear-gradient(180deg,#E8F3F0 0,#F6FAF9 300px,#fff 520px)}
+main#content > section.block:first-of-type .head p{color:#36505c}
+.tw{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:6px 14px;margin:10px 0 18px}
+table.prices tr:last-child td{border-bottom:0}
+table.prices tbody tr:hover{background:#F4F9F8}
+table.prices th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+ul.list{padding-left:0;list-style:none;display:grid;gap:8px}
+ul.list li{position:relative;padding-left:30px}
+ul.list li:before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:50%;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F766E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+main#content > section.block form.stack{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 26px;box-shadow:0 14px 36px rgba(15,23,42,.07)}
+#inquiry form.stack{background:none;border:0;padding:0;box-shadow:none}
+@media(max-width:800px){main#content > section.block form.stack{padding:18px 16px}}
