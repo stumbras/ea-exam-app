@@ -450,7 +450,7 @@ def build_pages():
         svc("/tax-preparation", "Individual and family taxes", "W-2 jobs, families, retirees and students. One state return and e-file are included.", "Single $60 · married filing jointly $80 · with children $100", people, True),
         svc("/self-employed", "Self-employed and business", "Gig work: +$60 added to your individual return. A partnership or S corporation is its own return.", "Gig +$60 added · entity $250 on its own", brief, True),
         svc("/bookkeeping", "Bookkeeping", "Monthly books, a payroll add-on and catch-up. This price stands on its own.", "From $150 a month", book, True),
-        svc("/itin-services", "ITIN services", "Form W-7 with a return we prepare. Opening soon. This price stands on its own.", "$150 first · $100 renewal", form),
+        svc("/itin-services", "ITIN services", "Form W-7 with a return we prepare. This price stands on its own.", "$150 first · $100 renewal", form),
         svc("/expat-taxes", "Expat taxes", "U.S. citizens and green-card holders abroad. This price stands on its own. The FBAR is included when it is required.", "From $200", plane),
         svc("/nonresident-tax", "Nonresident returns", "Form 1040-NR for visa holders, students and others who are not U.S. tax residents. This price stands on its own.", "$170", form),
         svc("/gambling-taxes", "Casino and gambling taxes", "W-2G, losses and Form 1042-S. A U.S. return uses the individual price. A foreign visitor's price is confirmed first.", "Ask for a quote", form),
@@ -642,22 +642,34 @@ def build_pages():
 {cta()}</div></section>""")
 
     page("/itin-services", "ITIN Applications and Renewals | Solving Life LLC",
-         "Form W-7 ITIN applications and renewals prepared with your tax return. $150 for the first person and $100 to renew. Opening soon.",
-         f"""<section class="block"><div class="wrap">{h1("ITIN applications and renewals")}<p>Opening soon. $150 for the first person on a return we prepare. A renewal is $100 per person.</p>
+         "Form W-7 ITIN applications and renewals prepared with your tax return. $150 for the first person and $100 to renew.",
+         f"""<section class="block"><div class="wrap">{h1("ITIN applications and renewals")}<p>Open now. $150 for the first person on a return we prepare. A renewal is $100 per person. Married to a U.S. citizen? See <a href="/itin-for-spouse">ITIN for a spouse</a>.</p>
 <h2>What an ITIN is</h2><p>An Individual Taxpayer Identification Number is a tax processing number issued by the IRS for people who need to file a U.S. tax return and cannot get a Social Security number. It is for federal tax only. It does not give permission to work and it does not change immigration status.</p>
 <p>We help with Form W-7 preparation and explain how to submit documents. We do not certify identification documents for the IRS, and we do not review original passports.</p>
 <h2>Document safety</h2><ul class="list"><li>We explain the safest way to submit documents before you send anything.</li><li>We do not collect passports or Social Security numbers on this website.</li><li>The W-7 package is tracked when it is mailed to the IRS.</li></ul>
-<h2>Notify me when ITIN service opens</h2>
+<h2>Ask about your ITIN</h2>
 <form class="stack" action="/api/waitlist" method="post">
 <p class="hp"><label for="company_website_i">Company website</label><input id="company_website_i" name="company_website" tabindex="-1" autocomplete="off"></p>
 <input type="hidden" name="started" value="">
 <input type="hidden" name="service" value="itin">
 <input type="hidden" name="page" value="/itin-services">
 <label for="itin-email">Email</label><input id="itin-email" name="email" type="email" required maxlength="190" autocomplete="email">
-<button class="btn btn-main" type="submit">Notify me when ITIN service opens</button>
+<button class="btn btn-main" type="submit">Email me about my ITIN</button>
 </form>
 <p class="note">Please don't send a Social Security number or a passport.</p>
 {cta()}</div></section>""")
+
+    page("/itin-for-spouse", "ITIN for the Spouse of a U.S. Citizen | Solving Life LLC",
+         "Married to a U.S. citizen and living abroad? We prepare Form W-7 with your joint U.S. tax return. $150 for the first ITIN. Message us to start.",
+         f"""<section class="block"><div class="wrap"><div class="head">{h1("Married to a U.S. citizen? Get your ITIN and file together")}<p>A spouse who cannot get a Social Security number needs an ITIN to file a joint U.S. return or to be listed on one. We prepare Form W-7 and the joint return as one package. $150 for the first ITIN with a return we prepare.</p></div>
+<figure style="margin:0 0 22px"><img src="/img/cristy-at-work.webp" width="900" height="444" alt="Cristy Esplanada, co-owner of Solving Life LLC, at her desk" style="width:100%;max-width:760px;border-radius:20px;box-shadow:0 16px 40px rgba(15,23,42,.14)"><figcaption class="note">Cristy Esplanada, co-owner. Message us and you work with the same family-run team from start to finish.</figcaption></figure>
+<h2>Who this is for</h2><ul class="list"><li>A spouse living in the Philippines or anywhere abroad, married to a U.S. citizen or green-card holder</li><li>Couples waiting on a K-1 or spouse visa who still have a U.S. return to file</li><li>A U.S. citizen abroad who wants to file jointly, or to claim a spouse on the return</li></ul>
+<h2>How it works</h2><ol class="list"><li>Message us. We confirm you qualify and send the price in writing.</li><li>We prepare the joint Form 1040 and Form W-7 (reason: spouse of a U.S. citizen or resident).</li><li>You sign, and the W-7 is mailed with the original return to the IRS ITIN office in Austin, Texas.</li><li>The IRS mails the ITIN letter and returns the identity documents.</li></ol>
+<h2>Identity documents</h2><p>The IRS accepts only original documents or copies certified by the agency that issued them. A copy certified by a U.S. embassy or consulate counts. A passport by itself proves both identity and foreign status. We explain the safest way to send documents before anything is mailed, and we never ask for a passport through this website.</p>
+<h2>Price</h2><ul class="list"><li>First ITIN (Form W-7) with a return we prepare: <b>$150</b></li><li>ITIN renewal: <b>$100</b> per person</li><li>U.S. citizen abroad, joint return: from <b>$200</b>, with the FBAR included when it applies</li></ul>
+<p class="note">General information, not legal or immigration advice. An ITIN is for federal tax only. It does not give permission to work and does not change immigration status.</p>
+<div class="row"><a class="btn btn-main" href="{MSG}">Message us on Messenger</a><a class="btn btn-line" href="/get-started">Start online</a></div>
+</div></section>""")
 
     page("/expat-taxes", "Expat Taxes | Solving Life LLC",
          "U.S. tax returns for citizens and green-card holders living abroad, from $200, with the FBAR included when it is required.",
