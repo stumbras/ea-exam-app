@@ -215,3 +215,5 @@ body.partners .btn-main:hover{background:#0b4fd4}
   .head-cta{width:100%}
   .head-cta .btn{flex:1}
 }
+
+.post-card img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:12px;background:#e7eef6}

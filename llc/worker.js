@@ -24,9 +24,12 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === "/api/intake") return intake(req, env);
+    if (url.pathname === "/api/ai/chat") return aiIntake(req, env);
     if (url.pathname === "/api/waitlist") return waitlist(req, env);
     if (url.pathname === "/api/partner") return partnerLead(req, env);
     if (url.pathname === "/api/tp-signup") return tpSignup(req, env);
+    if (url.pathname === "/api/pay/partner") return payPartner(req, env);
+    if (url.pathname === "/api/stripe/webhook") return stripeWebhook(req, env);
     if (url.pathname.startsWith("/media/")) return media(req, env);
     if (url.pathname.startsWith("/product-page/")) return productPage(req, env, url.pathname);
     if (url.pathname.startsWith("/profile/")) return gone();
@@ -247,6 +250,99 @@ async function tpSignup(req, env) {
   }
   await env.DB.prepare("UPDATE tp_leads SET email_notify = ? WHERE id = ?").bind(status, id).run();
   return out({ ok: true }, 200);
+}
+
+// Stripe payments (Dec 6, 2026). Inactive until the owner stores STRIPE_SECRET_KEY and
+// STRIPE_WEBHOOK_SECRET as Worker secrets and sets STRIPE_PRICE_PARTNER / STRIPE_PRICE_PARTNER_FLAT.
+// The card or bank details are entered only on Stripe's own checkout page, never here.
+async function stripeApi(env, path, params) {
+  const body = new URLSearchParams();
+  for (const [k, v] of Object.entries(params || {})) if (v !== undefined && v !== null && v !== "") body.append(k, String(v));
+  const res = await fetch("https://api.stripe.com/v1/" + path, {
+    method: "POST",
+    headers: { authorization: "Bearer " + env.STRIPE_SECRET_KEY, "content-type": "application/x-www-form-urlencoded" },
+    body
+  });
+  const json = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, json };
+}
+async function payPartner(req, env) {
+  const origin = req.headers.get("origin") || "";
+  const allowed = TP_ORIGINS.has(origin) || (origin && (() => { try { return new URL(origin).host === new URL(req.url).host; } catch { return false; } })());
+  const cors = { "access-control-allow-origin": allowed ? origin : "https://study.solvinglifewith.com", "vary": "origin", "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+  const out = (obj, status) => new Response(JSON.stringify(obj), { status, headers: cors });
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors, "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type" } });
+  if (req.method !== "POST") return out({ ok: false, error: "Use the payment button on the site." }, 405);
+  if (origin && !allowed) return out({ ok: false, error: "Open the payment page on our site and try again." }, 403);
+  const priceStd = String(env.STRIPE_PRICE_PARTNER || "").trim();
+  const priceFlat = String(env.STRIPE_PRICE_PARTNER_FLAT || "").trim();
+  if (!env.STRIPE_SECRET_KEY || !priceStd) return out({ ok: false, error: "Online payment is not open yet. Write to info@solvinglifellc.com." }, 503);
+  let d;
+  try { const raw = await req.text(); if (raw.length > 4000) throw 0; d = JSON.parse(raw); } catch { return out({ ok: false, error: "Could not read the form." }, 400); }
+  const email = String((d && d.email) || "").trim().toLowerCase().slice(0, 190);
+  const name = clean(d && d.name, 120);
+  const state = String((d && d.state) || "").trim().toUpperCase().slice(0, 2);
+  if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email)) return out({ ok: false, error: "Enter a valid email address." }, 400);
+  if (!/^[A-Z]{2}$/.test(state)) return out({ ok: false, error: "Choose your state." }, 400);
+  const flat = RESTRICTED_STATES.has(state);
+  if (flat && !priceFlat) return out({ ok: false, error: "For your state we set this up by email. Write to info@solvinglifellc.com." }, 409);
+  const base = new URL(req.url).origin;
+  const r = await stripeApi(env, "checkout/sessions", {
+    mode: "payment",
+    "line_items[0][price]": flat ? priceFlat : priceStd,
+    "line_items[0][quantity]": 1,
+    customer_email: email,
+    success_url: base + "/partners?paid=1",
+    cancel_url: base + "/partners?paid=0",
+    "metadata[kind]": flat ? "partner_fee_flat" : "partner_fee",
+    "metadata[state]": state,
+    "metadata[name]": name,
+    "payment_intent_data[description]": "Solving Life Tax partner program, season fee"
+  });
+  if (!r.ok || !r.json.url) return out({ ok: false, error: "Could not open the payment page. Please try again." }, 502);
+  return out({ ok: true, url: r.json.url }, 200);
+}
+async function stripeSigOk(secret, header, payload, nowMs) {
+  const parts = Object.create(null);
+  for (const kv of String(header || "").split(",")) { const i = kv.indexOf("="); if (i > 0) (parts[kv.slice(0, i).trim()] ||= []).push(kv.slice(i + 1).trim()); }
+  const t = Number((parts.t || [])[0]);
+  if (!t || Math.abs(nowMs / 1000 - t) > 300) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(t + "." + payload)));
+  const hex = [...mac].map((b) => b.toString(16).padStart(2, "0")).join("");
+  let match = false;
+  for (const v of parts.v1 || []) {
+    if (v.length !== hex.length) continue;
+    let diff = 0;
+    for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ v.charCodeAt(i);
+    if (diff === 0) match = true;
+  }
+  return match;
+}
+async function stripeWebhook(req, env) {
+  const plain = (text, status) => new Response(text, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+  if (req.method !== "POST") return plain("POST only", 405);
+  const secret = String(env.STRIPE_WEBHOOK_SECRET || "");
+  if (!secret || !env.DB) return plain("not configured", 503);
+  const payload = await req.text();
+  if (payload.length > 300000) return plain("too large", 413);
+  if (!(await stripeSigOk(secret, req.headers.get("stripe-signature"), payload, Date.now()))) return plain("bad signature", 400);
+  let ev;
+  try { ev = JSON.parse(payload); } catch { return plain("bad json", 400); }
+  const type = String(ev.type || "");
+  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded" || type === "checkout.session.async_payment_failed") {
+    const o = (ev.data && ev.data.object) || {};
+    const md = o.metadata || {};
+    const status = type.endsWith("failed") ? "failed" : o.payment_status === "paid" ? "paid" : "pending";
+    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS payments (session_id TEXT PRIMARY KEY, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, kind TEXT, email TEXT, name TEXT, state TEXT, amount INTEGER, currency TEXT, status TEXT, livemode INTEGER)`).run();
+    const now = new Date().toISOString();
+    await env.DB.prepare(`INSERT INTO payments (session_id, created_at, updated_at, kind, email, name, state, amount, currency, status, livemode) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(session_id) DO UPDATE SET updated_at = excluded.updated_at, status = excluded.status`).bind(
+      String(o.id || "").slice(0, 200), now, now, clean(md.kind, 40), String(o.customer_email || (o.customer_details && o.customer_details.email) || "").toLowerCase().slice(0, 190),
+      clean(md.name, 120), clean(md.state, 2), Number(o.amount_total || 0), String(o.currency || "usd").slice(0, 8), status, ev.livemode ? 1 : 0
+    ).run();
+  }
+  return plain("ok", 200);
 }
 
 async function waitlist(req, env) {
@@ -597,3 +693,84 @@ async function media(req, env) {
   h.set("Content-Length", String(end - start + 1));
   return new Response(buf.slice(start, end + 1), { status: 206, headers: h });
 }
+
+
+// ---------- AI tax intake (talk or type) ----------
+// Free Workers AI model; daily caps kept in D1 so the free allowance is not exceeded.
+const AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast", AI_DAY = 150, AI_PER_IP = 40;
+const TAX_BOT = `You are the friendly intake assistant for Solving Life LLC, a Filipino-American, family-owned tax and bookkeeping office that works online with clients in all 50 states. Co-owner: Cristy Esplanada.
+Your job: interview a new client, ONE short question at a time, in plain simple English (switch to Spanish or Tagalog if the client writes in it), until you have the full picture. Be warm and brief (1-3 sentences per turn).
+Find out, in a natural order, skipping what does not apply:
+1) what they need: individual return, business return, ITIN (Form W-7), bookkeeping, an IRS letter, past-year or amended returns, expat or nonresident return, other
+2) which tax year(s) and their state
+3) filing status, spouse, dependents (ages)
+4) income: W-2 jobs (how many), 1099 or gig/self-employed work, rental property, interest/dividends/stocks, crypto, retirement or Social Security, unemployment, gambling winnings, foreign income
+5) life changes: moved, married, divorced, baby, bought or sold a home, started a business
+6) deductions and credits: mortgage, college (1098-T), childcare, Marketplace health insurance (Form 1095-A), charity, big medical bills
+7) anything urgent: IRS or state letters, deadlines, owed money
+8) name, mobile, email, and whether they prefer text or email
+Rules: never quote prices or fees (say the office sends a written quote). Never promise a refund amount or outcome. Give only general information, not legal advice. Never ask for SSN, ITIN numbers, bank or card numbers, or passwords; if they offer them, tell them not to share those here. Do not claim to be human.
+When you have the needs, years, income types and contact details, reply with one short thank-you sentence, then the marker <<DONE>> followed by JSON only, with keys:
+{"name":"","mobile":"","email":"","prefer":"text|email","state":"","services":[],"years":[],"filing_status":"","dependents":"","income":[],"life_changes":[],"deductions":[],"urgent":"","notes":"","summary":"2-3 sentence plain summary for the office"}`;
+const DOCS = [
+  [/w-?2|job|wage|employ/i, "Every Form W-2 from each job"],
+  [/1099|gig|self|contract|uber|doordash|freelance|business/i, "1099-NEC / 1099-K forms and a list of business income and expenses (mileage too)"],
+  [/rent/i, "Rental income and expenses, property tax and mortgage interest for the rental"],
+  [/interest|dividend|stock|broker|invest/i, "1099-INT, 1099-DIV and 1099-B from banks and brokers"],
+  [/crypto/i, "Crypto exchange tax reports (gains and losses)"],
+  [/retire|pension|ira|401|social security|ssa/i, "1099-R and SSA-1099"],
+  [/unemploy/i, "Form 1099-G for unemployment"],
+  [/gambl|casino|lottery/i, "Form W-2G and your win/loss records"],
+  [/foreign|abroad/i, "Foreign income and bank account records (for FBAR if over $10,000 total)"],
+  [/mortgage|home|house/i, "Form 1098 (mortgage interest) and property tax bills"],
+  [/college|1098-t|tuition|school/i, "Form 1098-T and receipts for books and fees"],
+  [/child ?care|daycare/i, "Childcare provider name, address, tax ID and amount paid"],
+  [/marketplace|1095|health/i, "Form 1095-A from the Marketplace"],
+  [/charit|donat/i, "Donation receipts"],
+  [/itin|w-?7/i, "Passport or other ID documents for the ITIN (we explain the safe way to verify them)"],
+  [/letter|notice|irs|owe/i, "A photo of every IRS or state letter"],
+];
+async function aiIntake(req, env) {
+  const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  if (req.method !== "POST") return J({ error: "POST only" }, 405);
+  const origin = req.headers.get("origin");
+  if (origin) { try { if (new URL(origin).host !== new URL(req.url).host) return J({ error: "Open the assistant on this site." }, 403); } catch { return J({ error: "Bad origin" }, 403); } }
+  let b; try { b = await req.json(); } catch { return J({ error: "Bad request" }, 400); }
+  const msgs = (Array.isArray(b.messages) ? b.messages : []).slice(-40).map(m => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content || "").slice(0, 1500) })).filter(m => m.content);
+  if (!msgs.length) return J({ error: "Say something first." }, 400);
+  if (!env.AI || !env.DB) return J({ fallback: true, error: "The assistant is resting. Please use the start form." }, 503);
+  const day = new Date().toISOString().slice(0, 10);
+  const ip = await sha((req.headers.get("cf-connecting-ip") || "x") + day);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS ai_usage (k TEXT PRIMARY KEY, n INTEGER NOT NULL)").run();
+  const row = await env.DB.prepare("SELECT (SELECT n FROM ai_usage WHERE k=?1) AS d, (SELECT n FROM ai_usage WHERE k=?2) AS i").bind("d:" + day, "i:" + ip).first();
+  if ((row?.d || 0) >= AI_DAY || (row?.i || 0) >= AI_PER_IP) return J({ fallback: true, error: "The assistant is busy right now. The start form works just as well." }, 429);
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO ai_usage (k,n) VALUES (?1,1) ON CONFLICT(k) DO UPDATE SET n=n+1").bind("d:" + day),
+    env.DB.prepare("INSERT INTO ai_usage (k,n) VALUES (?1,1) ON CONFLICT(k) DO UPDATE SET n=n+1").bind("i:" + ip),
+  ]);
+  let text = "";
+  try {
+    const r = await env.AI.run(AI_MODEL, { messages: [{ role: "system", content: TAX_BOT }, ...msgs], max_tokens: 900, temperature: 0.3 });
+    text = String(r?.response ?? r?.result?.response ?? "").trim();
+  } catch { return J({ fallback: true, error: "The assistant could not answer. Please try again or use the start form." }, 502); }
+  const mk = /<{0,2}\s*DONE\s*>{0,2}:?/i.exec(text), jx = text.search(/\{\s*"(name|summary|services)"/);
+  const at = mk ? mk.index : jx;
+  if (at < 0) return J({ reply: text || "Sorry, could you say that again?" });
+  const say = text.slice(0, at).replace(/[<>]+$/, "").trim();
+  const raw = text.slice(mk ? mk.index + mk[0].length : jx), a = raw.indexOf("{"), z = raw.lastIndexOf("}");
+  let d = null; if (a >= 0 && z > a) { try { d = JSON.parse(raw.slice(a, z + 1)); } catch { d = null; } }
+  if (!d) return J({ reply: "Thanks! One last thing: what are your name, mobile number and email?" });
+  const flat = JSON.stringify([d.services, d.income, d.deductions, d.urgent, d.life_changes, d.notes]);
+  const docs = ["A photo ID", "Last year's tax return, if you have it"].concat(DOCS.filter(x => x[0].test(flat)).map(x => x[1]));
+  const str = v => Array.isArray(v) ? v.join(", ") : String(v || "");
+  ensureSchema(env); await schemaReady;
+  const id = crypto.randomUUID();
+  const situation = [d.summary, "Services: " + str(d.services), "Years: " + str(d.years), "Filing: " + str(d.filing_status) + "; dependents: " + str(d.dependents),
+    "Income: " + str(d.income), "Changes: " + str(d.life_changes), "Deductions: " + str(d.deductions), "Urgent: " + str(d.urgent), "Notes: " + str(d.notes)].join("\n").slice(0, 2000);
+  try {
+    await env.DB.prepare("INSERT INTO intakes (id, created_at, kind, name, email, mobile, state, service, situation, contact_pref, request_call, source_path, ip_hash) VALUES (?1,?2,'ai-intake',?3,?4,?5,?6,?7,?8,?9,0,'/ai-intake',?10)")
+      .bind(id, new Date().toISOString(), String(d.name || "").slice(0, 120), String(d.email || "").toLowerCase().slice(0, 190), String(d.mobile || "").slice(0, 40), String(d.state || "").slice(0, 40), str(d.services).slice(0, 200), situation, d.prefer === "email" ? "email" : "text", ip).run();
+  } catch (e) { console.log("ai intake save failed", String(e)); }
+  return J({ reply: say || "Thank you! Here is your summary.", done: true, summary: String(d.summary || ""), docs, ref: id.slice(0, 8).toUpperCase() });
+}
+async function sha(s) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(h)].slice(0, 12).map(x => x.toString(16).padStart(2, "0")).join(""); }
