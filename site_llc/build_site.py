@@ -10,8 +10,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 ROOT = os.path.join(os.path.dirname(__file__), "..", "llc")
 WIX = os.path.join(os.path.dirname(__file__), "wix")
 SITE = "https://www.solvinglifellc.com"
-PHONE = "(720) 432-0981"
-TEL = "+17204320981"
+PHONE = "(720) 640-1644"
+TEL = "+17206401644"
 EMAIL = "info@solvinglifellc.com"
 PARTNER_EMAIL = "info@solvinglifewith.com"
 FB = "https://www.facebook.com/solvinglifellc"
@@ -94,7 +94,7 @@ JSONLD = {
     "@type": ["AccountingService", "LocalBusiness"],
     "name": "Solving Life LLC",
     "url": SITE + "/",
-    "telephone": "+1-720-432-0981",
+    "telephone": "+1-720-640-1644",
     "email": EMAIL,
     "image": SITE + "/media/shorts/money.jpg",
     "description": "Online tax preparation and bookkeeping for all 50 states, from a Filipino-American, family-owned practice in Arvada, Colorado.",
@@ -388,6 +388,8 @@ def intake_form(action_page):
 <label class="check"><input type="radio" name="contact_pref" value="email"> Email</label>
 </fieldset>
 <label class="check"><input type="checkbox" name="request_call" value="yes"> Request a call</label>
+<label class="check sms-consent"><input type="checkbox" name="sms_consent" value="yes"> Yes, text me about my request and my tax return (quotes, document requests, status updates, reminders) at the mobile number above.</label>
+<p class="note">By checking this box you agree to receive text messages from Solving Life LLC at (720) 640-1644. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase. We never sell or share your number for marketing. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
 <p class="note">We work by text and email. We call only if you check that box. Do not type a Social Security number, bank details, or attach documents.</p>
 <div id="turnstile"></div>
 <button class="btn btn-main" type="submit">Start your return</button>
@@ -408,6 +410,8 @@ def contact_form():
 <label class="check"><input type="radio" name="contact_pref" value="email"> Email</label>
 </fieldset>
 <label class="check"><input type="checkbox" name="request_call" value="yes"> Request a call</label>
+<label class="check sms-consent"><input type="checkbox" name="sms_consent" value="yes"> Yes, text me about my request and my tax return (quotes, document requests, status updates, reminders) at the mobile number above.</label>
+<p class="note">By checking this box you agree to receive text messages from Solving Life LLC at (720) 640-1644. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase. We never sell or share your number for marketing. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
 <p class="note">Do not include a Social Security number, bank details, or documents.</p>
 <div id="turnstile"></div>
 <button class="btn btn-main" type="submit">Send message</button>
@@ -795,7 +799,7 @@ def build_pages():
 </div></section>""")
 
     page("/contact", "Contact Solving Life LLC | Tax Preparation and Bookkeeping",
-         "Questions about a tax return, ITIN or bookkeeping? Text (720) 432-0981 or email info@solvinglifellc.com. Online in all 50 states.",
+         "Questions about a tax return, ITIN or bookkeeping? Text (720) 640-1644 or email info@solvinglifellc.com. Online in all 50 states.",
          f"""<section class="block"><div class="wrap">{h1("Get in touch")}
 <div class="grid cols-2"><div class="card"><h2>Text</h2><p><a href="sms:{TEL}">{PHONE}</a></p></div><div class="card"><h2>Messenger</h2><p><a href="{MSG}">{MSG_ICON} Message us on Messenger</a></p></div><div class="card"><h2>Email</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div><div class="card"><h2>Hours</h2><p>We answer 7 days a week, 5 AM to 11 PM Mountain.</p></div></div>
 <p>Solving Life LLC, 6350 Quitman Ct, Arvada, CO 80003. Service area: all 50 states, online. No in-person visits.</p>
@@ -805,7 +809,7 @@ def build_pages():
 </div></section>""")
 
     page("/pay-an-invoice", "Pay an Invoice | Solving Life LLC",
-         "Pay a Solving Life LLC invoice for tax preparation, ITIN help or bookkeeping. Questions about a bill? Text (720) 432-0981.",
+         "Pay a Solving Life LLC invoice for tax preparation, ITIN help or bookkeeping. Questions about a bill? Text (720) 640-1644.",
          f"""<section class="block"><div class="wrap">{h1("Pay an invoice")}
 <p>Payments are processed by QuickBooks (Intuit). We never see or store your card number. Each invoice has its own payment link, which we text or email to you. For a bank transfer, text us and we will send instructions.</p>
 <p id="pay-slot">Lost the link? Text {PHONE} and we will resend it. Do not send a card number by text or email.</p>
@@ -889,7 +893,7 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
 <h2>How we protect it</h2><p>We keep a Written Information Security Plan (WISP) under the FTC Safeguards Rule and follow the safeguards described in IRS Publication 4557. Measures include multi-factor authentication on client systems, encrypted devices, limited access to files, and a breach-response plan that includes notifying affected clients and authorities when the law requires it.</p>
 <h2>How we use it</h2><p>We use your information to reply by text or email and to prepare the work you asked for. We do not sell or rent it. Tax return information is protected by Internal Revenue Code section 7216 and is used only to prepare your return and as you authorize in writing.</p>
 <h2>How long we keep it</h2><p>Client records are kept for at least 7 years and then destroyed. If a team member outside the United States would see tax return information, that happens only after you sign a consent.</p>
-<h2>Your choices</h2><p>You may ask what contact information we hold, ask us to correct it, or ask us to delete what we are not required to keep. Email {EMAIL}.</p>
+<h2>Text messages (SMS)</h2><p>Solving Life LLC sends text messages from (720) 640-1644 only to people who check the text consent box on our forms or who text us first. Texts are about your request and your tax return: quotes, document requests, status updates and reminders. Message frequency varies. Message and data rates may apply. Reply STOP at any time to stop texts, or HELP for help; you can also email info@solvinglifellc.com. Consent to texts is not a condition of any purchase. We do not sell, rent or share mobile numbers or text-message consent with any third party or affiliate for their marketing purposes. Text-messaging originator opt-in data and consent are never shared with third parties, except the phone carrier and texting provider that deliver the messages.</p><h2>Your choices</h2><p>You may ask what contact information we hold, ask us to correct it, or ask us to delete what we are not required to keep. Email {EMAIL}.</p>
 <p>General information about our practices, not legal advice.</p>
 </div></section>""", robots="noindex, follow")
 
@@ -901,7 +905,7 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
 <h2>Your information</h2><p>You are responsible for complete and accurate information and for the documents that support it. We rely on what you provide.</p>
 <h2>The website</h2><p>The text, graphics and software on this site belong to Solving Life LLC. You may not copy them for a commercial use without written permission. Pages are general information, not tax or legal advice.</p>
 <h2>No promised results</h2><p>We do not guarantee a refund amount, a processing time, or a particular outcome. The IRS and state agencies set those timelines. Solving Life LLC is not liable for an agency delay or an agency action.</p>
-<h2>Colorado law</h2><p>These terms are governed by Colorado law. Contact {EMAIL} or text {PHONE}.</p>
+<h2>Text messages (SMS)</h2><p>If you check the text consent box or text us, you agree to receive texts from Solving Life LLC at (720) 640-1644 about your request and your tax return (quotes, document requests, status updates, reminders). Message frequency varies. Message and data rates may apply. Reply STOP to cancel or HELP for help. Carriers are not liable for delayed or undelivered messages. Consent is not a condition of purchase. See the Privacy Policy for how we handle your number.</p><h2>Colorado law</h2><p>These terms are governed by Colorado law. Contact {EMAIL} or text {PHONE}.</p>
 </div></section>""", robots="noindex, follow")
 
     page("/disclaimer", "Disclaimer | Solving Life LLC",
@@ -913,7 +917,7 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
 </div></section>""", robots="noindex, follow")
 
     page("/accessibility", "Accessibility | Solving Life LLC",
-         "Solving Life LLC aims to meet WCAG 2.1 Level AA. If a page is hard to use, text (720) 432-0981 or email info@solvinglifellc.com.",
+         "Solving Life LLC aims to meet WCAG 2.1 Level AA. If a page is hard to use, text (720) 640-1644 or email info@solvinglifellc.com.",
          f"""<section class="block"><div class="wrap" style="max-width:820px">{h1("Accessibility")}
 <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA. Pages use real headings, labels on form fields, visible keyboard focus, text that can resize, and color that is not the only way to understand a price or a status. Decorative icons are hidden from screen readers because the words next to them carry the meaning.</p>
 <p>If something is hard to use, text {PHONE} or email {EMAIL}. We will help you complete the task another way, including by text or email if the website gets in the way.</p>
