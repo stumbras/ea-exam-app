@@ -42,7 +42,8 @@ PLACES = [
     ("/tax-preparation-denver", "Tax preparation in Denver"),
     ("/tax-preparation-lakewood", "Tax preparation in Lakewood"),
 ]
-NAV = [("/", "Home"), ("/pricing", "Pricing"), ("/blog", "Blog"), ("/partners", "Partners"), ("/contact", "Contact")]
+PARTNERS_SOFT_HIDDEN = True
+NAV = [("/", "Home"), ("/pricing", "Pricing"), ("/blog", "Blog"), ("/contact", "Contact")]
 
 STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","Outside the US"]
 STATE_NAMES = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","DC":"District of Columbia","FL":"Florida","GA":"Georgia","HI":"Hawaii","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"New Hampshire","NJ":"New Jersey","NM":"New Mexico","NY":"New York","NC":"North Carolina","ND":"North Dakota","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","RI":"Rhode Island","SC":"South Carolina","SD":"South Dakota","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"West Virginia","WI":"Wisconsin","WY":"Wyoming","Outside the US":"Outside the United States"}
@@ -216,7 +217,7 @@ def page(path, title, desc, body, robots=""):
 <nav aria-label="Services" style="display:flex;flex-direction:column;gap:8px"><b>Services</b>{foot_s}</nav>
 <nav aria-label="Places" style="display:flex;flex-direction:column;gap:8px"><b>Metro Denver, online</b>{foot_p}<a href="/what-to-bring">What to bring</a><a href="/pay-an-invoice">Pay an invoice</a><a href="/apps">Free apps</a></nav>
 <nav aria-label="More" style="display:flex;flex-direction:column;gap:8px"><b>Solving Life</b>
-<a href="/about">About</a><a href="/partners">Partners</a><a href="/videos">Videos</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/accessibility">Accessibility</a><a href="https://study.solvinglifewith.com/">Study apps</a>{login_foot}</nav>
+<a href="/about">About</a><a href="/videos">Videos</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/accessibility">Accessibility</a><a href="https://study.solvinglifewith.com/">Study apps</a>{login_foot}</nav>
 </div>
 <div class="socials" aria-label="Social profiles">
 <a href="https://www.youtube.com/@solvinglifellc" aria-label="YouTube">▶</a>
@@ -570,7 +571,7 @@ def build_pages():
 <p><strong>Co-owner, Solving Life LLC.</strong> Filipina mom, creator and business graduate. She holds her own IRS PTIN and is listed in the IRS Directory of Federal Tax Return Preparers (Annual Filing Season Program).</p>
 <p>What we do:</p>
 <ul>
-<li><a href="/partners">Solving Life Tax</a>: software, training and support for independent tax preparers</li>
+<li><a href="/partners">Solving Life Tax</a>: partner program opening for the 2027 season</li>
 <li><a href="/get-started">Tax preparation</a> for individuals, families, gig workers and small businesses</li>
 <li><a href="/bookkeeping">Bookkeeping</a> and payroll for small businesses</li>
 <li><a href="/courses">Courses and study apps</a>, including Enrolled Agent exam practice</li>
@@ -1211,6 +1212,12 @@ def main():
     if not posts:
         raise SystemExit("No captured blog posts in site_llc/wix/. Refusing to publish an empty blog.")
     build_posts(posts)
+    # Partners page is softly hidden until the tax bureau is approved (Dec 6, 2026).
+    # The full page is saved in site_llc/partners_full_saved.html. Set to False to bring it back.
+    if PARTNERS_SOFT_HIDDEN:
+        import shutil
+        shutil.copy(os.path.join(os.path.dirname(__file__), "partners_soon.html"), os.path.join(ROOT, "partners.html"))
+        SITEMAP[:] = [u for u in SITEMAP if u[0] != "/partners"]
     write_sitemap()
     # Move 404 to the filename Workers expects. page() already wrote llc/404.html via path /404.
     print("pages in sitemap", len(SITEMAP), "posts", len(posts))

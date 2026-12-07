@@ -29,7 +29,9 @@ export default {
     if (url.pathname === "/api/waitlist") return waitlist(req, env);
     if (url.pathname === "/api/partner") return partnerLead(req, env);
     if (url.pathname === "/api/tp-signup") return tpSignup(req, env);
-    if (url.pathname === "/api/pay/partner") return payPartner(req, env);
+    // Partner checkout is off while the partners page is softly hidden (Dec 6, 2026). Swap the two lines below to turn it back on.
+    if (url.pathname === "/api/pay/partner") return html("Not open yet", "<p>The partner program opens for the 2027 season. <a href=\"/partners#join\">Join the waitlist</a>.</p>", 404);
+    // if (url.pathname === "/api/pay/partner") return payPartner(req, env);
     if (url.pathname === "/api/stripe/webhook") return stripeWebhook(req, env);
     if (url.pathname.startsWith("/media/")) return media(req, env);
     if (url.pathname.startsWith("/product-page/")) return productPage(req, env, url.pathname);
