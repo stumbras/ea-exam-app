@@ -136,6 +136,7 @@ def page(path, title, desc, body, robots=""):
     robots_tag = f'<meta name="robots" content="{robots}">' if robots else ""
     partner = path == "/partners"
     body_class = ' class="partners"' if partner else ""
+    partner_css = '\n<link rel="stylesheet" href="/partners-bold.css">' if partner else ""
     head_join = '<a class="btn btn-main" href="#join">Join the founding-partner list</a>' if partner else '<a class="btn btn-main" href="/get-started">Start your return</a>'
     portal_link = "" if partner else '<a class="portal" id="client-portal" href="/contact">Client portal</a>'
     msg_link = "" if partner else f'<a class="icon-btn msg-btn" href="{MSG}" aria-label="Messenger">{MSG_ICON}<span>Messenger</span></a>'
@@ -189,7 +190,7 @@ def page(path, title, desc, body, robots=""):
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css">{partner_css}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body{body_class}>
