@@ -117,7 +117,7 @@ function acLeft(){const a=cs&&cs.acc,m=a?Math.max(0,Math.ceil(((a.limitMs||36000
 async function acCheck(){if(!cs||acBusy)return;acBusy=true;try{const{st,j}=await csReq("/status");if(st===200&&j.access){if(!j.email){cs=null;csSave();csChip()}else{cs.acc=Object.assign(j,{at:Date.now()});csSave()}}}catch(_){}finally{acBusy=false;acDraw()}}
 async function acTick(){if(!cs||!cs.acc||cs.acc.access!=="trial"||acState()==="full"||acPend<5000)return;const ms=acPend;acPend=0;
   try{const{st,j}=await csReq("/tick",{ms});if(st===200&&j.access){cs.acc=Object.assign(j,{at:Date.now()});csSave()}else acPend+=ms}catch(_){acPend+=ms}acDraw()}
-function acBadge(show){let b=document.getElementById("acbadge");if(!show){if(b)b.remove();return}
+function acBadge(show){try{if(show&&((typeof view!=="undefined"&&view==="tp")||(typeof tpAcadOn==="function"&&tpAcadOn())))show=false}catch(_){}let b=document.getElementById("acbadge");if(!show){if(b)b.remove();return}
   if(!b){b=document.createElement("button");b.id="acbadge";b.style.cssText="position:fixed;right:10px;bottom:10px;z-index:60;border:0;border-radius:999px;padding:8px 13px;font:700 13px system-ui;background:#ffd666;color:#3a2a00;box-shadow:0 4px 14px rgba(0,0,0,.25)";b.onclick=()=>window.open(acBuy(),"_blank");document.body.appendChild(b)}
   b.textContent="Free preview · "+acLeft()+" left · Get full access"}
 function acWall(kind){let w=document.getElementById("acwall");if(!kind){if(w)w.remove();return}try{if(window.slEv&&!sessionStorage["slPw"+kind]){sessionStorage["slPw"+kind]=1;slEv("paywall_view",kind+":"+((typeof acApp==="function"&&acApp())||"app"))}}catch(_){}
