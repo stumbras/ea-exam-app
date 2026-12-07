@@ -3496,3 +3496,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - Dec 6, 2026 ~15:45 MT (cloud): /about 'Meet Cristy' list adds Moving Systems as CRM for service businesses, marketing for service businesses (Google profile, local SEO, social posting), Local Quotes leads, and a line listing our websites (solvinglifellc.com, study.solvinglifewith.com, solvinglifewith.com, localmovequotes.com).
 - 2026-12-06: llc blog post 'missed a tax year': replaced dead Taxpayer Advocate link (404) with IRS 'Time you can claim a credit or refund'.
 - 2026-12-06: added llc/moving-systems/demo.html (Moving Systems demo hub, served at getmovingbrothers.com by the getmovingbrothers-demo Worker) and llc/img/moving-systems/ screenshots.
+- 2026-12-06: Moving Systems demo hub: guided 'one real day' tour (8 steps, who/what/replaces, deep links) and 'use all or part' section.
