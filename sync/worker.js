@@ -1,11 +1,12 @@
 // Solving Life progress sync: Google sign-in (ID token) -> one saved copy of the study app progress per Google account.
-// Routes: POST /gsi (Google redirect sign-in form post; 303 to the app with #gsi=<one-time code>), POST /gsi/claim {code}; GET /admin/me (Bearer token of an ADMINS account) -> dashboard data and the private hub link; POST /mail/start {email}, POST /mail/verify {email, code} (6-digit email code via Resend, KV mailkey/mailfrom; e:<email> maps an email to one account so Google and email sign-in share progress); POST /login {id_token} -> {token, email, saved:{upd, data}|null}; GET /load (Bearer token); POST /save (Bearer token) {upd, data}
+// Routes: POST /api/tutor (Bearer token; see tutor.js), POST /gsi (Google redirect sign-in form post; 303 to the app with #gsi=<one-time code>), POST /gsi/claim {code}; GET /admin/me (Bearer token of an ADMINS account) -> dashboard data and the private hub link; POST /mail/start {email}, POST /mail/verify {email, code} (6-digit email code via Resend, KV mailkey/mailfrom; e:<email> maps an email to one account so Google and email sign-in share progress); POST /login {id_token} -> {token, email, saved:{upd, data}|null}; GET /load (Bearer token); POST /save (Bearer token) {upd, data}
 // Storage: KV binding P, key "u:<google sub>" = {upd, data, email, at}. Session token = HMAC(SECRET) signed "sub.exp".
 // ACCESS: "g:<email>" = grant {at, note, until?} (full access to every exam app); "t:<sub>" = free-preview minutes used (ms);
 // "s:<sub>" = {email, name, first, last} sign-in index for the owner's hub. Kids app is always free (not checked here).
 // GET /status, POST /tick {ms}: preview meter (60 minutes per Google account). Owner hub: /hub/<ADMIN> (secret ADMIN).
 // WIX SALES: every 10 minutes (cron) paid Wix Stores orders for the bundle product give the buyer's email 12 months of access.
 // The owner pastes a Wix API key (Orders read) in the hub; it is stored in KV "wixkey"; "wixlast" = last order time checked.
+import { tutor } from "./tutor.js"; // POST /api/tutor: Ask the tutor / Explain my mistake (service binding HQ_AI + secret TUTOR_HOOK)
 const ORIGINS = ["https://study.solvinglifewith.com", "https://solvinglifewith.com", "https://www.solvinglifewith.com", "https://ea-exam-app.linaskerbelis.workers.dev", "http://localhost:8080"];
 const CLIENT_IDS = ["184315933690-kq6qmc1qjsi177ht716s3ignsn0osd4u.apps.googleusercontent.com"];
 const MAX = 20 * 1024 * 1024;
@@ -300,6 +301,7 @@ export default {
         return J(req, { admin: true, email: em, ...(await adminData(env)) }); }
       if (u.pathname === "/ref") return J(req, await refInfo(env, sub));
       if (u.pathname === "/ref/claim" && req.method === "POST") { const { ref } = await req.json().catch(() => ({})); return J(req, { ...(await refClaim(env, sub, ref)), ...(await refInfo(env, sub)) }); }
+      if (u.pathname === "/api/tutor" && req.method === "POST") { const body = await req.json().catch(() => ({})); const r = await tutor(env, sub, s => access(env, s), body); return J(req, r.body, r.status); }
       if (u.pathname === "/status") return J(req, await accessNow(env, sub));
       if (u.pathname === "/tick" && req.method === "POST") {
         const a = await access(env, sub); if (a.access === "full") return J(req, a);

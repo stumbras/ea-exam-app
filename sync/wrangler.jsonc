@@ -1,4 +1,5 @@
 {"name":"solvinglife-sync","main":"worker.js","compatibility_date":"2026-11-01","workers_dev":true,"preview_urls":false,
  "kv_namespaces":[{"binding":"P","id":"182703011174471dbee5c4eb43120d42"}],
+ "services":[{"binding":"HQ_AI","service":"sl-board"}], // tutor: HQ worker answers POST /tx/tutor (secret TUTOR_HOOK on both workers)
  "triggers":{"crons":["*/10 * * * *"]},
  "routes":[{"pattern":"sync.solvinglifewith.com","custom_domain":true}]}
