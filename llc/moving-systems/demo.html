@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Moving Systems live demo: customer side and business side</title>
+<meta name="description" content="A live demo of Moving Systems by Solving Life LLC: the customer website and the office and crew apps, connected.">
+<meta name="theme-color" content="#0d1726">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1726;--paper:#f3f1ec;--card:#fffdf8;--steel:#56657c;--line:#d9d4c8;--orange:#ff6a1a;--orange2:#c94a05;--mint:#1f9d74}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.55 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header.top{background:var(--ink);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:18px;padding-top:14px;padding-bottom:14px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:115%;letter-spacing:-.01em;text-decoration:none}
+.mark i{width:34px;height:34px;border-radius:9px;background:var(--orange);display:grid;place-items:center;font-style:normal;font-weight:900;color:var(--ink)}
+.mark small{display:block;font-weight:500;font-stretch:100%;font-size:12px;color:#aab6c8;letter-spacing:0}
+nav.links{margin-left:auto;display:flex;gap:20px;font-size:15px}
+nav.links a{text-decoration:none;color:#d7deea}
+nav.links a:hover{color:#fff}
+@media(max-width:760px){nav.links{display:none}}
+.hero{background:var(--ink);color:#fff;padding:54px 0 0;overflow:hidden}
+.hero h1{font-weight:850;font-stretch:118%;font-size:clamp(38px,6.4vw,78px);line-height:.98;letter-spacing:-.025em;margin:0 0 20px;max-width:15ch}
+.hero p.sub{font-size:clamp(18px,2vw,21px);color:#c9d3e2;max-width:40rem;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:46px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:750;text-decoration:none;border-radius:12px;padding:15px 22px;font-size:17px}
+.btn.o{background:var(--orange);color:var(--ink)}
+.btn.o:hover{background:#ff8442}
+.btn.g{border:2px solid #3a4a63;color:#fff}
+.btn.g:hover{border-color:#fff}
+.stage{position:relative;display:grid;grid-template-columns:230px 1fr 230px;gap:34px;align-items:end;padding-bottom:0}
+.dev{background:#000;border-radius:34px;padding:9px;box-shadow:0 30px 60px -20px #000}
+.dev img{display:block;width:100%;border-radius:26px}
+.lap{background:#1d2738;border-radius:16px 16px 0 0;padding:12px 12px 0;box-shadow:0 30px 70px -25px #000}
+.lap img{display:block;width:100%;border-radius:6px 6px 0 0}
+.cap{font-size:13px;font-weight:700;letter-spacing:.02em;color:#ffb37f;margin:0 0 10px}
+.cap span{color:#93a3bb;font-weight:500}
+.flow{position:absolute;left:230px;right:230px;top:-34px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#93a3bb}
+.flow b{color:#fff;font-weight:700}
+.pulse{position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 6px #ff6a1a33;animation:go 4.5s ease-in-out infinite}
+.track{position:absolute;left:0;right:0;top:50%;border-top:2px dashed #3a4a63}
+@keyframes go{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;left:50%}}
+@media(max-width:900px){.stage{grid-template-columns:1fr 1fr}.stage .mid{grid-column:1/-1;order:-1}.flow{display:none}}
+section{padding:72px 0}
+h2{font-weight:850;font-stretch:112%;font-size:clamp(30px,4vw,46px);line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+.lede{color:var(--steel);font-size:19px;max-width:44rem;margin:0 0 34px}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;margin-bottom:14px}
+ol.steps b{display:block;font-size:19px;margin-bottom:6px;font-stretch:108%}
+ol.steps p{margin:0 0 12px;color:var(--steel);font-size:15.5px}
+ol.steps a{font-weight:750;color:var(--orange2)}
+@media(max-width:900px){ol.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){ol.steps{grid-template-columns:1fr}}
+ol.day{list-style:none;padding:0;margin:0;border-left:3px solid var(--ink);margin-left:8px}
+ol.day li{position:relative;padding:0 0 30px 30px}
+ol.day li::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--orange);border:3px solid var(--paper)}
+ol.day .when{font-weight:800;font-stretch:108%;margin-right:10px}
+ol.day .who{display:inline-block;font-size:13px;font-weight:750;border-radius:99px;padding:2px 10px;vertical-align:2px}
+.who.c{background:#ffe2cf;color:#8a3200}.who.o{background:#dbe7ff;color:#18407f}.who.k{background:#dcf3e8;color:#11613f}.who.w{background:#0d1726;color:#fff}.who.a{background:#efe2ff;color:#55218f}
+ol.day b{display:block;font-size:21px;font-stretch:106%;margin:8px 0 4px}
+ol.day p{margin:0 0 6px;max-width:44rem;color:#26344a}
+ol.day em{display:block;font-style:normal;color:var(--steel);font-size:15px;margin-bottom:8px}
+ol.day a{font-weight:750;color:var(--orange2);margin-right:14px}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.parts div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.parts h3{margin:0 0 6px;font-size:21px;font-stretch:110%}
+.parts p{margin:0;color:var(--steel)}
+@media(max-width:820px){.parts{grid-template-columns:1fr}}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:820px){.sides{grid-template-columns:1fr}}
+.side{border-radius:22px;padding:30px}
+.side.c{background:#fff3ea;border:1px solid #f6d3bb}
+.side.b{background:var(--ink);color:#fff}
+.side h3{font-size:26px;font-stretch:112%;font-weight:850;margin:0 0 4px}
+.side .who{margin:0 0 20px;font-size:15px;color:var(--steel)}
+.side.b .who{color:#a8b5c9}
+.side a.row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-decoration:none;padding:14px 0;border-top:1px solid #f0cdb3}
+.side.b a.row{border-top-color:#25344c}
+.side a.row b{font-size:17.5px}
+.side a.row span{grid-column:1;font-size:15px;color:var(--steel)}
+.side.b a.row span{color:#a8b5c9}
+.side a.row em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:800;color:var(--orange2)}
+.side.b a.row em{color:var(--orange)}
+.side a.row:hover b{text-decoration:underline}
+.pin{display:inline-block;background:#1c2a40;border-radius:8px;padding:2px 8px;font-weight:700;color:#ffd0b0}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.feat div{padding:22px 22px 24px 0;border-bottom:1px solid var(--line)}
+.feat h4{margin:0 0 8px;font-size:15px;font-weight:800;font-stretch:110%;color:var(--orange2)}
+.feat ul{margin:0;padding-left:18px;color:#26344a;font-size:15.5px}
+.feat li{margin:3px 0}
+@media(max-width:900px){.feat{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.feat{grid-template-columns:1fr}}
+.note{font-size:14px;color:var(--steel);margin-top:22px}
+footer{background:var(--ink);color:#c9d3e2;padding:40px 0;font-size:15px}
+footer a{color:#fff}
+.demo{background:#ffd9a8;color:var(--ink);font-size:14px;text-align:center;padding:8px 14px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="demo">Live demo with fake data. Nothing here books a real move or charges a card. Real move? Call or text Moving Brothers at <a href="tel:+17202229596">(720) 222-9596</a>.</div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="/"><i>M</i><span>Moving Systems<small>by Solving Life LLC</small></span></a>
+  <nav class="links" aria-label="Sections"><a href="#try">A real day</a><a href="#parts">All or part</a><a href="#sides">Both sides</a><a href="#features">Features</a><a href="/site/">Customer website</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>The customer's phone and your office, on one system.</h1>
+  <p class="sub">This is a working moving company, set up as a demo. Ask for a move on the website, then open the office app and watch the request land. The crew app, the customer portal and the money all run on the same data.</p>
+  <div class="cta">
+    <a class="btn o" href="/estimate">Talk to the smart estimator</a>
+    <a class="btn g" href="/site/">Customer website</a>
+    <a class="btn g" href="https://solvinglife-books-staging-web.linaskerbelis.workers.dev/moving-demo/" target="_blank" rel="noopener">Open the office app &#8599;</a>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="flow"><b>Estimate request</b><div class="track"></div><div class="pulse"></div><b>Office: approve, crew, truck</b></div>
+    <div><p class="cap">Customer <span>website on a phone</span></p><div class="dev"><img src="https://solvinglifellc.com/img/moving-systems/site.jpg" width="390" height="820" alt=""></div></div>
+    <div class="mid"><p class="cap">Owner <span>office desk on a PC</span></p><div class="lap"><img src="https://solvinglifellc.com/img/moving-systems/own.jpg" width="1100" height="667" alt=""></div></div>
+    <div><p class="cap">Crew <span>app on a phone</span></p><div class="dev"><img src="https://solvinglifellc.com/img/moving-systems/crew.jpg" width="390" height="820" alt=""></div></div>
+  </div>
+</div></div>
+
+<section id="try"><div class="wrap">
+  <h2>One real day at a moving company.</h2>
+  <p class="lede">Follow one move from the first price to the review. Each step says who does it, what they see, and what it replaces. Tap a step to open that exact screen.</p>
+  <ol class="day">
+    <li><span class="when">Tuesday, 9 PM</span><span class="who c">Customer</span><b>A family gets a price on the website</b><p>They pick the rooms, stairs and distance and see crew size, truck, hours and a price range. Then they ask for Saturday morning.</p><em>Replaces: phone calls and "how much?" texts</em><a href="/estimate">Talk to the smart estimator</a> <a href="/site/#quote">Classic estimate</a></li>
+    <li><span class="when">Wednesday, 8 AM</span><span class="who o">Office</span><b>The request is waiting in the office app</b><p>The scheduler sees it under Leads, picks a crew, a truck and an arrival window, and approves it. Double bookings get flagged before they happen.</p><em>Replaces: the calendar, group texts and sticky notes</em><a href="https://solvinglife-books-staging-web.linaskerbelis.workers.dev/moving-demo/" target="_blank" rel="noopener">Open as Office (PIN 1234)</a></li>
+    <li><span class="when">Wednesday, 8 AM</span><span class="who c">Customer</span><b>The customer gets one link for everything</b><p>Booked status, arrival window, the contract to sign on the phone, a packing checklist and a link to share with family.</p><em>Replaces: emailed PDFs and "what time are you coming?" calls</em><a href="/move/demo">Open Your move</a></li>
+    <li><span class="when">Saturday, 7:30 AM</span><span class="who k">Crew</span><b>The foreman's phone shows the job</b><p>Address, gate code, parking and notes. The crew taps in when they start, takes photos of fragile items, and the customer sees "crew on the way".</p><em>Replaces: paper timesheets and photos lost in text threads</em><a href="https://solvinglife-books-staging-web.linaskerbelis.workers.dev/moving-demo/" target="_blank" rel="noopener">Open as Crew (PIN 1234)</a> <a href="/track/demo">See tracking</a></li>
+    <li><span class="when">Saturday, 1 PM</span><span class="who c">Customer</span><b>The move is done, the bill is exact</b><p>Hours come from the real clock times, rounded up to 15 minutes. The customer signs off, pays and adds a tip from the same link.</p><em>Replaces: arguing over hours and counting cash tips</em><a href="/site/pay.html">Pay and tip</a></li>
+    <li><span class="when">Friday</span><span class="who w">Owner</span><b>Payroll is already done</b><p>Every mover's hours, pay rate and share of tips add up by themselves. The 1099 list shows who is over the limit and who is missing a W-9.</p><em>Replaces: Excel on Friday night</em><a href="https://solvinglife-books-staging-web.linaskerbelis.workers.dev/moving-demo/" target="_blank" rel="noopener">Open as Owner (PIN 1234)</a></li>
+    <li><span class="when">Next day</span><span class="who w">Owner</span><b>Reviews and repeat customers on autopilot</b><p>Every customer gets the same review link, no rating filter. Later they get a referral code and a yearly hello, so they come back and send friends.</p><em>Replaces: remembering to ask</em><a href="/move/demo">See the review link</a></li>
+    <li><span class="when">Anytime</span><span class="who a">AI</span><b>"Grok, who is free on Saturday?"</b><p>Connect your own Grok or Claude with one key. Ask for tomorrow's jobs, who owes money, this week's profit, or have it draft a quote and assign a crew. It only sees what you allow.</p><em>Replaces: opening the app at all</em><a href="https://solvinglife-books-staging-web.linaskerbelis.workers.dev/moving-demo/" target="_blank" rel="noopener">Open Connect your AI</a></li>
+  </ol>
+</div></section>
+
+<section id="parts" style="padding-top:0"><div class="wrap">
+  <h2>Use all of it, or just one part.</h2>
+  <p class="lede">Start where it helps most. Everything shares the same data, so adding the rest later takes no moving.</p>
+  <div class="parts">
+    <div><h3>Full system</h3><p>New website, office app, crew phones and the customer link, all connected. Prices and photos on the website change from the app.</p></div>
+    <div><h3>Just the app</h3><p>Keep the website you have. Add a button that opens our estimate page, and every request lands in the office app.</p></div>
+    <div><h3>Just the website</h3><p>A fast new site with the instant estimate and date requests. Requests arrive in a simple inbox until you want the rest.</p></div>
+  </div>
+</div></section>
+
+<section id="sides" style="padding-top:0"><div class="wrap">
+  <h2>Two sides, one set of data.</h2>
+  <p class="lede">Customers get a simple site and one link for their move. The business gets the office desk, dispatch and a phone app for every crew member.</p>
+  <div class="sides">
+    <div class="side c">
+      <h3>Customer side</h3><p class="who">What a family moving in Denver sees, on any phone.</p>
+      <a class="row" href="/estimate"><b>Smart estimator</b><span>Chats with the customer, room by room, until it has the full list. Then gives a rough estimate and saves it to the office app. Type or talk.</span><em>Open</em></a>
+      <a class="row" href="/site/"><b>Website with instant estimate</b><span>Cubic feet, crew, truck and hours from the rooms you pick. English and Spanish.</span><em>Open</em></a>
+      <a class="row" href="/site/#book"><b>Ask for a move date</b><span>Calendar with likely-open days and arrival windows. The office confirms.</span><em>Open</em></a>
+      <a class="row" href="/move/demo"><b>Your move portal</b><span>Status, invoice, e-sign, checklist, box labels and a share link for family.</span><em>Open</em></a>
+      <a class="row" href="/track/demo"><b>Crew tracking</b><span>Booked, crew out, loading, driving, done, with the arrival window.</span><em>Open</em></a>
+      <a class="row" href="/site/pay.html"><b>Pay and tip</b><span>Cash or card on the day. Tips split evenly across the crew.</span><em>Open</em></a>
+      <a class="row" href="/site/checklist.html"><b>Moving checklist</b><span>A four-week countdown to moving day.</span><em>Open</em></a>
+    </div>
+    <div class="side b">
+      <h3>Business side</h3><p class="who">For the owner, the office, dispatch and the crews. One tap per role, PIN <span class="pin">1234</span>.</p>
+      <a class="row" href="https://solvinglife-books-staging-web.linaskerbelis.workers.dev/moving-demo/" target="_blank" rel="noopener"><b>Owner and office desk</b><span>Today's work, revenue, profit, leads, invoices, payroll and 1099s.</span><em>&#8599;</em></a>
+      <a class="row" href="https://solvinglife-books-staging-web.linaskerbelis.workers.dev/moving-demo/" target="_blank" rel="noopener"><b>Estimator</b><span>New requests, quotes, contracts and e-sign.</span><em>&#8599;</em></a>
+      <a class="row" href="https://solvinglife-books-staging-web.linaskerbelis.workers.dev/moving-demo/" target="_blank" rel="noopener"><b>Crew phone app</b><span>Today's job, time clock, photos and messages. Prices stay hidden.</span><em>&#8599;</em></a>
+      <a class="row" href="https://solvinglife-books-staging-web.linaskerbelis.workers.dev/moving-demo/" target="_blank" rel="noopener"><b>Dispatch board</b><span>Crews, trucks and arrival times on a day timeline, with double-booking alerts.</span><em>&#8599;</em></a>
+      <a class="row" href="https://ms-demo-deck.linaskerbelis.workers.dev/" target="_blank" rel="noopener"><b>Product tour</b><span>A short walkthrough of Moving Systems for owners.</span><em>&#8599;</em></a>
+    </div>
+  </div>
+</div></section>
+
+<section id="features" style="padding-top:0"><div class="wrap">
+  <h2>Everything a local mover runs on.</h2>
+  <p class="lede">Built for crews of up to 10 trucks. Works on phone, tablet and PC, and keeps working when the signal drops.</p>
+  <div class="feat">
+    <div><h4>Sales</h4><ul><li>Website estimate by rooms or square feet</li><li>Requests that a manager approves</li><li>Quotes with accept-and-sign</li><li>Lead sources and lost reasons</li><li>Close rate and booked vs quoted</li></ul></div>
+    <div><h4>Dispatch and crews</h4><ul><li>Day timeline for crews and trucks</li><li>Double-booking and truck-in-shop alerts</li><li>Crew availability and confirmations</li><li>Time clock and job photos</li><li>License and DOT medical expiry alerts</li></ul></div>
+    <div><h4>Money</h4><ul><li>Invoices, deposits and balances</li><li>Cash, check, Zelle, Venmo and card</li><li>Tips split across the crew</li><li>Weekly crew pay and 1099-NEC list</li><li>Expenses, profit and QuickBooks export</li></ul></div>
+    <div><h4>Customer</h4><ul><li>One link for the whole move</li><li>E-sign contract and sign-off</li><li>Box labels and condition photos</li><li>Family share link, English and Spanish</li><li>Review request sent to every customer</li></ul></div>
+    <div><h4>Control</h4><ul><li>Roles and permissions per person</li><li>Crew never see prices unless allowed</li><li>Claims with notes and settlement</li><li>Contract settings per company</li><li>Ten color themes, light and dark</li></ul></div>
+    <div><h4>Platform</h4><ul><li>Installs as an app on phones</li><li>Works offline and syncs later</li><li>Fast on any phone</li><li>No add-ons to buy</li><li>Your data stays yours</li></ul></div>
+  </div>
+  <p class="note">Some features are shown as demo screens in this demo.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b style="color:#fff">Moving Systems</b> is made by Solving Life LLC, a Filipino-American, family-owned business in Arvada, Colorado. Want it for your moving company? Email <a href="mailto:info@solvinglifellc.com">info@solvinglifellc.com</a> or visit <a href="https://solvinglifellc.com/">solvinglifellc.com</a>.</p>
+  <p style="margin:0">Demo data only. Moving Brothers LLC's real site is <a href="https://www.movingbrothers.net/">movingbrothers.net</a>.</p>
+</div></footer>
+</body>
+</html>
