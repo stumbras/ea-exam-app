@@ -53,10 +53,14 @@
 .ai-done{padding:18px;border-top:1px solid var(--line)}
 .ai-done h2{font-family:Fraunces,serif;margin:0 0 8px;font-size:24px}
 .ai-done ul{margin:6px 0 14px;padding-left:1.2em}
+#ai-pg{padding:14px 18px 6px;background:#fff;border-bottom:1px solid var(--line)}#ai-pg .l{display:flex;justify-content:space-between;font:600 14px Outfit,sans-serif;color:var(--muted);margin-bottom:6px}#ai-pg .b{height:10px;border-radius:999px;background:#E2E8F0;overflow:hidden}#ai-pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0F766E,#F59E0B);transition:width .4s}
+#ai-pk{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 0}#ai-pk button{border:2px solid #0F766E;background:#fff;color:#0F766E;border-radius:999px;padding:9px 14px;font:600 15px Outfit,sans-serif;min-height:44px;cursor:pointer}#ai-pk button:hover,#ai-pk button:focus-visible{background:#0F766E;color:#fff}
 </style>
 <section class="ai-hero"><div class="wrap"><h1>Talk to our tax intake assistant</h1><p>Answer a few easy questions by typing or by voice. You get your document checklist right away, and our office follows up with a written quote. No account needed.</p></div></section>
 <div class="wrap"><div class="ai-box">
+<div id="ai-pg" aria-live="polite"><div class="l"><span id="ai-pl">Step 1 of 8 · Need</span><span id="ai-pp">0%</span></div><div class="b"><i id="ai-pb"></i></div></div>
 <div id="ai-log" aria-live="polite"></div>
+<div id="ai-pk" aria-label="Quick answers"></div>
 <form id="ai-form"><textarea id="ai-txt" rows="1" placeholder="Type your answer…" aria-label="Your answer"></textarea>
 <button type="button" class="ai-b ai-mic" id="ai-mic" hidden aria-label="Speak your answer">🎤</button>
 <button type="button" class="ai-b ai-talk" id="ai-talk" hidden aria-pressed="false">Talk</button>
@@ -68,19 +72,25 @@
 (function(){
 var log=document.getElementById("ai-log"),txt=document.getElementById("ai-txt"),form=document.getElementById("ai-form"),busy=false,msgs=[];
 var HELLO="Hi! I'm the Solving Life LLC intake assistant. I'll ask a few quick questions so our office can help you. What do you need help with: a tax return, an ITIN, bookkeeping, an IRS letter, or something else?";
-try{msgs=JSON.parse(sessionStorage.getItem("sl_ai")||"[]")}catch(e){msgs=[]}
+var HELLO0="STEP: 1/8 Need\n"+HELLO+"\nCHOICES: Tax return | ITIN | Bookkeeping | IRS letter | Start a tax business";
+try{msgs=JSON.parse(sessionStorage.getItem("sl_ai2")||"[]")}catch(e){msgs=[]}
+function strip(c){return String(c).replace(/^\s*STEP:.*$/im,"").replace(/^\s*CHOICES:.*$/im,"").trim()}
+function pg(s){if(!s)return;var n=Math.max(1,Math.min(s.of||8,s.n||1)),of=s.of||8,p=s.label==="Done"?100:Math.round((n-1)/of*100);document.getElementById("ai-pl").textContent="Step "+n+" of "+of+" · "+(s.label||"");document.getElementById("ai-pp").textContent=p+"%";document.getElementById("ai-pb").style.width=p+"%"}
+function pk(l){var p=document.getElementById("ai-pk");p.innerHTML="";(l||[]).forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){txt.value=c;form.requestSubmit()};p.appendChild(b)})}
 function add(r,t){var d=document.createElement("div");d.className="ai-m "+(r==="user"?"me":"bot");d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
-function save(){try{sessionStorage.setItem("sl_ai",JSON.stringify(msgs))}catch(e){}}
-add("assistant",HELLO);msgs.forEach(function(m){add(m.role,m.content)});
+function save(){try{sessionStorage.setItem("sl_ai2",JSON.stringify(msgs))}catch(e){}}
+add("assistant",HELLO);msgs.forEach(function(m){add(m.role,m.role==="user"?m.content:strip(m.content))});
+(function(){var l=msgs[msgs.length-1];if(!msgs.length){pk(["Tax return","ITIN","Bookkeeping","IRS letter","Start a tax business"]);return}if(l&&l.role==="assistant"){var sm=/STEP:\s*(\d+)\s*\/\s*(\d+)\s*(.*)/i.exec(l.content),cm=/CHOICES:\s*(.+)/i.exec(l.content);if(sm)pg({n:+sm[1],of:+sm[2],label:sm[3].trim()});if(cm)pk(cm[1].split("|").map(function(x){return x.trim()}))}})();
 function done(j){var b=document.getElementById("ai-done");b.hidden=false;form.hidden=true;
-  b.innerHTML="<h2>Thank you! Reference "+j.ref+"</h2><p></p><b>Start gathering these:</b><ul></ul><p>Our office will text or email you soon with next steps and a written quote. Want to send documents now? Use the <a href='/get-started'>client portal link on the start page</a>.</p>";
+  b.innerHTML="<h2>Thank you! Reference "+j.ref+"</h2><p></p><b>"+(j.partner?"Your next steps:":"Start gathering these:")+"</b><ul></ul><p>Our office will text or email you soon with next steps and a written quote. Want to send documents now? Use the <a href='/get-started'>client portal link on the start page</a>.</p>";
   b.querySelector("p").textContent=j.summary||"";var ul=b.querySelector("ul");(j.docs||[]).forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li)});
-  try{sessionStorage.removeItem("sl_ai")}catch(e){};talkOn=false;setTalk()}
-form.addEventListener("submit",function(e){e.preventDefault();var s=txt.value.trim();if(!s||busy)return;txt.value="";add("user",s);msgs.push({role:"user",content:s});save();busy=true;
+  try{sessionStorage.removeItem("sl_ai2")}catch(e){};pg({n:1,of:1,label:"Done"});talkOn=false;setTalk()}
+form.addEventListener("submit",function(e){e.preventDefault();var s=txt.value.trim();if(!s||busy)return;txt.value="";pk([]);var um=add("user",s);msgs.push({role:"user",content:s});save();busy=true;
   var w=add("assistant","Thinking…");w.classList.add("wait");
-  fetch("/api/ai/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"assistant",content:HELLO}].concat(msgs)})}).then(function(r){return r.json()}).then(function(j){w.remove();busy=false;
+  fetch("/api/ai/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"assistant",content:HELLO0}].concat(msgs)})}).then(function(r){return r.json()}).then(function(j){w.remove();busy=false;
     if(j.error){add("assistant",j.error);return}
-    add("assistant",j.reply);msgs.push({role:"assistant",content:j.reply});save();if(j.done)done(j);else speak(j.reply)})
+    if(j.redact){um.textContent="[removed for your safety]";msgs[msgs.length-1].content="[removed]"}
+    add("assistant",j.reply);pg(j.step);pk(j.choices);msgs.push({role:"assistant",content:(j.step?"STEP: "+j.step.n+"/"+j.step.of+" "+j.step.label+"\n":"")+j.reply+(j.choices&&j.choices.length?"\nCHOICES: "+j.choices.join(" | "):"")});save();if(j.done)done(j);else speak(j.reply)})
   .catch(function(){w.remove();busy=false;add("assistant","Connection problem. Please send that again.")})});
 txt.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById("ai-mic"),rec=null;
@@ -90,7 +100,7 @@ if(SR){mic.hidden=false;mic.onclick=function(){if(rec){rec.stop();return}rec=new
 var TTS=window.speechSynthesis,talk=document.getElementById("ai-talk"),talkOn=false;
 function setTalk(){talk.classList.toggle("on",talkOn);talk.setAttribute("aria-pressed",talkOn);if(!talkOn&&TTS)TTS.cancel()}
 function speak(s){if(!talkOn||!TTS)return;var u=new SpeechSynthesisUtterance(String(s));u.lang=navigator.language||"en-US";u.onend=function(){if(talkOn&&SR&&!busy&&!rec)mic.click()};TTS.cancel();TTS.speak(u)}
-if(TTS&&SR){talk.hidden=false;talk.onclick=function(){talkOn=!talkOn;setTalk();if(talkOn){var l=msgs.filter(function(m){return m.role==="assistant"}).pop();speak(l?l.content:HELLO)}}}
+if(TTS&&SR){talk.hidden=false;talk.onclick=function(){talkOn=!talkOn;setTalk();if(talkOn){var l=msgs.filter(function(m){return m.role==="assistant"}).pop();speak(l?strip(l.content):HELLO)}}}
 })();
 </script>
 </main>
