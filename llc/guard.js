@@ -56,6 +56,8 @@ export function cleanReply(text, opts = {}) {
     if (!t) t = "The office will send your exact price after reviewing your list. Let's keep going.";
   }
   t = t.replace(CLAIMS, "");
+  // A read-back must show the details. A bare "Is everything right?" becomes a step to the server-built summary.
+  if (/everything right\?/i.test(t) && t.split("\n").filter(x => x.trim()).length < 3) { t = "That's everything I need. Tap Yes and I'll show your summary to check."; choices = ["Yes"]; }
   if (t.length > 700) t = t.slice(0, 700).replace(/\s+\S*$/, "") + "…";
   return { text: t, step, choices };
 }
