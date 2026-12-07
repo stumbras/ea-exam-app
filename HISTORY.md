@@ -3497,3 +3497,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-06: llc blog post 'missed a tax year': replaced dead Taxpayer Advocate link (404) with IRS 'Time you can claim a credit or refund'.
 - 2026-12-06: added llc/moving-systems/demo.html (Moving Systems demo hub, served at getmovingbrothers.com by the getmovingbrothers-demo Worker) and llc/img/moving-systems/ screenshots.
 - 2026-12-06: Moving Systems demo hub: guided 'one real day' tour (8 steps, who/what/replaces, deep links) and 'use all or part' section.
+- 2026-12-06: demo hub: smart estimator links, removed tech-stack wording (owner: don't show how it works).
