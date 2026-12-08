@@ -3588,3 +3588,51 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-05 Kids app: battle on top, battle record with badges, who is online and challenge
 - 2026-12-05 Keep the solvinglifellc.com preview out of search engines (#17)
 - 2026-12-05 Update the partners page copy and add Partner login. (#16)
+
+- 2026-12-08 Dec 8 2026: Partners: free onboarding waitlist (training, PTIN and EFIN guidance now; branded software after bureau approval); Academy and Tax Preparer Path CTAs point to the waitlist, no charging
+- 2026-12-07 Dec 7 2026 AI tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA; sync worker calls HQ over a private service binding (no secret); SEO binding kept in sync/wrangler.jsonc
+- 2026-12-07 tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA
+- 2026-12-07 [site] New phone (720) 640-1644 everywhere; SMS consent on forms; SMS sections in privacy and terms (10DLC)
+- 2026-12-07 llc: ITIN-for-spouse landing page, ITIN service open
+- 2026-12-07 llc: site-wide design polish (tinted buttons, phone header, cards, inner-page bands)
+- 2026-12-06 llc: softly hide partners page until bureau approval; courses stay open
+- 2026-12-06 llc: bold partners page redesign with office app showcase
+- 2026-12-06 HISTORY: guard read-back fix
+- 2026-12-06 llc: bare read-back question now leads to the full summary
+- 2026-12-06 llc/moving-systems: show truck-on-the-map GPS on the CRM page
+- 2026-12-06 llc: smarter AI tax intake with steps, guardrails, partner track and alerts
+- 2026-12-06 moving-systems: customer movers site, CRM showcase, moving tips pages
+- 2026-12-06 llc: restore site files reverted by 29bfb41; new blog covers; AI tax intake page
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs
+- 2026-12-06 Dec 6 2026 · Solving Life Tax Academy, partner package front and center: Academy: bold partner funnel, free badge hidden in the course
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs (sync_src copies only t*.js)
+- 2026-12-06 Dec 6 2026 · Tax Preparer Path, training videos: Training videos: all 9 episodes with handouts in the Tax Preparer Path
+- 2026-12-06 HISTORY: partners subdomain, estimator talk mode, VPS lead alerts
+- 2026-12-06 llc: demo hub - smart estimator links, no tech-stack details
+- 2026-12-06 llc: Moving Systems demo hub - real-day guided tour and all-or-part section
+- 2026-12-06 llc: Moving Systems demo hub page and screenshots for getmovingbrothers.com
+- 2026-12-06 llc: fix dead IRS link in refund-statute post
+- 2026-12-06 About: all business lines and websites in Meet Cristy section
+- 2026-12-06 Main site: Meet Cristy section with photo, all businesses and socials
+- 2026-12-06 Main site: Filipino-American, family-owned wording on all pages
+- 2026-12-06 About page: Cristy's TikTok and Facebook links
+- 2026-12-06 Main site: Cristy Esplanada as public face, remove founder name and unverified years claim
+- 2026-12-06 Stripe groundwork: partner fee checkout and signed webhook in the site worker (off until secrets are set)
+- 2026-12-06 Solving Life Tax Academy entrance; Tax Preparer Path units 4-7 (more returns, fees, other software, running a tax business)
+- 2026-12-06 Admin hub: Threads inbox and Mentions from a Google Sheet
+- 2026-12-06 Tax Preparer Path: partner launch checklist (PTIN, EFIN, office setup)
+- 2026-12-06 solvinglifellc.com preview: /courses page for the Tax Preparer Path and Enrolled Agent exam practice
+- 2026-12-06 Tax Preparer Path: unit 0, U.S. taxes from zero, for learners new to the system
+- 2026-12-06 Tax Preparer Path: lesson on earning client trust with allowed IRS wording
+- 2026-12-06 Tax Preparer Path: first-contact lesson, Intuit Academy pointer, partner sign-up form and ads
+- 2026-12-06 Tax Preparer Path: real engagement letter, on-screen signing, animated software steps, plain-word notes
+- 2026-12-06 Tax Preparer Path: unit 3, practice returns from the Drive training handouts
+- 2026-12-06 Tax Preparer Path: unit 2, clients and their documents
+- 2026-12-06 Tax Preparer Path: a separate course, stage 1
+- 2026-12-05 Kids app: Chat button on the top banner; shorter banner so the Message Board stays on the first screen
+- 2026-12-05 Kids app: pick the game (or a random one) when challenging a player
+- 2026-12-05 Kids app: open on the main page, one-tap sound switch
+- 2026-12-05 Kids app: the online list shows each player's own nickname
+- 2026-12-05 Kids app: battle on top, battle record with badges, who is online and challenge
+- 2026-12-05 Keep the solvinglifellc.com preview out of search engines (#17)
+- 2026-12-05 Update the partners page copy and add Partner login. (#16)
