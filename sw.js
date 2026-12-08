@@ -13,7 +13,7 @@ self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.add
 async function saveOpenPages(){const c=await caches.open(CACHE);for(const w of await self.clients.matchAll({type:"window",includeUncontrolled:true})){if(!w.url.startsWith(BASE))continue;const key=navKey(w.url);if(await c.match(key))continue;try{const res=await fetch(key,{cache:"no-cache"});if(res&&res.ok&&!res.redirected)await c.put(key,res)}catch(_){}}}
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==FONTS&&k!==AUDIO&&k!==FORMS&&k!==SHORTS).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(saveOpenPages))});
 // kids videos: served from the saved copy (with byte ranges, which phones need for video), otherwise from the network while a full copy is saved in the background
-const MEDIA=/^https:\/\/solvinglifellc-site\.linaskerbelis\.workers\.dev\/media\/(shorts|rewards)\/[a-z0-9_]+\.(mp4|jpg)$/i,SAVING=new Set();
+const MEDIA=/^https:\/\/www\.solvinglifellc\.com\/media\/(shorts|rewards)\/[a-z0-9_]+\.(mp4|jpg)$/i,SAVING=new Set();
 async function rangeFrom(res,range){const buf=await res.arrayBuffer(),n=buf.byteLength,h={"Content-Type":"video/mp4","Accept-Ranges":"bytes"};
   const m=/bytes=(\d*)-(\d*)/.exec(range||"");if(!m||(m[1]===""&&m[2]===""))return new Response(buf,{status:200,headers:{...h,"Content-Length":String(n)}});
   let a=m[1]===""?Math.max(0,n-+m[2]):+m[1],b=m[1]!==""&&m[2]!==""?Math.min(+m[2],n-1):n-1;if(a>=n)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+n}});
