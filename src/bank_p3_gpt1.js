@@ -1,4 +1,4 @@
-/* ---- Part 3 questions from GPT batch 1 (Version 2026-11-26s): Linas outsourced a first batch to GPT with our prompt and pasted it in.
+/* ---- Part 3 questions from GPT batch 1 (Version 2026-11-26s): the owner outsourced a first batch to GPT with our prompt and pasted it in.
    Kept 53 of 56 (dropped 3 that were unclear or not well supported), mapped difficulty words to numbers, and moved the
    power-of-attorney and interview questions to domain 2. Wrong answers that gave the right one away by length were rewritten below. */
 Q(3,1,1,"Which Treasury Department publication contains the rules governing practice before the IRS?","Circular 230",["Publication 17", "Publication 947", "Internal Revenue Manual"],"Treasury Department Circular 230 governs practice before the IRS, including eligibility, duties, and disciplinary procedures.");

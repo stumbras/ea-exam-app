@@ -1,4 +1,4 @@
-/* ---- Part 3 questions, set 10 (Version 2026-11-26p): Linas is taking Part 3 next ("push 3 ... make part 3 ready in app now").
+/* ---- Part 3 questions, set 10 (Version 2026-11-26p): the owner is taking Part 3 next ("push 3 ... make part 3 ready in app now").
    A topic count over all Part 3 cards and questions (/tmp/p3cov.js) found these areas with five or fewer items, so each gets
    new exam-style questions: estimated tax penalty, taxpayer record keeping, §10.26 notaries, §§6700/6701, Fast Track,
    injured spouse, third-party contacts, §10.33 best practices, expedited suspension, §7407 injunctions, types of examination,

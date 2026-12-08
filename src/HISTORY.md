@@ -3749,3 +3749,62 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-08 ~07:40 MT (Claude, cloud-dec8): solvinglifewith.com phone number, by the owner's explicit instruction ('do 1'). Only the number changed in 12 files under company/ (about, apps, giveaway, upload, terms, index, four city pages, bookkeeping-services-denver, llms.txt): (720) 432-0981 and +17204320981 became (720) 640-1644 and +17206401644, 34 places. Nothing else in company/ was touched and no wrangler command was run. Committed to main and pushed to branch site with src/tmp/push_site.sh. NOT LIVE YET: the production Worker solvinglife-site does not deploy on push (its last deployment was Dec 5, 2026 by API), so solvinglifewith.com still shows the old number until someone deploys company/ on purpose with the owner's go. Undo: git revert this commit and run push_site.sh again.
 - 2026-12-08 ~07:43 MT (Claude, cloud-dec8): Brand system 2027, step 2: every main page of solvinglifellc.com now opens with the same navy title band as the home hero. 30 pages in llc/ (services, city pages, pricing, about, contact, faq, courses, apps, legal pages, blog index): the h1 and its lead moved out of the first content block into <section class="hero page-hero"> with a gold 'Solving Life LLC' kicker; rules appended to llc/style.css (.page-hero). Not changed: ai-intake (own hero), get-started, blog posts. Checked at 390 and 1280 wide, no sideways scroll, one h1 per page. site_llc/build_site.py does not produce this markup yet. Undo: git revert this commit.
 - 2026-12-08 ~07:50 MT (Claude, cloud-dec8): Brand system 2027, step 3: study app colours, version 'Dec 8 2026 · Brand colours 2027 in the study app'. Only the colour tokens in src/app.html changed, so every section follows: light theme page background is warm cream (#F3EDE1, was blue-grey), lines #C9BFA9, text navy #0A1B33, action teal #0A6B58; dark theme background is brand navy #0A1B33 with cards #13294B and cream text #FBF6EC. Layout, buttons and the red main button are unchanged. The start screen's own coloured cards (Tax Preparer Path, foundation course) keep their old gradients for now. Tests: t_coach.js 30 pass, t_tp.js 221 pass; checked EA home and a question screen at 390 wide in light and dark. Undo: put the old values back in the three token blocks at the top of src/app.html (old light --bg #e9eef5, --line #b4c0cf, --accent #075e55; old dark --bg #090f18, --surface #141e2c), rebuild and ship.
+
+- 2026-12-08 Dec 8 2026 · Brand colours 2027: Study app uses the 2027 brand colours (cream and navy), tokens only
+- 2026-12-08 HISTORY: study app brand colours
+- 2026-12-08 HISTORY: correct times; solvinglifewith.com phone is in the source but not live
+- 2026-12-08 llc: navy title band on inner pages (brand system 2027, step 2)
+- 2026-12-08 company: business phone (720) 640-1644 (number only, owner's instruction)
+- 2026-12-08 Old phone number out of three site videos (new brand end card), podcast feeds and episode data
+- 2026-12-08 Dec 8 2026 · Partner offer in the Academy: Course partner pitch shows the published partner terms, brand colours
+- 2026-12-08 llc: phone alert and waitlist page for partner sign-ups; HISTORY for course pitch
+- 2026-12-08 Dec 8 2026 · EA AI coach: EA AI coach: study plan, readiness by topic and daily plan on the EA home
+- 2026-12-08 llc: AI intake states the published partner terms; HISTORY for partner emails and EA coach
+- 2026-12-08 llc/partners: why we are different, comparison and pay/keep/get with published numbers
+- 2026-12-08 Brand system 2027: DESIGN.md, new home and partners heroes, tokens; drop e-file provider line until EFIN is active
+- 2026-12-08 llc: restore phone and SMS consent lost in merge 6f987f4; fix blog tag links and VITA link; SEO pass (og images, partners indexable)
+- 2026-12-08 llc: host partner 2027 ad images under /img for social posting
+- 2026-12-08 social: partner program 2027 ad images (square and story)
+- 2026-12-08 llc: partner waitlist wording in AI intake; partners page contact email info@solvinglifellc.com
+- 2026-12-08 Dec 8 2026: Partners: free onboarding waitlist (training, PTIN and EFIN guidance now; branded software after bureau approval); Academy and Tax Preparer Path CTAs point to the waitlist, no charging
+- 2026-12-07 Dec 7 2026 AI tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA; sync worker calls HQ over a private service binding (no secret); SEO binding kept in sync/wrangler.jsonc
+- 2026-12-07 tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA
+- 2026-12-07 [site] New phone (720) 640-1644 everywhere; SMS consent on forms; SMS sections in privacy and terms (10DLC)
+- 2026-12-07 llc: ITIN-for-spouse landing page, ITIN service open
+- 2026-12-07 llc: site-wide design polish (tinted buttons, phone header, cards, inner-page bands)
+- 2026-12-06 llc: softly hide partners page until bureau approval; courses stay open
+- 2026-12-06 llc: bold partners page redesign with office app showcase
+- 2026-12-06 HISTORY: guard read-back fix
+- 2026-12-06 llc: bare read-back question now leads to the full summary
+- 2026-12-06 llc/moving-systems: show truck-on-the-map GPS on the CRM page
+- 2026-12-06 llc: smarter AI tax intake with steps, guardrails, partner track and alerts
+- 2026-12-06 moving-systems: customer movers site, CRM showcase, moving tips pages
+- 2026-12-06 llc: restore site files reverted by 29bfb41; new blog covers; AI tax intake page
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs
+- 2026-12-06 Dec 6 2026 · Solving Life Tax Academy, partner package front and center: Academy: bold partner funnel, free badge hidden in the course
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs (sync_src copies only t*.js)
+- 2026-12-06 Dec 6 2026 · Tax Preparer Path, training videos: Training videos: all 9 episodes with handouts in the Tax Preparer Path
+- 2026-12-06 HISTORY: partners subdomain, estimator talk mode, VPS lead alerts
+- 2026-12-06 llc: demo hub - smart estimator links, no tech-stack details
+- 2026-12-06 llc: Moving Systems demo hub - real-day guided tour and all-or-part section
+- 2026-12-06 llc: Moving Systems demo hub page and screenshots for getmovingbrothers.com
+- 2026-12-06 llc: fix dead IRS link in refund-statute post
+- 2026-12-06 About: all business lines and websites in Meet Cristy section
+- 2026-12-06 Main site: Meet Cristy section with photo, all businesses and socials
+- 2026-12-06 Main site: Filipino-American, family-owned wording on all pages
+- 2026-12-06 About page: Cristy's TikTok and Facebook links
+- 2026-12-06 Main site: Cristy Esplanada as public face, remove founder name and unverified years claim
+- 2026-12-06 Stripe groundwork: partner fee checkout and signed webhook in the site worker (off until secrets are set)
+- 2026-12-06 Solving Life Tax Academy entrance; Tax Preparer Path units 4-7 (more returns, fees, other software, running a tax business)
+- 2026-12-06 Admin hub: Threads inbox and Mentions from a Google Sheet
+- 2026-12-06 Tax Preparer Path: partner launch checklist (PTIN, EFIN, office setup)
+- 2026-12-06 solvinglifellc.com preview: /courses page for the Tax Preparer Path and Enrolled Agent exam practice
+- 2026-12-06 Tax Preparer Path: unit 0, U.S. taxes from zero, for learners new to the system
+- 2026-12-06 Tax Preparer Path: lesson on earning client trust with allowed IRS wording
+- 2026-12-06 Tax Preparer Path: first-contact lesson, Intuit Academy pointer, partner sign-up form and ads
+- 2026-12-06 Tax Preparer Path: real engagement letter, on-screen signing, animated software steps, plain-word notes
+- 2026-12-06 Tax Preparer Path: unit 3, practice returns from the Drive training handouts
+- 2026-12-08 07:56 to 08:00 MT (Claude, cloud-dec8): INCIDENT on solvinglifewith.com, rolled back. The owner said 'deploy' for the phone change. I pushed main plus a restored company/wrangler.jsonc to the branch do-not-deploy-solvinglife-site, which the solvinglife-site Workers Builds trigger watches; the build ran 'npx wrangler deploy' and published version 580 at 14:58:36 UTC. That version was company/ only: it dropped the site's Worker script (the edge code that adds the visit tracker, JSON-LD and footer), the run-worker-first routing, the /bookkeeper/ and /organizer/ apps and their headers, and the redirects. I saw the pages had shrunk, checked the versions, and at 14:59:52 UTC redeployed version 579 (722bc88a-61b8-4d3a-978b-47486891e6d6, the Dec 5 API deploy) at 100%. Checked after: /about is 38,825 bytes again with the tracker, /bookkeeper/ and /organizer/ answer 200. The site was wrong for about 76 seconds. Result: solvinglifewith.com is exactly as before, so it still shows (720) 432-0981. LESSON: the live solvinglife-site is NOT company/ alone. It is a Worker with its own script plus assets that include bookkeeper and organizer, deployed by API from another source. Never deploy it from company/ and never push to do-not-deploy-solvinglife-site. To change anything on solvinglifewith.com, first find the session or repo that made the Dec 5 API deploys (versions 576 to 579) and use its process. The branch do-not-deploy-solvinglife-site still exists on GitHub because this session could not delete it; delete it in GitHub (it only builds when pushed to). company/ on main keeps the new number for the next proper deploy.
+- 2026-12-08 ~08:15 MT (Claude, cloud-dec8): Process, by the owner's instruction ('I want a process set up to avoid such silly mistakes'). CLAUDE.md has a new section 'Proof before done': anything that sends must pass one real test to our own inbox before it is called live; any Worker deploy must compare the live version with what is being published and note the rollback version first; solvinglife-site is never deployed from company/; changed numbers and claims are searched for everywhere afterwards; failures go in the first line of a report. src/tmp/ship.sh has GUARD 2: it now copies llc/, site_llc/, company/, sync/ and the docs from the repo into the build folder by itself before shipping, which removes the stale-copy rollback that hit the main site on Dec 6 and Dec 7.
+- Dec 8 2026 08:55 (cloud-dec8): PROOF PASS, main site. Crawled live www.solvinglifellc.com: 60 sitemap pages, 68 internal links, 67 images, all 200, no old phone, one h1 and a share image on every page. Script: /home/claude/work/livecrawl.py (session only).
+- Dec 8 2026 08:55 (cloud-dec8): OWNER OUT OF PUBLIC VIEW (owner's rule: Cristy Ann Esplanada is the public face). What: (1) all 5 podcast feeds (root and llc/media) and the study app's media links now use www.solvinglifellc.com instead of the account web address that contains the owner's name (168 links; same files, checked 200 on both hosts); sw.src.js cache rule updated to the same host; (2) owner's first name removed from 6 code comments that shipped inside the app (bank_p2_gpt1, bank_p3_diag1, bank_p3_gap10, bank_p3_gpt1, kids_board). (3) Tax Preparer Path hero, start card and slides recoloured to the 2027 brand (navy, teal, gold) in tp_path.js. Tests: t_tp 221 pass, t_coach all pass. NOT changed, still carry the account address: visit counter and kids boards (solvinglife-seo, kids-lobby), partner login link in llc/config.js (sltax-partner-staging-web), moving demo links (solvinglife-books-staging-web), and company/ (production, not deployable from here). They need branded addresses added to those Workers first (owner's yes). Undo: git revert this commit.

@@ -1,4 +1,4 @@
-/* ---- Part 3 diagnostic set 1 (Version 2026-11-26r): Linas shared a 50-question Part 3 practice set from another AI
+/* ---- Part 3 diagnostic set 1 (Version 2026-11-26r): the owner shared a 50-question Part 3 practice set from another AI
    and asked "add all to app". Same 50 topics and correct answers, but the wrong answers were rewritten: the original ones were
    too easy to rule out ("whichever partner pays more"), so each now sounds plausible and is about as long as the right one.
    Two answers were tightened to match the rules exactly (Q1 §10.21 duty, Q49 e-file mandate). */

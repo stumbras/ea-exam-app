@@ -2,7 +2,7 @@
 # Run from site_practice.py (uses OUT, SITE, FOOT and the header there).
 import html as _h, json as _j, re as _re, os as _os
 _MEDIA = "/home/claude/ea-exam-app/llc/media/"
-_FEED = "https://solvinglifellc-site.linaskerbelis.workers.dev/media/"
+_FEED = "https://www.solvinglifellc.com/media/"
 _SHOWS = [
     ("podcast.xml", "Enrolled Agent Exam Prep: Free EA Course",
      "https://open.spotify.com/show/0NRGZiPQCCfqHR0qGIvviF",

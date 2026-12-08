@@ -2,7 +2,7 @@
    Pure-fun comedy reels with the Genius Shorts cast. They are rewards for learning, never free scrolling:
    finishing today's Mission Path unlocks one reel free (once a day), or a reel can be unlocked for 2 🎟️ (tickets only come
    from learning). Unlocked reels can be rewatched any time. Videos: solvinglifellc-site /media/rewards/<id>.mp4 + .jpg. */
-const KRW_BASE="https://solvinglifellc-site.linaskerbelis.workers.dev/media/rewards/",KRW_COST=2;
+const KRW_BASE="https://www.solvinglifellc.com/media/rewards/",KRW_COST=2;
 function kRwK(){const k=KS();k.rw=k.rw||{u:{},free:""};k.rw.u=k.rw.u||{};return k.rw}
 function kRwFree(){try{return !!kRot().pathBon&&kRwK().free!==kToday()}catch(_){return false}}
 function kRwCard(){if(typeof KREWARDS==="undefined"||!KREWARDS.length)return "";const R=kRwK(),n=Object.keys(R.u).length,fr=kRwFree();

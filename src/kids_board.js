@@ -1,8 +1,8 @@
-/* ================= Kids: 💬 Message Board (owner Nov 30 2026: "add message board, real live chat moderated by me Linas
+/* ================= Kids: 💬 Message Board (owner Nov 30 2026: "add message board, real live chat moderated by me the owner
    and Tomas, people can add feature requests or chat"; "add warning that bad behavior will be recorded, tracked and reported") =================
    Server: solvinglife-seo /mb. Every player post waits for a grown-up moderator to approve it (moderator page: mod.html with
    the moderator key). Links, emails, phone numbers, addresses, usernames and meet-ups are refused. Tomas's posts appear at once
-   with his App Creator badge; Linas's posts appear as Admin. The board refreshes every 10 s while open. */
+   with his App Creator badge; the owner's posts appear as Admin. The board refreshes every 10 s while open. */
 const KMBURL="https://solvinglife-seo.linaskerbelis.workers.dev/mb";
 let kMbData={m:[],mine:[]},kMbBusy=false,kMbTimer=null,kMbKind="chat",kMbMsg="";
 function kMbId(){try{return kLbK().id}catch(_){return ""}}

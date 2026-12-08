@@ -1,4 +1,4 @@
-/* ---- Part 2 questions from GPT batch 1 (Version 2026-11-26t): Linas pasted GPT's "exam-level" Part 2 samples.
+/* ---- Part 2 questions from GPT batch 1 (Version 2026-11-26t): the owner pasted GPT's "exam-level" Part 2 samples.
    Checked each calculation. Kept 5; GPT's first copy of the partner-basis question had the wrong answer ($26,000) and was
    dropped, and the C corporation distribution question was corrected: its answer said $30,000 return of capital, but with only
    $20,000 of stock basis the split is $50,000 dividend, $20,000 return of capital and $10,000 capital gain. */

@@ -1,5 +1,5 @@
 /* 🎬 Genius Shorts screens. Needs kids_shorts_data.js. Loaded after kids_coach.js. */
-const KSH_BASE="https://solvinglifellc-site.linaskerbelis.workers.dev/media/shorts/";
+const KSH_BASE="https://www.solvinglifellc.com/media/shorts/";
 function kShK(){const k=KS();k.shorts=k.shorts||{};return k.shorts}
 function kShOpts(S){if(Array.isArray(S[9])&&S[9].length===3)return S[9];const o=[S[5],S[6],S[7]];let h=7;for(const c of S[0])h=(h*31+c.charCodeAt(0))>>>0;const r=h%3;const a=o.slice();if(r===1){a.reverse()}else if(r===2){a.push(a.shift())}return a}
 function kShGrLine(S,g){const b=kShBand(S);if(!b)return "";const ok=g.stage==="a"&&g.right;return `<div class="kshgr${ok?" ok":""}"><b>🎓 ${kGrRange(b)}</b><span>${ok?`✅ You just answered a ${esc(kGrRangePlain(b))} question!`:`Grade level: ${esc(kGrRangeLong(b))} (estimate)`}</span></div>`}
