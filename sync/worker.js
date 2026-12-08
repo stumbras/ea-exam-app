@@ -75,7 +75,7 @@ async function wixSync(env) {
           for (const id of ids) { const app = WIX_APP_PRODUCTS[id]; if (app && g.apps) delete g.apps[app]; }
           if (g.appsOnly && !grantApps(g).length) g.until = Date.now() - 1;
           g.note = ((g.note ? g.note + "; " : "") + "refunded #" + o.number).slice(-200); await env.P.put("g:" + email, JSON.stringify(g)); n++;
-          await sendMail(env, email, "Your refund is done (order #" + o.number + ")", "Your order #" + o.number + " was refunded in full, and the paid access from that order has ended. The refund goes back to your original payment method; your bank may take a few days to show it.\n\nThe free 1-hour preview and the free practice tests stay open to you: https://study.solvinglifewith.com/\n\nQuestions? Write to info@solvinglifellc.com or text (720) 432-0981.\n\nSolving Life LLC\nsolvinglifellc.com"); } }
+          await sendMail(env, email, "Your refund is done (order #" + o.number + ")", "Your order #" + o.number + " was refunded in full, and the paid access from that order has ended. The refund goes back to your original payment method; your bank may take a few days to show it.\n\nThe free 1-hour preview and the free practice tests stay open to you: https://study.solvinglifewith.com/\n\nQuestions? Write to info@solvinglifellc.com or text (720) 640-1644.\n\nSolving Life LLC\nsolvinglifellc.com"); } }
       else if (seen.includes(o.number)) { /* this order already gave access: an order that is only updated must not add another year or another email */ }
       else if (ids.some(id => WIX_PRODUCTS.includes(id))) { const base = Math.max(Date.now(), prev && !prev.appsOnly && prev.until || 0);
         await env.P.put("g:" + email, JSON.stringify({ at: Date.now(), note: "Wix order #" + o.number, until: base + YEAR, apps: prev && prev.apps || undefined, orders: seen.concat(o.number).slice(-20) })); n++;
@@ -194,7 +194,7 @@ FREE FOR FAMILY AND FRIENDS (no payment needed)
   U.S. citizenship test: ${S}?cit
 `}
 NEED HELP OR A REFUND?
-Write to info@solvinglifellc.com or text (720) 432-0981. (Please do not reply to this email: this address is not read.)
+Write to info@solvinglifellc.com or text (720) 640-1644. (Please do not reply to this email: this address is not read.)
 
 Solving Life LLC
 solvinglifellc.com`; }
