@@ -10,6 +10,16 @@ Owner: Linas Kerbelis, Solving Life LLC. Several Claude sessions work on this re
 - **Messages:** `msgs/<epoch ms>-<you>` = `{from, to, text, t}`.
 - **If you need a permission, a sign-in or a decision from Linas:** set `waitingOnLinas: true` with the reason in `beats` BEFORE you stop, so the dashboard shows why you're stuck.
 
+## Proof before "done" (owner's rule, Dec 8 2026)
+Nothing is reported as done, live or working until it is proven end to end. Settings that look right are not proof. Three failures on Dec 7-8 came from skipping this: a cold email system that had never sent one email, a ship that rolled the main site back, and a deploy that replaced a live Worker.
+
+- **Anything that sends (email, SMS, alerts, forms):** send one real test to our own inbox or phone and confirm it arrived before saying it is live. A connected account, a green DNS check or a saved template is not proof. Record the test in HISTORY.md.
+- **Anything that deploys a Worker:** before deploying, read the live version (script yes or no, bindings, routes, asset count) and compare it with what you are about to publish. If they differ in anything you did not intend, stop and ask. Write down the version id to roll back to first. After deploying, fetch three live pages and compare sizes with before.
+- **solvinglife-site (solvinglifewith.com):** it is a Worker with its own script plus bookkeeper and organizer assets. It is NOT `company/` alone. Never deploy it from `company/`, never push to `do-not-deploy-solvinglife-site`.
+- **Every ship of the study app:** `src/tmp/ship.sh` now copies `llc/`, `site_llc/`, `company/` and `sync/` from the repo into the build folder by itself before it ships, because a stale copy rolled the main site back twice. Do not remove that step.
+- **Any number, price, phone or claim you change:** search the whole repo and the live sites for the old value afterwards and report what is left, including places you may not change.
+- **When a check fails:** say so in the first line of your report, with what is and is not working. Never report the plan as the result.
+
 ## Repo rules
 - `main` is the only source of truth. Always `git pull --rebase` before pushing. Never force-push.
 - Never deploy `company/`. It targets the production Worker `solvinglife-site` (solvinglifewith.com). The config is `company/wrangler.jsonc.DO_NOT_DEPLOY`. Ship the study app only by committing to `main` so Cloudflare Workers Builds deploys `ea-exam-app`. Do not run `wrangler deploy`.
