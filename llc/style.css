@@ -316,3 +316,10 @@ section.alt{background:var(--paper)}
 .hero-fact{left:12px;top:12px;padding:10px 14px;max-width:190px}
 .hero-fact b{font-size:24px}
 }
+/* Inner page header band (brand system 2027): navy band with the page title, same family as the home hero. */
+.page-hero .wrap{display:block;padding:60px 22px 52px;max-width:1120px}
+.page-hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.025em;color:#fff;max-width:20ch;text-wrap:balance}
+.page-hero .lead{margin:16px 0 0;font-size:19px;color:#D5DEEA;max-width:44rem}
+.page-hero .kicker{margin:0 0 12px}
+.page-hero + section.block{padding-top:44px}
+@media(max-width:800px){.page-hero .wrap{padding:38px 20px 36px}.page-hero .lead{font-size:18px}}
