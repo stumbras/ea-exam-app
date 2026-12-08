@@ -3966,3 +3966,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- Dec 8 2026 10:30 (cloud-dec8): FIX of the 08:55 ship. The check after deploy showed the study app copies of the 5 podcast feeds (study.solvinglifewith.com/podcast*.xml) still had the old account address: the build folder held stale copies and overwrote the edited ones. Replaced the host in the repo root feeds and in the build folder copies. Undo: git revert.

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel><title>CompTIA A+ Exam Prep: Free A+ Course (Core 1 and Core 2)</title><link>https://solvinglifellc.com/apps</link><language>en-us</language>
-<atom:link href="https://solvinglifellc-site.linaskerbelis.workers.dev/media/podcast-aplus.xml" rel="self" type="application/rss+xml"/>
+<atom:link href="https://www.solvinglifellc.com/media/podcast-aplus.xml" rel="self" type="application/rss+xml"/>
 <copyright>© 2026 Solving Life LLC</copyright><itunes:author>Solving Life LLC</itunes:author>
 <description>Free CompTIA A+ (Core 1 220-1201 and Core 2 220-1202) exam prep in short episodes from Solving Life LLC. Maya asks, you answer in your head, Ben gives the answer, made for the car, the gym or a walk. 💻 STUDY APP (beta): the full CompTIA course with lessons, practice questions, hands-on labs and timed mock exams. free to try, no card: https://study.solvinglifewith.com/?ap1 · All courses: https://solvinglifewith.com Follows the official CompTIA A+ V15 exam objectives. Independent, not affiliated with CompTIA.</description><itunes:summary>Free CompTIA A+ (Core 1 220-1201 and Core 2 220-1202) exam prep in short episodes from Solving Life LLC. Maya asks, you answer in your head, Ben gives the answer, made for the car, the gym or a walk. 💻 STUDY APP (beta): the full CompTIA course with lessons, practice questions, hands-on labs and timed mock exams. free to try, no card: https://study.solvinglifewith.com/?ap1 · All courses: https://solvinglifewith.com Follows the official CompTIA A+ V15 exam objectives. Independent, not affiliated with CompTIA.</itunes:summary>
 <itunes:owner><itunes:name>Solving Life LLC</itunes:name><itunes:email>info@solvinglifellc.com</itunes:email></itunes:owner>
-<itunes:image href="https://solvinglifellc-site.linaskerbelis.workers.dev/media/podcast-aplus-cover.jpg"/><image><url>https://solvinglifellc-site.linaskerbelis.workers.dev/media/podcast-aplus-cover.jpg</url><title>CompTIA A+ Exam Prep: Free A+ Course (Core 1 and Core 2)</title><link>https://solvinglifellc.com/apps</link></image>
+<itunes:image href="https://www.solvinglifellc.com/media/podcast-aplus-cover.jpg"/><image><url>https://www.solvinglifellc.com/media/podcast-aplus-cover.jpg</url><title>CompTIA A+ Exam Prep: Free A+ Course (Core 1 and Core 2)</title><link>https://solvinglifellc.com/apps</link></image>
 <itunes:category text="Education"><itunes:category text="Courses"/></itunes:category><itunes:category text="Business"/>
 <itunes:explicit>false</itunes:explicit><itunes:type>serial</itunes:type>
 <item><title>CompTIA A+ Exam Prep, Ep 8: Core 2: Software Troubleshooting and Operational Procedures</title><itunes:title>CompTIA A+ Exam Prep, Ep 8: Core 2: Software Troubleshooting and Operational Procedures</itunes:title><itunes:episode>8</itunes:episode><itunes:episodeType>full</itunes:episodeType>
@@ -27,7 +27,7 @@ CHAPTERS
 8:20 Why must scripts be tested before running them on all comput
 
 General study information. Follows the official CompTIA A+ V15 exam objectives. Independent, not affiliated with CompTIA. Voices are computer-generated.
-#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-aplus-ep08.mp3" length="7219123" type="audio/mpeg"/>
+#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://www.solvinglifellc.com/media/free-aplus-ep08.mp3" length="7219123" type="audio/mpeg"/>
 <guid isPermaLink="false">solvinglifellc-free-aplus-ep08</guid><pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate><itunes:duration>601</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
 <item><title>CompTIA A+ Exam Prep, Ep 7: Core 2: Security and Software Troubleshooting</title><itunes:title>CompTIA A+ Exam Prep, Ep 7: Core 2: Security and Software Troubleshooting</itunes:title><itunes:episode>7</itunes:episode><itunes:episodeType>full</itunes:episodeType>
 <description><![CDATA[Free CompTIA A+ (Core 1 220-1201 and Core 2 220-1202) exam prep, Episode 7: Core 2: Security and Software Troubleshooting. 34 exam facts in about 12 minutes: Maya asks, you answer in your head, Ben gives the answer. Made for the car, the gym or a walk.
@@ -49,7 +49,7 @@ CHAPTERS
 9:40 Windows trouble map (3.1)
 
 General study information. Follows the official CompTIA A+ V15 exam objectives. Independent, not affiliated with CompTIA. Voices are computer-generated.
-#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-aplus-ep07.mp3" length="8483645" type="audio/mpeg"/>
+#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://www.solvinglifellc.com/media/free-aplus-ep07.mp3" length="8483645" type="audio/mpeg"/>
 <guid isPermaLink="false">solvinglifellc-free-aplus-ep07</guid><pubDate>Wed, 25 Nov 2026 14:00:00 GMT</pubDate><itunes:duration>706</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
 <item><title>CompTIA A+ Exam Prep, Ep 6: Core 2: Operating Systems and Security</title><itunes:title>CompTIA A+ Exam Prep, Ep 6: Core 2: Operating Systems and Security</itunes:title><itunes:episode>6</itunes:episode><itunes:episodeType>full</itunes:episodeType>
 <description><![CDATA[Free CompTIA A+ (Core 1 220-1201 and Core 2 220-1202) exam prep, Episode 6: Core 2: Operating Systems and Security. 34 exam facts in about 12 minutes: Maya asks, you answer in your head, Ben gives the answer. Made for the car, the gym or a walk.
@@ -71,7 +71,7 @@ CHAPTERS
 9:50 Malware removal, 220-1202 version (2.6)
 
 General study information. Follows the official CompTIA A+ V15 exam objectives. Independent, not affiliated with CompTIA. Voices are computer-generated.
-#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-aplus-ep06.mp3" length="8783628" type="audio/mpeg"/>
+#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://www.solvinglifellc.com/media/free-aplus-ep06.mp3" length="8783628" type="audio/mpeg"/>
 <guid isPermaLink="false">solvinglifellc-free-aplus-ep06</guid><pubDate>Wed, 25 Nov 2026 13:00:00 GMT</pubDate><itunes:duration>731</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
 <item><title>CompTIA A+ Exam Prep, Ep 5: Core 1 Troubleshooting and Core 2 Operating Systems</title><itunes:title>CompTIA A+ Exam Prep, Ep 5: Core 1 Troubleshooting and Core 2 Operating Systems</itunes:title><itunes:episode>5</itunes:episode><itunes:episodeType>full</itunes:episodeType>
 <description><![CDATA[Free CompTIA A+ (Core 1 220-1201 and Core 2 220-1202) exam prep, Episode 5: Core 1 Troubleshooting and Core 2 Operating Systems. 34 exam facts in about 12 minutes: Maya asks, you answer in your head, Ben gives the answer. Made for the car, the gym or a walk.
@@ -93,7 +93,7 @@ CHAPTERS
 10:09 Windows editions (1.3)
 
 General study information. Follows the official CompTIA A+ V15 exam objectives. Independent, not affiliated with CompTIA. Voices are computer-generated.
-#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-aplus-ep05.mp3" length="8969215" type="audio/mpeg"/>
+#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://www.solvinglifellc.com/media/free-aplus-ep05.mp3" length="8969215" type="audio/mpeg"/>
 <guid isPermaLink="false">solvinglifellc-free-aplus-ep05</guid><pubDate>Wed, 25 Nov 2026 12:00:00 GMT</pubDate><itunes:duration>747</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
 <item><title>CompTIA A+ Exam Prep, Ep 4: Core 1: Hardware, Virtualization, Cloud and Troubleshooting</title><itunes:title>CompTIA A+ Exam Prep, Ep 4: Core 1: Hardware, Virtualization, Cloud and Troubleshooting</itunes:title><itunes:episode>4</itunes:episode><itunes:episodeType>full</itunes:episodeType>
 <description><![CDATA[Free CompTIA A+ (Core 1 220-1201 and Core 2 220-1202) exam prep, Episode 4: Core 1: Hardware, Virtualization, Cloud and Troubleshooting. 34 exam facts in about 12 minutes: Maya asks, you answer in your head, Ben gives the answer. Made for the car, the gym or a walk.
@@ -115,7 +115,7 @@ CHAPTERS
 10:11 A hard drive makes a clicking noise and S.M.A.R.T. reports e
 
 General study information. Follows the official CompTIA A+ V15 exam objectives. Independent, not affiliated with CompTIA. Voices are computer-generated.
-#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-aplus-ep04.mp3" length="8593686" type="audio/mpeg"/>
+#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://www.solvinglifellc.com/media/free-aplus-ep04.mp3" length="8593686" type="audio/mpeg"/>
 <guid isPermaLink="false">solvinglifellc-free-aplus-ep04</guid><pubDate>Wed, 25 Nov 2026 11:00:00 GMT</pubDate><itunes:duration>716</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
 <item><title>CompTIA A+ Exam Prep, Ep 3: Core 1: Hardware</title><itunes:title>CompTIA A+ Exam Prep, Ep 3: Core 1: Hardware</itunes:title><itunes:episode>3</itunes:episode><itunes:episodeType>full</itunes:episodeType>
 <description><![CDATA[Free CompTIA A+ (Core 1 220-1201 and Core 2 220-1202) exam prep, Episode 3: Core 1: Hardware. 34 exam facts in about 12 minutes: Maya asks, you answer in your head, Ben gives the answer. Made for the car, the gym or a walk.
@@ -137,7 +137,7 @@ CHAPTERS
 9:56 A gaming PC upgrade adds a GPU needing 300 W. The current PS
 
 General study information. Follows the official CompTIA A+ V15 exam objectives. Independent, not affiliated with CompTIA. Voices are computer-generated.
-#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-aplus-ep03.mp3" length="8593330" type="audio/mpeg"/>
+#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://www.solvinglifellc.com/media/free-aplus-ep03.mp3" length="8593330" type="audio/mpeg"/>
 <guid isPermaLink="false">solvinglifellc-free-aplus-ep03</guid><pubDate>Wed, 25 Nov 2026 10:00:00 GMT</pubDate><itunes:duration>716</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
 <item><title>CompTIA A+ Exam Prep, Ep 2: Core 1: Networking and Hardware</title><itunes:title>CompTIA A+ Exam Prep, Ep 2: Core 1: Networking and Hardware</itunes:title><itunes:episode>2</itunes:episode><itunes:episodeType>full</itunes:episodeType>
 <description><![CDATA[Free CompTIA A+ (Core 1 220-1201 and Core 2 220-1202) exam prep, Episode 2: Core 1: Networking and Hardware. 34 exam facts in about 13 minutes: Maya asks, you answer in your head, Ben gives the answer. Made for the car, the gym or a walk.
@@ -159,7 +159,7 @@ CHAPTERS
 10:08 Display types (3.1)
 
 General study information. Follows the official CompTIA A+ V15 exam objectives. Independent, not affiliated with CompTIA. Voices are computer-generated.
-#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-aplus-ep02.mp3" length="9002422" type="audio/mpeg"/>
+#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://www.solvinglifellc.com/media/free-aplus-ep02.mp3" length="9002422" type="audio/mpeg"/>
 <guid isPermaLink="false">solvinglifellc-free-aplus-ep02</guid><pubDate>Wed, 25 Nov 2026 09:00:00 GMT</pubDate><itunes:duration>750</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
 <item><title>CompTIA A+ Exam Prep, Ep 1: Core 1: Mobile Devices and Networking</title><itunes:title>CompTIA A+ Exam Prep, Ep 1: Core 1: Mobile Devices and Networking</itunes:title><itunes:episode>1</itunes:episode><itunes:episodeType>full</itunes:episodeType>
 <description><![CDATA[Free CompTIA A+ (Core 1 220-1201 and Core 2 220-1202) exam prep, Episode 1: Core 1: Mobile Devices and Networking. 34 exam facts in about 15 minutes: Maya asks, you answer in your head, Ben gives the answer. Made for the car, the gym or a walk.
@@ -181,6 +181,6 @@ CHAPTERS
 13:06 Which DNS record tells other mail servers where to deliver e
 
 General study information. Follows the official CompTIA A+ V15 exam objectives. Independent, not affiliated with CompTIA. Voices are computer-generated.
-#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-aplus-ep01.mp3" length="10840613" type="audio/mpeg"/>
+#CompTIA #APlus #ITcareer #helpdesk #SolvingLifeLLC]]></description><enclosure url="https://www.solvinglifellc.com/media/free-aplus-ep01.mp3" length="10840613" type="audio/mpeg"/>
 <guid isPermaLink="false">solvinglifellc-free-aplus-ep01</guid><pubDate>Wed, 25 Nov 2026 08:00:00 GMT</pubDate><itunes:duration>903</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
 </channel></rss>
