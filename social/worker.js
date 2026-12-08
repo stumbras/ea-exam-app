@@ -397,21 +397,45 @@ const TOOLS = [
   { name: "youtube_api", description: "Manage the Solving Life YouTube channel through YouTube Data API v3: list/create/update playlists, add videos to playlists (playlistItems), update video titles/descriptions/tags (videos, part=snippet), update channel branding (channels, part=brandingSettings), list uploads (search with forMine=true). Give resource, method, query (e.g. part, mine, id) and body.", inputSchema: { type: "object", properties: { resource: { type: "string" }, method: { type: "string", enum: ["GET", "POST", "PUT", "DELETE"] }, query: { type: "object" }, body: { type: "object" } }, required: ["resource"] } },
   { name: "youtube_queue", description: "Daily auto-upload queue for YouTube (5 a day). action: get (queue + recent log), append (items: youtube_upload argument objects with drive_id or video_url, title, description, tags, playlist_id, publish_at), replace (items), run (upload n now).", inputSchema: { type: "object", properties: { action: { type: "string", enum: ["get", "append", "replace", "run", "xq_get", "xq_replace", "xw_get", "xw_replace", "xw_run", "rd_get", "rd_replace", "rd_pool"] }, items: { type: "array", items: { type: "object" } }, n: { type: "number" } }, required: ["action"] } },
   { name: "x_post", description: "Post to the Solving Life X (Twitter) account: text up to 280 characters (links are removed to keep cost low) and an optional public https MP4 video_url.", inputSchema: { type: "object", properties: { text: { type: "string" }, video_url: { type: "string" } }, required: ["text"] } },
+  { name: "hq_ask", description: "Ask the Solving Life HQ assistant (the smart bot inside the HQ dashboard) a question about the business: tasks, leads, clients, money, phone, accounts, history. Returns its answer and any actions it proposes.", inputSchema: { type: "object", properties: { q: { type: "string" }, history: { type: "array", items: { type: "object" } } }, required: ["q"] } },
+  { name: "business_mail", description: "Work the Solving Life LLC business mailbox (info@) through HQ. action: search (q = Gmail search, default in:inbox; returns up to 25 threads), thread (id; full messages), send (to, cc, subject, text; optional threadId, inReplyTo, refs to reply in a thread; goes out as Solving Life LLC <info@solvinglifellc.com> with the HQ signature), read | unread | archive | inbox (id). Sending is the owner's message: show him the exact text and get a clear yes first.", inputSchema: { type: "object", properties: { action: { type: "string", enum: ["search", "thread", "send", "read", "unread", "archive", "inbox"] }, q: { type: "string" }, id: { type: "string" }, to: { type: "string" }, cc: { type: "string" }, subject: { type: "string" }, text: { type: "string" }, threadId: { type: "string" }, inReplyTo: { type: "string" }, refs: { type: "string" } }, required: ["action"] } },
+  { name: "hq_api", description: "Call any Solving Life HQ dashboard API as the owner (HQ already holds the business Google, phone and other authorizations). method GET or POST, path starting with /api/, optional query and body. Useful: GET /api/hub (tasks, counts), GET /api/data, GET /api/gw?v=cal (calendar) or v=drive&q=<name or folder id>, POST /api/gw/act {action: event | unevent | mkdir | upload, ...} (upload: file {name, type, data base64 up to 10 MB}, parent folder id), GET /api/inbox, GET /api/ph, GET /api/inv, GET /api/hist, POST /api/hist/add. Anything that sends, posts, pays or deletes needs the owner's clear yes first.", inputSchema: { type: "object", properties: { method: { type: "string", enum: ["GET", "POST"] }, path: { type: "string" }, query: { type: "object" }, body: { type: "object" } }, required: ["path"] } },
   { name: "tiktok_send_to_app", description: "Send a video (public https MP4 URL) to the Solving Life TikTok app's inbox as a draft; the owner finishes and posts it in the TikTok app.", inputSchema: { type: "object", properties: { video_url: { type: "string" } }, required: ["video_url"] } }
 ];
+// HQ bridge: the HQ dashboard (Worker sl-board) is reached through the service binding HQ_APP, never over the internet.
+// HQ sits behind Cloudflare Access; a service binding does not pass through Access, so the caller names the user here.
+// The MCP endpoint itself is protected by the ADMIN key in its path.
+async function hq(env, method, path, query, body) {
+  if (!env.HQ_APP) throw new Error("HQ is not linked to this connector yet.");
+  path = String(path || ""); if (!/^\/api\/[A-Za-z0-9_\/\-.]*$/.test(path)) throw new Error("path must start with /api/");
+  method = String(method || "GET").toUpperCase(); if (method !== "GET" && method !== "POST") throw new Error("GET or POST only");
+  const u = new URL("https://hq.internal" + path); for (const [k, v] of Object.entries(query || {})) u.searchParams.set(k, String(v));
+  const r = await env.HQ_APP.fetch(new Request(u.toString(), { method, headers: { "cf-access-authenticated-user-email": "info@solvinglifewith.com", "content-type": "application/json", "x-via": "claude-connector" }, body: method === "POST" ? JSON.stringify(body || {}) : undefined }));
+  const ct = r.headers.get("content-type") || "", t = await r.text();
+  if (/json/.test(ct)) { try { const j = JSON.parse(t); return j; } catch (_) {} }
+  return { status: r.status, type: ct, text: t.slice(0, 20000) };
+}
+async function bizMail(env, a) {
+  const act = String(a.action || "");
+  if (act === "search") return await hq(env, "GET", "/api/gw", { v: "mail", q: a.q || "in:inbox" });
+  if (act === "thread") return await hq(env, "POST", "/api/gw/act", null, { action: "thread", id: a.id });
+  if (act === "send") return await hq(env, "POST", "/api/gw/act", null, { action: "send", to: a.to, cc: a.cc, subject: a.subject, text: a.text, threadId: a.threadId, inReplyTo: a.inReplyTo, refs: a.refs });
+  if (["read", "unread", "archive", "inbox"].includes(act)) return await hq(env, "POST", "/api/gw/act", null, { action: act, id: a.id });
+  throw new Error("Unknown action " + act);
+}
 async function mcp(req, env) {
   if (req.method === "GET") return new Response("Method not allowed", { status: 405 });
   if (req.method === "DELETE") return new Response(null, { status: 204 });
   const msg = await req.json(), one = async m => {
     if (m.id === undefined || m.id === null) return null; // notifications
     const ok = result => ({ jsonrpc: "2.0", id: m.id, result }), bad = (code, message) => ({ jsonrpc: "2.0", id: m.id, error: { code, message } });
-    if (m.method === "initialize") return ok({ protocolVersion: (m.params && m.params.protocolVersion) || "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "solving-life-social", version: "1.0.0" }, instructions: "Posts to the Solving Life LLC business accounts. Always show the owner the exact text and media and get a clear yes before calling a posting tool." });
+    if (m.method === "initialize") return ok({ protocolVersion: (m.params && m.params.protocolVersion) || "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "solving-life-social", version: "1.0.0" }, instructions: "Posts to the Solving Life LLC business accounts and reaches the Solving Life HQ dashboard (business mailbox, calendar, Drive, tasks, HQ assistant). Always show the owner the exact text and media and get a clear yes before calling a tool that posts or sends." });
     if (m.method === "ping") return ok({});
     if (m.method === "tools/list") return ok({ tools: TOOLS });
     if (m.method === "tools/call") {
       const a = (m.params && m.params.arguments) || {}, n = m.params && m.params.name;
       try {
-        const out = n === "social_status" ? await status(env) : n === "facebook_post" ? await fbPost(env, a) : n === "instagram_post" ? await igPost(env, a) : n === "youtube_upload" ? await ytUpload(env, a) : n === "youtube_api" ? await ytApi(env, a) : n === "youtube_queue" ? await ytQ(env, a) : n === "drive_video_link" ? await driveLink(env, a) : n === "tiktok_send_to_app" ? await ttDraft(env, a) : n === "x_post" ? await xPost(env, a) : null;
+        const out = n === "social_status" ? await status(env) : n === "facebook_post" ? await fbPost(env, a) : n === "instagram_post" ? await igPost(env, a) : n === "youtube_upload" ? await ytUpload(env, a) : n === "youtube_api" ? await ytApi(env, a) : n === "youtube_queue" ? await ytQ(env, a) : n === "drive_video_link" ? await driveLink(env, a) : n === "tiktok_send_to_app" ? await ttDraft(env, a) : n === "x_post" ? await xPost(env, a) : n === "hq_ask" ? await hq(env, "POST", "/api/ask", null, { q: String(a.q || ""), history: a.history || [] }) : n === "business_mail" ? await bizMail(env, a) : n === "hq_api" ? await hq(env, a.method || "GET", a.path, a.query, a.body) : null;
         if (out === null) return bad(-32602, "Unknown tool " + n);
         return ok({ content: [{ type: "text", text: JSON.stringify(out, null, 1) }] });
       } catch (e) { return ok({ content: [{ type: "text", text: "Error: " + e.message }], isError: true }); }
