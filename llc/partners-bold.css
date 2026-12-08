@@ -128,3 +128,46 @@ body.partners .btn-main:hover,.partner .btn-main:hover{background:#ffc95c;color:
 .partner .hero{padding-top:clamp(36px,5vw,64px)}
 .partner .hero h1{font-size:clamp(44px,6.6vw,84px);max-width:12ch}
 @media(max-width:640px){body.partners .head-cta .btn-main{display:none}}
+
+/* ==== Partners hero, brand system 2027 (DESIGN.md) ==== */
+.partner .hero.ph .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;padding:84px 22px 88px}
+.partner .hero.ph h1{margin:0;font-size:clamp(38px,5.4vw,62px);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.partner .hero.ph .line{font-size:19px;line-height:1.5;max-width:36rem;margin:18px 0 0;color:#D5DEEA}
+.partner .hero.ph .hero-cta .btn-main{background:var(--pg);color:#3B2A00;box-shadow:0 10px 26px rgba(244,183,64,.30)}
+.partner .hero.ph .note{margin:16px 0 0;font-size:15px;color:#B9C6D8}
+.ph-path{background:#13294B;border:1px solid #22385C;border-radius:24px;padding:26px 26px 12px;box-shadow:0 24px 60px rgba(0,0,0,.28);color:#F6F1E7}
+.ph-path-h{margin:0 0 14px;font:600 13px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--pg)}
+.ph-path ol{list-style:none;margin:0;padding:0;counter-reset:ph}
+.ph-path li{counter-increment:ph;position:relative;padding:0 0 18px 54px;min-height:52px}
+.ph-path li::before{content:counter(ph);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--pg);color:#3B2A00;font:600 18px/38px Fraunces,Georgia,serif;text-align:center}
+.ph-path li:not(:last-child)::after{content:"";position:absolute;left:18px;top:42px;bottom:4px;width:2px;background:#22385C}
+.ph-path b{display:block;font:600 18px/1.25 Outfit,sans-serif}
+.ph-path span{display:block;font-size:15px;line-height:1.4;color:#A9B6C9;margin-top:2px}
+@media(max-width:860px){
+.partner .hero.ph .wrap{grid-template-columns:1fr;gap:30px;padding:44px 20px 52px}
+.partner .hero.ph .hero-cta .btn{flex:1 1 100%}
+}
+
+/* ==== Why we are different: comparison and pay / keep / get (Dec 8 2026) ==== */
+.partner .pd{background:#fff}
+.partner .pd .kicker{color:var(--pe)}
+.partner .pd h2{font-size:clamp(28px,4.2vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;max-width:20ch}
+.pd-lead{font-size:18px;color:#475569;max-width:44rem;margin:0 0 26px}
+.pd-cmp{display:grid;gap:10px}
+.pd-row{display:grid;grid-template-columns:1fr 1.1fr 1.4fr;gap:0;border:1px solid #e6dcc6;border-radius:18px;overflow:hidden;background:var(--pp)}
+.pd-row p{margin:0;padding:16px 18px;font-size:16px;line-height:1.4}
+.pd-l{font-weight:600;color:var(--pn);display:flex;align-items:center}
+.pd-them{color:#475569;border-left:1px solid #e6dcc6}
+.pd-us{background:var(--pn);color:#fff;font-weight:600}
+.pd-row span{display:block;font:600 11px Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;opacity:.75}
+.pd-us span{color:var(--pg);opacity:1}
+.pd-src{font-size:13px;color:#64748b;margin:12px 0 30px}
+.pd-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pd-card{background:var(--pp);border:1px solid #e6dcc6;border-radius:20px;padding:22px}
+.pd-card h3{margin:0 0 10px;font-size:22px;color:var(--pn)}
+.pd-card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pd-card li{font-size:16px;line-height:1.45;padding-left:22px;position:relative}
+.pd-card li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--pg)}
+.pd-card b{font-family:Fraunces,Georgia,serif;font-size:1.15em;color:var(--pn)}
+.pd-note{font-size:15px;color:#475569;max-width:48rem;margin:24px 0 18px}
+@media(max-width:860px){.pd-row{grid-template-columns:1fr 1fr}.pd-l{grid-column:1 / -1;padding-bottom:4px}.pd-them{border-left:0}.pd-cards{grid-template-columns:1fr}}

@@ -10,8 +10,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 ROOT = os.path.join(os.path.dirname(__file__), "..", "llc")
 WIX = os.path.join(os.path.dirname(__file__), "wix")
 SITE = "https://www.solvinglifellc.com"
-PHONE = "(720) 432-0981"
-TEL = "+17204320981"
+PHONE = "(720) 640-1644"
+TEL = "+17206401644"
 EMAIL = "info@solvinglifellc.com"
 PARTNER_EMAIL = "info@solvinglifewith.com"
 FB = "https://www.facebook.com/solvinglifellc"
@@ -42,7 +42,8 @@ PLACES = [
     ("/tax-preparation-denver", "Tax preparation in Denver"),
     ("/tax-preparation-lakewood", "Tax preparation in Lakewood"),
 ]
-NAV = [("/", "Home"), ("/pricing", "Pricing"), ("/blog", "Blog"), ("/partners", "Partners"), ("/contact", "Contact")]
+PARTNERS_SOFT_HIDDEN = True
+NAV = [("/", "Home"), ("/pricing", "Pricing"), ("/blog", "Blog"), ("/contact", "Contact")]
 
 STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","Outside the US"]
 STATE_NAMES = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","DC":"District of Columbia","FL":"Florida","GA":"Georgia","HI":"Hawaii","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"New Hampshire","NJ":"New Jersey","NM":"New Mexico","NY":"New York","NC":"North Carolina","ND":"North Dakota","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","RI":"Rhode Island","SC":"South Carolina","SD":"South Dakota","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"West Virginia","WI":"Wisconsin","WY":"Wyoming","Outside the US":"Outside the United States"}
@@ -93,7 +94,7 @@ JSONLD = {
     "@type": ["AccountingService", "LocalBusiness"],
     "name": "Solving Life LLC",
     "url": SITE + "/",
-    "telephone": "+1-720-432-0981",
+    "telephone": "+1-720-640-1644",
     "email": EMAIL,
     "image": SITE + "/media/shorts/money.jpg",
     "description": "Online tax preparation and bookkeeping for all 50 states, from a Filipino-American, family-owned practice in Arvada, Colorado.",
@@ -136,6 +137,7 @@ def page(path, title, desc, body, robots=""):
     robots_tag = f'<meta name="robots" content="{robots}">' if robots else ""
     partner = path == "/partners"
     body_class = ' class="partners"' if partner else ""
+    partner_css = '\n<link rel="stylesheet" href="/partners-bold.css">' if partner else ""
     head_join = '<a class="btn btn-main" href="#join">Join the founding-partner list</a>' if partner else '<a class="btn btn-main" href="/get-started">Start your return</a>'
     portal_link = "" if partner else '<a class="portal" id="client-portal" href="/contact">Client portal</a>'
     msg_link = "" if partner else f'<a class="icon-btn msg-btn" href="{MSG}" aria-label="Messenger">{MSG_ICON}<span>Messenger</span></a>'
@@ -189,7 +191,7 @@ def page(path, title, desc, body, robots=""):
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css">{partner_css}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body{body_class}>
@@ -215,7 +217,7 @@ def page(path, title, desc, body, robots=""):
 <nav aria-label="Services" style="display:flex;flex-direction:column;gap:8px"><b>Services</b>{foot_s}</nav>
 <nav aria-label="Places" style="display:flex;flex-direction:column;gap:8px"><b>Metro Denver, online</b>{foot_p}<a href="/what-to-bring">What to bring</a><a href="/pay-an-invoice">Pay an invoice</a><a href="/apps">Free apps</a></nav>
 <nav aria-label="More" style="display:flex;flex-direction:column;gap:8px"><b>Solving Life</b>
-<a href="/about">About</a><a href="/partners">Partners</a><a href="/videos">Videos</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/accessibility">Accessibility</a><a href="https://study.solvinglifewith.com/">Study apps</a>{login_foot}</nav>
+<a href="/about">About</a><a href="/videos">Videos</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/accessibility">Accessibility</a><a href="https://study.solvinglifewith.com/">Study apps</a>{login_foot}</nav>
 </div>
 <div class="socials" aria-label="Social profiles">
 <a href="https://www.youtube.com/@solvinglifellc" aria-label="YouTube">▶</a>
@@ -386,6 +388,8 @@ def intake_form(action_page):
 <label class="check"><input type="radio" name="contact_pref" value="email"> Email</label>
 </fieldset>
 <label class="check"><input type="checkbox" name="request_call" value="yes"> Request a call</label>
+<label class="check sms-consent"><input type="checkbox" name="sms_consent" value="yes"> Yes, text me about my request and my tax return (quotes, document requests, status updates, reminders) at the mobile number above.</label>
+<p class="note">By checking this box you agree to receive text messages from Solving Life LLC at (720) 640-1644. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase. We never sell or share your number for marketing. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
 <p class="note">We work by text and email. We call only if you check that box. Do not type a Social Security number, bank details, or attach documents.</p>
 <div id="turnstile"></div>
 <button class="btn btn-main" type="submit">Start your return</button>
@@ -406,6 +410,8 @@ def contact_form():
 <label class="check"><input type="radio" name="contact_pref" value="email"> Email</label>
 </fieldset>
 <label class="check"><input type="checkbox" name="request_call" value="yes"> Request a call</label>
+<label class="check sms-consent"><input type="checkbox" name="sms_consent" value="yes"> Yes, text me about my request and my tax return (quotes, document requests, status updates, reminders) at the mobile number above.</label>
+<p class="note">By checking this box you agree to receive text messages from Solving Life LLC at (720) 640-1644. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase. We never sell or share your number for marketing. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
 <p class="note">Do not include a Social Security number, bank details, or documents.</p>
 <div id="turnstile"></div>
 <button class="btn btn-main" type="submit">Send message</button>
@@ -448,7 +454,7 @@ def build_pages():
         svc("/tax-preparation", "Individual and family taxes", "W-2 jobs, families, retirees and students. One state return and e-file are included.", "Single $60 · married filing jointly $80 · with children $100", people, True),
         svc("/self-employed", "Self-employed and business", "Gig work: +$60 added to your individual return. A partnership or S corporation is its own return.", "Gig +$60 added · entity $250 on its own", brief, True),
         svc("/bookkeeping", "Bookkeeping", "Monthly books, a payroll add-on and catch-up. This price stands on its own.", "From $150 a month", book, True),
-        svc("/itin-services", "ITIN services", "Form W-7 with a return we prepare. Opening soon. This price stands on its own.", "$150 first · $100 renewal", form),
+        svc("/itin-services", "ITIN services", "Form W-7 with a return we prepare. This price stands on its own.", "$150 first · $100 renewal", form),
         svc("/expat-taxes", "Expat taxes", "U.S. citizens and green-card holders abroad. This price stands on its own. The FBAR is included when it is required.", "From $200", plane),
         svc("/nonresident-tax", "Nonresident returns", "Form 1040-NR for visa holders, students and others who are not U.S. tax residents. This price stands on its own.", "$170", form),
         svc("/gambling-taxes", "Casino and gambling taxes", "W-2G, losses and Form 1042-S. A U.S. return uses the individual price. A foreign visitor's price is confirmed first.", "Ask for a quote", form),
@@ -569,7 +575,7 @@ def build_pages():
 <p><strong>Co-owner, Solving Life LLC.</strong> Filipina mom, creator and business graduate. She holds her own IRS PTIN and is listed in the IRS Directory of Federal Tax Return Preparers (Annual Filing Season Program).</p>
 <p>What we do:</p>
 <ul>
-<li><a href="/partners">Solving Life Tax</a>: software, training and support for independent tax preparers</li>
+<li><a href="/partners">Solving Life Tax</a>: partner program opening for the 2027 season</li>
 <li><a href="/get-started">Tax preparation</a> for individuals, families, gig workers and small businesses</li>
 <li><a href="/bookkeeping">Bookkeeping</a> and payroll for small businesses</li>
 <li><a href="/courses">Courses and study apps</a>, including Enrolled Agent exam practice</li>
@@ -640,22 +646,34 @@ def build_pages():
 {cta()}</div></section>""")
 
     page("/itin-services", "ITIN Applications and Renewals | Solving Life LLC",
-         "Form W-7 ITIN applications and renewals prepared with your tax return. $150 for the first person and $100 to renew. Opening soon.",
-         f"""<section class="block"><div class="wrap">{h1("ITIN applications and renewals")}<p>Opening soon. $150 for the first person on a return we prepare. A renewal is $100 per person.</p>
+         "Form W-7 ITIN applications and renewals prepared with your tax return. $150 for the first person and $100 to renew.",
+         f"""<section class="block"><div class="wrap">{h1("ITIN applications and renewals")}<p>Open now. $150 for the first person on a return we prepare. A renewal is $100 per person. Married to a U.S. citizen? See <a href="/itin-for-spouse">ITIN for a spouse</a>.</p>
 <h2>What an ITIN is</h2><p>An Individual Taxpayer Identification Number is a tax processing number issued by the IRS for people who need to file a U.S. tax return and cannot get a Social Security number. It is for federal tax only. It does not give permission to work and it does not change immigration status.</p>
 <p>We help with Form W-7 preparation and explain how to submit documents. We do not certify identification documents for the IRS, and we do not review original passports.</p>
 <h2>Document safety</h2><ul class="list"><li>We explain the safest way to submit documents before you send anything.</li><li>We do not collect passports or Social Security numbers on this website.</li><li>The W-7 package is tracked when it is mailed to the IRS.</li></ul>
-<h2>Notify me when ITIN service opens</h2>
+<h2>Ask about your ITIN</h2>
 <form class="stack" action="/api/waitlist" method="post">
 <p class="hp"><label for="company_website_i">Company website</label><input id="company_website_i" name="company_website" tabindex="-1" autocomplete="off"></p>
 <input type="hidden" name="started" value="">
 <input type="hidden" name="service" value="itin">
 <input type="hidden" name="page" value="/itin-services">
 <label for="itin-email">Email</label><input id="itin-email" name="email" type="email" required maxlength="190" autocomplete="email">
-<button class="btn btn-main" type="submit">Notify me when ITIN service opens</button>
+<button class="btn btn-main" type="submit">Email me about my ITIN</button>
 </form>
 <p class="note">Please don't send a Social Security number or a passport.</p>
 {cta()}</div></section>""")
+
+    page("/itin-for-spouse", "ITIN for the Spouse of a U.S. Citizen | Solving Life LLC",
+         "Married to a U.S. citizen and living abroad? We prepare Form W-7 with your joint U.S. tax return. $150 for the first ITIN. Message us to start.",
+         f"""<section class="block"><div class="wrap"><div class="head">{h1("Married to a U.S. citizen? Get your ITIN and file together")}<p>A spouse who cannot get a Social Security number needs an ITIN to file a joint U.S. return or to be listed on one. We prepare Form W-7 and the joint return as one package. $150 for the first ITIN with a return we prepare.</p></div>
+<figure style="margin:0 0 22px"><img src="/img/cristy-at-work.webp" width="900" height="444" alt="Cristy Esplanada, co-owner of Solving Life LLC, at her desk" style="width:100%;max-width:760px;border-radius:20px;box-shadow:0 16px 40px rgba(15,23,42,.14)"><figcaption class="note">Cristy Esplanada, co-owner. Message us and you work with the same family-run team from start to finish.</figcaption></figure>
+<h2>Who this is for</h2><ul class="list"><li>A spouse living in the Philippines or anywhere abroad, married to a U.S. citizen or green-card holder</li><li>Couples waiting on a K-1 or spouse visa who still have a U.S. return to file</li><li>A U.S. citizen abroad who wants to file jointly, or to claim a spouse on the return</li></ul>
+<h2>How it works</h2><ol class="list"><li>Message us. We confirm you qualify and send the price in writing.</li><li>We prepare the joint Form 1040 and Form W-7 (reason: spouse of a U.S. citizen or resident).</li><li>You sign, and the W-7 is mailed with the original return to the IRS ITIN office in Austin, Texas.</li><li>The IRS mails the ITIN letter and returns the identity documents.</li></ol>
+<h2>Identity documents</h2><p>The IRS accepts only original documents or copies certified by the agency that issued them. A copy certified by a U.S. embassy or consulate counts. A passport by itself proves both identity and foreign status. We explain the safest way to send documents before anything is mailed, and we never ask for a passport through this website.</p>
+<h2>Price</h2><ul class="list"><li>First ITIN (Form W-7) with a return we prepare: <b>$150</b></li><li>ITIN renewal: <b>$100</b> per person</li><li>U.S. citizen abroad, joint return: from <b>$200</b>, with the FBAR included when it applies</li></ul>
+<p class="note">General information, not legal or immigration advice. An ITIN is for federal tax only. It does not give permission to work and does not change immigration status.</p>
+<div class="row"><a class="btn btn-main" href="{MSG}">Message us on Messenger</a><a class="btn btn-line" href="/get-started">Start online</a></div>
+</div></section>""")
 
     page("/expat-taxes", "Expat Taxes | Solving Life LLC",
          "U.S. tax returns for citizens and green-card holders living abroad, from $200, with the FBAR included when it is required.",
@@ -781,7 +799,7 @@ def build_pages():
 </div></section>""")
 
     page("/contact", "Contact Solving Life LLC | Tax Preparation and Bookkeeping",
-         "Questions about a tax return, ITIN or bookkeeping? Text (720) 432-0981 or email info@solvinglifellc.com. Online in all 50 states.",
+         "Questions about a tax return, ITIN or bookkeeping? Text (720) 640-1644 or email info@solvinglifellc.com. Online in all 50 states.",
          f"""<section class="block"><div class="wrap">{h1("Get in touch")}
 <div class="grid cols-2"><div class="card"><h2>Text</h2><p><a href="sms:{TEL}">{PHONE}</a></p></div><div class="card"><h2>Messenger</h2><p><a href="{MSG}">{MSG_ICON} Message us on Messenger</a></p></div><div class="card"><h2>Email</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div><div class="card"><h2>Hours</h2><p>We answer 7 days a week, 5 AM to 11 PM Mountain.</p></div></div>
 <p>Solving Life LLC, 6350 Quitman Ct, Arvada, CO 80003. Service area: all 50 states, online. No in-person visits.</p>
@@ -791,7 +809,7 @@ def build_pages():
 </div></section>""")
 
     page("/pay-an-invoice", "Pay an Invoice | Solving Life LLC",
-         "Pay a Solving Life LLC invoice for tax preparation, ITIN help or bookkeeping. Questions about a bill? Text (720) 432-0981.",
+         "Pay a Solving Life LLC invoice for tax preparation, ITIN help or bookkeeping. Questions about a bill? Text (720) 640-1644.",
          f"""<section class="block"><div class="wrap">{h1("Pay an invoice")}
 <p>Payments are processed by QuickBooks (Intuit). We never see or store your card number. Each invoice has its own payment link, which we text or email to you. For a bank transfer, text us and we will send instructions.</p>
 <p id="pay-slot">Lost the link? Text {PHONE} and we will resend it. Do not send a card number by text or email.</p>
@@ -875,7 +893,7 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
 <h2>How we protect it</h2><p>We keep a Written Information Security Plan (WISP) under the FTC Safeguards Rule and follow the safeguards described in IRS Publication 4557. Measures include multi-factor authentication on client systems, encrypted devices, limited access to files, and a breach-response plan that includes notifying affected clients and authorities when the law requires it.</p>
 <h2>How we use it</h2><p>We use your information to reply by text or email and to prepare the work you asked for. We do not sell or rent it. Tax return information is protected by Internal Revenue Code section 7216 and is used only to prepare your return and as you authorize in writing.</p>
 <h2>How long we keep it</h2><p>Client records are kept for at least 7 years and then destroyed. If a team member outside the United States would see tax return information, that happens only after you sign a consent.</p>
-<h2>Your choices</h2><p>You may ask what contact information we hold, ask us to correct it, or ask us to delete what we are not required to keep. Email {EMAIL}.</p>
+<h2>Text messages (SMS)</h2><p>Solving Life LLC sends text messages from (720) 640-1644 only to people who check the text consent box on our forms or who text us first. Texts are about your request and your tax return: quotes, document requests, status updates and reminders. Message frequency varies. Message and data rates may apply. Reply STOP at any time to stop texts, or HELP for help; you can also email info@solvinglifellc.com. Consent to texts is not a condition of any purchase. We do not sell, rent or share mobile numbers or text-message consent with any third party or affiliate for their marketing purposes. Text-messaging originator opt-in data and consent are never shared with third parties, except the phone carrier and texting provider that deliver the messages.</p><h2>Your choices</h2><p>You may ask what contact information we hold, ask us to correct it, or ask us to delete what we are not required to keep. Email {EMAIL}.</p>
 <p>General information about our practices, not legal advice.</p>
 </div></section>""", robots="noindex, follow")
 
@@ -887,7 +905,7 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
 <h2>Your information</h2><p>You are responsible for complete and accurate information and for the documents that support it. We rely on what you provide.</p>
 <h2>The website</h2><p>The text, graphics and software on this site belong to Solving Life LLC. You may not copy them for a commercial use without written permission. Pages are general information, not tax or legal advice.</p>
 <h2>No promised results</h2><p>We do not guarantee a refund amount, a processing time, or a particular outcome. The IRS and state agencies set those timelines. Solving Life LLC is not liable for an agency delay or an agency action.</p>
-<h2>Colorado law</h2><p>These terms are governed by Colorado law. Contact {EMAIL} or text {PHONE}.</p>
+<h2>Text messages (SMS)</h2><p>If you check the text consent box or text us, you agree to receive texts from Solving Life LLC at (720) 640-1644 about your request and your tax return (quotes, document requests, status updates, reminders). Message frequency varies. Message and data rates may apply. Reply STOP to cancel or HELP for help. Carriers are not liable for delayed or undelivered messages. Consent is not a condition of purchase. See the Privacy Policy for how we handle your number.</p><h2>Colorado law</h2><p>These terms are governed by Colorado law. Contact {EMAIL} or text {PHONE}.</p>
 </div></section>""", robots="noindex, follow")
 
     page("/disclaimer", "Disclaimer | Solving Life LLC",
@@ -899,7 +917,7 @@ if (url && url.indexOf("https://") === 0 && url.indexOf('"') < 0) {{
 </div></section>""", robots="noindex, follow")
 
     page("/accessibility", "Accessibility | Solving Life LLC",
-         "Solving Life LLC aims to meet WCAG 2.1 Level AA. If a page is hard to use, text (720) 432-0981 or email info@solvinglifellc.com.",
+         "Solving Life LLC aims to meet WCAG 2.1 Level AA. If a page is hard to use, text (720) 640-1644 or email info@solvinglifellc.com.",
          f"""<section class="block"><div class="wrap" style="max-width:820px">{h1("Accessibility")}
 <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA. Pages use real headings, labels on form fields, visible keyboard focus, text that can resize, and color that is not the only way to understand a price or a status. Decorative icons are hidden from screen readers because the words next to them carry the meaning.</p>
 <p>If something is hard to use, text {PHONE} or email {EMAIL}. We will help you complete the task another way, including by text or email if the website gets in the way.</p>
@@ -1210,6 +1228,12 @@ def main():
     if not posts:
         raise SystemExit("No captured blog posts in site_llc/wix/. Refusing to publish an empty blog.")
     build_posts(posts)
+    # Partners page is softly hidden until the tax bureau is approved (Dec 6, 2026).
+    # The full page is saved in site_llc/partners_full_saved.html. Set to False to bring it back.
+    if PARTNERS_SOFT_HIDDEN:
+        import shutil
+        shutil.copy(os.path.join(os.path.dirname(__file__), "partners_soon.html"), os.path.join(ROOT, "partners.html"))
+        SITEMAP[:] = [u for u in SITEMAP if u[0] != "/partners"]
     write_sitemap()
     # Move 404 to the filename Workers expects. page() already wrote llc/404.html via path /404.
     print("pages in sitemap", len(SITEMAP), "posts", len(posts))
