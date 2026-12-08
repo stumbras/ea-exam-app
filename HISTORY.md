@@ -3637,3 +3637,4 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-05 Keep the solvinglifellc.com preview out of search engines (#17)
 - 2026-12-05 Update the partners page copy and add Partner login. (#16)
 - 2026-12-08 (Claude, cloud): partners page and AI intake partner track: free onboarding waitlist wording, contact email info@solvinglifellc.com; partner cold-email template rewritten for the free onboarding waitlist and put on autopilot at warm-up pace (HQ).
+- 2026-12-08: llc/img: partner program 2027 ad images (square and story) for social posts.
