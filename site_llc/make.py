@@ -10,7 +10,7 @@ PORTAL = WIX          # TODO step 3: client portal link
 PAY = WIX             # TODO step 3: pay-an-invoice link
 INQUIRY = WIX         # TODO step 3: inquiry form (Wix Forms) or own form posting to Wix
 BLOG = "blog.html"    # posts copied from the Wix blog into post/<slug>.html (same addresses as on Wix)
-PHONE = "(720) 432-0981"; TEL = "+17204320981"; EMAIL = "info@solvinglifellc.com"
+PHONE = "(720) 640-1644"; TEL = "+17206401644"; EMAIL = "info@solvinglifellc.com"
 HOURS = "Every day, 5:00 AM to 11:00 PM Mountain Time"
 
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("pricing.html", "Pricing"),

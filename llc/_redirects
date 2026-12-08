@@ -12,6 +12,8 @@
 /irs-representation /irs-letters 301
 /snize-search-results-page / 301
 /blog/categories/tax-tips /blog 301
+# Old Wix tag pages have no page here; send them to the blog.
+/blog/tags/* /blog 301
 /services /tax-preparation 301
 /itin-application-denver /tax-preparation-denver 301
 /itin-application-denver/ /tax-preparation-denver 301
