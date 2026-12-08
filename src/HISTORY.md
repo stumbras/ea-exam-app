@@ -3647,3 +3647,52 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-08 ~07:20 MT (Claude, cloud-dec8): AI intake partner track now states the published partner terms (owner: 'fix it'). llc/worker.js TRACK B gives $300 per office per season or $25 a month, 100% of prep fees kept, $15 per funded bank-product return plus the vendor's $10 on the taxpayer's fees, $0 without a bank product, $0 setup and exit, no minimum, clients stay yours, PTIN $18.75; no other amount, no vendor name, no income promise. llc/guard.js cleanReply keeps a money sentence only when every amount is one of those terms and the sentence is about the partner program; all other prices are still removed (5 checks). Tax, bookkeeping and ITIN prices are still never quoted by the assistant. Undo: git revert this commit.
 - 2026-12-08 ~07:17 MT (Claude, cloud-dec8): HQ partner cold email rewritten and live after the owner's 'yes email'. HQ KV sl-hq key oc:templates, template a1b2c3d4e5f60718, now named 'Partner program 2027 - full offer with numbers (3 emails)': subjects 'Keep 100% of your prep fees in 2027' and '$300 a season. No cut of your fees. No hidden fees.'; email 1 has the bureau comparison (many programs keep 20% to 40% or add $30 to $99 per funded return; ours 0% and $15), what you pay, keep and get; emails 2 and 3 carry the short version. Autopilot unchanged (5 a day, weekdays 8 AM to 5 PM Denver, cristy@getsolvinglifetax.com). The earlier text is in key oc:templates:backup:2026-12-08; to undo, copy it back over oc:templates.
 - 2026-12-08 (Claude, cloud-dec8): EA AI coach shipped, version 'Dec 8 2026 · EA AI coach: study plan, readiness and daily plan'. New file src/ea_coach.js (in build.py after tutor_ui.js): a Coach card on the home of EA Parts 1 to 3 under the red button. Closed it shows today's answers against the daily target and days to the exam; open it shows a verdict line, an exam date field (saved per part in S.set.coach.d1..d3), today's plan (review due facts, fix misses, focus on the weakest or not-started topic, Quick 10 sets; each a button that starts that session), readiness by topic with the exam weights, what is left to cover, and a dated study plan (cover new material, fix weak topics, final days of mocks, exam day). All of it is worked out on the device from xaAll, so it works offline and costs nothing. 'Ask the AI coach' sends anonymous figures only (part, readiness, days left, weakest topics, counts) through the existing tutor endpoint, so it shares the tutor's sign-in, the 30-a-day limit and the $30 monthly cap; no server change. The behind-the-scenes auto-adjust of topic weights from Hub task t-ai-coach-ea is not built. Test src/tmp/t_coach.js: 30 checks on 390x844 and 1280x800, all pass. Undo: remove "ea_coach.js" from the files list in src/build.py, rebuild and ship.
+
+- 2026-12-08 Dec 8 2026 · EA AI coach: EA AI coach: study plan, readiness by topic and daily plan on the EA home
+- 2026-12-08 llc: AI intake states the published partner terms; HISTORY for partner emails and EA coach
+- 2026-12-08 llc/partners: why we are different, comparison and pay/keep/get with published numbers
+- 2026-12-08 Brand system 2027: DESIGN.md, new home and partners heroes, tokens; drop e-file provider line until EFIN is active
+- 2026-12-08 llc: restore phone and SMS consent lost in merge 6f987f4; fix blog tag links and VITA link; SEO pass (og images, partners indexable)
+- 2026-12-08 llc: host partner 2027 ad images under /img for social posting
+- 2026-12-08 social: partner program 2027 ad images (square and story)
+- 2026-12-08 llc: partner waitlist wording in AI intake; partners page contact email info@solvinglifellc.com
+- 2026-12-08 Dec 8 2026: Partners: free onboarding waitlist (training, PTIN and EFIN guidance now; branded software after bureau approval); Academy and Tax Preparer Path CTAs point to the waitlist, no charging
+- 2026-12-07 Dec 7 2026 AI tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA; sync worker calls HQ over a private service binding (no secret); SEO binding kept in sync/wrangler.jsonc
+- 2026-12-07 tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA
+- 2026-12-07 [site] New phone (720) 640-1644 everywhere; SMS consent on forms; SMS sections in privacy and terms (10DLC)
+- 2026-12-07 llc: ITIN-for-spouse landing page, ITIN service open
+- 2026-12-07 llc: site-wide design polish (tinted buttons, phone header, cards, inner-page bands)
+- 2026-12-06 llc: softly hide partners page until bureau approval; courses stay open
+- 2026-12-06 llc: bold partners page redesign with office app showcase
+- 2026-12-06 HISTORY: guard read-back fix
+- 2026-12-06 llc: bare read-back question now leads to the full summary
+- 2026-12-06 llc/moving-systems: show truck-on-the-map GPS on the CRM page
+- 2026-12-06 llc: smarter AI tax intake with steps, guardrails, partner track and alerts
+- 2026-12-06 moving-systems: customer movers site, CRM showcase, moving tips pages
+- 2026-12-06 llc: restore site files reverted by 29bfb41; new blog covers; AI tax intake page
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs
+- 2026-12-06 Dec 6 2026 · Solving Life Tax Academy, partner package front and center: Academy: bold partner funnel, free badge hidden in the course
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs (sync_src copies only t*.js)
+- 2026-12-06 Dec 6 2026 · Tax Preparer Path, training videos: Training videos: all 9 episodes with handouts in the Tax Preparer Path
+- 2026-12-06 HISTORY: partners subdomain, estimator talk mode, VPS lead alerts
+- 2026-12-06 llc: demo hub - smart estimator links, no tech-stack details
+- 2026-12-06 llc: Moving Systems demo hub - real-day guided tour and all-or-part section
+- 2026-12-06 llc: Moving Systems demo hub page and screenshots for getmovingbrothers.com
+- 2026-12-06 llc: fix dead IRS link in refund-statute post
+- 2026-12-06 About: all business lines and websites in Meet Cristy section
+- 2026-12-06 Main site: Meet Cristy section with photo, all businesses and socials
+- 2026-12-06 Main site: Filipino-American, family-owned wording on all pages
+- 2026-12-06 About page: Cristy's TikTok and Facebook links
+- 2026-12-06 Main site: Cristy Esplanada as public face, remove founder name and unverified years claim
+- 2026-12-06 Stripe groundwork: partner fee checkout and signed webhook in the site worker (off until secrets are set)
+- 2026-12-06 Solving Life Tax Academy entrance; Tax Preparer Path units 4-7 (more returns, fees, other software, running a tax business)
+- 2026-12-06 Admin hub: Threads inbox and Mentions from a Google Sheet
+- 2026-12-06 Tax Preparer Path: partner launch checklist (PTIN, EFIN, office setup)
+- 2026-12-06 solvinglifellc.com preview: /courses page for the Tax Preparer Path and Enrolled Agent exam practice
+- 2026-12-06 Tax Preparer Path: unit 0, U.S. taxes from zero, for learners new to the system
+- 2026-12-06 Tax Preparer Path: lesson on earning client trust with allowed IRS wording
+- 2026-12-06 Tax Preparer Path: first-contact lesson, Intuit Academy pointer, partner sign-up form and ads
+- 2026-12-06 Tax Preparer Path: real engagement letter, on-screen signing, animated software steps, plain-word notes
+- 2026-12-06 Tax Preparer Path: unit 3, practice returns from the Drive training handouts
+- 2026-12-08 ~07:35 MT (Claude, cloud-dec8): Partner system audit, gap 1 fixed: a partner waitlist sign-up was only a row in D1 and nobody was told (no RESEND_API_KEY on the site Worker, so email_notify stayed 'skipped'). llc/worker.js: new partnerAlert() sends an urgent ntfy phone alert (existing NTFY_TOPIC secret) from both /api/partner (website form) and /api/tp-signup (course form) with name, office, state and PTIN/EFIN status only; email_notify is then 'ntfy'. The website form now answers with a real 'You're on the waitlist' page: Cristy will email, plus links to the Tax Preparer Path and the PTIN and EFIN launch checklist. Checked with a fake row in a local harness (saved, alert sent, page shown). On Dec 8 D1 solvinglifellc-intake had 0 rows in partner_leads and tp_leads and 1 'partner-lead' AI intake from Dec 7. Undo: git revert this commit.
+- 2026-12-08 ~07:40 MT (Claude, cloud-dec8): Course partner pitch matches the page and the emails, version 'Dec 8 2026 · Partner offer with numbers in the Academy'. src/tp_path.js tpPitch(): headline 'Open your own tax office with Solving Life Tax. Keep 100% of your prep fees.', the published terms ($300 per office per season or $25 a month, $15 per funded bank-product return, $0 setup and exit, clients stay yours, own brand on the portal), navy and gold brand colours in place of the red-orange block, no emoji. The small version on lesson-done screens carries the one-line offer. Test tmp/t_tp.js: 221 passed.
