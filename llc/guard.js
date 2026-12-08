@@ -52,7 +52,14 @@ export function cleanReply(text, opts = {}) {
   if (cm) { choices = cm[1].split("|").map(x => x.replace(/[*_`"\[\]]/g, "").trim()).filter(x => x && x.length <= 40).slice(0, 6); t = t.slice(0, cm.index) + t.slice(cm.index + cm[0].length); }
   t = t.replace(/\*\*|__|`+/g, "").replace(/^#+\s*/gm, "").replace(/\n{3,}/g, "\n\n").trim();
   if (opts.noPrices) {
-    t = t.replace(/[^.!?\n]*\$\s?\d[\d,]*(\.\d+)?[^.!?\n]*[.!?]?/g, "").replace(/\n{3,}/g, "\n\n").trim();
+    // Dec 8 2026: the published partner program terms may be stated. A sentence with money stays only when every amount in it
+    // is one of those terms and the sentence is clearly about the partner program. Everything else with money is removed.
+    const PARTNER_AMOUNTS = ["300", "25", "15", "10", "0", "18.75"];
+    const PARTNER_WORDS = /\b(office|season|partner|bank[- ]product|prep(aration)? fees?|setup|exit|PTIN|vendor|month)\b/i;
+    t = t.replace(/[^.!?\n]*\$\s?\d[\d,]*(\.\d+)?[^.!?\n]*[.!?]?/g, (s) => {
+      const amounts = (s.match(/\$\s?\d[\d,]*(\.\d+)?/g) || []).map((a) => a.replace(/[$\s,]/g, "").replace(/\.$/, ""));
+      return amounts.every((a) => PARTNER_AMOUNTS.includes(a)) && PARTNER_WORDS.test(s) ? s : "";
+    }).replace(/\n{3,}/g, "\n\n").trim();
     if (!t) t = "The office will send your exact price after reviewing your list. Let's keep going.";
   }
   t = t.replace(CLAIMS, "");
