@@ -4129,3 +4129,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- Dec 8 2026 13:15 (cloud-dec8): PRIORITY CHANGE (no code change). Owner: the main goal is tax season readiness: our process, partner process, HQ dashboard, Moving Brothers CRM and tools, Forms 1099-NEC for about 12 Moving Brothers contractor LLCs, and expense tracking for them (Organizer and Books already exist on solvinglifewith.com). Plan, IRS facts (2026 threshold $2,000, due Feb 1 2027, IRIS only, TCC up to 45 days) and dates in project doc "Tax season 2027 - readiness plan". Also researched the CAA application steps (Super History section 8).
