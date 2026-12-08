@@ -55,7 +55,7 @@ function siteConfig(env) {
   return {
     upload: httpsUrl(env.SECURE_UPLOAD_URL || SECURE_UPLOAD_URL),
     pay: httpsUrl(env.INVOICE_PAY_URL || INVOICE_PAY_URL),
-    from: String(env.MAIL_FROM || "Solving Life LLC <info@solvinglifewith.com>").replace(/[\r\n]/g, ""),
+    from: String(env.MAIL_FROM || "Solving Life LLC <info@solvinglifellc.com>").replace(/[\r\n]/g, ""),
     notify: String(env.NOTIFY_EMAIL || EMAIL).trim(),
     text: TEXT_NUMBER_DISPLAY
   };
@@ -163,12 +163,12 @@ async function partnerLead(req, env) {
   const siteKey = String(env.TURNSTILE_SITE_KEY || "").trim();
   const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
   if (siteKey || secret) {
-    if (!siteKey || !secret) return html("Form protection is not finished", `<p><a href="mailto:info@solvinglifewith.com?subject=Founding%20partner">Email info@solvinglifewith.com</a></p>`, 503);
+    if (!siteKey || !secret) return html("Form protection is not finished", `<p><a href="mailto:info@solvinglifellc.com?subject=Founding%20partner">Email info@solvinglifellc.com</a></p>`, 503);
     if (!(await verifyTurnstile(secret, String(form.get("cf-turnstile-response") || ""), req.headers.get("cf-connecting-ip") || ""))) {
       return html("Please confirm you are a person", "<p>The check did not pass. Try the form again.</p>", 400);
     }
   }
-  if (!env.DB) return html("The form is not ready yet", `<p><a href="mailto:info@solvinglifewith.com?subject=Founding%20partner">Email info@solvinglifewith.com</a></p>`, 503);
+  if (!env.DB) return html("The form is not ready yet", `<p><a href="mailto:info@solvinglifellc.com?subject=Founding%20partner">Email info@solvinglifellc.com</a></p>`, 503);
   const ipHash = await hashIp(req.headers.get("cf-connecting-ip") || "unknown", env.RATE_SALT || "solvinglifellc-intake");
   await ensureSchema(env);
   const dayAgo = new Date(Date.now() - 86400000).toISOString();
@@ -183,7 +183,7 @@ async function partnerLead(req, env) {
     id, created, name, business, email, phone, city, state, hasPtin, hasEfin, preparers, heard, message, agree, review, ipHash, "pending"
   ).run();
   let status = "skipped";
-  const notify = "info@solvinglifewith.com";
+  const notify = "info@solvinglifellc.com";
   const subject = (review ? "[Review: restricted state] " : "") + `Partner lead: ${business} — ${name}`;
   const text = ["New founding-partner form.", "", ...Object.entries(row).map(([k, v]) => k + ": " + v)].join("\n");
   if (env.RESEND_API_KEY) {
@@ -196,7 +196,7 @@ async function partnerLead(req, env) {
     await fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(row) }).catch(() => null);
   }
   await env.DB.prepare("UPDATE partner_leads SET email_notify = ? WHERE id = ?").bind(status, id).run();
-  return html("Thanks! We'll email you.", `<p>Thanks! We'll email you.</p><p>Prefer email? <a href="mailto:info@solvinglifewith.com?subject=Founding%20partner">info@solvinglifewith.com</a></p>`, 200);
+  return html("Thanks! We'll email you.", `<p>Thanks! We'll email you.</p><p>Prefer email? <a href="mailto:info@solvinglifellc.com?subject=Founding%20partner">info@solvinglifellc.com</a></p>`, 200);
 }
 
 // Tax Preparer Path sign-up (Dec 6, 2026). The form lives in the study app, so this endpoint
@@ -721,7 +721,7 @@ TRACK A, tax client, 8 steps (skip what they already said, never ask twice):
 8 Contact: name, mobile, email, and text or email preferred.
 TRACK B, future partner: if they want to become a tax preparer, open a tax office, start a tax business or service bureau, get a PTIN or EFIN, or learn tax prep, switch to these 5 steps and be extra helpful and encouraging:
 1 Goal: what they want (start preparing, open an office, grow an office, become a service bureau). 2 Experience: seasons of experience and software used, if any. 3 Credentials: do they have a PTIN, EFIN, AFSP or EA yet (yes or no only, never the numbers). 4 Plan: their state, when they want to start, and how many returns they hope to do. 5 Contact: name, mobile, email.
-Mention once that Solving Life LLC has a partner program and a free foundation course at solvinglifellc.com/partners.
+Mention once that Solving Life LLC is taking a waitlist for its 2027 partner program: onboarding is free and starts now (training, PTIN and EFIN guidance) at solvinglifellc.com/partners. Never quote prices.
 READ-BACK: after contact details, read back a short summary in 3 to 5 lines and ask "Is everything right?" with CHOICES: Yes, send it | Change something. Finish only after they say yes.
 GUARDRAILS (never break these):
 - Only help with tax, bookkeeping, ITIN or partner questions for this office. Politely refuse anything else in one sentence and repeat your question.
