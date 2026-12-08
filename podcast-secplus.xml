@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel><title>CompTIA Security+ Exam Prep: Free Security+ Course</title><link>https://solvinglifellc.com/apps</link><language>en-us</language>
-<atom:link href="https://solvinglifellc-site.linaskerbelis.workers.dev/media/podcast-secplus.xml" rel="self" type="application/rss+xml"/>
+<atom:link href="https://www.solvinglifellc.com/media/podcast-secplus.xml" rel="self" type="application/rss+xml"/>
 <copyright>© 2026 Solving Life LLC</copyright><itunes:author>Solving Life LLC</itunes:author>
 <description>Free CompTIA Security+ (SY0-801) exam prep in short episodes from Solving Life LLC. Maya asks, you answer in your head, Ben gives the answer, made for the car, the gym or a walk. 💻 STUDY APP (beta): the full CompTIA course with lessons, practice questions, hands-on labs and timed mock exams. free to try, no card: https://study.solvinglifewith.com/?secplus · All courses: https://solvinglifewith.com Follows the CompTIA Security+ SY0-801 exam outline. Independent, not affiliated with CompTIA.</description><itunes:summary>Free CompTIA Security+ (SY0-801) exam prep in short episodes from Solving Life LLC. Maya asks, you answer in your head, Ben gives the answer, made for the car, the gym or a walk. 💻 STUDY APP (beta): the full CompTIA course with lessons, practice questions, hands-on labs and timed mock exams. free to try, no card: https://study.solvinglifewith.com/?secplus · All courses: https://solvinglifewith.com Follows the CompTIA Security+ SY0-801 exam outline. Independent, not affiliated with CompTIA.</itunes:summary>
 <itunes:owner><itunes:name>Solving Life LLC</itunes:name><itunes:email>info@solvinglifellc.com</itunes:email></itunes:owner>
-<itunes:image href="https://solvinglifellc-site.linaskerbelis.workers.dev/media/podcast-secplus-cover.jpg"/><image><url>https://solvinglifellc-site.linaskerbelis.workers.dev/media/podcast-secplus-cover.jpg</url><title>CompTIA Security+ Exam Prep: Free Security+ Course</title><link>https://solvinglifellc.com/apps</link></image>
+<itunes:image href="https://www.solvinglifellc.com/media/podcast-secplus-cover.jpg"/><image><url>https://www.solvinglifellc.com/media/podcast-secplus-cover.jpg</url><title>CompTIA Security+ Exam Prep: Free Security+ Course</title><link>https://solvinglifellc.com/apps</link></image>
 <itunes:category text="Education"><itunes:category text="Courses"/></itunes:category><itunes:category text="Business"/>
 <itunes:explicit>false</itunes:explicit><itunes:type>serial</itunes:type>
 <item><title>CompTIA Security+ Exam Prep, Ep 3: Security Operations and Program Management</title><itunes:title>CompTIA Security+ Exam Prep, Ep 3: Security Operations and Program Management</itunes:title><itunes:episode>3</itunes:episode><itunes:episodeType>full</itunes:episodeType>
@@ -28,7 +28,7 @@ CHAPTERS
 10:14 Which document defines what a penetration tester may test, w
 
 General study information. Follows the CompTIA Security+ SY0-801 exam outline. Independent, not affiliated with CompTIA. Voices are computer-generated.
-#CompTIA #SecurityPlus #cybersecurity #ITcareer #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-secplus-ep03.mp3" length="8328488" type="audio/mpeg"/>
+#CompTIA #SecurityPlus #cybersecurity #ITcareer #SolvingLifeLLC]]></description><enclosure url="https://www.solvinglifellc.com/media/free-secplus-ep03.mp3" length="8328488" type="audio/mpeg"/>
 <guid isPermaLink="false">solvinglifellc-free-secplus-ep03</guid><pubDate>Wed, 25 Nov 2026 10:00:00 GMT</pubDate><itunes:duration>693</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
 <item><title>CompTIA Security+ Exam Prep, Ep 2: Threats, Security Architecture and Operations</title><itunes:title>CompTIA Security+ Exam Prep, Ep 2: Threats, Security Architecture and Operations</itunes:title><itunes:episode>2</itunes:episode><itunes:episodeType>full</itunes:episodeType>
 <description><![CDATA[Free CompTIA Security+ (SY0-801) exam prep, Episode 2: Threats, Security Architecture and Operations. 33 exam facts in about 11 minutes: Maya asks, you answer in your head, Ben gives the answer. Made for the car, the gym or a walk.
@@ -50,7 +50,7 @@ CHAPTERS
 9:32 Hardening (4.1)
 
 General study information. Follows the CompTIA Security+ SY0-801 exam outline. Independent, not affiliated with CompTIA. Voices are computer-generated.
-#CompTIA #SecurityPlus #cybersecurity #ITcareer #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-secplus-ep02.mp3" length="8201536" type="audio/mpeg"/>
+#CompTIA #SecurityPlus #cybersecurity #ITcareer #SolvingLifeLLC]]></description><enclosure url="https://www.solvinglifellc.com/media/free-secplus-ep02.mp3" length="8201536" type="audio/mpeg"/>
 <guid isPermaLink="false">solvinglifellc-free-secplus-ep02</guid><pubDate>Wed, 25 Nov 2026 09:00:00 GMT</pubDate><itunes:duration>683</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
 <item><title>CompTIA Security+ Exam Prep, Ep 1: General Security Concepts, Threats and Attacks</title><itunes:title>CompTIA Security+ Exam Prep, Ep 1: General Security Concepts, Threats and Attacks</itunes:title><itunes:episode>1</itunes:episode><itunes:episodeType>full</itunes:episodeType>
 <description><![CDATA[Free CompTIA Security+ (SY0-801) exam prep, Episode 1: General Security Concepts, Threats and Attacks. 33 exam facts in about 12 minutes: Maya asks, you answer in your head, Ben gives the answer. Made for the car, the gym or a walk.
@@ -72,6 +72,6 @@ CHAPTERS
 10:52 AI threats (2.6, new in SY0-801)
 
 General study information. Follows the CompTIA Security+ SY0-801 exam outline. Independent, not affiliated with CompTIA. Voices are computer-generated.
-#CompTIA #SecurityPlus #cybersecurity #ITcareer #SolvingLifeLLC]]></description><enclosure url="https://solvinglifellc-site.linaskerbelis.workers.dev/media/free-secplus-ep01.mp3" length="8969851" type="audio/mpeg"/>
+#CompTIA #SecurityPlus #cybersecurity #ITcareer #SolvingLifeLLC]]></description><enclosure url="https://www.solvinglifellc.com/media/free-secplus-ep01.mp3" length="8969851" type="audio/mpeg"/>
 <guid isPermaLink="false">solvinglifellc-free-secplus-ep01</guid><pubDate>Wed, 25 Nov 2026 08:00:00 GMT</pubDate><itunes:duration>747</itunes:duration><itunes:explicit>false</itunes:explicit><link>https://solvinglifellc.com/apps</link></item>
 </channel></rss>
