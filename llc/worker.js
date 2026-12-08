@@ -122,6 +122,14 @@ const RESTRICTED_STATES = new Set(["AR", "CT", "IL", "ME", "MD", "NY"]);
 const PTIN_OK = new Set(["yes", "applying", "not_yet"]);
 const EFIN_OK = new Set(["yes", "applied", "not_yet"]);
 
+// Phone alert for a new partner sign-up (Dec 8 2026). Without it a sign-up was only a row in D1 and nobody was told.
+async function partnerAlert(env, where, name, business, state, ptin, efin) {
+  if (!env.NTFY_TOPIC) return "no-topic";
+  const msg = "Partner waitlist (" + where + "): " + [name, business, state].filter(Boolean).join(", ") + " | PTIN: " + (ptin || "?") + " | EFIN: " + (efin || "?") + " | Open HQ, Leads, and email them today.";
+  try { const r = await fetch("https://ntfy.sh/" + env.NTFY_TOPIC, { method: "POST", body: msg.slice(0, 400), headers: { Title: "HOT: new partner waitlist sign-up", Priority: "urgent", Tags: "fire" } }); return r.ok ? "alerted" : "alert-failed"; }
+  catch (e) { console.log("partner alert failed", String(e)); return "alert-failed"; }
+}
+
 async function partnerLead(req, env) {
   if (req.method !== "POST") return html("Join the founding-partner list", "<p>Use the form on the <a href=\"/partners\">partners page</a>.</p>", 405);
   const host = new URL(req.url).host;
@@ -195,8 +203,13 @@ async function partnerLead(req, env) {
   if (hook.startsWith("https://")) {
     await fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(row) }).catch(() => null);
   }
+  const alerted = await partnerAlert(env, "website form", name, business, state, hasPtin, hasEfin);
+  if (status === "skipped" && alerted === "alerted") status = "ntfy";
   await env.DB.prepare("UPDATE partner_leads SET email_notify = ? WHERE id = ?").bind(status, id).run();
-  return html("Thanks! We'll email you.", `<p>Thanks! We'll email you.</p><p>Prefer email? <a href="mailto:info@solvinglifellc.com?subject=Founding%20partner">info@solvinglifellc.com</a></p>`, 200);
+  return html("You're on the waitlist", `<p><strong>You're on the waitlist.</strong> Cristy Esplanada, co-owner of Solving Life LLC, will email you at ${esc(email)} to start your free onboarding.</p>
+<p>While you wait, you can start today:</p>
+<ul><li><a href="https://study.solvinglifewith.com/?tp">Open the free Tax Preparer Path course</a></li><li><a href="https://study.solvinglifewith.com/?tp=start">Open the PTIN and EFIN launch checklist</a> (IRS e-file approval can take up to 45 days, so start early)</li><li><a href="/partners">Read the partner terms again</a></li></ul>
+<p>Questions? <a href="mailto:info@solvinglifellc.com?subject=Partner%20waitlist">info@solvinglifellc.com</a></p>`, 200);
 }
 
 // Tax Preparer Path sign-up (Dec 6, 2026). The form lives in the study app, so this endpoint
@@ -251,6 +264,8 @@ async function tpSignup(req, env) {
     const mail = await sendMail(env, cfg, cfg.notify, (review ? "[Review: restricted state] " : "") + `Tax Preparer Path sign-up: ${name} (${state})`, text).catch(() => ({ ok: false }));
     status = mail && mail.ok ? "sent" : "failed";
   }
+  const alerted = await partnerAlert(env, "course form", name, "", state, row.ptin || row.has_ptin || "", row.efin || row.has_efin || "");
+  if (status === "skipped" && alerted === "alerted") status = "ntfy";
   await env.DB.prepare("UPDATE tp_leads SET email_notify = ? WHERE id = ?").bind(status, id).run();
   return out({ ok: true }, 200);
 }
