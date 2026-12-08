@@ -40,8 +40,8 @@ export const PARTNER_LOGIN_URL = "https://sltax-partner-staging-web.linaskerbeli
 /** Cloudflare Turnstile site key (public). The secret is the Worker secret TURNSTILE_SECRET_KEY. */
 export const TURNSTILE_SITE_KEY = "";
 
-export const TEXT_NUMBER_DISPLAY = "(720) 640-1644";
-export const TEXT_NUMBER_TEL = "+17206401644";
+export const TEXT_NUMBER_DISPLAY = "(720) 432-0981";
+export const TEXT_NUMBER_TEL = "+17204320981";
 export const EMAIL = "info@solvinglifellc.com";
 
 export const CHECKLISTS = {

@@ -446,9 +446,7 @@ async function intake(req, env) {
   const state = String(form.get("state") || "").trim();
   const serviceId = String(form.get("service") || "").trim();
   const situation = clean(form.get("situation") || form.get("message"), 2000);
-  // Texts only with the SMS consent box checked (10DLC); consent time is kept in contact_pref.
-  const smsOk = form.get("sms_consent") === "yes";
-  const pref = form.get("contact_pref") !== "email" && smsOk ? "text (SMS consent " + new Date().toISOString().slice(0, 16) + "Z)" : "email";
+  const pref = form.get("contact_pref") === "email" ? "email" : "text";
   const requestCall = form.get("request_call") === "yes" ? 1 : 0;
   const source = clean(form.get("page"), 80);
   const errors = [];

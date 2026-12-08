@@ -51227,6 +51227,41 @@ async function codeRedeemNow(){try{const c=localStorage.getItem("slCode");if(!c|
 function codeToast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;background:#0f2e47;color:#fff;padding:12px 18px;border-radius:14px;font:700 15px system-ui;max-width:92vw;box-shadow:0 6px 24px #0005";document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}
 setTimeout(codeRedeemNow,3000);setInterval(codeRedeemNow,15000);
 
+/* ---------- TUTOR (Dec 7 2026): "Explain my mistake" and "Ask the tutor" on the answer screen of EA Parts 1-3,
+   Series 65 and EDPNA. Server: sync.solvinglifewith.com POST /api/tutor (sync/tutor.js), signed-in users only (token from cloud_sync.js).
+   EA current window (EAY 2026) sends ea1/ea2/ea3 (tax year 2025); the next window (EAY 2027) sends ea_next (tax year 2026). ---------- */
+function tutorExam(p){if(p>=1&&p<=3)return EAY===2027?"ea_next":"ea"+p;return p===5?"s65":p===6?"edpna":""}
+let tuBusy=false;const TU_URL="https://sync.solvinglifewith.com/api/tutor";
+function tutorToken(){try{const c=JSON.parse(localStorage.getItem("slCloud")||"null");return c&&c.token||""}catch(_){return ""}} // cloud_sync.js keeps its session here (its code is private to its own scope)
+function tutorHtml(it,ok){if(!tutorExam(it.p))return "";
+  return `<div class="tutor" style="margin-top:10px">${ok?"":`<button class="btn small" id="tuexplain">Explain my mistake</button> `}<button class="btn ghost small" id="tuopen">Ask the tutor</button>
+  <div id="tuform" hidden style="margin-top:8px"><div class="row"><input id="tuask" maxlength="500" autocomplete="off" placeholder="Your question about this item" aria-label="Your question for the tutor" style="flex:1;min-width:0;font:16px var(--sans,system-ui);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)"><button class="btn pri small" id="tusend">Ask</button></div></div>
+  <div class="explain" id="tuout" hidden aria-live="polite" style="white-space:pre-wrap;margin-top:8px"></div></div>`}
+function tutorPayload(ask){const s=sess,cur=s.queue[s.pos],it=BYID[cur.id],V=view4(cur,it);
+  const opts=V.opts||it.opts||[],typed=V.kind==="typed";
+  const q=it.t==="f"&&!opts.length?(it.f||V.stem):(V.stem||it.s||"");
+  return {exam:tutorExam(it.p),part:it.p<=3?it.p:0,question:String(q||"").slice(0,2000),choices:typed?[]:opts.slice(0,6),
+    picked:typed?String(s.typed||""):(s.sel!=null&&opts[s.sel]!=null?opts[s.sel]:""),correct:typed?String(V.key||""):(opts[V.ans]!=null?opts[V.ans]:(it.b||"")),
+    explanation:String(V.ex||it.ex||it.b||"").slice(0,3000),ask:ask||""}}
+function tutorShow(text,src){const o=document.getElementById("tuout");if(!o)return;o.hidden=false;o.textContent="";
+  const lines=String(text).split("\n"),i=lines.findIndex(l=>/^Source:/i.test(l.trim()));
+  const main=document.createElement("div");main.textContent=(i<0?lines:lines.filter((_,k)=>k!==i)).join("\n").trim();o.appendChild(main);
+  if(i>=0){const c=document.createElement("div");c.className="small";c.style.marginTop="6px";c.style.fontWeight="600";c.textContent=lines[i].trim();o.appendChild(c)}
+  if(src){const n=document.createElement("div");n.className="small muted";n.style.marginTop="6px";n.textContent=src;o.appendChild(n)}}
+async function tutorAsk(ask){if(tuBusy)return;const o=document.getElementById("tuout");if(!o)return;
+  const tok=tutorToken();if(!tok){tutorShow("Sign in to use the tutor.");if(typeof window.slCloudOpen==="function")window.slCloudOpen();return}
+  tuBusy=true;o.hidden=false;o.textContent="Thinking…";const id=sess&&sess.queue[sess.pos]&&sess.queue[sess.pos].id;
+  try{const r=await fetch(TU_URL,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+tok},body:JSON.stringify(tutorPayload(ask))}),st=r.status,j=await r.json().catch(()=>({}));
+    if(!(sess&&sess.queue[sess.pos]&&sess.queue[sess.pos].id===id))return; // moved on to the next question
+    if(st===200&&j.ok)tutorShow(j.text,"AI tutor, a study aid, not tax or legal advice."+(j.left!=null?" "+j.left+" left today.":""));
+    else tutorShow(st===401?"Please sign in again to use the tutor.":(j.msg||j.error||"The tutor is not available right now."))}
+  catch(_){tutorShow("You seem to be offline. The tutor needs a connection.")}
+  finally{tuBusy=false}}
+function tutorClick(b){if(b.id==="tuexplain"){b.disabled=true;tutorAsk("");return true}
+  if(b.id==="tuopen"){const f=document.getElementById("tuform");if(f){f.hidden=!f.hidden;const i=document.getElementById("tuask");if(i&&!f.hidden){i.focus();i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();const v=i.value.trim();if(v)tutorAsk(v)}}}}return true}
+  if(b.id==="tusend"){const i=document.getElementById("tuask"),v=i&&i.value.trim();if(v)tutorAsk(v);return true}
+  return false}
+
 /* ================= Total study time, every app (owner Nov 30 2026: "add total study time too in apps") =================
    Counts only real study: the page is visible AND the person tapped, typed or scrolled in the last 60 seconds. Stored on the
    device in localStorage "slTime": {g: {s: study apps, k: kids app} each {t: total seconds, d: {"YYYY-MM-DD": seconds}}, a: {appKey: seconds}}; study and kids time are kept apart, since a parent and child often share a phone. Days older than
@@ -52730,7 +52765,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Dec 6 2026 · Solving Life Tax Academy, partner package front and center";
+const BUILD="Dec 7 2026 · AI tutor";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
@@ -54019,7 +54054,7 @@ function renderSession(){
     if(V.kind==="typed")head=(ok?"Correct: ":"The answer is ")+V.key+(ok?"":`. You typed ${s.typed||"nothing"}.`);
     const note=s.lastSpeed==="fast"?"Quick and right: this fact moves ahead faster.":s.lastSpeed==="slow"?"Right, but slow: it will come back a little sooner.":"";
     const thr=s.throttled&&!s.thrShown?(s.thrShown=1,"Accuracy is under 60% this session, so the rest of it focuses on reviews instead of new facts."):"";
-    body+=`<div class="explain"><b style="color:var(--${ok?"good":"bad"})">${esc(head)}</b>${note?`<div class="small muted">${note}</div>`:""}${thr?`<div class="small" style="color:var(--warn)">${thr}</div>`:""}${it.t==="f"?esc(text):stepsHtml(text)}${it.t==="f"?howHtml(it,ok):""}${!ok&&it.t==="f"?relatedHtml(it):""}${!ok&&quick?`<div class="small muted" style="margin-top:6px">You'll get this one again in a few questions.</div>`:""}</div><div class="row"><button class="btn pri" id="next">Next <span class="mono small">(enter)</span></button><button class="btn ghost small" id="flagitem">${S.flag[it.id]?"Flagged for checking":"Flag: looks wrong"}</button>${AI?`<button class="btn small" id="aiexplain">Explain with AI</button>`:""}</div><div class="explain" id="aiexp" hidden style="white-space:pre-wrap"></div>`}
+    body+=`<div class="explain"><b style="color:var(--${ok?"good":"bad"})">${esc(head)}</b>${note?`<div class="small muted">${note}</div>`:""}${thr?`<div class="small" style="color:var(--warn)">${thr}</div>`:""}${it.t==="f"?esc(text):stepsHtml(text)}${it.t==="f"?howHtml(it,ok):""}${!ok&&it.t==="f"?relatedHtml(it):""}${!ok&&quick?`<div class="small muted" style="margin-top:6px">You'll get this one again in a few questions.</div>`:""}</div><div class="row"><button class="btn pri" id="next">Next <span class="mono small">(enter)</span></button><button class="btn ghost small" id="flagitem">${S.flag[it.id]?"Flagged for checking":"Flag: looks wrong"}</button>${AI?`<button class="btn small" id="aiexplain">Explain with AI</button>`:""}</div><div class="explain" id="aiexp" hidden style="white-space:pre-wrap"></div>${typeof tutorHtml==="function"?tutorHtml(it,ok):""}`}
   $("#view").innerHTML=`<section class="section"><div class="sesshead"><div><h2>${s.title?esc(s.title):names[s.mode]}</h2>${s.ahead&&s.pos===0?`<div class="small" style="color:var(--accent)">Planned new facts for today are done and nothing is due, so these are extra new facts ahead of plan.</div>`:""}<div class="small muted mono">${mock?`Question ${s.pos+1} of ${s.queue.length}`:`${s.done} done · ${s.queue.slice(s.pos).filter(e=>!e.learn).length} left${s.done?` · ${s.correct}/${s.done} right`:""}`}</div></div>
   <div class="row"><span class="timer" id="timer"></span><button class="btn ghost small" id="quit">${mock?"Submit now":"End session"}</button></div></div>
   <div class="progress"><i style="width:${Math.round(Math.min(1,pct)*100)}%"></i></div>${mock?"":`<div class="small muted mono" style="margin-top:6px">${liveLine()}</div>`}<div class="card">${body}</div></section>`;
@@ -54119,6 +54154,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.mode&&b.dataset.rf){filt=b.dataset.rf}
   if(b.dataset.topic!==undefined){topicSel=+b.dataset.topic;filt="all"}
   if(b.id==="aicoach"){runCoach();return}
+  if(typeof tutorClick==="function"&&tutorClick(b))return;
   if(b.id==="aiexplain"){explainAI(b);return}
   if(b.id==="howbtn"){b.hidden=true;fetchHow(sess.queue[sess.pos].id);return}
   if(b.dataset.smart!==undefined){const n=+b.dataset.smart;if(!n){$("#smartsizes").hidden=true;return}startSession("smart",n);return}
