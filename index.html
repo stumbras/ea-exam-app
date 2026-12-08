@@ -8,25 +8,25 @@
 <style>
 /* Layout: a single study column like a tax workbook — part tabs, a status ledger, then the drill card */
 :root{
-  --bg:#e9eef5; --surface:#ffffff; --sunk:#edf1f6; --line:#b4c0cf; --fg:#0a1220; --muted:#3b4758;
-  --accent:#075e55; --accent-ink:#ffffff; --accent-soft:#cfeae5;
+  --bg:#F3EDE1; --surface:#ffffff; --sunk:#F1EBDD; --line:#C9BFA9; --fg:#0A1B33; --muted:#3b4758;
+  --accent:#0A6B58; --accent-ink:#ffffff; --accent-soft:#D6ECE7;
   --good:#0f6634; --good-soft:#d9f0e1; --warn:#7a4a00; --warn-soft:#fbecc8; --bad:#a3271b; --bad-soft:#fbe1dc;
-  --glow1:rgba(60,110,200,.20); --glow2:rgba(16,160,140,.18); --glow3:rgba(120,90,200,.10); --tint:linear-gradient(170deg,#dbe5f3 0%,#dcebe9 55%,#e3e0f1 100%); --dots:transparent; --shadow:0 1px 2px rgba(10,22,40,.10),0 8px 24px rgba(10,22,40,.10);
+  --glow1:rgba(60,110,200,.20); --glow2:rgba(16,160,140,.18); --glow3:rgba(120,90,200,.10); --tint:linear-gradient(170deg,#F6F0E3 0%,#E9F0EA 55%,#F3EBD9 100%); --dots:transparent; --shadow:0 1px 2px rgba(10,22,40,.10),0 8px 24px rgba(10,22,40,.10);
   --band:linear-gradient(135deg,#132c48 0%,#1a4a68 55%,#0f746b 100%);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif; --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   --r:14px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#090f18; --surface:#141e2c; --sunk:#1d2a3b; --line:#3b4e66; --fg:#f3f6fa; --muted:#b9c5d3;
+  --bg:#0A1B33; --surface:#13294B; --sunk:#1B345C; --line:#3F5680; --fg:#FBF6EC; --muted:#B9C6D8;
   --accent:#5fdccb; --accent-ink:#04211d; --accent-soft:#143f3b;
   --good:#7fe0a0; --good-soft:#143524; --warn:#f2c268; --warn-soft:#3d2f10; --bad:#ff9d91; --bad-soft:#431d18;
-  --glow1:rgba(60,110,210,.22); --glow2:rgba(30,180,160,.14); --glow3:rgba(130,90,220,.12); --tint:linear-gradient(170deg,#0a1422 0%,#0a1c22 55%,#12122a 100%); --dots:transparent; --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.35);
+  --glow1:rgba(60,110,210,.22); --glow2:rgba(30,180,160,.14); --glow3:rgba(130,90,220,.12); --tint:linear-gradient(170deg,#0A1B33 0%,#0B2436 55%,#101E3D 100%); --dots:transparent; --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.35);
   --band:linear-gradient(135deg,#0f2238 0%,#153d58 55%,#0c5e57 100%); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#090f18; --surface:#141e2c; --sunk:#1d2a3b; --line:#3b4e66; --fg:#f3f6fa; --muted:#b9c5d3;
+  --bg:#0A1B33; --surface:#13294B; --sunk:#1B345C; --line:#3F5680; --fg:#FBF6EC; --muted:#B9C6D8;
   --accent:#5fdccb; --accent-ink:#04211d; --accent-soft:#143f3b;
   --good:#7fe0a0; --good-soft:#143524; --warn:#f2c268; --warn-soft:#3d2f10; --bad:#ff9d91; --bad-soft:#431d18;
-  --glow1:rgba(60,110,210,.22); --glow2:rgba(30,180,160,.14); --glow3:rgba(130,90,220,.12); --tint:linear-gradient(170deg,#0a1422 0%,#0a1c22 55%,#12122a 100%); --dots:transparent; --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.35);
+  --glow1:rgba(60,110,210,.22); --glow2:rgba(30,180,160,.14); --glow3:rgba(130,90,220,.12); --tint:linear-gradient(170deg,#0A1B33 0%,#0B2436 55%,#101E3D 100%); --dots:transparent; --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.35);
   --band:linear-gradient(135deg,#0f2238 0%,#153d58 55%,#0c5e57 100%); color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -52860,7 +52860,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Dec 8 2026 · Partner offer with numbers in the Academy";
+const BUILD="Dec 8 2026 · Brand colours 2027 in the study app";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");

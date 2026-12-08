@@ -3694,5 +3694,58 @@ Deploying the sync worker: Workers Builds is not connected for it; patch the liv
 - 2026-12-06 Tax Preparer Path: first-contact lesson, Intuit Academy pointer, partner sign-up form and ads
 - 2026-12-06 Tax Preparer Path: real engagement letter, on-screen signing, animated software steps, plain-word notes
 - 2026-12-06 Tax Preparer Path: unit 3, practice returns from the Drive training handouts
-- 2026-12-08 ~07:35 MT (Claude, cloud-dec8): Partner system audit, gap 1 fixed: a partner waitlist sign-up was only a row in D1 and nobody was told (no RESEND_API_KEY on the site Worker, so email_notify stayed 'skipped'). llc/worker.js: new partnerAlert() sends an urgent ntfy phone alert (existing NTFY_TOPIC secret) from both /api/partner (website form) and /api/tp-signup (course form) with name, office, state and PTIN/EFIN status only; email_notify is then 'ntfy'. The website form now answers with a real 'You're on the waitlist' page: Cristy will email, plus links to the Tax Preparer Path and the PTIN and EFIN launch checklist. Checked with a fake row in a local harness (saved, alert sent, page shown). On Dec 8 D1 solvinglifellc-intake had 0 rows in partner_leads and tp_leads and 1 'partner-lead' AI intake from Dec 7. Undo: git revert this commit.
-- 2026-12-08 ~07:40 MT (Claude, cloud-dec8): Course partner pitch matches the page and the emails, version 'Dec 8 2026 · Partner offer with numbers in the Academy'. src/tp_path.js tpPitch(): headline 'Open your own tax office with Solving Life Tax. Keep 100% of your prep fees.', the published terms ($300 per office per season or $25 a month, $15 per funded bank-product return, $0 setup and exit, clients stay yours, own brand on the portal), navy and gold brand colours in place of the red-orange block, no emoji. The small version on lesson-done screens carries the one-line offer. Test tmp/t_tp.js: 221 passed.
+- 2026-12-08 ~07:25 MT (Claude, cloud-dec8): Partner system audit, gap 1 fixed: a partner waitlist sign-up was only a row in D1 and nobody was told (no RESEND_API_KEY on the site Worker, so email_notify stayed 'skipped'). llc/worker.js: new partnerAlert() sends an urgent ntfy phone alert (existing NTFY_TOPIC secret) from both /api/partner (website form) and /api/tp-signup (course form) with name, office, state and PTIN/EFIN status only; email_notify is then 'ntfy'. The website form now answers with a real 'You're on the waitlist' page: Cristy will email, plus links to the Tax Preparer Path and the PTIN and EFIN launch checklist. Checked with a fake row in a local harness (saved, alert sent, page shown). On Dec 8 D1 solvinglifellc-intake had 0 rows in partner_leads and tp_leads and 1 'partner-lead' AI intake from Dec 7. Undo: git revert this commit.
+- 2026-12-08 ~07:28 MT (Claude, cloud-dec8): Course partner pitch matches the page and the emails, version 'Dec 8 2026 · Partner offer with numbers in the Academy'. src/tp_path.js tpPitch(): headline 'Open your own tax office with Solving Life Tax. Keep 100% of your prep fees.', the published terms ($300 per office per season or $25 a month, $15 per funded bank-product return, $0 setup and exit, clients stay yours, own brand on the portal), navy and gold brand colours in place of the red-orange block, no emoji. The small version on lesson-done screens carries the one-line offer. Test tmp/t_tp.js: 221 passed.
+
+- 2026-12-08 Dec 8 2026 · Partner offer in the Academy: Course partner pitch shows the published partner terms, brand colours
+- 2026-12-08 llc: phone alert and waitlist page for partner sign-ups; HISTORY for course pitch
+- 2026-12-08 Dec 8 2026 · EA AI coach: EA AI coach: study plan, readiness by topic and daily plan on the EA home
+- 2026-12-08 llc: AI intake states the published partner terms; HISTORY for partner emails and EA coach
+- 2026-12-08 llc/partners: why we are different, comparison and pay/keep/get with published numbers
+- 2026-12-08 Brand system 2027: DESIGN.md, new home and partners heroes, tokens; drop e-file provider line until EFIN is active
+- 2026-12-08 llc: restore phone and SMS consent lost in merge 6f987f4; fix blog tag links and VITA link; SEO pass (og images, partners indexable)
+- 2026-12-08 llc: host partner 2027 ad images under /img for social posting
+- 2026-12-08 social: partner program 2027 ad images (square and story)
+- 2026-12-08 llc: partner waitlist wording in AI intake; partners page contact email info@solvinglifellc.com
+- 2026-12-08 Dec 8 2026: Partners: free onboarding waitlist (training, PTIN and EFIN guidance now; branded software after bureau approval); Academy and Tax Preparer Path CTAs point to the waitlist, no charging
+- 2026-12-07 Dec 7 2026 AI tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA; sync worker calls HQ over a private service binding (no secret); SEO binding kept in sync/wrangler.jsonc
+- 2026-12-07 tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA
+- 2026-12-07 [site] New phone (720) 640-1644 everywhere; SMS consent on forms; SMS sections in privacy and terms (10DLC)
+- 2026-12-07 llc: ITIN-for-spouse landing page, ITIN service open
+- 2026-12-07 llc: site-wide design polish (tinted buttons, phone header, cards, inner-page bands)
+- 2026-12-06 llc: softly hide partners page until bureau approval; courses stay open
+- 2026-12-06 llc: bold partners page redesign with office app showcase
+- 2026-12-06 HISTORY: guard read-back fix
+- 2026-12-06 llc: bare read-back question now leads to the full summary
+- 2026-12-06 llc/moving-systems: show truck-on-the-map GPS on the CRM page
+- 2026-12-06 llc: smarter AI tax intake with steps, guardrails, partner track and alerts
+- 2026-12-06 moving-systems: customer movers site, CRM showcase, moving tips pages
+- 2026-12-06 llc: restore site files reverted by 29bfb41; new blog covers; AI tax intake page
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs
+- 2026-12-06 Dec 6 2026 · Solving Life Tax Academy, partner package front and center: Academy: bold partner funnel, free badge hidden in the course
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs (sync_src copies only t*.js)
+- 2026-12-06 Dec 6 2026 · Tax Preparer Path, training videos: Training videos: all 9 episodes with handouts in the Tax Preparer Path
+- 2026-12-06 HISTORY: partners subdomain, estimator talk mode, VPS lead alerts
+- 2026-12-06 llc: demo hub - smart estimator links, no tech-stack details
+- 2026-12-06 llc: Moving Systems demo hub - real-day guided tour and all-or-part section
+- 2026-12-06 llc: Moving Systems demo hub page and screenshots for getmovingbrothers.com
+- 2026-12-06 llc: fix dead IRS link in refund-statute post
+- 2026-12-06 About: all business lines and websites in Meet Cristy section
+- 2026-12-06 Main site: Meet Cristy section with photo, all businesses and socials
+- 2026-12-06 Main site: Filipino-American, family-owned wording on all pages
+- 2026-12-06 About page: Cristy's TikTok and Facebook links
+- 2026-12-06 Main site: Cristy Esplanada as public face, remove founder name and unverified years claim
+- 2026-12-06 Stripe groundwork: partner fee checkout and signed webhook in the site worker (off until secrets are set)
+- 2026-12-06 Solving Life Tax Academy entrance; Tax Preparer Path units 4-7 (more returns, fees, other software, running a tax business)
+- 2026-12-06 Admin hub: Threads inbox and Mentions from a Google Sheet
+- 2026-12-06 Tax Preparer Path: partner launch checklist (PTIN, EFIN, office setup)
+- 2026-12-06 solvinglifellc.com preview: /courses page for the Tax Preparer Path and Enrolled Agent exam practice
+- 2026-12-06 Tax Preparer Path: unit 0, U.S. taxes from zero, for learners new to the system
+- 2026-12-06 Tax Preparer Path: lesson on earning client trust with allowed IRS wording
+- 2026-12-06 Tax Preparer Path: first-contact lesson, Intuit Academy pointer, partner sign-up form and ads
+- 2026-12-06 Tax Preparer Path: real engagement letter, on-screen signing, animated software steps, plain-word notes
+- 2026-12-06 Tax Preparer Path: unit 3, practice returns from the Drive training handouts
+- 2026-12-08 ~07:35 MT (Claude, cloud-dec8): Old phone removed from videos and podcast feeds. Scanned the end screens of all 72 videos in llc/media by reading the frames (tesseract); three showed (720) 432-0981: yt-1040nr.mp4 (end card from 109.5 s), ep1-forgotten-1099.mp4 (end card from 26.5 s, it also said 'Solving Life' without LLC) and bonus-worth-it.mp4 (one slide, 133.73 to 145.13 s). The two end cards are replaced by a new brand-system end card (navy and gold, 'Solving Life LLC', solvinglifellc.com, 'DM us or text (720) 640-1644', info@solvinglifellc.com); the slide line is repainted with the new number. Audio is untouched and was not listened to, so a spoken old number is still possible. Sources for the end card: src/tools is not used; the HTML is in the session folder /home/claude/work/endcard (card.html). Also replaced the number in podcast.xml, podcast-aplus.xml, podcast-s65.xml, podcast-netplus.xml, podcast-secplus.xml (62 show notes), bonus_eps.json (7) and the email text in sync/worker.js (source only; the live solvinglife-sync Worker still has the old text until its next deploy). NOT changed: company/ (solvinglifewith.com, production) still shows the old number in 13 or more pages and llms.txt; that needs the owner's go because company/ must not be deployed. The 17 other promo videos from the Video Log (Drive and the video library artifact) still end with the old number; their files could not be reached from this session. The YouTube copy of the 1040-NR video (youtu.be/3XnbzOOqZYg) still has the old end card. Undo: git revert this commit.
+- 2026-12-08 ~07:40 MT (Claude, cloud-dec8): solvinglifewith.com phone number, by the owner's explicit instruction ('do 1'). Only the number changed in 12 files under company/ (about, apps, giveaway, upload, terms, index, four city pages, bookkeeping-services-denver, llms.txt): (720) 432-0981 and +17204320981 became (720) 640-1644 and +17206401644, 34 places. Nothing else in company/ was touched and no wrangler command was run. Committed to main and pushed to branch site with src/tmp/push_site.sh. NOT LIVE YET: the production Worker solvinglife-site does not deploy on push (its last deployment was Dec 5, 2026 by API), so solvinglifewith.com still shows the old number until someone deploys company/ on purpose with the owner's go. Undo: git revert this commit and run push_site.sh again.
+- 2026-12-08 ~07:43 MT (Claude, cloud-dec8): Brand system 2027, step 2: every main page of solvinglifellc.com now opens with the same navy title band as the home hero. 30 pages in llc/ (services, city pages, pricing, about, contact, faq, courses, apps, legal pages, blog index): the h1 and its lead moved out of the first content block into <section class="hero page-hero"> with a gold 'Solving Life LLC' kicker; rules appended to llc/style.css (.page-hero). Not changed: ai-intake (own hero), get-started, blog posts. Checked at 390 and 1280 wide, no sideways scroll, one h1 per page. site_llc/build_site.py does not produce this markup yet. Undo: git revert this commit.
+- 2026-12-08 ~07:50 MT (Claude, cloud-dec8): Brand system 2027, step 3: study app colours, version 'Dec 8 2026 · Brand colours 2027 in the study app'. Only the colour tokens in src/app.html changed, so every section follows: light theme page background is warm cream (#F3EDE1, was blue-grey), lines #C9BFA9, text navy #0A1B33, action teal #0A6B58; dark theme background is brand navy #0A1B33 with cards #13294B and cream text #FBF6EC. Layout, buttons and the red main button are unchanged. The start screen's own coloured cards (Tax Preparer Path, foundation course) keep their old gradients for now. Tests: t_coach.js 30 pass, t_tp.js 221 pass; checked EA home and a question screen at 390 wide in light and dark. Undo: put the old values back in the three token blocks at the top of src/app.html (old light --bg #e9eef5, --line #b4c0cf, --accent #075e55; old dark --bg #090f18, --surface #141e2c), rebuild and ship.
