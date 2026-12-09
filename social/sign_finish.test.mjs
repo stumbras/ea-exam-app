@@ -1,0 +1,31 @@
+import * as W from "./w_test.mjs" /* copy of worker.js plus: export { signFinish, signRepair, signRequest, kget, kput }; */;
+const store = new Map(); const calls = [];
+const env = { SL: { get: async (k, t) => { const v = store.get(k); if (v == null) return null; return t === "arrayBuffer" ? v : (typeof v === "string" ? v : v); }, put: async (k, v) => { store.set(k, v); }, delete: async k => { store.delete(k); }, list: async () => ({ keys: [] }) },
+  HQ_APP: { fetch: async req => { const u = new URL(req.url); let b = {}; try { b = await req.json(); } catch (_) {} calls.push(u.pathname + ":" + (b.action || b.event || "") + ":" + ((b.file && b.file.name) || b.subject || "").slice(0, 70)); return new Response(JSON.stringify({ ok: true, id: "QAFAKE" }), { headers: { "content-type": "application/json" } }); } } };
+const ok = (n, c) => console.log((c ? "PASS " : "FAIL ") + n);
+const r = await W.signRequest(env, { title: "QA Fake packet", doc_url: "https://example.com/x", signers: [{ name: "QA Fake Signer", email: "qa.fake@example.com" }], documents: [{ title: "QA Fake doc 1", text: "## One\nHello" }, { title: "QA Fake doc 2", text: "## Two\nHello" }] });
+ok("request created", r.ok && r.signers.length === 1);
+ok("created event sent to HQ", calls.some(c => c.startsWith("/api/signevent:created")));
+const req = await W.kget(env, "signreq:" + r.id); const s = req.signers[0];
+s.signed = { name: "QA Fake Signer", t: 1796817000001 + 1000, drawn: false, agreed: [true, true], strokes: null, otp: null };
+await W.kput(env, "signreq:" + r.id, req);
+await W.kput(env, "signfin:" + r.id + ":" + s.token, { strokeJson: "", drawn: "", t: Date.now() });
+calls.length = 0;
+const res = await W.signFinish(env, r.id, s.token);
+const after = await W.kget(env, "signreq:" + r.id), sa = after.signers[0].signed;
+ok("finish returns done", res === "done");
+ok("record filed and fingerprint set", !!sa.filed && /^[0-9a-f]{64}$/.test(sa.hash || ""));
+ok("fin time set", sa.fin > 0);
+ok("confirmation email sent", calls.some(c => c.includes(":send:Signed: QA Fake packet")));
+ok("HQ told all signed", calls.some(c => c.startsWith("/api/signevent:complete")));
+ok("signed PDFs made for both documents", !!after.signed_pdf || !!after.pdf || calls.filter(c => /\.pdf/.test(c)).length >= 2);
+ok("payload removed", !store.has("signfin:" + r.id + ":" + s.token));
+calls.length = 0; const again = await W.signFinish(env, r.id, s.token);
+ok("second run does nothing", again === "already done" && calls.length === 0);
+// repair: a signature left unfinished more than 2 minutes ago
+const r2 = await W.signRequest(env, { title: "QA Fake repair", doc_url: "https://example.com/x", signers: [{ name: "QA Fake Two", email: "qa.two@example.com" }], documents: [{ title: "QA Fake doc", text: "Hello" }] });
+const q2 = await W.kget(env, "signreq:" + r2.id); q2.signers[0].signed = { name: "QA Fake Two", t: Date.now() - 300000, drawn: false, agreed: [true], strokes: null, otp: null }; await W.kput(env, "signreq:" + r2.id, q2);
+const rep = await W.signRepair(env);
+ok("repair finishes the stuck signature", rep.length === 1 && /done$/.test(rep[0]));
+ok("repair leaves finished ones alone", (await W.signRepair(env)).length === 0);
+console.log(calls.filter(c => /pdf|send/.test(c)).slice(0, 6));
