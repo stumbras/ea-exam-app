@@ -7167,3 +7167,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-09 Motorcycle app: 33 answer-length fixes (lencheck 0). Linas: question work capped at 1 hour a day from now on, other tasks first (Claude).
