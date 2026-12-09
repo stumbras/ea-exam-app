@@ -323,3 +323,9 @@ section.alt{background:var(--paper)}
 .page-hero .kicker{margin:0 0 12px}
 .page-hero + section.block{padding-top:44px}
 @media(max-width:800px){.page-hero .wrap{padding:38px 20px 36px}.page-hero .lead{font-size:18px}}
+/* Dec 9: nav got Tax school + Partners; keep one line on laptops */
+header.top .brand,nav.main a,nav.main summary{white-space:nowrap}
+@media(min-width:1000px) and (max-width:1400px){header.top .head-cta .msg-btn span{display:none}header.top .head-cta .icon-btn:not(.msg-btn){display:none}nav.main{gap:14px}}
+
+.xbadge{display:inline-block;margin:0 0 10px;padding:6px 14px;border-radius:999px;background:#F4B740;color:#0A1B33;font-weight:700;font-size:14px;letter-spacing:.02em}
+.xperts{padding:34px 0}.xperts .xg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}.xperts a{display:block;padding:18px;border-radius:16px;background:#fff;border:1px solid rgba(10,27,51,.12);text-decoration:none;color:#0A1B33;box-shadow:0 6px 16px rgba(10,27,51,.06)}.xperts a b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;margin-bottom:4px}.xperts a span{font-size:14px;opacity:.85}

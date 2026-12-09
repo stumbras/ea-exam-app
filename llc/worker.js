@@ -26,6 +26,9 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === "/api/intake") return intake(req, env);
     if (url.pathname === "/api/ai/chat") return aiIntake(req, env);
+    if (url.pathname === "/api/ai/estimate") return aiEstimate(req, env);
+    if (url.pathname === "/api/ai/review") return aiReview(req, env);
+    if (url.pathname.startsWith("/api/portal/")) return portalApi(req, env, url.pathname.slice(12));
     if (url.pathname === "/api/waitlist") return waitlist(req, env);
     if (url.pathname === "/api/partner") return partnerLead(req, env);
     if (url.pathname === "/api/tp-signup") return tpSignup(req, env);
@@ -194,7 +197,7 @@ async function partnerLead(req, env) {
   const notify = "info@solvinglifellc.com";
   const subject = (review ? "[Review: restricted state] " : "") + `Partner lead: ${business} — ${name}`;
   const text = ["New founding-partner form.", "", ...Object.entries(row).map(([k, v]) => k + ": " + v)].join("\n");
-  if (env.RESEND_API_KEY) {
+  if (env.RESEND_API_KEY || env.HQ) {
     const cfg = siteConfig(env);
     const mail = await sendMail(env, { ...cfg, notify }, notify, subject, text);
     status = mail.ok ? "sent" : "failed";
@@ -258,7 +261,7 @@ async function tpSignup(req, env) {
   await env.DB.prepare("INSERT INTO tp_leads (id, created_at, name, email, phone, state, who, ptin, message, source, review_flag, ip_hash, email_notify) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
     .bind(id, created, name, email, phone, state, who, ptin, message, source, review, ipHash, "pending").run();
   let status = "skipped";
-  if (env.RESEND_API_KEY) {
+  if (env.RESEND_API_KEY || env.HQ) {
     const cfg = siteConfig(env);
     const text = ["New Tax Preparer Path sign-up.", "", ...Object.entries(row).map(([k, v]) => k + ": " + v)].join("\n");
     const mail = await sendMail(env, cfg, cfg.notify, (review ? "[Review: restricted state] " : "") + `Tax Preparer Path sign-up: ${name} (${state})`, text).catch(() => ({ ok: false }));
@@ -404,7 +407,7 @@ async function waitlist(req, env) {
   const created = new Date().toISOString();
   await env.DB.prepare("INSERT INTO waitlist (id, created_at, email, service, source_path, ip_hash, email_notify) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, created, email, service, source, ipHash, "pending").run();
   let status = "skipped";
-  if (env.RESEND_API_KEY) {
+  if (env.RESEND_API_KEY || env.HQ) {
     const cfg = siteConfig(env);
     const subject = service === "itin" ? "ITIN waitlist" : "2027 tax checklist request";
     const mail = await sendMail(env, cfg, cfg.notify, `${subject}: ${email}`, `Id: ${id}\nEmail: ${email}\nService: ${service}\nPage: ${source}\n`);
@@ -532,7 +535,7 @@ async function intake(req, env) {
   }
 
   const checklist = checklistFor(service);
-  if (env.RESEND_API_KEY) {
+  if (env.RESEND_API_KEY || env.HQ) {
     const clientMail = await sendMail(env, cfg, email, clientSubject(kind, service), clientBody({ name, kind, service, price, checklist, pref, requestCall, cfg }));
     clientStatus = clientMail.ok ? "sent" : "failed";
     const notifyMail = await sendMail(env, cfg, cfg.notify, `New ${kind}: ${service ? service.label : "message"} — ${name}`, notifyBody({ id, name, email, mobile, state, service, price, situation, pref, requestCall, source }));
@@ -542,7 +545,7 @@ async function intake(req, env) {
     await env.DB.prepare("UPDATE intakes SET email_client = ?, email_notify = ? WHERE id = ?").bind("skipped", "skipped", id).run();
   }
 
-  return html("Request received", thankYou({ name, kind, service, price, checklist, pref, requestCall, cfg, clientStatus }), 200);
+  return html("Request received", thankYou({ name, kind, service, price, checklist, pref, requestCall, cfg, clientStatus }) + aiReviewBlock(id), 200);
 }
 
 function checklistFor(service) {
@@ -640,6 +643,14 @@ function mailtoFallback(kind, name, email, mobile, situation) {
 }
 
 async function sendMail(env, cfg, to, subject, text) {
+  // No Resend key: send through HQ (business Gmail, info@solvinglifellc.com) over the private service binding.
+  if (!env.RESEND_API_KEY && env.HQ) {
+    try {
+      const r = await env.HQ.fetch("https://sl-board.internal/tx/mail", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ to, subject: subject.replace(/[\r\n]/g, " "), text }) });
+      const j = await r.json().catch(() => ({}));
+      return { ok: !!(r.ok && j.ok) };
+    } catch { return { ok: false }; }
+  }
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -721,6 +732,7 @@ const AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast", AI_DAY = 150, AI_PE
 const TAX_STEPS = ["Need", "Years", "Family", "Income", "Changes", "Credits", "Urgent", "Contact"];
 const PARTNER_STEPS = ["Goal", "Experience", "Credentials", "Plan", "Contact"];
 const TAX_BOT = `You are the friendly intake assistant for Solving Life LLC, a Filipino-American, family-owned tax and bookkeeping office that works online with clients in all 50 states. Co-owner: Cristy Esplanada.
+ANSWER QUESTIONS FIRST: if the person asks anything (about the company, credentials, services, prices, how it works), answer it directly in one to three warm sentences, then continue the interview. Company highlights: Authorized IRS e-file Provider; IRS Certifying Acceptance Agent (ITIN, so clients usually keep their original passports); IRIS authorized for 1099 e-filing; IRS Annual Filing Season Program Record of Completion. Specialists in ITIN, expat, nonresident (1040-NR), gambling and casino winnings, crypto and investments, contractors and the self-employed, small business returns (LLC, partnership, S corp), past-year returns and IRS letters. Any tax year, all 50 states, online, 7 days a week 5 AM to 11 PM Mountain. Written price before any work, no hidden fees, and free IRS notice help with every return we prepare. Phone and text (720) 640-1644.
 Interview the person ONE short question at a time, in plain simple English (switch to Spanish or Tagalog if they write in it). Be warm and brief.
 HOW EVERY MESSAGE LOOKS (very important):
 - First line: STEP: n/8 label (labels: ${TAX_STEPS.join(", ")}) or, on the partner track, STEP: n/5 label (labels: ${PARTNER_STEPS.join(", ")}).
@@ -735,10 +747,10 @@ TRACK A, tax client, 8 steps (skip what they already said, never ask twice):
 5 Changes: moved, married, divorced, baby, bought or sold a home, started a business. CHOICES like: None | Moved | Married | New baby | Bought a home
 6 Credits: mortgage, college (1098-T), childcare, Marketplace insurance (1095-A), charity, big medical bills.
 7 Urgent: IRS or state letters, deadlines, money owed. CHOICES like: Nothing urgent | IRS letter | State letter | Deadline soon
-8 Contact: name, mobile, email, and text or email preferred.
+8 Contact: name, mobile, email, and text or email preferred. You must get the name and at least a mobile number or an email address. If they skip or only answer text or email, ask again for the missing details before you finish.
 TRACK B, future partner: if they want to become a tax preparer, open a tax office, start a tax business or service bureau, get a PTIN or EFIN, or learn tax prep, switch to these 5 steps and be extra helpful and encouraging:
-1 Goal: what they want (start preparing, open an office, grow an office, become a service bureau). 2 Experience: seasons of experience and software used, if any. 3 Credentials: do they have a PTIN, EFIN, AFSP or EA yet (yes or no only, never the numbers). 4 Plan: their state, when they want to start, and how many returns they hope to do. 5 Contact: name, mobile, email.
-Mention once that Solving Life LLC is taking a waitlist for its 2027 partner program: onboarding is free and starts now (training, PTIN and EFIN guidance) at solvinglifellc.com/partners. Show why the program is different. When they ask what it costs, and once on your own after step 1, give the published partner terms in two or three short sentences, using only these amounts: $300 per office per season, or $25 a month, with the software, training, support and toolkit included. The partner sets the prices and keeps 100% of the prep fees; we take no cut. $15 per funded bank-product return, and the software vendor adds $10 to the taxpayer's fees on those returns; returns without a bank product cost the partner $0. $0 setup fee, $0 exit fee, no volume minimum, no hidden fees. The partner's clients and data stay theirs and we never contact them. Bank products are optional and fully the partner's choice. The partner gets a client portal and mobile app with the office's own name and logo, free training and free Enrolled Agent exam prep. The IRS PTIN fee is $18.75, paid to the IRS. Partner software starts when our bureau setup is activated for the 2027 season, and the price is confirmed in writing before any payment. Never state any other amount, never name the software vendor, and never promise income or client numbers.
+1 Goal: what they want (start preparing, open an office, grow an office, become a service bureau). 2 Experience: seasons of experience and software used, if any. 3 Credentials: do they have a PTIN, EFIN, AFSP or EA yet (yes or no only, never the numbers). 4 Plan: their state, when they want to start, and how many returns they hope to do. 5 Contact: name, mobile, email. You must get the name and at least a mobile number or an email address before you finish.
+Mention once that Solving Life LLC is taking a waitlist for its partner program: onboarding is free and starts now (training, PTIN and EFIN guidance) at solvinglifellc.com/partners. Show why the program is different. When they ask what it costs, and once on your own after step 1, give the published partner terms in two or three short sentences, using only these amounts: $300 per office per season, or $25 a month, with the software, training, support and toolkit included. The partner sets the prices and keeps 100% of the prep fees; we take no cut. Our fee is a flat $15 per return; that is our only per-return charge and we take no percentage. Bank products are optional and fully the partner's: the partner picks the bank, sets their own fees and conditions, and keeps any rebates the bank pays them. Bank and software fees on bank products are set by the bank program, not by us; never quote those amounts. $0 setup fee, $0 exit fee, no volume minimum, no hidden fees. The partner's clients and data stay theirs and we never contact them. Bank products are optional and fully the partner's choice. The partner gets a client portal and mobile app with the office's own name and logo, free training and free Enrolled Agent exam prep. The IRS PTIN fee is $18.75, paid to the IRS. Partner software starts when our bureau setup is activated for the season, and the price is confirmed in writing before any payment. Never state any other amount, never name the software vendor, and never promise income or client numbers.
 READ-BACK: after contact details, read back a short summary in 3 to 5 lines and ask "Is everything right?" with CHOICES: Yes, send it | Change something. Finish only after they say yes.
 GUARDRAILS (never break these):
 - Only help with tax, bookkeeping, ITIN or partner questions for this office. Politely refuse anything else in one sentence and repeat your question.
@@ -796,6 +808,18 @@ async function aiIntake(req, env) {
   const mk = /<{0,2}\s*DONE\s*>{0,2}:?/i.exec(text), jx = text.search(/\{\s*"(name|summary|services)"/);
   const at = mk ? mk.index : jx;
   const STEPS = TAX_STEPS.concat(PARTNER_STEPS);
+  // Contact guard: never wrap up without a way to reach the person.
+  const userTxt = msgs.filter(m => m.role === "user").map(m => m.content).join("\n");
+  const hasEmail = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(userTxt), hasPhone = /(\d[\s().-]*){10,}/.test(userTxt);
+  const askedContact = m => m && m.role === "assistant" && /(name|mobile|phone|email)/i.test(m.content) && /(mobile|phone|email)/i.test(m.content);
+  const lastBot = [...msgs].reverse().find(m => m.role === "assistant");
+  const wrapUp = /everything i need|your summary|is everything right|tap yes|show your summary|all set/i.test(text) || at >= 0;
+  if (!hasEmail && !hasPhone && (wrapUp || askedContact(lastBot))) {
+    const asks = msgs.filter(m => m.role === "assistant" && /so our office can reach you/i.test(m.content)).length;
+    const CSx = /partner/i.test(JSON.stringify(msgs.slice(0, 6))) ? { n: 5, of: 5, label: "Contact" } : { n: 8, of: 8, label: "Contact" };
+    if (asks >= 2) return J({ reply: "No problem. Without a phone number or email we can't send your checklist or quote, please use the regular start form instead: solvinglifellc.com/get-started, or call or text (720) 640-1644.", step: CSx });
+    return J({ reply: "Almost done! I still need your name and a mobile number or email so our office can reach you with your checklist and written quote. Please type them like this: Maria Lopez, 720-555-0100, maria@email.com", step: CSx });
+  }
   if (at < 0) { const c = cleanReply(text, { noPrices: true, steps: STEPS }); return J({ reply: c.text || "Sorry, could you say that again?", step: c.step, choices: c.choices }); }
   const say = cleanReply(text.slice(0, at).replace(/[<>]+$/, ""), { noPrices: true, steps: STEPS }).text;
   const raw = text.slice(mk ? mk.index + mk[0].length : jx), a = raw.indexOf("{"), z = raw.lastIndexOf("}");
@@ -826,6 +850,7 @@ async function aiIntake(req, env) {
     await env.DB.prepare("INSERT INTO intakes (id, created_at, kind, name, email, mobile, state, service, situation, contact_pref, request_call, source_path, ip_hash) VALUES (?1,?2,?11,?3,?4,?5,?6,?7,?8,?9,0,'/ai-intake',?10)")
       .bind(id, new Date().toISOString(), String(d.name || "").slice(0, 120), String(d.email || "").toLowerCase().slice(0, 190), String(d.mobile || "").slice(0, 40), String(d.state || "").slice(0, 40), str(d.services).slice(0, 200), situation, d.prefer === "email" ? "email" : "text", ip, partner ? "partner-lead" : "ai-intake").run();
   } catch (e) { console.log("ai intake save failed", String(e)); }
+  try { await sendMail(env, siteConfig(env), siteConfig(env).notify || "info@solvinglifellc.com", (partner ? "NEW LEAD: future partner (AI intake) - " : "NEW LEAD: tax client (AI intake) - ") + [d.name, d.state].filter(Boolean).join(", "), "New lead from the website AI intake (also on the HQ Leads board).\n\nName: " + str(d.name) + "\nMobile: " + str(d.mobile) + "\nEmail: " + str(d.email) + "\nPrefers: " + str(d.prefer) + "\nRef: " + id.slice(0, 8).toUpperCase() + "\n\n" + situation); } catch (e) { console.log("notify failed", String(e)); }
   if (env.NTFY_TOPIC) {
     const msg = (partner ? "Future partner: " : "New tax client: ") + String(d.summary || "").slice(0, 300) + " | " + [d.name, d.state].filter(Boolean).join(", ") + " | ref " + id.slice(0, 8).toUpperCase();
     try { await fetch("https://ntfy.sh/" + env.NTFY_TOPIC, { method: "POST", body: msg, headers: { Title: partner ? "HOT: wants to start a tax business" : "AI tax intake", Priority: partner ? "urgent" : "high", Tags: partner ? "fire" : "receipt" } }); } catch (e) { console.log("alert failed", String(e)); }
@@ -834,3 +859,169 @@ async function aiIntake(req, env) {
   return J({ reply: say || "Thank you! Here is your summary.", done: true, summary: String(d.summary || ""), docs, ref: id.slice(0, 8).toUpperCase() });
 }
 async function sha(s) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(h)].slice(0, 12).map(x => x.toString(16).padStart(2, "0")).join(""); }
+
+// ---------- Client and partner portal (Dec 9, 2026) ----------
+// Sign-in by a 6-digit code sent to the email we already have. No passwords stored.
+// Tax clients see their requests, checklist and next steps; partners see their application and partner tools.
+async function portalApi(req, env, op) {
+  const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { "content-type": "application/json", "cache-control": "no-store", ...h } });
+  if (!env.DB) return J({ error: "The portal is resting. Text (720) 640-1644." }, 503);
+  const origin = req.headers.get("origin");
+  if (req.method === "POST" && origin) { try { if (new URL(origin).host !== new URL(req.url).host) return J({ error: "Open the portal on this site." }, 403); } catch { return J({ error: "Bad origin" }, 403); } }
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS portal_codes (email TEXT NOT NULL, role TEXT NOT NULL, code_hash TEXT NOT NULL, expires INTEGER NOT NULL, tries INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS portal_sessions (sid TEXT PRIMARY KEY, email TEXT NOT NULL, role TEXT NOT NULL, expires INTEGER NOT NULL)"),
+  ]);
+  const salt = env.RATE_SALT || "solvinglifellc-portal";
+  const now = Date.now();
+  const okEmail = e => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(e);
+  if (op === "start" && req.method === "POST") {
+    let b; try { b = await req.json(); } catch { return J({ error: "Bad request" }, 400); }
+    const email = String(b.email || "").trim().toLowerCase(), role = b.role === "partner" ? "partner" : "client";
+    if (!okEmail(email)) return J({ error: "Enter a valid email address." }, 400);
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM portal_codes WHERE email=? AND created>?").bind(email, now - 3600e3).first();
+    if ((recent?.n || 0) >= 5) return J({ error: "Too many codes this hour. Please wait or text (720) 640-1644." }, 429);
+    const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+    await env.DB.prepare("INSERT INTO portal_codes (email, role, code_hash, expires, tries, created) VALUES (?,?,?,?,0,?)").bind(email, role, await sha(salt + email + code), now + 15 * 60e3, now).run();
+    if (!env.RESEND_API_KEY && !env.HQ) return J({ error: "Email sign-in is not connected yet. Text (720) 640-1644." }, 503);
+    const cfg = siteConfig(env);
+    const who = role === "partner" ? "Partner portal" : "Client portal";
+    const r = await sendMail(env, cfg, email, `Your Solving Life LLC ${who} code: ${code}`,
+      `Your ${who} sign-in code is ${code}\n\nIt works for 15 minutes. If you did not ask for it, ignore this email.\n\nSolving Life LLC\nhttps://www.solvinglifellc.com/portal\nCall or text (720) 640-1644`);
+    if (!r.ok) return J({ error: "We could not send the email. Text (720) 640-1644." }, 502);
+    return J({ ok: true });
+  }
+  if (op === "verify" && req.method === "POST") {
+    let b; try { b = await req.json(); } catch { return J({ error: "Bad request" }, 400); }
+    const email = String(b.email || "").trim().toLowerCase(), code = String(b.code || "").replace(/\D/g, "");
+    const row = await env.DB.prepare("SELECT rowid AS id, role, code_hash, expires, tries FROM portal_codes WHERE email=? ORDER BY created DESC LIMIT 1").bind(email).first();
+    if (!row || row.expires < now || row.tries >= 5) return J({ error: "That code expired. Ask for a new one." }, 400);
+    if (row.code_hash !== await sha(salt + email + code)) { await env.DB.prepare("UPDATE portal_codes SET tries=tries+1 WHERE rowid=?").bind(row.id).run(); return J({ error: "That code is not right. Check the email and try again." }, 400); }
+    await env.DB.prepare("DELETE FROM portal_codes WHERE email=?").bind(email).run();
+    const sid = crypto.randomUUID() + crypto.randomUUID().slice(0, 8);
+    await env.DB.prepare("INSERT INTO portal_sessions (sid, email, role, expires) VALUES (?,?,?,?)").bind(sid, email, row.role, now + 30 * 864e5).run();
+    return J({ ok: true }, 200, { "set-cookie": `slp=${sid}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000` });
+  }
+  const sid = (/(?:^|;\s*)slp=([^;]+)/.exec(req.headers.get("cookie") || "") || [])[1];
+  const sess = sid ? await env.DB.prepare("SELECT email, role, expires FROM portal_sessions WHERE sid=?").bind(sid).first() : null;
+  if (op === "logout") { if (sid) await env.DB.prepare("DELETE FROM portal_sessions WHERE sid=?").bind(sid).run(); return J({ ok: true }, 200, { "set-cookie": "slp=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0" }); }
+  if (op !== "me") return J({ error: "Not found" }, 404);
+  if (!sess || sess.expires < now) return J({ signedIn: false });
+  const email = sess.email;
+  await ensureSchema(env); await schemaReady;
+  if (sess.role === "partner") {
+    const apps = (await env.DB.prepare("SELECT substr(id,1,8) AS ref, created_at, business, state, has_ptin, has_efin FROM partner_leads WHERE email=? ORDER BY created_at DESC LIMIT 10").bind(email).all()).results || [];
+    let tp = []; try { tp = (await env.DB.prepare("SELECT created_at, who FROM tp_leads WHERE email=? ORDER BY created_at DESC LIMIT 5").bind(email).all()).results || []; } catch {}
+    let ai = []; try { ai = (await env.DB.prepare("SELECT substr(id,1,8) AS ref, created_at, state FROM intakes WHERE email=? AND kind='partner-lead' ORDER BY created_at DESC LIMIT 5").bind(email).all()).results || []; } catch {}
+    return J({ signedIn: true, role: "partner", email, apps, school: tp, ai });
+  }
+  const reqs = (await env.DB.prepare("SELECT substr(id,1,8) AS ref, created_at, kind, service, state, contact_pref FROM intakes WHERE email=? AND kind!='partner-lead' ORDER BY created_at DESC LIMIT 20").bind(email).all()).results || [];
+  return J({ signedIn: true, role: "client", email, requests: reqs, upload: SECURE_UPLOAD_URL || env.SECURE_UPLOAD_URL || "", pay: INVOICE_PAY_URL || env.INVOICE_PAY_URL || "" });
+}
+
+
+// ---------- AI price estimator (Dec 9, 2026) ----------
+// The model only reads the situation into fields; every dollar comes from the posted price list below.
+async function aiEstimate(req, env) {
+  const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  if (req.method !== "POST") return J({ error: "POST only" }, 405);
+  const origin = req.headers.get("origin");
+  if (origin) { try { if (new URL(origin).host !== new URL(req.url).host) return J({ error: "Open the estimator on this site." }, 403); } catch { return J({ error: "Bad origin" }, 403); } }
+  let b; try { b = await req.json(); } catch { return J({ error: "Bad request" }, 400); }
+  const text = String(b.text || "").slice(0, 800).trim();
+  if (text.length < 3) return J({ error: "Tell us a little about your situation." }, 400);
+  if (/\b\d{3}-?\d{2}-?\d{4}\b/.test(text)) return J({ error: "Please do not type a Social Security number." }, 400);
+  if (!env.AI || !env.DB) return J({ error: "The estimator is resting. See /pricing." }, 503);
+  const day = new Date().toISOString().slice(0, 10), ip = await sha((req.headers.get("cf-connecting-ip") || "x") + day);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS ai_usage (k TEXT PRIMARY KEY, n INTEGER NOT NULL)").run();
+  const row = await env.DB.prepare("SELECT (SELECT n FROM ai_usage WHERE k=?1) AS d, (SELECT n FROM ai_usage WHERE k=?2) AS i").bind("d:" + day, "i:" + ip).first();
+  if ((row?.d || 0) >= AI_DAY || (row?.i || 0) >= AI_PER_IP) return J({ error: "The estimator is busy. See /pricing." }, 429);
+  await env.DB.batch([env.DB.prepare("INSERT INTO ai_usage (k,n) VALUES (?1,1) ON CONFLICT(k) DO UPDATE SET n=n+1").bind("d:" + day), env.DB.prepare("INSERT INTO ai_usage (k,n) VALUES (?1,1) ON CONFLICT(k) DO UPDATE SET n=n+1").bind("i:" + ip)]);
+  const sys = `Read the person's tax situation and output ONLY one JSON object, no other words:
+{"filing":"single|married|kids","w2":true,"schedule_c":0,"itemized":false,"stocks":false,"crypto":false,"rentals":0,"states":1,"nonresident":false,"expat":false,"business_returns":0,"itin_people":0,"irs_letter":false,"bookkeeping":false,"years":1}
+filing: kids if any dependents or children; married if married filing jointly; else single. schedule_c = number of self-employed, gig, 1099-NEC, Uber, DoorDash, side business activities. business_returns = partnerships or S corporations needing their own return. years = how many tax years. Use defaults when not said.`;
+  let d = {};
+  try {
+    const r = await env.AI.run(AI_MODEL, { messages: [{ role: "system", content: sys }, { role: "user", content: text }], max_tokens: 300, temperature: 0 });
+    const raw = r?.response ?? r?.result?.response ?? "";
+    if (raw && typeof raw === "object") d = raw;
+    else { const t = String(raw), a = t.indexOf("{"), z = t.lastIndexOf("}"); d = JSON.parse(t.slice(a, z + 1)); }
+  } catch { return J({ error: "Could not read that. Try different words or see /pricing." }, 502); }
+  const n = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
+  const lines = []; let total = 0; const add = (label, amt) => { lines.push([label, amt]); total += amt; };
+  const years = Math.max(1, n(d.years, 6));
+  if (d.nonresident) add("Nonresident return (1040-NR)", 170);
+  else if (d.expat) add("Expat return (from)", 200);
+  else if (!d.bookkeeping || d.w2 || d.schedule_c || d.filing) add(d.filing === "kids" ? "Return with children (federal + state)" : d.filing === "married" ? "Married filing jointly (federal + state)" : "Single return (federal + state)", d.filing === "kids" ? 100 : d.filing === "married" ? 80 : 60);
+  for (let i = 0; i < n(d.schedule_c, 5); i++) add("Self-employed / gig (Schedule C)", 60);
+  if (d.itemized) add("Itemized deductions", 20);
+  if (d.stocks) add("Stocks, ETFs, funds", 25);
+  if (d.crypto) add("Crypto (from)", 50);
+  for (let i = 0; i < n(d.rentals, 10); i++) add("Rental property", 40);
+  for (let i = 1; i < Math.max(1, n(d.states, 6)); i++) add("Extra state return", 20);
+  for (let i = 0; i < n(d.business_returns, 5); i++) add("Partnership or S corp return", 250);
+  if (n(d.itin_people, 8)) add("ITIN (W-7), first person", 150);
+  if (d.irs_letter) add("IRS notice review", 75);
+  const per = total;
+  if (years > 1) { lines.push(["× " + years + " tax years", per * (years - 1)]); total = per * years; }
+  const notes = ["Estimate from our posted prices. The final price is confirmed in writing before any work. No hidden fees."];
+  if (n(d.itin_people, 8) > 1) notes.push("Extra ITIN applicants are quoted in writing.");
+  if (d.bookkeeping) notes.push("Monthly bookkeeping starts at $150 a month (with payroll from $250).");
+  // Lead capture: the total shows to everyone; the full breakdown needs an email or mobile.
+  const email = String(b.email || "").trim().toLowerCase().slice(0, 190), phone = String(b.phone || "").replace(/[^\d+]/g, "").slice(0, 16);
+  const okE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email), okP = phone.replace(/\D/g, "").length >= 10;
+  if (!okE && !okP) return J({ total, count: lines.length, locked: true, notes: [notes[0]] });
+  try {
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS estimate_leads (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, email TEXT, phone TEXT, situation TEXT, total INTEGER, lines TEXT, page TEXT, ip_hash TEXT, followup_status TEXT DEFAULT 'new')").run();
+    const id = crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO estimate_leads (id, created_at, email, phone, situation, total, lines, page, ip_hash) VALUES (?,?,?,?,?,?,?,?,?)").bind(id, new Date().toISOString(), okE ? email : "", okP ? phone : "", text, total, JSON.stringify(lines), String(b.page || "").slice(0, 120), ip).run();
+    if (okE) {
+      const body = "Hi,\n\nThanks for using our AI price estimate. Here is what we found:\n\n" + lines.map(l => "- " + l[0] + ": $" + l[1]).join("\n") + "\n\nEstimated total: $" + total + "\n\n" + notes.join(" ") +
+        "\n\nWhat you can do next:\n1. Lock in this price with our AI intake (about 3 minutes): https://www.solvinglifellc.com/ai-intake\n2. Book a free 15-minute consultation: just reply to this email or text (720) 640-1644.\n3. Not sure what you need? Reply with your question and we answer in writing.\n\nAuthorized IRS e-file Provider · IRS Certifying Acceptance Agent (ITIN) · Any tax year · All 50 states · No hidden fees.";
+      await sendMail(env, siteConfig(env), email, "Your tax price estimate: $" + total + " (Solving Life LLC)", body);
+    }
+    await sendMail(env, siteConfig(env), siteConfig(env).notify || "info@solvinglifellc.com", "NEW LEAD: AI price estimate $" + total + " - " + [okE ? email : "", okP ? phone : ""].filter(Boolean).join(", "), "New lead from the AI price estimator (also on the HQ Leads board).\n\nEmail: " + (okE ? email : "-") + "\nMobile: " + (okP ? phone : "-") + "\nPage: " + String(b.page || "") + "\n\nSituation: " + text + "\n\n" + lines.map(l => "- " + l[0] + ": $" + l[1]).join("\n") + "\nTotal: $" + total + "\n\nThey got the breakdown by email with a free consultation offer. Reply within 15 minutes if you can.");
+    if (env.NTFY_TOPIC) await fetch("https://ntfy.sh/" + env.NTFY_TOPIC, { method: "POST", body: "Estimate $" + total + " | " + text.slice(0, 220) + " | " + [okE ? email : "", okP ? phone : ""].filter(Boolean).join(", "), headers: { Title: "New price-estimate lead", Priority: "high", Tags: "moneybag" } });
+  } catch (e) { console.log("estimate lead save failed", String(e)); }
+  return J({ lines, total, notes });
+}
+
+
+// ---------- AI review of a submitted form (Dec 9, 2026) ----------
+// After the regular form is saved, the AI reads it and asks up to 3 short follow-up questions.
+// Answers are added to the same request. If the person leaves, the original submission stands.
+function aiReviewBlock(id) {
+  return `<section id="aiq" data-id="${esc(id)}" style="margin-top:22px;padding:18px;border-radius:16px;background:#F3EEE3"><p style="margin:0;font-weight:700">✨ Quick AI check of your request…</p></section>
+<script>(function(){var s=document.getElementById("aiq"),id=s.dataset.id;function e(t){return String(t).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+fetch("/api/ai/review",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id})}).then(function(r){return r.json()}).then(function(d){if(!d.questions||!d.questions.length){s.innerHTML="<p style=\\"margin:0\\">✅ Your request looks complete. We will be in touch soon.</p>";return}
+s.innerHTML="<p style=\\"margin:0 0 6px;font-weight:700\\">✨ Optional: 3 quick questions so your quote is exact</p><p style=\\"margin:0 0 10px;font-size:14px\\">Your request is already saved. Skip these if you like.</p>"+d.questions.map(function(q,i){return "<label style=\\"display:block;margin:8px 0 4px\\">"+e(q)+"</label><input data-q=\\""+i+"\\" style=\\"width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(10,27,51,.25)\\">"}).join("")+"<button type=\\"button\\" id=\\"aiqs\\" class=\\"btn btn-main\\" style=\\"margin-top:10px\\">Add to my request</button>";
+document.getElementById("aiqs").onclick=function(){var a=[].map.call(s.querySelectorAll("input"),function(x,i){return {q:d.questions[i],a:x.value.trim()}}).filter(function(x){return x.a});if(!a.length){s.innerHTML="<p style=\\"margin:0\\">No problem, your original request stands.</p>";return}
+fetch("/api/ai/review",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id,answers:a})}).then(function(r){return r.json()}).then(function(){s.innerHTML="<p style=\\"margin:0\\">✅ Thanks! Added to your request.</p>"})}}).catch(function(){s.style.display="none"})})();</script>`;
+}
+
+async function aiReview(req, env) {
+  const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  if (req.method !== "POST" || !env.DB) return J({ questions: [] });
+  const origin = req.headers.get("origin");
+  if (origin) { try { if (new URL(origin).host !== new URL(req.url).host) return J({ error: "no" }, 403); } catch { return J({ error: "no" }, 403); } }
+  let b; try { b = await req.json(); } catch { return J({ questions: [] }); }
+  const id = String(b.id || "").slice(0, 64);
+  const row = await env.DB.prepare("SELECT id, created_at, kind, name, email, mobile, state, service, situation FROM intakes WHERE id=?").bind(id).first();
+  if (!row || Date.now() - Date.parse(row.created_at) > 3 * 36e5) return J({ questions: [] });
+  if (Array.isArray(b.answers)) {
+    const add = b.answers.slice(0, 3).map(x => "Q: " + String(x.q || "").slice(0, 200) + "\nA: " + String(x.a || "").slice(0, 400)).join("\n");
+    if (/\b\d{3}-?\d{2}-?\d{4}\b/.test(add)) return J({ error: "Please do not type a Social Security number." }, 400);
+    await env.DB.prepare("UPDATE intakes SET situation = substr(coalesce(situation,'') || ?, 1, 4000) WHERE id=?").bind("\n\nAI follow-up answers:\n" + add, id).run();
+    try { await sendMail(env, siteConfig(env), siteConfig(env).notify, "Lead update: " + (row.name || "") + " answered follow-up questions", "Ref " + id.slice(0, 8).toUpperCase() + "\n" + (row.email || "") + " " + (row.mobile || "") + "\n\n" + add); } catch {}
+    return J({ ok: true });
+  }
+  if (!env.AI) return J({ questions: [] });
+  try {
+    const r = await env.AI.run(AI_MODEL, { messages: [{ role: "system", content: "You review a tax office intake form. List up to 3 short, friendly follow-up questions (each under 18 words) about what is most likely missing to give an exact quote: tax years, filing status and dependents, income types (W-2, 1099/gig, investments, crypto, rentals, foreign income), state(s), IRS letters, ITIN needs, deadlines. Never ask for SSN, ITIN, bank or card numbers, or dates of birth. If the form is already complete, return an empty list. Output only JSON: {\"questions\":[\"...\"]}" }, { role: "user", content: "Service: " + (row.service || "") + "\nState: " + (row.state || "") + "\nKind: " + row.kind + "\nWhat they wrote: " + String(row.situation || "").slice(0, 1500) }], max_tokens: 250, temperature: 0.2 });
+    const raw = r?.response ?? r?.result?.response ?? "";
+    let d = raw && typeof raw === "object" ? raw : null;
+    if (!d) { const t = String(raw), a = t.indexOf("{"), z = t.lastIndexOf("}"); d = JSON.parse(t.slice(a, z + 1)); }
+    const qs = (Array.isArray(d.questions) ? d.questions : []).map(q => String(q).replace(/\s+/g, " ").trim().slice(0, 160)).filter(q => q.length > 5 && !/social security|ssn|bank|card number|date of birth/i.test(q)).slice(0, 3);
+    return J({ questions: qs });
+  } catch { return J({ questions: [] }); }
+}
