@@ -491,6 +491,8 @@ async function signFinal(env, token, i) {
 // the file is then POSTed raw to /up/<token>. No public listing, no reuse.
 async function driveTicket(env, a) {
   const name = String(a.name || "").replace(/[\\/:*?"<>|]+/g, " ").trim().slice(0, 180), parent = String(a.parent || "").trim();
+  const kind = a.kind === "oc_import" ? "oc_import" : "drive", offer = String(a.offer || "").slice(0, 40);
+  if (kind === "oc_import") { if (!offer) throw new Error("offer is required for an outreach import"); const token = [...crypto.getRandomValues(new Uint8Array(20))].map(b => b.toString(16).padStart(2, "0")).join(""); await env.SL.put("upt:" + token, JSON.stringify({ kind, offer }), { expirationTtl: 900 }); return { ok: true, upload_url: "https://social.solvinglifewith.com/up/" + token, kind, offer, expires_in_minutes: 15, how: "POST the CSV text to upload_url once; it goes to HQ outreach import for that offer" }; }
   if (!name || !/^[A-Za-z0-9_-]{10,}$/.test(parent)) throw new Error("name and parent (Drive folder id) are required");
   const token = [...crypto.getRandomValues(new Uint8Array(20))].map(b => b.toString(16).padStart(2, "0")).join("");
   await env.SL.put("upt:" + token, JSON.stringify({ name, parent, type: String(a.type || "application/octet-stream").slice(0, 80) }), { expirationTtl: 900 });
@@ -503,6 +505,7 @@ async function driveUp(req, env, token) {
   await env.SL.delete("upt:" + token);
   const buf = new Uint8Array(await req.arrayBuffer());
   if (!buf.length || buf.length > 9 * 1024 * 1024) return J({ ok: false, error: "File is empty or over 9 MB." }, 400);
+  if (t.kind === "oc_import") { try { const r = await hq(env, "POST", "/api/oc/import", null, { offer: t.offer, text: new TextDecoder().decode(buf) }); return J({ ok: !(r && r.error), offer: t.offer, result: r }); } catch (e) { return J({ ok: false, error: String(e.message || e).slice(0, 200) }, 502); } }
   let bin = ""; for (let i = 0; i < buf.length; i += 32768) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
   try { const r = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: t.parent, file: { name: t.name, type: t.type, data: btoa(bin) } }); return J({ ok: !!(r && r.ok), name: t.name, bytes: buf.length, link: r && r.link, msg: r && (r.msg || r.error) }); }
   catch (e) { return J({ ok: false, error: String(e.message || e).slice(0, 200) }, 502); }
