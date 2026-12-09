@@ -6166,3 +6166,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-09 llc: all contacts on every page: phone link now 'call or text' (tel:) on 65 pages, partners page gets the full top bar (text, Messenger, email) and the contact section (Claude).
 - 2026-12-09 llc: calculator photo showing (720) 640-1644 added as a small tilted side picture in the contact section of 66 pages (img/call-720-640-1644.jpg, 360x480 JPG) (Claude).
+- 2026-12-09 llc: credentials lists on home and about now show IRIS authorized (1099 e-filing) and IRS Certifying Acceptance Agent (ITIN), per Linas; no EA claim (Claude).
