@@ -26,6 +26,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === "/api/intake") return intake(req, env);
     if (url.pathname === "/api/ai/chat") return aiIntake(req, env);
+    if (url.pathname === "/api/ai/estimate") return aiEstimate(req, env);
     if (url.pathname.startsWith("/api/portal/")) return portalApi(req, env, url.pathname.slice(12));
     if (url.pathname === "/api/waitlist") return waitlist(req, env);
     if (url.pathname === "/api/partner") return partnerLead(req, env);
@@ -907,3 +908,52 @@ async function portalApi(req, env, op) {
   return J({ signedIn: true, role: "client", email, requests: reqs, upload: SECURE_UPLOAD_URL || env.SECURE_UPLOAD_URL || "", pay: INVOICE_PAY_URL || env.INVOICE_PAY_URL || "" });
 }
 
+
+// ---------- AI price estimator (Dec 9, 2026) ----------
+// The model only reads the situation into fields; every dollar comes from the posted price list below.
+async function aiEstimate(req, env) {
+  const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  if (req.method !== "POST") return J({ error: "POST only" }, 405);
+  const origin = req.headers.get("origin");
+  if (origin) { try { if (new URL(origin).host !== new URL(req.url).host) return J({ error: "Open the estimator on this site." }, 403); } catch { return J({ error: "Bad origin" }, 403); } }
+  let b; try { b = await req.json(); } catch { return J({ error: "Bad request" }, 400); }
+  const text = String(b.text || "").slice(0, 800).trim();
+  if (text.length < 3) return J({ error: "Tell us a little about your situation." }, 400);
+  if (/\b\d{3}-?\d{2}-?\d{4}\b/.test(text)) return J({ error: "Please do not type a Social Security number." }, 400);
+  if (!env.AI || !env.DB) return J({ error: "The estimator is resting. See /pricing." }, 503);
+  const day = new Date().toISOString().slice(0, 10), ip = await sha((req.headers.get("cf-connecting-ip") || "x") + day);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS ai_usage (k TEXT PRIMARY KEY, n INTEGER NOT NULL)").run();
+  const row = await env.DB.prepare("SELECT (SELECT n FROM ai_usage WHERE k=?1) AS d, (SELECT n FROM ai_usage WHERE k=?2) AS i").bind("d:" + day, "i:" + ip).first();
+  if ((row?.d || 0) >= AI_DAY || (row?.i || 0) >= AI_PER_IP) return J({ error: "The estimator is busy. See /pricing." }, 429);
+  await env.DB.batch([env.DB.prepare("INSERT INTO ai_usage (k,n) VALUES (?1,1) ON CONFLICT(k) DO UPDATE SET n=n+1").bind("d:" + day), env.DB.prepare("INSERT INTO ai_usage (k,n) VALUES (?1,1) ON CONFLICT(k) DO UPDATE SET n=n+1").bind("i:" + ip)]);
+  const sys = `Read the person's tax situation and output ONLY one JSON object, no other words:
+{"filing":"single|married|kids","w2":true,"schedule_c":0,"itemized":false,"stocks":false,"crypto":false,"rentals":0,"states":1,"nonresident":false,"expat":false,"business_returns":0,"itin_people":0,"irs_letter":false,"bookkeeping":false,"years":1}
+filing: kids if any dependents or children; married if married filing jointly; else single. schedule_c = number of self-employed, gig, 1099-NEC, Uber, DoorDash, side business activities. business_returns = partnerships or S corporations needing their own return. years = how many tax years. Use defaults when not said.`;
+  let d = {};
+  try {
+    const r = await env.AI.run(AI_MODEL, { messages: [{ role: "system", content: sys }, { role: "user", content: text }], max_tokens: 300, temperature: 0 });
+    const t = String(r?.response ?? r?.result?.response ?? ""), a = t.indexOf("{"), z = t.lastIndexOf("}");
+    d = JSON.parse(t.slice(a, z + 1));
+  } catch { return J({ error: "Could not read that. Try different words or see /pricing." }, 502); }
+  const n = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
+  const lines = []; let total = 0; const add = (label, amt) => { lines.push([label, amt]); total += amt; };
+  const years = Math.max(1, n(d.years, 6));
+  if (d.nonresident) add("Nonresident return (1040-NR)", 170);
+  else if (d.expat) add("Expat return (from)", 200);
+  else if (!d.bookkeeping || d.w2 || d.schedule_c || d.filing) add(d.filing === "kids" ? "Return with children (federal + state)" : d.filing === "married" ? "Married filing jointly (federal + state)" : "Single return (federal + state)", d.filing === "kids" ? 100 : d.filing === "married" ? 80 : 60);
+  for (let i = 0; i < n(d.schedule_c, 5); i++) add("Self-employed / gig (Schedule C)", 60);
+  if (d.itemized) add("Itemized deductions", 20);
+  if (d.stocks) add("Stocks, ETFs, funds", 25);
+  if (d.crypto) add("Crypto (from)", 50);
+  for (let i = 0; i < n(d.rentals, 10); i++) add("Rental property", 40);
+  for (let i = 1; i < Math.max(1, n(d.states, 6)); i++) add("Extra state return", 20);
+  for (let i = 0; i < n(d.business_returns, 5); i++) add("Partnership or S corp return", 250);
+  if (n(d.itin_people, 8)) add("ITIN (W-7), first person", 150);
+  if (d.irs_letter) add("IRS notice review", 75);
+  const per = total;
+  if (years > 1) { lines.push(["× " + years + " tax years", per * (years - 1)]); total = per * years; }
+  const notes = ["Estimate from our posted prices. The final price is confirmed in writing before any work. No hidden fees."];
+  if (n(d.itin_people, 8) > 1) notes.push("Extra ITIN applicants are quoted in writing.");
+  if (d.bookkeeping) notes.push("Monthly bookkeeping starts at $150 a month (with payroll from $250).");
+  return J({ lines, total, notes });
+}

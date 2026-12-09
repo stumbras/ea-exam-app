@@ -7426,3 +7426,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-09 Partner program ad: full 16:9 (70 s) and Short 9:16 (22 s), animated, Kokoro voiceover; hosted at llc/media for the YouTube upload (Claude).
 - Dec 9 2026: llc: AI intake re-asks for name and phone/email (can't finish without contact); AI vs regular choice cards on /get-started and /contact, AI intake link in every top bar; Partners + Tax school back in main nav; new /portal sign-in (email code) for tax clients and partner offices, header Client portal → /portal; old checkmark logo restored in header + favicon; 'No hidden fees' in every top bar and trust strip.
 - Dec 9 2026: llc: 'Invite us to your QuickBooks' section on bookkeeping pages and in client portal.
+- Dec 9 2026: llc: floating '✨ AI estimate & intake' helper on every page (closed by default); /api/ai/estimate reads the situation with AI, prices come only from the posted list.

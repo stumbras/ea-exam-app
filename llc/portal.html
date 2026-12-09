@@ -196,5 +196,5 @@ a.innerHTML=head+body;$("pt-out").onclick=function(){post("/api/portal/logout",{
 function load(){fetch("/api/portal/me",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(d){if(d.signedIn)render(d)}).catch(function(){})}
 load();
 })();
-</script></body>
+</script><script src="/assist.js" defer></script></body>
 </html>
