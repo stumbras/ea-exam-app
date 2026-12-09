@@ -4379,3 +4379,442 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - Dec 8 2026 23:05 (cloud-dec8): MISTAKE AND FIX. The 22:55 ship (222a63e) rolled social/worker.js back to an old copy, because ship.sh refreshed llc, site_llc, company and sync from the repo but not social, and the build folder held a stale social/. The connector lost the signing tools for a few minutes (sign_request answered 'Unknown tool'). Fixed: social/ restored from ed21faa and pushed; ship.sh now also takes social and hq-src from the repo before every ship. Do not remove that step.
 - Dec 9 2026 00:15 (cloud-dec8): TEAM STUDY ON THE HQ MAIN BOARD. Study app (version 'Dec 8 2026 · Study report to HQ for the team', new file src/study_report.js, last in build.py): a signed-in device posts numbers only (study time today, 7 days, total, days; Tax Preparer Path percent and lessons done) to sync.solvinglifewith.com POST /api/study every 5 minutes of use and when the app goes to the background. Sync worker (live patch through the Cloudflare API, version 026fcf28-3aa4-4991-a290-4684ee539934, rollback 7d4a3168-06ba-4631-b0cd-25e2f3d5e7b6; bindings P, HQ_AI, SEO, ADMIN, SECRET and cron */10 confirmed after): passes the report to HQ only for TEAM accounts (sync/tutor.js), drops it for everyone else. HQ (version 40b9912f-ea9e-4710-825f-8b512d864689, rollback eddf2063-3d0b-4c59-8319-45ecbbd69c77): POST /tx/study (private sl-board.internal host only) stores KV study:live; GET /api/studylive (owner sees every active team member, others see themselves); Main board shows a Team study section. Test src/tmp/t_study_report.js 8 pass; t_coach 31 pass. NOT PROVEN END TO END: no real team device has reported yet; first proof is Cristy or the owner opening the study app signed in. WARNING: the repo copy of sync/worker.js is OLDER than the live sync worker (repo has no /api/tutor or /api/study route; live has both). Never deploy the sync worker from the repo until the live source is saved back into sync/.
+
+- 2026-12-08 Dec 8 2026 · Study report to HQ for the team: study time and Tax Preparer Path progress reported to HQ for team accounts
+- 2026-12-08 Restore social/ (connector) rolled back by the last ship; ship.sh now refreshes social and hq-src from the repo
+- 2026-12-08 Dec 8 2026 · AI coach button on the EA home: AI coach button visible on the EA home; old inside-Claude note replaced
+- 2026-12-08 history: outreach refocused on taxes
+- 2026-12-08 llc: Open now section on the home page
+- 2026-12-08 history: tool docs in Drive, main board seen live
+- 2026-12-08 history: campaigns page fixed, lists loaded, autopilot on
+- 2026-12-08 social: outreach list import through the one-time upload route
+- 2026-12-08 history: first series video on X and in TikTok inbox
+- 2026-12-08 history: price promise live, first X post, templates loaded
+- 2026-12-08 llc: price promise on the pricing page
+- 2026-12-08 history: new Telnyx campaign submitted by owner, lists in Drive, drafts ready
+- 2026-12-08 social: one-time private upload route into the business Drive
+- 2026-12-08 history: all three outreach mailboxes proven
+- 2026-12-08 history: cold email block cause proven, one mailbox fixed
+- 2026-12-08 llc: SMS consent checkbox names the 10DLC use case types (Telnyx guidance)
+- 2026-12-08 llc: SMS consent wording per Telnyx 10DLC guides, opt-in form screenshot
+- 2026-12-08 history: Telnyx campaign resubmitted
+- 2026-12-08 social: signing - SMS consent wording by the text-code button
+- 2026-12-08 hq: main board 1.0 source; signing: US-only phone hint
+- 2026-12-08 social: signing - one-time code by text through the HQ line, signer-supplied contact
+- 2026-12-08 social: signing - date of birth identity option
+- 2026-12-08 social: signing - multi-document packets, text to PDF, completed copies to all parties
+- 2026-12-08 social: signing - in-page document reader with Back to signing button
+- 2026-12-08 history: tool documentation folder in Drive
+- 2026-12-08 social: signing - finished signed PDF with signature certificate page (pdf-lib)
+- 2026-12-08 history: quote sites lead grading, sales tax license, signing upgrades
+- 2026-12-08 social: signing - Cloudflare Turnstile human check
+- 2026-12-08 social: signing - handwriting stroke data, device model, optional GPS, provider
+- 2026-12-08 social: signing - sealed PDF with SHA-256 fingerprint and emailed one-time code
+- 2026-12-08 social: signed record file name uses the Denver date
+- 2026-12-08 social: signing record stamps (location, device, open history, drawn signature, fingerprint)
+- 2026-12-08 social: reach signing tools through hq_api alias paths
+- 2026-12-08 social: signing by link (public /sign page, sign_request and sign_status tools, record filed to Drive via HQ)
+- 2026-12-08 HISTORY: HQ bridge proven
+- 2026-12-08 social connector: reach the HQ bridge through youtube_api with resource hq:/api/... (for chats with a cached tool list)
+- 2026-12-08 social connector: HQ bridge tools (hq_ask, business_mail, hq_api) via service binding to sl-board
+- 2026-12-08 llc faq: W-2, 1099-NEC and estimated payments line; HISTORY catch-up
+- 2026-12-08 HISTORY: social post result
+- 2026-12-08 llc: exact IRS e-file Provider phrase, AFSP Record of Completion 2027, FAQ on IRS programs
+- 2026-12-08 HISTORY: re-trigger llc build for fax fix
+- 2026-12-08 llc: correct fax number to (720) 640-1105
+- 2026-12-08 HISTORY: fax revert note
+- 2026-12-08 llc: add fax number (same as phone/text) to business data and footer
+- 2026-12-08 llc: e-file provider back on home and About, ITIN and prior-year available now, FAQ updated
+- 2026-12-08 History: HQ Moving Brothers tab and client Drive folder
+- 2026-12-08 History: tax season tools in HQ, W-9 pack, contractor apps check
+- 2026-12-08 History: tax season priority and plan
+- 2026-12-08 Dec 8 2026 · Start screen cards in brand colours: Start screen cards in brand colours; Tax Preparer Path card spacing; LinkedIn kit logged
+- 2026-12-08 Fix: study app copies of podcast feeds use the main domain
+- 2026-12-08 Dec 8 2026 · Owner name out of public links: Owner out of public view: feeds and app media on the main domain, name out of comments, Tax Preparer Path brand colours
+- 2026-12-08 Process: proof before done in CLAUDE.md; ship.sh takes site folders from the repo
+- 2026-12-08 HISTORY: solvinglifewith.com deploy incident and rollback
+- 2026-12-08 Dec 8 2026 · Brand colours 2027: Study app uses the 2027 brand colours (cream and navy), tokens only
+- 2026-12-08 HISTORY: study app brand colours
+- 2026-12-08 HISTORY: correct times; solvinglifewith.com phone is in the source but not live
+- 2026-12-08 llc: navy title band on inner pages (brand system 2027, step 2)
+- 2026-12-08 company: business phone (720) 640-1644 (number only, owner's instruction)
+- 2026-12-08 Old phone number out of three site videos (new brand end card), podcast feeds and episode data
+- 2026-12-08 Dec 8 2026 · Partner offer in the Academy: Course partner pitch shows the published partner terms, brand colours
+- 2026-12-08 llc: phone alert and waitlist page for partner sign-ups; HISTORY for course pitch
+- 2026-12-08 Dec 8 2026 · EA AI coach: EA AI coach: study plan, readiness by topic and daily plan on the EA home
+- 2026-12-08 llc: AI intake states the published partner terms; HISTORY for partner emails and EA coach
+- 2026-12-08 llc/partners: why we are different, comparison and pay/keep/get with published numbers
+- 2026-12-08 Brand system 2027: DESIGN.md, new home and partners heroes, tokens; drop e-file provider line until EFIN is active
+- 2026-12-08 llc: restore phone and SMS consent lost in merge 6f987f4; fix blog tag links and VITA link; SEO pass (og images, partners indexable)
+- 2026-12-08 llc: host partner 2027 ad images under /img for social posting
+- 2026-12-08 social: partner program 2027 ad images (square and story)
+- 2026-12-08 llc: partner waitlist wording in AI intake; partners page contact email info@solvinglifellc.com
+- 2026-12-08 Dec 8 2026: Partners: free onboarding waitlist (training, PTIN and EFIN guidance now; branded software after bureau approval); Academy and Tax Preparer Path CTAs point to the waitlist, no charging
+- 2026-12-07 Dec 7 2026 AI tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA; sync worker calls HQ over a private service binding (no secret); SEO binding kept in sync/wrangler.jsonc
+- 2026-12-07 tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA
+- 2026-12-07 [site] New phone (720) 640-1644 everywhere; SMS consent on forms; SMS sections in privacy and terms (10DLC)
+- 2026-12-07 llc: ITIN-for-spouse landing page, ITIN service open
+- 2026-12-07 llc: site-wide design polish (tinted buttons, phone header, cards, inner-page bands)
+- 2026-12-06 llc: softly hide partners page until bureau approval; courses stay open
+- 2026-12-06 llc: bold partners page redesign with office app showcase
+- 2026-12-06 HISTORY: guard read-back fix
+- 2026-12-06 llc: bare read-back question now leads to the full summary
+- 2026-12-06 llc/moving-systems: show truck-on-the-map GPS on the CRM page
+- 2026-12-06 llc: smarter AI tax intake with steps, guardrails, partner track and alerts
+- 2026-12-06 moving-systems: customer movers site, CRM showcase, moving tips pages
+- 2026-12-06 llc: restore site files reverted by 29bfb41; new blog covers; AI tax intake page
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs
+- 2026-12-06 Dec 6 2026 · Solving Life Tax Academy, partner package front and center: Academy: bold partner funnel, free badge hidden in the course
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs (sync_src copies only t*.js)
+- 2026-12-06 Dec 6 2026 · Tax Preparer Path, training videos: Training videos: all 9 episodes with handouts in the Tax Preparer Path
+- 2026-12-06 HISTORY: partners subdomain, estimator talk mode, VPS lead alerts
+- 2026-12-06 llc: demo hub - smart estimator links, no tech-stack details
+- 2026-12-06 llc: Moving Systems demo hub - real-day guided tour and all-or-part section
+- 2026-12-06 llc: Moving Systems demo hub page and screenshots for getmovingbrothers.com
+- 2026-12-06 llc: fix dead IRS link in refund-statute post
+- 2026-12-06 About: all business lines and websites in Meet Cristy section
+- 2026-12-06 Main site: Meet Cristy section with photo, all businesses and socials
+- 2026-12-06 Main site: Filipino-American, family-owned wording on all pages
+- 2026-12-06 About page: Cristy's TikTok and Facebook links
+- 2026-12-06 Main site: Cristy Esplanada as public face, remove founder name and unverified years claim
+- 2026-12-06 Stripe groundwork: partner fee checkout and signed webhook in the site worker (off until secrets are set)
+- 2026-12-06 Solving Life Tax Academy entrance; Tax Preparer Path units 4-7 (more returns, fees, other software, running a tax business)
+- 2026-12-06 Admin hub: Threads inbox and Mentions from a Google Sheet
+- 2026-12-06 Tax Preparer Path: partner launch checklist (PTIN, EFIN, office setup)
+- 2026-12-06 solvinglifellc.com preview: /courses page for the Tax Preparer Path and Enrolled Agent exam practice
+- 2026-12-06 Tax Preparer Path: unit 0, U.S. taxes from zero, for learners new to the system
+- 2026-12-06 Tax Preparer Path: lesson on earning client trust with allowed IRS wording
+- 2026-12-06 Tax Preparer Path: first-contact lesson, Intuit Academy pointer, partner sign-up form and ads
+- 2026-12-06 Tax Preparer Path: real engagement letter, on-screen signing, animated software steps, plain-word notes
+- 2026-12-06 Tax Preparer Path: unit 3, practice returns from the Drive training handouts
+- 2026-12-06 Tax Preparer Path: unit 2, clients and their documents
+- 2026-12-06 Tax Preparer Path: a separate course, stage 1
+- 2026-12-05 Kids app: Chat button on the top banner; shorter banner so the Message Board stays on the first screen
+- 2026-12-05 Kids app: pick the game (or a random one) when challenging a player
+- 2026-12-05 Kids app: open on the main page, one-tap sound switch
+- 2026-12-05 Kids app: the online list shows each player's own nickname
+- 2026-12-05 Kids app: battle on top, battle record with badges, who is online and challenge
+- 2026-12-05 Keep the solvinglifellc.com preview out of search engines (#17)
+- 2026-12-05 Update the partners page copy and add Partner login. (#16)
+- 2026-12-05 Swap the partners hero headline. (#15)
+- 2026-12-05 Use the partner email on the partners page only. (#14)
+- 2026-12-05 Rename the tax software to Solving Life Tax (#13)
+- 2026-12-05 Rename the product to Solving Life Tax (#12)
+- 2026-12-05 Update the founding-partner page for the December 5 copy (#11)
+- 2026-12-05 Replace WhatsApp with Facebook Messenger on the LLC site. (#8)
+- 2026-12-05 Remove the tax-software vendor name from user-facing copy. (#9)
+- 2026-12-05 Redirect the old Denver ITIN URL to tax preparation. (#6)
+- 2026-12-05 Merge study progress across devices instead of replacing it. (#7)
+- 2026-12-05 Redesign the LLC site and publish the founding-partner page (#5)
+- 2026-12-05 Bring solvinglifellc.com preview to the live Wix page list (#3)
+- 2026-12-04 Add the LLC preview pages for /apps and /partners.
+- 2026-12-04 Restore the hub title to Solving Life Academy.
+- 2026-12-04 Fix EA Part 3 items and rename the exam-prep app.
+- 2026-12-04 Stop accidental deploys of company/: rename its Wrangler config.
+- 2026-12-04 Add Part 3 scenario questions for the December 21 exam.
+- 2026-12-04 Add short scenario questions and label answer, why, and source.
+- 2026-12-04 Add Dec 4 EA, Series 65, and CompTIA questions and rebuild the app.
+- 2026-12-02 HISTORY: OLT Episode 7 on YouTube
+- 2026-12-02 HISTORY: OLT Episode 8 on YouTube
+- 2026-12-02 OLT Episodes 7 and 8 files for YouTube
+- 2026-12-02 HISTORY: Wix expat and trader prices shown as from-prices
+- 2026-12-02 HISTORY: OLT Episode 8
+- 2026-12-02 push_site.sh: portable grep, refuse empty tree
+- 2026-12-02 HISTORY: OLT Episode 6 on YouTube
+- 2026-12-02 EA 3,600+ and Series 65 750+ question counts match the bank
+- 2026-12-02 HISTORY: Mac Wix wording pass and city pages
+- 2026-12-02 HISTORY: OLT playlist on YouTube
+- 2026-12-02 OLT packets Dec 2al: OLT training PDFs for YouTube descriptions
+- 2026-12-02 HISTORY: first Google post, office photos, Drive check
+- 2026-12-02 GBP post image Dec 2ak: W-2 post image for Google profile
+- 2026-12-02 HISTORY: Google profile products, Facebook link, manager invite
+- 2026-12-02 HISTORY: OLT Episode 6, Google profile and Bing notes
+- 2026-12-02 Remove ITIN local page until CAA approval
+- 2026-12-02 Local Dec 2aj: Local pages: remove ITIN page until CAA approval, no in-person wording, all 50 states
+- 2026-12-02 Local Dec 2ai: Local pages: organic search phrases and more FAQs
+- 2026-12-02 Local Dec 2ah: Six local service pages: tax preparation Denver/Arvada/Aurora/Lakewood, ITIN Denver, bookkeeping Denver
+- 2026-12-02 Sync Dec 2ag: Kids progress counts in cloud sync decisions; fresh device can no longer replace a richer saved copy
+- 2026-12-02 Home Dec 2af: Driver card count 2,000+
+- 2026-12-02 Permit Dec 2ae: NM and ID state law banks grown from official manuals
+- 2026-12-02 Permit Dec 2ad: KS and NE state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2ac: SC and CT state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2ab: KY and LA state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2aa: UT and OK state law banks doubled from official manuals
+- 2026-12-02 Permit Dec 2z: MN, IN, NV state law banks roughly doubled from official manuals
+- 2026-12-02 Upload Dec 2y: Secure upload page (closed until endpoint is set) and Apps Script source
+- 2026-12-02 Home Dec 2x: Home page course cards with photos, fresh counts, tax tools card
+- 2026-12-02 Permit Dec 2w: Oregon +18, Wisconsin +11 handbook questions
+- 2026-12-02 Permit Dec 2v: Pennsylvania +18, New Jersey +20 handbook questions
+- 2026-12-02 Permit Dec 2u: Virginia +20, North Carolina +24 handbook questions
+- 2026-12-02 Permit Dec 2t: Michigan +19, Washington +26 handbook questions
+- 2026-12-02 Permit Dec 2s: California +39, Illinois +32 handbook questions
+- 2026-12-02 CDL Dec 2r: Hazmat, air brake and combination questions
+- 2026-12-02 CDL Dec 2q: More manual-checked CDL questions
+- 2026-12-02 Graphics Dec 2p: Course cards with exam photos in the app
+- 2026-12-02 CDL Dec 2o: CDL bank grown with manual-checked questions; solvinglifellc.com/tax-tools redirect
+- 2026-12-02 Tax tools Dec 2n: New /tax-tools hub: 6 calculators, deadlines, checklist
+- 2026-12-02 Graphics Dec 2m: Exam photos on all practice/product pages and app headers
+- 2026-12-02 Permit Dec 2l: Driver hub vehicle cards + state picker; motorcycle test cards
+- 2026-12-02 Permit Dec 2k: Photos on state page test cards
+- 2026-12-02 Permit Dec 2j: State pages: SVG icons, cleaner layout, topic test fix
+- 2026-12-02 Permit Dec 2i: State pages: test cards, Exam Simulator, topic tests, Mistakes Bank
+- 2026-12-02 Permit Dec 2h: Florida +34 handbook questions
+- 2026-12-02 Permit Dec 2g: Texas +22, New York +12 handbook questions
+- 2026-12-02 Permit Dec 2f: Colorado: 28 new handbook questions
+- 2026-12-02 Permit Dec 2e: 122 new all-state driving questions; titles show full totals (about 250 per state)
+- 2026-12-02 SEO Dec 2d: Schema on /apps and /giveaway
+- 2026-12-02 Quality Dec 2c: CompTIA Tech+: 38 answer-length giveaways removed
+- 2026-12-02 SEO Dec 2b: Permit pages: DMV keyword in titles
+- 2026-12-02 SEO Dec 2: Shorter titles and meta descriptions: home page and all 54 permit pages
+- 2026-12-01 Site review: one free offer (through Dec 31) everywhere, one email, better /apps title
+- 2026-12-01 Security+ batch C: Security+ SY0-801: +41 scenario questions toward official domain weights; no long-answer giveaways
+- 2026-12-01 TEMPORARY: business address in solvinglifewith.com footers for Apple enrollment (remove ~Dec 15)
+- 2026-12-01 Kids app: full width on iPad and other tablets
+- 2026-12-01 CompTIA in the quick picker, Tech+ on the home list, fix course cards showing the EDPNA description
+- 2026-12-01 push_site.sh: keep CLAUDE.md (internal notes) off the public site branch
+- 2026-12-01 iOS apps: support iOS 15+ (Capacitor 8), fix iOS 15 script crash, notch padding, hide install card in apps
+- 2026-12-01 AI search: llms.txt, About page with FAQ schema, robots.txt for AI bots
+- 2026-12-01 mac-setup: one local model (UI-TARS-1.5-7B via LM Studio) for screen control + document reading
+- 2026-12-01 tools/mac-setup.sh: one-command MacBook setup (dev tools, local AI, tax workflow scripts)
+- 2026-12-01 CLAUDE.md: every Claude session coordinates via the Claude Team Hub
+- 2026-12-01 Apps page: kids card, tax card, CompTIA/citizenship/permit links for ad landing
+- 2026-12-01 Handoff: work board, ship guard, native projects
+- 2026-12-01 Add Capacitor native projects (Android + iOS) for Mac handoff; no keys
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- Dec 9 2026 00:40 (cloud-dec8): HQ alerts, second channel. HQ version d092eabe-ed92-449d-bb7b-4a98398b9ca6 (rollback 40b9912f-ea9e-4710-825f-8b512d864689): the 2-minute check now also sends each new-lead and new-email alert as an HQ app notification (push.js staff, people with the Leads tab), so a refused ntfy message no longer blocks it; an alert counts as sent when either channel accepts it. Texts are left to the phone module, which already alerts at once on an incoming text or call (ntfy plus app notification). Found: no device has turned on HQ app notifications yet (no push:subs keys), so until someone does, ntfy is still the only channel that reaches a phone. Two TEST lead alerts were accepted by ntfy at 10:50 PM Dec 8; the QA test lead was deleted from KV LEADS. Team Hub heartbeat beats/cloud-dec8 updated (version 17). Study app with the study report confirmed on the live site (version text 'Dec 8 2026 · Study report to HQ for the team').
+- Dec 9 2026 01:45 (cloud-dec8): HQ role "Tax intake worker". HQ version 2475c9e0-eb71-468c-9f4e-900df09c9906 (rollback d092eabe-ed92-449d-bb7b-4a98398b9ca6; in between 50038074). New role intake in team.js: tabs Today, Tasks and Clients only, may write. Server side: clients.js shows this role only client files assigned to them (other non-manager roles still also see unassigned files); /api/data gives this role only tasks whose assignee is their key, an empty scorecard and no bots; leads, outreach, engage and accounts were already withheld from anyone without those tabs. Daily list for the role: move assigned client files forward, check tasks. Add a person in HQ > Team with the role Tax intake worker; their Google email must also be added to the Cloudflare Access policy 'Owners only' of the app 'Solving Life HQ' (owner's step). NOT TESTED with a real intake account. Known limits: the Tasks tab was built for two people (owner and Cristy), so assigning a task to a third person from the screen is not checked; /api/inbox and phone routes rely on their own tab checks. Also: Super History project doc got section 6b for Dec 8 evening and night; HQ history entry ba1527b44d added; Team Hub heartbeat version 17.
+- Dec 9 2026 02:15 (cloud-dec8): sync worker safety copy. The live solvinglife-sync code (worker.js 47,731 bytes, tutor.js 8,760 bytes, version 026fcf28) is saved in HQ KV as backup:sync:2026-12-09:worker.js and backup:sync:2026-12-09:tutor.js; sync/README.md in the repo now warns that the folder is older than live and must not be deployed. Tool documentation "TOOL - HQ alerts, Team study and roles - documentation v1.0" uploaded to the Drive tool documentation folder.
+- Dec 9 2026 02:50 (cloud-dec8): $20 referral reward program researched and drafted, nothing published. Read Circular 230 section 10.30 on ecfr.gov (no rule against a referral reward; truthful advertising, honor published fees 30 days, keep advertising copies 36 months), the IRS Section 7216 information center (client contact list only for tax return preparation offers) and the 2026 Form 1099-MISC threshold ($2,000). Draft with recommended design (reward as $20 off the next return, or e-gift card for non-clients; cap 10 a year; the new client names the referrer and consents before we tell the referrer) is in Drive folder 02_Marketing_Social_Media as "DRAFT - Referral reward program - research and terms - Dec 9 2026". Waiting for the owner's choices.
+- Dec 9 2026 03:20 (cloud-dec8): post series 2 to 6 drafted, nothing posted. X text (all under 280 characters), TikTok/Facebook caption, 25-second video script and on-screen lines for: 1099 forms (approved wording, IRIS explained as the IRS online system), late and amended returns, quarterly estimates (January 15, 2027), IRS letter help with limits, price promise. File "DRAFT - Post series 2 to 6 for owner approval - Dec 9 2026" in Drive folder 02_Marketing_Social_Media. Each post needs the owner's yes.
+- Dec 9 2026 04:40 (cloud-dec8): SIGNATURE ALERTS AND STATUS ON THE MAIN BOARD. Connector (social/worker.js): new helper signEvent tells HQ when a signing request is created, when a signer signs and when all have signed. HQ version fdf814c9-7d4a-418a-9a5c-7ba1aac13885 (rollback 2475c9e0-eb71-468c-9f4e-900df09c9906): POST /api/signevent (owner only; keeps the latest 40 requests in KV sign:live; on signed or complete sends an ntfy alert "Signed by <name>: <title>" or "All signed: <title>" and an HQ app notification), GET /api/signlive (owner and manager), Main board section "Signatures" (title, who signed and when, who is still waiting, last 14 days). Undo: redeploy the HQ version before; remove the three signEvent lines from social/worker.js.
+- Dec 9 2026 04:50 (cloud-dec8): Telnyx NEW campaign also failed (TCR ID CTD8ID2, Telnyx ID 4b3001a2-5916-8032-755b-84b3eb3f4fac, notice received about 10:17 PM Dec 8; I first misread it as the old campaign's notice). Reason given: provide a screenshot of the opt-in form or reply with the exact opt-in steps. On the owner's "yes send", replied in that thread from info@ at 4:50 AM (message 1a25a8ffdd71c265) with the screenshot link https://www.solvinglifellc.com/img/sms-opt-in-form.jpg, the live form link and the five opt-in steps with the exact checkbox and disclosure wording. Waiting for Telnyx.
+- Dec 9 2026 05:00 (cloud-dec8): COLD EMAIL: partner mailbox was silently re-paused; fixed. Found through GET /api/mb: cristy@getsolvinglifetax.com showed paused "Zoho refused the last 3 sends" although it was resumed last night. Cause: HQ's health check looks at the last 3 send-log entries of a mailbox, and the only 3 entries were the failures from Dec 8 morning (before the Zoho reconnect); the test send is not logged, so every 15-minute tick paused the mailbox again. Fix (data only): the 3 old entries in KV mb:log relabelled kind "fail_before_fix", mailbox un-paused in KV mb:boxes; backups mb:log:backup:2026-12-09-0455 and mb:boxes:backup:2026-12-09-0455. Without this the partner emails would not have gone out at 8 AM. Also HQ version 346eeaf8-d019-4291-8b83-7b6135507616 (rollback fdf814c9-7d4a-418a-9a5c-7ba1aac13885): Main board section "Cold email" for the owner (today and 14-day sent, replies, bounces, stops, ready count, sending hours, each mailbox Sending or STOPPED with the reason).
+- Dec 9 2026 05:15 (cloud-dec8): HQ version 17c5e537-70a1-4733-85e7-a9e0624cf0b2 (rollback 346eeaf8-d019-4291-8b83-7b6135507616; in between 7d3bf509): code fix for the mailbox re-pause. mail.js: when the owner resumes a mailbox HQ stores resumedAt, and the "last 3 sends refused" check (auto-pause in the tick and the send gate) only counts sends after that time, so a resume now sticks. Also noted: Telnyx's assistant refused the reply sent from info@solvinglifellc.com because the Telnyx account is under info@solvinglifewith.com; the opt-in screenshot and steps have to go into the campaign in the Telnyx portal (owner submits). Facebook: the owner reports the Solving Life LLC Page is unpublished (Business Portfolio flagged "fake accounts", no Request Review button, Meta case 2369946820505102 open 48 hours); drafted an escalation message for his Meta Verified support chat; nothing done in his Meta account by Claude.
+- Dec 9 2026 05:35 (cloud-dec8): HQ installed app always shows updates. Checked first: every HQ page and script is already served with cache-control no-store, and the service worker (/sw.js) has no fetch handler and no cache, so nothing stale is stored. The gap was an app left open for days. HQ version 8d2688cd-a62b-4035-8c74-413e4789a72e (rollback 17c5e537-70a1-4733-85e7-a9e0624cf0b2): new binding VER (type version_metadata, so HQ now has 14 bindings, not 13), GET /api/ver returns the live version id (proven: it returned 8d2688cd), and the script ask-ui.js (loaded on the Main board and the full HQ) checks it every 2 minutes and when the app comes back to the front; when the version changed it reloads the page, unless a call is in progress or text is being typed. NOTE for the live-patch procedure: the upload metadata must now include {type:"version_metadata",name:"VER"} or the check stops working.
+- Dec 9 2026 06:10 (cloud-dec8): SIGNING BUG FOUND AND FIXED (commit 08f815a). Cristy signed "TEST client packet 2" (request e9bfafd894e3, the first four-document test link) at 5:02 AM, but nothing followed: no record filed, no confirmation email, no signed PDFs, no HQ alert. Cause (Cloudflare shows the request ended "clientDisconnected" in the same second): all the follow-up work ran inside the signer's own page request, so when her phone dropped the connection the Worker was cancelled after the first Drive upload. Her signature itself was saved (name, time, code check, four boxes ticked); her drawn signature image was not stored. Fix in social/worker.js: the page now answers at once and the follow-up runs afterwards (new signFinish, run with waitUntil, safe to run twice, marks signed.fin); the drawing and stroke data wait in KV signfin:<id>:<token> until filed; new signRepair finishes any signature left unfinished for 2 minutes (runs on sign_status and on every signing page view; only signatures after Dec 9 4:50 AM so old tests are not emailed again). Local test social/sign_finish.test.mjs, 12 checks pass. Also found in the mailboxes this morning: IRS emails "AFSP Record of Completion" and "Eligibility for Annual Filing Season Program" in the owner's Gmail (Dec 8); Meta emails "Suspicious activity on your Meta Account" and "Unlock your Meta Account" (Dec 8, personal Gmail) and "passkey created" (business inbox); Instagram login-attempt code email (Dec 8, business inbox).
+- Dec 9 2026 07:05 (cloud-dec8, 8-hour run): LLC preview (llc/post): shortened 18 blog post <title> tags to 60 characters or fewer so Google stops cutting them off; H1, og:title and URLs unchanged.
+- 2026-12-09 llc: added llms.txt (59 indexable pages, key facts, credentials, new phone) and a real meta description for the organizer post (Claude, 8-hour run).
+- 2026-12-09 Quality: CompTIA A+ Core 1 banks comptia_ap1_a/b: answer-length giveaways (right answer clearly the longest) cut from 60 to 2 of 123 by lengthening distractors and tightening answers; check script /home/claude/work/lencheck.js (Claude, 8-hour run).
+
+- 2026-12-09 Dec 9 2026: A+ Core 1: answer-length giveaways removed
+- 2026-12-09 llc: add llms.txt for AI search; organizer post meta description
+- 2026-12-09 llc: shorter blog post titles (<=60 chars) for search results
+- 2026-12-09 signing fix: test and history
+- 2026-12-09 signing: follow-up work no longer dies with the signer's connection; repair for unfinished signatures
+- 2026-12-09 history: HQ auto-update check for the installed app
+- 2026-12-09 history: mailbox resume fix in code, Telnyx and Facebook notes
+- 2026-12-09 history: partner mailbox re-pause fixed, Main board cold email section
+- 2026-12-09 history: Telnyx new campaign failed, reply sent
+- 2026-12-09 connector: tell HQ about signing events (Main board Signatures, phone alert)
+- 2026-12-09 history: post series drafts
+- 2026-12-09 history: referral reward draft
+- 2026-12-09 sync/README warning: folder older than live; history
+- 2026-12-09 history: HQ tax intake worker role, Super History 6b
+- 2026-12-09 history: alerts second channel, study report live
+- 2026-12-08 Dec 8 2026 · Study report to HQ for the team: study time and Tax Preparer Path progress reported to HQ for team accounts
+- 2026-12-08 Restore social/ (connector) rolled back by the last ship; ship.sh now refreshes social and hq-src from the repo
+- 2026-12-08 Dec 8 2026 · AI coach button on the EA home: AI coach button visible on the EA home; old inside-Claude note replaced
+- 2026-12-08 history: outreach refocused on taxes
+- 2026-12-08 llc: Open now section on the home page
+- 2026-12-08 history: tool docs in Drive, main board seen live
+- 2026-12-08 history: campaigns page fixed, lists loaded, autopilot on
+- 2026-12-08 social: outreach list import through the one-time upload route
+- 2026-12-08 history: first series video on X and in TikTok inbox
+- 2026-12-08 history: price promise live, first X post, templates loaded
+- 2026-12-08 llc: price promise on the pricing page
+- 2026-12-08 history: new Telnyx campaign submitted by owner, lists in Drive, drafts ready
+- 2026-12-08 social: one-time private upload route into the business Drive
+- 2026-12-08 history: all three outreach mailboxes proven
+- 2026-12-08 history: cold email block cause proven, one mailbox fixed
+- 2026-12-08 llc: SMS consent checkbox names the 10DLC use case types (Telnyx guidance)
+- 2026-12-08 llc: SMS consent wording per Telnyx 10DLC guides, opt-in form screenshot
+- 2026-12-08 history: Telnyx campaign resubmitted
+- 2026-12-08 social: signing - SMS consent wording by the text-code button
+- 2026-12-08 hq: main board 1.0 source; signing: US-only phone hint
+- 2026-12-08 social: signing - one-time code by text through the HQ line, signer-supplied contact
+- 2026-12-08 social: signing - date of birth identity option
+- 2026-12-08 social: signing - multi-document packets, text to PDF, completed copies to all parties
+- 2026-12-08 social: signing - in-page document reader with Back to signing button
+- 2026-12-08 history: tool documentation folder in Drive
+- 2026-12-08 social: signing - finished signed PDF with signature certificate page (pdf-lib)
+- 2026-12-08 history: quote sites lead grading, sales tax license, signing upgrades
+- 2026-12-08 social: signing - Cloudflare Turnstile human check
+- 2026-12-08 social: signing - handwriting stroke data, device model, optional GPS, provider
+- 2026-12-08 social: signing - sealed PDF with SHA-256 fingerprint and emailed one-time code
+- 2026-12-08 social: signed record file name uses the Denver date
+- 2026-12-08 social: signing record stamps (location, device, open history, drawn signature, fingerprint)
+- 2026-12-08 social: reach signing tools through hq_api alias paths
+- 2026-12-08 social: signing by link (public /sign page, sign_request and sign_status tools, record filed to Drive via HQ)
+- 2026-12-08 HISTORY: HQ bridge proven
+- 2026-12-08 social connector: reach the HQ bridge through youtube_api with resource hq:/api/... (for chats with a cached tool list)
+- 2026-12-08 social connector: HQ bridge tools (hq_ask, business_mail, hq_api) via service binding to sl-board
+- 2026-12-08 llc faq: W-2, 1099-NEC and estimated payments line; HISTORY catch-up
+- 2026-12-08 HISTORY: social post result
+- 2026-12-08 llc: exact IRS e-file Provider phrase, AFSP Record of Completion 2027, FAQ on IRS programs
+- 2026-12-08 HISTORY: re-trigger llc build for fax fix
+- 2026-12-08 llc: correct fax number to (720) 640-1105
+- 2026-12-08 HISTORY: fax revert note
+- 2026-12-08 llc: add fax number (same as phone/text) to business data and footer
+- 2026-12-08 llc: e-file provider back on home and About, ITIN and prior-year available now, FAQ updated
+- 2026-12-08 History: HQ Moving Brothers tab and client Drive folder
+- 2026-12-08 History: tax season tools in HQ, W-9 pack, contractor apps check
+- 2026-12-08 History: tax season priority and plan
+- 2026-12-08 Dec 8 2026 · Start screen cards in brand colours: Start screen cards in brand colours; Tax Preparer Path card spacing; LinkedIn kit logged
+- 2026-12-08 Fix: study app copies of podcast feeds use the main domain
+- 2026-12-08 Dec 8 2026 · Owner name out of public links: Owner out of public view: feeds and app media on the main domain, name out of comments, Tax Preparer Path brand colours
+- 2026-12-08 Process: proof before done in CLAUDE.md; ship.sh takes site folders from the repo
+- 2026-12-08 HISTORY: solvinglifewith.com deploy incident and rollback
+- 2026-12-08 Dec 8 2026 · Brand colours 2027: Study app uses the 2027 brand colours (cream and navy), tokens only
+- 2026-12-08 HISTORY: study app brand colours
+- 2026-12-08 HISTORY: correct times; solvinglifewith.com phone is in the source but not live
+- 2026-12-08 llc: navy title band on inner pages (brand system 2027, step 2)
+- 2026-12-08 company: business phone (720) 640-1644 (number only, owner's instruction)
+- 2026-12-08 Old phone number out of three site videos (new brand end card), podcast feeds and episode data
+- 2026-12-08 Dec 8 2026 · Partner offer in the Academy: Course partner pitch shows the published partner terms, brand colours
+- 2026-12-08 llc: phone alert and waitlist page for partner sign-ups; HISTORY for course pitch
+- 2026-12-08 Dec 8 2026 · EA AI coach: EA AI coach: study plan, readiness by topic and daily plan on the EA home
+- 2026-12-08 llc: AI intake states the published partner terms; HISTORY for partner emails and EA coach
+- 2026-12-08 llc/partners: why we are different, comparison and pay/keep/get with published numbers
+- 2026-12-08 Brand system 2027: DESIGN.md, new home and partners heroes, tokens; drop e-file provider line until EFIN is active
+- 2026-12-08 llc: restore phone and SMS consent lost in merge 6f987f4; fix blog tag links and VITA link; SEO pass (og images, partners indexable)
+- 2026-12-08 llc: host partner 2027 ad images under /img for social posting
+- 2026-12-08 social: partner program 2027 ad images (square and story)
+- 2026-12-08 llc: partner waitlist wording in AI intake; partners page contact email info@solvinglifellc.com
+- 2026-12-08 Dec 8 2026: Partners: free onboarding waitlist (training, PTIN and EFIN guidance now; branded software after bureau approval); Academy and Tax Preparer Path CTAs point to the waitlist, no charging
+- 2026-12-07 Dec 7 2026 AI tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA; sync worker calls HQ over a private service binding (no secret); SEO binding kept in sync/wrangler.jsonc
+- 2026-12-07 tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA
+- 2026-12-07 [site] New phone (720) 640-1644 everywhere; SMS consent on forms; SMS sections in privacy and terms (10DLC)
+- 2026-12-07 llc: ITIN-for-spouse landing page, ITIN service open
+- 2026-12-07 llc: site-wide design polish (tinted buttons, phone header, cards, inner-page bands)
+- 2026-12-06 llc: softly hide partners page until bureau approval; courses stay open
+- 2026-12-06 llc: bold partners page redesign with office app showcase
+- 2026-12-06 HISTORY: guard read-back fix
+- 2026-12-06 llc: bare read-back question now leads to the full summary
+- 2026-12-06 llc/moving-systems: show truck-on-the-map GPS on the CRM page
+- 2026-12-06 llc: smarter AI tax intake with steps, guardrails, partner track and alerts
+- 2026-12-06 moving-systems: customer movers site, CRM showcase, moving tips pages
+- 2026-12-06 llc: restore site files reverted by 29bfb41; new blog covers; AI tax intake page
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs
+- 2026-12-06 Dec 6 2026 · Solving Life Tax Academy, partner package front and center: Academy: bold partner funnel, free badge hidden in the course
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs (sync_src copies only t*.js)
+- 2026-12-06 Dec 6 2026 · Tax Preparer Path, training videos: Training videos: all 9 episodes with handouts in the Tax Preparer Path
+- 2026-12-06 HISTORY: partners subdomain, estimator talk mode, VPS lead alerts
+- 2026-12-06 llc: demo hub - smart estimator links, no tech-stack details
+- 2026-12-06 llc: Moving Systems demo hub - real-day guided tour and all-or-part section
+- 2026-12-06 llc: Moving Systems demo hub page and screenshots for getmovingbrothers.com
+- 2026-12-06 llc: fix dead IRS link in refund-statute post
+- 2026-12-06 About: all business lines and websites in Meet Cristy section
+- 2026-12-06 Main site: Meet Cristy section with photo, all businesses and socials
+- 2026-12-06 Main site: Filipino-American, family-owned wording on all pages
+- 2026-12-06 About page: Cristy's TikTok and Facebook links
+- 2026-12-06 Main site: Cristy Esplanada as public face, remove founder name and unverified years claim
+- 2026-12-06 Stripe groundwork: partner fee checkout and signed webhook in the site worker (off until secrets are set)
+- 2026-12-06 Solving Life Tax Academy entrance; Tax Preparer Path units 4-7 (more returns, fees, other software, running a tax business)
+- 2026-12-06 Admin hub: Threads inbox and Mentions from a Google Sheet
+- 2026-12-06 Tax Preparer Path: partner launch checklist (PTIN, EFIN, office setup)
+- 2026-12-06 solvinglifellc.com preview: /courses page for the Tax Preparer Path and Enrolled Agent exam practice
+- 2026-12-06 Tax Preparer Path: unit 0, U.S. taxes from zero, for learners new to the system
+- 2026-12-06 Tax Preparer Path: lesson on earning client trust with allowed IRS wording
+- 2026-12-06 Tax Preparer Path: first-contact lesson, Intuit Academy pointer, partner sign-up form and ads
+- 2026-12-06 Tax Preparer Path: real engagement letter, on-screen signing, animated software steps, plain-word notes
+- 2026-12-06 Tax Preparer Path: unit 3, practice returns from the Drive training handouts
+- 2026-12-06 Tax Preparer Path: unit 2, clients and their documents
+- 2026-12-06 Tax Preparer Path: a separate course, stage 1
+- 2026-12-05 Kids app: Chat button on the top banner; shorter banner so the Message Board stays on the first screen
+- 2026-12-05 Kids app: pick the game (or a random one) when challenging a player
+- 2026-12-05 Kids app: open on the main page, one-tap sound switch
+- 2026-12-05 Kids app: the online list shows each player's own nickname
+- 2026-12-05 Kids app: battle on top, battle record with badges, who is online and challenge
+- 2026-12-05 Keep the solvinglifellc.com preview out of search engines (#17)
+- 2026-12-05 Update the partners page copy and add Partner login. (#16)
+- 2026-12-05 Swap the partners hero headline. (#15)
+- 2026-12-05 Use the partner email on the partners page only. (#14)
+- 2026-12-05 Rename the tax software to Solving Life Tax (#13)
+- 2026-12-05 Rename the product to Solving Life Tax (#12)
+- 2026-12-05 Update the founding-partner page for the December 5 copy (#11)
+- 2026-12-05 Replace WhatsApp with Facebook Messenger on the LLC site. (#8)
+- 2026-12-05 Remove the tax-software vendor name from user-facing copy. (#9)
+- 2026-12-05 Redirect the old Denver ITIN URL to tax preparation. (#6)
+- 2026-12-05 Merge study progress across devices instead of replacing it. (#7)
+- 2026-12-05 Redesign the LLC site and publish the founding-partner page (#5)
+- 2026-12-05 Bring solvinglifellc.com preview to the live Wix page list (#3)
+- 2026-12-04 Add the LLC preview pages for /apps and /partners.
+- 2026-12-04 Restore the hub title to Solving Life Academy.
+- 2026-12-04 Fix EA Part 3 items and rename the exam-prep app.
+- 2026-12-04 Stop accidental deploys of company/: rename its Wrangler config.
+- 2026-12-04 Add Part 3 scenario questions for the December 21 exam.
+- 2026-12-04 Add short scenario questions and label answer, why, and source.
+- 2026-12-04 Add Dec 4 EA, Series 65, and CompTIA questions and rebuild the app.
+- 2026-12-02 HISTORY: OLT Episode 7 on YouTube
+- 2026-12-02 HISTORY: OLT Episode 8 on YouTube
+- 2026-12-02 OLT Episodes 7 and 8 files for YouTube
+- 2026-12-02 HISTORY: Wix expat and trader prices shown as from-prices
+- 2026-12-02 HISTORY: OLT Episode 8
+- 2026-12-02 push_site.sh: portable grep, refuse empty tree
+- 2026-12-02 HISTORY: OLT Episode 6 on YouTube
+- 2026-12-02 EA 3,600+ and Series 65 750+ question counts match the bank
+- 2026-12-02 HISTORY: Mac Wix wording pass and city pages
+- 2026-12-02 HISTORY: OLT playlist on YouTube
+- 2026-12-02 OLT packets Dec 2al: OLT training PDFs for YouTube descriptions
+- 2026-12-02 HISTORY: first Google post, office photos, Drive check
+- 2026-12-02 GBP post image Dec 2ak: W-2 post image for Google profile
+- 2026-12-02 HISTORY: Google profile products, Facebook link, manager invite
+- 2026-12-02 HISTORY: OLT Episode 6, Google profile and Bing notes
+- 2026-12-02 Remove ITIN local page until CAA approval
+- 2026-12-02 Local Dec 2aj: Local pages: remove ITIN page until CAA approval, no in-person wording, all 50 states
+- 2026-12-02 Local Dec 2ai: Local pages: organic search phrases and more FAQs
+- 2026-12-02 Local Dec 2ah: Six local service pages: tax preparation Denver/Arvada/Aurora/Lakewood, ITIN Denver, bookkeeping Denver
+- 2026-12-02 Sync Dec 2ag: Kids progress counts in cloud sync decisions; fresh device can no longer replace a richer saved copy
+- 2026-12-02 Home Dec 2af: Driver card count 2,000+
+- 2026-12-02 Permit Dec 2ae: NM and ID state law banks grown from official manuals
+- 2026-12-02 Permit Dec 2ad: KS and NE state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2ac: SC and CT state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2ab: KY and LA state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2aa: UT and OK state law banks doubled from official manuals
+- 2026-12-02 Permit Dec 2z: MN, IN, NV state law banks roughly doubled from official manuals
+- 2026-12-02 Upload Dec 2y: Secure upload page (closed until endpoint is set) and Apps Script source
+- 2026-12-02 Home Dec 2x: Home page course cards with photos, fresh counts, tax tools card
+- 2026-12-02 Permit Dec 2w: Oregon +18, Wisconsin +11 handbook questions
+- 2026-12-02 Permit Dec 2v: Pennsylvania +18, New Jersey +20 handbook questions
+- 2026-12-02 Permit Dec 2u: Virginia +20, North Carolina +24 handbook questions
+- 2026-12-02 Permit Dec 2t: Michigan +19, Washington +26 handbook questions
+- 2026-12-02 Permit Dec 2s: California +39, Illinois +32 handbook questions
+- 2026-12-02 CDL Dec 2r: Hazmat, air brake and combination questions
+- 2026-12-02 CDL Dec 2q: More manual-checked CDL questions
+- 2026-12-02 Graphics Dec 2p: Course cards with exam photos in the app
+- 2026-12-02 CDL Dec 2o: CDL bank grown with manual-checked questions; solvinglifellc.com/tax-tools redirect
+- 2026-12-02 Tax tools Dec 2n: New /tax-tools hub: 6 calculators, deadlines, checklist
+- 2026-12-02 Graphics Dec 2m: Exam photos on all practice/product pages and app headers
+- 2026-12-02 Permit Dec 2l: Driver hub vehicle cards + state picker; motorcycle test cards
+- 2026-12-02 Permit Dec 2k: Photos on state page test cards
+- 2026-12-02 Permit Dec 2j: State pages: SVG icons, cleaner layout, topic test fix
+- 2026-12-02 Permit Dec 2i: State pages: test cards, Exam Simulator, topic tests, Mistakes Bank
+- 2026-12-02 Permit Dec 2h: Florida +34 handbook questions
+- 2026-12-02 Permit Dec 2g: Texas +22, New York +12 handbook questions
+- 2026-12-02 Permit Dec 2f: Colorado: 28 new handbook questions
+- 2026-12-02 Permit Dec 2e: 122 new all-state driving questions; titles show full totals (about 250 per state)
+- 2026-12-02 SEO Dec 2d: Schema on /apps and /giveaway
+- 2026-12-02 Quality Dec 2c: CompTIA Tech+: 38 answer-length giveaways removed
+- 2026-12-02 SEO Dec 2b: Permit pages: DMV keyword in titles
+- 2026-12-02 SEO Dec 2: Shorter titles and meta descriptions: home page and all 54 permit pages
+- 2026-12-01 Site review: one free offer (through Dec 31) everywhere, one email, better /apps title
+- 2026-12-01 Security+ batch C: Security+ SY0-801: +41 scenario questions toward official domain weights; no long-answer giveaways
+- 2026-12-01 TEMPORARY: business address in solvinglifewith.com footers for Apple enrollment (remove ~Dec 15)
+- 2026-12-01 Kids app: full width on iPad and other tablets
+- 2026-12-01 CompTIA in the quick picker, Tech+ on the home list, fix course cards showing the EDPNA description
+- 2026-12-01 push_site.sh: keep CLAUDE.md (internal notes) off the public site branch
+- 2026-12-01 iOS apps: support iOS 15+ (Capacitor 8), fix iOS 15 script crash, notch padding, hide install card in apps
+- 2026-12-01 AI search: llms.txt, About page with FAQ schema, robots.txt for AI bots
+- 2026-12-01 mac-setup: one local model (UI-TARS-1.5-7B via LM Studio) for screen control + document reading
+- 2026-12-01 tools/mac-setup.sh: one-command MacBook setup (dev tools, local AI, tax workflow scripts)
+- 2026-12-01 CLAUDE.md: every Claude session coordinates via the Claude Team Hub
+- 2026-12-01 Apps page: kids card, tax card, CompTIA/citizenship/permit links for ad landing
+- 2026-12-01 Handoff: work board, ship guard, native projects
+- 2026-12-01 Add Capacitor native projects (Android + iOS) for Mac handoff; no keys
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
