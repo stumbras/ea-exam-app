@@ -6656,3 +6656,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-09 llc: CAA wording fixed on 4 pages (ITIN, FAQ, Aurora, gambling): we now say we are an IRS Certifying Acceptance Agent and certify ID documents (primary/spouse: all except foreign military ID; dependents: passport and civil birth certificate), per irs.gov/aapc and Pub 5428; 9 service pages get hero buttons (written quote, call or text) and a credentials trust strip (Claude).
