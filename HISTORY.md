@@ -6168,3 +6168,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-09 llc: calculator photo showing (720) 640-1644 added as a small tilted side picture in the contact section of 66 pages (img/call-720-640-1644.jpg, 360x480 JPG) (Claude).
 - 2026-12-09 llc: credentials lists on home and about now show IRIS authorized (1099 e-filing) and IRS Certifying Acceptance Agent (ITIN), per Linas; no EA claim (Claude).
 - 2026-12-09 llc: AFSP Record of Completion added to home and about credentials lists (Claude).
+- 2026-12-09 llc home redesign step: stats strip under hero, three-path band (clients, tax school, partner program), 6 quick answers with FAQPage schema; fax added to contact blocks on 65 pages (Claude).
