@@ -30,6 +30,7 @@ export default {
     try {
       if (p[0] === "cb" && p[1]) return await callback(p[1], u, env);
       if (p[0] === "m" && p[1] && p[2]) { const id = p[1]; if (p[2].replace(/\.mp4$/, "") !== await sig(env, id)) return new Response("Not found", { status: 404 }); return await driveStream(env, id, req); }
+      if (p[0] === "sign" && p[1] && !p[2] && (req.method === "GET" || req.method === "POST")) return await signPage(req, env, p[1]);
       if (!env.ADMIN || p[1] !== env.ADMIN) return new Response("Not found", { status: 404 });
       if (p[0] === "s" && req.method === "GET" && !p[2]) return new Response(await setupPage(env, u.searchParams.get("msg")), { headers: H });
       if (p[0] === "s" && p[2] === "save" && req.method === "POST") return await save(req, env);
@@ -400,6 +401,8 @@ const TOOLS = [
   { name: "hq_ask", description: "Ask the Solving Life HQ assistant (the smart bot inside the HQ dashboard) a question about the business: tasks, leads, clients, money, phone, accounts, history. Returns its answer and any actions it proposes.", inputSchema: { type: "object", properties: { q: { type: "string" }, history: { type: "array", items: { type: "object" } } }, required: ["q"] } },
   { name: "business_mail", description: "Work the Solving Life LLC business mailbox (info@) through HQ. action: search (q = Gmail search, default in:inbox; returns up to 25 threads), thread (id; full messages), send (to, cc, subject, text; optional threadId, inReplyTo, refs to reply in a thread; goes out as Solving Life LLC <info@solvinglifellc.com> with the HQ signature), read | unread | archive | inbox (id). Sending is the owner's message: show him the exact text and get a clear yes first.", inputSchema: { type: "object", properties: { action: { type: "string", enum: ["search", "thread", "send", "read", "unread", "archive", "inbox"] }, q: { type: "string" }, id: { type: "string" }, to: { type: "string" }, cc: { type: "string" }, subject: { type: "string" }, text: { type: "string" }, threadId: { type: "string" }, inReplyTo: { type: "string" }, refs: { type: "string" } }, required: ["action"] } },
   { name: "hq_api", description: "Call any Solving Life HQ dashboard API as the owner (HQ already holds the business Google, phone and other authorizations). method GET or POST, path starting with /api/, optional query and body. Useful: GET /api/hub (tasks, counts), GET /api/data, GET /api/gw?v=cal (calendar) or v=drive&q=<name or folder id>, POST /api/gw/act {action: event | unevent | mkdir | upload, ...} (upload: file {name, type, data base64 up to 10 MB}, parent folder id), GET /api/inbox, GET /api/ph, GET /api/inv, GET /api/hist, POST /api/hist/add. Anything that sends, posts, pays or deletes needs the owner's clear yes first.", inputSchema: { type: "object", properties: { method: { type: "string", enum: ["GET", "POST"] }, path: { type: "string" }, query: { type: "object" }, body: { type: "object" } }, required: ["path"] } },
+  { name: "sign_request", description: "Send a document for signature by private link (works on a phone). Creates one signing link per signer at social.solvinglifewith.com/sign/..., where the signer reads the document, types their full name, ticks the agreement box and presses Sign. The signed record (name, time, network address) is filed as a text file in the business Drive folder given in folder (a Drive folder id) and emailed to the signer with a copy to the business mailbox. send_email true emails each signer their link from the business address: that is the owner's message, so get his clear yes first. Without send_email the links are only returned.", inputSchema: { type: "object", properties: { title: { type: "string" }, doc_url: { type: "string", description: "https link where the signer can read the document" }, statement: { type: "string", description: "What the signer agrees to. Optional." }, signers: { type: "array", items: { type: "object", properties: { name: { type: "string" }, email: { type: "string" } }, required: ["name", "email"] } }, folder: { type: "string", description: "Drive folder id for the signed record. Optional." }, send_email: { type: "boolean" } }, required: ["title", "doc_url", "signers"] } },
+  { name: "sign_status", description: "Status of signing requests made with sign_request: who has signed, when, and whether the signed record was filed in Drive. Give id for one request, or nothing for the latest 25.", inputSchema: { type: "object", properties: { id: { type: "string" } } } },
   { name: "tiktok_send_to_app", description: "Send a video (public https MP4 URL) to the Solving Life TikTok app's inbox as a draft; the owner finishes and posts it in the TikTok app.", inputSchema: { type: "object", properties: { video_url: { type: "string" } }, required: ["video_url"] } }
 ];
 // HQ bridge: the HQ dashboard (Worker sl-board) is reached through the service binding HQ_APP, never over the internet.
@@ -423,6 +426,83 @@ async function bizMail(env, a) {
   if (["read", "unread", "archive", "inbox"].includes(act)) return await hq(env, "POST", "/api/gw/act", null, { action: act, id: a.id });
   throw new Error("Unknown action " + act);
 }
+// ---- Signing by link: public page /sign/<token>, records kept in KV, signed record filed in the business Drive through HQ ----
+const SIGN_BASE = "https://social.solvinglifewith.com/sign/";
+const b64utf = s => { const b = new TextEncoder().encode(s); let o = ""; for (let i = 0; i < b.length; i++) o += String.fromCharCode(b[i]); return btoa(o); };
+const mtTime = t => new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", dateStyle: "long", timeStyle: "short" }) + " Mountain Time";
+function signRecordText(r, s) {
+  return ["SIGNATURE RECORD - Solving Life LLC", "", "Document: " + r.title, "Document link: " + r.doc_url, "Request id: " + r.id, "",
+    "Statement the signer agreed to:", r.statement, "",
+    "Signer (as requested): " + s.name, "Link was sent to: " + s.email, "Full name typed by the signer: " + s.signed.name,
+    "Signed: " + mtTime(s.signed.t) + " (" + new Date(s.signed.t).toISOString() + ")", "Network address: " + s.signed.ip, "Browser: " + s.signed.ua, "",
+    "The signer opened a private link sent to the email above, typed the name shown, ticked the agreement box and pressed Sign.",
+    "This is an electronic signature made with the signer's consent to sign electronically."].join("\n");
+}
+async function signRequest(env, a) {
+  const title = String(a.title || "").trim().slice(0, 200), doc_url = String(a.doc_url || "").trim();
+  if (!title) throw new Error("title is required");
+  if (!/^https:\/\/[^\s"<>]+$/.test(doc_url)) throw new Error("doc_url must be an https link to the document");
+  const signers = (Array.isArray(a.signers) ? a.signers : []).map(s => ({ name: String(s.name || "").trim().slice(0, 120), email: String(s.email || "").trim().toLowerCase().slice(0, 200) })).filter(s => s.name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email));
+  if (!signers.length || signers.length > 10) throw new Error("signers: 1 to 10 entries, each with name and email");
+  const statement = String(a.statement || "I have read this document and I sign it. I agree to sign electronically.").trim().slice(0, 1500);
+  const id = crypto.randomUUID().replace(/-/g, "").slice(0, 12), t = Date.now();
+  const r = { id, title, doc_url, statement, folder: String(a.folder || "").trim().slice(0, 120), t, signers: [] };
+  for (const s of signers) { const token = (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, "").slice(0, 40); r.signers.push({ ...s, token, signed: null, emailed: null }); await kput(env, "signtok:" + token, { id }); }
+  if (a.send_email) for (const s of r.signers) {
+    try {
+      const m = await hq(env, "POST", "/api/gw/act", null, { action: "send", to: s.email, subject: "Signature requested: " + title,
+        text: "Hello " + s.name + ",\n\nSolving Life LLC asks you to read and sign this document:\n\n" + title + "\n\nOpen your private signing link:\n" + SIGN_BASE + s.token + "\n\nOn that page you can read the document, type your full name and press Sign. It takes about one minute and works on a phone. You will get a confirmation email with your signature record.\n\nThis link is for you only. Please do not forward it." });
+      s.emailed = m && m.ok ? Date.now() : null; if (!s.emailed) s.email_error = JSON.stringify(m).slice(0, 300);
+    } catch (e) { s.email_error = String(e.message || e).slice(0, 300); }
+  }
+  await kput(env, "signreq:" + id, r);
+  const ix = (await kget(env, "sign:index")) || []; ix.unshift({ id, title, t }); await kput(env, "sign:index", ix.slice(0, 300));
+  return { ok: true, id, title, signers: r.signers.map(s => ({ name: s.name, email: s.email, link: SIGN_BASE + s.token, emailed: !!s.emailed, email_error: s.email_error || undefined })) };
+}
+async function signStatus(env, a) {
+  const view = r => ({ id: r.id, title: r.title, doc_url: r.doc_url, created: mtTime(r.t), signers: r.signers.map(s => ({ name: s.name, email: s.email, link: SIGN_BASE + s.token, emailed: !!s.emailed, signed: s.signed ? { name: s.signed.name, at: mtTime(s.signed.t), filed: s.signed.filed || null, file_error: s.signed.file_error || undefined } : null })) });
+  if (a.id) { const r = await kget(env, "signreq:" + String(a.id)); if (!r) throw new Error("No signing request with that id"); return view(r); }
+  const ix = (await kget(env, "sign:index")) || [], out = [];
+  for (const e of ix.slice(0, 25)) { const r = await kget(env, "signreq:" + e.id); if (r) out.push(view(r)); }
+  return { requests: out };
+}
+function signShell(title, body) {
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title><style>
+body{margin:0;background:#FBF6EC;color:#0A1B33;font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{max-width:620px;margin:0 auto;padding:22px 18px 60px}
+.b{font-weight:700;letter-spacing:.02em;color:#0E7C66;font-size:15px;margin-bottom:18px}h1{font-size:24px;line-height:1.25;margin:0 0 14px}
+.c{background:#fff;border:1px solid #e4dccb;border-radius:14px;padding:18px;margin:16px 0}a.d{display:block;text-align:center;background:#0A1B33;color:#fff;text-decoration:none;padding:14px;border-radius:10px;font-weight:600}
+label{display:block;font-weight:600;margin:14px 0 6px}input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:13px;border:1.5px solid #0A1B33;border-radius:10px}
+.k{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-weight:400}.k input{width:22px;height:22px;margin-top:2px;flex:none}
+button{width:100%;font:inherit;font-weight:700;background:#0E7C66;color:#fff;border:0;padding:15px;border-radius:10px;margin-top:6px}small{color:#5b6472;display:block;margin-top:14px}.e{color:#a11;font-weight:600}.ok{color:#0E7C66;font-weight:700}
+</style></head><body><main><div class="b">Solving Life LLC</div>${body}</main></body></html>`, { headers: H });
+}
+async function signPage(req, env, token) {
+  if (!/^[a-f0-9]{40}$/.test(token)) return new Response("Not found", { status: 404 });
+  const tk = await kget(env, "signtok:" + token); if (!tk) return new Response("Not found", { status: 404 });
+  const r = await kget(env, "signreq:" + tk.id); const s = r && r.signers.find(x => x.token === token); if (!s) return new Response("Not found", { status: 404 });
+  const done = () => signShell("Signed: " + r.title, `<h1>Signed</h1><div class="c"><p class="ok">Thank you. Your signature is recorded.</p><p><b>${esc(r.title)}</b></p><p>Signed by ${esc(s.signed.name)}<br>${esc(mtTime(s.signed.t))}</p></div><a class="d" href="${esc(r.doc_url)}" target="_blank" rel="noopener">Open the document</a><small>A confirmation was sent to ${esc(s.email)}. You can close this page.</small>`);
+  if (s.signed) return done();
+  let err = "";
+  if (req.method === "POST") {
+    const f = await req.formData(), name = String(f.get("name") || "").trim().replace(/\s+/g, " ").slice(0, 120);
+    if (name.length < 3 || !/\s/.test(name)) err = "Type your full first and last name.";
+    else if (f.get("agree") !== "yes") err = "Tick the box to agree before signing.";
+    else {
+      s.signed = { name, t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", ua: (req.headers.get("user-agent") || "").slice(0, 300) };
+      await kput(env, "signreq:" + r.id, r);
+      const rec = signRecordText(r, s), day = new Date(s.signed.t).toISOString().slice(0, 10);
+      try { const up = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: "SIGNED - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - " + name.replace(/[^\p{L}\p{N} ._-]/gu, "") + " - " + day + ".txt", type: "text/plain", data: b64utf(rec) } }); s.signed.filed = up && (up.id || up.fileId || (up.file && up.file.id) || (up.ok ? "yes" : null)); if (!s.signed.filed) s.signed.file_error = JSON.stringify(up).slice(0, 300); } catch (e) { s.signed.file_error = String(e.message || e).slice(0, 300); }
+      try { await hq(env, "POST", "/api/gw/act", null, { action: "send", to: s.email, cc: "info@solvinglifewith.com", subject: "Signed: " + r.title, text: "This confirms your electronic signature. Keep this email for your records.\n\n" + rec }); } catch (_) {}
+      await kput(env, "signreq:" + r.id, r);
+      return done();
+    }
+  }
+  return signShell("Sign: " + r.title, `<h1>${esc(r.title)}</h1><p>Hello ${esc(s.name)}. Please read the document, then sign below.</p><a class="d" href="${esc(r.doc_url)}" target="_blank" rel="noopener">Read the document</a>
+<form method="post" class="c">${err ? `<p class="e">${esc(err)}</p>` : ""}<p>${esc(r.statement)}</p><label for="n">Type your full name to sign</label><input id="n" type="text" name="name" autocomplete="name" required maxlength="120">
+<label class="k"><input type="checkbox" name="agree" value="yes" required><span>I agree. Typing my name and pressing Sign is my electronic signature.</span></label><button type="submit">Sign</button></form>
+<small>This private link was sent to ${esc(s.email)}. The date, time and network address are recorded with your signature. If you would rather sign on paper, reply to the email you received.</small>`);
+}
+
 async function mcp(req, env) {
   if (req.method === "GET") return new Response("Method not allowed", { status: 405 });
   if (req.method === "DELETE") return new Response(null, { status: 204 });
@@ -435,7 +515,7 @@ async function mcp(req, env) {
     if (m.method === "tools/call") {
       const a = (m.params && m.params.arguments) || {}, n = m.params && m.params.name;
       try {
-        const out = n === "social_status" ? await status(env) : n === "facebook_post" ? await fbPost(env, a) : n === "instagram_post" ? await igPost(env, a) : n === "youtube_upload" ? await ytUpload(env, a) : n === "youtube_api" ? (String(a.resource || "").startsWith("hq:") ? await hq(env, a.method || "GET", String(a.resource).slice(3), a.query, a.body) : await ytApi(env, a)) : n === "youtube_queue" ? await ytQ(env, a) : n === "drive_video_link" ? await driveLink(env, a) : n === "tiktok_send_to_app" ? await ttDraft(env, a) : n === "x_post" ? await xPost(env, a) : n === "hq_ask" ? await hq(env, "POST", "/api/ask", null, { q: String(a.q || ""), history: a.history || [] }) : n === "business_mail" ? await bizMail(env, a) : n === "hq_api" ? await hq(env, a.method || "GET", a.path, a.query, a.body) : null;
+        const out = n === "social_status" ? await status(env) : n === "facebook_post" ? await fbPost(env, a) : n === "instagram_post" ? await igPost(env, a) : n === "youtube_upload" ? await ytUpload(env, a) : n === "youtube_api" ? (String(a.resource || "").startsWith("hq:") ? await hq(env, a.method || "GET", String(a.resource).slice(3), a.query, a.body) : await ytApi(env, a)) : n === "youtube_queue" ? await ytQ(env, a) : n === "drive_video_link" ? await driveLink(env, a) : n === "tiktok_send_to_app" ? await ttDraft(env, a) : n === "x_post" ? await xPost(env, a) : n === "hq_ask" ? await hq(env, "POST", "/api/ask", null, { q: String(a.q || ""), history: a.history || [] }) : n === "business_mail" ? await bizMail(env, a) : n === "hq_api" ? await hq(env, a.method || "GET", a.path, a.query, a.body) : n === "sign_request" ? await signRequest(env, a) : n === "sign_status" ? await signStatus(env, a) : null;
         if (out === null) return bad(-32602, "Unknown tool " + n);
         return ok({ content: [{ type: "text", text: JSON.stringify(out, null, 1) }] });
       } catch (e) { return ok({ content: [{ type: "text", text: "Error: " + e.message }], isError: true }); }
