@@ -431,7 +431,7 @@ async function bizMail(env, a) {
 const SIGN_BASE = "https://social.solvinglifewith.com/sign/";
 const b64utf = s => { const b = new TextEncoder().encode(s); let o = ""; for (let i = 0; i < b.length; i++) o += String.fromCharCode(b[i]); return btoa(o); };
 const mtTime = t => new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", dateStyle: "long", timeStyle: "short" }) + " Mountain Time";
-const signLoc = req => { const c = req.cf || {}; return [c.city, c.region, c.postalCode, c.country].filter(Boolean).join(", ") + (c.timezone ? " (" + c.timezone + ")" : "") + (c.asOrganization ? "; network: " + c.asOrganization : ""); };
+const signLoc = req => { const c = req.cf || {}; return [c.city, c.region, c.postalCode, c.country].filter(Boolean).join(", ") + (c.latitude ? "; network coordinates " + c.latitude + ", " + c.longitude : "") + (c.timezone ? " (" + c.timezone + ")" : "") + (c.asOrganization ? "; internet provider: " + c.asOrganization + (c.asn ? " (AS" + c.asn + ")" : "") : ""); };
 const signDevice = ua => { ua = String(ua || ""); const os = /iPhone|iPad/.test(ua) ? "iPhone/iPad (iOS)" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "unknown system"; const br = /Edg\//.test(ua) ? "Edge" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /FxiOS|Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "unknown browser"; return os + ", " + br + (/Mobile/.test(ua) ? ", phone" : ""); };
 async function sha256hex(t) { const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join(""); }
 function signRecordText(r, s) {
@@ -446,6 +446,9 @@ function signRecordText(r, s) {
     "STAMPS AT SIGNING", "Network address (IP): " + s.signed.ip, "Approximate location from network: " + (s.signed.loc || "not available"),
     "Device: " + signDevice(s.signed.ua), "Browser string: " + s.signed.ua,
     "Device details reported by the browser: " + (s.signed.dev || "not available"),
+    "Device model and system reported by the browser: " + (s.signed.model || "not shared by this browser (iPhone and iPad do not share a model name)"),
+    "Precise location shared by the signer (GPS, with the signer's permission): " + (s.signed.gps || "not shared"),
+    "Handwriting data: " + (s.signed.strokes ? s.signed.strokes.n + " strokes, " + s.signed.strokes.pts + " points, drawn in " + s.signed.strokes.ms + " ms; full stroke path with timing and pen pressure is filed with this record" : "none"),
     "Time the signing page was open before signing: " + (s.signed.secs != null ? s.signed.secs + " seconds" : "not available"),
     "Secure connection: " + (s.signed.tls || "yes"), "",
     "LINK HISTORY", "Link emailed: " + (s.emailed ? mtTime(s.emailed) : "not emailed by this system"),
@@ -550,13 +553,16 @@ ${sent ? `<form method="post" class="c"><input type="hidden" name="act" value="c
     else {
       const draw = String(f.get("draw") || ""), drawn = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{200,120000}$/.test(draw) ? draw.split(",")[1] : "";
       const secs = parseInt(String(f.get("secs") || ""), 10);
-      s.signed = { name, t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", loc: signLoc(req), ua: (req.headers.get("user-agent") || "").slice(0, 300), dev: String(f.get("dev") || "").replace(/[^\x20-\x7E]/g, "").slice(0, 300), secs: Number.isFinite(secs) && secs >= 0 && secs < 86400 ? secs : null, tls: (req.cf && req.cf.tlsVersion) || "yes", drawn: !!drawn, otp: r.otp && s.otp && s.otp.ok ? { sent: s.otp.sent, ok: s.otp.ok } : null };
+      const clean = (k, n) => String(f.get(k) || "").replace(/[^\x20-\x7E]/g, "").slice(0, n);
+      let strokes = null, strokeJson = ""; try { const raw = String(f.get("strokes") || ""); if (raw && raw.length < 200000) { const a = JSON.parse(raw); if (Array.isArray(a) && a.length) { const pts = a.reduce((n, k) => n + (Array.isArray(k) ? k.length : 0), 0); const first = a[0][0], lastS = a[a.length - 1], last = lastS[lastS.length - 1]; strokes = { n: a.length, pts, ms: Math.max(0, Math.round((last[2] || 0) - (first[2] || 0))) }; strokeJson = raw; } } } catch (_) {}
+      s.signed = { name, t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", loc: signLoc(req), ua: (req.headers.get("user-agent") || "").slice(0, 300), dev: String(f.get("dev") || "").replace(/[^\x20-\x7E]/g, "").slice(0, 300), secs: Number.isFinite(secs) && secs >= 0 && secs < 86400 ? secs : null, tls: (req.cf && req.cf.tlsVersion) || "yes", drawn: !!drawn, model: clean("model", 200), gps: clean("gps", 120), strokes, otp: r.otp && s.otp && s.otp.ok ? { sent: s.otp.sent, ok: s.otp.ok } : null };
       await kput(env, "signreq:" + r.id, r);
       const body0 = signRecordText(r, s), day = new Date(s.signed.t).toLocaleDateString("en-CA", { timeZone: "America/Denver" });
       s.signed.hash = await sha256hex(body0);
       const rec = body0 + "\n\nRecord fingerprint (SHA-256 of the text above): " + s.signed.hash;
       const base = "SIGNED - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - " + name.replace(/[^\p{L}\p{N} ._-]/gu, "") + " - " + day;
       if (r.doc && !r.doc.filed) { try { const pdf = await env.SL.get("signdoc:" + r.id, "arrayBuffer"); if (pdf) { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: "SEALED COPY - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - request " + r.id + ".pdf", type: "application/pdf", data: b64bytes(pdf) } }); r.doc.filed = Date.now(); } } catch (_) {} }
+      if (strokeJson) { try { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + " - handwriting stroke data.json", type: "application/json", data: b64utf(JSON.stringify({ note: "Each stroke is a list of points [x, y, milliseconds since the page opened, pen pressure 0-1]. Canvas 560 x 170.", signer: name, request: r.id, strokes: JSON.parse(strokeJson) })) } }); } catch (_) {} }
       if (drawn) { try { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + " - drawn signature.jpg", type: "image/jpeg", data: drawn } }); } catch (_) {} }
       try { const up = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + ".txt", type: "text/plain", data: b64utf(rec) } }); s.signed.filed = up && (up.id || up.fileId || (up.file && up.file.id) || (up.ok ? "yes" : null)); if (!s.signed.filed) s.signed.file_error = JSON.stringify(up).slice(0, 300); } catch (e) { s.signed.file_error = String(e.message || e).slice(0, 300); }
       try { await hq(env, "POST", "/api/gw/act", null, { action: "send", to: s.email, cc: "info@solvinglifewith.com", subject: "Signed: " + r.title, text: "This confirms your electronic signature. Keep this email for your records.\n\n" + rec }); } catch (_) {}
@@ -566,19 +572,23 @@ ${sent ? `<form method="post" class="c"><input type="hidden" name="act" value="c
   }
   return signShell("Sign: " + r.title, `<h1>${esc(r.title)}</h1><p>Hello ${esc(s.name)}. Please read the document, then sign below.</p><a class="d" href="${esc(docHref)}" target="_blank" rel="noopener">Read the document</a>${fp}
 <form method="post" class="c">${err ? `<p class="e">${esc(err)}</p>` : ""}<p>${esc(r.statement)}</p><label for="n">Type your full name to sign</label><input id="n" type="text" name="name" autocomplete="name" required maxlength="120">
-<label>Draw your signature with your finger or mouse</label><canvas id="pad" width="560" height="170" style="width:100%;height:170px;border:1.5px solid #0A1B33;border-radius:10px;background:#fff;touch-action:none"></canvas><p style="margin:6px 0 0"><a href="#" id="clr">Clear</a></p><input type="hidden" name="draw" id="draw"><input type="hidden" name="dev" id="dev"><input type="hidden" name="secs" id="secs">
+<label>Draw your signature with your finger or mouse</label><canvas id="pad" width="560" height="170" style="width:100%;height:170px;border:1.5px solid #0A1B33;border-radius:10px;background:#fff;touch-action:none"></canvas><p style="margin:6px 0 0"><a href="#" id="clr">Clear</a></p><input type="hidden" name="draw" id="draw"><input type="hidden" name="dev" id="dev"><input type="hidden" name="secs" id="secs"><input type="hidden" name="strokes" id="strokes"><input type="hidden" name="model" id="model"><input type="hidden" name="gps" id="gps">
+<label class="k"><input type="checkbox" id="geo"><span>Add my precise location to the record (optional). Your browser will ask for permission.</span></label><small id="geomsg" style="margin-top:-8px"></small>
 <label class="k"><input type="checkbox" name="agree" value="yes" required><span>I agree. Typing my name and pressing Sign is my electronic signature.</span></label><button type="submit">Sign</button></form>
-<script>(function(){var t0=Date.now(),c=document.getElementById("pad"),x=c.getContext("2d"),on=false,ink=false;function bg(){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.strokeStyle="#0A1B33";x.lineWidth=2.6;x.lineCap="round";x.lineJoin="round";ink=false}bg();
+<script>(function(){var t0=Date.now(),c=document.getElementById("pad"),x=c.getContext("2d"),on=false,ink=false,S=[],cur=null;function bg(){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.strokeStyle="#0A1B33";x.lineWidth=2.6;x.lineCap="round";x.lineJoin="round";ink=false;S=[]}bg();
+function rec(e,p){if(cur&&S.length<400&&cur.length<1500)cur.push([Math.round(p[0]*10)/10,Math.round(p[1]*10)/10,Date.now()-t0,Math.round((e.pressure||0)*100)/100])}
+try{if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(["model","platform","platformVersion","fullVersionList"]).then(function(v){document.getElementById("model").value=[v.model?"model "+v.model:"",v.platform?"system "+v.platform+" "+(v.platformVersion||""):"",(v.fullVersionList||[]).map(function(b){return b.brand+" "+b.version}).join(", ")].filter(Boolean).join("; ")})}catch(_){}
+document.getElementById("geo").addEventListener("change",function(){var m=document.getElementById("geomsg"),g=document.getElementById("gps");g.value="";if(!this.checked){m.textContent="";return}if(!navigator.geolocation){m.textContent="This browser cannot share location.";return}m.textContent="Asking your browser...";navigator.geolocation.getCurrentPosition(function(p){g.value="latitude "+p.coords.latitude.toFixed(6)+", longitude "+p.coords.longitude.toFixed(6)+", accuracy "+Math.round(p.coords.accuracy)+" m";m.textContent="Location added."},function(){m.textContent="Location not shared. You can still sign."},{enableHighAccuracy:true,timeout:15000})});
 function pt(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
-c.addEventListener("pointerdown",function(e){on=true;var p=pt(e);x.beginPath();x.moveTo(p[0],p[1]);e.preventDefault()});
-c.addEventListener("pointermove",function(e){if(!on)return;var p=pt(e);x.lineTo(p[0],p[1]);x.stroke();ink=true;e.preventDefault()});
+c.addEventListener("pointerdown",function(e){on=true;var p=pt(e);x.beginPath();x.moveTo(p[0],p[1]);cur=[];S.push(cur);rec(e,p);e.preventDefault()});
+c.addEventListener("pointermove",function(e){if(!on)return;var p=pt(e);x.lineTo(p[0],p[1]);x.stroke();ink=true;rec(e,p);e.preventDefault()});
 ["pointerup","pointerleave","pointercancel"].forEach(function(n){c.addEventListener(n,function(){on=false})});
 document.getElementById("clr").addEventListener("click",function(e){e.preventDefault();bg()});
 document.querySelector("form").addEventListener("submit",function(e){if(!ink){e.preventDefault();alert("Please draw your signature in the box.");return}
-document.getElementById("draw").value=c.toDataURL("image/jpeg",0.7);document.getElementById("secs").value=Math.round((Date.now()-t0)/1000);
+document.getElementById("draw").value=c.toDataURL("image/jpeg",0.7);try{document.getElementById("strokes").value=JSON.stringify(S)}catch(_){}document.getElementById("secs").value=Math.round((Date.now()-t0)/1000);
 var n=navigator,tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(_){}
 document.getElementById("dev").value=["screen "+screen.width+"x"+screen.height,"window "+innerWidth+"x"+innerHeight,"pixel ratio "+(window.devicePixelRatio||1),"platform "+(n.platform||""),"language "+(n.language||""),"device time zone "+tz,"touch points "+(n.maxTouchPoints||0)].join("; ")})})();</script>
-<small>This private link was sent to ${esc(s.email)}. The date, time, network address, approximate location and device are recorded with your signature. If you would rather sign on paper, reply to the email you received.</small>`);
+<small>This private link was sent to ${esc(s.email)}. Recorded with your signature: date and time, network address and internet provider, approximate location, device and browser details, and how your signature was drawn (path, speed and pressure). Precise location is added only if you tick the box. If you would rather sign on paper, reply to the email you received.</small>`);
 }
 
 async function mcp(req, env) {
