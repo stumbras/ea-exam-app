@@ -5,7 +5,7 @@ set -e
 (cd /home/claude/ea-exam-app && git fetch -q origin main && if [ -n "$(git rev-list HEAD..origin/main)" ]; then echo "STOP: origin/main has commits this session does not have. Another session shipped. Pull its src/ first (git pull, then copy src/ into the sources folder), rebuild, then ship."; exit 3; fi)
 # GUARD 2 (Dec 8 2026): the site folders are edited in the repo, not here. A stale copy in pwa/ rolled solvinglifellc.com back
 # on Dec 6 and Dec 7. Always take them, and the docs, from the repo before shipping.
-for d in llc site_llc company sync; do if [ -d /home/claude/ea-exam-app/$d ]; then rm -rf /home/claude/ea-app/pwa/$d && cp -r /home/claude/ea-exam-app/$d /home/claude/ea-app/pwa/$d; fi; done
+for d in llc site_llc company sync social hq-src; do if [ -d /home/claude/ea-exam-app/$d ]; then rm -rf /home/claude/ea-app/pwa/$d && cp -r /home/claude/ea-exam-app/$d /home/claude/ea-app/pwa/$d; fi; done
 for f in HISTORY.md DESIGN.md CLAUDE.md; do [ -f /home/claude/ea-exam-app/$f ] && cp /home/claude/ea-exam-app/$f /home/claude/ea-app/pwa/$f; done
 cp /home/claude/ea-exam-app/HISTORY.md /home/claude/ea-app/HISTORY.md
 cd /home/claude/ea-app

@@ -4377,3 +4377,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- Dec 8 2026 23:05 (cloud-dec8): MISTAKE AND FIX. The 22:55 ship (222a63e) rolled social/worker.js back to an old copy, because ship.sh refreshed llc, site_llc, company and sync from the repo but not social, and the build folder held a stale social/. The connector lost the signing tools for a few minutes (sign_request answered 'Unknown tool'). Fixed: social/ restored from ed21faa and pushed; ship.sh now also takes social and hq-src from the repo before every ship. Do not remove that step.
