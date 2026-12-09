@@ -642,6 +642,14 @@ function mailtoFallback(kind, name, email, mobile, situation) {
 }
 
 async function sendMail(env, cfg, to, subject, text) {
+  // No Resend key: send through HQ (business Gmail, info@solvinglifellc.com) over the private service binding.
+  if (!env.RESEND_API_KEY && env.HQ) {
+    try {
+      const r = await env.HQ.fetch("https://sl-board.internal/tx/mail", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ to, subject: subject.replace(/[\r\n]/g, " "), text }) });
+      const j = await r.json().catch(() => ({}));
+      return { ok: !!(r.ok && j.ok) };
+    } catch { return { ok: false }; }
+  }
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -872,7 +880,7 @@ async function portalApi(req, env, op) {
     if ((recent?.n || 0) >= 5) return J({ error: "Too many codes this hour. Please wait or text (720) 640-1644." }, 429);
     const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
     await env.DB.prepare("INSERT INTO portal_codes (email, role, code_hash, expires, tries, created) VALUES (?,?,?,?,0,?)").bind(email, role, await sha(salt + email + code), now + 15 * 60e3, now).run();
-    if (!env.RESEND_API_KEY) return J({ error: "Email sign-in is not connected yet. Text (720) 640-1644." }, 503);
+    if (!env.RESEND_API_KEY && !env.HQ) return J({ error: "Email sign-in is not connected yet. Text (720) 640-1644." }, 503);
     const cfg = siteConfig(env);
     const who = role === "partner" ? "Partner portal" : "Client portal";
     const r = await sendMail(env, cfg, email, `Your Solving Life LLC ${who} code: ${code}`,
@@ -964,7 +972,13 @@ filing: kids if any dependents or children; married if married filing jointly; e
     await env.DB.prepare("CREATE TABLE IF NOT EXISTS estimate_leads (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, email TEXT, phone TEXT, situation TEXT, total INTEGER, lines TEXT, page TEXT, ip_hash TEXT, followup_status TEXT DEFAULT 'new')").run();
     const id = crypto.randomUUID();
     await env.DB.prepare("INSERT INTO estimate_leads (id, created_at, email, phone, situation, total, lines, page, ip_hash) VALUES (?,?,?,?,?,?,?,?,?)").bind(id, new Date().toISOString(), okE ? email : "", okP ? phone : "", text, total, JSON.stringify(lines), String(b.page || "").slice(0, 120), ip).run();
+    if (okE) {
+      const body = "Hi,\n\nThanks for using our AI price estimate. Here is what we found:\n\n" + lines.map(l => "- " + l[0] + ": $" + l[1]).join("\n") + "\n\nEstimated total: $" + total + "\n\n" + notes.join(" ") +
+        "\n\nWhat you can do next:\n1. Lock in this price with our AI intake (about 3 minutes): https://www.solvinglifellc.com/ai-intake\n2. Book a free 15-minute consultation: just reply to this email or text (720) 640-1644.\n3. Not sure what you need? Reply with your question and we answer in writing.\n\nAuthorized IRS e-file Provider · IRS Certifying Acceptance Agent (ITIN) · Any tax year · All 50 states · No hidden fees.";
+      await sendMail(env, siteConfig(env), email, "Your tax price estimate: $" + total + " (Solving Life LLC)", body);
+    }
     if (env.NTFY_TOPIC) await fetch("https://ntfy.sh/" + env.NTFY_TOPIC, { method: "POST", body: "Estimate $" + total + " | " + text.slice(0, 220) + " | " + [okE ? email : "", okP ? phone : ""].filter(Boolean).join(", "), headers: { Title: "New price-estimate lead", Priority: "high", Tags: "moneybag" } });
   } catch (e) { console.log("estimate lead save failed", String(e)); }
   return J({ lines, total, notes });
 }
+

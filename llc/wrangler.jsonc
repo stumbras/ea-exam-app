@@ -16,6 +16,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "ai": { "binding": "AI" },
+  "services": [{ "binding": "HQ", "service": "sl-board" }],
   "d1_databases": [
     {
       "binding": "DB",
