@@ -189,7 +189,7 @@ var rq=(d.requests||[]).map(function(x){return '<div class="pt-row"><b>'+esc(x.s
 body='<div class="pt-grid"><div class="pt-box"><h3>Your requests</h3>'+rq+'</div>'+
 '<div class="pt-box"><h3>Next steps</h3><ul><li>We review your answers and send a written quote before any work.</li><li>Gather your documents: <a href="/what-to-bring">what to bring</a>.</li>'+(d.upload?'<li><a href="'+esc(d.upload)+'">Upload documents securely</a></li>':'<li>We send you a secure upload link. Never email your SSN.</li>')+(d.pay?'<li><a href="'+esc(d.pay)+'">Pay an invoice</a></li>':'<li><a href="/pay-an-invoice">Pay an invoice</a></li>')+'</ul></div>'+
 '<div class="pt-box"><h3>Something new?</h3><p>Another year, an IRS letter, or an ITIN?</p><a class="btn btn-main" href="/ai-intake">✨ New AI intake</a> <a class="btn btn-line" href="/get-started">Regular form</a></div>'+
-'<div class="pt-box"><h3>Talk to us</h3><p>Call or text <a href="tel:+17206401644">(720) 640-1644</a><br>Email <a href="mailto:info@solvinglifellc.com">info@solvinglifellc.com</a><br>7 days, 5 AM to 11 PM Mountain</p></div></div>';
+'<div class="pt-box"><h3>Use QuickBooks Online?</h3><p>Settings ⚙ → Manage users → Accounting firms → Invite firm → <b>info@solvinglifellc.com</b>. <a href="/bookkeeping#quickbooks">Steps</a></p></div>'+'<div class="pt-box"><h3>Talk to us</h3><p>Call or text <a href="tel:+17206401644">(720) 640-1644</a><br>Email <a href="mailto:info@solvinglifellc.com">info@solvinglifellc.com</a><br>7 days, 5 AM to 11 PM Mountain</p></div></div>';
 }
 a.innerHTML=head+body;$("pt-out").onclick=function(){post("/api/portal/logout",{}).then(function(){location.reload()})};
 }
