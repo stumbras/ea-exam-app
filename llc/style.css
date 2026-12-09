@@ -323,3 +323,6 @@ section.alt{background:var(--paper)}
 .page-hero .kicker{margin:0 0 12px}
 .page-hero + section.block{padding-top:44px}
 @media(max-width:800px){.page-hero .wrap{padding:38px 20px 36px}.page-hero .lead{font-size:18px}}
+/* Dec 9: nav got Tax school + Partners; keep one line on laptops */
+header.top .brand,nav.main a,nav.main summary{white-space:nowrap}
+@media(min-width:1000px) and (max-width:1400px){header.top .head-cta .msg-btn span{display:none}header.top .head-cta .icon-btn:not(.msg-btn){display:none}nav.main{gap:14px}}

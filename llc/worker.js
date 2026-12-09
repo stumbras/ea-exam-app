@@ -26,6 +26,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === "/api/intake") return intake(req, env);
     if (url.pathname === "/api/ai/chat") return aiIntake(req, env);
+    if (url.pathname.startsWith("/api/portal/")) return portalApi(req, env, url.pathname.slice(12));
     if (url.pathname === "/api/waitlist") return waitlist(req, env);
     if (url.pathname === "/api/partner") return partnerLead(req, env);
     if (url.pathname === "/api/tp-signup") return tpSignup(req, env);
@@ -735,10 +736,10 @@ TRACK A, tax client, 8 steps (skip what they already said, never ask twice):
 5 Changes: moved, married, divorced, baby, bought or sold a home, started a business. CHOICES like: None | Moved | Married | New baby | Bought a home
 6 Credits: mortgage, college (1098-T), childcare, Marketplace insurance (1095-A), charity, big medical bills.
 7 Urgent: IRS or state letters, deadlines, money owed. CHOICES like: Nothing urgent | IRS letter | State letter | Deadline soon
-8 Contact: name, mobile, email, and text or email preferred.
+8 Contact: name, mobile, email, and text or email preferred. You must get the name and at least a mobile number or an email address. If they skip or only answer text or email, ask again for the missing details before you finish.
 TRACK B, future partner: if they want to become a tax preparer, open a tax office, start a tax business or service bureau, get a PTIN or EFIN, or learn tax prep, switch to these 5 steps and be extra helpful and encouraging:
-1 Goal: what they want (start preparing, open an office, grow an office, become a service bureau). 2 Experience: seasons of experience and software used, if any. 3 Credentials: do they have a PTIN, EFIN, AFSP or EA yet (yes or no only, never the numbers). 4 Plan: their state, when they want to start, and how many returns they hope to do. 5 Contact: name, mobile, email.
-Mention once that Solving Life LLC is taking a waitlist for its 2027 partner program: onboarding is free and starts now (training, PTIN and EFIN guidance) at solvinglifellc.com/partners. Show why the program is different. When they ask what it costs, and once on your own after step 1, give the published partner terms in two or three short sentences, using only these amounts: $300 per office per season, or $25 a month, with the software, training, support and toolkit included. The partner sets the prices and keeps 100% of the prep fees; we take no cut. $15 per funded bank-product return, and the software vendor adds $10 to the taxpayer's fees on those returns; returns without a bank product cost the partner $0. $0 setup fee, $0 exit fee, no volume minimum, no hidden fees. The partner's clients and data stay theirs and we never contact them. Bank products are optional and fully the partner's choice. The partner gets a client portal and mobile app with the office's own name and logo, free training and free Enrolled Agent exam prep. The IRS PTIN fee is $18.75, paid to the IRS. Partner software starts when our bureau setup is activated for the 2027 season, and the price is confirmed in writing before any payment. Never state any other amount, never name the software vendor, and never promise income or client numbers.
+1 Goal: what they want (start preparing, open an office, grow an office, become a service bureau). 2 Experience: seasons of experience and software used, if any. 3 Credentials: do they have a PTIN, EFIN, AFSP or EA yet (yes or no only, never the numbers). 4 Plan: their state, when they want to start, and how many returns they hope to do. 5 Contact: name, mobile, email. You must get the name and at least a mobile number or an email address before you finish.
+Mention once that Solving Life LLC is taking a waitlist for its partner program: onboarding is free and starts now (training, PTIN and EFIN guidance) at solvinglifellc.com/partners. Show why the program is different. When they ask what it costs, and once on your own after step 1, give the published partner terms in two or three short sentences, using only these amounts: $300 per office per season, or $25 a month, with the software, training, support and toolkit included. The partner sets the prices and keeps 100% of the prep fees; we take no cut. $15 per funded bank-product return, and the software vendor adds $10 to the taxpayer's fees on those returns; returns without a bank product cost the partner $0. $0 setup fee, $0 exit fee, no volume minimum, no hidden fees. The partner's clients and data stay theirs and we never contact them. Bank products are optional and fully the partner's choice. The partner gets a client portal and mobile app with the office's own name and logo, free training and free Enrolled Agent exam prep. The IRS PTIN fee is $18.75, paid to the IRS. Partner software starts when our bureau setup is activated for the season, and the price is confirmed in writing before any payment. Never state any other amount, never name the software vendor, and never promise income or client numbers.
 READ-BACK: after contact details, read back a short summary in 3 to 5 lines and ask "Is everything right?" with CHOICES: Yes, send it | Change something. Finish only after they say yes.
 GUARDRAILS (never break these):
 - Only help with tax, bookkeeping, ITIN or partner questions for this office. Politely refuse anything else in one sentence and repeat your question.
@@ -796,6 +797,18 @@ async function aiIntake(req, env) {
   const mk = /<{0,2}\s*DONE\s*>{0,2}:?/i.exec(text), jx = text.search(/\{\s*"(name|summary|services)"/);
   const at = mk ? mk.index : jx;
   const STEPS = TAX_STEPS.concat(PARTNER_STEPS);
+  // Contact guard: never wrap up without a way to reach the person.
+  const userTxt = msgs.filter(m => m.role === "user").map(m => m.content).join("\n");
+  const hasEmail = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(userTxt), hasPhone = /(\d[\s().-]*){10,}/.test(userTxt);
+  const askedContact = m => m && m.role === "assistant" && /(name|mobile|phone|email)/i.test(m.content) && /(mobile|phone|email)/i.test(m.content);
+  const lastBot = [...msgs].reverse().find(m => m.role === "assistant");
+  const wrapUp = /everything i need|your summary|is everything right|tap yes|show your summary|all set/i.test(text) || at >= 0;
+  if (!hasEmail && !hasPhone && (wrapUp || askedContact(lastBot))) {
+    const asks = msgs.filter(m => m.role === "assistant" && /so our office can reach you/i.test(m.content)).length;
+    const CSx = /partner/i.test(JSON.stringify(msgs.slice(0, 6))) ? { n: 5, of: 5, label: "Contact" } : { n: 8, of: 8, label: "Contact" };
+    if (asks >= 2) return J({ reply: "No problem. Without a phone number or email we can't send your checklist or quote, please use the regular start form instead: solvinglifellc.com/get-started, or call or text (720) 640-1644.", step: CSx });
+    return J({ reply: "Almost done! I still need your name and a mobile number or email so our office can reach you with your checklist and written quote. Please type them like this: Maria Lopez, 720-555-0100, maria@email.com", step: CSx });
+  }
   if (at < 0) { const c = cleanReply(text, { noPrices: true, steps: STEPS }); return J({ reply: c.text || "Sorry, could you say that again?", step: c.step, choices: c.choices }); }
   const say = cleanReply(text.slice(0, at).replace(/[<>]+$/, ""), { noPrices: true, steps: STEPS }).text;
   const raw = text.slice(mk ? mk.index + mk[0].length : jx), a = raw.indexOf("{"), z = raw.lastIndexOf("}");
@@ -834,3 +847,63 @@ async function aiIntake(req, env) {
   return J({ reply: say || "Thank you! Here is your summary.", done: true, summary: String(d.summary || ""), docs, ref: id.slice(0, 8).toUpperCase() });
 }
 async function sha(s) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(h)].slice(0, 12).map(x => x.toString(16).padStart(2, "0")).join(""); }
+
+// ---------- Client and partner portal (Dec 9, 2026) ----------
+// Sign-in by a 6-digit code sent to the email we already have. No passwords stored.
+// Tax clients see their requests, checklist and next steps; partners see their application and partner tools.
+async function portalApi(req, env, op) {
+  const J = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { "content-type": "application/json", "cache-control": "no-store", ...h } });
+  if (!env.DB) return J({ error: "The portal is resting. Text (720) 640-1644." }, 503);
+  const origin = req.headers.get("origin");
+  if (req.method === "POST" && origin) { try { if (new URL(origin).host !== new URL(req.url).host) return J({ error: "Open the portal on this site." }, 403); } catch { return J({ error: "Bad origin" }, 403); } }
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS portal_codes (email TEXT NOT NULL, role TEXT NOT NULL, code_hash TEXT NOT NULL, expires INTEGER NOT NULL, tries INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS portal_sessions (sid TEXT PRIMARY KEY, email TEXT NOT NULL, role TEXT NOT NULL, expires INTEGER NOT NULL)"),
+  ]);
+  const salt = env.RATE_SALT || "solvinglifellc-portal";
+  const now = Date.now();
+  const okEmail = e => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(e);
+  if (op === "start" && req.method === "POST") {
+    let b; try { b = await req.json(); } catch { return J({ error: "Bad request" }, 400); }
+    const email = String(b.email || "").trim().toLowerCase(), role = b.role === "partner" ? "partner" : "client";
+    if (!okEmail(email)) return J({ error: "Enter a valid email address." }, 400);
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM portal_codes WHERE email=? AND created>?").bind(email, now - 3600e3).first();
+    if ((recent?.n || 0) >= 5) return J({ error: "Too many codes this hour. Please wait or text (720) 640-1644." }, 429);
+    const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+    await env.DB.prepare("INSERT INTO portal_codes (email, role, code_hash, expires, tries, created) VALUES (?,?,?,?,0,?)").bind(email, role, await sha(salt + email + code), now + 15 * 60e3, now).run();
+    if (!env.RESEND_API_KEY) return J({ error: "Email sign-in is not connected yet. Text (720) 640-1644." }, 503);
+    const cfg = siteConfig(env);
+    const who = role === "partner" ? "Partner portal" : "Client portal";
+    const r = await sendMail(env, cfg, email, `Your Solving Life LLC ${who} code: ${code}`,
+      `Your ${who} sign-in code is ${code}\n\nIt works for 15 minutes. If you did not ask for it, ignore this email.\n\nSolving Life LLC\nhttps://www.solvinglifellc.com/portal\nCall or text (720) 640-1644`);
+    if (!r.ok) return J({ error: "We could not send the email. Text (720) 640-1644." }, 502);
+    return J({ ok: true });
+  }
+  if (op === "verify" && req.method === "POST") {
+    let b; try { b = await req.json(); } catch { return J({ error: "Bad request" }, 400); }
+    const email = String(b.email || "").trim().toLowerCase(), code = String(b.code || "").replace(/\D/g, "");
+    const row = await env.DB.prepare("SELECT rowid AS id, role, code_hash, expires, tries FROM portal_codes WHERE email=? ORDER BY created DESC LIMIT 1").bind(email).first();
+    if (!row || row.expires < now || row.tries >= 5) return J({ error: "That code expired. Ask for a new one." }, 400);
+    if (row.code_hash !== await sha(salt + email + code)) { await env.DB.prepare("UPDATE portal_codes SET tries=tries+1 WHERE rowid=?").bind(row.id).run(); return J({ error: "That code is not right. Check the email and try again." }, 400); }
+    await env.DB.prepare("DELETE FROM portal_codes WHERE email=?").bind(email).run();
+    const sid = crypto.randomUUID() + crypto.randomUUID().slice(0, 8);
+    await env.DB.prepare("INSERT INTO portal_sessions (sid, email, role, expires) VALUES (?,?,?,?)").bind(sid, email, row.role, now + 30 * 864e5).run();
+    return J({ ok: true }, 200, { "set-cookie": `slp=${sid}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000` });
+  }
+  const sid = (/(?:^|;\s*)slp=([^;]+)/.exec(req.headers.get("cookie") || "") || [])[1];
+  const sess = sid ? await env.DB.prepare("SELECT email, role, expires FROM portal_sessions WHERE sid=?").bind(sid).first() : null;
+  if (op === "logout") { if (sid) await env.DB.prepare("DELETE FROM portal_sessions WHERE sid=?").bind(sid).run(); return J({ ok: true }, 200, { "set-cookie": "slp=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0" }); }
+  if (op !== "me") return J({ error: "Not found" }, 404);
+  if (!sess || sess.expires < now) return J({ signedIn: false });
+  const email = sess.email;
+  await ensureSchema(env); await schemaReady;
+  if (sess.role === "partner") {
+    const apps = (await env.DB.prepare("SELECT substr(id,1,8) AS ref, created_at, business, state, has_ptin, has_efin FROM partner_leads WHERE email=? ORDER BY created_at DESC LIMIT 10").bind(email).all()).results || [];
+    let tp = []; try { tp = (await env.DB.prepare("SELECT created_at, who FROM tp_leads WHERE email=? ORDER BY created_at DESC LIMIT 5").bind(email).all()).results || []; } catch {}
+    let ai = []; try { ai = (await env.DB.prepare("SELECT substr(id,1,8) AS ref, created_at, state FROM intakes WHERE email=? AND kind='partner-lead' ORDER BY created_at DESC LIMIT 5").bind(email).all()).results || []; } catch {}
+    return J({ signedIn: true, role: "partner", email, apps, school: tp, ai });
+  }
+  const reqs = (await env.DB.prepare("SELECT substr(id,1,8) AS ref, created_at, kind, service, state, contact_pref FROM intakes WHERE email=? AND kind!='partner-lead' ORDER BY created_at DESC LIMIT 20").bind(email).all()).results || [];
+  return J({ signedIn: true, role: "client", email, requests: reqs, upload: SECURE_UPLOAD_URL || env.SECURE_UPLOAD_URL || "", pay: INVOICE_PAY_URL || env.INVOICE_PAY_URL || "" });
+}
+
