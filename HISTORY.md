@@ -7433,3 +7433,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - Dec 9 2026: llc: blog post 'Gambling taxes for 2026: 90% loss limit and $2,000 W-2G' (IRS + OBBBA sources) on blog and sitemap.
 - Dec 9 2026: llc: home specialists grid adds Contractor tax experts and Small business tax help; self-employed badge and AI intake highlights updated.
 - Dec 9 2026: llc SEO audit fixes: BlogPosting schema and Related links on all 29 blog posts, gambling post title (was a duplicate of the casino post) and og image fixed, broken /blog/tags link fixed.
+- Dec 9 2026: llc partner terms corrected everywhere (partners, courses, home, AI intake prompt): flat $15 per return on every return, no fee split; we do not handle bank products, the partner picks the bank and sets those fees. Removed 'funded bank-product return', '$0 without a bank product' and the vendor $10 line. Example now 50 x $15 (keep $8,950).
