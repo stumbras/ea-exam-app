@@ -1,3 +1,4 @@
+import { PDFDocument, StandardFonts, rgb } from "./vendor/pdf-lib.esm.min.js";
 // Solving Life social connector: a private MCP server on Cloudflare Workers (free plan) that posts to the
 // business Facebook Page, Instagram, YouTube and TikTok through their official free APIs.
 // Secrets live in Cloudflare only (Worker secret ADMIN, KV namespace SL). Nothing secret is in this file.
@@ -25,13 +26,13 @@ const form = o => new URLSearchParams(Object.entries(o).filter(([, v]) => v !== 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const u = new URL(req.url), p = u.pathname.split("/").filter(Boolean);
     try {
       if (p[0] === "cb" && p[1]) return await callback(p[1], u, env);
       if (p[0] === "m" && p[1] && p[2]) { const id = p[1]; if (p[2].replace(/\.mp4$/, "") !== await sig(env, id)) return new Response("Not found", { status: 404 }); return await driveStream(env, id, req); }
       if (p[0] === "sign" && p[1] && p[2] === "doc" && req.method === "GET") return await signDoc(env, p[1]);
-      if (p[0] === "sign" && p[1] && !p[2] && (req.method === "GET" || req.method === "POST")) return await signPage(req, env, p[1]);
+      if (p[0] === "sign" && p[1] && !p[2] && (req.method === "GET" || req.method === "POST")) return await signPage(req, env, p[1], ctx);
       if (!env.ADMIN || p[1] !== env.ADMIN) return new Response("Not found", { status: 404 });
       if (p[0] === "s" && req.method === "GET" && !p[2]) return new Response(await setupPage(env, u.searchParams.get("msg")), { headers: H });
       if (p[0] === "s" && p[2] === "save" && req.method === "POST") return await save(req, env);
@@ -504,7 +505,7 @@ async function signRequest(env, a) {
   return { ok: true, id, title, sealed_document: r.doc ? { sha256: r.doc.sha256, bytes: r.doc.size } : "NOT SEALED: the document could not be fetched as a PDF, so signers only get the link. Give drive_id of a PDF or Google Doc, or a direct https link to a PDF.", email_code_required: r.otp, signers: r.signers.map(s => ({ name: s.name, email: s.email, link: SIGN_BASE + s.token, emailed: !!s.emailed, email_error: s.email_error || undefined })) };
 }
 async function signStatus(env, a) {
-  const view = r => ({ id: r.id, title: r.title, doc_url: r.doc_url, sealed_document_sha256: r.doc ? r.doc.sha256 : null, email_code_required: !!r.otp, created: mtTime(r.t), signers: r.signers.map(s => ({ name: s.name, email: s.email, link: SIGN_BASE + s.token, emailed: !!s.emailed, signed: s.signed ? { name: s.signed.name, at: mtTime(s.signed.t), filed: s.signed.filed || null, file_error: s.signed.file_error || undefined } : null })) });
+  const view = r => ({ id: r.id, title: r.title, doc_url: r.doc_url, sealed_document_sha256: r.doc ? r.doc.sha256 : null, signed_pdf: r.signed_pdf || null, email_code_required: !!r.otp, created: mtTime(r.t), signers: r.signers.map(s => ({ name: s.name, email: s.email, link: SIGN_BASE + s.token, emailed: !!s.emailed, signed: s.signed ? { name: s.signed.name, at: mtTime(s.signed.t), filed: s.signed.filed || null, file_error: s.signed.file_error || undefined } : null })) });
   if (a.id) { const r = await kget(env, "signreq:" + String(a.id)); if (!r) throw new Error("No signing request with that id"); return view(r); }
   const ix = (await kget(env, "sign:index")) || [], out = [];
   for (const e of ix.slice(0, 25)) { const r = await kget(env, "signreq:" + e.id); if (r) out.push(view(r)); }
@@ -520,7 +521,30 @@ label{display:block;font-weight:600;margin:14px 0 6px}input[type=text]{width:100
 button{width:100%;font:inherit;font-weight:700;background:#0E7C66;color:#fff;border:0;padding:15px;border-radius:10px;margin-top:6px}small{color:#5b6472;display:block;margin-top:14px}.e{color:#a11;font-weight:600}.ok{color:#0E7C66;font-weight:700}
 </style></head><body><main><div class="b">Solving Life LLC</div>${body}</main></body></html>`, { headers: H });
 }
-async function signPage(req, env, token) {
+const pdfSafe = t => String(t == null ? "" : t).replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/[^\x20-\x7E\xA1-\xFF]/g, "?");
+async function signedPdf(env, r) {
+  const src = r.doc ? await env.SL.get("signdoc:" + r.id, "arrayBuffer") : null;
+  const pdf = src ? await PDFDocument.load(src, { ignoreEncryption: true }) : await PDFDocument.create();
+  const font = await pdf.embedFont(StandardFonts.Helvetica), bold = await pdf.embedFont(StandardFonts.HelveticaBold), grey = rgb(0.35, 0.35, 0.35), ink = rgb(0.04, 0.11, 0.2);
+  if (src) for (const pg of pdf.getPages()) { try { pg.drawText(pdfSafe("Electronically signed through Solving Life LLC. Request " + r.id + ". Original document SHA-256 " + r.doc.sha256.slice(0, 24) + "... Signature certificate at the end."), { x: 24, y: 9, size: 6, font, color: grey }); } catch (_) {} }
+  for (const s of r.signers.filter(x => x.signed)) {
+    let pg = pdf.addPage([612, 792]), y = 748;
+    const put = (t, size = 9, f = font, color = ink) => { const words = pdfSafe(t).split(" "); let line = ""; const flush = () => { if (y < 48) { pg = pdf.addPage([612, 792]); y = 748; } pg.drawText(line, { x: 48, y, size, font: f, color }); y -= size + 4; line = ""; }; for (const w of words) { const tryLine = line ? line + " " + w : w; if (f.widthOfTextAtSize(tryLine, size) > 516 && line) { flush(); line = w; } else line = tryLine; } if (line) flush(); };
+    put("Signature certificate", 18, bold); y -= 4; put("Solving Life LLC  |  " + r.title, 10, bold); put("Signer: " + s.signed.name + "  |  Signed " + mtTime(s.signed.t), 10); y -= 6;
+    try { const img = await env.SL.get("signimg:" + r.id + ":" + s.token, "arrayBuffer"); if (img) { const j = await pdf.embedJpg(img); pg.drawRectangle({ x: 47, y: y - 87, width: 282, height: 87, borderColor: grey, borderWidth: 0.6 }); pg.drawImage(j, { x: 48, y: y - 86, width: 280, height: 85 }); y -= 98; put("Signature as drawn by the signer", 7, font, grey); y -= 4; } } catch (_) {}
+    for (const ln of signRecordText(r, s).split("\n").slice(2)) { if (!ln.trim()) { y -= 5; continue; } const head = /^[A-Z][A-Z ]{6,}$/.test(ln.trim()); put(ln, head ? 9.5 : 8.5, head ? bold : font); }
+    if (s.signed.hash) { y -= 4; put("Record fingerprint (SHA-256): " + s.signed.hash, 7.5, font, grey); }
+  }
+  pdf.setTitle(pdfSafe("Signed: " + r.title)); pdf.setProducer("Solving Life LLC signing"); pdf.setCreationDate(new Date());
+  return await pdf.save();
+}
+async function fileSignedPdf(env, r) {
+  try { const bytes = await signedPdf(env, r), n = r.signers.filter(x => x.signed).length, hash = hexOf(await crypto.subtle.digest("SHA-256", bytes));
+    const up = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: "SIGNED PDF - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - request " + r.id + " - " + n + " of " + r.signers.length + " signed.pdf", type: "application/pdf", data: b64bytes(bytes) } });
+    const cur = await kget(env, "signreq:" + r.id); if (cur) { cur.signed_pdf = { t: Date.now(), n, sha256: hash, link: (up && up.link) || null, ok: !!(up && up.ok) }; await kput(env, "signreq:" + r.id, cur); }
+  } catch (e) { const cur = await kget(env, "signreq:" + r.id); if (cur) { cur.signed_pdf = { t: Date.now(), error: String(e.message || e).slice(0, 200) }; await kput(env, "signreq:" + r.id, cur); } }
+}
+async function signPage(req, env, token, ctx) {
   if (!/^[a-f0-9]{40}$/.test(token)) return new Response("Not found", { status: 404 });
   const tk = await kget(env, "signtok:" + token); if (!tk) return new Response("Not found", { status: 404 });
   const r = await kget(env, "signreq:" + tk.id); const s = r && r.signers.find(x => x.token === token); if (!s) return new Response("Not found", { status: 404 });
@@ -570,10 +594,12 @@ ${sent ? `<form method="post" class="c"><input type="hidden" name="act" value="c
       const base = "SIGNED - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - " + name.replace(/[^\p{L}\p{N} ._-]/gu, "") + " - " + day;
       if (r.doc && !r.doc.filed) { try { const pdf = await env.SL.get("signdoc:" + r.id, "arrayBuffer"); if (pdf) { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: "SEALED COPY - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - request " + r.id + ".pdf", type: "application/pdf", data: b64bytes(pdf) } }); r.doc.filed = Date.now(); } } catch (_) {} }
       if (strokeJson) { try { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + " - handwriting stroke data.json", type: "application/json", data: b64utf(JSON.stringify({ note: "Each stroke is a list of points [x, y, milliseconds since the page opened, pen pressure 0-1]. Canvas 560 x 170.", signer: name, request: r.id, strokes: JSON.parse(strokeJson) })) } }); } catch (_) {} }
+      if (drawn) { try { const bin = atob(drawn), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); await env.SL.put("signimg:" + r.id + ":" + token, u8.buffer); } catch (_) {} }
       if (drawn) { try { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + " - drawn signature.jpg", type: "image/jpeg", data: drawn } }); } catch (_) {} }
       try { const up = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + ".txt", type: "text/plain", data: b64utf(rec) } }); s.signed.filed = up && (up.id || up.fileId || (up.file && up.file.id) || (up.ok ? "yes" : null)); if (!s.signed.filed) s.signed.file_error = JSON.stringify(up).slice(0, 300); } catch (e) { s.signed.file_error = String(e.message || e).slice(0, 300); }
       try { await hq(env, "POST", "/api/gw/act", null, { action: "send", to: s.email, cc: "info@solvinglifewith.com", subject: "Signed: " + r.title, text: "This confirms your electronic signature. Keep this email for your records.\n\n" + rec }); } catch (_) {}
       await kput(env, "signreq:" + r.id, r);
+      if (ctx && ctx.waitUntil) ctx.waitUntil(fileSignedPdf(env, r)); else await fileSignedPdf(env, r);
       return done();
     }
   }
