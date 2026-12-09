@@ -6913,3 +6913,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-09 MLO (mlo_bank 12, mlo_more2 40) and x_import (45, Series 65/EDPNA) questions: right answer no longer the longest choice; lencheck 0 left in all three. Tests t651 10 PASS, tgate 7 PASS (Claude).
