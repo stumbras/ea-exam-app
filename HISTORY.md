@@ -7720,3 +7720,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- Dec 9 2026: llc: three expert blog posts with IRS sources: ITIN renewal (3-year rule, W-7), expat foreign earned income exclusion $132,900 for 2026 (Form 2555 vs 1116), and 1099 changes for 2026 ($2,000 1099-NEC, $20,000/200 1099-K). On blog and sitemap, with BlogPosting schema and Related links.
