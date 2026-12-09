@@ -429,6 +429,11 @@ async function bizMail(env, a) {
 }
 // ---- Signing by link: public page /sign/<token>, records kept in KV, signed record filed in the business Drive through HQ ----
 const SIGN_BASE = "https://social.solvinglifewith.com/sign/";
+const TURNSTILE_SITEKEY = "0x4AAAAAAGm2T4TMKTRF-03L"; // public site key; the secret lives in the Worker secret TURNSTILE_SECRET
+async function humanCheck(env, req, f) {
+  if (!env.TURNSTILE_SECRET) return { skipped: true };
+  try { const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(f.get("cf-turnstile-response") || ""), remoteip: req.headers.get("cf-connecting-ip") || "" }) }); const j = await r.json(); return { ok: !!j.success, t: Date.now(), host: j.hostname || "" }; } catch (e) { return { ok: false }; }
+}
 const b64utf = s => { const b = new TextEncoder().encode(s); let o = ""; for (let i = 0; i < b.length; i++) o += String.fromCharCode(b[i]); return btoa(o); };
 const mtTime = t => new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", dateStyle: "long", timeStyle: "short" }) + " Mountain Time";
 const signLoc = req => { const c = req.cf || {}; return [c.city, c.region, c.postalCode, c.country].filter(Boolean).join(", ") + (c.latitude ? "; network coordinates " + c.latitude + ", " + c.longitude : "") + (c.timezone ? " (" + c.timezone + ")" : "") + (c.asOrganization ? "; internet provider: " + c.asOrganization + (c.asn ? " (AS" + c.asn + ")" : "") : ""); };
@@ -448,6 +453,7 @@ function signRecordText(r, s) {
     "Device details reported by the browser: " + (s.signed.dev || "not available"),
     "Device model and system reported by the browser: " + (s.signed.model || "not shared by this browser (iPhone and iPad do not share a model name)"),
     "Precise location shared by the signer (GPS, with the signer's permission): " + (s.signed.gps || "not shared"),
+    "Human check (Cloudflare Turnstile, blocks automated programs): " + (s.signed.human ? "passed on " + mtTime(s.signed.human) : "not run"),
     "Handwriting data: " + (s.signed.strokes ? s.signed.strokes.n + " strokes, " + s.signed.strokes.pts + " points, drawn in " + s.signed.strokes.ms + " ms; full stroke path with timing and pen pressure is filed with this record" : "none"),
     "Time the signing page was open before signing: " + (s.signed.secs != null ? s.signed.secs + " seconds" : "not available"),
     "Secure connection: " + (s.signed.tls || "yes"), "",
@@ -520,7 +526,7 @@ async function signPage(req, env, token) {
   const r = await kget(env, "signreq:" + tk.id); const s = r && r.signers.find(x => x.token === token); if (!s) return new Response("Not found", { status: 404 });
   const done = () => signShell("Signed: " + r.title, `<h1>Signed</h1><div class="c"><p class="ok">Thank you. Your signature is recorded.</p><p><b>${esc(r.title)}</b></p><p>Signed by ${esc(s.signed.name)}<br>${esc(mtTime(s.signed.t))}</p></div><a class="d" href="${esc(r.doc ? SIGN_BASE + token + "/doc" : r.doc_url)}" target="_blank" rel="noopener">Open the document</a><small>A confirmation was sent to ${esc(s.email)}. You can close this page.</small>`);
   if (s.signed) return done();
-  let err = "";
+  let err = "", human = null;
   const docHref = r.doc ? SIGN_BASE + token + "/doc" : r.doc_url;
   const fp = r.doc ? `<small>Document fingerprint (SHA-256): <span style="word-break:break-all">${esc(r.doc.sha256)}</span></small>` : "";
   if (r.otp && !(s.otp && s.otp.ok)) {
@@ -550,12 +556,13 @@ ${sent ? `<form method="post" class="c"><input type="hidden" name="act" value="c
     const f = await req.formData(), name = String(f.get("name") || "").trim().replace(/\s+/g, " ").slice(0, 120);
     if (name.length < 3 || !/\s/.test(name)) err = "Type your full first and last name.";
     else if (f.get("agree") !== "yes") err = "Tick the box to agree before signing.";
+    else if (!(human = await humanCheck(env, req, f)).skipped && !human.ok) err = "The human check did not pass. Please wait for the check mark, draw your signature again and press Sign.";
     else {
       const draw = String(f.get("draw") || ""), drawn = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{200,120000}$/.test(draw) ? draw.split(",")[1] : "";
       const secs = parseInt(String(f.get("secs") || ""), 10);
       const clean = (k, n) => String(f.get(k) || "").replace(/[^\x20-\x7E]/g, "").slice(0, n);
       let strokes = null, strokeJson = ""; try { const raw = String(f.get("strokes") || ""); if (raw && raw.length < 200000) { const a = JSON.parse(raw); if (Array.isArray(a) && a.length) { const pts = a.reduce((n, k) => n + (Array.isArray(k) ? k.length : 0), 0); const first = a[0][0], lastS = a[a.length - 1], last = lastS[lastS.length - 1]; strokes = { n: a.length, pts, ms: Math.max(0, Math.round((last[2] || 0) - (first[2] || 0))) }; strokeJson = raw; } } } catch (_) {}
-      s.signed = { name, t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", loc: signLoc(req), ua: (req.headers.get("user-agent") || "").slice(0, 300), dev: String(f.get("dev") || "").replace(/[^\x20-\x7E]/g, "").slice(0, 300), secs: Number.isFinite(secs) && secs >= 0 && secs < 86400 ? secs : null, tls: (req.cf && req.cf.tlsVersion) || "yes", drawn: !!drawn, model: clean("model", 200), gps: clean("gps", 120), strokes, otp: r.otp && s.otp && s.otp.ok ? { sent: s.otp.sent, ok: s.otp.ok } : null };
+      s.signed = { name, t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", loc: signLoc(req), ua: (req.headers.get("user-agent") || "").slice(0, 300), dev: String(f.get("dev") || "").replace(/[^\x20-\x7E]/g, "").slice(0, 300), secs: Number.isFinite(secs) && secs >= 0 && secs < 86400 ? secs : null, tls: (req.cf && req.cf.tlsVersion) || "yes", drawn: !!drawn, human: human && human.ok ? human.t : null, model: clean("model", 200), gps: clean("gps", 120), strokes, otp: r.otp && s.otp && s.otp.ok ? { sent: s.otp.sent, ok: s.otp.ok } : null };
       await kput(env, "signreq:" + r.id, r);
       const body0 = signRecordText(r, s), day = new Date(s.signed.t).toLocaleDateString("en-CA", { timeZone: "America/Denver" });
       s.signed.hash = await sha256hex(body0);
@@ -574,7 +581,8 @@ ${sent ? `<form method="post" class="c"><input type="hidden" name="act" value="c
 <form method="post" class="c">${err ? `<p class="e">${esc(err)}</p>` : ""}<p>${esc(r.statement)}</p><label for="n">Type your full name to sign</label><input id="n" type="text" name="name" autocomplete="name" required maxlength="120">
 <label>Draw your signature with your finger or mouse</label><canvas id="pad" width="560" height="170" style="width:100%;height:170px;border:1.5px solid #0A1B33;border-radius:10px;background:#fff;touch-action:none"></canvas><p style="margin:6px 0 0"><a href="#" id="clr">Clear</a></p><input type="hidden" name="draw" id="draw"><input type="hidden" name="dev" id="dev"><input type="hidden" name="secs" id="secs"><input type="hidden" name="strokes" id="strokes"><input type="hidden" name="model" id="model"><input type="hidden" name="gps" id="gps">
 <label class="k"><input type="checkbox" id="geo"><span>Add my precise location to the record (optional). Your browser will ask for permission.</span></label><small id="geomsg" style="margin-top:-8px"></small>
-<label class="k"><input type="checkbox" name="agree" value="yes" required><span>I agree. Typing my name and pressing Sign is my electronic signature.</span></label><button type="submit">Sign</button></form>
+<label class="k"><input type="checkbox" name="agree" value="yes" required><span>I agree. Typing my name and pressing Sign is my electronic signature.</span></label><div class="cf-turnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-theme="light" style="margin:6px 0 12px"></div><button type="submit">Sign</button></form>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>(function(){var t0=Date.now(),c=document.getElementById("pad"),x=c.getContext("2d"),on=false,ink=false,S=[],cur=null;function bg(){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.strokeStyle="#0A1B33";x.lineWidth=2.6;x.lineCap="round";x.lineJoin="round";ink=false;S=[]}bg();
 function rec(e,p){if(cur&&S.length<400&&cur.length<1500)cur.push([Math.round(p[0]*10)/10,Math.round(p[1]*10)/10,Date.now()-t0,Math.round((e.pressure||0)*100)/100])}
 try{if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(["model","platform","platformVersion","fullVersionList"]).then(function(v){document.getElementById("model").value=[v.model?"model "+v.model:"",v.platform?"system "+v.platform+" "+(v.platformVersion||""):"",(v.fullVersionList||[]).map(function(b){return b.brand+" "+b.version}).join(", ")].filter(Boolean).join("; ")})}catch(_){}
