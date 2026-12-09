@@ -547,6 +547,41 @@ pdfjsLib.getDocument("${esc(doc)}").promise.then(function(pdf){m.textContent=pdf
 function next(){if(i>pdf.numPages)return;pdf.getPage(i).then(function(pg){var w=Math.min(900,window.innerWidth-20),v0=pg.getViewport({scale:1}),sc=(w/v0.width)*Math.min(2,window.devicePixelRatio||1),v=pg.getViewport({scale:sc}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;box.appendChild(c);pg.render({canvasContext:c.getContext("2d"),viewport:v}).promise.then(function(){i++;next()})})}next()
 }).catch(function(){m.innerHTML='The document could not be shown here. <a href="${esc(doc)}">Open the PDF</a>, then use your browser back button to return.'})})();</script></body></html>`, { headers: H });
 }
+// Everything that follows a signature (record text, Drive copies, confirmation email, HQ alert, signed PDFs). It runs after the
+// signer's page has already answered, so a dropped connection cannot stop it, and it can be run again: signRepair() re-runs it for
+// any signature that has no "fin" time yet. The drawing and stroke data wait in KV "signfin:<id>:<token>" until it is done.
+async function signFinish(env, id, token) {
+  const r = await kget(env, "signreq:" + id); if (!r) return "no request";
+  const s = r.signers.find(x => x.token === token); if (!s || !s.signed) return "not signed"; if (s.signed.fin) return "already done";
+  const pay = (await kget(env, "signfin:" + id + ":" + token)) || {}, strokeJson = String(pay.strokeJson || ""), drawn = String(pay.drawn || ""), name = s.signed.name;
+  {
+      const body0 = signRecordText(r, s), day = new Date(s.signed.t).toLocaleDateString("en-CA", { timeZone: "America/Denver" });
+      s.signed.hash = await sha256hex(body0);
+      const rec = body0 + "\n\nRecord fingerprint (SHA-256 of the text above): " + s.signed.hash;
+      const base = "SIGNED - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - " + name.replace(/[^\p{L}\p{N} ._-]/gu, "") + " - " + day;
+      if (r.doc && !r.doc.filed) { try { const pdf = await env.SL.get("signdoc:" + r.id, "arrayBuffer"); if (pdf) { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: "SEALED COPY - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - request " + r.id + ".pdf", type: "application/pdf", data: b64bytes(pdf) } }); r.doc.filed = Date.now(); } } catch (_) {} }
+      if (strokeJson) { try { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + " - handwriting stroke data.json", type: "application/json", data: b64utf(JSON.stringify({ note: "Each stroke is a list of points [x, y, milliseconds since the page opened, pen pressure 0-1]. Canvas 560 x 170.", signer: name, request: r.id, strokes: JSON.parse(strokeJson) })) } }); } catch (_) {} }
+      if (drawn) { try { const bin = atob(drawn), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); await env.SL.put("signimg:" + r.id + ":" + token, u8.buffer); } catch (_) {} }
+      if (drawn) { try { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + " - drawn signature.jpg", type: "image/jpeg", data: drawn } }); } catch (_) {} }
+      try { const up = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + ".txt", type: "text/plain", data: b64utf(rec) } }); s.signed.filed = up && (up.id || up.fileId || (up.file && up.file.id) || (up.ok ? "yes" : null)); if (!s.signed.filed) s.signed.file_error = JSON.stringify(up).slice(0, 300); } catch (e) { s.signed.file_error = String(e.message || e).slice(0, 300); }
+      try { await hq(env, "POST", "/api/gw/act", null, { action: "send", to: s.email || "info@solvinglifewith.com", cc: s.email ? "info@solvinglifewith.com" : undefined, subject: "Signed: " + r.title, text: "This confirms your electronic signature. Keep this email for your records.\n\n" + rec }); } catch (_) {}
+      await kput(env, "signreq:" + r.id, r);
+      s.signed.fin = Date.now(); await kput(env, "signreq:" + r.id, r);
+      await signEvent(env, r, r.signers.every(x => x.signed) ? "complete" : "signed", name);
+      await fileSignedPdf(env, r);
+  }
+  try { await env.SL.delete("signfin:" + id + ":" + token); } catch (_) {}
+  return "done";
+}
+// Finishes signatures whose follow-up work never completed (older than 2 minutes, last 3 days). Called from sign_status and from each signing page view.
+async function signRepair(env) {
+  const out = []; const ix = (await kget(env, "sign:index")) || [];
+  for (const e of ix.filter(x => Date.now() - x.t < 3 * 864e5).slice(0, 40)) { const r = await kget(env, "signreq:" + e.id); if (!r) continue;
+    for (const s of r.signers) if (s.signed && !s.signed.fin && !s.signed.filed && s.signed.t > 1796817000000 && Date.now() - s.signed.t > 120000) { try { out.push(e.id + ": " + await signFinish(env, e.id, s.token)); } catch (x) { out.push(e.id + ": " + String(x.message || x).slice(0, 80)); } if (out.length >= 2) return out; } }
+  return out;
+}
+// Tells HQ about a signing event so the Main board shows who has signed and the owner's phone is alerted (HQ POST /api/signevent).
+async function signEvent(env, r, event, who) { try { await hq(env, "POST", "/api/signevent", null, { id: r.id, title: r.title, event, who: who || "", signers: r.signers.map(s => ({ name: s.name, signed: s.signed ? s.signed.t : 0 })) }); } catch (_) {} }
 async function signRequest(env, a) {
   const title = String(a.title || "").trim().slice(0, 200), doc_url = String(a.doc_url || "").trim();
   if (!title) throw new Error("title is required");
@@ -570,9 +605,11 @@ async function signRequest(env, a) {
   }
   await kput(env, "signreq:" + id, r);
   const ix = (await kget(env, "sign:index")) || []; ix.unshift({ id, title, t }); await kput(env, "sign:index", ix.slice(0, 300));
+  await signEvent(env, r, "created");
   return { ok: true, id, title, documents: r.docs ? r.docs.map(d => ({ title: d.title, sha256: d.sha256, bytes: d.size })) : undefined, sealed_document: r.docs ? "see documents" : r.doc ? { sha256: r.doc.sha256, bytes: r.doc.size } : "NOT SEALED: the document could not be fetched as a PDF, so signers only get the link. Give drive_id of a PDF or Google Doc, or a direct https link to a PDF.", email_code_required: r.otp, signers: r.signers.map(s => ({ name: s.name, email: s.email, link: SIGN_BASE + s.token, emailed: !!s.emailed, email_error: s.email_error || undefined })) };
 }
 async function signStatus(env, a) {
+  let repaired = []; try { repaired = await signRepair(env); } catch (_) {}
   const view = r => ({ id: r.id, title: r.title, doc_url: r.doc_url, sealed_document_sha256: r.doc ? r.doc.sha256 : null, signed_pdf: r.signed_pdf || null, email_code_required: !!r.otp, created: mtTime(r.t), signers: r.signers.map(s => ({ name: s.name, email: s.email, link: SIGN_BASE + s.token, emailed: !!s.emailed, signed: s.signed ? { name: s.signed.name, at: mtTime(s.signed.t), filed: s.signed.filed || null, file_error: s.signed.file_error || undefined } : null })) });
   if (a.id) { const r = await kget(env, "signreq:" + String(a.id)); if (!r) throw new Error("No signing request with that id"); return view(r); }
   const ix = (await kget(env, "sign:index")) || [], out = [];
@@ -667,6 +704,7 @@ ${s.dobh && !sent ? `<form method="post" class="c"><input type="hidden" name="ac
 <form method="post" class="c" style="margin-top:10px"><input type="hidden" name="act" value="send"><input type="hidden" name="via" value="sms">${s.phone ? "" : `<label for="ph">Your US mobile number (10 digits, for example 303 555 0100)</label><input id="ph" type="tel" name="dest" inputmode="tel" autocomplete="tel" required style="width:100%;box-sizing:border-box;font:inherit;padding:13px;border:1.5px solid #0A1B33;border-radius:10px">`}<button type="submit" style="margin-top:${s.phone ? 0 : 12}px">${sent ? "Text me a new code" : "Text me a code"}${s.phone ? " at " + esc(maskDest(s.phone)) : ""}</button><small>US numbers only. Outside the United States, use the email option below. By pressing the button you agree to receive one text message with a one-time signing code from Solving Life LLC at (720) 640-1644. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase. <a href="https://www.solvinglifellc.com/privacy">Privacy</a> and <a href="https://www.solvinglifellc.com/terms">Terms</a>.</small></form>
 <form method="post" class="c"><input type="hidden" name="act" value="send"><input type="hidden" name="via" value="email">${s.email ? "" : `<label for="em">Your email</label><input id="em" type="email" name="dest" autocomplete="email" required style="width:100%;box-sizing:border-box;font:inherit;padding:13px;border:1.5px solid #0A1B33;border-radius:10px">`}<button type="submit" style="margin-top:${s.email ? 0 : 12}px;background:#fff;color:#0A1B33;border:1.5px solid #0A1B33">${sent ? "Email me a new code" : "Email me a code"}${s.email ? " at " + esc(maskDest(s.email)) : ""}</button></form>`);
   }
+  if (req.method === "GET" && ctx && ctx.waitUntil) ctx.waitUntil(signRepair(env).catch(() => {}));
   if (req.method === "GET") { s.views = s.views || []; if (s.views.length < 25) { s.views.push({ t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", loc: signLoc(req), ua: (req.headers.get("user-agent") || "").slice(0, 300) }); await kput(env, "signreq:" + r.id, r); } }
   if (req.method === "POST") {
     const f = await req.formData(), name = String(f.get("name") || "").trim().replace(/\s+/g, " ").slice(0, 120);
@@ -681,18 +719,8 @@ ${s.dobh && !sent ? `<form method="post" class="c"><input type="hidden" name="ac
       let strokes = null, strokeJson = ""; try { const raw = String(f.get("strokes") || ""); if (raw && raw.length < 200000) { const a = JSON.parse(raw); if (Array.isArray(a) && a.length) { const pts = a.reduce((n, k) => n + (Array.isArray(k) ? k.length : 0), 0); const first = a[0][0], lastS = a[a.length - 1], last = lastS[lastS.length - 1]; strokes = { n: a.length, pts, ms: Math.max(0, Math.round((last[2] || 0) - (first[2] || 0))) }; strokeJson = raw; } } } catch (_) {}
       s.signed = { name, t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", loc: signLoc(req), ua: (req.headers.get("user-agent") || "").slice(0, 300), dev: String(f.get("dev") || "").replace(/[^\x20-\x7E]/g, "").slice(0, 300), secs: Number.isFinite(secs) && secs >= 0 && secs < 86400 ? secs : null, tls: (req.cf && req.cf.tlsVersion) || "yes", drawn: !!drawn, agreed: r.docs ? r.docs.map((d, i) => f.get("agree_" + i) === "yes") : null, human: human && human.ok ? human.t : null, model: clean("model", 200), gps: clean("gps", 120), strokes, otp: r.otp && s.otp && s.otp.ok ? { sent: s.otp.sent, ok: s.otp.ok, method: s.otp.method || "code", via: s.otp.via || "email", dest: s.otp.dest || s.email, supplied: !!s.otp.supplied } : null };
       await kput(env, "signreq:" + r.id, r);
-      const body0 = signRecordText(r, s), day = new Date(s.signed.t).toLocaleDateString("en-CA", { timeZone: "America/Denver" });
-      s.signed.hash = await sha256hex(body0);
-      const rec = body0 + "\n\nRecord fingerprint (SHA-256 of the text above): " + s.signed.hash;
-      const base = "SIGNED - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - " + name.replace(/[^\p{L}\p{N} ._-]/gu, "") + " - " + day;
-      if (r.doc && !r.doc.filed) { try { const pdf = await env.SL.get("signdoc:" + r.id, "arrayBuffer"); if (pdf) { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: "SEALED COPY - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - request " + r.id + ".pdf", type: "application/pdf", data: b64bytes(pdf) } }); r.doc.filed = Date.now(); } } catch (_) {} }
-      if (strokeJson) { try { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + " - handwriting stroke data.json", type: "application/json", data: b64utf(JSON.stringify({ note: "Each stroke is a list of points [x, y, milliseconds since the page opened, pen pressure 0-1]. Canvas 560 x 170.", signer: name, request: r.id, strokes: JSON.parse(strokeJson) })) } }); } catch (_) {} }
-      if (drawn) { try { const bin = atob(drawn), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); await env.SL.put("signimg:" + r.id + ":" + token, u8.buffer); } catch (_) {} }
-      if (drawn) { try { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + " - drawn signature.jpg", type: "image/jpeg", data: drawn } }); } catch (_) {} }
-      try { const up = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + ".txt", type: "text/plain", data: b64utf(rec) } }); s.signed.filed = up && (up.id || up.fileId || (up.file && up.file.id) || (up.ok ? "yes" : null)); if (!s.signed.filed) s.signed.file_error = JSON.stringify(up).slice(0, 300); } catch (e) { s.signed.file_error = String(e.message || e).slice(0, 300); }
-      try { await hq(env, "POST", "/api/gw/act", null, { action: "send", to: s.email || "info@solvinglifewith.com", cc: s.email ? "info@solvinglifewith.com" : undefined, subject: "Signed: " + r.title, text: "This confirms your electronic signature. Keep this email for your records.\n\n" + rec }); } catch (_) {}
-      await kput(env, "signreq:" + r.id, r);
-      if (ctx && ctx.waitUntil) ctx.waitUntil(fileSignedPdf(env, r)); else await fileSignedPdf(env, r);
+      await kput(env, "signfin:" + r.id + ":" + token, { strokeJson, drawn, t: Date.now() });
+      if (ctx && ctx.waitUntil) ctx.waitUntil(signFinish(env, r.id, token)); else await signFinish(env, r.id, token);
       return done();
     }
   }
