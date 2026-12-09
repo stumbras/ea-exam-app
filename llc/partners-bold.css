@@ -205,3 +205,4 @@ body.partners .btn-main:hover,.partner .btn-main:hover{background:#ffc95c;color:
 .pz-q summary{font-weight:700;cursor:pointer}
 .pz-q p{margin:10px 0 0}
 .pz-cristy img{float:right;border-radius:50%;margin:0 0 8px 12px;object-fit:cover}
+.pz-grid.pz-3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.pz-grid.pz-3{grid-template-columns:1fr}}
