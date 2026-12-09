@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:844}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/ea-exam-app/?tp');await p.waitForTimeout(1500);
+const ok=(n,c)=>console.log((c?'PASS ':'FAIL ')+n);
+let t=await p.evaluate(()=>document.querySelector('.tpprev')?.innerText||'');ok('preview bar shows days left',/2 days left/.test(t));
+await p.evaluate(()=>{tpv={s:'unit',u:'u1'};renderTp()});ok('unit opens during preview',!/preview has ended/.test(await p.evaluate(()=>document.querySelector('.tp').innerText)));
+await p.evaluate(()=>{TPS().first=Date.now()-3*864e5;tpv={s:'unit',u:'u1'};renderTp()});ok('wall after 2 days',/preview has ended/.test(await p.evaluate(()=>document.querySelector('.tp').innerText)));
+await p.screenshot({path:'/tmp/wall.jpg',type:'jpeg',quality:60});
+await p.evaluate(()=>{tpv={s:'home'};renderTp()});ok('home still opens',/road map/i.test(await p.evaluate(()=>document.querySelector('.tp').innerText)));
+await p.evaluate(()=>{tpv={s:'join'};renderTp()});ok('join form opens',!!(await p.evaluate(()=>document.querySelector('.tp input'))));
+await p.evaluate(()=>{TPS().joined=Date.now();tpv={s:'unit',u:'u1'};renderTp()});ok('joined unlocks',!/preview has ended/.test(await p.evaluate(()=>document.querySelector('.tp').innerText)));
+ok('no page errors',errs.length===0);if(errs.length)console.log(errs);await b.close()})();
