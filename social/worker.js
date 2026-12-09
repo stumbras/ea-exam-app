@@ -430,11 +430,22 @@ async function bizMail(env, a) {
 const SIGN_BASE = "https://social.solvinglifewith.com/sign/";
 const b64utf = s => { const b = new TextEncoder().encode(s); let o = ""; for (let i = 0; i < b.length; i++) o += String.fromCharCode(b[i]); return btoa(o); };
 const mtTime = t => new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", dateStyle: "long", timeStyle: "short" }) + " Mountain Time";
+const signLoc = req => { const c = req.cf || {}; return [c.city, c.region, c.postalCode, c.country].filter(Boolean).join(", ") + (c.timezone ? " (" + c.timezone + ")" : "") + (c.asOrganization ? "; network: " + c.asOrganization : ""); };
+const signDevice = ua => { ua = String(ua || ""); const os = /iPhone|iPad/.test(ua) ? "iPhone/iPad (iOS)" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "unknown system"; const br = /Edg\//.test(ua) ? "Edge" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /FxiOS|Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "unknown browser"; return os + ", " + br + (/Mobile/.test(ua) ? ", phone" : ""); };
+async function sha256hex(t) { const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join(""); }
 function signRecordText(r, s) {
   return ["SIGNATURE RECORD - Solving Life LLC", "", "Document: " + r.title, "Document link: " + r.doc_url, "Request id: " + r.id, "",
     "Statement the signer agreed to:", r.statement, "",
     "Signer (as requested): " + s.name, "Link was sent to: " + s.email, "Full name typed by the signer: " + s.signed.name,
-    "Signed: " + mtTime(s.signed.t) + " (" + new Date(s.signed.t).toISOString() + ")", "Network address: " + s.signed.ip, "Browser: " + s.signed.ua, "",
+    "Signed: " + mtTime(s.signed.t) + " (" + new Date(s.signed.t).toISOString() + ")",
+    "Drawn signature: " + (s.signed.drawn ? "yes, image filed with this record" : "no, typed name only"), "",
+    "STAMPS AT SIGNING", "Network address (IP): " + s.signed.ip, "Approximate location from network: " + (s.signed.loc || "not available"),
+    "Device: " + signDevice(s.signed.ua), "Browser string: " + s.signed.ua,
+    "Device details reported by the browser: " + (s.signed.dev || "not available"),
+    "Time the signing page was open before signing: " + (s.signed.secs != null ? s.signed.secs + " seconds" : "not available"),
+    "Secure connection: " + (s.signed.tls || "yes"), "",
+    "LINK HISTORY", "Link emailed: " + (s.emailed ? mtTime(s.emailed) : "not emailed by this system"),
+    ...(s.views || []).map((v, i) => "Opened " + (i + 1) + ": " + mtTime(v.t) + "; IP " + v.ip + "; " + (v.loc || "") + "; " + signDevice(v.ua)), "",
     "The signer opened a private link sent to the email above, typed the name shown, ticked the agreement box and pressed Sign.",
     "This is an electronic signature made with the signer's consent to sign electronically."].join("\n");
 }
@@ -483,15 +494,22 @@ async function signPage(req, env, token) {
   const done = () => signShell("Signed: " + r.title, `<h1>Signed</h1><div class="c"><p class="ok">Thank you. Your signature is recorded.</p><p><b>${esc(r.title)}</b></p><p>Signed by ${esc(s.signed.name)}<br>${esc(mtTime(s.signed.t))}</p></div><a class="d" href="${esc(r.doc_url)}" target="_blank" rel="noopener">Open the document</a><small>A confirmation was sent to ${esc(s.email)}. You can close this page.</small>`);
   if (s.signed) return done();
   let err = "";
+  if (req.method === "GET") { s.views = s.views || []; if (s.views.length < 25) { s.views.push({ t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", loc: signLoc(req), ua: (req.headers.get("user-agent") || "").slice(0, 300) }); await kput(env, "signreq:" + r.id, r); } }
   if (req.method === "POST") {
     const f = await req.formData(), name = String(f.get("name") || "").trim().replace(/\s+/g, " ").slice(0, 120);
     if (name.length < 3 || !/\s/.test(name)) err = "Type your full first and last name.";
     else if (f.get("agree") !== "yes") err = "Tick the box to agree before signing.";
     else {
-      s.signed = { name, t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", ua: (req.headers.get("user-agent") || "").slice(0, 300) };
+      const draw = String(f.get("draw") || ""), drawn = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{200,120000}$/.test(draw) ? draw.split(",")[1] : "";
+      const secs = parseInt(String(f.get("secs") || ""), 10);
+      s.signed = { name, t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", loc: signLoc(req), ua: (req.headers.get("user-agent") || "").slice(0, 300), dev: String(f.get("dev") || "").replace(/[^\x20-\x7E]/g, "").slice(0, 300), secs: Number.isFinite(secs) && secs >= 0 && secs < 86400 ? secs : null, tls: (req.cf && req.cf.tlsVersion) || "yes", drawn: !!drawn };
       await kput(env, "signreq:" + r.id, r);
-      const rec = signRecordText(r, s), day = new Date(s.signed.t).toISOString().slice(0, 10);
-      try { const up = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: "SIGNED - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - " + name.replace(/[^\p{L}\p{N} ._-]/gu, "") + " - " + day + ".txt", type: "text/plain", data: b64utf(rec) } }); s.signed.filed = up && (up.id || up.fileId || (up.file && up.file.id) || (up.ok ? "yes" : null)); if (!s.signed.filed) s.signed.file_error = JSON.stringify(up).slice(0, 300); } catch (e) { s.signed.file_error = String(e.message || e).slice(0, 300); }
+      const body0 = signRecordText(r, s), day = new Date(s.signed.t).toISOString().slice(0, 10);
+      s.signed.hash = await sha256hex(body0);
+      const rec = body0 + "\n\nRecord fingerprint (SHA-256 of the text above): " + s.signed.hash;
+      const base = "SIGNED - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - " + name.replace(/[^\p{L}\p{N} ._-]/gu, "") + " - " + day;
+      if (drawn) { try { await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + " - drawn signature.jpg", type: "image/jpeg", data: drawn } }); } catch (_) {} }
+      try { const up = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + ".txt", type: "text/plain", data: b64utf(rec) } }); s.signed.filed = up && (up.id || up.fileId || (up.file && up.file.id) || (up.ok ? "yes" : null)); if (!s.signed.filed) s.signed.file_error = JSON.stringify(up).slice(0, 300); } catch (e) { s.signed.file_error = String(e.message || e).slice(0, 300); }
       try { await hq(env, "POST", "/api/gw/act", null, { action: "send", to: s.email, cc: "info@solvinglifewith.com", subject: "Signed: " + r.title, text: "This confirms your electronic signature. Keep this email for your records.\n\n" + rec }); } catch (_) {}
       await kput(env, "signreq:" + r.id, r);
       return done();
@@ -499,8 +517,19 @@ async function signPage(req, env, token) {
   }
   return signShell("Sign: " + r.title, `<h1>${esc(r.title)}</h1><p>Hello ${esc(s.name)}. Please read the document, then sign below.</p><a class="d" href="${esc(r.doc_url)}" target="_blank" rel="noopener">Read the document</a>
 <form method="post" class="c">${err ? `<p class="e">${esc(err)}</p>` : ""}<p>${esc(r.statement)}</p><label for="n">Type your full name to sign</label><input id="n" type="text" name="name" autocomplete="name" required maxlength="120">
+<label>Draw your signature with your finger or mouse</label><canvas id="pad" width="560" height="170" style="width:100%;height:170px;border:1.5px solid #0A1B33;border-radius:10px;background:#fff;touch-action:none"></canvas><p style="margin:6px 0 0"><a href="#" id="clr">Clear</a></p><input type="hidden" name="draw" id="draw"><input type="hidden" name="dev" id="dev"><input type="hidden" name="secs" id="secs">
 <label class="k"><input type="checkbox" name="agree" value="yes" required><span>I agree. Typing my name and pressing Sign is my electronic signature.</span></label><button type="submit">Sign</button></form>
-<small>This private link was sent to ${esc(s.email)}. The date, time and network address are recorded with your signature. If you would rather sign on paper, reply to the email you received.</small>`);
+<script>(function(){var t0=Date.now(),c=document.getElementById("pad"),x=c.getContext("2d"),on=false,ink=false;function bg(){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.strokeStyle="#0A1B33";x.lineWidth=2.6;x.lineCap="round";x.lineJoin="round";ink=false}bg();
+function pt(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+c.addEventListener("pointerdown",function(e){on=true;var p=pt(e);x.beginPath();x.moveTo(p[0],p[1]);e.preventDefault()});
+c.addEventListener("pointermove",function(e){if(!on)return;var p=pt(e);x.lineTo(p[0],p[1]);x.stroke();ink=true;e.preventDefault()});
+["pointerup","pointerleave","pointercancel"].forEach(function(n){c.addEventListener(n,function(){on=false})});
+document.getElementById("clr").addEventListener("click",function(e){e.preventDefault();bg()});
+document.querySelector("form").addEventListener("submit",function(e){if(!ink){e.preventDefault();alert("Please draw your signature in the box.");return}
+document.getElementById("draw").value=c.toDataURL("image/jpeg",0.7);document.getElementById("secs").value=Math.round((Date.now()-t0)/1000);
+var n=navigator,tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(_){}
+document.getElementById("dev").value=["screen "+screen.width+"x"+screen.height,"window "+innerWidth+"x"+innerHeight,"pixel ratio "+(window.devicePixelRatio||1),"platform "+(n.platform||""),"language "+(n.language||""),"device time zone "+tz,"touch points "+(n.maxTouchPoints||0)].join("; ")})})();</script>
+<small>This private link was sent to ${esc(s.email)}. The date, time, network address, approximate location and device are recorded with your signature. If you would rather sign on paper, reply to the email you received.</small>`);
 }
 
 async function mcp(req, env) {
