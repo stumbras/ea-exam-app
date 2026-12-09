@@ -6164,3 +6164,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-09 llc: all contacts on every page: phone link now 'call or text' (tel:) on 65 pages, partners page gets the full top bar (text, Messenger, email) and the contact section (Claude).
