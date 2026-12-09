@@ -46,10 +46,10 @@ function coVerdict(C){const p=C.A.p;if(p==null)return"Take the diagnostic or a Q
 function coBar(p){const pc=p==null?0:Math.round(p*100),c=p==null?"#94a3b8":p>=0.75?"#16a34a":p>=0.6?"#F4B740":"#dc2626";
   return `<span style="display:block;height:8px;border-radius:6px;background:rgba(148,163,184,.25);overflow:hidden"><i style="display:block;height:100%;width:${pc}%;background:${c}"></i></span>`}
 function coachHtml(){try{if(!coOn())return"";const e=esc,C=coStats(),steps=coSteps(C),pct=Math.min(100,Math.round(100*C.done/C.per));
-  const head=`<button class="cohead" data-co="toggle" aria-expanded="${coOpen}"><span class="co1">COACH · ${e(PARTS[part].name||("Part "+part)).toUpperCase()}<em>${coOpen?"Close":"My plan"} ›</em></span>
+  const head=`<button class="cohead" data-co="toggle" aria-expanded="${coOpen}"><span class="co1">AI COACH · ${e(PARTS[part].name||("Part "+part)).toUpperCase()}<em>${coOpen?"Close":"My plan"} ›</em></span>
     <span class="co2"><b>Today: ${C.done} of ${C.per} answers</b>${C.days!=null&&C.days>=0?` · ${C.days} day${C.days===1?"":"s"} to exam`:" · no exam date yet"}</span>
     <span style="display:block;height:8px;border-radius:6px;background:rgba(148,163,184,.25);overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:#0E7C66"></i></span></button>`;
-  if(!coOpen)return `<div class="cocard" id="cocard">${coCss()}${head}</div>`;
+  if(!coOpen)return `<div class="cocard" id="cocard">${coCss()}${head}<div class="coq"><button class="btn small pri" data-co="ai">Ask the AI coach</button><span class="small muted">What to study today, from your own results.</span></div></div>`;
   const ph=coPhases(C);
   return `<div class="cocard open" id="cocard">${coCss()}${head}
   <div class="cobody">
@@ -71,7 +71,7 @@ function coCss(){return `<style>.cocard{border:1.5px solid var(--line);border-ra
 .codate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:600}.codate input{font:16px system-ui;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-height:44px}
 .costeps,.coplan{margin:0;padding:0;list-style:none;display:grid;gap:10px}.costeps li{display:grid;gap:4px;justify-items:start}.costeps .btn{text-align:left}
 .coplan li{display:grid;gap:2px;padding-left:12px;border-left:3px solid #F4B740}.coplan span{font-size:14px;opacity:.85}
-.cotopics{display:grid;gap:10px}.cotopics>div{display:grid;gap:4px}.coai{margin-top:16px}</style>`}
+.cotopics{display:grid;gap:10px}.cotopics>div{display:grid;gap:4px}.coai{margin-top:16px}.coq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 14px 12px}</style>`}
 const coDoNext0=doNextHtml;doNextHtml=function(){const h=coDoNext0();try{if(!h||!coOn())return h;return h+coachHtml()}catch(_){return h}};
 function coAsk(){if(coBusy)return;const tok=typeof tutorToken==="function"?tutorToken():"";
   const show=t=>{coAi=t;const o=document.getElementById("coaiout");if(o){o.hidden=false;o.textContent=t}};
@@ -87,7 +87,7 @@ function coAsk(){if(coBusy)return;const tok=typeof tutorToken==="function"?tutor
     .then(()=>{coBusy=false;const b=document.querySelector('[data-co="ai"]');if(b)b.disabled=false})}
 const coExtraClick0=extraClick;extraClick=function(b){const d=b.dataset;if(d.co===undefined)return coExtraClick0(b);
   if(d.co==="toggle"){coOpen=!coOpen;render();return true}
-  if(d.co==="ai"){coAsk();return true}
+  if(d.co==="ai"){if(!coOpen){coOpen=true;render();const o=document.getElementById("coaiout");if(o&&o.scrollIntoView)o.scrollIntoView({block:"center"})}coAsk();return true}
   if(d.co==="run"){const s=coSteps(coStats())[+d.i];if(!s)return true;if(s.quick){startSession("qd",10);return true}if(s.run){xpRun(s.run);return true}}
   return true};
 document.addEventListener("change",function(ev){const t=ev.target;if(!t||t.id!=="codate")return;

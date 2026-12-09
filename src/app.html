@@ -1639,7 +1639,7 @@ function evalHtml(){const p=part,est=estimate(p),ds=dayStats(14),mx=Math.max(1,.
      <div class="small" style="font-weight:600">AI coach</div>
      ${AI?`<div class="small muted">Sends your results (scores, weak topics, the facts you miss most) to Claude for a diagnosis and a 7-day plan. It uses your Claude usage.</div>
        <div class="row"><button class="btn pri" id="aicoach" ${aiBusy?"disabled":""}>${aiBusy?"Analyzing…":ai?"Analyze again":"Analyze my results"}</button><span class="small" style="color:var(--bad)">${esc(aiErr)}</span></div>`
-       :`<div class="small muted">The AI coach is available when you open this app inside Claude. It isn't available on your website copy.</div>`}
+       :`<div class="small muted">The AI coach is on the home screen of each EA part: open the AI COACH card and tap Ask the AI coach. After any question you can also tap Explain my mistake or Ask the tutor.</div>`}
      ${ai?aiHtml(ai):""}
    </div></div></section>`}
 function ps_started(p){return partStats(p).seen>=20}
