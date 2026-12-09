@@ -31,8 +31,10 @@ export default {
     try {
       if (p[0] === "cb" && p[1]) return await callback(p[1], u, env);
       if (p[0] === "m" && p[1] && p[2]) { const id = p[1]; if (p[2].replace(/\.mp4$/, "") !== await sig(env, id)) return new Response("Not found", { status: 404 }); return await driveStream(env, id, req); }
-      if (p[0] === "sign" && p[1] && p[2] === "doc" && req.method === "GET") return await signDoc(env, p[1]);
-      if (p[0] === "sign" && p[1] && p[2] === "read" && req.method === "GET") return await signRead(env, p[1]);
+      const di = parseInt(u.searchParams.get("d") || "0", 10) || 0;
+      if (p[0] === "sign" && p[1] && p[2] === "doc" && req.method === "GET") return await signDoc(env, p[1], di);
+      if (p[0] === "sign" && p[1] && p[2] === "signed" && req.method === "GET") return await signFinal(env, p[1], di);
+      if (p[0] === "sign" && p[1] && p[2] === "read" && req.method === "GET") return await signRead(env, p[1], di);
       if (p[0] === "sign" && p[1] && !p[2] && (req.method === "GET" || req.method === "POST")) return await signPage(req, env, p[1], ctx);
       if (!env.ADMIN || p[1] !== env.ADMIN) return new Response("Not found", { status: 404 });
       if (p[0] === "s" && req.method === "GET" && !p[2]) return new Response(await setupPage(env, u.searchParams.get("msg")), { headers: H });
@@ -404,7 +406,7 @@ const TOOLS = [
   { name: "hq_ask", description: "Ask the Solving Life HQ assistant (the smart bot inside the HQ dashboard) a question about the business: tasks, leads, clients, money, phone, accounts, history. Returns its answer and any actions it proposes.", inputSchema: { type: "object", properties: { q: { type: "string" }, history: { type: "array", items: { type: "object" } } }, required: ["q"] } },
   { name: "business_mail", description: "Work the Solving Life LLC business mailbox (info@) through HQ. action: search (q = Gmail search, default in:inbox; returns up to 25 threads), thread (id; full messages), send (to, cc, subject, text; optional threadId, inReplyTo, refs to reply in a thread; goes out as Solving Life LLC <info@solvinglifellc.com> with the HQ signature), read | unread | archive | inbox (id). Sending is the owner's message: show him the exact text and get a clear yes first.", inputSchema: { type: "object", properties: { action: { type: "string", enum: ["search", "thread", "send", "read", "unread", "archive", "inbox"] }, q: { type: "string" }, id: { type: "string" }, to: { type: "string" }, cc: { type: "string" }, subject: { type: "string" }, text: { type: "string" }, threadId: { type: "string" }, inReplyTo: { type: "string" }, refs: { type: "string" } }, required: ["action"] } },
   { name: "hq_api", description: "Call any Solving Life HQ dashboard API as the owner (HQ already holds the business Google, phone and other authorizations). method GET or POST, path starting with /api/, optional query and body. Useful: GET /api/hub (tasks, counts), GET /api/data, GET /api/gw?v=cal (calendar) or v=drive&q=<name or folder id>, POST /api/gw/act {action: event | unevent | mkdir | upload, ...} (upload: file {name, type, data base64 up to 10 MB}, parent folder id), GET /api/inbox, GET /api/ph, GET /api/inv, GET /api/hist, POST /api/hist/add. Anything that sends, posts, pays or deletes needs the owner's clear yes first.", inputSchema: { type: "object", properties: { method: { type: "string", enum: ["GET", "POST"] }, path: { type: "string" }, query: { type: "object" }, body: { type: "object" } }, required: ["path"] } },
-  { name: "sign_request", description: "Send a document for signature by private link (works on a phone). Creates one signing link per signer at social.solvinglifewith.com/sign/..., where the signer reads the document, types their full name, ticks the agreement box and presses Sign. The signed record (name, time, network address) is filed as a text file in the business Drive folder given in folder (a Drive folder id) and emailed to the signer with a copy to the business mailbox. send_email true emails each signer their link from the business address: that is the owner's message, so get his clear yes first. Without send_email the links are only returned.", inputSchema: { type: "object", properties: { title: { type: "string" }, doc_url: { type: "string", description: "https link where the signer can read the document" }, statement: { type: "string", description: "What the signer agrees to. Optional." }, signers: { type: "array", items: { type: "object", properties: { name: { type: "string" }, email: { type: "string" } }, required: ["name", "email"] } }, folder: { type: "string", description: "Drive folder id for the signed record. Optional." }, drive_id: { type: "string", description: "Drive file id of the PDF or Google Doc to seal. The exact PDF is stored, fingerprinted (SHA-256), shown to the signer and filed with the record." }, require_code: { type: "boolean", description: "Signer must enter a one-time code emailed to them before signing. Default true." }, send_email: { type: "boolean" } }, required: ["title", "doc_url", "signers"] } },
+  { name: "sign_request", description: "Send a document for signature by private link (works on a phone). Creates one signing link per signer at social.solvinglifewith.com/sign/..., where the signer reads the document, types their full name, ticks the agreement box and presses Sign. The signed record (name, time, network address) is filed as a text file in the business Drive folder given in folder (a Drive folder id) and emailed to the signer with a copy to the business mailbox. send_email true emails each signer their link from the business address: that is the owner's message, so get his clear yes first. Without send_email the links are only returned.", inputSchema: { type: "object", properties: { title: { type: "string" }, doc_url: { type: "string", description: "https link where the signer can read the document" }, statement: { type: "string", description: "What the signer agrees to. Optional." }, signers: { type: "array", items: { type: "object", properties: { name: { type: "string" }, email: { type: "string" } }, required: ["name", "email"] } }, folder: { type: "string", description: "Drive folder id for the signed record. Optional." }, drive_id: { type: "string", description: "Drive file id of the PDF or Google Doc to seal. The exact PDF is stored, fingerprinted (SHA-256), shown to the signer and filed with the record." }, documents: { type: "array", description: "A packet of up to 8 documents signed in one session: each {title, text (plain text, lines starting with ## are headings; made into a 12-point PDF) or drive_id or doc_url, statement (what the signer agrees to)}. The signer ticks one box per document and signs once. Each document gets its own signed PDF with a certificate.", items: { type: "object" } }, require_code: { type: "boolean", description: "Signer must enter a one-time code emailed to them before signing. Default true." }, send_email: { type: "boolean" } }, required: ["title", "doc_url", "signers"] } },
   { name: "sign_status", description: "Status of signing requests made with sign_request: who has signed, when, and whether the signed record was filed in Drive. Give id for one request, or nothing for the latest 25.", inputSchema: { type: "object", properties: { id: { type: "string" } } } },
   { name: "tiktok_send_to_app", description: "Send a video (public https MP4 URL) to the Solving Life TikTok app's inbox as a draft; the owner finishes and posts it in the TikTok app.", inputSchema: { type: "object", properties: { video_url: { type: "string" } }, required: ["video_url"] } }
 ];
@@ -445,6 +447,7 @@ function signRecordText(r, s) {
   return ["SIGNATURE RECORD - Solving Life LLC", "", "Document: " + r.title, "Document link: " + r.doc_url, "Request id: " + r.id,
     r.doc ? "Sealed document: the signer was shown an exact stored PDF copy, " + r.doc.size + " bytes. SHA-256 fingerprint of that PDF: " + r.doc.sha256 : "Sealed document: none. The signer was given the document link only.",
     r.doc ? "A copy of that exact PDF is filed next to this record. Any change to the PDF changes its fingerprint." : "", "",
+    ...(r.docs ? ["DOCUMENTS IN THIS PACKET (each one agreed to separately by its own tick box)", ...r.docs.map((d, i) => (i + 1) + ". " + d.title + " | agreed: " + (s.signed.agreed && s.signed.agreed[i] ? "yes" : "no") + " | statement: " + d.statement + " | sealed PDF " + d.size + " bytes, SHA-256 " + d.sha256), ""] : []),
     "IDENTITY CHECK", s.signed.otp ? "A 6-digit one-time code was emailed to " + s.email + " on " + mtTime(s.signed.otp.sent) + " and was entered correctly on the signing page on " + mtTime(s.signed.otp.ok) + "." : "No one-time code was required for this request. The signer used the private link sent to " + s.email + ".", "",
     "Statement the signer agreed to:", r.statement, "",
     "Signer (as requested): " + s.name, "Link was sent to: " + s.email, "Full name typed by the signer: " + s.signed.name,
@@ -467,6 +470,22 @@ function signRecordText(r, s) {
 const hexOf = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 const b64bytes = buf => { const b = new Uint8Array(buf); let o = ""; for (let i = 0; i < b.length; i += 8192) o += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(o); };
 const isPdf = buf => { const b = new Uint8Array(buf.slice(0, 5)); return b.length === 5 && b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46; };
+const docList = r => r.docs || (r.doc ? [{ title: r.title, statement: r.statement, sha256: r.doc.sha256, size: r.doc.size }] : []);
+const docKey = (r, i) => r.docs ? "signdoc:" + r.id + ":" + i : "signdoc:" + r.id;
+async function textPdf(title, text) {
+  const pdf = await PDFDocument.create(), font = await pdf.embedFont(StandardFonts.Helvetica), bold = await pdf.embedFont(StandardFonts.HelveticaBold), ink = rgb(0.04, 0.11, 0.2);
+  let pg = pdf.addPage([612, 792]), y = 736;
+  const put = (t, size, f, gap) => { const words = pdfSafe(t).split(" "); let line = ""; const flush = () => { if (y < 60) { pg = pdf.addPage([612, 792]); y = 736; } pg.drawText(line, { x: 60, y, size, font: f, color: ink }); y -= size + (gap || 5); line = ""; }; for (const w of words) { const tl = line ? line + " " + w : w; if (f.widthOfTextAtSize(tl, size) > 492 && line) { flush(); line = w; } else line = tl; } if (line) flush(); };
+  put(title, 16, bold, 10); y -= 6;
+  for (const raw of String(text || "").split("\n")) { const ln = raw.trim(); if (!ln) { y -= 8; continue; } if (ln.startsWith("## ")) { y -= 4; put(ln.slice(3), 13, bold, 6); } else put(ln, 12, font, 5); }
+  pdf.setTitle(pdfSafe(title)); return await pdf.save();
+}
+async function signFinal(env, token, i) {
+  if (!/^[a-f0-9]{40}$/.test(token)) return new Response("Not found", { status: 404 });
+  const tk = await kget(env, "signtok:" + token); if (!tk) return new Response("Not found", { status: 404 });
+  const buf = await env.SL.get("signfinal:" + tk.id + ":" + i, "arrayBuffer"); if (!buf) return new Response("The signed copy is not ready yet. Try again in a minute.", { status: 404 });
+  return new Response(buf, { headers: { "content-type": "application/pdf", "content-disposition": "inline; filename=\"signed-document.pdf\"", "x-robots-tag": "noindex", "cache-control": "no-store" } });
+}
 async function signFetchDoc(env, a, doc_url) {
   const tries = [];
   if (/^[\w-]{10,}$/.test(String(a.drive_id || ""))) { try { const at = await googleToken(env), h = { authorization: "Bearer " + at }, id = encodeURIComponent(a.drive_id);
@@ -476,18 +495,19 @@ async function signFetchDoc(env, a, doc_url) {
   for (const t of tries) { try { const r = await t(); if (!r.ok) continue; const buf = await r.arrayBuffer(); if (buf.byteLength > 0 && buf.byteLength <= 7 * 1024 * 1024 && isPdf(buf)) return buf; } catch (_) {} }
   return null;
 }
-async function signDoc(env, token) {
+async function signDoc(env, token, i = 0) {
   if (!/^[a-f0-9]{40}$/.test(token)) return new Response("Not found", { status: 404 });
   const tk = await kget(env, "signtok:" + token); if (!tk) return new Response("Not found", { status: 404 });
-  const buf = await env.SL.get("signdoc:" + tk.id, "arrayBuffer"); if (!buf) return new Response("Not found", { status: 404 });
+  const rq = await kget(env, "signreq:" + tk.id); if (!rq) return new Response("Not found", { status: 404 });
+  const buf = await env.SL.get(docKey(rq, i), "arrayBuffer"); if (!buf) return new Response("Not found", { status: 404 });
   return new Response(buf, { headers: { "content-type": "application/pdf", "content-disposition": "inline; filename=\"document.pdf\"", "x-robots-tag": "noindex", "cache-control": "no-store" } });
 }
-async function signRead(env, token) {
+async function signRead(env, token, i = 0) {
   if (!/^[a-f0-9]{40}$/.test(token)) return new Response("Not found", { status: 404 });
   const tk = await kget(env, "signtok:" + token); if (!tk) return new Response("Not found", { status: 404 });
-  const r = await kget(env, "signreq:" + tk.id); if (!r || !r.doc) return new Response("Not found", { status: 404 });
-  const back = SIGN_BASE + token, doc = SIGN_BASE + token + "/doc";
-  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(r.title)}</title><style>
+  const r = await kget(env, "signreq:" + tk.id); if (!r || !docList(r)[i]) return new Response("Not found", { status: 404 });
+  const back = SIGN_BASE + token, doc = SIGN_BASE + token + "/doc?d=" + i;
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(docList(r)[i].title)}</title><style>
 body{margin:0;background:#e9e4d8;color:#0A1B33;font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .bar{position:sticky;top:0;z-index:5;background:#0A1B33;padding:10px 12px;display:flex;gap:10px;align-items:center}
 .bar a.b{flex:1;text-align:center;background:#0E7C66;color:#fff;text-decoration:none;font-weight:700;padding:13px 10px;border-radius:10px}
@@ -506,13 +526,15 @@ function next(){if(i>pdf.numPages)return;pdf.getPage(i).then(function(pg){var w=
 async function signRequest(env, a) {
   const title = String(a.title || "").trim().slice(0, 200), doc_url = String(a.doc_url || "").trim();
   if (!title) throw new Error("title is required");
-  if (!/^https:\/\/[^\s"<>]+$/.test(doc_url)) throw new Error("doc_url must be an https link to the document");
+  if (!/^https:\/\/[^\s"<>]+$/.test(doc_url) && !(Array.isArray(a.documents) && a.documents.length)) throw new Error("doc_url must be an https link to the document");
   const signers = (Array.isArray(a.signers) ? a.signers : []).map(s => ({ name: String(s.name || "").trim().slice(0, 120), email: String(s.email || "").trim().toLowerCase().slice(0, 200) })).filter(s => s.name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email));
   if (!signers.length || signers.length > 10) throw new Error("signers: 1 to 10 entries, each with name and email");
   const statement = String(a.statement || "I have read this document and I sign it. I agree to sign electronically.").trim().slice(0, 1500);
   const id = crypto.randomUUID().replace(/-/g, "").slice(0, 12), t = Date.now();
   const r = { id, title, doc_url, statement, folder: String(a.folder || "").trim().slice(0, 120), t, signers: [], doc: null, otp: a.require_code !== false };
-  const docBuf = await signFetchDoc(env, a, doc_url);
+  const many = Array.isArray(a.documents) ? a.documents.slice(0, 8) : null;
+  if (many && many.length) { r.docs = []; for (let i = 0; i < many.length; i++) { const d = many[i] || {}, dt = String(d.title || "Document " + (i + 1)).trim().slice(0, 160); let buf = null; try { buf = d.text ? (await textPdf(dt, String(d.text).slice(0, 60000))).buffer : await signFetchDoc(env, { drive_id: d.drive_id }, String(d.doc_url || doc_url)); } catch (_) {} if (!buf) throw new Error("Document " + (i + 1) + " could not be prepared: give text, a drive_id or a direct PDF link"); await env.SL.put("signdoc:" + id + ":" + i, buf); r.docs.push({ title: dt, statement: String(d.statement || "I have read this document and I agree to it.").trim().slice(0, 600), sha256: hexOf(await crypto.subtle.digest("SHA-256", buf)), size: buf.byteLength }); } }
+  const docBuf = many && many.length ? null : await signFetchDoc(env, a, doc_url);
   if (docBuf) { await env.SL.put("signdoc:" + id, docBuf); r.doc = { sha256: hexOf(await crypto.subtle.digest("SHA-256", docBuf)), size: docBuf.byteLength }; }
   for (const s of signers) { const token = (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, "").slice(0, 40); r.signers.push({ ...s, token, signed: null, emailed: null }); await kput(env, "signtok:" + token, { id }); }
   if (a.send_email) for (const s of r.signers) {
@@ -524,7 +546,7 @@ async function signRequest(env, a) {
   }
   await kput(env, "signreq:" + id, r);
   const ix = (await kget(env, "sign:index")) || []; ix.unshift({ id, title, t }); await kput(env, "sign:index", ix.slice(0, 300));
-  return { ok: true, id, title, sealed_document: r.doc ? { sha256: r.doc.sha256, bytes: r.doc.size } : "NOT SEALED: the document could not be fetched as a PDF, so signers only get the link. Give drive_id of a PDF or Google Doc, or a direct https link to a PDF.", email_code_required: r.otp, signers: r.signers.map(s => ({ name: s.name, email: s.email, link: SIGN_BASE + s.token, emailed: !!s.emailed, email_error: s.email_error || undefined })) };
+  return { ok: true, id, title, documents: r.docs ? r.docs.map(d => ({ title: d.title, sha256: d.sha256, bytes: d.size })) : undefined, sealed_document: r.docs ? "see documents" : r.doc ? { sha256: r.doc.sha256, bytes: r.doc.size } : "NOT SEALED: the document could not be fetched as a PDF, so signers only get the link. Give drive_id of a PDF or Google Doc, or a direct https link to a PDF.", email_code_required: r.otp, signers: r.signers.map(s => ({ name: s.name, email: s.email, link: SIGN_BASE + s.token, emailed: !!s.emailed, email_error: s.email_error || undefined })) };
 }
 async function signStatus(env, a) {
   const view = r => ({ id: r.id, title: r.title, doc_url: r.doc_url, sealed_document_sha256: r.doc ? r.doc.sha256 : null, signed_pdf: r.signed_pdf || null, email_code_required: !!r.otp, created: mtTime(r.t), signers: r.signers.map(s => ({ name: s.name, email: s.email, link: SIGN_BASE + s.token, emailed: !!s.emailed, signed: s.signed ? { name: s.signed.name, at: mtTime(s.signed.t), filed: s.signed.filed || null, file_error: s.signed.file_error || undefined } : null })) });
@@ -544,27 +566,35 @@ button{width:100%;font:inherit;font-weight:700;background:#0E7C66;color:#fff;bor
 </style></head><body><main><div class="b">Solving Life LLC</div>${body}</main></body></html>`, { headers: H });
 }
 const pdfSafe = t => String(t == null ? "" : t).replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/[^\x20-\x7E\xA1-\xFF]/g, "?");
-async function signedPdf(env, r) {
-  const src = r.doc ? await env.SL.get("signdoc:" + r.id, "arrayBuffer") : null;
+async function signedPdf(env, r, di = 0) {
+  const dd = docList(r)[di] || null, dtitle = dd ? dd.title : r.title;
+  const src = dd ? await env.SL.get(docKey(r, di), "arrayBuffer") : null;
   const pdf = src ? await PDFDocument.load(src, { ignoreEncryption: true }) : await PDFDocument.create();
   const font = await pdf.embedFont(StandardFonts.Helvetica), bold = await pdf.embedFont(StandardFonts.HelveticaBold), grey = rgb(0.35, 0.35, 0.35), ink = rgb(0.04, 0.11, 0.2);
-  if (src) for (const pg of pdf.getPages()) { try { pg.drawText(pdfSafe("Electronically signed through Solving Life LLC. Request " + r.id + ". Original document SHA-256 " + r.doc.sha256.slice(0, 24) + "... Signature certificate at the end."), { x: 24, y: 9, size: 6, font, color: grey }); } catch (_) {} }
+  if (src) for (const pg of pdf.getPages()) { try { pg.drawText(pdfSafe("Electronically signed through Solving Life LLC. Request " + r.id + ". Original document SHA-256 " + dd.sha256.slice(0, 24) + "... Signature certificate at the end."), { x: 24, y: 9, size: 6, font, color: grey }); } catch (_) {} }
   for (const s of r.signers.filter(x => x.signed)) {
     let pg = pdf.addPage([612, 792]), y = 748;
     const put = (t, size = 9, f = font, color = ink) => { const words = pdfSafe(t).split(" "); let line = ""; const flush = () => { if (y < 48) { pg = pdf.addPage([612, 792]); y = 748; } pg.drawText(line, { x: 48, y, size, font: f, color }); y -= size + 4; line = ""; }; for (const w of words) { const tryLine = line ? line + " " + w : w; if (f.widthOfTextAtSize(tryLine, size) > 516 && line) { flush(); line = w; } else line = tryLine; } if (line) flush(); };
-    put("Signature certificate", 18, bold); y -= 4; put("Solving Life LLC  |  " + r.title, 10, bold); put("Signer: " + s.signed.name + "  |  Signed " + mtTime(s.signed.t), 10); y -= 6;
+    put("Signature certificate", 18, bold); y -= 4; put("Solving Life LLC  |  " + dtitle, 10, bold); put("Signer: " + s.signed.name + "  |  Signed " + mtTime(s.signed.t), 10); y -= 6;
     try { const img = await env.SL.get("signimg:" + r.id + ":" + s.token, "arrayBuffer"); if (img) { const j = await pdf.embedJpg(img); pg.drawRectangle({ x: 47, y: y - 87, width: 282, height: 87, borderColor: grey, borderWidth: 0.6 }); pg.drawImage(j, { x: 48, y: y - 86, width: 280, height: 85 }); y -= 98; put("Signature as drawn by the signer", 7, font, grey); y -= 4; } } catch (_) {}
     for (const ln of signRecordText(r, s).split("\n").slice(2)) { if (!ln.trim()) { y -= 5; continue; } const head = /^[A-Z][A-Z ]{6,}$/.test(ln.trim()); put(ln, head ? 9.5 : 8.5, head ? bold : font); }
     if (s.signed.hash) { y -= 4; put("Record fingerprint (SHA-256): " + s.signed.hash, 7.5, font, grey); }
   }
-  pdf.setTitle(pdfSafe("Signed: " + r.title)); pdf.setProducer("Solving Life LLC signing"); pdf.setCreationDate(new Date());
+  pdf.setTitle(pdfSafe("Signed: " + dtitle)); pdf.setProducer("Solving Life LLC signing"); pdf.setCreationDate(new Date());
   return await pdf.save();
 }
 async function fileSignedPdf(env, r) {
-  try { const bytes = await signedPdf(env, r), n = r.signers.filter(x => x.signed).length, hash = hexOf(await crypto.subtle.digest("SHA-256", bytes));
-    const up = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: "SIGNED PDF - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - request " + r.id + " - " + n + " of " + r.signers.length + " signed.pdf", type: "application/pdf", data: b64bytes(bytes) } });
-    const cur = await kget(env, "signreq:" + r.id); if (cur) { cur.signed_pdf = { t: Date.now(), n, sha256: hash, link: (up && up.link) || null, ok: !!(up && up.ok) }; await kput(env, "signreq:" + r.id, cur); }
-  } catch (e) { const cur = await kget(env, "signreq:" + r.id); if (cur) { cur.signed_pdf = { t: Date.now(), error: String(e.message || e).slice(0, 200) }; await kput(env, "signreq:" + r.id, cur); } }
+  const n = r.signers.filter(x => x.signed).length, all = n === r.signers.length, docs = docList(r), count = Math.max(1, docs.length), out = [];
+  for (let i = 0; i < count; i++) {
+    try { const bytes = await signedPdf(env, r, i), hash = hexOf(await crypto.subtle.digest("SHA-256", bytes)), dt = docs[i] ? docs[i].title : r.title;
+      const up = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: "SIGNED PDF - " + dt.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - request " + r.id + " - " + n + " of " + r.signers.length + " signed.pdf", type: "application/pdf", data: b64bytes(bytes) } });
+      if (all) await env.SL.put("signfinal:" + r.id + ":" + i, bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+      out.push({ i, title: dt, sha256: hash, link: (up && up.link) || null, ok: !!(up && up.ok) });
+    } catch (e) { out.push({ i, error: String(e.message || e).slice(0, 200) }); }
+  }
+  let copies = null;
+  if (all && out.some(o => o.ok)) { copies = {}; for (const s of r.signers) { try { const m = await hq(env, "POST", "/api/gw/act", null, { action: "send", to: s.email, cc: "info@solvinglifewith.com", subject: "Completed: " + r.title + " (signed by all parties)", text: "Hello " + s.name + ",\n\nAll parties have signed. Your signed copies, each with its signature certificate:\n\n" + out.filter(o => o.ok).map(o => o.title + "\n" + SIGN_BASE + s.token + "/signed?d=" + o.i).join("\n\n") + "\n\nPlease download and keep them. Solving Life LLC keeps the originals in its records." }); copies[s.email] = !!(m && m.ok); } catch (_) { copies[s.email] = false; } } }
+  const cur = await kget(env, "signreq:" + r.id); if (cur) { cur.signed_pdf = { t: Date.now(), n, complete: all, files: out, copies_emailed: copies }; await kput(env, "signreq:" + r.id, cur); }
 }
 async function signPage(req, env, token, ctx) {
   if (!/^[a-f0-9]{40}$/.test(token)) return new Response("Not found", { status: 404 });
@@ -602,13 +632,14 @@ ${sent ? `<form method="post" class="c"><input type="hidden" name="act" value="c
     const f = await req.formData(), name = String(f.get("name") || "").trim().replace(/\s+/g, " ").slice(0, 120);
     if (name.length < 3 || !/\s/.test(name)) err = "Type your full first and last name.";
     else if (f.get("agree") !== "yes") err = "Tick the box to agree before signing.";
+    else if (r.docs && !r.docs.every((d, i) => f.get("agree_" + i) === "yes")) err = "Tick the box under each document before signing.";
     else if (!(human = await humanCheck(env, req, f)).skipped && !human.ok) err = "The human check did not pass. Please wait for the check mark, draw your signature again and press Sign.";
     else {
       const draw = String(f.get("draw") || ""), drawn = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{200,120000}$/.test(draw) ? draw.split(",")[1] : "";
       const secs = parseInt(String(f.get("secs") || ""), 10);
       const clean = (k, n) => String(f.get(k) || "").replace(/[^\x20-\x7E]/g, "").slice(0, n);
       let strokes = null, strokeJson = ""; try { const raw = String(f.get("strokes") || ""); if (raw && raw.length < 200000) { const a = JSON.parse(raw); if (Array.isArray(a) && a.length) { const pts = a.reduce((n, k) => n + (Array.isArray(k) ? k.length : 0), 0); const first = a[0][0], lastS = a[a.length - 1], last = lastS[lastS.length - 1]; strokes = { n: a.length, pts, ms: Math.max(0, Math.round((last[2] || 0) - (first[2] || 0))) }; strokeJson = raw; } } } catch (_) {}
-      s.signed = { name, t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", loc: signLoc(req), ua: (req.headers.get("user-agent") || "").slice(0, 300), dev: String(f.get("dev") || "").replace(/[^\x20-\x7E]/g, "").slice(0, 300), secs: Number.isFinite(secs) && secs >= 0 && secs < 86400 ? secs : null, tls: (req.cf && req.cf.tlsVersion) || "yes", drawn: !!drawn, human: human && human.ok ? human.t : null, model: clean("model", 200), gps: clean("gps", 120), strokes, otp: r.otp && s.otp && s.otp.ok ? { sent: s.otp.sent, ok: s.otp.ok } : null };
+      s.signed = { name, t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", loc: signLoc(req), ua: (req.headers.get("user-agent") || "").slice(0, 300), dev: String(f.get("dev") || "").replace(/[^\x20-\x7E]/g, "").slice(0, 300), secs: Number.isFinite(secs) && secs >= 0 && secs < 86400 ? secs : null, tls: (req.cf && req.cf.tlsVersion) || "yes", drawn: !!drawn, agreed: r.docs ? r.docs.map((d, i) => f.get("agree_" + i) === "yes") : null, human: human && human.ok ? human.t : null, model: clean("model", 200), gps: clean("gps", 120), strokes, otp: r.otp && s.otp && s.otp.ok ? { sent: s.otp.sent, ok: s.otp.ok } : null };
       await kput(env, "signreq:" + r.id, r);
       const body0 = signRecordText(r, s), day = new Date(s.signed.t).toLocaleDateString("en-CA", { timeZone: "America/Denver" });
       s.signed.hash = await sha256hex(body0);
@@ -625,8 +656,8 @@ ${sent ? `<form method="post" class="c"><input type="hidden" name="act" value="c
       return done();
     }
   }
-  return signShell("Sign: " + r.title, `<h1>${esc(r.title)}</h1><p>Hello ${esc(s.name)}. Please read the document, then sign below.</p><a class="d" href="${esc(docHref)}"${r.doc ? "" : ' target="_blank" rel="noopener"'}>Read the document</a>${r.doc ? "" : '<small>The document opens in a new tab. Come back to this tab to sign.</small>'}${fp}
-<form method="post" class="c">${err ? `<p class="e">${esc(err)}</p>` : ""}<p>${esc(r.statement)}</p><label for="n">Type your full name to sign</label><input id="n" type="text" name="name" autocomplete="name" required maxlength="120">
+  return signShell("Sign: " + r.title, `<h1>${esc(r.title)}</h1><p>Hello ${esc(s.name)}. Please read the document, then sign below.</p>${r.docs ? "" : `<a class="d" href="${esc(docHref)}"${r.doc ? "" : ' target="_blank" rel="noopener"'}>Read the document</a>${r.doc ? "" : '<small>The document opens in a new tab. Come back to this tab to sign.</small>'}${fp}`}
+<form method="post" class="c">${err ? `<p class="e">${esc(err)}</p>` : ""}${r.docs ? `<p><b>${r.docs.length} documents. Read each one and tick its box. You sign once at the end.</b></p>` + r.docs.map((d, i) => `<div style="border:1px solid #e4dccb;border-radius:12px;padding:12px;margin:10px 0"><p style="margin:0 0 8px"><b>${i + 1}. ${esc(d.title)}</b></p><a class="d" style="padding:10px" href="${esc(SIGN_BASE + token + "/read?d=" + i)}">Read</a><label class="k" style="margin:12px 0 0"><input type="checkbox" name="agree_${i}" value="yes" required><span>${esc(d.statement)}</span></label></div>`).join("") : `<p>${esc(r.statement)}</p>`}<label for="n">Type your full name to sign</label><input id="n" type="text" name="name" autocomplete="name" required maxlength="120">
 <label>Draw your signature with your finger or mouse</label><canvas id="pad" width="560" height="170" style="width:100%;height:170px;border:1.5px solid #0A1B33;border-radius:10px;background:#fff;touch-action:none"></canvas><p style="margin:6px 0 0"><a href="#" id="clr">Clear</a></p><input type="hidden" name="draw" id="draw"><input type="hidden" name="dev" id="dev"><input type="hidden" name="secs" id="secs"><input type="hidden" name="strokes" id="strokes"><input type="hidden" name="model" id="model"><input type="hidden" name="gps" id="gps">
 <label class="k"><input type="checkbox" id="geo"><span>Add my precise location to the record (optional). Your browser will ask for permission.</span></label><small id="geomsg" style="margin-top:-8px"></small>
 <label class="k"><input type="checkbox" name="agree" value="yes" required><span>I agree. Typing my name and pressing Sign is my electronic signature.</span></label><div class="cf-turnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-theme="light" style="margin:6px 0 12px"></div><button type="submit">Sign</button></form>
