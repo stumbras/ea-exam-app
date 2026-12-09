@@ -32,6 +32,7 @@ export default {
       if (p[0] === "cb" && p[1]) return await callback(p[1], u, env);
       if (p[0] === "m" && p[1] && p[2]) { const id = p[1]; if (p[2].replace(/\.mp4$/, "") !== await sig(env, id)) return new Response("Not found", { status: 404 }); return await driveStream(env, id, req); }
       const di = parseInt(u.searchParams.get("d") || "0", 10) || 0;
+      if (p[0] === "up" && /^[a-f0-9]{40}$/.test(p[1] || "") && req.method === "POST") return await driveUp(req, env, p[1]);
       if (p[0] === "sign" && p[1] && p[2] === "doc" && req.method === "GET") return await signDoc(env, p[1], di);
       if (p[0] === "sign" && p[1] && p[2] === "signed" && req.method === "GET") return await signFinal(env, p[1], di);
       if (p[0] === "sign" && p[1] && p[2] === "read" && req.method === "GET") return await signRead(env, p[1], di);
@@ -486,6 +487,26 @@ async function signFinal(env, token, i) {
   const buf = await env.SL.get("signfinal:" + tk.id + ":" + i, "arrayBuffer"); if (!buf) return new Response("The signed copy is not ready yet. Try again in a minute.", { status: 404 });
   return new Response(buf, { headers: { "content-type": "application/pdf", "content-disposition": "inline; filename=\"signed-document.pdf\"", "x-robots-tag": "noindex", "cache-control": "no-store" } });
 }
+// Private file route into the business Google Drive (through HQ). An owner call makes a one-time ticket (15 minutes);
+// the file is then POSTed raw to /up/<token>. No public listing, no reuse.
+async function driveTicket(env, a) {
+  const name = String(a.name || "").replace(/[\\/:*?"<>|]+/g, " ").trim().slice(0, 180), parent = String(a.parent || "").trim();
+  if (!name || !/^[A-Za-z0-9_-]{10,}$/.test(parent)) throw new Error("name and parent (Drive folder id) are required");
+  const token = [...crypto.getRandomValues(new Uint8Array(20))].map(b => b.toString(16).padStart(2, "0")).join("");
+  await env.SL.put("upt:" + token, JSON.stringify({ name, parent, type: String(a.type || "application/octet-stream").slice(0, 80) }), { expirationTtl: 900 });
+  return { ok: true, upload_url: "https://social.solvinglifewith.com/up/" + token, name, expires_in_minutes: 15, how: "POST the raw file bytes to upload_url once" };
+}
+async function driveUp(req, env, token) {
+  const J = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  const t = await env.SL.get("upt:" + token, "json");
+  if (!t) return J({ ok: false, error: "Upload ticket not found or already used." }, 404);
+  await env.SL.delete("upt:" + token);
+  const buf = new Uint8Array(await req.arrayBuffer());
+  if (!buf.length || buf.length > 9 * 1024 * 1024) return J({ ok: false, error: "File is empty or over 9 MB." }, 400);
+  let bin = ""; for (let i = 0; i < buf.length; i += 32768) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
+  try { const r = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: t.parent, file: { name: t.name, type: t.type, data: btoa(bin) } }); return J({ ok: !!(r && r.ok), name: t.name, bytes: buf.length, link: r && r.link, msg: r && (r.msg || r.error) }); }
+  catch (e) { return J({ ok: false, error: String(e.message || e).slice(0, 200) }, 502); }
+}
 async function signFetchDoc(env, a, doc_url) {
   const tries = [];
   if (/^[\w-]{10,}$/.test(String(a.drive_id || ""))) { try { const at = await googleToken(env), h = { authorization: "Bearer " + at }, id = encodeURIComponent(a.drive_id);
@@ -706,7 +727,7 @@ async function mcp(req, env) {
     if (m.method === "tools/call") {
       const a = (m.params && m.params.arguments) || {}, n = m.params && m.params.name;
       try {
-        const out = n === "social_status" ? await status(env) : n === "facebook_post" ? await fbPost(env, a) : n === "instagram_post" ? await igPost(env, a) : n === "youtube_upload" ? await ytUpload(env, a) : n === "youtube_api" ? (String(a.resource || "").startsWith("hq:") ? await hq(env, a.method || "GET", String(a.resource).slice(3), a.query, a.body) : await ytApi(env, a)) : n === "youtube_queue" ? await ytQ(env, a) : n === "drive_video_link" ? await driveLink(env, a) : n === "tiktok_send_to_app" ? await ttDraft(env, a) : n === "x_post" ? await xPost(env, a) : n === "hq_ask" ? await hq(env, "POST", "/api/ask", null, { q: String(a.q || ""), history: a.history || [] }) : n === "business_mail" ? await bizMail(env, a) : n === "hq_api" ? (a.path === "/api/_sign/request" ? await signRequest(env, a.body || {}) : a.path === "/api/_sign/status" ? await signStatus(env, a.query || {}) : await hq(env, a.method || "GET", a.path, a.query, a.body)) : n === "sign_request" ? await signRequest(env, a) : n === "sign_status" ? await signStatus(env, a) : null;
+        const out = n === "social_status" ? await status(env) : n === "facebook_post" ? await fbPost(env, a) : n === "instagram_post" ? await igPost(env, a) : n === "youtube_upload" ? await ytUpload(env, a) : n === "youtube_api" ? (String(a.resource || "").startsWith("hq:") ? await hq(env, a.method || "GET", String(a.resource).slice(3), a.query, a.body) : await ytApi(env, a)) : n === "youtube_queue" ? await ytQ(env, a) : n === "drive_video_link" ? await driveLink(env, a) : n === "tiktok_send_to_app" ? await ttDraft(env, a) : n === "x_post" ? await xPost(env, a) : n === "hq_ask" ? await hq(env, "POST", "/api/ask", null, { q: String(a.q || ""), history: a.history || [] }) : n === "business_mail" ? await bizMail(env, a) : n === "hq_api" ? (a.path === "/api/_sign/request" ? await signRequest(env, a.body || {}) : a.path === "/api/_drive/ticket" ? await driveTicket(env, a.body || {}) : a.path === "/api/_sign/status" ? await signStatus(env, a.query || {}) : await hq(env, a.method || "GET", a.path, a.query, a.body)) : n === "sign_request" ? await signRequest(env, a) : n === "sign_status" ? await signStatus(env, a) : null;
         if (out === null) return bad(-32602, "Unknown tool " + n);
         return ok({ content: [{ type: "text", text: JSON.stringify(out, null, 1) }] });
       } catch (e) { return ok({ content: [{ type: "text", text: "Error: " + e.message }], isError: true }); }
