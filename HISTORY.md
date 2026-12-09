@@ -6408,3 +6408,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-09 llc: EA study app shown as free for everyone until January 15, then free for partners; tax school pages mention the 2-day preview (Claude).
