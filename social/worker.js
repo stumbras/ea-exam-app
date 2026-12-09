@@ -504,7 +504,7 @@ async function signPage(req, env, token) {
       const secs = parseInt(String(f.get("secs") || ""), 10);
       s.signed = { name, t: Date.now(), ip: req.headers.get("cf-connecting-ip") || "", loc: signLoc(req), ua: (req.headers.get("user-agent") || "").slice(0, 300), dev: String(f.get("dev") || "").replace(/[^\x20-\x7E]/g, "").slice(0, 300), secs: Number.isFinite(secs) && secs >= 0 && secs < 86400 ? secs : null, tls: (req.cf && req.cf.tlsVersion) || "yes", drawn: !!drawn };
       await kput(env, "signreq:" + r.id, r);
-      const body0 = signRecordText(r, s), day = new Date(s.signed.t).toISOString().slice(0, 10);
+      const body0 = signRecordText(r, s), day = new Date(s.signed.t).toLocaleDateString("en-CA", { timeZone: "America/Denver" });
       s.signed.hash = await sha256hex(body0);
       const rec = body0 + "\n\nRecord fingerprint (SHA-256 of the text above): " + s.signed.hash;
       const base = "SIGNED - " + r.title.replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 110) + " - " + name.replace(/[^\p{L}\p{N} ._-]/gu, "") + " - " + day;
