@@ -32,6 +32,7 @@ export default {
       if (p[0] === "cb" && p[1]) return await callback(p[1], u, env);
       if (p[0] === "m" && p[1] && p[2]) { const id = p[1]; if (p[2].replace(/\.mp4$/, "") !== await sig(env, id)) return new Response("Not found", { status: 404 }); return await driveStream(env, id, req); }
       if (p[0] === "sign" && p[1] && p[2] === "doc" && req.method === "GET") return await signDoc(env, p[1]);
+      if (p[0] === "sign" && p[1] && p[2] === "read" && req.method === "GET") return await signRead(env, p[1]);
       if (p[0] === "sign" && p[1] && !p[2] && (req.method === "GET" || req.method === "POST")) return await signPage(req, env, p[1], ctx);
       if (!env.ADMIN || p[1] !== env.ADMIN) return new Response("Not found", { status: 404 });
       if (p[0] === "s" && req.method === "GET" && !p[2]) return new Response(await setupPage(env, u.searchParams.get("msg")), { headers: H });
@@ -481,6 +482,27 @@ async function signDoc(env, token) {
   const buf = await env.SL.get("signdoc:" + tk.id, "arrayBuffer"); if (!buf) return new Response("Not found", { status: 404 });
   return new Response(buf, { headers: { "content-type": "application/pdf", "content-disposition": "inline; filename=\"document.pdf\"", "x-robots-tag": "noindex", "cache-control": "no-store" } });
 }
+async function signRead(env, token) {
+  if (!/^[a-f0-9]{40}$/.test(token)) return new Response("Not found", { status: 404 });
+  const tk = await kget(env, "signtok:" + token); if (!tk) return new Response("Not found", { status: 404 });
+  const r = await kget(env, "signreq:" + tk.id); if (!r || !r.doc) return new Response("Not found", { status: 404 });
+  const back = SIGN_BASE + token, doc = SIGN_BASE + token + "/doc";
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(r.title)}</title><style>
+body{margin:0;background:#e9e4d8;color:#0A1B33;font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#0A1B33;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.bar a.b{flex:1;text-align:center;background:#0E7C66;color:#fff;text-decoration:none;font-weight:700;padding:13px 10px;border-radius:10px}
+.bar a.d{color:#fff;font-size:14px;white-space:nowrap}
+#pages{max-width:900px;margin:0 auto;padding:10px}canvas{display:block;width:100%;height:auto;background:#fff;margin:0 0 10px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+#msg{padding:18px;text-align:center}.foot{padding:6px 12px 26px;max-width:900px;margin:0 auto}.foot a{display:block;text-align:center;background:#0E7C66;color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:10px}
+</style></head><body><div class="bar"><a class="b" href="${esc(back)}">&larr; Back to signing</a><a class="d" href="${esc(doc)}" target="_blank" rel="noopener">Open PDF</a></div>
+<div id="msg">Loading the document...</div><div id="pages"></div><div class="foot"><a href="${esc(back)}">Done reading. Go to signing</a></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>(function(){var m=document.getElementById("msg");if(!window.pdfjsLib){m.innerHTML='The viewer did not load. <a href="${esc(doc)}">Open the PDF</a>, then use your browser back button to return.';return}
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+pdfjsLib.getDocument("${esc(doc)}").promise.then(function(pdf){m.textContent=pdf.numPages+" page"+(pdf.numPages>1?"s":"")+". Scroll to read.";var box=document.getElementById("pages"),i=1;
+function next(){if(i>pdf.numPages)return;pdf.getPage(i).then(function(pg){var w=Math.min(900,window.innerWidth-20),v0=pg.getViewport({scale:1}),sc=(w/v0.width)*Math.min(2,window.devicePixelRatio||1),v=pg.getViewport({scale:sc}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;box.appendChild(c);pg.render({canvasContext:c.getContext("2d"),viewport:v}).promise.then(function(){i++;next()})})}next()
+}).catch(function(){m.innerHTML='The document could not be shown here. <a href="${esc(doc)}">Open the PDF</a>, then use your browser back button to return.'})})();</script></body></html>`, { headers: H });
+}
 async function signRequest(env, a) {
   const title = String(a.title || "").trim().slice(0, 200), doc_url = String(a.doc_url || "").trim();
   if (!title) throw new Error("title is required");
@@ -548,10 +570,10 @@ async function signPage(req, env, token, ctx) {
   if (!/^[a-f0-9]{40}$/.test(token)) return new Response("Not found", { status: 404 });
   const tk = await kget(env, "signtok:" + token); if (!tk) return new Response("Not found", { status: 404 });
   const r = await kget(env, "signreq:" + tk.id); const s = r && r.signers.find(x => x.token === token); if (!s) return new Response("Not found", { status: 404 });
-  const done = () => signShell("Signed: " + r.title, `<h1>Signed</h1><div class="c"><p class="ok">Thank you. Your signature is recorded.</p><p><b>${esc(r.title)}</b></p><p>Signed by ${esc(s.signed.name)}<br>${esc(mtTime(s.signed.t))}</p></div><a class="d" href="${esc(r.doc ? SIGN_BASE + token + "/doc" : r.doc_url)}" target="_blank" rel="noopener">Open the document</a><small>A confirmation was sent to ${esc(s.email)}. You can close this page.</small>`);
+  const done = () => signShell("Signed: " + r.title, `<h1>Signed</h1><div class="c"><p class="ok">Thank you. Your signature is recorded.</p><p><b>${esc(r.title)}</b></p><p>Signed by ${esc(s.signed.name)}<br>${esc(mtTime(s.signed.t))}</p></div><a class="d" href="${esc(r.doc ? SIGN_BASE + token + "/read" : r.doc_url)}"${r.doc ? "" : ' target="_blank" rel="noopener"'}>Open the document</a><small>A confirmation was sent to ${esc(s.email)}. You can close this page.</small>`);
   if (s.signed) return done();
   let err = "", human = null;
-  const docHref = r.doc ? SIGN_BASE + token + "/doc" : r.doc_url;
+  const docHref = r.doc ? SIGN_BASE + token + "/read" : r.doc_url;
   const fp = r.doc ? `<small>Document fingerprint (SHA-256): <span style="word-break:break-all">${esc(r.doc.sha256)}</span></small>` : "";
   if (r.otp && !(s.otp && s.otp.ok)) {
     let note = "";
@@ -603,7 +625,7 @@ ${sent ? `<form method="post" class="c"><input type="hidden" name="act" value="c
       return done();
     }
   }
-  return signShell("Sign: " + r.title, `<h1>${esc(r.title)}</h1><p>Hello ${esc(s.name)}. Please read the document, then sign below.</p><a class="d" href="${esc(docHref)}" target="_blank" rel="noopener">Read the document</a>${fp}
+  return signShell("Sign: " + r.title, `<h1>${esc(r.title)}</h1><p>Hello ${esc(s.name)}. Please read the document, then sign below.</p><a class="d" href="${esc(docHref)}"${r.doc ? "" : ' target="_blank" rel="noopener"'}>Read the document</a>${r.doc ? "" : '<small>The document opens in a new tab. Come back to this tab to sign.</small>'}${fp}
 <form method="post" class="c">${err ? `<p class="e">${esc(err)}</p>` : ""}<p>${esc(r.statement)}</p><label for="n">Type your full name to sign</label><input id="n" type="text" name="name" autocomplete="name" required maxlength="120">
 <label>Draw your signature with your finger or mouse</label><canvas id="pad" width="560" height="170" style="width:100%;height:170px;border:1.5px solid #0A1B33;border-radius:10px;background:#fff;touch-action:none"></canvas><p style="margin:6px 0 0"><a href="#" id="clr">Clear</a></p><input type="hidden" name="draw" id="draw"><input type="hidden" name="dev" id="dev"><input type="hidden" name="secs" id="secs"><input type="hidden" name="strokes" id="strokes"><input type="hidden" name="model" id="model"><input type="hidden" name="gps" id="gps">
 <label class="k"><input type="checkbox" id="geo"><span>Add my precise location to the record (optional). Your browser will ask for permission.</span></label><small id="geomsg" style="margin-top:-8px"></small>
