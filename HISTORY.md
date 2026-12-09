@@ -6661,3 +6661,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-09 llc: hero buttons (written quote, call or text) and credentials trust strip on local pages (Arvada, Aurora, Denver, Lakewood, Denver bookkeeping) and pricing, what to bring, about, contact, FAQ (Claude).
 - 2026-12-09 llc: 28 blog posts get an end-of-post box with Cristy, credentials and quote/call/Messenger buttons; one post no longer says we open in February (prior years now) (Claude).
 - 2026-12-09 10:08 MT Telnyx: CTD8ID2 appealed (screenshot link + opt-in steps), status now Pending Telnyx Review; CHSXHO5 left failed (older duplicate). Number not yet assigned (Claude).
+- 2026-12-09 CDL app: all 167 questions where the right answer was the longest choice now have equal-length, plausible wrong answers (cdl_bank lencheck 167 -> 0; 382 questions valid). Tests: t651 10 PASS, tgate 7 PASS (Claude).
