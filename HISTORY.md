@@ -7724,3 +7724,60 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - Dec 9 2026: llc partners page sales rewrite on Linas's instruction: hero and comparison say 'The best deal in the USA. Show us a better one.' with the price ($300 a season, $15 a return, no split), comparison against nine published bureau programs, two what-you-keep examples (50 and 200 returns), new title and description.
 - Dec 9 2026: llc partners page: 'Pay the $300 season fee now' buttons (Stripe payment link plink ...0bQSYcL1, live account) under What you pay and in the join section; refundable-until-setup note. Academy $49/yr and partner $600 links exist in Stripe but are not on the site.
 - Dec 9 2026: llc partners: decision by Linas: $300 season fee in every state; offices in AR, CT, IL, ME, MD, NY get a custom per-return arrangement in writing, billed by invoice (FAQ entry + AI intake prompt). The $600 'flat fee states' Stripe link is not used on the site.
+- Dec 9 2026: Kids app weekly review (scheduled, cloud). Phone sweep at 390x844 with a fake profile (QA Fake): every home button and every section one level deep, plus the Battle and Board games menus. Fixed: the 💡 Hint button in the keyboard-shortcuts game (Mac and Windows) did nothing because the driving game's hint handler caught it first; copying a link (grown-up screen, invite, Battle code) threw an unhandled error when the browser refuses the clipboard, and could say "Link copied" when it was not (new kCopy helper waits for the real result); "Prize given · start new goal" now confirms with a message; Genius Brain's 4 suggestions sit in a 2 by 2 grid on phones instead of 3 plus 1 orphan. Added: 12 English and 12 coding questions across all 5 tiers (the two smallest banks, now 70 and 71): homophones, compound words, apostrophes, hyperbole, alliteration, point of view, context clues, semicolons; inputs, loops, if statements, variables, debugging, binary, a Python range loop. Tests: tmp/kidsreview3.js all pass (new), tgate.js all pass; t651.js has 2 failures that are the same on the live app before this change (study app home order, not the kids app).
+
+- 2026-12-09 Dec 9 2026 · Kids weekly review: Kids app: keyboard-shortcut Hint works, safe link copy, goal reset message, 2x2 Genius Brain grid, 12 English + 12 coding questions
+- 2026-12-09 HISTORY: restricted states
+- 2026-12-09 llc partners: $300 in every state; six restricted states get a custom per-return deal by invoice (FAQ + AI prompt)
+- 2026-12-09 HISTORY: stripe link
+- 2026-12-09 llc partners: Stripe payment link for the $300 season fee (two places)
+- 2026-12-09 HISTORY: partners sales copy
+- 2026-12-09 llc partners: bold sales copy - best deal in the USA, show us a better one; two keep-more examples
+- 2026-12-09 HISTORY: expert posts
+- 2026-12-09 llc: 3 expert blog posts (ITIN renewal, expat FEIE 2026, 1099 changes 2026) on blog + sitemap
+- 2026-12-09 Dec 9 2026 · Partner terms: partner pitch: our flat $15 per return; bank products are the partner's own
+- 2026-12-09 HISTORY: partner terms v2
+- 2026-12-09 llc: partner terms - our flat $15 per return; bank products fully the partner's (bank, fees, rebates)
+- 2026-12-09 HISTORY: partner terms
+- 2026-12-09 llc: partner terms corrected - flat $15 per return on every return, no link to bank products (partner picks bank and sets fees)
+- 2026-12-09 HISTORY: SEO fixes
+- 2026-12-09 llc SEO: BlogPosting schema + related links on 29 posts, fix gambling post title/og image, fix broken tag link
+- 2026-12-09 llc: grey tank prints
+- 2026-12-09 llc: apparel prints v2 (no white text, back designs)
+- 2026-12-09 llc: captain refund tee print
+- 2026-12-09 llc: contractor and small business expert tiles; card/magnet v3 files
+- 2026-12-09 llc: pink tee print file
+- 2026-12-09 llc: jersey v2 and hero print files
+- 2026-12-09 llc: kids tee print file
+- 2026-12-09 llc: jersey/tank prints with bigger phone and website
+- 2026-12-09 llc: jersey print files
+- 2026-12-09 llc: print files for cards, car magnet, tank tops
+- 2026-12-09 llc: card images v2 (partner line)
+- 2026-12-09 llc: card print images (temp, for Vistaprint upload)
+- 2026-12-09 llc: fix new post card summary
+- 2026-12-09 history
+- 2026-12-09 llc: new post on 2026 gambling taxes (90% loss limit, $2,000 W-2G)
+- 2026-12-09 llc: expert badges and specialists grid; AI intake answers company questions first
+- 2026-12-09 llc: form emails via HQ, lead notify emails, AI follow-up review after form submit
+- 2026-12-09 llc: send site emails via HQ service binding; estimate follow-up email
+- 2026-12-09 llc: estimator lead gate (total free, breakdown needs email or mobile), saves estimate_leads + ntfy alert
+- 2026-12-09 llc: floating AI estimator + intake on every page
+- 2026-12-09 llc: QuickBooks accountant-invite steps on bookkeeping pages and portal
+- 2026-12-09 llc: AI intake contact guard, AI/regular choice, portal for clients+partners, old logo back, no hidden fees
+- 2026-12-09 llc: partner program ad videos
+- 2026-12-09 Dec 9 2026: Motorcycle: 33 answer-length fixes
+- 2026-12-09 history: moto fixes
+- 2026-12-09 Dec 9 2026: MLO and Series 65/EDPNA: 97 answer-length fixes
+- 2026-12-09 history: MLO and x_import answer-length fixes
+- 2026-12-09 Dec 9 2026: CDL: 167 answer-length fixes
+- 2026-12-09 history: CDL answer-length fixes
+- 2026-12-09 history: Telnyx appeal
+- 2026-12-09 llc: blog post call-to-action box
+- 2026-12-09 llc: trust strip and hero buttons on local and core pages
+- 2026-12-09 history: Telnyx 10DLC check
+- 2026-12-09 llc: CAA wording, service-page hero buttons and credentials strip
+- 2026-12-09 Dec 9 2026: EA banks: 32 answer-length fixes
+- 2026-12-09 history: EA answer-length fixes
+- 2026-12-09 llc: Solving Life Tax logo on partner and tax school pages
+- 2026-12-09 llc: colorful Solving Life Tax logo
+- 2026-12-09 llc: Solving Life Tax logo JPG for co-brand order

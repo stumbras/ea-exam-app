@@ -51,6 +51,8 @@ function kNear(a,n=3,neg=false){const out=new Set();const tries=[a+1,a-1,a+2,a-2
 function kRank(xp){let i=0;for(let j=0;j<KRANKS.length;j++)if(xp>=KRANKS[j][0])i=j;return i}
 let kSaveT=null;function kSaveSoon(){clearTimeout(kSaveT);kSaveT=setTimeout(()=>{try{persist()}catch(_){}},1500)}
 function kT(m){kToast=kToast?kToast+" · "+m:m}
+/* Copy text without an unhandled error when the browser refuses (Dec 9 2026 weekly review) */
+function kCopy(t,ok,no){ok=ok||function(){};no=no||function(){};try{const c=navigator.clipboard;if(!c||!c.writeText)return no();c.writeText(t).then(ok,no)}catch(_){no()}}
 function kAge(k){const b=k.bday;if(!b||!b.y)return null;const n=new Date();let a=n.getFullYear()-b.y;if(n.getMonth()+1<b.m||(n.getMonth()+1===b.m&&n.getDate()<b.d))a--;return a}
 function kIsBday(k){const b=k.bday,n=new Date();return !!(b&&b.m===n.getMonth()+1&&b.d===n.getDate())}
 function kLocIdx(k){return Math.min(k.rocket.dest,KBIO.length-1)}
@@ -937,7 +939,7 @@ function kidsClick(b){const d=b.dataset;try{if(kGate(d)){render();return true}kP
   if(d.k==="dbcoach"){k.derby=k.derby||{lv:1,wins:0,ko:0,best:0,plays:0};const on=!(kDby&&KV.scr==="derby"?kDby.coach<=4:kDbCoachOn());k.derby.coach=on;if(kDby&&KV.scr==="derby"){kDby.coach=on?0:9;kDby.coachT=0}persist();kBeep("click");render();return true}
   if(d.k==="dbhow"){KV.dbhow=!KV.dbhow;render();return true}
   if(d.k==="dbhint"){kDbHint();return true}
-  if(d.k==="dhint"){kDriveHint();return true}
+  if(d.k==="dhint"&&KV.scr!=="desk"){kDriveHint();return true}
   if(d.khorn){k.drive=k.drive||{};k.drive.horn=d.khorn;persist();kHorn(d.khorn);render();return true}
   if(d.kegg){k.drive=k.drive||{};k.drive.eggs=k.drive.eggs||{};k.drive.eggs[d.kegg]=k.drive.eggs[d.kegg]===false;persist();kBeep("click");render();return true}
   if(d.kride){if(!kCarOk(d.kride)){const C=KCARS.find(x=>x[0]===d.kride);kT("🔒 "+(C?C[8]:"Locked"));render();return true}if(kDriveStart(d.kride))return top();kT("You need a 🎟️ ticket!");render();return true}
@@ -1020,8 +1022,8 @@ function kidsClick(b){const d=b.dataset;try{if(kGate(d)){render();return true}kP
   if(d.k==="buy"){const s=KV.sel,b0=KBM[s];if(b0&&kUnl(s)&&k.coins>=b0[3]*5){k.coins-=b0[3]*5;kGive(s,5);kBeep("coin");persist()}render();return true}
   if(d.k==="goalEdit"){KV.goalEdit=true;render();return true}if(d.k==="goalCancel"){KV.goalEdit=false;render();return true}
   if(d.k==="goalSave"){const gl=k.goal;gl.prize=($("#kgp").value||"").trim().slice(0,60);gl.mins=Math.max(10,Math.min(2000,Math.round(+$("#kgm").value||120)));gl.correct=Math.max(10,Math.min(5000,Math.round(+$("#kgc").value||200)));KV.goalEdit=false;persist();render();return true}
-  if(d.k==="goalGiven"){const gl=k.goal;if(gl.ms[100]||Object.keys(gl.ms).length||gl.prize)gl.hist.push({p:gl.prize,d:kToday(),m:gl.mins,c:gl.correct});gl.s0=k.secs;gl.c0=kCorrect();gl.ms={};persist();render();return true}
-  if(d.k==="copyLink"){try{navigator.clipboard.writeText(KLINK);kT("Link copied")}catch(_){kT("Copy the link above")}render();return true}
+  if(d.k==="goalGiven"){const gl=k.goal;if(gl.ms[100]||Object.keys(gl.ms).length||gl.prize)gl.hist.push({p:gl.prize,d:kToday(),m:gl.mins,c:gl.correct});gl.s0=k.secs;gl.c0=kCorrect();gl.ms={};persist();kT("🎁 New goal started. Keep learning to fill the bar!");render();return true}
+  if(d.k==="copyLink"){kCopy(KLINK,()=>{kT("Link copied");render()},()=>{kT("Copy the link above");render()});return true}
   if(d.k==="reset"){KV.reset=true;render();return true}if(d.k==="resetNo"){KV.reset=false;render();return true}
   if(d.k==="resetYes"){delete S.kids;persist();return go({scr:"home"})}
   return false}
@@ -1486,4 +1488,4 @@ function kidsGive(){const U="https://study.solvinglifewith.com/kids/";let o=docu
   o.addEventListener("click",e=>{if(e.target===o||e.target.id==="kgclose")o.remove();if(e.target.id==="kgtry"){o.remove();try{localStorage.removeItem("kidsLock")}catch(_){}view="kids";KV={scr:"home"};render();scrollTo(0,0)}});
   const msg="Free learning games for kids from Solving Life LLC: "+U;
   o.querySelector("#kgshare").onclick=()=>{if(navigator.share)navigator.share({title:"Becoming Genius",text:"Free learning games for kids",url:U}).catch(()=>{});else location.href="sms:?&body="+encodeURIComponent(msg)};
-  o.querySelector("#kgcopy").onclick=e=>{try{navigator.clipboard.writeText(U);e.target.textContent="Copied ✓"}catch(_){prompt("Copy this link:",U)}};}
+  o.querySelector("#kgcopy").onclick=e=>{kCopy(U,()=>{e.target.textContent="Copied ✓"},()=>{prompt("Copy this link:",U)})};}

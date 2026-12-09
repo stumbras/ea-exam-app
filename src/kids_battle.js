@@ -98,11 +98,11 @@ function kBtPoll(){clearInterval(kBtTimer);kBtTimer=setInterval(()=>{if(!KBT){cl
     if(KBT.st==="done"){const a=j.p1,b=j.p2;if(a&&b&&a.n>=KBT.qs.length&&b.n>=KBT.qs.length&&!KBT.final){KBT.final=1;kBtLiveSet("");kBtReward()}}
     if(KBT.st!=="play"||KBT.pick<0)kBtDraw()}).catch(()=>{})},500)}
 function kBtClick(a,b){if(!KBT)return;KBT.err="";
-  if(a==="x"){if(KBT.st==="menu"||KBT.st==="wait"||KBT.final)kBtLiveSet("");return kBtClose()}if(a==="resume"){const v=kBtLive();return v?kBtJoin(v.code):kBtDraw(true)}if(a==="copy"){try{navigator.clipboard.writeText(KBT.code)}catch(_){}KBT.err="Code copied: "+KBT.code;return kBtDraw(true)}if(a==="new")return kBtNew();if(a==="duel"){kBtClose(true);return kDuOpen()}
+  if(a==="x"){if(KBT.st==="menu"||KBT.st==="wait"||KBT.final)kBtLiveSet("");return kBtClose()}if(a==="resume"){const v=kBtLive();return v?kBtJoin(v.code):kBtDraw(true)}if(a==="copy"){kCopy(KBT.code);KBT.err="Code copied: "+KBT.code;return kBtDraw(true)}if(a==="new")return kBtNew();if(a==="duel"){kBtClose(true);return kDuOpen()}
   if(a[0]==="m"&&a[1]===":"){KBT.mode=a.slice(2);return kBtDraw(true)}if(a[0]==="d"&&a[1]===":"){KBT.df=a.slice(2);return kBtDraw(true)}
   if(a==="join"){const i=document.getElementById("kbtcode");return kBtJoin(i?i.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,4):"")}
   if(a==="share"){const url="https://study.solvinglifewith.com/?kids&battle="+KBT.code,text="Brain Battle me in Becoming Genius! 🧠⚔️ Code: "+KBT.code;
-    if(navigator.share)navigator.share({text,url}).catch(()=>{});else{try{navigator.clipboard.writeText(text+" "+url);KBT.err="Copied! Paste it in a message."}catch(_){KBT.err="Tell them the code: "+KBT.code}kBtDraw()}return}
+    if(navigator.share)navigator.share({text,url}).catch(()=>{});else{kCopy(text+" "+url,()=>{if(!KBT)return;KBT.err="Copied! Paste it in a message.";kBtDraw()},()=>{if(!KBT)return;KBT.err="Tell them the code: "+KBT.code;kBtDraw()})}return}
   if(a==="again"){kBtLiveSet("");return kBtOpen()}
   if(a[0]==="w"&&a[1]===":"){KBT.where=a.slice(2);return kBtDraw(true)}
   if(a==="lgo"&&KBT.L){KBT.st="play";KBT.qt=Date.now();return kBtDraw(true)}

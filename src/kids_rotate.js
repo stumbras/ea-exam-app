@@ -64,4 +64,4 @@ function kAreaOpen(id){const a=kAreasAll().find(x=>x.id===id);if(!a)return;const
 function kGeniusCard(){const R=kAR(),t=kToday(),A=kAreasAll(),seen=A.filter(a=>R.last[a.id]&&kDayDiff(R.last[a.id],t)<14).length,nx=kAreaPlan(6).filter(o=>!(kRot().path||[]).includes(o.a.id)).slice(0,4);
   return `<div class="kcard kbrain"><div class="kh">🧠 Genius Brain <span class="ksmall">${seen} of ${A.length} areas practised in the last 14 days</span></div><div class="kbar sm"><i style="width:${Math.round(seen/A.length*100)}%"></i></div>
    <div class="ksmall" style="margin-top:6px">Weak topics come back sooner, strong ones later, new ones first. Coming up next:</div>
-   <div class="krotrow">${nx.map(o=>`<button class="krotb" data-k="${o.a.id}"><span>${o.a.ic}</span><b>${esc(o.a.n)}</b><em>${o.s.n?(o.s.p!=null&&o.s.p<60?"needs practice":"review due"):"new!"}</em></button>`).join("")}</div></div>`}
+   <div class="krotrow${nx.length===4?" k4":""}">${nx.map(o=>`<button class="krotb" data-k="${o.a.id}"><span>${o.a.ic}</span><b>${esc(o.a.n)}</b><em>${o.s.n?(o.s.p!=null&&o.s.p<60?"needs practice":"review due"):"new!"}</em></button>`).join("")}</div></div>`}
