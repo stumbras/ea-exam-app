@@ -52137,6 +52137,19 @@ function tpClick(a){const l=tpLesson(tpv.id);
   try{const q=new URLSearchParams(location.search).get("tp");if(q!=null){const go=()=>{try{if(typeof render!=="function"||!document.getElementById("view"))return setTimeout(go,300);view="tp";tpv=q==="join"?{s:"join"}:q==="start"?{s:"start"}:{s:"home"};if(q==="join")tpJ={src:"link",t0:Date.now()};render()}catch(_){}};setTimeout(go,900)}}catch(_){}
 }catch(_){}})();
 
+/* ---------- STUDY REPORT TO HQ (Dec 8 2026, owner: "I can see on my dashboard her study time and progress").
+   Signed-in users only. Every 5 minutes of use, and when the app goes to the background, the app posts totals to
+   sync.solvinglifewith.com POST /api/study: study time (today, last 7 days, total seconds, days) from study_time.js and
+   the Tax Preparer Path progress from tp_path.js. The sync worker passes it to HQ only for team accounts (TEAM in
+   sync/tutor.js) and drops it for everyone else. No answers, no names: numbers only. HQ shows it on the Main board. ---------- */
+(function(){let last=0;const SR_URL="https://sync.solvinglifewith.com/api/study";
+function srSend(force){try{if(typeof HOSTED==="undefined"||!HOSTED)return;const now=Date.now();if(!force&&now-last<5*60000)return;
+  const tok=typeof tutorToken==="function"?tutorToken():"";if(!tok||typeof slTimeStats!=="function")return;last=now;const s=slTimeStats(false);let tp={};
+  try{const t=TPS();tp={pct:tpPct(),done:TP_ALL.filter(l=>t.done[l.id]).length,total:TP_ALL.length}}catch(_){}
+  fetch(SR_URL,{method:"POST",keepalive:true,headers:{"content-type":"application/json",authorization:"Bearer "+tok},body:JSON.stringify({app:"study",time:{t:s.total,today:s.today,week:s.week,days:s.days},tp:tp})}).catch(()=>{})}catch(_){}}
+window.slStudyReport=srSend;setTimeout(()=>srSend(true),8000);setInterval(()=>{if(!document.hidden)srSend(false)},60000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)srSend(true)});})();
+
 _TY=0;
 /* ---- EA exam window (Version 2026-11-27a). The window July 1, 2026 - Feb 28, 2027 tests tax year 2025; the next window
    (expected May 1, 2027 - Feb 29, 2028) tests tax year 2026. The choice is kept in localStorage "ea-eay"; from March 1, 2027
@@ -52860,7 +52873,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Dec 8 2026 · AI coach button on the EA home";
+const BUILD="Dec 8 2026 · Study report to HQ for the team";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
