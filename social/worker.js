@@ -547,6 +547,8 @@ pdfjsLib.getDocument("${esc(doc)}").promise.then(function(pdf){m.textContent=pdf
 function next(){if(i>pdf.numPages)return;pdf.getPage(i).then(function(pg){var w=Math.min(900,window.innerWidth-20),v0=pg.getViewport({scale:1}),sc=(w/v0.width)*Math.min(2,window.devicePixelRatio||1),v=pg.getViewport({scale:sc}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;box.appendChild(c);pg.render({canvasContext:c.getContext("2d"),viewport:v}).promise.then(function(){i++;next()})})}next()
 }).catch(function(){m.innerHTML='The document could not be shown here. <a href="${esc(doc)}">Open the PDF</a>, then use your browser back button to return.'})})();</script></body></html>`, { headers: H });
 }
+// Tells HQ about a signing event so the Main board shows who has signed and the owner's phone is alerted (HQ POST /api/signevent).
+async function signEvent(env, r, event, who) { try { await hq(env, "POST", "/api/signevent", null, { id: r.id, title: r.title, event, who: who || "", signers: r.signers.map(s => ({ name: s.name, signed: s.signed ? s.signed.t : 0 })) }); } catch (_) {} }
 async function signRequest(env, a) {
   const title = String(a.title || "").trim().slice(0, 200), doc_url = String(a.doc_url || "").trim();
   if (!title) throw new Error("title is required");
@@ -570,6 +572,7 @@ async function signRequest(env, a) {
   }
   await kput(env, "signreq:" + id, r);
   const ix = (await kget(env, "sign:index")) || []; ix.unshift({ id, title, t }); await kput(env, "sign:index", ix.slice(0, 300));
+  await signEvent(env, r, "created");
   return { ok: true, id, title, documents: r.docs ? r.docs.map(d => ({ title: d.title, sha256: d.sha256, bytes: d.size })) : undefined, sealed_document: r.docs ? "see documents" : r.doc ? { sha256: r.doc.sha256, bytes: r.doc.size } : "NOT SEALED: the document could not be fetched as a PDF, so signers only get the link. Give drive_id of a PDF or Google Doc, or a direct https link to a PDF.", email_code_required: r.otp, signers: r.signers.map(s => ({ name: s.name, email: s.email, link: SIGN_BASE + s.token, emailed: !!s.emailed, email_error: s.email_error || undefined })) };
 }
 async function signStatus(env, a) {
@@ -692,6 +695,7 @@ ${s.dobh && !sent ? `<form method="post" class="c"><input type="hidden" name="ac
       try { const up = await hq(env, "POST", "/api/gw/act", null, { action: "upload", parent: r.folder || undefined, file: { name: base + ".txt", type: "text/plain", data: b64utf(rec) } }); s.signed.filed = up && (up.id || up.fileId || (up.file && up.file.id) || (up.ok ? "yes" : null)); if (!s.signed.filed) s.signed.file_error = JSON.stringify(up).slice(0, 300); } catch (e) { s.signed.file_error = String(e.message || e).slice(0, 300); }
       try { await hq(env, "POST", "/api/gw/act", null, { action: "send", to: s.email || "info@solvinglifewith.com", cc: s.email ? "info@solvinglifewith.com" : undefined, subject: "Signed: " + r.title, text: "This confirms your electronic signature. Keep this email for your records.\n\n" + rec }); } catch (_) {}
       await kput(env, "signreq:" + r.id, r);
+      await signEvent(env, r, r.signers.every(x => x.signed) ? "complete" : "signed", name);
       if (ctx && ctx.waitUntil) ctx.waitUntil(fileSignedPdf(env, r)); else await fileSignedPdf(env, r);
       return done();
     }
