@@ -27,6 +27,7 @@ export default {
     if (url.pathname === "/api/intake") return intake(req, env);
     if (url.pathname === "/api/ai/chat") return aiIntake(req, env);
     if (url.pathname === "/api/ai/estimate") return aiEstimate(req, env);
+    if (url.pathname === "/api/ai/review") return aiReview(req, env);
     if (url.pathname.startsWith("/api/portal/")) return portalApi(req, env, url.pathname.slice(12));
     if (url.pathname === "/api/waitlist") return waitlist(req, env);
     if (url.pathname === "/api/partner") return partnerLead(req, env);
@@ -196,7 +197,7 @@ async function partnerLead(req, env) {
   const notify = "info@solvinglifellc.com";
   const subject = (review ? "[Review: restricted state] " : "") + `Partner lead: ${business} — ${name}`;
   const text = ["New founding-partner form.", "", ...Object.entries(row).map(([k, v]) => k + ": " + v)].join("\n");
-  if (env.RESEND_API_KEY) {
+  if (env.RESEND_API_KEY || env.HQ) {
     const cfg = siteConfig(env);
     const mail = await sendMail(env, { ...cfg, notify }, notify, subject, text);
     status = mail.ok ? "sent" : "failed";
@@ -260,7 +261,7 @@ async function tpSignup(req, env) {
   await env.DB.prepare("INSERT INTO tp_leads (id, created_at, name, email, phone, state, who, ptin, message, source, review_flag, ip_hash, email_notify) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
     .bind(id, created, name, email, phone, state, who, ptin, message, source, review, ipHash, "pending").run();
   let status = "skipped";
-  if (env.RESEND_API_KEY) {
+  if (env.RESEND_API_KEY || env.HQ) {
     const cfg = siteConfig(env);
     const text = ["New Tax Preparer Path sign-up.", "", ...Object.entries(row).map(([k, v]) => k + ": " + v)].join("\n");
     const mail = await sendMail(env, cfg, cfg.notify, (review ? "[Review: restricted state] " : "") + `Tax Preparer Path sign-up: ${name} (${state})`, text).catch(() => ({ ok: false }));
@@ -406,7 +407,7 @@ async function waitlist(req, env) {
   const created = new Date().toISOString();
   await env.DB.prepare("INSERT INTO waitlist (id, created_at, email, service, source_path, ip_hash, email_notify) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, created, email, service, source, ipHash, "pending").run();
   let status = "skipped";
-  if (env.RESEND_API_KEY) {
+  if (env.RESEND_API_KEY || env.HQ) {
     const cfg = siteConfig(env);
     const subject = service === "itin" ? "ITIN waitlist" : "2027 tax checklist request";
     const mail = await sendMail(env, cfg, cfg.notify, `${subject}: ${email}`, `Id: ${id}\nEmail: ${email}\nService: ${service}\nPage: ${source}\n`);
@@ -534,7 +535,7 @@ async function intake(req, env) {
   }
 
   const checklist = checklistFor(service);
-  if (env.RESEND_API_KEY) {
+  if (env.RESEND_API_KEY || env.HQ) {
     const clientMail = await sendMail(env, cfg, email, clientSubject(kind, service), clientBody({ name, kind, service, price, checklist, pref, requestCall, cfg }));
     clientStatus = clientMail.ok ? "sent" : "failed";
     const notifyMail = await sendMail(env, cfg, cfg.notify, `New ${kind}: ${service ? service.label : "message"} — ${name}`, notifyBody({ id, name, email, mobile, state, service, price, situation, pref, requestCall, source }));
@@ -544,7 +545,7 @@ async function intake(req, env) {
     await env.DB.prepare("UPDATE intakes SET email_client = ?, email_notify = ? WHERE id = ?").bind("skipped", "skipped", id).run();
   }
 
-  return html("Request received", thankYou({ name, kind, service, price, checklist, pref, requestCall, cfg, clientStatus }), 200);
+  return html("Request received", thankYou({ name, kind, service, price, checklist, pref, requestCall, cfg, clientStatus }) + aiReviewBlock(id), 200);
 }
 
 function checklistFor(service) {
@@ -848,6 +849,7 @@ async function aiIntake(req, env) {
     await env.DB.prepare("INSERT INTO intakes (id, created_at, kind, name, email, mobile, state, service, situation, contact_pref, request_call, source_path, ip_hash) VALUES (?1,?2,?11,?3,?4,?5,?6,?7,?8,?9,0,'/ai-intake',?10)")
       .bind(id, new Date().toISOString(), String(d.name || "").slice(0, 120), String(d.email || "").toLowerCase().slice(0, 190), String(d.mobile || "").slice(0, 40), String(d.state || "").slice(0, 40), str(d.services).slice(0, 200), situation, d.prefer === "email" ? "email" : "text", ip, partner ? "partner-lead" : "ai-intake").run();
   } catch (e) { console.log("ai intake save failed", String(e)); }
+  try { await sendMail(env, siteConfig(env), siteConfig(env).notify || "info@solvinglifellc.com", (partner ? "NEW LEAD: future partner (AI intake) - " : "NEW LEAD: tax client (AI intake) - ") + [d.name, d.state].filter(Boolean).join(", "), "New lead from the website AI intake (also on the HQ Leads board).\n\nName: " + str(d.name) + "\nMobile: " + str(d.mobile) + "\nEmail: " + str(d.email) + "\nPrefers: " + str(d.prefer) + "\nRef: " + id.slice(0, 8).toUpperCase() + "\n\n" + situation); } catch (e) { console.log("notify failed", String(e)); }
   if (env.NTFY_TOPIC) {
     const msg = (partner ? "Future partner: " : "New tax client: ") + String(d.summary || "").slice(0, 300) + " | " + [d.name, d.state].filter(Boolean).join(", ") + " | ref " + id.slice(0, 8).toUpperCase();
     try { await fetch("https://ntfy.sh/" + env.NTFY_TOPIC, { method: "POST", body: msg, headers: { Title: partner ? "HOT: wants to start a tax business" : "AI tax intake", Priority: partner ? "urgent" : "high", Tags: partner ? "fire" : "receipt" } }); } catch (e) { console.log("alert failed", String(e)); }
@@ -977,8 +979,48 @@ filing: kids if any dependents or children; married if married filing jointly; e
         "\n\nWhat you can do next:\n1. Lock in this price with our AI intake (about 3 minutes): https://www.solvinglifellc.com/ai-intake\n2. Book a free 15-minute consultation: just reply to this email or text (720) 640-1644.\n3. Not sure what you need? Reply with your question and we answer in writing.\n\nAuthorized IRS e-file Provider · IRS Certifying Acceptance Agent (ITIN) · Any tax year · All 50 states · No hidden fees.";
       await sendMail(env, siteConfig(env), email, "Your tax price estimate: $" + total + " (Solving Life LLC)", body);
     }
+    await sendMail(env, siteConfig(env), siteConfig(env).notify || "info@solvinglifellc.com", "NEW LEAD: AI price estimate $" + total + " - " + [okE ? email : "", okP ? phone : ""].filter(Boolean).join(", "), "New lead from the AI price estimator (also on the HQ Leads board).\n\nEmail: " + (okE ? email : "-") + "\nMobile: " + (okP ? phone : "-") + "\nPage: " + String(b.page || "") + "\n\nSituation: " + text + "\n\n" + lines.map(l => "- " + l[0] + ": $" + l[1]).join("\n") + "\nTotal: $" + total + "\n\nThey got the breakdown by email with a free consultation offer. Reply within 15 minutes if you can.");
     if (env.NTFY_TOPIC) await fetch("https://ntfy.sh/" + env.NTFY_TOPIC, { method: "POST", body: "Estimate $" + total + " | " + text.slice(0, 220) + " | " + [okE ? email : "", okP ? phone : ""].filter(Boolean).join(", "), headers: { Title: "New price-estimate lead", Priority: "high", Tags: "moneybag" } });
   } catch (e) { console.log("estimate lead save failed", String(e)); }
   return J({ lines, total, notes });
 }
 
+
+// ---------- AI review of a submitted form (Dec 9, 2026) ----------
+// After the regular form is saved, the AI reads it and asks up to 3 short follow-up questions.
+// Answers are added to the same request. If the person leaves, the original submission stands.
+function aiReviewBlock(id) {
+  return `<section id="aiq" data-id="${esc(id)}" style="margin-top:22px;padding:18px;border-radius:16px;background:#F3EEE3"><p style="margin:0;font-weight:700">✨ Quick AI check of your request…</p></section>
+<script>(function(){var s=document.getElementById("aiq"),id=s.dataset.id;function e(t){return String(t).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+fetch("/api/ai/review",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id})}).then(function(r){return r.json()}).then(function(d){if(!d.questions||!d.questions.length){s.innerHTML="<p style=\\"margin:0\\">✅ Your request looks complete. We will be in touch soon.</p>";return}
+s.innerHTML="<p style=\\"margin:0 0 6px;font-weight:700\\">✨ Optional: 3 quick questions so your quote is exact</p><p style=\\"margin:0 0 10px;font-size:14px\\">Your request is already saved. Skip these if you like.</p>"+d.questions.map(function(q,i){return "<label style=\\"display:block;margin:8px 0 4px\\">"+e(q)+"</label><input data-q=\\""+i+"\\" style=\\"width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(10,27,51,.25)\\">"}).join("")+"<button type=\\"button\\" id=\\"aiqs\\" class=\\"btn btn-main\\" style=\\"margin-top:10px\\">Add to my request</button>";
+document.getElementById("aiqs").onclick=function(){var a=[].map.call(s.querySelectorAll("input"),function(x,i){return {q:d.questions[i],a:x.value.trim()}}).filter(function(x){return x.a});if(!a.length){s.innerHTML="<p style=\\"margin:0\\">No problem, your original request stands.</p>";return}
+fetch("/api/ai/review",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id,answers:a})}).then(function(r){return r.json()}).then(function(){s.innerHTML="<p style=\\"margin:0\\">✅ Thanks! Added to your request.</p>"})}}).catch(function(){s.style.display="none"})})();</script>`;
+}
+
+async function aiReview(req, env) {
+  const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  if (req.method !== "POST" || !env.DB) return J({ questions: [] });
+  const origin = req.headers.get("origin");
+  if (origin) { try { if (new URL(origin).host !== new URL(req.url).host) return J({ error: "no" }, 403); } catch { return J({ error: "no" }, 403); } }
+  let b; try { b = await req.json(); } catch { return J({ questions: [] }); }
+  const id = String(b.id || "").slice(0, 64);
+  const row = await env.DB.prepare("SELECT id, created_at, kind, name, email, mobile, state, service, situation FROM intakes WHERE id=?").bind(id).first();
+  if (!row || Date.now() - Date.parse(row.created_at) > 3 * 36e5) return J({ questions: [] });
+  if (Array.isArray(b.answers)) {
+    const add = b.answers.slice(0, 3).map(x => "Q: " + String(x.q || "").slice(0, 200) + "\nA: " + String(x.a || "").slice(0, 400)).join("\n");
+    if (/\b\d{3}-?\d{2}-?\d{4}\b/.test(add)) return J({ error: "Please do not type a Social Security number." }, 400);
+    await env.DB.prepare("UPDATE intakes SET situation = substr(coalesce(situation,'') || ?, 1, 4000) WHERE id=?").bind("\n\nAI follow-up answers:\n" + add, id).run();
+    try { await sendMail(env, siteConfig(env), siteConfig(env).notify, "Lead update: " + (row.name || "") + " answered follow-up questions", "Ref " + id.slice(0, 8).toUpperCase() + "\n" + (row.email || "") + " " + (row.mobile || "") + "\n\n" + add); } catch {}
+    return J({ ok: true });
+  }
+  if (!env.AI) return J({ questions: [] });
+  try {
+    const r = await env.AI.run(AI_MODEL, { messages: [{ role: "system", content: "You review a tax office intake form. List up to 3 short, friendly follow-up questions (each under 18 words) about what is most likely missing to give an exact quote: tax years, filing status and dependents, income types (W-2, 1099/gig, investments, crypto, rentals, foreign income), state(s), IRS letters, ITIN needs, deadlines. Never ask for SSN, ITIN, bank or card numbers, or dates of birth. If the form is already complete, return an empty list. Output only JSON: {\"questions\":[\"...\"]}" }, { role: "user", content: "Service: " + (row.service || "") + "\nState: " + (row.state || "") + "\nKind: " + row.kind + "\nWhat they wrote: " + String(row.situation || "").slice(0, 1500) }], max_tokens: 250, temperature: 0.2 });
+    const raw = r?.response ?? r?.result?.response ?? "";
+    let d = raw && typeof raw === "object" ? raw : null;
+    if (!d) { const t = String(raw), a = t.indexOf("{"), z = t.lastIndexOf("}"); d = JSON.parse(t.slice(a, z + 1)); }
+    const qs = (Array.isArray(d.questions) ? d.questions : []).map(q => String(q).replace(/\s+/g, " ").trim().slice(0, 160)).filter(q => q.length > 5 && !/social security|ssn|bank|card number|date of birth/i.test(q)).slice(0, 3);
+    return J({ questions: qs });
+  } catch { return J({ questions: [] }); }
+}
