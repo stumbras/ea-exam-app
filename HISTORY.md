@@ -7431,3 +7431,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - Dec 9 2026: llc: all form emails (intake, contact, partner, course) now actually send via HQ (were skipped with no Resend key); new-lead emails to info@ for AI intake and estimates; regular form thank-you page runs an AI check with up to 3 optional follow-up questions, answers appended to the same request.
 - Dec 9 2026: llc: 'Specialists' expert grid on home (ITIN, expat, gambling, nonresident, crypto, IRS letters) and gold expert badges on 8 specialty pages; website AI intake answers company questions first with credentials and highlights.
 - Dec 9 2026: llc: blog post 'Gambling taxes for 2026: 90% loss limit and $2,000 W-2G' (IRS + OBBBA sources) on blog and sitemap.
+- Dec 9 2026: llc: home specialists grid adds Contractor tax experts and Small business tax help; self-employed badge and AI intake highlights updated.
