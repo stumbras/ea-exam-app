@@ -7423,3 +7423,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-09 Partner program ad: full 16:9 (70 s) and Short 9:16 (22 s), animated, Kokoro voiceover; hosted at llc/media for the YouTube upload (Claude).
