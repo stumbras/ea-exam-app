@@ -6410,3 +6410,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-09 llc: EA study app shown as free for everyone until January 15, then free for partners; tax school pages mention the 2-day preview (Claude).
 - 2026-12-09 llc partners redesign pass: no year in hero, 2-day preview button, join form beside a 'What happens next' panel with Cristy and all contacts, steps in a 3-column grid without double numbers, tax school section says free for partners; contact sections on 66 pages put the calculator photo under the buttons so the left column has no dead space (Claude).
+- 2026-12-09 llc: Solving Life Tax logo (colorful) at the top of the partner program and tax school pages (Claude).
