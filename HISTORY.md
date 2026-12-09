@@ -6170,3 +6170,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-09 llc: AFSP Record of Completion added to home and about credentials lists (Claude).
 - 2026-12-09 llc home redesign step: stats strip under hero, three-path band (clients, tax school, partner program), 6 quick answers with FAQPage schema; fax added to contact blocks on 65 pages (Claude).
 - 2026-12-09 llc: tax school page rebuilt as a funnel into the partner program (the whole school, including EA prep, is free when you join; try lesson 1 first), 8-unit curriculum, 3-step road, founding-partners box; home and partners copy aligned (Claude).
+- 2026-12-09 Tax Preparer Path: automatic 2-day free preview from first open; after that lessons, returns, forms, videos and review show a join wall until the free partner signup (waitlist join) or academy access; home shows time left. Test tmp/tgate.js 7/7 PASS. Courses page: no office limit (Claude).
