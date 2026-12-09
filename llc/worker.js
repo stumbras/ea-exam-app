@@ -932,8 +932,9 @@ filing: kids if any dependents or children; married if married filing jointly; e
   let d = {};
   try {
     const r = await env.AI.run(AI_MODEL, { messages: [{ role: "system", content: sys }, { role: "user", content: text }], max_tokens: 300, temperature: 0 });
-    const t = String(r?.response ?? r?.result?.response ?? ""), a = t.indexOf("{"), z = t.lastIndexOf("}");
-    d = JSON.parse(t.slice(a, z + 1));
+    const raw = r?.response ?? r?.result?.response ?? "";
+    if (raw && typeof raw === "object") d = raw;
+    else { const t = String(raw), a = t.indexOf("{"), z = t.lastIndexOf("}"); d = JSON.parse(t.slice(a, z + 1)); }
   } catch { return J({ error: "Could not read that. Try different words or see /pricing." }, 502); }
   const n = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
   const lines = []; let total = 0; const add = (label, amt) => { lines.push([label, amt]); total += amt; };
@@ -955,5 +956,15 @@ filing: kids if any dependents or children; married if married filing jointly; e
   const notes = ["Estimate from our posted prices. The final price is confirmed in writing before any work. No hidden fees."];
   if (n(d.itin_people, 8) > 1) notes.push("Extra ITIN applicants are quoted in writing.");
   if (d.bookkeeping) notes.push("Monthly bookkeeping starts at $150 a month (with payroll from $250).");
+  // Lead capture: the total shows to everyone; the full breakdown needs an email or mobile.
+  const email = String(b.email || "").trim().toLowerCase().slice(0, 190), phone = String(b.phone || "").replace(/[^\d+]/g, "").slice(0, 16);
+  const okE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email), okP = phone.replace(/\D/g, "").length >= 10;
+  if (!okE && !okP) return J({ total, count: lines.length, locked: true, notes: [notes[0]] });
+  try {
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS estimate_leads (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, email TEXT, phone TEXT, situation TEXT, total INTEGER, lines TEXT, page TEXT, ip_hash TEXT, followup_status TEXT DEFAULT 'new')").run();
+    const id = crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO estimate_leads (id, created_at, email, phone, situation, total, lines, page, ip_hash) VALUES (?,?,?,?,?,?,?,?,?)").bind(id, new Date().toISOString(), okE ? email : "", okP ? phone : "", text, total, JSON.stringify(lines), String(b.page || "").slice(0, 120), ip).run();
+    if (env.NTFY_TOPIC) await fetch("https://ntfy.sh/" + env.NTFY_TOPIC, { method: "POST", body: "Estimate $" + total + " | " + text.slice(0, 220) + " | " + [okE ? email : "", okP ? phone : ""].filter(Boolean).join(", "), headers: { Title: "New price-estimate lead", Priority: "high", Tags: "moneybag" } });
+  } catch (e) { console.log("estimate lead save failed", String(e)); }
   return J({ lines, total, notes });
 }
