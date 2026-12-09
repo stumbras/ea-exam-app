@@ -6169,3 +6169,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-09 llc: credentials lists on home and about now show IRIS authorized (1099 e-filing) and IRS Certifying Acceptance Agent (ITIN), per Linas; no EA claim (Claude).
 - 2026-12-09 llc: AFSP Record of Completion added to home and about credentials lists (Claude).
 - 2026-12-09 llc home redesign step: stats strip under hero, three-path band (clients, tax school, partner program), 6 quick answers with FAQPage schema; fax added to contact blocks on 65 pages (Claude).
+- 2026-12-09 llc: tax school page rebuilt as a funnel into the partner program (the whole school, including EA prep, is free when you join; try lesson 1 first), 8-unit curriculum, 3-step road, founding-partners box; home and partners copy aligned (Claude).
