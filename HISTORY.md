@@ -5933,3 +5933,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-09 08:20 check: cold email working: 3 sent today (1 partner from cristy@getsolvinglifetax.com, 2 tax-client from the Local Quotes boxes), 0 bounces, no boxes paused, autopilot on, 12 ready. OLT (Jarret) replied 7:57 asking for the co-brand order form filled in plus logo; UltimateTax replied (no volume requirement, active EFIN only); Telnyx TAIA says no Telnyx account exists under info@solvinglifellc.com (Claude).
+- 2026-12-09 llc/partners: redesign pass from the competitor review (Surgent, TMB bureau, Carnival Tax): at-a-glance stats strip, two path cards, worked 50-client example (labeled illustration), requirements list, 7-question FAQ with FAQPage schema, Cristy photo on step 1. Plan doc: Solving Life LLC redesign plan (Claude).
