@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0A1B33"><title>Main board - Solving Life HQ</title><link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials"><script src="/main.js"></script>
+<style>
+:root{--navy:#0A1B33;--navy2:#12284A;--teal:#0E7C66;--teal2:#0A5F4E;--gold:#F4B740;--cream:#FBF6EC;--ink:#0F1B2D;--muted:#5B6B82;--line:#E4E9F0;--red:#D92D20;--card:#fff}
+*{box-sizing:border-box}html,body{margin:0}body{background:#EEF2F6;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{background:linear-gradient(135deg,var(--navy),#0F3A3A);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 54px}
+.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hello{flex:1 1 220px;min-width:0}.hello h1{margin:0;font-size:22px;letter-spacing:-.02em}.hello p{margin:2px 0 0;color:#BFD5D0;font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:700 13px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.pill:hover{background:rgba(255,255,255,.16)}.pill.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.wrap{max-width:1240px;margin:-40px auto 0;padding:0 12px calc(40px + env(safe-area-inset-bottom))}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.q{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px;background:var(--card);border-radius:16px;text-decoration:none;font-weight:700;font-size:12.5px;color:var(--navy);box-shadow:0 8px 22px rgba(10,27,51,.10);border:1px solid var(--line);position:relative}
+.q svg{width:26px;height:26px;stroke:var(--teal);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.q:hover,.q:focus-visible{border-color:var(--teal);outline:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 8px 22px rgba(10,27,51,.07);display:flex;flex-direction:column;min-height:250px;position:relative}
+.tile.hot{border-color:#F5B5AF;box-shadow:0 8px 26px rgba(217,45,32,.13)}
+.th{display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:10px}
+.ic{flex:0 0 48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#E4F2EE;position:relative}
+.ic svg{width:26px;height:26px;stroke:var(--teal2);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile.hot .ic{background:#FEE4E2}.tile.hot .ic svg{stroke:var(--red)}
+.dot{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font:800 12px/22px system-ui,sans-serif;text-align:center;border:2px solid #fff}
+.tt{flex:1;min-width:0}.tt h2{margin:0;font-size:17px;letter-spacing:-.01em}.tt span{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big{font:800 30px/1 system-ui,sans-serif;color:var(--navy);letter-spacing:-.03em}
+ul.ls{list-style:none;margin:0;padding:0;flex:1}
+ul.ls li{border-top:1px solid var(--line)}
+ul.ls a,ul.ls div.r{display:flex;gap:8px;align-items:baseline;padding:8px 0;text-decoration:none;font-size:13.5px}
+ul.ls b{flex:0 0 auto;max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ul.ls span{flex:1;min-width:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ul.ls i{flex:0 0 auto;font-style:normal;color:var(--muted);font-size:12px}
+ul.ls .lv{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--gold);align-self:center}ul.ls .lv.now{background:var(--red)}
+ul.ls .wrapt{white-space:normal;color:var(--ink)}
+.empty{color:var(--muted);font-size:13.5px;padding:10px 0;border-top:1px solid var(--line);flex:1}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:999px;background:#E4F2EE;color:var(--teal2);font:700 13px system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.main{background:var(--teal);color:#fff}.btn:hover{filter:brightness(.96)}
+.mv{display:none;position:absolute;top:10px;right:10px;gap:4px}.arr .mv{display:flex}
+.mv button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font:700 16px system-ui;cursor:pointer;color:var(--navy)}
+.arr .tile{outline:2px dashed #B9C6D6;outline-offset:-2px}
+h3.more{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 4px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:13.5px;text-decoration:none;color:var(--navy)}
+.chip:hover{border-color:var(--teal)}
+.err{background:#FEF0C7;border:1px solid #F4B740;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:13.5px;display:none}
+.foot{color:var(--muted);font-size:12px;margin:18px 4px 0}
+.sk{height:12px;border-radius:6px;background:linear-gradient(90deg,#EEF2F6,#F7F9FB,#EEF2F6);margin:12px 0}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}ul.ls li:nth-child(n+4){display:none}.tile{min-height:0}.quick{grid-template-columns:repeat(5,1fr);gap:6px}.q{min-height:64px;font-size:11.5px;border-radius:14px}.q svg{width:24px;height:24px}.hello h1{font-size:20px}}
+@media (prefers-reduced-motion:no-preference){.tile,.q{transition:border-color .15s,box-shadow .15s}}
+</style></head><body>
+<div class="top"><div class="in"><div class="hello"><h1 id="hi">Main board</h1><p id="sub">Loading your day</p></div><button class="pill" id="arr" type="button" aria-pressed="false">Arrange</button><a class="pill" href="/hq#today">Full HQ</a></div></div>
+<div class="wrap"><div class="err" id="err" role="status"></div><nav class="quick" id="quick" aria-label="Quick actions"></nav><div class="grid" id="grid" aria-live="polite"></div><h3 class="more">Everything else</h3><div class="chips" id="chips"></div><p class="foot" id="foot"></p></div>
+</body></html>
