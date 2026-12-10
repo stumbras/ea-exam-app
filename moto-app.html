@@ -15936,6 +15936,18 @@ const TP_UNIT2=[
  q:[["A client brings a Form 1095-A. What must the return include?",["Form 8962","Form W-12","Nothing extra"],"A Marketplace plan means Form 8962. Without it the e-file is rejected."],
     ["Which box of Form W-2 is the federal tax already withheld?",["Box 2","Box 1","Box 12"],"Box 1 is wages. Box 2 is federal income tax withheld."],
     ["A client did side jobs for cash and has no form for it. Is it income?",["Yes, it is reported","No, only amounts on a form count","Only if over $600"],"All income is reported, with or without a form."]]},
+{id:"u2i",ic:"🧩",t:"Less common papers: health savings, Social Security and odd income",mins:6,src:["p17","pros"],forms:[],s:[
+ ["🩺","Form 1099-SA: money taken out of a health savings account","It comes from a Health Savings Account (HSA), an Archer MSA or a Medicare Advantage MSA. It goes on Form 8889 for an HSA (Form 8853 for the two MSA types). Money spent on qualified medical costs is not taxed. Money spent on anything else is taxed, plus a 20% extra tax unless the client is 65 or older, disabled, or the account owner died. Ask: what did you use it for? Keep the receipts."],
+ ["📬","Form 5498-SA is not a bill","It shows money put into the account. No tax is due because of it. Contributions the client made with their own money (not through payroll) can be a deduction on Form 8889."],
+ ["👵","Form SSA-1099: Social Security","Box 5 is the net benefit for the year. Between 0% and 85% of it is taxable, depending on the client's other income. A quick test: half the benefits plus all other income, including tax-exempt interest. Under $25,000 single (or $32,000 married filing jointly) usually means none of it is taxed. Married filing separately and living together: the floor is $0. The software does the math; your job is to enter every income item so the test is right."],
+ ["🎂","The extra senior deduction, 2025 to 2028","A person 65 or older by the end of the year can deduct an extra $6,000 ($12,000 for a married couple when both qualify), on top of the regular standard deduction. It shrinks when modified AGI passes $75,000 single or $150,000 joint. It needs a valid Social Security number on the return. It works whether the client itemizes or not."],
+ ["⚖️","Odd income clients forget","Jury duty pay: taxable. Prizes and awards: taxable. Gambling wins: taxable, often on Form W-2G, and losses only count if the client itemizes, up to the wins. Alimony from a divorce finalized in 2019 or later: not income for the one who gets it and not a deduction for the one who pays. A state refund on Form 1099-G is taxable only if the client itemized last year and the deduction helped."],
+ ["🎯","How to ask","Read last year's return before the interview. Any line that had money last year and has no paper this year is a question. 'Last year you had a Social Security statement. Did you get one this year?' finds forgotten forms faster than a list."]],
+ q:[["A client used HSA money for a vacation. She is 42. What happens?",["It is taxed, plus a 20% extra tax","Nothing, HSA money is never taxed","Only the 20% extra tax applies"],"Non-medical use is income plus 20%, unless 65+, disabled or the owner died."],
+    ["Which form reports money taken out of an HSA?",["Form 1099-SA","Form 5498-SA","Form SSA-1099"],"1099-SA reports distributions; 5498-SA reports contributions."],
+    ["At most, how much of Social Security benefits can be taxable?",["85%","50%","100%"],"Between 0% and 85%, depending on other income."],
+    ["A single client turned 66 in 2026 with modified AGI of $40,000. Can she take the extra senior deduction?",["Yes, $6,000","No, only if she itemizes","Only $3,000"],"Age 65 by year-end and income under $75,000: the full $6,000."],
+    ["Alimony from a 2021 divorce. Is it income to the person who receives it?",["No","Yes","Only over $10,000"],"For divorces finalized after 2018, alimony is neither income nor a deduction."]]},
 {id:"u2b",ic:"🗣️",t:"The interview: what to ask",mins:5,src:["dd","pros"],forms:[["f8867","Form 8867"],["f8332","Form 8332"]],s:[
  ["👋","Start with the person, not the screen","Look up, smile, and ask what changed this year. A new baby, a marriage, a move, a new job and a death in the family all change the return."],
  ["💍","Filing status","Were you married on December 31? Did you live with your spouse in the last six months of the year? Who paid more than half the cost of the home?"],
@@ -17407,7 +17419,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Dec 10 2026 · Colorado A&H: Colorado law drills";
+const BUILD="Dec 10 2026 · Tax Preparer Path: less common papers lesson";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
