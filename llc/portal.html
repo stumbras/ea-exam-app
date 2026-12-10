@@ -181,7 +181,7 @@ var body="";
 if(d.role==="partner"){
 var apps=(d.apps||[]).map(function(x){return '<div class="pt-row"><b>'+esc(x.business||"Your office")+'</b>, '+esc(x.state)+'<br><small>Sent '+day(x.created_at)+' · ref '+esc(String(x.ref).toUpperCase())+' · PTIN: '+esc(x.has_ptin)+' · EFIN: '+esc(x.has_efin)+'</small></div>'}).join("")||'<p>No partner application yet with this email.</p><a class="btn btn-main" href="/partners#join">Apply to join</a>';
 body='<div class="pt-grid"><div class="pt-box"><h3>Your application</h3>'+apps+'</div>'+
-'<div class="pt-box"><h3>Your free training</h3><ul><li><a href="/courses">Tax school (free for partners)</a></li><li><a href="https://solvinglifewith.com/ea/">EA exam prep (always free for partners)</a></li><li><a href="/partners#faq">Partner FAQ</a></li></ul></div>'+
+'<div class="pt-box"><h3>Your free training</h3><ul><li><a href="/courses">Tax school (free for partners)</a></li><li><a href="https://study.solvinglifewith.com/ea/">EA exam prep (always free for partners)</a></li><li><a href="/partners#faq">Partner FAQ</a></li></ul></div>'+
 '<div class="pt-box"><h3>What happens next</h3><ul><li>Cristy or the office reaches out within one business day.</li><li>We help with your PTIN, EFIN and setup.</li><li>Your office gets its own branded client app and software for the season.</li></ul></div>'+
 '<div class="pt-box"><h3>Need help?</h3><p>Call or text <a href="tel:+17206401644">(720) 640-1644</a><br>Email <a href="mailto:info@solvinglifellc.com">info@solvinglifellc.com</a></p></div></div>';
 }else{
