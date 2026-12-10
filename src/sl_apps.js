@@ -13,6 +13,7 @@ const SLAPPS={
   cdl:{part:14,name:"Solving Life CDL Prep",short:"CDL Prep",man:"manifest-cdl.webmanifest",color:"#1d4e89",icon:"apple-touch-icon-cdl.png"},
   sie:{part:10,name:"Solving Life SIE Prep",short:"SIE Prep",man:"manifest-sie.webmanifest",color:"#2a7d4f",icon:"apple-touch-icon-sie.png"},
   txadj:{part:16,name:"Solving Life Texas Adjuster Prep",short:"TX Adjuster",man:"manifest-txadj.webmanifest",color:"#8a3b12",icon:"apple-touch-icon-txadj.png"},
+  coah:{part:22,name:"Solving Life Colorado Health Insurance Prep",short:"CO Health",man:"manifest-coah.webmanifest",color:"#0e7c66",icon:"apple-touch-icon-coah.png"},
   ap1:{part:17,name:"Solving Life A+ Core 1 Prep",short:"A+ Core 1",man:"manifest-ap1.webmanifest",color:"#b3261e",icon:"apple-touch-icon-ap1.png"},
   ap2:{part:18,name:"Solving Life A+ Core 2 Prep",short:"A+ Core 2",man:"manifest-ap2.webmanifest",color:"#8e1f17",icon:"apple-touch-icon-ap2.png"},
   netplus:{part:19,name:"Solving Life Network+ Prep",short:"Network+",man:"manifest-netplus.webmanifest",color:"#1b5e9e",icon:"apple-touch-icon-netplus.png"},
