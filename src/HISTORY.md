@@ -7725,3 +7725,69 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - Dec 9 2026: llc partners page: 'Pay the $300 season fee now' buttons (Stripe payment link plink ...0bQSYcL1, live account) under What you pay and in the join section; refundable-until-setup note. Academy $49/yr and partner $600 links exist in Stripe but are not on the site.
 - Dec 9 2026: llc partners: decision by Linas: $300 season fee in every state; offices in AR, CT, IL, ME, MD, NY get a custom per-return arrangement in writing, billed by invoice (FAQ entry + AI intake prompt). The $600 'flat fee states' Stripe link is not used on the site.
 - Dec 9 2026: Kids app weekly review (scheduled, cloud). Phone sweep at 390x844 with a fake profile (QA Fake): every home button and every section one level deep, plus the Battle and Board games menus. Fixed: the 💡 Hint button in the keyboard-shortcuts game (Mac and Windows) did nothing because the driving game's hint handler caught it first; copying a link (grown-up screen, invite, Battle code) threw an unhandled error when the browser refuses the clipboard, and could say "Link copied" when it was not (new kCopy helper waits for the real result); "Prize given · start new goal" now confirms with a message; Genius Brain's 4 suggestions sit in a 2 by 2 grid on phones instead of 3 plus 1 orphan. Added: 12 English and 12 coding questions across all 5 tiers (the two smallest banks, now 70 and 71): homophones, compound words, apostrophes, hyperbole, alliteration, point of view, context clues, semicolons; inputs, loops, if statements, variables, debugging, binary, a Python range loop. Tests: tmp/kidsreview3.js all pass (new), tgate.js all pass; t651.js has 2 failures that are the same on the live app before this change (study app home order, not the kids app).
+
+- 2026-12-09 Dec 9 2026 · Kids weekly review: Kids app: keyboard-shortcut Hint works, safe link copy, goal reset message, 2x2 Genius Brain grid, 12 English + 12 coding questions
+- 2026-12-09 HISTORY: restricted states
+- 2026-12-09 llc partners: $300 in every state; six restricted states get a custom per-return deal by invoice (FAQ + AI prompt)
+- 2026-12-09 HISTORY: stripe link
+- 2026-12-09 llc partners: Stripe payment link for the $300 season fee (two places)
+- 2026-12-09 HISTORY: partners sales copy
+- 2026-12-09 llc partners: bold sales copy - best deal in the USA, show us a better one; two keep-more examples
+- 2026-12-09 HISTORY: expert posts
+- 2026-12-09 llc: 3 expert blog posts (ITIN renewal, expat FEIE 2026, 1099 changes 2026) on blog + sitemap
+- 2026-12-09 Dec 9 2026 · Partner terms: partner pitch: our flat $15 per return; bank products are the partner's own
+- 2026-12-09 HISTORY: partner terms v2
+- 2026-12-09 llc: partner terms - our flat $15 per return; bank products fully the partner's (bank, fees, rebates)
+- 2026-12-09 HISTORY: partner terms
+- 2026-12-09 llc: partner terms corrected - flat $15 per return on every return, no link to bank products (partner picks bank and sets fees)
+- 2026-12-09 HISTORY: SEO fixes
+- 2026-12-09 llc SEO: BlogPosting schema + related links on 29 posts, fix gambling post title/og image, fix broken tag link
+- 2026-12-09 llc: grey tank prints
+- 2026-12-09 llc: apparel prints v2 (no white text, back designs)
+- 2026-12-09 llc: captain refund tee print
+- 2026-12-09 llc: contractor and small business expert tiles; card/magnet v3 files
+- 2026-12-09 llc: pink tee print file
+- 2026-12-09 llc: jersey v2 and hero print files
+- 2026-12-09 llc: kids tee print file
+- 2026-12-09 llc: jersey/tank prints with bigger phone and website
+- 2026-12-09 llc: jersey print files
+- 2026-12-09 llc: print files for cards, car magnet, tank tops
+- 2026-12-09 llc: card images v2 (partner line)
+- 2026-12-09 llc: card print images (temp, for Vistaprint upload)
+- 2026-12-09 llc: fix new post card summary
+- 2026-12-09 history
+- 2026-12-09 llc: new post on 2026 gambling taxes (90% loss limit, $2,000 W-2G)
+- 2026-12-09 llc: expert badges and specialists grid; AI intake answers company questions first
+- 2026-12-09 llc: form emails via HQ, lead notify emails, AI follow-up review after form submit
+- 2026-12-09 llc: send site emails via HQ service binding; estimate follow-up email
+- 2026-12-09 llc: estimator lead gate (total free, breakdown needs email or mobile), saves estimate_leads + ntfy alert
+- 2026-12-09 llc: floating AI estimator + intake on every page
+- 2026-12-09 llc: QuickBooks accountant-invite steps on bookkeeping pages and portal
+- 2026-12-09 llc: AI intake contact guard, AI/regular choice, portal for clients+partners, old logo back, no hidden fees
+- 2026-12-09 llc: partner program ad videos
+- 2026-12-09 Dec 9 2026: Motorcycle: 33 answer-length fixes
+- 2026-12-09 history: moto fixes
+- 2026-12-09 Dec 9 2026: MLO and Series 65/EDPNA: 97 answer-length fixes
+- 2026-12-09 history: MLO and x_import answer-length fixes
+- 2026-12-09 Dec 9 2026: CDL: 167 answer-length fixes
+- 2026-12-09 history: CDL answer-length fixes
+- 2026-12-09 history: Telnyx appeal
+- 2026-12-09 llc: blog post call-to-action box
+- 2026-12-09 llc: trust strip and hero buttons on local and core pages
+- 2026-12-09 history: Telnyx 10DLC check
+- 2026-12-09 llc: CAA wording, service-page hero buttons and credentials strip
+- 2026-12-09 Dec 9 2026: EA banks: 32 answer-length fixes
+- 2026-12-09 history: EA answer-length fixes
+- 2026-12-09 llc: Solving Life Tax logo on partner and tax school pages
+- 2026-12-09 llc: colorful Solving Life Tax logo
+- 2026-12-09 llc: Solving Life Tax logo JPG for co-brand order
+- 2026-12-10 sim: private Solving Life Tax Pro simulator. study.solvinglifewith.com/sim/ is only a sign-in gate; the bundles are AES-GCM encrypted (sim/*.bin), decrypted by solvinglife-sync (sync/sim.js, key in KV simcfg) for the owner, team and the admin's Simulator access list. Links from the Tax Preparer Path home, the admin Access tab and HQ (hq-src). Source stays private (Drive backup). Rollback: ea-exam-app b4deb03b, solvinglife-sync 026fcf28.
+- 2026-12-10 sw: /sim/ opens its own page (the service worker no longer serves the app there).
+- 2026-12-10 llc: every partner price line shows all fees ($300 per office per season or $25 a month, plus $15 per return); no more 'one flat price'; simulator named in the school offer. Microphone allowed on our own pages (Permissions-Policy microphone=(self)) so the AI intake Talk and mic buttons work. Rollback: solvinglifellc-site 1129d3b9.
+- 2026-12-10 llc/ai-intake: a blocked or failed microphone now shows a clear message instead of a stuck red button.
+- 2026-12-10 sim 20261210b: Learn (guided beginner lessons with arrows, narration and real-looking W-2/1099 forms) and Assist (where-does-it-go search, interview checklists, message explainer, shadow check, AI coach with ID numbers removed).
+- 2026-12-10 sync: AI coach modes taxsim (simulator) and taxpro (real returns in pro software); simulator access list unlocks them. Note: live solvinglife-sync worker.js has the tutor and sim routes; repo sync/worker.js is behind the live copy. Rollback sync 477a05c0.
+- 2026-12-10 sim 20261210c: every individual client folder shows real-looking forms; clearer labels.
+- 2026-12-10 llc/portal: EA app link fixed (study.solvinglifewith.com/ea/); full site link check: 65 pages and 159 internal links OK.
+- 2026-12-10: Tax simulator 20261210d: practice season moved to tax year 2026 (filed in 2027). Official 2026 tables (Rev. Proc. 2025-32, 2025-25, Notice 2026-10 incl. 76 cents from July 1, HHS 2025 FPL, Notice 2025-67, Rev. Proc. 2025-19), OBBBA 2026 rules (care credit 50%, non-itemizer charity $1,000/$2,000, 0.5% charity floor, 400% PTC cap back, no APTC repayment limit), Colorado 4.4% and CO EITC 25%, trust 2026 brackets, all 40 practice clients moved to 2026 with corrected answers, new client 'New 2026 rules: daycare and charity'. Encrypted bins only; source stays private.
+- Dec 10 2026: simulator 20261210e: ? help on every box (on/off), proactive box tips, Guided/Practice/Exam modes, Guided task checklist, E-file center (8879, transmit, accept/reject codes), My Office, Assist guide for real software, phone layout.
