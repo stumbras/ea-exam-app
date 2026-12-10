@@ -11,7 +11,7 @@ const SECURITY = {
   "referrer-policy": "strict-origin-when-cross-origin",
   "content-security-policy": "frame-ancestors 'none'",
   "x-frame-options": "DENY",
-  "permissions-policy": "camera=(), microphone=(), geolocation=()"
+  "permissions-policy": "camera=(), microphone=(self), geolocation=()"
 };
 
 const SERVICE_BY_ID = Object.fromEntries(SERVICES.map((s) => [s.id, s]));
