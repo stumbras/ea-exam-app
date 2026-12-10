@@ -8408,3 +8408,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-10 10:10 MT (Claude): Solving Life Tax Academy partner ad v2 hosted at llc/media/ad-tax-academy-partners-dec10.mp4 (1080x1920, 50.4 s, 48 kHz stereo AAC at -14 LUFS with a light music bed; v1 had 96 kHz mono audio). Shorter (56 to 50 s); adds partner perks: Tax Academy, Enrolled Agent exam prep and PTIN/EFIN help free for partners. Fees match the live /partners page. No vendor name. Owner approved posting to YouTube, Facebook, Instagram, X and TikTok.
