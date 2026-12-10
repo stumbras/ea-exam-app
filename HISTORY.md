@@ -7788,3 +7788,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-10 sim 20261210b: Learn (guided beginner lessons with arrows, narration and real-looking W-2/1099 forms) and Assist (where-does-it-go search, interview checklists, message explainer, shadow check, AI coach with ID numbers removed).
 - 2026-12-10 sync: AI coach modes taxsim (simulator) and taxpro (real returns in pro software); simulator access list unlocks them. Note: live solvinglife-sync worker.js has the tutor and sim routes; repo sync/worker.js is behind the live copy. Rollback sync 477a05c0.
 - 2026-12-10 sim 20261210c: every individual client folder shows real-looking forms; clearer labels.
+- 2026-12-10 llc/portal: EA app link fixed (study.solvinglifewith.com/ea/); full site link check: 65 pages and 159 internal links OK.
