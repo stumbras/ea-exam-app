@@ -7781,3 +7781,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-09 llc: Solving Life Tax logo on partner and tax school pages
 - 2026-12-09 llc: colorful Solving Life Tax logo
 - 2026-12-09 llc: Solving Life Tax logo JPG for co-brand order
+- 2026-12-10 sim: private Solving Life Tax Pro simulator. study.solvinglifewith.com/sim/ is only a sign-in gate; the bundles are AES-GCM encrypted (sim/*.bin), decrypted by solvinglife-sync (sync/sim.js, key in KV simcfg) for the owner, team and the admin's Simulator access list. Links from the Tax Preparer Path home, the admin Access tab and HQ (hq-src). Source stays private (Drive backup). Rollback: ea-exam-app b4deb03b, solvinglife-sync 026fcf28.

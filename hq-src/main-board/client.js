@@ -54,7 +54,7 @@ var TILES={
   return{icon:"money",title:"Money",sub:"In "+money(m.in30)+" and out "+money(m.out30)+" in 30 days",big:money(m.cash),href:"/hq#money",
    body:rows(rc,(m.openInv?m.openInv+" open invoices. ":"")+"No recent activity loaded."),
    acts:[["/hq#money","Money",1],["/hq#payroll","Payroll",0,"payroll"]]}},
- study:function(){return{icon:"book",title:"Study",sub:"Courses and practice",href:"/hq#study",body:rows([],"Open your study plan and today's block."),acts:[["/hq#study","Study",1]]}}
+ study:function(){return{icon:"book",title:"Study",sub:"Courses and practice",href:"/hq#study",body:rows([],"Open your study plan and today's block."),acts:[["/hq#study","Study",1],["https://study.solvinglifewith.com/sim/","Tax simulator",0]]}}
 };
 var DEF=["now","msg","phone","people","today","money"];
 function ord(){var o=order.filter(function(k){return DEF.indexOf(k)>=0});DEF.forEach(function(k){if(o.indexOf(k)<0)o.push(k)});return o}
@@ -68,8 +68,8 @@ function draw(){
   document.getElementById("sub").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" - "+(al?al+" urgent":"nothing urgent")+", "+c+" new messages";
   var tabs=(hub.team&&hub.team.tabs)||[],mine=hub.me.tabs||[];
   document.getElementById("chips").innerHTML=tabs.filter(function(t){return mine.indexOf(t[0])>=0}).map(function(t){return '<a class="chip" href="/hq#'+esc(t[0])+'">'+esc(t[1])+'</a>'}).join("");}
- var q=[["/hq#phone","phone","Call","phone"],["/hq#phone","text","Text","phone"],["/hq#google","mail","Email","google"],["/hq#phone","fax","Fax","phone"],["/hq#clients","plus","New client","clients"]];
- document.getElementById("quick").innerHTML=q.filter(function(a){return sees(a[3])}).map(function(a){return '<a class="q" href="'+a[0]+'">'+svg(a[1])+'<span>'+a[2]+'</span></a>'}).join("");
+ var q=[["/hq#phone","phone","Call","phone"],["/hq#phone","text","Text","phone"],["/hq#google","mail","Email","google"],["/hq#phone","fax","Fax","phone"],["/hq#clients","plus","New client","clients"],["https://study.solvinglifewith.com/sim/","book","Simulator",""]];
+ document.getElementById("quick").innerHTML=q.filter(function(a){return !a[3]||sees(a[3])}).map(function(a){return '<a class="q" href="'+a[0]+'">'+svg(a[1])+'<span>'+a[2]+'</span></a>'}).join("");
  var e=document.getElementById("err");e.style.display=fails.length?"block":"none";e.textContent=fails.length?"Some sections could not load ("+fails.join(", ")+"). The rest is current. If HQ stays down, use the manual backup guide in Google Drive: Tool documentation folder.":"";
  document.getElementById("foot").textContent="Main board 1.0 - updated "+new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+" - refreshes every minute";
 }

@@ -64,7 +64,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
    <p><button class="btn" id="mtest">Send a test to me</button> <button class="btn" id="mall" style="background:#a33">Send to all customers</button></p><p id="mmsg" class="mut"></p></div>
  </section>
  <section data-p="free" hidden><div class="card"><h2>Free tests</h2><p class="mut" id="finfo"></p><div class="links" id="fr"></div></div><div class="card"><h2>Promo videos</h2><div class="links" id="vid"></div></div></section>
- <section data-p="access" hidden><div class="card"><h2>Access control</h2><p class="mut">Give or remove full access, set the free preview, extra minutes, promo codes, Wix and email settings.</p><iframe id="hub" title="Access control"></iframe></div></section>
+ <section data-p="access" hidden><div class="card"><h2>Access control</h2><p class="mut">Give or remove full access, set the free preview, extra minutes, promo codes, Wix and email settings.</p><iframe id="hub" title="Access control"></iframe></div><div class="card"><h2>Simulator access</h2><p class="mut">Solving Life Tax Pro training simulator (study.solvinglifewith.com/sim/). Only these emails can open it, plus the owner and team. Add partner offices and tax school students by the email they sign in with.</p><p><input id="simE" type="email" placeholder="student@example.com"> <input id="simN" placeholder="Note (partner office, tax school)"> <input id="simD" type="number" min="0" placeholder="Days (blank = no end)" style="width:150px"> <button class="btn" id="simAdd">Add</button></p><p class="mut" id="simMsg"></p><table id="simL"></table></div></section>
  <section data-p="social" hidden><div class="card"><h2>Social media</h2><div class="links" id="soc"></div></div></section>
  <section data-p="threads" hidden><div class="card inbox-host" id="threads-host"></div></section>
  <section data-p="mentions" hidden><div class="card inbox-host" id="mentions-host"></div></section>
@@ -86,9 +86,14 @@ let mailTo="";function wireMail(){const b=$("#mailbox");$("#send").onclick=async
   $("#ver").onclick=async()=>{msg("Checking…");const{st,j}=await req("/mail/verify",{email:mailTo,code:$("#code").value});if(st!==200)return msg(j.error||"Wrong code");signed(j)}}}
 const L=(h,t,s)=>`<a href="${h}" target="_blank" rel="noopener">${esc(t)}<small>${esc(s||"")}</small></a>`;
 const d=t=>t?new Date(t).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+async function simLoad(add){const m=$("#simMsg");if(!m)return;const{st,j}=await req("/admin/sim",add);if(st!==200){m.textContent=j.error||"Could not load the simulator list.";return}
+  m.textContent="Always allowed: "+(j.always||[]).join(", ");
+  $("#simL").innerHTML="<tr><th>Email</th><th>Note</th><th>Added</th><th>Ends</th><th></th></tr>"+(j.list||[]).map(x=>`<tr><td>${esc(x.email)}</td><td>${esc(x.note||"")}</td><td>${d(x.at)}</td><td>${x.until?d(x.until):"-"}</td><td><button class="btn" data-simrm="${esc(x.email)}">Remove</button></td></tr>`).join("");
+  document.querySelectorAll("[data-simrm]").forEach(b=>b.onclick=()=>{if(confirm("Remove "+b.dataset.simrm+" from the simulator?"))simLoad({email:b.dataset.simrm,on:false})})}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="simAdd")simLoad({email:$("#simE").value,note:$("#simN").value,days:+$("#simD").value||0}).then(()=>{$("#simE").value=""})});
 async function load(){if(!tok){$("#login").hidden=false;$("#app").hidden=true;return}
   const{st,j}=await req("/admin/me");if(st!==200){if(st===401){tok=null;try{localStorage.removeItem(K)}catch(_){}}$("#login").hidden=false;$("#app").hidden=true;return msg(j.error||"Please sign in again.")}
-  $("#login").hidden=true;$("#app").hidden=false;$("#who").textContent="Signed in as "+j.email;
+  $("#login").hidden=true;$("#app").hidden=false;$("#who").textContent="Signed in as "+j.email;simLoad();
   const S=[["People signed in",j.users],["Active today",j.active24h],["Active 7 days",j.active7d],["New 7 days",j.new7d],["Full access",j.fullAccess],["Wix buyers",j.wixBuyers],["Free hour used up",j.trialUsedUp],["Free preview (min)",j.previewMin],["Came from free tests",j.freeUsers||0],["Customer emails",(j.customers||[]).length]];
   $("#stats").innerHTML=S.map(([a,b])=>`<div class="stat"><b>${b}</b><span>${a}</span></div>`).join("");
   $("#sys").innerHTML=`<p>Wix sales sync: ${j.wix.key?'<span class="ok">on</span>':'<span class="bad">no Wix key yet</span>'}${j.wix.lastChecked?" · checked through "+esc(d(Date.parse(j.wix.lastChecked))):""}${j.wix.error?' · <span class="bad">last error '+esc(j.wix.error.status)+'</span>':""}</p>
