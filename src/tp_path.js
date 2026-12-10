@@ -145,6 +145,17 @@ const TP_UNIT2=[
     ["2026 IRA limit for a 52-year-old?",["$8,600","$7,500","$24,500"],"$7,500 plus the $1,100 catch-up."],
     ["Which decides a service member's state return?",["State of Legal Residency","Home of Record","Duty station"],"Domicile (SLR) decides the state filing."],
     ["At what age do required minimum distributions start?",["73","59½","65"],"Age 73 under current law."]]},
+{id:"u2m",ic:"📆",t:"Estimated tax: who pays, when, and how much",mins:5,src:["p17","pros"],forms:[],s:[
+ ["📆","Who needs to pay","People whose income has no withholding: self-employed clients, landlords, investors, retirees with untaxed income. If they will owe less than $1,000 when they file, no estimated payments are needed."],
+ ["🗓️","The four dates (for 2027 income)","April 15, June 15 and September 15, 2027, then January 15, 2028. If a date falls on a weekend or holiday, it moves to the next business day. Your 2026 clients' last payment was due January 15, 2027."],
+ ["🛟","Safe harbor: how much is enough","No penalty if the total paid on time is at least the smaller of: 90% of this year's tax, or 100% of last year's tax. If last year's AGI was over $150,000 ($75,000 married filing separately), use 110% of last year's tax."],
+ ["💳","How to pay","IRS Direct Pay or the client's IRS online account (free, from a bank account), EFTPS, or card (with a fee). The state usually wants its own payments too: check the state's website."],
+ ["🧮","Penalty","Underpaying shows up as a penalty figured on Form 2210. Software figures it. A W-2 job can cover it instead: more withholding counts as if paid evenly all year."],
+ ["💬","What to tell a new self-employed client","Set aside a part of every payment in a separate account, pay four times a year, and send us a quick note if income jumps. Easiest rule: pay last year's total tax in four equal parts."]],
+ q:[["A client will owe $700 at filing. Must she pay estimated tax?",["No, under $1,000","Yes, always","Only if self-employed"],"Under $1,000 owed: no estimates needed."],
+    ["Safe harbor for a client with $200,000 AGI last year?",["110% of last year's tax","100% of last year's tax","90% of last year's tax"],"Over $150,000 AGI: 110%."],
+    ["Which form figures the underpayment penalty?",["Form 2210","Form 1040-ES","Form 4868"],"1040-ES is for paying; 2210 figures the penalty."],
+    ["When is the fourth payment for 2027 income due?",["January 15, 2028","December 31, 2027","April 15, 2028"],"January 15 of the next year."]]},
 {id:"u2i",ic:"🧩",t:"Less common papers: health savings, Social Security and odd income",mins:6,src:["p17","pros"],forms:[],s:[
  ["🩺","Form 1099-SA: money taken out of a health savings account","It comes from a Health Savings Account (HSA), an Archer MSA or a Medicare Advantage MSA. It goes on Form 8889 for an HSA (Form 8853 for the two MSA types). Money spent on qualified medical costs is not taxed. Money spent on anything else is taxed, plus a 20% extra tax unless the client is 65 or older, disabled, or the account owner died. Ask: what did you use it for? Keep the receipts."],
  ["📬","Form 5498-SA is not a bill","It shows money put into the account. No tax is due because of it. Contributions the client made with their own money (not through payroll) can be a deduction on Form 8889."],
