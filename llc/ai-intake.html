@@ -98,6 +98,7 @@ txt.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.pr
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById("ai-mic"),rec=null;
 if(SR){mic.hidden=false;mic.onclick=function(){if(rec){rec.stop();return}rec=new SR();rec.lang=navigator.language||"en-US";rec.interimResults=true;mic.classList.add("on");
   rec.onresult=function(ev){var s="";for(var i=0;i<ev.results.length;i++)s+=ev.results[i][0].transcript;txt.value=s};
+  rec.onerror=function(ev){var m=ev&&ev.error;if(m==="no-speech"||m==="aborted")return;talkOn=false;setTalk();add("assistant",m==="not-allowed"||m==="service-not-allowed"?"Your browser blocked the microphone. Click the lock or camera icon in the address bar, allow the microphone, and try again. You can also type your answer.":"Voice input did not work this time. Please type your answer, or try Chrome, Edge or Safari.")};
   rec.onend=function(){mic.classList.remove("on");rec=null;if(txt.value.trim())form.requestSubmit()};rec.start()}}
 var TTS=window.speechSynthesis,talk=document.getElementById("ai-talk"),talkOn=false;
 function setTalk(){talk.classList.toggle("on",talkOn);talk.setAttribute("aria-pressed",talkOn);if(!talkOn&&TTS)TTS.cancel()}
