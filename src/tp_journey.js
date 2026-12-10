@@ -153,7 +153,7 @@ const OCL=tpClick;tpClick=function(a){
 /* time: count active minutes in the course (visible tab) */
 setInterval(()=>{try{if(document.hidden||typeof view==="undefined"||view!=="tp")return;const j=tjS(),k=tjDay();j.d[k]=(j.d[k]||0)+15;const id=tpv.s==="les"?tpv.id:tpv.s==="me"?"path":tpv.s;j.ls[id]=(j.ls[id]||0)+15;if(Math.random()<.25)persist()}catch(_){}},15000);
 /* open by link: ?tp=me (also the default for the course once started) */
-try{const q=new URLSearchParams(location.search).get("tp");if(q==="me"||q==="path"){const go=()=>{try{if(typeof render!=="function"||!document.getElementById("view"))return setTimeout(go,300);window.TPJ=1;view="tp";tpv={s:"me"};render();window.scrollTo(0,0)}catch(_){}};setTimeout(go,1000)}}catch(_){}
+try{const q=new URLSearchParams(location.search).get("tp");if(q==="me"||q==="path"){window.TPJ_FORCE=Date.now();const off=()=>{window.TPJ_FORCE=0};["pointerdown","keydown"].forEach(t=>addEventListener(t,off,{once:true,capture:true}));let n=0;const hook=()=>{if(typeof render!=="function")return n++<200?setTimeout(hook,25):0;const R=render;render=function(){if(window.TPJ_FORCE&&Date.now()-window.TPJ_FORCE<8000&&view!=="tp"){view="tp";tpv={s:"me"};window.TPJ=1}return R.apply(this,arguments)};try{if(document.getElementById("view")){view="tp";tpv={s:"me"};window.TPJ=1;render()}}catch(_){}};hook()}}catch(_){}
 /* coming back from the simulator: refresh progress and celebrate */
 window.addEventListener("pageshow",()=>{try{if(typeof view!=="undefined"&&view==="tp"&&tpv.s==="me")renderTp()}catch(_){}});
 /* summary for HQ (study_report.js) */
