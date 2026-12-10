@@ -12061,3 +12061,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-10 17:10 MT (cloud): QuickBooks trainer v20261210q5: lesson L16 Year-end (owner contribution vs draw, sales receipt vs receive payment, build the 2026 1099-NEC list: $2,000+, no corporations, no card payments, missing W-9 still needs a form; file free in IRIS). 18 lessons. Tested 1440/390.
