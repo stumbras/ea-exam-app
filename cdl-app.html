@@ -10616,7 +10616,7 @@ function renderBkLand(){if(typeof touchDay==="function")touchDay();const t=$("#t
   const road=BKSTAGES.map(([m,ic,t,d])=>{const p=stagePct(m),done=p>=0.85,here=!done&&m===cur;
     return `<button class="bkl-st${done?" done":""}${here?" here":""}" data-bkl="mod" data-m="${m}"><span class="bkl-node">${done?"✓":ic}</span><span class="bkl-stb"><b>${m<6?"Module "+m+" · ":""}${e(t)}</b><span class="small">${e(d)}</span><span class="bkl-bar"><i style="width:${Math.round(p*100)}%"></i></span></span>${here?`<span class="bkl-chip">You are here</span>`:done?`<span class="bkl-chip ok">Done</span>`:""}</button>`}).join("");
   const skills=BKSKILLS.map((s,k)=>{const v=sk[k];return `<div class="bkl-sk${v>=1?" got":""}"><span class="bkl-ski">${s[0]}</span><span><b>${e(s[1])}</b><span class="small">${e(s[2])}</span><span class="bkl-bar"><i style="width:${Math.round(v*100)}%"></i></span></span><span class="bkl-skv">${v>=1?"✓":Math.round(v*100)+"%"}</span></div>`}).join("");
-  const tools=[["jelab","⚖️","Journal Entry Lab","Real receipts and bills → a balanced entry. Watch the T-accounts and the accounting equation move.",`${bkJel().ok} entries right`],
+  const tools=[["qbpro","🤖","QuickBooks with AI: pro trainer","Run real small-business books the 2026 way: AI does the first pass, you catch its mistakes. 4 practice clients, 10 short lessons, exam check.","partners and students"],["jelab","⚖️","Journal Entry Lab","Real receipts and bills → a balanced entry. Watch the T-accounts and the accounting equation move.",`${bkJel().ok} entries right`],
     ["qbo","💻","QuickBooks practice company","A working copy of the daily screens: invoices, bills, bank feed, reconcile, reports.",`${(()=>{try{const q=qtasks();return q.filter(x=>x[1]).length+" of "+q.length}catch(_){return "13"}})()} jobs`],
     ["taxsim","🧾","Practice tax software","Client files from intake to e-file, with real-looking W-2s and diagnostics.","5 files + 20 returns"],
     ["firm","🏢","Run Solving Life LLC","A year of the business: deadlines, clients, pricing, compliance. Can you finish with happy clients and cash?",S.set.firm&&S.set.firm.best?`best score ${S.set.firm.best}`:"12 months"],
@@ -10650,7 +10650,7 @@ function bklClick(d){
   if(d.bkl==="plan"){if(d.k==="review")bkGo({k:"review"});else if(d.k==="jel")bkGo({k:"jel"});else if(/^cards\d$/.test(d.k))bkGo({k:"cards",m:+d.k.slice(5)});else bkGo({k:d.k});return true}
   if(d.bkl==="mod"){const m=+d.m;if(m<6){part=BK;filt=m;view="home"}else{part=BK;filt="all";view="home"}render();window.scrollTo(0,0);return true}
   if(d.bkl==="tool"){const k=d.k;if(k==="cards"){part=BK;filt="all";startSession("cards",15);return true}
-    if(k==="jelab")return bkGo({k:"jel"}),true;if(k==="qbo")return bkGo({k:"qbo"}),true;if(k==="taxsim")return bkGo({k:"tax"}),true;if(k==="firm")return bkGo({k:"firm"}),true;bkGo({k:"workout"});return true}
+    if(k==="qbpro"){location.href="/qb/#from=bk";return true}if(k==="jelab")return bkGo({k:"jel"}),true;if(k==="qbo")return bkGo({k:"qbo"}),true;if(k==="taxsim")return bkGo({k:"tax"}),true;if(k==="firm")return bkGo({k:"firm"}),true;bkGo({k:"workout"});return true}
   if(d.bkl==="menu"){part=BK;filt="all";view="home";render();window.scrollTo(0,0);return true}
   if(d.bkl==="sections"){view="start";render();window.scrollTo(0,0);return true}
   return false}
@@ -17806,7 +17806,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Dec 10 2026 · Course link opens straight";
+const BUILD="Dec 10 2026 · QuickBooks trainer in the Bookkeeping course";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
