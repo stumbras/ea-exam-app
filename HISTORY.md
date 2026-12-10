@@ -8097,3 +8097,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - Dec 10 2026: HQ sl-board version c8c1c082 (rollback 2c93c151): /tx/study keeps the course details (readiness, streak, points, steps, skills, simulator scores and times); main board 'Team study and tax school' shows them per learner. Checked /api/hub and /api/studylive.
+- Dec 10 2026: simulator 20261210f: guided lessons 3 (reading every common tax form), 4 (family return with kids, child tax credit, Form 8867) and 5 (partnership 1065 with K-1s); all three tested end to end, grade 100%.
