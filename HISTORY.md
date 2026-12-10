@@ -8096,3 +8096,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- Dec 10 2026: HQ sl-board version c8c1c082 (rollback 2c93c151): /tx/study keeps the course details (readiness, streak, points, steps, skills, simulator scores and times); main board 'Team study and tax school' shows them per learner. Checked /api/hub and /api/studylive.
