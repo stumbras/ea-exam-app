@@ -168,7 +168,7 @@ def page(path, title, desc, body, robots=""):
         "name": "Solving Life Tax office package",
         "provider": {"@type": "Organization", "name": "Solving Life LLC"},
         "areaServed": "US",
-        "description": "Professional tax software, bank-product enrollment help, training and support for independent tax offices. $300 per office per season, or $25 a month for 12 months.",
+        "description": "Professional tax software, bank-product enrollment help, training and support for independent tax offices. $300 per office per season, or 4 payments of $75 with Klarna for 12 months.",
         "offers": [
             {"@type": "Offer", "name": "Office package", "price": "300", "priceCurrency": "USD", "description": "$300 per office, per season"},
             {"@type": "Offer", "name": "Monthly plan", "price": "25", "priceCurrency": "USD", "description": "$25 a month for 12 months, no interest"}

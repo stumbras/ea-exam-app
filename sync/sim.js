@@ -18,7 +18,7 @@ export async function simAllowed(env, email, always) {
 
 const SIM_SRC = "https://study.solvinglifewith.com/sim/";
 export async function simBundle(env, b, fetcher = fetch) {
-  const cfg = await env.P.get("simcfg", "json"); if (!cfg || !cfg.v || !cfg.key) return null;
+  const cfg = await env.P.get(b === "qb" ? "simcfg-qb" : "simcfg", "json"); if (!cfg || !cfg.v || !cfg.key) return null;
   const ck = "simb:" + b + ":" + cfg.v, hit = await env.P.get(ck); if (hit) return hit;
   const r = await fetcher(SIM_SRC + b + "-" + cfg.v + ".bin"); if (!r.ok) return null;
   const buf = new Uint8Array(await r.arrayBuffer()), raw = Uint8Array.from(atob(cfg.key), c => c.charCodeAt(0));
@@ -33,7 +33,7 @@ export async function simRoute(req, env, u, sub, J, cors, admins, always) {
   if (u.pathname === "/sim/ok") return J(req, { ok: await simAllowed(env, email, always), email });
   if (u.pathname === "/sim/bundle") {
     if (!(await simAllowed(env, email, always))) return J(req, { error: "This simulator is for Solving Life Tax partners and tax school students. Ask us to add " + (email || "your account") + "." }, 403);
-    const b = u.searchParams.get("b") === "classic" ? "classic" : "pro";
+    const q = u.searchParams.get("b"), b = q === "classic" || q === "qb" ? q : "pro";
     const js = await simBundle(env, b);
     if (!js) return J(req, { error: "The simulator is being updated. Try again in a few minutes." }, 503);
     return new Response(js, { headers: { ...cors(req), "content-type": "text/javascript; charset=utf-8", "cache-control": "private, no-store", "x-robots-tag": "noindex" } });

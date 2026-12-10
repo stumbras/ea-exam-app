@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solving Life Books Trainer - QuickBooks practice with AI</title><meta name="robots" content="noindex,nofollow">
+<style>
+body{margin:0;font:16px/1.5 Arial,Helvetica,sans-serif;background:#0A1B33;color:#EAF0F7;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.g{max-width:460px;margin:24px;background:#fff;color:#0F172A;border-radius:16px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.g h1{font:600 26px Georgia,serif;margin:0 0 6px;color:#0A1B33}.g p{margin:8px 0;color:#334155}
+.b{display:inline-block;background:#0E7C66;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:12px 22px;font-weight:700;margin-top:10px;cursor:pointer}
+.k{background:#F4B740;color:#3B2A00;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;display:inline-block}
+</style></head><body>
+<div class="g" id="gate"><span class="k">Private</span><h1>Solving Life Books Trainer</h1><p id="msg">Checking your access...</p></div>
+<script>
+{
+  const SYNC = "https://sync.solvinglifewith.com", b = "qb";
+  const msg = document.getElementById("msg"), say = h => { msg.innerHTML = h; };
+  let tok = ""; try { const c = JSON.parse(localStorage.getItem("slCloud") || "null"); tok = (c && c.token) || ""; } catch (e) {}
+  const signin = 'The QuickBooks trainer is for Solving Life Tax partner offices and bookkeeping and tax school students.<br><a class="b" href="/">Sign in on the study app</a><br><small>Sign in with the Google account or email you joined with, then come back to this page.</small>';
+  if (!tok) say(signin);
+  else fetch(SYNC + "/sim/bundle?b=" + b, { headers: { authorization: "Bearer " + tok } }).then(async r => {
+    if (r.status === 401) return say(signin);
+    if (!r.ok) { const j = await r.json().catch(() => ({})); return say((j.error || "The trainer could not load.") + '<br><a class="b" href="mailto:info@solvinglifellc.com">info@solvinglifellc.com</a>'); }
+    const js = await r.text(), s = document.createElement("script"); s.src = URL.createObjectURL(new Blob([js], { type: "text/javascript" })); document.body.appendChild(s);
+  }).catch(() => say("You seem to be offline. The trainer needs a connection to open."));
+}
+</script></body></html>
