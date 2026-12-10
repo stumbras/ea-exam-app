@@ -384,8 +384,8 @@ def intake_form(action_page):
 <label for="situation">What is going on?</label>
 <textarea id="situation" name="situation" required maxlength="2000" placeholder="For example: two W-2s and a child, or a first-year rideshare Schedule C."></textarea>
 <fieldset><legend>How should we reply?</legend>
-<label class="check"><input type="radio" name="contact_pref" value="text" checked> Text</label>
-<label class="check"><input type="radio" name="contact_pref" value="email"> Email</label>
+<label class="check"><input type="radio" name="contact_pref" value="email" checked> Email</label>
+<label class="check"><input type="radio" name="contact_pref" value="text"> Text (needs the text consent box below)</label>
 </fieldset>
 <label class="check"><input type="checkbox" name="request_call" value="yes"> Request a call</label>
 <label class="check sms-consent"><input type="checkbox" name="sms_consent" value="yes"> Yes, text me about my request and my tax return (quotes, document requests, status updates, reminders) at the mobile number above.</label>
@@ -406,8 +406,8 @@ def contact_form():
 <label for="mobile">Mobile (optional)</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
 <label for="message">Message</label><textarea id="message" name="message" required maxlength="2000"></textarea>
 <fieldset><legend>How should we reply?</legend>
-<label class="check"><input type="radio" name="contact_pref" value="text" checked> Text</label>
-<label class="check"><input type="radio" name="contact_pref" value="email"> Email</label>
+<label class="check"><input type="radio" name="contact_pref" value="email" checked> Email</label>
+<label class="check"><input type="radio" name="contact_pref" value="text"> Text (needs the text consent box below)</label>
 </fieldset>
 <label class="check"><input type="checkbox" name="request_call" value="yes"> Request a call</label>
 <label class="check sms-consent"><input type="checkbox" name="sms_consent" value="yes"> Yes, text me about my request and my tax return (quotes, document requests, status updates, reminders) at the mobile number above.</label>
