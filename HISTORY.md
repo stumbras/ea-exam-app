@@ -10051,3 +10051,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-10 14:05 MT (cloud): QuickBooks trainer v20261210q2 (sim/qb-20261210q2.bin, key KV simcfg-qb): lesson L10 connect a bank + approve/reject AI bank rules (with the real QuickBooks Connect-a-bank screenshot Linas recorded), lesson L11 month-end close with 5 checks and close-the-books, XP points + daily streak, exam now 10 random from 15 questions, Colorado FAMLI employee share fixed to 0.44% (2026). Build script work/qbsim/build_qb.py. Tested 1440 and 390 px: no errors, no overflow.
