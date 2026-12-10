@@ -13,6 +13,10 @@ const TPV={
   ["big","👵","Form SSA-1099","Box 5. Up to 85% taxable, by other income"],
   ["big","🎂","65 or older","Extra $6,000 deduction, 2025 to 2028"],
   ["flow","Forgotten income",["Jury duty: taxed","Prizes: taxed","Gambling: taxed","Alimony after 2018: not taxed"]]],
+ u0c:[["flow","Pick the filing status (Dec 31)",["Married on Dec 31? → Joint or Separate (some living apart can use Head of Household)","Spouse died in last 2 years + child at home? → Qualifying Surviving Spouse","Unmarried + paid over half the home costs + qualifying person? → Head of Household","Otherwise → Single"]],
+  ["big","👶","Qualifying child","Relationship, age, lived with you over half the year, didn't pay over half own support, no joint return"],
+  ["big","👵","Qualifying relative","Lives with you all year or is a close relative, low gross income, you pay over half their support"],
+  ["big","💡","Best status wins","Check every status the client qualifies for; Head of Household usually beats Single"]],
  u2a:[["flow","Papers to collect",["W-2 jobs","1099-NEC side work","1099-INT interest","1099-G unemployment","1099-R / SSA-1099","1098 mortgage","1098-T college","1095-A marketplace"]],
   ["big","🩺","Form 1095-A","Always ask. Without Form 8962 the e-file is rejected"],
   ["big","🪪","Not tax forms, still required","ID, SSN cards or ITIN letters, last year's return, bank info"]]
