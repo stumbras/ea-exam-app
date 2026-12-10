@@ -1,0 +1,30 @@
+{
+ "name": "Solving Life Colorado Health Insurance Prep",
+ "short_name": "CO Health",
+ "description": "Colorado Accident & Health insurance license exam study app by Solving Life LLC. Works offline.",
+ "start_url": "./?coah",
+ "id": "./?coah",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0A1B33",
+ "theme_color": "#0e7c66",
+ "icons": [
+  {
+   "src": "icon-coah-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-coah-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-coah-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
