@@ -15850,3 +15850,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- Dec 11 2026 (Claude): HQ sl-board d490a944 (rollback 31af24a0): lead list shows ad source ('· ad: nextdoor/partner_referral_dec2026') for website forms and partner waitlist (partner 'heard' now read). HQ social Nextdoor set to 0 faves; HQ history entry for the Nextdoor launch. Nextdoor profile bio added.
