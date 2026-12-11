@@ -35,7 +35,7 @@ function open(){try{caches.delete("coah-audio-v1")}catch(_){}if(el){el.remove();
   const total=COAH_AUDIO.reduce((a,p)=>a+p.min,0);
   el.innerHTML=`<div style="max-width:640px;margin:0 auto"><button class="btn" data-apx>‹ Back</button>
   <h2 style="margin:10px 0 4px">🎧 Car audio cram</h2>
-  <div class="small muted">Every CO Health fact, read aloud by a professional narrator: the point, the correct answer, why, then the answer once more so it sticks. ${COAH_AUDIO.length} parts, about ${total} minutes. Keeps playing with the screen locked. Picks up where you stopped.</div>
+  <div class="small muted">Two programs, read by a professional narrator. Fast cram (parts 1 to 10): every fact, answer, why, then the answer again. Full course (parts 11 to 19): every exam topic taught start to finish, then exam-style scenarios where you pause and answer before you hear it, the numbers marathon and a final review. ${COAH_AUDIO.length} parts, about ${Math.round(total/60*10)/10} hours. Keeps playing with the screen locked. Picks up where you stopped.</div>
   <button class="btn pri" data-apsave style="margin:10px 0;width:100%;padding:14px">⬇ Save all for offline (do this on Wi-Fi)</button>
   <audio controls preload="none" style="width:100%"></audio>
   <div class="row" style="gap:6px;margin:6px 0"><span class="small">Speed:</span><button class="btn" data-rate="1">1×</button><button class="btn" data-rate="1.15">1.15×</button><button class="btn" data-rate="1.3">1.3×</button><button class="btn" data-rate="1.5">1.5×</button><button class="btn" data-skip="-15">↺ 15s</button><button class="btn" data-skip="30">30s ↻</button></div>
