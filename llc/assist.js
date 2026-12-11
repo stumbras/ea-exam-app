@@ -1,3 +1,10 @@
+// Referral codes: ?ref=CODE is kept for 60 days, fills the "Referral code" box and rides along with the form (Dec 11 2026).
+(function(){try{var K="sl_ref",q=new URLSearchParams(location.search).get("ref");q=q&&q.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+if(q&&q.length>=3)localStorage.setItem(K,JSON.stringify({c:q,t:Date.now()}));
+var v=JSON.parse(localStorage.getItem(K)||"null");var code=v&&Date.now()-v.t<5184e6?v.c:"";
+var go=function(){document.querySelectorAll('form[action="/api/intake"]').forEach(function(f){var r=f.querySelector('[name=ref]');if(r&&code&&!r.value)r.value=code;
+f.addEventListener("submit",function(){var c=(r&&r.value||code||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);var p=f.querySelector('[name=page]');if(c&&p&&p.value.indexOf(" ref=")<0)p.value=(p.value+" ref="+c).slice(0,80)})})};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()}catch(e){}})();
 // Floating AI helper: price estimate + AI intake. Small, closed by default, never pops up on its own.
 (function(){
 if(/^\/ai-intake/.test(location.pathname))return;
