@@ -4,7 +4,7 @@
    so they work with no signal and keep playing with the screen locked. Remembers the part and spot you stopped at. */
 var COAH_AUDIO=window.COAH_AUDIO||[];
 (function(){
-const CN="coah-audio-v1",KEY="coah_audio_pos";
+const CN="coah-audio-v2",KEY="coah_audio_pos";
 const url=p=>"audio/coah/"+p.f;
 const ls={get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(_){}}};
 async function cached(p){try{const c=await caches.open(CN);return await c.match(url(p))}catch(_){return null}}
@@ -30,12 +30,12 @@ async function saveAll(btn){let done=0;const c=await caches.open(CN);
     done++;draw()}
   try{const keep=new Set(COAH_AUDIO.map(p=>new URL(url(p),location.href).href));for(const k of await c.keys())if(!keep.has(k.url))await c.delete(k)}catch(_){}
   btn.textContent="✓ All "+done+" parts saved for offline";draw()}
-function open(){if(el){el.remove();el=null}
+function open(){try{caches.delete("coah-audio-v1")}catch(_){}if(el){el.remove();el=null}
   el=document.createElement("div");el.style.cssText="position:fixed;inset:0;z-index:9999;overflow:auto;background:var(--bg,#fff);color:inherit;padding:16px";
   const total=COAH_AUDIO.reduce((a,p)=>a+p.min,0);
   el.innerHTML=`<div style="max-width:640px;margin:0 auto"><button class="btn" data-apx>‹ Back</button>
   <h2 style="margin:10px 0 4px">🎧 Car audio cram</h2>
-  <div class="small muted">Every CO Health fact and question, read aloud. You hear the question, a short pause to answer in your head, then the answer. ${COAH_AUDIO.length} parts, about ${total} minutes. Keeps playing with the screen locked. Picks up where you stopped.</div>
+  <div class="small muted">Every CO Health fact, read aloud by a professional narrator: the point, the correct answer, why, then the answer once more so it sticks. ${COAH_AUDIO.length} parts, about ${total} minutes. Keeps playing with the screen locked. Picks up where you stopped.</div>
   <button class="btn pri" data-apsave style="margin:10px 0;width:100%;padding:14px">⬇ Save all for offline (do this on Wi-Fi)</button>
   <audio controls preload="none" style="width:100%"></audio>
   <div class="row" style="gap:6px;margin:6px 0"><span class="small">Speed:</span><button class="btn" data-rate="1">1×</button><button class="btn" data-rate="1.15">1.15×</button><button class="btn" data-rate="1.3">1.3×</button><button class="btn" data-rate="1.5">1.5×</button><button class="btn" data-skip="-15">↺ 15s</button><button class="btn" data-skip="30">30s ↻</button></div>
