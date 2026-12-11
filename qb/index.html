@@ -14,12 +14,27 @@ body{margin:0;font:16px/1.5 Arial,Helvetica,sans-serif;background:#0A1B33;color:
   const SYNC = "https://sync.solvinglifewith.com", b = "qb";
   const msg = document.getElementById("msg"), say = h => { msg.innerHTML = h; };
   let tok = ""; try { const c = JSON.parse(localStorage.getItem("slCloud") || "null"); tok = (c && c.token) || ""; } catch (e) {}
-  const signin = 'The QuickBooks trainer is for Solving Life Tax partner offices and bookkeeping and tax school students.<br><a class="b" href="/">Sign in on the study app</a><br><small>Sign in with the Google account or email you joined with, then come back to this page.</small>';
-  if (!tok) say(signin);
-  else fetch(SYNC + "/sim/bundle?b=" + b, { headers: { authorization: "Bearer " + tok } }).then(async r => {
-    if (r.status === 401) return say(signin);
-    if (!r.ok) { const j = await r.json().catch(() => ({})); return say((j.error || "The trainer could not load.") + '<br><a class="b" href="mailto:info@solvinglifellc.com">info@solvinglifellc.com</a>'); }
-    const js = await r.text(), s = document.createElement("script"); s.src = URL.createObjectURL(new Blob([js], { type: "text/javascript" })); document.body.appendChild(s);
-  }).catch(() => say("You seem to be offline. The trainer needs a connection to open."));
+  const CID = "184315933690-kq6qmc1qjsi177ht716s3ignsn0osd4u.apps.googleusercontent.com";
+  function signIn(why) {
+    say((why ? why + "<br>" : "") + 'Sign in with the Google account you use for Solving Life LLC. You come right back here.<div id="gbtn" style="margin-top:14px;display:flex;justify-content:center;min-height:44px"></div><small id="gmsg"></small>');
+    const go = () => { try { google.accounts.id.initialize({ client_id: CID, callback: async (r) => { const m = document.getElementById("gmsg"); if (m) m.textContent = "Checking…";
+      try { const x = await fetch(SYNC + "/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id_token: r.credential, src: "qb" }) }), j = await x.json();
+        if (!x.ok || !j.token) { if (m) m.textContent = j.error || "Sign-in did not work. Try again."; return; }
+        const old = (() => { try { return JSON.parse(localStorage.getItem("slCloud") || "null") || {}; } catch (e) { return {}; } })();
+        localStorage.setItem("slCloud", JSON.stringify(Object.assign(old, { token: j.token, email: j.email, name: j.name, acc: j.access ? { access: j.access, usedMs: j.usedMs, limitMs: j.limitMs, at: Date.now() } : null })));
+        tok = j.token; load();
+      } catch (e) { if (m) m.textContent = "No connection. Try again."; } } });
+      google.accounts.id.renderButton(document.getElementById("gbtn"), { theme: "filled_blue", size: "large", shape: "pill", text: "signin_with", width: 280 }); } catch (e) {} };
+    if (window.google && google.accounts) go(); else { const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.onload = go; document.head.appendChild(s); }
+  }
+  function load() {
+    say("Checking your access…");
+    fetch(SYNC + "/sim/bundle?b=" + b, { headers: { authorization: "Bearer " + tok } }).then(async r => {
+      if (r.status === 401) return signIn("");
+      if (!r.ok) { const j = await r.json().catch(() => ({})); return r.status === 403 ? signIn((j.error || "This account is not on the list.") + " Use another account:") : say((j.error || "It could not load.") + '<br><a class="b" href="mailto:info@solvinglifellc.com">info@solvinglifellc.com</a>'); }
+      const js = await r.text(), s = document.createElement("script"); s.src = URL.createObjectURL(new Blob([js], { type: "text/javascript" })); document.body.appendChild(s);
+    }).catch(() => say("You seem to be offline. It needs a connection to open."));
+  }
+  if (!tok) signIn("The QuickBooks trainer is private: Solving Life LLC team, partner offices and school students."); else load();
 }
 </script></body></html>
