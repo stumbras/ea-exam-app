@@ -1,0 +1,30 @@
+{
+ "name": "Solving Life Tax School",
+ "short_name": "Tax School",
+ "description": "Tax Preparer Path by Solving Life LLC: short lessons, natural voices, practice returns and an AI coach.",
+ "start_url": "./?tp=me",
+ "id": "./?tp=me",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0A1B33",
+ "theme_color": "#0A1B33",
+ "icons": [
+  {
+   "src": "icon-tp-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-tp-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-tp-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

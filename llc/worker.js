@@ -211,7 +211,7 @@ async function partnerLead(req, env) {
   await env.DB.prepare("UPDATE partner_leads SET email_notify = ? WHERE id = ?").bind(status, id).run();
   return html("You're on the waitlist", `<p><strong>You're on the waitlist.</strong> Cristy Esplanada, co-owner of Solving Life LLC, will email you at ${esc(email)} to start your free onboarding.</p>
 <p>While you wait, you can start today:</p>
-<ul><li><a href="https://study.solvinglifewith.com/?tp">Open the free Tax Preparer Path course</a></li><li><a href="https://study.solvinglifewith.com/?tp=start">Open the PTIN and EFIN launch checklist</a> (IRS e-file approval can take up to 45 days, so start early)</li><li><a href="/partners">Read the partner terms again</a></li></ul>
+<ul><li><a href="https://study.solvinglifewith.com/?tp=me">Open the free Tax Preparer Path course</a></li><li><a href="https://study.solvinglifewith.com/?tp=start">Open the PTIN and EFIN launch checklist</a> (IRS e-file approval can take up to 45 days, so start early)</li><li><a href="/partners">Read the partner terms again</a></li></ul>
 <p>Questions? <a href="mailto:info@solvinglifellc.com?subject=Partner%20waitlist">info@solvinglifellc.com</a></p>`, 200);
 }
 
