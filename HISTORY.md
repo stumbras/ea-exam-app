@@ -16203,3 +16203,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- Dec 11 2026 (Claude): partner welcome email proven: QA Fake partner form to info@solvinglifellc.com at 12:12 MT delivered both the owner notice and the welcome email (site version d8258e1a). QA lead marked spam in HQ.
