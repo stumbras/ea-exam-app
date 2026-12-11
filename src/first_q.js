@@ -8,7 +8,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const ev=(e,l)=>{try{window.slEv&&slEv(e,l)}catch(_){}};
 let FQ=null; // {part,items:[{it,order}],i,picked,right}
 function answeredHere(){const pre="p"+part+"q";let n=0;for(const k in (S.it||{}))if(k.startsWith(pre))n++;return n}
-function isNew(){try{if(view!=="home"||typeof PARTS==="undefined"||!PARTS[part]||PARTS[part].bk)return false;
+function isNew(){try{if(view!=="home"||typeof PARTS==="undefined"||!PARTS[part]||PARTS[part].bk||PARTS[part].x==="coah")return false;
   if(FQ&&FQ.part===part)return true;return answeredHere()<5}catch(_){return false}}
 function pick(pp){pp=pp||part;const pool=BANK.filter(q=>q.p===pp&&q.t==="q"&&q.opts&&q.opts.length>=3&&!(S.it&&S.it[q.id])&&!/\bnow\b|your state|your (U\.S\. )?Representative/i.test(q.s));
   if(pool.length<5)return null;pool.sort((a,b)=>(a.lv-b.lv)||(Math.random()-.5));
