@@ -1,6 +1,10 @@
 // Ad tracking: ?utm_source=&utm_campaign= is kept for 60 days and rides along with intake forms (page field) and partner forms (heard field) (Dec 11 2026).
 (function(){try{var K="sl_src",u=new URLSearchParams(location.search),so=(u.get("utm_source")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20),ca=(u.get("utm_campaign")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30);
 if(so)localStorage.setItem(K,JSON.stringify({s:so+(ca?"/"+ca:""),t:Date.now()}));
+if(!so&&!localStorage.getItem(K)){var rh="";try{rh=new URL(document.referrer).hostname.replace(/^www\./,"")}catch(e){}
+if(rh&&rh.indexOf("solvinglife")<0){var M=[[/reddit/,"reddit"],[/nextdoor/,"nextdoor"],[/craigslist/,"craigslist"],[/facebook|fb\.com|fb\.me|messenger/,"facebook"],[/instagram/,"instagram"],[/tiktok/,"tiktok"],[/^x\.com|twitter|^t\.co$/,"x"],[/youtube|youtu\.be/,"youtube"],[/linkedin|lnkd/,"linkedin"],[/yelp/,"yelp"],[/quora/,"quora"],[/chatgpt|openai/,"chatgpt"],[/perplexity/,"perplexity"],[/claude\.ai/,"claude"],[/gemini/,"gemini"],[/google/,"google"],[/bing/,"bing"],[/duckduckgo/,"duckduckgo"],[/yahoo/,"yahoo"]],hit="";
+for(var i=0;i<M.length;i++)if(M[i][0].test(rh)){hit=M[i][1];break}
+localStorage.setItem(K,JSON.stringify({s:(hit||"ref-"+rh.replace(/[^a-z0-9.-]/g,"").slice(0,20)),t:Date.now()}))}}
 var v=JSON.parse(localStorage.getItem(K)||"null");var src=v&&Date.now()-v.t<5184e6?v.s:"";if(!src)return;
 var go=function(){document.querySelectorAll('form[action="/api/intake"],form[action="/api/partner"]').forEach(function(f){f.addEventListener("submit",function(){var p=f.querySelector('[name=page]');
 if(p){if(p.value.indexOf(" src=")<0)p.value=(p.value+" src="+src).slice(0,80)}else{var h=f.querySelector('[name=heard]');if(!h){h=document.createElement("input");h.type="hidden";h.name="heard";f.appendChild(h)}if(h.value.indexOf("src=")<0)h.value=(h.value+" src="+src).trim().slice(0,160)}})})};
