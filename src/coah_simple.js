@@ -8,4 +8,5 @@ doNextHtml=function(){try{if(PARTS[part].x!=="coah")return prev?prev():"";
   <h3 style="margin:0 0 4px">Drill</h3><div class="small muted">Answer. Miss one and you get the fact in one line, then it comes back until you know it. Weakest areas first. ${seen} of ${tot} questions seen.</div>
   <button class="btn pri qdgo" data-qd="smart" style="font-size:1.15em;padding:16px">▶ Start drilling · ${n} questions</button>
   <div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-qd="missed" ${miss?"":"disabled"}>Redo my misses · ${miss}</button><button class="btn" data-mock="80">Timed exam · 80 questions</button><button class="btn" data-mock="20">Short exam · 20</button></div>
+  <button class="btn" data-coaudio style="width:100%;margin-top:8px">🎧 Car audio cram · listen offline</button>
   </div></section>`}catch(_){return prev?prev():""}}})();

@@ -7979,7 +7979,7 @@ Q(22,4,2,"Contributions to a health savings account (HSA) within the annual limi
    Rule kept: the right answer is not the longest choice. */
 // ---------- facts ----------
 F(22,1,"Disability income: the key terms","Elimination period: the wait after disability starts before benefits are paid; longer wait = lower premium. Benefit period: how long benefits last. Own occupation: disabled if you cannot do your own job. Any occupation: disabled only if you cannot do any job you are suited for by education, training or experience. Presumptive disability: loss of sight, hearing, speech or use of two limbs counts as total disability automatically.");
-F(22,1,"Partial and residual disability","Partial disability usually pays a set share (often 50%) of the total disability benefit for a limited time. Residual disability pays in proportion to the income lost. Recurrent disability: the same cause returning within a set time (often 6 months) is treated as the same disability, so no new elimination period.");
+F(22,1,"Partial and residual disability","Partial disability usually pays a set share (often 50%) of the total disability benefit for a limited time. Residual disability pays in proportion to the income lost. Recurrent disability: the same or a related cause returning within the time set in the policy is treated as the same disability, so no new elimination period.");
 F(22,1,"Business disability policies","Business overhead expense: pays the business's ongoing costs (rent, utilities, staff wages), not the owner's salary. Key person disability: pays the business when a vital employee is disabled. Disability buy-sell (buyout): funds the purchase of a disabled owner's share, usually with a long elimination period such as a year.");
 F(22,4,"COBRA in short","Applies to employers with 20 or more employees. 18 months after job loss or cut in hours; 29 months if disabled per Social Security; 36 months for dependents after death, divorce, Medicare entitlement of the employee or a child aging out. Premium can be up to 102% of the full cost (150% during the disability extension). Election period: 60 days.");
 F(22,1,"ACA basics","No preexisting condition exclusions. Children can stay on a parent's plan to age 26. Ten essential health benefit categories. No lifetime or annual dollar limits on essential benefits. Preventive care without cost sharing. Metal tiers by actuarial value: bronze 60%, silver 70%, gold 80%, platinum 90%.");
@@ -17191,6 +17191,67 @@ function css(){if(document.getElementById("tpxcss"))return;const st=document.cre
 window.tpxState=X;
 })();
 
+window.COAH_AUDIO=[{"n": 1, "f": "p1.mp3?v=1211", "min": 15, "t": ""}, {"n": 2, "f": "p2.mp3?v=1211", "min": 15, "t": ""}, {"n": 3, "f": "p3.mp3?v=1211", "min": 15, "t": ""}, {"n": 4, "f": "p4.mp3?v=1211", "min": 15, "t": ""}, {"n": 5, "f": "p5.mp3?v=1211", "min": 15, "t": ""}, {"n": 6, "f": "p6.mp3?v=1211", "min": 15, "t": ""}, {"n": 7, "f": "p7.mp3?v=1211", "min": 15, "t": ""}, {"n": 8, "f": "p8.mp3?v=1211", "min": 15, "t": ""}, {"n": 9, "f": "p9.mp3?v=1211", "min": 8, "t": ""}];
+
+/* ================= CO Health: car audio cram (Dec 11, 2026, Solving Life LLC) =================
+   Every CO Health fact and question read aloud: question, pause to answer in your head, then the answer.
+   About 15-minute parts. "Save all for offline" keeps them on the phone (Cache Storage) and plays them from a blob,
+   so they work with no signal and keep playing with the screen locked. Remembers the part and spot you stopped at. */
+var COAH_AUDIO=window.COAH_AUDIO||[];
+(function(){
+const CN="coah-audio-v1",KEY="coah_audio_pos";
+const url=p=>"audio/coah/"+p.f;
+const ls={get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(_){}}};
+async function cached(p){try{const c=await caches.open(CN);return await c.match(url(p))}catch(_){return null}}
+let el=null,au=null,cur=-1,blobUrl=null;
+function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+async function play(i,at){const p=COAH_AUDIO[i];if(!p)return;cur=i;
+  let src=url(p);const r=await cached(p);if(r){try{const b=await r.blob();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(b);src=blobUrl}catch(_){}}
+  au.src=src;au.playbackRate=+(ls.get().rate||1);
+  au.onloadedmetadata=()=>{if(at&&at<au.duration-3)au.currentTime=at};
+  au.play().catch(()=>{});
+  if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:"CO Health audio cram · part "+p.n,artist:"Solving Life LLC",album:"Colorado Accident & Health"});
+    navigator.mediaSession.setActionHandler("nexttrack",()=>play(cur+1));navigator.mediaSession.setActionHandler("previoustrack",()=>play(Math.max(0,cur-1)));
+    navigator.mediaSession.setActionHandler("seekbackward",()=>{au.currentTime=Math.max(0,au.currentTime-15)});navigator.mediaSession.setActionHandler("seekforward",()=>{au.currentTime+=30})}catch(_){}}
+  draw()}
+async function draw(){if(!el)return;const pos=ls.get();let rows="";
+  for(let i=0;i<COAH_AUDIO.length;i++){const p=COAH_AUDIO[i],ok=await cached(p);
+    rows+=`<button class="btn" data-ap="${i}" style="display:block;width:100%;text-align:left;margin:6px 0;${i===cur?"border:2px solid #0e7c66":""}">${i===cur&&au&&!au.paused?"⏸":"▶"} Part ${p.n} · ${p.min} min${p.t?" · "+p.t:""}${ok?" · ✓ offline":""}</button>`}
+  el.querySelector(".aplist").innerHTML=rows||"<p>Audio is being prepared.</p>";
+  const r=+(pos.rate||1);el.querySelectorAll("[data-rate]").forEach(b=>b.style.fontWeight=(+b.dataset.rate===r?"700":"400"))}
+async function saveAll(btn){let done=0;const c=await caches.open(CN);
+  for(const p of COAH_AUDIO){btn.textContent="Saving "+(done+1)+" of "+COAH_AUDIO.length+"…";
+    if(!(await c.match(url(p)))){try{const res=await fetch(url(p),{cache:"no-cache"});if(res.ok)await c.put(url(p),res)}catch(_){btn.textContent="No connection. Try again later.";draw();return}}
+    done++;draw()}
+  try{const keep=new Set(COAH_AUDIO.map(p=>new URL(url(p),location.href).href));for(const k of await c.keys())if(!keep.has(k.url))await c.delete(k)}catch(_){}
+  btn.textContent="✓ All "+done+" parts saved for offline";draw()}
+function open(){if(el){el.remove();el=null}
+  el=document.createElement("div");el.style.cssText="position:fixed;inset:0;z-index:9999;overflow:auto;background:var(--bg,#fff);color:inherit;padding:16px";
+  const total=COAH_AUDIO.reduce((a,p)=>a+p.min,0);
+  el.innerHTML=`<div style="max-width:640px;margin:0 auto"><button class="btn" data-apx>‹ Back</button>
+  <h2 style="margin:10px 0 4px">🎧 Car audio cram</h2>
+  <div class="small muted">Every CO Health fact and question, read aloud. You hear the question, a short pause to answer in your head, then the answer. ${COAH_AUDIO.length} parts, about ${total} minutes. Keeps playing with the screen locked. Picks up where you stopped.</div>
+  <button class="btn pri" data-apsave style="margin:10px 0;width:100%;padding:14px">⬇ Save all for offline (do this on Wi-Fi)</button>
+  <audio controls preload="none" style="width:100%"></audio>
+  <div class="row" style="gap:6px;margin:6px 0"><span class="small">Speed:</span><button class="btn" data-rate="1">1×</button><button class="btn" data-rate="1.15">1.15×</button><button class="btn" data-rate="1.3">1.3×</button><button class="btn" data-rate="1.5">1.5×</button><button class="btn" data-skip="-15">↺ 15s</button><button class="btn" data-skip="30">30s ↻</button></div>
+  <div class="aplist"></div></div>`;
+  document.body.appendChild(el);au=el.querySelector("audio");
+  au.addEventListener("ended",()=>{if(cur+1<COAH_AUDIO.length)play(cur+1);else draw()});
+  au.addEventListener("play",draw);au.addEventListener("pause",()=>{const v=ls.get();v.i=cur;v.t=au.currentTime;ls.set(v);draw()});
+  au.addEventListener("timeupdate",()=>{if(Math.round(au.currentTime)%10===0){const v=ls.get();v.i=cur;v.t=au.currentTime;ls.set(v)}});
+  const v=ls.get();draw();
+  if(v.i!=null&&COAH_AUDIO[v.i]){const b=document.createElement("button");b.className="btn";b.style.cssText="width:100%;margin:4px 0";
+    b.textContent="▶ Continue part "+COAH_AUDIO[v.i].n+" at "+fmt(v.t);b.onclick=()=>{b.remove();play(v.i,v.t)};el.querySelector("audio").before(b)}}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-coaudio],[data-ap],[data-apx],[data-apsave],[data-rate],[data-skip]");if(!t)return;
+  if(t.hasAttribute("data-coaudio")){e.preventDefault();open();return}
+  if(!el||!el.contains(t))return;e.preventDefault();
+  if(t.hasAttribute("data-apx")){const v=ls.get();if(cur>=0){v.i=cur;v.t=au.currentTime;ls.set(v)}au.pause();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=null;el.remove();el=null;cur=-1;return}
+  if(t.hasAttribute("data-apsave")){saveAll(t);return}
+  if(t.hasAttribute("data-rate")){const v=ls.get();v.rate=+t.dataset.rate;ls.set(v);au.playbackRate=v.rate;draw();return}
+  if(t.hasAttribute("data-skip")){au.currentTime=Math.max(0,au.currentTime+(+t.dataset.skip));return}
+  const i=+t.dataset.ap;if(i===cur&&!au.paused){au.pause()}else if(i===cur&&au.src){au.play()}else play(i)});
+})();
+
 /* ================= CO Health: no-nonsense drill panel at the top of the home page (Dec 11, 2026) =================
    Linas: "drill, give info, test me, nothing else". One tap starts an adaptive smart drill (misses come back,
    weakest areas first, a short fact after every miss). Misses and a full timed 80-question mock sit right under it. */
@@ -17201,6 +17262,7 @@ doNextHtml=function(){try{if(PARTS[part].x!=="coah")return prev?prev():"";
   <h3 style="margin:0 0 4px">Drill</h3><div class="small muted">Answer. Miss one and you get the fact in one line, then it comes back until you know it. Weakest areas first. ${seen} of ${tot} questions seen.</div>
   <button class="btn pri qdgo" data-qd="smart" style="font-size:1.15em;padding:16px">▶ Start drilling · ${n} questions</button>
   <div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-qd="missed" ${miss?"":"disabled"}>Redo my misses · ${miss}</button><button class="btn" data-mock="80">Timed exam · 80 questions</button><button class="btn" data-mock="20">Short exam · 20</button></div>
+  <button class="btn" data-coaudio style="width:100%;margin-top:8px">🎧 Car audio cram · listen offline</button>
   </div></section>`}catch(_){return prev?prev():""}}})();
 
 _TY=0;
@@ -17927,7 +17989,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Dec 11 2026 · CO Health law numbers and fairer answer choices";
+const BUILD="Dec 11 2026 · CO Health car audio cram";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
