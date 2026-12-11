@@ -17252,6 +17252,46 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-coaudio],[
   const i=+t.dataset.ap;if(i===cur&&!au.paused){au.pause()}else if(i===cur&&au.src){au.play()}else play(i)});
 })();
 
+/* ================= CO Health: "Hear my misses" adaptive audio (Dec 11, 2026, Solving Life LLC) =================
+   Reads aloud only the questions you missed (drills, 10-question sets, 20/80 exams), newest misses first:
+   the question, the correct answer, why, then "Remember: answer". Uses the phone's own voice, so it works offline
+   and changes every time you drill. Best on-device English voice is picked automatically. */
+(function(){
+const ss=window.speechSynthesis;let q=[],i=0,on=false,box=null,rate=1;
+function voice(){try{const v=ss.getVoices().filter(x=>/^en(-|_)US/i.test(x.lang)||/^en/i.test(x.lang));
+  const pref=[/premium/i,/enhanced/i,/natural/i,/neural/i,/Samantha/i,/Ava/i,/Google US English/i,/Allison/i,/Zoe/i,/Joelle/i];
+  for(const p of pref){const f=v.find(x=>p.test(x.name)&&/en(-|_)US/i.test(x.lang));if(f)return f}
+  return v.find(x=>/en(-|_)US/i.test(x.lang))||v[0]||null}catch(_){return null}}
+function clean(t){return String(t||"").replace(/C\.R\.S\./g,"Colorado statute").replace(/&/g," and ").replace(/(\d)%/g,"$1 percent").replace(/\(([^)]*)\)/g,", $1,").replace(/\s+/g," ").trim()}
+function lines(it){const a=it.opts&&it.ans!=null?it.opts[it.ans]:"";return [clean(it.s),"Answer: "+clean(a)+".",clean(it.ex),"Remember: "+clean(a)+"."]}
+function say(t,done){const u=new SpeechSynthesisUtterance(t);const v=voice();if(v)u.voice=v;u.rate=rate;u.onend=done;u.onerror=done;ss.speak(u)}
+function next(){if(!on)return;if(i>=q.length){on=false;draw("Done. Drill again, then come back: this list changes with every miss.");return}
+  const L=lines(q[i]);let k=0;draw();
+  const step=()=>{if(!on)return;if(k>=L.length){i++;setTimeout(next,700);return}const t=L[k++];if(!t||t==="Answer: ."){step();return}say(t,()=>setTimeout(step,k===1?900:350))};step()}
+function draw(msg){if(!box)return;const it=q[i];box.querySelector(".lsnow").innerHTML=msg?`<b>${msg}</b>`:it?`<div class="small muted">${i+1} of ${q.length}</div><div style="margin:6px 0"><b>${esc(it.s)}</b></div><div>✅ ${esc(it.opts[it.ans])}</div>`:"";
+  box.querySelector("[data-ls='pp']").textContent=on?"⏸ Pause":"▶ Play"}
+function esc(s){return String(s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function open(){if(!ss){alert("This phone has no speech voice.");return}
+  q=missedPool(part,"all").slice(0,60);i=0;on=false;try{rate=+(localStorage.getItem("ls_rate")||1)}catch(_){}
+  if(box)box.remove();box=document.createElement("div");box.style.cssText="position:fixed;inset:0;z-index:9999;overflow:auto;background:var(--bg,#fff);color:inherit;padding:16px";
+  box.innerHTML=`<div style="max-width:640px;margin:0 auto"><button class="btn" data-ls="x">‹ Back</button>
+  <h2 style="margin:10px 0 4px">🎧 Hear my misses</h2><div class="small muted">${q.length?`${q.length} questions you missed, newest first. Each one: the question, the right answer, why, then the answer again.`:"No misses yet. Drill 10 questions or take a short exam first, then come back."} Uses your phone's voice, works offline. Keep the screen on while it plays.</div>
+  <div class="lsnow" style="margin:14px 0;min-height:70px"></div>
+  <div class="row" style="gap:6px"><button class="btn pri" data-ls="pp" style="padding:14px 22px">▶ Play</button><button class="btn" data-ls="prev">⏮</button><button class="btn" data-ls="skip">⏭</button>
+  <span class="small" style="margin-left:6px">Speed</span><button class="btn" data-lr="0.9">0.9×</button><button class="btn" data-lr="1">1×</button><button class="btn" data-lr="1.2">1.2×</button></div></div>`;
+  document.body.appendChild(box);draw()}
+function stop(){on=false;try{ss.cancel()}catch(_){}}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-hearmiss],[data-ls],[data-lr]");if(!t)return;
+  if(t.hasAttribute("data-hearmiss")){e.preventDefault();open();return}
+  if(!box||!box.contains(t))return;e.preventDefault();const a=t.dataset.ls;
+  if(t.dataset.lr){rate=+t.dataset.lr;try{localStorage.setItem("ls_rate",rate)}catch(_){}return}
+  if(a==="x"){stop();box.remove();box=null;return}
+  if(a==="pp"){if(on){stop();draw()}else if(q.length){on=true;if(i>=q.length)i=0;next()}return}
+  if(a==="skip"){stop();i=Math.min(q.length,i+1);on=true;next();return}
+  if(a==="prev"){stop();i=Math.max(0,i-1);on=true;next();return}});
+try{ss&&ss.getVoices();if(ss)ss.onvoiceschanged=()=>{}}catch(_){}
+})();
+
 /* ================= CO Health: no-nonsense drill panel at the top of the home page (Dec 11, 2026) =================
    Linas: "drill, give info, test me, nothing else". One tap starts an adaptive smart drill (misses come back,
    weakest areas first, a short fact after every miss). Misses and a full timed 80-question mock sit right under it. */
@@ -17262,6 +17302,7 @@ doNextHtml=function(){try{if(PARTS[part].x!=="coah")return prev?prev():"";
   <h3 style="margin:0 0 4px">Drill</h3><div class="small muted">Answer. Miss one and you get the fact in one line, then it comes back until you know it. Weakest areas first. ${seen} of ${tot} questions seen.</div>
   <button class="btn pri qdgo" data-qd="smart" style="font-size:1.15em;padding:16px">▶ Start drilling · ${n} questions</button>
   <button class="btn pri" data-coaudio style="font-size:1.15em;padding:16px;width:100%;margin-top:8px;background:#F4B740;color:#0A1B33;border-color:#F4B740">🎧 Car audio · 2 hours · works offline</button>
+  <button class="btn" data-hearmiss style="width:100%;margin-top:8px;padding:14px;font-size:1.05em">🎧 Hear my misses${miss?` · ${miss}`:""} · adapts to you</button>
   <div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-qd="missed" ${miss?"":"disabled"}>Redo my misses · ${miss}</button><button class="btn" data-mock="80">Timed exam · 80 questions</button><button class="btn" data-mock="20">Short exam · 20</button></div>
   </div></section>`}catch(_){return prev?prev():""}}})();
 
@@ -17989,7 +18030,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Dec 11 2026 · CO Health audio button on top";
+const BUILD="Dec 11 2026 · CO Health hear my misses";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
