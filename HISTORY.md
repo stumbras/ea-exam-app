@@ -14802,3 +14802,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- Dec 11 2026 (Claude): HQ sl-board live changes (rollback to 95584795 if needed): removed "Filipino-American" from AI text/phone intake, SOPs and link board; AI now says no hourly/per-return jobs, only partners and referral partners; referral program now $20 per personal return, $30 per business/small business return (cfg biz), $100 per office; referral codes = last name (SMITH, then SMITH2); kit, terms and Referrals page updated. Final version 31af24a0, verified on the live Referrals page. Craigslist gig ad rewritten to partner + referral only (no $50 piecework), verified live. Telnyx: expedite request sent from info@solvinglifewith.com; Telnyx says carrier review cannot be expedited and nothing is missing. Unused Telnyx org invite deleted.
