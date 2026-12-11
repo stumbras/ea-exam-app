@@ -38,7 +38,7 @@ async function csReconcile(saved){if(csMerging>2)return false;csRecoverLocal();
 
 function csChip(){const el=document.getElementById("sync"),tx=document.getElementById("synctext");if(!el||!tx)return;
   el.style.cursor="pointer";el.title=cs?"Progress saved to your Google account":"Sign in with Google to keep your progress on every device";
-  el.classList.toggle("ok",!!cs);tx.textContent=cs?("☁️ Saved to "+(cs.email||"your account")):"☁️ Sign in to save progress"}
+  el.classList.toggle("ok",!!cs);tx.textContent=cs?("☁️ Saved to "+(cs.email||"your account")):"☁️ Free sign-in · save progress"}
 const _setSync=window.setSync;if(typeof _setSync==="function")window.setSync=function(){_setSync.apply(this,arguments);csChip()};
 function csApply(data){try{localStorage.setItem("ea-drill-before-restore",localStorage.getItem(LKEY)||"")}catch(_){}
   try{localStorage.setItem(LKEY,data);sessionStorage.setItem("slCloudPulled","1")}catch(_){}location.reload()}
@@ -84,7 +84,7 @@ function csModal(){let m=document.getElementById("csmodal");if(!m){m=document.cr
    <div style="font-size:22px;font-weight:800;margin-bottom:6px">☁️ Keep your progress</div>
    ${cs?`<p style="margin:0 0 10px">Signed in as <b>${esc(cs.email||"")}</b>. Your progress in every Solving Life app saves to your Google account${when?` (last saved ${when})`:""}.</p>
      <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="csnow" class="btn">Save now</button><button id="csout" class="btn ghost">Sign out</button><button id="csx" class="btn ghost">Close</button></div>`
-   :`<p style="margin:0 0 12px">Sign in with Google or an email code to save your progress and continue on any phone or computer. We only use your name and email to find your saved progress.</p>
+   :`<p style="margin:0 0 12px"><b>Signing in is free.</b> It only saves your progress, nothing else. No card, no payment.</p><p style="margin:0 0 12px">Sign in with Google or an email code to save your progress and continue on any phone or computer. We only use your name and email to find your saved progress.</p>
      <div id="csbtn" style="min-height:44px;display:flex;justify-content:center"></div>
      ${csMailHtml()}
      <p style="font-size:13px;opacity:.75;margin:12px 0 0">${Date.now()<1798786799000?"<b>Free through Dec 31:</b> every app is open, no sign-in needed. Sign in only to save your progress on all your devices. No card. ":"Signing in starts your free hour and saves your progress. "}<a href="https://solvinglifewith.com/privacy.html" target="_blank" rel="noopener">Privacy</a></p>

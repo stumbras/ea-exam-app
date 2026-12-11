@@ -1,0 +1,30 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();let ok=0,bad=0;const T=(n,v)=>{v?ok++:(bad++,console.log("FAIL",n))};const errs=[];
+for(const [name,opt] of [["phone",{...devices['iPhone 13']}],["laptop",{viewport:{width:1366,height:800}}]]){const c=await b.newContext(opt);const p=await c.newPage();p.on('pageerror',e=>errs.push(name+": "+String(e).slice(0,200)));
+  const audio=[];p.on('request',r=>{if(/audio\/tp\//.test(r.url()))audio.push(r.url())});
+  await p.route('**/api/board',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({team:true,rows:[{name:"QA Fake One",email:"qa1@example.com",done:9,total:41,xp:120,streak:3,t:Date.now()},{name:"QA Fake Two",done:2,total:41,xp:20,streak:1,me:true}]})}));
+  await p.goto('http://localhost:8765/ea-exam-app/?tp=me');await p.waitForTimeout(3500);
+  // old progress must survive: seed like an existing learner, re-render
+  await p.evaluate(()=>{const t=TPS();t.done.u0a=Date.now();t.done.u0b=Date.now();t.joined=1;const j=TJX.S();j.wins.hello=Date.now();persist();localStorage.setItem("slCloud",JSON.stringify({token:"QA",email:"qa@example.com"}));renderTp()});await p.waitForTimeout(900);
+  T(name+": path home has flashing next step",await p.evaluate(()=>!!document.querySelector(".tpx-today .tpx-do")&&/do this next/i.test(document.querySelector(".tpx-do").innerText)));
+  T(name+": achievements show earned badge",await p.evaluate(()=>document.querySelectorAll(".tpx-b").length===14&&document.querySelectorAll(".tpx-b.on").length>=1));
+  T(name+": leaderboard rows",await p.evaluate(()=>document.querySelectorAll(".tpx-lr").length===2&&!!document.querySelector(".tpx-lr.me")));
+  T(name+": road, install and refresh",await p.evaluate(()=>!!document.querySelector(".tpx-road")&&!!document.querySelector(".tpx-inst")&&!!document.querySelector('[data-tpx="refresh"]')));
+  T(name+": progress kept",await p.evaluate(()=>!!S.set.tp.done.u0a&&!!S.set.tp.done.u0b));
+  T(name+": no sideways scroll (home)",await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await p.screenshot({path:'tmp/tpx_home_'+name+'.jpg',type:'jpeg',quality:72,fullPage:true});
+  await p.evaluate(()=>{window.TPJ=1;tpv={s:"les",id:"u0c",i:0,u:"",tj:1};renderTp();window.scrollTo(0,0)});await p.waitForTimeout(500);
+  T(name+": lesson tools",await p.evaluate(()=>!!document.querySelector("select[data-tpxv]")&&!!document.querySelector('.tpx-a[href^="/sim/"][target="_blank"]')&&!!document.querySelector('[data-tpx="coach"]')&&!!document.querySelector(".tpx-prog")));
+  T(name+": buttons at least 44 px",await p.evaluate(()=>[...document.querySelectorAll(".tp button,.tp .tpx-a")].every(x=>x.getBoundingClientRect().height>=44)));
+  await p.click('[data-tp="listen"]');await p.waitForTimeout(1500);
+  T(name+": natural female recording requested",audio.some(u=>/audio\/tp\/f\/[0-9a-f]{8}\.mp3/.test(u)));
+  await p.click('[data-tp="stop"]');await p.selectOption("select[data-tpxv]","m");await p.waitForTimeout(300);await p.click('[data-tp="listen"]');await p.waitForTimeout(1200);
+  T(name+": male voice saved and requested",await p.evaluate(()=>S.set.tp.voice==="m")&&audio.some(u=>/audio\/tp\/m\//.test(u)));
+  await p.click('[data-tp="stop"]');
+  await p.route('**/api/tutor',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,text:"QA coach answer."})}));
+  await p.click('[data-tpx="coach"]');await p.waitForTimeout(300);await p.click('[data-tpx="ask:simple"]');await p.waitForTimeout(700);
+  T(name+": coach answers in the lesson",await p.evaluate(()=>/QA coach answer/.test((document.querySelector(".tpx-out")||{}).innerText||"")));
+  T(name+": no sideways scroll (lesson)",await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await p.screenshot({path:'tmp/tpx_les_'+name+'.jpg',type:'jpeg',quality:72,fullPage:true});
+  T(name+": tax school manifest",await p.evaluate(()=>/manifest-tp/.test(document.querySelector('link[rel="manifest"]').href)));
+  await c.close()}
+console.log("ok",ok,"bad",bad,"errors",errs);await b.close()})();

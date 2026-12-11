@@ -160,4 +160,6 @@ window.addEventListener("pageshow",()=>{try{if(typeof view!=="undefined"&&view==
 window.tjReport=function(){tjSim();const j=tjS(),A=tjAll(),nx=tjNext(),T=tjTimes(),sims={};Object.keys(j.sim).forEach(k=>{const r=j.sim[k];sims[k]={b:r.b,secs:Math.round(r.secs||0),ex:r.ex||0,t:r.t||0}});
   const ls={};Object.keys(j.ls).forEach(k=>ls[k]=Math.round(j.ls[k]));
   return{ready:tjReady(),xp:tjXP(),streak:tjStreak(),steps:A.filter(a=>tjDone(a.s)).length,total:A.length,next:nx?tjTitle(nx.s):"done",stage:nx?nx.g.t:"done",today:T.today,week:T.week,tot:T.total,days:T.days,asks:j.asks||0,skills:Object.fromEntries(Object.entries(tjSkills()).map(([k,v])=>[k,v.p])),sims,ls,at:j.at||0}};
+/* for tp_plus.js (Dec 11 2026): achievements, leaderboard, next-step button */
+window.TJX={S:tjS,next:tjNext,xp:tjXP,streak:tjStreak,name:tjName,icon:tjIcon,title:tjTitle,wrapHome:function(f){const o=tjHome;tjHome=function(){return f(o)}}};
 }catch(_){}})();
