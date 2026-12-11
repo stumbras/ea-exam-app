@@ -20884,3 +20884,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-11 14:31 MT: HQ sl-board: new-lead phone alert now titled 'NEXTDOOR lead:' when the lead came from a Nextdoor ad link (utm_source=nextdoor), Linas's yes 14:27. Version 2430ed18-a376-48ab-8c95-bc5c43c7c21b, rollback d490a944-0755-4102-8e08-2d6debc898a2. 51 modules and all bindings unchanged; alert job ran 21:30Z with no error. Not yet proven with a real Nextdoor lead. Nextdoor pictures (8 from site + 2 new ad graphics) in Drive Marketing > Nextdoor pictures.
