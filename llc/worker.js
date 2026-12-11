@@ -206,6 +206,12 @@ async function partnerLead(req, env) {
   if (hook.startsWith("https://")) {
     await fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(row) }).catch(() => null);
   }
+  // Standard partner auto-reply (approved Dec 11 2026): the applicant ticked "agree to be contacted by email". Signed Cristy.
+  if (env.RESEND_API_KEY || env.HQ) {
+    const first = (name.split(/\s+/)[0] || "there").slice(0, 40);
+    const r = await sendMail(env, { ...siteConfig(env), notify }, email, "Welcome to the Solving Life LLC partner program: your next steps", partnerWelcome(first, review)).catch(() => ({ ok: false }));
+    status += r && r.ok ? "+welcome" : "+welcome-failed";
+  }
   const alerted = await partnerAlert(env, "website form", name, business, state, hasPtin, hasEfin);
   if (status === "skipped" && alerted === "alerted") status = "ntfy";
   await env.DB.prepare("UPDATE partner_leads SET email_notify = ? WHERE id = ?").bind(status, id).run();
@@ -640,6 +646,52 @@ function mailtoFallback(kind, name, email, mobile, situation) {
   return `<p>The form store is not connected yet. Your answers were not saved on the server.</p>
   <p><a href="mailto:${esc(EMAIL)}?subject=${subject}&amp;body=${body}">Email this request to ${esc(EMAIL)}</a> or text ${esc(TEXT_NUMBER_DISPLAY)}.</p>
   <p>Do not include a Social Security number or documents in that email.</p>`;
+}
+
+function partnerWelcome(first, review) {
+  const cost = review
+    ? "YOUR COSTS\n$300 for the season. For offices in your state the per-return part is agreed in writing and billed by invoice; I'll send you the details. You keep 100% of what you charge."
+    : "YOUR COSTS\n$300 for the whole season + $15 per return. You keep 100% of what you charge.\nExample (not a promise, just the math): 40 clients x $175 = $7,000. Your cost: $300 + $600 = $900. You keep about $6,100.";
+  return [
+    "Hi " + first + ", it's Cristy from Solving Life LLC! Thanks for joining the partner waitlist. Here's the full picture: your own tax business, with us behind you every step.",
+    "",
+    "WHAT YOU CAN CHARGE (you set your prices)",
+    "Chains and CPAs charge a lot: the average paid preparer charges about $185 for a basic return, chain stores $120-$230 for a simple federal + state, and $250-$450+ for self-employed. Fair prices that beat them still earn well, for example:",
+    "- Simple W-2 return (federal + state): $100-$150",
+    "- Family with kids and credits: $150-$250",
+    "- Gig workers or self-employed: $200-$350",
+    "- Itemized deductions or a rental: add $50-$100",
+    "We give you a ready price list you can use as-is.",
+    "",
+    "HOW YOU GET PAID",
+    "Clients can pay your fee straight out of their refund (refund transfer through a bank product), or by card, Zelle or cash. We show you exactly how.",
+    "",
+    cost,
+    "",
+    "GETTING STARTED IS EASIER THAN YOU THINK",
+    "1. PTIN (your preparer ID): one online IRS form, about 15 minutes, small yearly fee.",
+    "2. EFIN (your e-file number): an online IRS application plus one fingerprint appointment. The IRS can take up to about 45 days, so start now. We walk you through every screen.",
+    "3. Free training: our Tax Preparer Path course on your phone, no experience needed.",
+    "4. Join: we set up your own office in professional tax software with your business name, plus a client portal and app for your clients.",
+    "",
+    "FINDING CLIENTS",
+    "Start with people who already know you: your family group chat, coworkers, church, neighbors, friends who drive for Uber or DoorDash, small business owners you know. We give you ready-made texts, flyers and posts.",
+    "",
+    "NOT READY YET? Be a Referral Partner: send people to us with your code (usually your last name) and earn $20 per personal return and $30 per business return.",
+    "",
+    "NEXT STEPS",
+    "1. Start the free course: https://study.solvinglifewith.com/?tp=me",
+    "2. Open your launch checklist: https://study.solvinglifewith.com/?tp=start",
+    "3. Partner details: https://www.solvinglifellc.com/partners",
+    "4. Get your PTIN (IRS): https://www.irs.gov/tax-professionals/ptin-requirements-for-tax-return-preparers",
+    "5. Become an Authorized IRS e-file Provider (IRS): https://www.irs.gov/e-file-providers/become-an-authorized-e-file-provider",
+    "",
+    "Just reply to this email with any question. I'll personally follow up to start your onboarding.",
+    "",
+    "Cristy",
+    "Solving Life LLC",
+    "(720) 640-1644 | info@solvinglifellc.com | https://www.solvinglifellc.com"
+  ].join("\n");
 }
 
 async function sendMail(env, cfg, to, subject, text) {
