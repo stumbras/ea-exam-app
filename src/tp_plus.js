@@ -32,7 +32,7 @@ function coachBox(l){if(!X.coach)return "";const e=esc;return `<div class="tpx-c
   <div class="tpx-chips"><button data-tpx="ask:simple">Explain it simpler</button><button data-tpx="ask:example">Give me an example</button><button data-tpx="ask:quiz">Quiz me</button><button data-tpx="ask:why">Why does this matter?</button></div>
   <textarea id="tpxq" placeholder="Type your question…" aria-label="Question for the coach"></textarea><button class="tpbtn" data-tpx="ask" ${X.busy?"disabled":""} style="width:100%">${X.busy?"Thinking…":"Ask ›"}</button>
   ${X.out?`<div class="tpx-out">${e(X.out)}</div>`:""}</div>`}
-const oLes=tpLes;tpLes=function(){let h=oLes();const l=tpLesson(tpv.id);if(!l)return h;const n=l.s.length,i=Math.min(tpv.i||0,n);
+const oLes=tpLes;tpLes=function(){let h=oLes();h=h.replace(/(<div class="tpslide" id="tpslide">[\s\S]*?<h3>[\s\S]*?<\/h3><p>)([\s\S]*?)(<\/p>)/,(m,x,t,z)=>x+t.replace(/([.!?])\s+(?=[A-Z0-9“"$])/g,"$1\n")+z);const l=tpLesson(tpv.id);if(!l)return h;const n=l.s.length,i=Math.min(tpv.i||0,n);
   const k=h.indexOf('<h2 style="margin-top:12px">');if(k>=0){const bar=i<n?`<div class="tpx-prog" aria-hidden="true"><i style="width:${Math.round((i+1)/(n+l.q.length)*100)}%"></i></div><div class="tpx-count">Card ${i+1} of ${n} · then ${l.q.length} quick questions</div>`:`<div class="tpx-prog" aria-hidden="true"><i style="width:${Math.min(100,Math.round((n+(tpv.qi||0))/(n+l.q.length)*100))}%"></i></div>`;h=h.slice(0,k)+tools()+bar+h.slice(k)}
   if(i<n)h+=coachBox(l);
   else if((tpv.qi||0)>=l.q.length){let nx=null;try{nx=tjNext()}catch(_){}
@@ -107,7 +107,15 @@ const oTH=tpHome;tpHome=function(){let h=oTH();let nx=null,started=false;try{nx=
 function signCard(){return tok()?"":`<div class="card tpx-sign"><h3>☁️ Save your progress (free)</h3><div class="tpx-note" style="margin:0 0 10px">Sign in with Google. It is free, with no card. It only saves your progress so you can continue on any phone or computer.</div><button class="tpbtn" data-tpx="signin" style="width:100%">Sign in with Google, free ›</button></div>`}
 /* ----- 7. look ----- */
 function css(){if(document.getElementById("tpxcss"))return;const st=document.createElement("style");st.id="tpxcss";st.textContent=`
-.tp{max-width:820px}.tp h1{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.tp{max-width:820px;color:var(--fg,#0A1B33)}.tp h2{color:var(--fg,#0A1B33);font-size:21px}.tp .tpbtn.alt{color:var(--fg,#0A1B33);font-weight:700}
+.tp .tpslide p{font-weight:400;font-size:19px;line-height:1.65;color:#F3F6FA}.tp .tpslide h3{margin-bottom:12px}
+.tp .tppaper{transform:none;padding:16px;border-radius:14px}.tp .tppt b{font-size:18px}.tp .tppt span{font-size:13px;color:#44403c}
+.tp .tppr{font-size:16.5px;line-height:1.35;padding:10px 6px;color:#1c1917}.tp .tppr span small{font-size:14.5px;line-height:1.45;color:#292524;margin-top:3px}.tp .tppr i{font-size:14px;color:#44403c}.tp .tppr.tpph em{font-size:13px;color:#44403c}
+.tp .tpsrc,.tp .tpsrc a{color:var(--fg,#0A1B33)}.tp .tpsrc a{text-decoration:underline}
+.tp .tppt span{font-size:15px}.tp .tppr span small{font-size:16px;font-weight:500}.tp .tppr i{font-size:15px}.tp .tppr.tpph em{font-size:15px}
+.tp .tpcard span{font-size:14.5px}.tp .tpcard b{font-size:17px}.tp .tpq>span{font-size:15px!important;opacity:1!important}.tp .tpsrc{font-size:15px}.tp .tpwhy{font-size:16px}
+.tj small,.tj .card small{font-size:14px}.tpx-lr small{font-size:14px!important}.tpx-b span{font-size:13.5px!important}.tpx-note{font-size:15px!important}.tpx-foot small{font-size:14px!important}.tpx-road li span{font-size:15px!important}.tpx-coach>span{font-size:15px!important}
+.tpx-count{opacity:1!important;font-size:14.5px!important;font-weight:600}.tp h1{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
 .tp .tpbtn{border-radius:14px;box-shadow:0 1px 0 rgba(10,27,51,.08);transition:transform .12s,filter .12s}.tp .tpbtn:active{transform:scale(.97)}
 .tp .tpbtn:not(.alt):not(.gold){background:#0E7C66}.tp .tpbtn:not(.alt):not(.gold):hover{filter:brightness(1.08)}
 .tp .tpbtn.alt{background:rgba(10,27,51,.07);border:1px solid rgba(10,27,51,.1)}
@@ -121,7 +129,7 @@ function css(){if(document.getElementById("tpxcss"))return;const st=document.cre
 .tpx-v select{font:inherit;font-weight:600;font-size:15px;min-height:40px;border:0;background:transparent;color:inherit;max-width:190px}
 .tpx-a{display:inline-flex;align-items:center;text-decoration:none}
 .tpx-prog{height:8px;border-radius:99px;background:rgba(10,27,51,.1);overflow:hidden;margin-top:12px}.tpx-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0E7C66,#F4B740);transition:width .4s}
-.tpx-count{font-size:13px;opacity:.75;margin:6px 2px 0}
+.tpx-count{margin:6px 2px 0}
 .tpx-coach{margin-top:14px;padding:16px;border-radius:20px;background:rgba(14,124,102,.08);border:1.5px solid rgba(14,124,102,.35);display:flex;flex-direction:column;gap:8px}.tpx-coach>b{font-size:17px}.tpx-coach>span{font-size:14px;opacity:.8}
 .tpx-chips{display:flex;gap:8px;flex-wrap:wrap}.tpx-chips button{min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid #0E7C66;background:transparent;color:inherit;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
 .tpx-coach textarea{width:100%;box-sizing:border-box;min-height:70px;border-radius:12px;border:1.5px solid rgba(10,27,51,.25);padding:10px;font:inherit;font-size:16px;background:rgba(255,255,255,.7);color:#0A1B33}
