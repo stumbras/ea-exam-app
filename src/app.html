@@ -2241,7 +2241,7 @@ function newSess(mode,q,n,entries,newIds){
   const queue=entries||q.map(i=>mkEntry(i));
   const ahead=aheadNote;aheadNote=false;const p0=partStats(part);sess={p0,ahead,mode,newIds:newIds||[],queue,pos:0,done:0,correct:0,missed:[],answers:{},flags:{},
     start:Date.now(),limit:mode==="mock"?Math.round(n*mpq(part)*60):0,qstart:Date.now(),phase:"ask",sel:null,requeued:{},total:queue.filter(e=>!e.learn).length};
-  view="session";render();window.scrollTo(0,0);tick();
+  view="session";render();qTop();tick();
 }
 function interleave(list){ // mix domains so reviews aren't blocked by topic
   const by={};list.forEach(i=>(by[i.d]=by[i.d]||[]).push(i));const keys=Object.keys(by);const out=[];
@@ -2357,7 +2357,14 @@ function submitTyped(val){const s=sess,cur=s.queue[s.pos],it=BYID[cur.id],V=view
   record(ok,true)}
 function advance(){const s=sess;s.pos++;s.phase="ask";s.sel=null;s.typed="";s.qstart=Date.now();if(s.pos>=s.queue.length)return finish();
   if(s.mode!=="mock"&&s.done>0&&s.done%10===0&&s.cpAt!==s.done){s.cpAt=s.done;s.cp=true} // recalculate everything every 10 answers
-  render();window.scrollTo(0,0)}
+  render();qTop()}
+/* Dec 12 2026, reported on iPhone: after Next the new question opened part way down and had to be pushed up by hand.
+   qTop() puts the question card right under the sticky top bar, after the page has been laid out, so the whole
+   question and its answers are on screen. */
+function qTop(){const go=()=>{try{const c=document.querySelector("#view .card .meta");const card=c?c.closest(".card"):null;if(!card){window.scrollTo(0,0);return}
+  let off=8;document.querySelectorAll(".navin").forEach(n=>{const cs=getComputedStyle(n);if((cs.position==="sticky"||cs.position==="fixed")&&n.offsetParent!==null)off=Math.max(off,n.getBoundingClientRect().height+8)});
+  const y=card.getBoundingClientRect().top+window.scrollY-off;window.scrollTo({top:Math.max(0,y),behavior:"instant"})}catch(_){window.scrollTo(0,0)}};
+  go();requestAnimationFrame(()=>{go();setTimeout(go,60)})}
 /* in EA Parts 1 to 3 "readiness" means the predicted score on the top card; this older blend of coverage and memory is called "Path covered" there */
 function rdLabel(){try{return typeof XPU!=="undefined"&&XPU[part]?"Path covered":"Overall readiness"}catch(_){return"Overall readiness"}}
 function liveLine(){const b=partStats(part);touchDay();return `Learned ${b.fl}/${b.ft} · strength ${pc(b.strength)} · readiness ${pc(b.readyX)} · ${S.day.n} answers today`}
@@ -2473,8 +2480,8 @@ document.addEventListener("click",e=>{
   if(b.dataset.conf!==undefined){submitAnswer(b.dataset.conf==="1");return}
   if(b.id==="reveal"){sess.phase="shown";render();return}
   if(b.dataset.rate!==undefined){rateCard(+b.dataset.rate);return}
-  if(b.id==="cpgo"){sess.cp=false;sess.qstart=Date.now();render();window.scrollTo(0,0);return}
-  if(b.id==="learned"){sess.pos++;sess.qstart=Date.now();render();window.scrollTo(0,0);return}
+  if(b.id==="cpgo"){sess.cp=false;sess.qstart=Date.now();render();qTop();return}
+  if(b.id==="learned"){sess.pos++;sess.qstart=Date.now();render();qTop();return}
   if(b.id==="flagitem"){const id=sess.queue[sess.pos].id;S.flag[id]=S.flag[id]?0:1;persist();b.textContent=S.flag[id]?"Flagged for checking":"Flag: looks wrong";return}
   if(b.id==="check"){submitTyped($("#typed").value);return}
   if(typeof calcTeachClick==="function"&&calcTeachClick(b))return;
@@ -2482,7 +2489,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.jump!==undefined){sess.pos=+b.dataset.jump;render();return}
   if(b.id==="prev"){sess.pos=Math.max(0,sess.pos-1);render();return}
   if(b.id==="flag"){sess.flags[sess.pos]=!sess.flags[sess.pos];render();return}
-  if(b.id==="next"){if(sess.mode==="mock"){if(sess.pos<sess.queue.length-1){sess.pos++;render()}else finishMock()}else advance();return}
+  if(b.id==="next"){if(sess.mode==="mock"){if(sess.pos<sess.queue.length-1){sess.pos++;render();qTop()}else finishMock()}else advance();return}
   if(b.id==="quit"){if(sess.mode==="mock")finishMock();else if(sess.done)finish();else{clearInterval(timerId);sess=null;view="home";render()}return}
   if(b.id==="home"){sess=null;view="home";render();window.scrollTo(0,0);return}
   if(b.id==="redo"){newSess("weak",[...new Set(sess.missed)].map(id=>BYID[id]));return}
@@ -2492,9 +2499,9 @@ document.addEventListener("change",e=>{if((e.target.id==="bkfile"||e.target.data
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.prior;if(k){S.set.prior=S.set.prior||{};if(e.target.value==="")delete S.set.prior[k];else S.set.prior[k]=Math.max(0,Math.min(100,+e.target.value||0));persist()}});
 document.addEventListener("keydown",e=>{
   if(view!=="session"||!sess||e.target.tagName==="INPUT")return;
-  if(sess.cp){if(e.key==="Enter"){sess.cp=false;sess.qstart=Date.now();render();window.scrollTo(0,0)}return}
+  if(sess.cp){if(e.key==="Enter"){sess.cp=false;sess.qstart=Date.now();render();qTop()}return}
   if(sess.mode==="cards"){if(sess.phase==="ask"&&(e.key===" "||e.key==="Enter")){e.preventDefault();sess.phase="shown";render()}else if(sess.phase==="shown"&&"1234".includes(e.key))rateCard(+e.key-1);return}
-  if(sess.queue[sess.pos].learn){if(e.key==="Enter"){sess.pos++;sess.qstart=Date.now();render();window.scrollTo(0,0)}return}
+  if(sess.queue[sess.pos].learn){if(e.key==="Enter"){sess.pos++;sess.qstart=Date.now();render();qTop()}return}
   const it=BYID[sess.queue[sess.pos].id];
   const k="abcd".indexOf(e.key.toLowerCase());const n="1234".indexOf(e.key);const idx=k>=0?k:n;
   const V4=view4(sess.queue[sess.pos],it);if(V4.kind==="typed"){if(sess.phase==="shown"&&e.key==="Enter")advance();return}const ord=V4.order;

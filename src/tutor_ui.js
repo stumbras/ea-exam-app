@@ -1,7 +1,7 @@
 /* ---------- TUTOR (Dec 7 2026): "Explain my mistake" and "Ask the tutor" on the answer screen of EA Parts 1-3,
    Series 65 and EDPNA. Server: sync.solvinglifewith.com POST /api/tutor (sync/tutor.js), signed-in users only (token from cloud_sync.js).
    EA current window (EAY 2026) sends ea1/ea2/ea3 (tax year 2025); the next window (EAY 2027) sends ea_next (tax year 2026). ---------- */
-function tutorExam(p){if(p>=1&&p<=3)return EAY===2027?"ea_next":"ea"+p;return p===5?"s65":p===6?"edpna":""}
+function tutorExam(p){if(p>=1&&p<=3)return EAY===2027?"ea_next":"ea"+p;return p===5?"s65":p===6?"edpna":+p===22?"co_ah":+p===23?"co_prop":+p===24?"co_cas":""}
 let tuBusy=false;const TU_URL="https://sync.solvinglifewith.com/api/tutor";
 function tutorToken(){try{const c=JSON.parse(localStorage.getItem("slCloud")||"null");return c&&c.token||""}catch(_){return ""}} // cloud_sync.js keeps its session here (its code is private to its own scope)
 function tutorHtml(it,ok){if(!tutorExam(it.p))return "";

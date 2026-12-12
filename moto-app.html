@@ -16451,7 +16451,7 @@ setTimeout(codeRedeemNow,3000);setInterval(codeRedeemNow,15000);
 /* ---------- TUTOR (Dec 7 2026): "Explain my mistake" and "Ask the tutor" on the answer screen of EA Parts 1-3,
    Series 65 and EDPNA. Server: sync.solvinglifewith.com POST /api/tutor (sync/tutor.js), signed-in users only (token from cloud_sync.js).
    EA current window (EAY 2026) sends ea1/ea2/ea3 (tax year 2025); the next window (EAY 2027) sends ea_next (tax year 2026). ---------- */
-function tutorExam(p){if(p>=1&&p<=3)return EAY===2027?"ea_next":"ea"+p;return p===5?"s65":p===6?"edpna":""}
+function tutorExam(p){if(p>=1&&p<=3)return EAY===2027?"ea_next":"ea"+p;return p===5?"s65":p===6?"edpna":+p===22?"co_ah":+p===23?"co_prop":+p===24?"co_cas":""}
 let tuBusy=false;const TU_URL="https://sync.solvinglifewith.com/api/tutor";
 function tutorToken(){try{const c=JSON.parse(localStorage.getItem("slCloud")||"null");return c&&c.token||""}catch(_){return ""}} // cloud_sync.js keeps its session here (its code is private to its own scope)
 function tutorHtml(it,ok){if(!tutorExam(it.p))return "";
@@ -16562,7 +16562,7 @@ function coAsk(){if(coBusy)return;const tok=typeof tutorToken==="function"?tutor
   const show=t=>{coAi=t;const o=document.getElementById("coaiout");if(o){o.hidden=false;o.textContent=t}};
   if(!tok){show("Sign in to ask the AI coach. Your plan above works without it.");if(typeof window.slCloudOpen==="function")window.slCloudOpen();return}
   const C=coStats(),pc=v=>v==null?"none":Math.round(v*100)+"%",w=C.weak.slice(0,3).map(x=>x.name+" "+pc(x.p)).join("; ");
-  const ask=("Act as my study coach for EA Part "+part+". Readiness "+pc(C.A.p)+", goal 78%. "+(C.days!=null&&C.days>=0?C.days+" days to the exam. ":"No exam date yet. ")+
+  const ask=("Act as my study coach for "+(+part<=3?"EA Part "+part:(PARTS[part].name||"my exam")+" (pass "+(PARTS[part].pass||70)+"%)")+". Readiness "+pc(C.A.p)+", goal 78%. "+(C.days!=null&&C.days>=0?C.days+" days to the exam. ":"No exam date yet. ")+
     "Weakest topics: "+(w||"none yet")+". Not started: "+(C.fresh.map(x=>x.name).join("; ")||"none")+". Left: "+C.unseen+" new questions, "+C.miss+" misses, "+C.due+" due facts. I do about "+C.recent+" answers a day. "+
     "In 5 short lines: what to study today, what to study this week, and one tip for my weakest topic.").slice(0,500);
   coBusy=true;show("Thinking…");{const b0=document.querySelector('[data-co="ai"]');if(b0)b0.disabled=true}
@@ -16583,22 +16583,46 @@ document.addEventListener("change",function(ev){const t=ev.target;if(!t||t.id!==
    device in localStorage "slTime": {g: {s: study apps, k: kids app} each {t: total seconds, d: {"YYYY-MM-DD": seconds}}, a: {appKey: seconds}}; study and kids time are kept apart, since a parent and child often share a phone. Days older than
    60 are trimmed. Shown as a small card on the study home screens and on the kids home ("Learning time"). */
 (function(){
-  const KEY="slTime";let last=Date.now(),buf=0;
-  const get=()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(_){}o.a=o.a||{};o.g=o.g||{};for(const g of ["s","k"]){o.g[g]=o.g[g]||{};o.g[g].t=o.g[g].t||0;o.g[g].d=o.g[g].d||{};if(o.g[g].n==null)o.g[g].n=Object.keys(o.g[g].d).filter(k=>o.g[g].d[k]>=60).length}return o};
-  const today=()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")};
-  const appKey=()=>{try{if(typeof view!=="undefined"&&view==="kids")return "kids";if(typeof SLAPP==="function"&&SLAPP())return SLAPP();if(typeof part!=="undefined"&&typeof PARTS!=="undefined"&&PARTS[part])return "p"+part}catch(_){}return "study"};
+  /* Version Dec 12 2026, owner: "count study time better, separately by exam and all".
+     - Time is now kept per exam AND per day (o.ad[key][day]), so each exam shows today, 7 days and total, beside the
+       all-study figures. Older data stays: totals per exam carried over from o.a.
+     - Counted by the real clock between ticks (at most 6 s a tick), not a fixed 5 s, so a throttled tab cannot over-count.
+     - Idle limit: 60 s on menus, 3 minutes while a question, lesson or mock is open (long questions are read, not tapped).
+     - Audio study counts while it plays, even with the screen off where the phone lets the page run. */
+  const KEY="slTime";let last=Date.now(),buf=0,bufKey=null,prev=Date.now();
+  const get=()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(_){}o.a=o.a||{};o.ad=o.ad||{};o.g=o.g||{};for(const g of ["s","k"]){o.g[g]=o.g[g]||{};o.g[g].t=o.g[g].t||0;o.g[g].d=o.g[g].d||{};if(o.g[g].n==null)o.g[g].n=Object.keys(o.g[g].d).filter(k=>o.g[g].d[k]>=60).length}return o};
+  const dk=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+  const today=()=>dk(new Date());
+  const appKey=()=>{try{if(typeof view!=="undefined"&&view==="kids")return "kids";if(typeof part!=="undefined"&&typeof PARTS!=="undefined"&&PARTS[part]&&!(typeof view!=="undefined"&&view==="start"))return "p"+part;if(typeof SLAPP==="function"&&SLAPP())return SLAPP()}catch(_){}return "study"};
+  const label=k=>{try{if(/^p\d+$/.test(k)){const P=PARTS[k.slice(1)];if(P)return P.short||P.name||("Part "+k.slice(1))}if(typeof SLAPPS!=="undefined"&&SLAPPS[k])return SLAPPS[k].short||SLAPPS[k].name}catch(_){}return k==="study"?"Menus and other":k};
+  const busy=()=>{try{return typeof view!=="undefined"&&["session","lessons","audio","labs","results"].includes(view)}catch(_){return false}};
+  const playing=()=>{try{return [...document.querySelectorAll("audio,video")].some(a=>!a.paused&&!a.ended&&a.readyState>2)}catch(_){return false}};
   ["pointerdown","keydown","touchstart","scroll","wheel"].forEach(n=>addEventListener(n,()=>{last=Date.now()},{passive:true,capture:true}));
-  function flush(){if(!buf)return;const o=get(),d=today(),k=appKey(),G=o.g[k==="kids"?"k":"s"];G.t+=buf;const was=G.d[d]||0;G.d[d]=was+buf;if(was<60&&G.d[d]>=60)G.n=(G.n||0)+1;o.a[k]=(o.a[k]||0)+buf;buf=0;
-    for(const g of ["s","k"]){const D=o.g[g].d,keys=Object.keys(D).sort();while(keys.length>60)delete D[keys.shift()]}try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}
-  setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-last<60000){buf+=5;if(buf>=30)flush()}},5000);
-  addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});addEventListener("pagehide",flush);
+  function flush(){if(!buf)return;const o=get(),d=today(),k=bufKey||appKey(),G=o.g[k==="kids"?"k":"s"];G.t+=buf;const was=G.d[d]||0;G.d[d]=was+buf;if(was<60&&G.d[d]>=60)G.n=(G.n||0)+1;o.a[k]=(o.a[k]||0)+buf;
+    const A=o.ad[k]=o.ad[k]||{};A[d]=(A[d]||0)+buf;buf=0;bufKey=null;
+    for(const g of ["s","k"]){const D=o.g[g].d,keys=Object.keys(D).sort();while(keys.length>60)delete D[keys.shift()]}
+    for(const a in o.ad){const D=o.ad[a],keys=Object.keys(D).sort();while(keys.length>60)delete D[keys.shift()]}
+    try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}
+  function tick(){const now=Date.now(),dt=Math.min(6000,Math.max(0,now-prev));prev=now;const idle=busy()?180000:60000;
+    const on=(document.visibilityState==="visible"&&now-last<idle)||playing();if(!on||!dt)return;const k=appKey();if(bufKey&&bufKey!==k)flush();bufKey=k;buf+=dt/1000;if(buf>=30)flush()}
+  setInterval(tick,5000);addEventListener("timeupdate",tick,true);
+  addEventListener("visibilitychange",()=>{tick();if(document.visibilityState==="hidden")flush();else prev=Date.now()});addEventListener("pagehide",()=>{tick();flush()});
   window.slTimeHrs=s=>{const h=(s||0)/3600;return h>=10?Math.round(h)+" hours":h>=1?(Math.round(h*10)/10)+" hours":Math.round((s||0)/60)+" min"};window.slTimeFmt=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} h ${m} min`:m?`${m} min`:`${s<60&&s>0?"<1":0} min`};
-  window.slTimeStats=(kids)=>{flush();const O=get(),o=O.g[kids?"k":"s"],n=new Date();let wk=0;for(let i=0;i<7;i++){const x=new Date(n);x.setDate(n.getDate()-i);const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");wk+=o.d[k]||0}
-    let streak=0;for(let i=0;i<60;i++){const x=new Date(n);x.setDate(n.getDate()-i);const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");if((o.d[k]||0)>=60)streak++;else if(i>0)break}
-    return{today:o.d[today()]||0,week:wk,total:o.t,streak,days:o.n||0}};
-  window.slTimeCard=(kids)=>{const s=slTimeStats(kids);
-    return `<div class="sltime${kids?" kcard":""}" id="sltime"><b>⏱️ ${kids?"Learning time":"Study time"}</b><div class="sltot"><strong>${s.days}</strong> ${s.days===1?"day":"days"} · <strong>${slTimeHrs(s.total)}</strong> total</div><span>Today <em>${slTimeFmt(s.today)}</em></span><span>7 days <em>${slTimeFmt(s.week)}</em></span>${s.streak>1?`<span>🔥 ${s.streak}-day streak</span>`:""}</div>`};
-  const st=document.createElement("style");st.textContent=`.sltime{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(127,127,127,.12);font-size:14px;line-height:1.3}.sltime b{width:100%;font-size:15px}.sltot{width:100%;font-size:17px}.sltot strong{font-size:22px;font-weight:900}.sltime em{font-style:normal;font-weight:800}.kids .sltime{background:rgba(255,255,255,.1)}`;document.head.appendChild(st);
+  const week=D=>{const n=new Date();let w=0;for(let i=0;i<7;i++){const x=new Date(n);x.setDate(n.getDate()-i);w+=D[dk(x)]||0}return w};
+  window.slTimeStats=(kids)=>{tick();flush();const O=get(),o=O.g[kids?"k":"s"],n=new Date();
+    let streak=0;for(let i=0;i<60;i++){const x=new Date(n);x.setDate(n.getDate()-i);if((o.d[dk(x)]||0)>=60)streak++;else if(i>0)break}
+    return{today:o.d[today()]||0,week:week(o.d),total:o.t,streak,days:o.n||0}};
+  /* per exam: [{k,name,today,week,total}], biggest total first */
+  window.slTimeByExam=()=>{tick();flush();const O=get(),t=today(),out=[];const keys=new Set([...Object.keys(O.a),...Object.keys(O.ad)]);
+    keys.forEach(k=>{if(k==="kids")return;const D=O.ad[k]||{},tot=Math.max(O.a[k]||0,Object.values(D).reduce((a,b)=>a+b,0));if(tot<30)return;out.push({k,name:label(k),today:D[t]||0,week:week(D),total:tot})});
+    return out.sort((a,b)=>b.total-a.total)};
+  window.slTimeCard=(kids)=>{const s=slTimeStats(kids);let ex="",list="";
+    if(!kids){try{const L=slTimeByExam(),k=appKey(),cur=L.find(x=>x.k===k);
+      if(cur&&k!=="study")ex=`<div class="slex"><b>${cur.name}</b><span>Today <em>${slTimeFmt(cur.today)}</em></span><span>7 days <em>${slTimeFmt(cur.week)}</em></span><span>Total <em>${slTimeHrs(cur.total)}</em></span></div>`;
+      if(L.length>1)list=`<details class="slall"><summary>Time by exam (${L.length})</summary>${L.map(x=>`<div><span>${x.name}</span><span>${slTimeFmt(x.today)} today · ${slTimeFmt(x.week)} 7 days · <em>${slTimeHrs(x.total)}</em></span></div>`).join("")}</details>`}catch(_){}}
+    return `<div class="sltime${kids?" kcard":""}" id="sltime"><b>⏱️ ${kids?"Learning time":"Study time"}</b>${ex}<div class="sltot">${ex?"<small>All study</small> ":""}<strong>${s.days}</strong> ${s.days===1?"day":"days"} · <strong>${slTimeHrs(s.total)}</strong> total</div><span>Today <em>${slTimeFmt(s.today)}</em></span><span>7 days <em>${slTimeFmt(s.week)}</em></span>${s.streak>1?`<span>🔥 ${s.streak}-day streak</span>`:""}${list}</div>`};
+  const st=document.createElement("style");st.textContent=`.sltime{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(127,127,127,.12);font-size:14px;line-height:1.3}.sltime b{width:100%;font-size:15px}.sltot{width:100%;font-size:17px}.sltot small{font-size:13px;opacity:.75;font-weight:700}.sltot strong{font-size:22px;font-weight:900}.sltime em{font-style:normal;font-weight:800}.kids .sltime{background:rgba(255,255,255,.1)}
+.slex{width:100%;display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 10px;border-radius:10px;background:rgba(14,124,102,.14)}.slex b{width:100%;font-size:14px}.slall{width:100%}.slall summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}.slall div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:6px 0;border-top:1px solid rgba(127,127,127,.2);font-size:13px}`;document.head.appendChild(st);
   /* study app: show on the start screen and each section's home screen */
   const put=()=>{try{const v=document.getElementById("view");if(!v||document.getElementById("sltime")||(typeof view!=="undefined"&&view==="kids"))return;if(typeof view!=="undefined"&&view!=="home"&&view!=="start")return;v.insertAdjacentHTML("afterbegin",slTimeCard(false))}catch(_){}};
   try{if(typeof renderHome==="function"){const RH=renderHome;renderHome=function(){const r=RH.apply(this,arguments);put();return r}}
@@ -17688,7 +17712,7 @@ function tpAnimStop(){if(!TPA)return;clearInterval(TPA.timer);try{speechSynthesi
 function srSend(force){try{if(typeof HOSTED==="undefined"||!HOSTED)return;const now=Date.now();if(!force&&now-last<5*60000)return;
   const tok=typeof tutorToken==="function"?tutorToken():"";if(!tok||typeof slTimeStats!=="function")return;last=now;const s=slTimeStats(false);let tp={};
   try{const t=TPS();tp={pct:tpPct(),done:TP_ALL.filter(l=>t.done[l.id]).length,total:TP_ALL.length};if(typeof window.tjReport==="function")tp.j=window.tjReport()}catch(_){}
-  fetch(SR_URL,{method:"POST",keepalive:true,headers:{"content-type":"application/json",authorization:"Bearer "+tok},body:JSON.stringify({app:"study",time:{t:s.total,today:s.today,week:s.week,days:s.days},tp:tp})}).catch(()=>{})}catch(_){}}
+  fetch(SR_URL,{method:"POST",keepalive:true,headers:{"content-type":"application/json",authorization:"Bearer "+tok},body:JSON.stringify({app:"study",time:{t:s.total,today:s.today,week:s.week,days:s.days},ex:(typeof slTimeByExam==="function"?slTimeByExam().slice(0,12).map(x=>({n:x.name,d:Math.round(x.today),w:Math.round(x.week),t:Math.round(x.total)})):[]),tp:tp})}).catch(()=>{})}catch(_){}}
 window.slStudyReport=srSend;setTimeout(()=>srSend(true),8000);setInterval(()=>{if(!document.hidden)srSend(false)},60000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)srSend(true)});})();
 
@@ -18235,6 +18259,24 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-eaaudio],[
 /* big button at the top of the EA home (Parts 1-3) */
 window.EA_AUDIO_BTN=`<button class="btn pri" data-eaaudio style="display:block;width:100%;text-align:left;padding:14px 16px;margin:0 0 12px;background:#F4B740;color:#0A1B33;border-color:#F4B740;font-size:1.05em"><b>🎧 NEW: EA Part 3 audio course · 2 hours</b><br><span style="font-size:.85em">8 episodes · the points most people miss · works offline, screen locked</span></button>`;
 try{const RH=renderHome;renderHome=function(){const r=RH.apply(this,arguments);try{if(typeof part!=="undefined"&&[1,2,3].includes(+part)&&!(PARTS[part]||{}).bk){const v=document.getElementById("view");if(v&&!v.querySelector("[data-eaaudio]")){const d=document.createElement("div");d.innerHTML=window.EA_AUDIO_BTN;v.insertBefore(d.firstChild,v.firstChild)}}}catch(_){}return r}}catch(_){}
+
+/* ================= Colorado insurance exams get the EA engine (Dec 12 2026) =================
+   Owner: "make sure all colorado insurance exams use ai api same as enrolled agent exam prep course, adaptive smart keeps
+   progress and does everything to help pass exam, give readiness scores and all."
+   Parts 22 (Accident & Health), 23 (Property) and 24 (Casualty) join the EA adaptive engine (exam_path.js, ea_adapt.js):
+   - the guided exam path per blueprint topic, the red "Do this next" button, ask-first learning, high-yield first;
+   - the readiness forecast weighted by the state blueprint (first try counts, untouched topics count against you,
+     long-answer cue and thin-data cautions), shown live during every session instead of the old "readiness 0.4%";
+   - the Diagnosis page (why answers are missed) and look-alike questions after fixing misses;
+   - the AI coach card (exam date, day plan, readiness by topic, "Ask the AI coach") and the AI tutor
+     ("Explain my mistake", "Ask the tutor") through the same sign-in, daily limit and cost cap as EA.
+   These exams have no slide lessons, so the path is Learn, Practice, exam-style pack, mock, Strong per topic. */
+[22,23,24].forEach(p=>{if(!XPU[p])XPU[p]=[]});
+const coOn0=coOn;coOn=function(){try{if([22,23,24].includes(+part))return !!PARTS[part];return coOn0()}catch(_){return false}};
+/* Loaded last, after coah_simple.js: the no-nonsense drill panel stays on top; under it come the readiness forecast
+   card and the AI coach card, the same cards EA Parts 1 to 3 show. */
+const coDoNextCO=doNextHtml;doNextHtml=function(){const h=coDoNextCO();try{if(![22,23,24].includes(+part))return h;
+  return h+(typeof xaReadyHtml==="function"?xaReadyHtml():"")+(typeof coachHtml==="function"?coachHtml():"")}catch(_){return h}};
 
 _TY=0;
 /* ---- EA exam window (Version 2026-11-27a). The window July 1, 2026 - Feb 28, 2027 tests tax year 2025; the next window
@@ -18964,7 +19006,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 1212-cocas16 · Dec 12";
+const BUILD="Version 1212-coai · Dec 12";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
@@ -20162,7 +20204,7 @@ function newSess(mode,q,n,entries,newIds){
   const queue=entries||q.map(i=>mkEntry(i));
   const ahead=aheadNote;aheadNote=false;const p0=partStats(part);sess={p0,ahead,mode,newIds:newIds||[],queue,pos:0,done:0,correct:0,missed:[],answers:{},flags:{},
     start:Date.now(),limit:mode==="mock"?Math.round(n*mpq(part)*60):0,qstart:Date.now(),phase:"ask",sel:null,requeued:{},total:queue.filter(e=>!e.learn).length};
-  view="session";render();window.scrollTo(0,0);tick();
+  view="session";render();qTop();tick();
 }
 function interleave(list){ // mix domains so reviews aren't blocked by topic
   const by={};list.forEach(i=>(by[i.d]=by[i.d]||[]).push(i));const keys=Object.keys(by);const out=[];
@@ -20278,7 +20320,14 @@ function submitTyped(val){const s=sess,cur=s.queue[s.pos],it=BYID[cur.id],V=view
   record(ok,true)}
 function advance(){const s=sess;s.pos++;s.phase="ask";s.sel=null;s.typed="";s.qstart=Date.now();if(s.pos>=s.queue.length)return finish();
   if(s.mode!=="mock"&&s.done>0&&s.done%10===0&&s.cpAt!==s.done){s.cpAt=s.done;s.cp=true} // recalculate everything every 10 answers
-  render();window.scrollTo(0,0)}
+  render();qTop()}
+/* Dec 12 2026, reported on iPhone: after Next the new question opened part way down and had to be pushed up by hand.
+   qTop() puts the question card right under the sticky top bar, after the page has been laid out, so the whole
+   question and its answers are on screen. */
+function qTop(){const go=()=>{try{const c=document.querySelector("#view .card .meta");const card=c?c.closest(".card"):null;if(!card){window.scrollTo(0,0);return}
+  let off=8;document.querySelectorAll(".navin").forEach(n=>{const cs=getComputedStyle(n);if((cs.position==="sticky"||cs.position==="fixed")&&n.offsetParent!==null)off=Math.max(off,n.getBoundingClientRect().height+8)});
+  const y=card.getBoundingClientRect().top+window.scrollY-off;window.scrollTo({top:Math.max(0,y),behavior:"instant"})}catch(_){window.scrollTo(0,0)}};
+  go();requestAnimationFrame(()=>{go();setTimeout(go,60)})}
 /* in EA Parts 1 to 3 "readiness" means the predicted score on the top card; this older blend of coverage and memory is called "Path covered" there */
 function rdLabel(){try{return typeof XPU!=="undefined"&&XPU[part]?"Path covered":"Overall readiness"}catch(_){return"Overall readiness"}}
 function liveLine(){const b=partStats(part);touchDay();return `Learned ${b.fl}/${b.ft} · strength ${pc(b.strength)} · readiness ${pc(b.readyX)} · ${S.day.n} answers today`}
@@ -20394,8 +20443,8 @@ document.addEventListener("click",e=>{
   if(b.dataset.conf!==undefined){submitAnswer(b.dataset.conf==="1");return}
   if(b.id==="reveal"){sess.phase="shown";render();return}
   if(b.dataset.rate!==undefined){rateCard(+b.dataset.rate);return}
-  if(b.id==="cpgo"){sess.cp=false;sess.qstart=Date.now();render();window.scrollTo(0,0);return}
-  if(b.id==="learned"){sess.pos++;sess.qstart=Date.now();render();window.scrollTo(0,0);return}
+  if(b.id==="cpgo"){sess.cp=false;sess.qstart=Date.now();render();qTop();return}
+  if(b.id==="learned"){sess.pos++;sess.qstart=Date.now();render();qTop();return}
   if(b.id==="flagitem"){const id=sess.queue[sess.pos].id;S.flag[id]=S.flag[id]?0:1;persist();b.textContent=S.flag[id]?"Flagged for checking":"Flag: looks wrong";return}
   if(b.id==="check"){submitTyped($("#typed").value);return}
   if(typeof calcTeachClick==="function"&&calcTeachClick(b))return;
@@ -20403,7 +20452,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.jump!==undefined){sess.pos=+b.dataset.jump;render();return}
   if(b.id==="prev"){sess.pos=Math.max(0,sess.pos-1);render();return}
   if(b.id==="flag"){sess.flags[sess.pos]=!sess.flags[sess.pos];render();return}
-  if(b.id==="next"){if(sess.mode==="mock"){if(sess.pos<sess.queue.length-1){sess.pos++;render()}else finishMock()}else advance();return}
+  if(b.id==="next"){if(sess.mode==="mock"){if(sess.pos<sess.queue.length-1){sess.pos++;render();qTop()}else finishMock()}else advance();return}
   if(b.id==="quit"){if(sess.mode==="mock")finishMock();else if(sess.done)finish();else{clearInterval(timerId);sess=null;view="home";render()}return}
   if(b.id==="home"){sess=null;view="home";render();window.scrollTo(0,0);return}
   if(b.id==="redo"){newSess("weak",[...new Set(sess.missed)].map(id=>BYID[id]));return}
@@ -20413,9 +20462,9 @@ document.addEventListener("change",e=>{if((e.target.id==="bkfile"||e.target.data
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.prior;if(k){S.set.prior=S.set.prior||{};if(e.target.value==="")delete S.set.prior[k];else S.set.prior[k]=Math.max(0,Math.min(100,+e.target.value||0));persist()}});
 document.addEventListener("keydown",e=>{
   if(view!=="session"||!sess||e.target.tagName==="INPUT")return;
-  if(sess.cp){if(e.key==="Enter"){sess.cp=false;sess.qstart=Date.now();render();window.scrollTo(0,0)}return}
+  if(sess.cp){if(e.key==="Enter"){sess.cp=false;sess.qstart=Date.now();render();qTop()}return}
   if(sess.mode==="cards"){if(sess.phase==="ask"&&(e.key===" "||e.key==="Enter")){e.preventDefault();sess.phase="shown";render()}else if(sess.phase==="shown"&&"1234".includes(e.key))rateCard(+e.key-1);return}
-  if(sess.queue[sess.pos].learn){if(e.key==="Enter"){sess.pos++;sess.qstart=Date.now();render();window.scrollTo(0,0)}return}
+  if(sess.queue[sess.pos].learn){if(e.key==="Enter"){sess.pos++;sess.qstart=Date.now();render();qTop()}return}
   const it=BYID[sess.queue[sess.pos].id];
   const k="abcd".indexOf(e.key.toLowerCase());const n="1234".indexOf(e.key);const idx=k>=0?k:n;
   const V4=view4(sess.queue[sess.pos],it);if(V4.kind==="typed"){if(sess.phase==="shown"&&e.key==="Enter")advance();return}const ord=V4.order;

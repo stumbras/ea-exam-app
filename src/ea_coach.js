@@ -77,7 +77,7 @@ function coAsk(){if(coBusy)return;const tok=typeof tutorToken==="function"?tutor
   const show=t=>{coAi=t;const o=document.getElementById("coaiout");if(o){o.hidden=false;o.textContent=t}};
   if(!tok){show("Sign in to ask the AI coach. Your plan above works without it.");if(typeof window.slCloudOpen==="function")window.slCloudOpen();return}
   const C=coStats(),pc=v=>v==null?"none":Math.round(v*100)+"%",w=C.weak.slice(0,3).map(x=>x.name+" "+pc(x.p)).join("; ");
-  const ask=("Act as my study coach for EA Part "+part+". Readiness "+pc(C.A.p)+", goal 78%. "+(C.days!=null&&C.days>=0?C.days+" days to the exam. ":"No exam date yet. ")+
+  const ask=("Act as my study coach for "+(+part<=3?"EA Part "+part:(PARTS[part].name||"my exam")+" (pass "+(PARTS[part].pass||70)+"%)")+". Readiness "+pc(C.A.p)+", goal 78%. "+(C.days!=null&&C.days>=0?C.days+" days to the exam. ":"No exam date yet. ")+
     "Weakest topics: "+(w||"none yet")+". Not started: "+(C.fresh.map(x=>x.name).join("; ")||"none")+". Left: "+C.unseen+" new questions, "+C.miss+" misses, "+C.due+" due facts. I do about "+C.recent+" answers a day. "+
     "In 5 short lines: what to study today, what to study this week, and one tip for my weakest topic.").slice(0,500);
   coBusy=true;show("Thinking…");{const b0=document.querySelector('[data-co="ai"]');if(b0)b0.disabled=true}
