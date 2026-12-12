@@ -1,0 +1,30 @@
+{
+ "name": "Solving Life Colorado Property Insurance Prep",
+ "short_name": "CO Property",
+ "description": "Colorado Property insurance license exam study app by Solving Life LLC. Works offline.",
+ "start_url": "./?coprop",
+ "id": "./?coprop",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#4a2a07",
+ "theme_color": "#9a5b13",
+ "icons": [
+  {
+   "src": "icon-coprop-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-coprop-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-coprop-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

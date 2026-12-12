@@ -1,0 +1,30 @@
+{
+ "name": "Solving Life Colorado Casualty Insurance Prep",
+ "short_name": "CO Casualty",
+ "description": "Colorado Casualty insurance license exam study app by Solving Life LLC. Works offline.",
+ "start_url": "./?cocas",
+ "id": "./?cocas",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0d2545",
+ "theme_color": "#1f4e8c",
+ "icons": [
+  {
+   "src": "icon-cocas-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-cocas-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-cocas-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
