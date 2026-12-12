@@ -28533,3 +28533,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- Dec 12 2026: EA Part 3 audio course public on YouTube, playlist PLUbAHoB27Ls8 (8 videos, Linas approved 7:17 AM MT)
