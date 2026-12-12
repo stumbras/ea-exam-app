@@ -27738,3 +27738,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- Dec 12 2026: sync worker (live version d61f1635, rollback 0f36fa18): progress backups. Each save keeps one daily snapshot ud:<sub>:<date> and, when the new save is much smaller, a ub:<sub>:<ms> copy. Both expire after 120 days. Repo copy matched.
