@@ -17350,7 +17350,7 @@ async function cached(p){try{const c=await caches.open(CN);return await c.match(
 let el=null,au=null,cur=-1,blobUrl=null;
 function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 async function play(i,at){const p=COAH_AUDIO[i];if(!p)return;cur=i;
-  let src=url(p);const r=await cached(p);if(r){try{const b=await r.blob();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(b);src=blobUrl}catch(_){}}
+  let src=url(p);if(!navigator.onLine){const r=await cached(p);if(r){try{const b=await r.blob();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(new Blob([b],{type:"audio/mpeg"}));src=blobUrl}catch(_){}}}
   au.src=src;au.playbackRate=+(ls.get().rate||1);
   au.onloadedmetadata=()=>{if(at&&at<au.duration-3)au.currentTime=at};
   au.play().catch(()=>{});
@@ -17476,7 +17476,7 @@ async function cached(p){try{const c=await caches.open(CN);return await c.match(
 let el=null,au=null,cur=-1,blobUrl=null,list=[];
 function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 async function play(i,at){const p=list[i];if(!p)return;cur=i;
-  let src=url(p);const r=await cached(p);if(r){try{const b=await r.blob();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(b);src=blobUrl}catch(_){}}
+  let src=url(p);if(!navigator.onLine){const r=await cached(p);if(r){try{const b=await r.blob();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(new Blob([b],{type:"audio/mpeg"}));src=blobUrl}catch(_){}}}
   au.src=src;au.playbackRate=+(ls.get().rate||1);
   au.onloadedmetadata=()=>{if(at&&at<au.duration-3)au.currentTime=at};
   au.play().catch(()=>{});
@@ -17549,7 +17549,7 @@ async function cached(p){try{const c=await caches.open(CN);return await c.match(
 let el=null,au=null,cur=-1,blobUrl=null;
 function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 async function play(i,at){const p=EAP3_AUDIO[i];if(!p)return;cur=i;
-  let src=url(p);const r=await cached(p);if(r){try{const b=await r.blob();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(b);src=blobUrl}catch(_){}}
+  let src=url(p);if(!navigator.onLine){const r=await cached(p);if(r){try{const b=await r.blob();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(new Blob([b],{type:"audio/mpeg"}));src=blobUrl}catch(_){}}}
   au.src=src;au.playbackRate=+(ls.get().rate||1);
   au.onloadedmetadata=()=>{if(at&&at<au.duration-3)au.currentTime=at};
   au.play().catch(()=>{});
@@ -18323,7 +18323,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version v1211-iphonefit · Dec 11";
+const BUILD="Version v1211-audiofix · Dec 11";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");

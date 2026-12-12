@@ -12,7 +12,7 @@ async function cached(p){try{const c=await caches.open(CN);return await c.match(
 let el=null,au=null,cur=-1,blobUrl=null;
 function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 async function play(i,at){const p=EAP3_AUDIO[i];if(!p)return;cur=i;
-  let src=url(p);const r=await cached(p);if(r){try{const b=await r.blob();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(b);src=blobUrl}catch(_){}}
+  let src=url(p);if(!navigator.onLine){const r=await cached(p);if(r){try{const b=await r.blob();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(new Blob([b],{type:"audio/mpeg"}));src=blobUrl}catch(_){}}}
   au.src=src;au.playbackRate=+(ls.get().rate||1);
   au.onloadedmetadata=()=>{if(at&&at<au.duration-3)au.currentTime=at};
   au.play().catch(()=>{});
