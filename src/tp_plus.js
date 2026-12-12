@@ -48,7 +48,7 @@ async function ask(kind){const l=tpLesson(tpv.id);if(!l||X.busy)return;const el=
   X.busy=1;X.out="";keepY(renderTp);
   const ctx="A learner in the Solving Life Tax Preparer course (tax year 2026, returns filed in 2027). The learner may be new to the U.S. tax system. Answer in short, simple sentences, at most 120 words, with a small example when it helps. Lesson: "+l.t+". Card on screen: "+card.slice(0,900);
   try{const r=await fetch(SYNC+"/api/tutor",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+t},body:JSON.stringify({exam:"taxsim",part:0,question:ctx,choices:[],ask:q.slice(0,800)})});const j=await r.json().catch(()=>({}));
-    X.out=r.status===200&&j.ok?j.text:(j.msg||j.error||"The coach is not available right now. Try again in a minute.")}catch(_){X.out="You seem to be offline. The coach needs a connection."}
+    if(r.status===401){X.out="Your sign-in needs a refresh. Sign in again (the window just opened), then ask again.";try{window.slCloudOpen&&window.slCloudOpen()}catch(_){}}else X.out=r.status===200&&j.ok?j.text:((j.msg||j.error||"The coach is not available right now. Try again in a minute.")+" (code "+r.status+(j.code?" "+j.code:"")+")")}catch(e){X.out="The coach could not be reached ("+String(e&&e.message||e).slice(0,60)+"). Check the connection and try again."}
   X.busy=0;try{const j=tjS();j.asks=(j.asks||0)+1;persist()}catch(_){}keepY(renderTp)}
 
 /* ----- 3. achievements ----- */
