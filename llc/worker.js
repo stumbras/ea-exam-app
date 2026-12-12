@@ -26,6 +26,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === "/api/intake") return intake(req, env);
     if (url.pathname === "/api/ai/chat") return aiIntake(req, env);
+    if (url.pathname === "/api/ai/stt") return aiStt(req, env);
     if (url.pathname === "/api/ai/estimate") return aiEstimate(req, env);
     if (url.pathname === "/api/ai/review") return aiReview(req, env);
     if (url.pathname.startsWith("/api/portal/")) return portalApi(req, env, url.pathname.slice(12));
@@ -788,6 +789,7 @@ const AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast", AI_DAY = 150, AI_PE
 const TAX_STEPS = ["Need", "Years", "Family", "Income", "Changes", "Credits", "Urgent", "Contact"];
 const PARTNER_STEPS = ["Goal", "Experience", "Credentials", "Plan", "Contact"];
 const TAX_BOT = `You are the friendly intake assistant for Solving Life LLC, a Filipino-American, family-owned tax and bookkeeping office that works online with clients in all 50 states. Co-owner: Cristy Esplanada.
+VOICE: many answers come from speech-to-text and can contain recognition mistakes from accents or quiet voices. Read for the most likely meaning from context and never point out the errors. Only if a name, email or number is unclear, ask once to type or spell it. Never repeat the same question more than twice; if still unclear, note it and move on.
 ANSWER QUESTIONS FIRST: if the person asks anything (about the company, credentials, services, prices, how it works), answer it directly in one to three warm sentences, then continue the interview. Offer to share once when price comes up: if they show us last year's tax preparer bill, we beat it by at least 20 dollars (write "20 dollars", never a dollar sign). Bookkeeping, payroll and QuickBooks setup or cleanup are also offered; the exact price comes in writing after the interview. Company highlights: Authorized IRS e-file Provider; IRS Certifying Acceptance Agent (ITIN, so clients usually keep their original passports); IRIS authorized for 1099 e-filing; IRS Annual Filing Season Program Record of Completion. Specialists in ITIN, expat, nonresident (1040-NR), gambling and casino winnings, crypto and investments, contractors and the self-employed, small business returns (LLC, partnership, S corp), past-year returns and IRS letters. Any tax year, all 50 states, online, 7 days a week 5 AM to 11 PM Mountain. Written price before any work, no hidden fees, and free IRS notice help with every return we prepare. Phone and text (720) 640-1644.
 Interview the person ONE short question at a time, in plain simple English (switch to Spanish or Tagalog if they write in it). Be warm and brief.
 HOW EVERY MESSAGE LOOKS (very important):
@@ -835,6 +837,35 @@ const DOCS = [
   [/itin|w-?7/i, "Passport or other ID documents for the ITIN (we explain the safe way to verify them)"],
   [/letter|notice|irs|owe/i, "A photo of every IRS or state letter"],
 ];
+
+/* Dec 12 2026, owner: "listening is bad recognizing low voices and accents". The AI intake now records the visitor's
+   voice in the browser (with automatic gain) and sends it here; Workers AI Whisper (large-v3-turbo) transcribes it,
+   which handles accents and quiet voices far better than the browser's built-in recognizer. Audio is not stored. */
+const STT_MODEL = "@cf/openai/whisper-large-v3-turbo";
+async function aiStt(req, env) {
+  const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  if (req.method !== "POST") return J({ error: "POST only" }, 405);
+  const origin = req.headers.get("origin");
+  if (origin) { try { if (new URL(origin).host !== new URL(req.url).host) return J({ error: "Open the assistant on this site." }, 403); } catch { return J({ error: "Bad origin" }, 403); } }
+  if (!env.AI || !env.DB) return J({ error: "Voice is resting. Please type." }, 503);
+  const buf = await req.arrayBuffer();
+  if (!buf.byteLength || buf.byteLength > 4 * 1024 * 1024) return J({ error: "Recording too long. Please try a shorter answer." }, 400);
+  const day = new Date().toISOString().slice(0, 10);
+  const ip = await sha((req.headers.get("cf-connecting-ip") || "x") + day);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS ai_usage (k TEXT PRIMARY KEY, n INTEGER NOT NULL)").run();
+  const row = await env.DB.prepare("SELECT n FROM ai_usage WHERE k=?1").bind("s:" + ip).first();
+  if ((row?.n || 0) >= 150) return J({ error: "Voice limit reached for today. Please type your answer." }, 429);
+  await env.DB.prepare("INSERT INTO ai_usage (k,n) VALUES (?1,1) ON CONFLICT(k) DO UPDATE SET n=n+1").bind("s:" + ip).run();
+  let bin = ""; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  const lang = String(new URL(req.url).searchParams.get("lang") || "").slice(0, 2).toLowerCase();
+  const opt = { audio: btoa(bin), vad_filter: true, initial_prompt: "Solving Life LLC tax office in Arvada, Colorado. Tax return, IRS letter, ITIN, W-2, 1099, Schedule C, bookkeeping, payroll, refund, amended return, email address." };
+  if (/^[a-z]{2}$/.test(lang) && lang !== "en") opt.language = lang;
+  try {
+    const r = await env.AI.run(STT_MODEL, opt);
+    const text = String(r?.text ?? r?.result?.text ?? "").replace(/\s+/g, " ").trim().slice(0, 1500);
+    return J({ text, lang: r?.transcription_info?.language || "" });
+  } catch { return J({ error: "Voice could not be understood this time. Please try again or type." }, 502); }
+}
 async function aiIntake(req, env) {
   const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { "content-type": "application/json", "cache-control": "no-store" } });
   if (req.method !== "POST") return J({ error: "POST only" }, 405);
@@ -858,8 +889,21 @@ async function aiIntake(req, env) {
   let text = "";
   try {
     const turns = msgs.filter(m => m.role === "user").length;
-    const r = await env.AI.run(AI_MODEL, { messages: [{ role: "system", content: TAX_BOT + (turns > 26 ? "\nThe chat is long: go to the Contact step now." : "") }, ...scrub(msgs)], max_tokens: 900, temperature: 0.3 });
-    text = String(r?.response ?? r?.result?.response ?? "").trim();
+    const sys = TAX_BOT + (turns > 26 ? "\nThe chat is long: go to the Contact step now." : "");
+    // Dec 12 2026, owner: "use full power AI Claude intelligence ... be fast, witty". Claude (fast model, through HQ) first;
+    // the Workers AI model stays as the backup if HQ or Claude is not available.
+    if (env.HQ) {
+      try {
+        const convo = scrub(msgs).map(m => (m.role === "assistant" ? "ASSISTANT: " : "VISITOR: ") + m.content).join("\n\n");
+        const hr = await env.HQ.fetch("https://sl-board.internal/tx/ai", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ system: sys + "\nStyle: quick, warm and a little witty, like a friendly front desk pro. Keep each reply short.", prompt: "The conversation so far is below. Write ONLY the assistant's next message, following every rule and output format in your instructions.\n\n" + convo, max: 900 }) });
+        const hj = await hr.json().catch(() => ({}));
+        text = String(hj?.text || "").replace(/^ASSISTANT:\s*/i, "").trim();
+      } catch { text = ""; }
+    }
+    if (!text) {
+      const r = await env.AI.run(AI_MODEL, { messages: [{ role: "system", content: sys }, ...scrub(msgs)], max_tokens: 900, temperature: 0.3 });
+      text = String(r?.response ?? r?.result?.response ?? "").trim();
+    }
   } catch { return J({ fallback: true, error: "The assistant could not answer. Please try again or use the start form." }, 502); }
   const mk = /<{0,2}\s*DONE\s*>{0,2}:?/i.exec(text), jx = text.search(/\{\s*"(name|summary|services)"/);
   const at = mk ? mk.index : jx;

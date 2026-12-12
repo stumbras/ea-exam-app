@@ -95,11 +95,35 @@ form.addEventListener("submit",function(e){e.preventDefault();var s=txt.value.tr
     add("assistant",j.reply);pg(j.step);pk(j.choices);msgs.push({role:"assistant",content:(j.step?"STEP: "+j.step.n+"/"+j.step.of+" "+j.step.label+"\n":"")+j.reply+(j.choices&&j.choices.length?"\nCHOICES: "+j.choices.join(" | "):"")});save();if(j.done)done(j);else speak(j.reply)})
   .catch(function(){w.remove();busy=false;add("assistant","Connection problem. Please send that again.")})});
 txt.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById("ai-mic"),rec=null;
-if(SR){mic.hidden=false;mic.onclick=function(){if(rec){rec.stop();return}rec=new SR();rec.lang=navigator.language||"en-US";rec.interimResults=true;mic.classList.add("on");
-  rec.onresult=function(ev){var s="";for(var i=0;i<ev.results.length;i++)s+=ev.results[i][0].transcript;txt.value=s};
-  rec.onerror=function(ev){var m=ev&&ev.error;if(m==="no-speech"||m==="aborted")return;talkOn=false;setTalk();add("assistant",m==="not-allowed"||m==="service-not-allowed"?"Your browser blocked the microphone. Click the lock or camera icon in the address bar, allow the microphone, and try again. You can also type your answer.":"Voice input did not work this time. Please type your answer, or try Chrome, Edge or Safari.")};
-  rec.onend=function(){mic.classList.remove("on");rec=null;if(txt.value.trim())form.requestSubmit()};rec.start()}}
+/* Dec 12 2026, owner: "listening is bad recognizing low voices and accents". Voice answers are now recorded here with
+   the phone's noise suppression and automatic gain, quiet voices are boosted, and the audio goes to our own server
+   (Whisper speech model), which understands accents and soft voices much better than the browser's recognizer.
+   It stops by itself after about 2 seconds of silence, or when the mic is tapped again. The browser recognizer is the backup. */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById("ai-mic"),rec=null,PH0=txt.placeholder;
+var AC=window.AudioContext||window.webkitAudioContext,GUM=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
+function micErr(m){talkOn=false;setTalk();add("assistant",m)}
+function srStart(){rec=new SR();rec.lang=navigator.language||"en-US";rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;mic.classList.add("on");var fin="",last=Date.now(),t=setInterval(function(){if(Date.now()-last>2500&&rec)rec.stop()},300);
+  rec.onresult=function(ev){var s="";last=Date.now();for(var i=0;i<ev.results.length;i++)s+=ev.results[i][0].transcript;txt.value=s};
+  rec.onerror=function(ev){var m=ev&&ev.error;if(m==="no-speech"||m==="aborted")return;micErr(m==="not-allowed"||m==="service-not-allowed"?"Your browser blocked the microphone. Click the lock or camera icon in the address bar, allow the microphone, and try again. You can also type your answer.":"Voice input did not work this time. Please type your answer, or try Chrome, Edge or Safari.")};
+  rec.onend=function(){clearInterval(t);mic.classList.remove("on");rec=null;if(txt.value.trim())form.requestSubmit()};rec.start()}
+function wav16k(chunks,rate){var n=0;chunks.forEach(function(c){n+=c.length});var all=new Float32Array(n),o=0;chunks.forEach(function(c){all.set(c,o);o+=c.length});
+  var ratio=rate/16000,len=Math.floor(n/ratio),pcm=new Float32Array(len);for(var i=0;i<len;i++){var a=Math.floor(i*ratio),b=Math.min(n,Math.floor((i+1)*ratio)),s=0;for(var j=a;j<b;j++)s+=all[j];pcm[i]=b>a?s/(b-a):all[a]||0}
+  var pk=0;for(i=0;i<len;i++)pk=Math.max(pk,Math.abs(pcm[i]));var g=pk>0?Math.min(12,0.9/pk):1;
+  var buf=new ArrayBuffer(44+len*2),v=new DataView(buf),w=function(p,s){for(var k=0;k<s.length;k++)v.setUint8(p+k,s.charCodeAt(k))};
+  w(0,"RIFF");v.setUint32(4,36+len*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,len*2,true);
+  for(i=0;i<len;i++){var x=Math.max(-1,Math.min(1,pcm[i]*g));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}return new Blob([buf],{type:"audio/wav"})}
+function recStart(){navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(function(st){
+  var ac=new AC(),src=ac.createMediaStreamSource(st),pr=ac.createScriptProcessor(4096,1,1),chunks=[],spoke=false,quiet=0,t0=Date.now(),floor=0.003,stopped=false;
+  function stop(){if(stopped)return;stopped=true;try{pr.disconnect();src.disconnect()}catch(e){}st.getTracks().forEach(function(t){t.stop()});mic.classList.remove("on");rec=null;txt.placeholder=PH0;
+    var rate=ac.sampleRate;try{ac.close()}catch(e){}if(!spoke||!chunks.length)return;txt.value="";txt.placeholder="Understanding your voice…";
+    fetch("/api/ai/stt?lang="+encodeURIComponent((navigator.language||"en").slice(0,2)),{method:"POST",headers:{"content-type":"audio/wav"},body:wav16k(chunks,rate)}).then(function(r){return r.json()}).then(function(j){txt.placeholder=PH0;
+      if(j&&j.text){txt.value=j.text;form.requestSubmit()}else if(j&&j.error)add("assistant",j.error);else add("assistant","I didn't catch that. Please try again, or type your answer.")}).catch(function(){txt.placeholder=PH0;add("assistant","Voice didn't go through. Please type your answer.")})}
+  rec={stop:stop};mic.classList.add("on");txt.placeholder="Listening… speak normally. I'll stop when you pause.";
+  pr.onaudioprocess=function(e){if(stopped)return;var d=e.inputBuffer.getChannelData(0);chunks.push(new Float32Array(d));var s=0;for(var i=0;i<d.length;i++)s+=d[i]*d[i];var rms=Math.sqrt(s/d.length),el=Date.now()-t0;
+    if(el<350){floor=Math.max(floor,rms*1.6);return}if(rms>Math.max(0.004,floor)){spoke=true;quiet=0}else if(spoke){quiet=quiet||Date.now();if(Date.now()-quiet>2000)stop()}
+    if((!spoke&&el>12000)||el>60000)stop()};
+  src.connect(pr);pr.connect(ac.destination)}).catch(function(){if(SR)srStart();else micErr("Your browser blocked the microphone. Allow the microphone and try again, or type your answer.")})}
+if((AC&&GUM)||SR){mic.hidden=false;mic.onclick=function(){if(rec){rec.stop();return}if(AC&&GUM)recStart();else srStart()}}
 var TTS=window.speechSynthesis,talk=document.getElementById("ai-talk"),talkOn=false;
 function setTalk(){talk.classList.toggle("on",talkOn);talk.setAttribute("aria-pressed",talkOn);if(!talkOn&&TTS)TTS.cancel()}
 function bestVoice(lang){try{var vs=TTS.getVoices()||[],l=(lang||"en-US").slice(0,2).toLowerCase(),c=vs.filter(function(v){return(v.lang||"").toLowerCase().indexOf(l)===0});if(!c.length)return null;var pref=[/natural/i,/neural/i,/premium|enhanced/i,/google us english/i,/^(samantha|ava|allison|susan|zoe|jenny|aria)/i,/google/i,/female/i];for(var i=0;i<pref.length;i++){var m=c.filter(function(v){return pref[i].test(v.name)});if(m.length)return m[0]}return c[0]}catch(e){return null}}
