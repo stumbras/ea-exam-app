@@ -26559,3 +26559,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-11 23:10 MT v1211-academy2: Tax Academy hub opens with a 'Your training order' card: Tax Preparer Path, Tax simulator, Bookkeeping, QuickBooks simulator, then the free QuickBooks certificates (Level 1, Level 2, Payroll, Intuit Bookkeeping). Tested: kids lock cleared, intro, lesson 1 with check-in, next step, audio panel.
