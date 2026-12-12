@@ -25397,3 +25397,5 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-11 22:40 MT v1211-tpaudio: Tax Preparer Path home shows the two Audio only buttons at the top (journey home).
+- 2026-12-11 22:45 MT v1211-eaaudio: EA Part 3 audio course, 2 hours, 8 episodes (ElevenLabs Maya and Nate, 160 missed-most questions) at audio/eap3/, player ea_audio.js, big button at the top of the EA home.
