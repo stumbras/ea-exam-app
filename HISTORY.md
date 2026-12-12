@@ -31762,3 +31762,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-12 llc-voice: AI intake voice answers now recorded in the browser (noise suppression + automatic gain, quiet voices boosted, 16 kHz WAV, stops after 2 s of silence) and transcribed by Workers AI Whisper large-v3-turbo through new llc/worker.js /api/ai/stt (150 a day per visitor, audio not stored); the browser recognizer is the backup and now listens continuously. TAX_BOT told that answers may contain speech-recognition mistakes: read for meaning, ask to spell only names/emails/numbers, max twice. HQ sl-board 301ec239 (rollback 5614b56a): phone Gather uses Deepgram nova-3 with key terms for English and Spanish, 10 s to start, 2 s pause end; phone prompt reads speech errors for meaning.
