@@ -163,3 +163,8 @@ window.tjReport=function(){tjSim();const j=tjS(),A=tjAll(),nx=tjNext(),T=tjTimes
 /* for tp_plus.js (Dec 11 2026): achievements, leaderboard, next-step button */
 window.TJX={S:tjS,next:tjNext,xp:tjXP,streak:tjStreak,name:tjName,icon:tjIcon,title:tjTitle,wrapHome:function(f){const o=tjHome;tjHome=function(){return f(o)}}};
 }catch(_){}})();
+
+/* Dec 11 2026: iPhone fit. Inside a lesson opened from My path there is already a "‹ My path" button, so the top
+   tab bar is emptied (it was a second back bar). The bar itself loses its card edge and shadow on small screens. */
+try{const R2=renderTp;renderTp=function(){const r=R2.apply(this,arguments);try{const tb=document.getElementById("tabs");if(tb&&typeof tpv!=="undefined"&&tpv&&((tpv.tj&&tpv.s!=="me")||(tpv.s==="me"&&tpv.intro)))tb.innerHTML=""}catch(_){}return r}}catch(_){}
+try{const st=document.createElement("style");st.textContent="#tabs.tabs{box-shadow:none!important;border:0!important;outline:0!important}#tabs.tabs.bk.navin{margin:8px 0 0!important;padding:6px 0!important;border-radius:0!important}.tj,.tp{max-width:100%;overflow-x:hidden}";document.head.appendChild(st)}catch(_){}
