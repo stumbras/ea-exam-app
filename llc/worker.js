@@ -889,8 +889,21 @@ async function aiIntake(req, env) {
   let text = "";
   try {
     const turns = msgs.filter(m => m.role === "user").length;
-    const r = await env.AI.run(AI_MODEL, { messages: [{ role: "system", content: TAX_BOT + (turns > 26 ? "\nThe chat is long: go to the Contact step now." : "") }, ...scrub(msgs)], max_tokens: 900, temperature: 0.3 });
-    text = String(r?.response ?? r?.result?.response ?? "").trim();
+    const sys = TAX_BOT + (turns > 26 ? "\nThe chat is long: go to the Contact step now." : "");
+    // Dec 12 2026, owner: "use full power AI Claude intelligence ... be fast, witty". Claude (fast model, through HQ) first;
+    // the Workers AI model stays as the backup if HQ or Claude is not available.
+    if (env.HQ) {
+      try {
+        const convo = scrub(msgs).map(m => (m.role === "assistant" ? "ASSISTANT: " : "VISITOR: ") + m.content).join("\n\n");
+        const hr = await env.HQ.fetch("https://sl-board.internal/tx/ai", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ system: sys + "\nStyle: quick, warm and a little witty, like a friendly front desk pro. Keep each reply short.", prompt: "The conversation so far is below. Write ONLY the assistant's next message, following every rule and output format in your instructions.\n\n" + convo, max: 900 }) });
+        const hj = await hr.json().catch(() => ({}));
+        text = String(hj?.text || "").replace(/^ASSISTANT:\s*/i, "").trim();
+      } catch { text = ""; }
+    }
+    if (!text) {
+      const r = await env.AI.run(AI_MODEL, { messages: [{ role: "system", content: sys }, ...scrub(msgs)], max_tokens: 900, temperature: 0.3 });
+      text = String(r?.response ?? r?.result?.response ?? "").trim();
+    }
   } catch { return J({ fallback: true, error: "The assistant could not answer. Please try again or use the start form." }, 502); }
   const mk = /<{0,2}\s*DONE\s*>{0,2}:?/i.exec(text), jx = text.search(/\{\s*"(name|summary|services)"/);
   const at = mk ? mk.index : jx;
