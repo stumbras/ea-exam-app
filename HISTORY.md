@@ -25783,3 +25783,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-11 22:55 MT v1211-coachfix: Tax Preparer Path AI coach: on an expired sign-in it reopens sign-in; any other failure shows the exact code so it can be fixed.
