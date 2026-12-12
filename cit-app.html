@@ -17117,6 +17117,11 @@ window.tjReport=function(){tjSim();const j=tjS(),A=tjAll(),nx=tjNext(),T=tjTimes
 window.TJX={S:tjS,next:tjNext,xp:tjXP,streak:tjStreak,name:tjName,icon:tjIcon,title:tjTitle,wrapHome:function(f){const o=tjHome;tjHome=function(){return f(o)}}};
 }catch(_){}})();
 
+/* Dec 11 2026: iPhone fit. Inside a lesson opened from My path there is already a "‹ My path" button, so the top
+   tab bar is emptied (it was a second back bar). The bar itself loses its card edge and shadow on small screens. */
+try{const R2=renderTp;renderTp=function(){const r=R2.apply(this,arguments);try{const tb=document.getElementById("tabs");if(tb&&typeof tpv!=="undefined"&&tpv&&((tpv.tj&&tpv.s!=="me")||(tpv.s==="me"&&tpv.intro)))tb.innerHTML=""}catch(_){}return r}}catch(_){}
+try{const st=document.createElement("style");st.textContent="#tabs.tabs{box-shadow:none!important;border:0!important;outline:0!important}#tabs.tabs.bk.navin{margin:8px 0 0!important;padding:6px 0!important;border-radius:0!important}.tj,.tp{max-width:100%;overflow-x:hidden}";document.head.appendChild(st)}catch(_){}
+
 /* ================= Tax Preparer Path: 1-minute animated videos (Dec 10 2026, Solving Life LLC) =================
    Every lesson gets a short animated recap (key points only, auto-play, optional voice, works offline).
    Lessons with a custom script in TPV play that instead. No downloads: drawn live in the page. */
@@ -18340,7 +18345,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version v1211-academy2 · Dec 11";
+const BUILD="Version v1211-iphonefit · Dec 11";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
