@@ -27343,3 +27343,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-11 23:35 MT v1211-audiofix: audio players (Audio only lessons, CO Health cram, EA Part 3 course) start inside the tap on iPhone: they play the online file directly and use the saved offline copy only when offline (iOS blocked play after the async cache read). Tested in Chrome with tap-only autoplay: plays.
