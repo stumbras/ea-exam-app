@@ -318,6 +318,7 @@ export default {
         const body = await req.text(); if (body.length > MAX) return J(req, { error: "Progress is too large to save." }, 413);
         const { upd, data } = JSON.parse(body); if (typeof data !== "string") return J(req, { error: "Nothing to save." }, 400);
         const cur = await env.P.get("u:" + sub, "json"); if (cur && cur.upd > upd) return J(req, { conflict: true, saved: { upd: cur.upd, data: cur.data } }, 409);
+        if (cur && typeof cur.data === "string") { const day = new Date().toISOString().slice(0, 10); const big = cur.data.length > data.length * 1.2 + 500; const dk = "ud:" + sub + ":" + day; if (big) await env.P.put("ub:" + sub + ":" + Date.now(), JSON.stringify(cur), { expirationTtl: 10368000 }); if (!(await env.P.get(dk))) await env.P.put(dk, JSON.stringify(cur), { expirationTtl: 10368000 }); }
         await env.P.put("u:" + sub, JSON.stringify({ upd, data, at: Date.now() })); return J(req, { ok: true, upd });
       }
       if (u.pathname === "/delete" && req.method === "POST") { await env.P.delete("u:" + sub); return J(req, { ok: true }); }

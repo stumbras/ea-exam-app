@@ -18326,6 +18326,8 @@ function mergeState(a,b){const newer=(b.upd||0)>(a.upd||0)?b:a,older=newer===a?b
   {const ea=(a.set&&a.set.examT)||0,eb=(b.set&&b.set.examT)||0,src=eb>ea?b:ea>eb?a:newer;out.set=Object.assign({},out.set,{exam:Object.assign({1:"",2:"",3:""},(src.set&&src.set.exam)||{}),examT:Math.max(ea,eb)});if(!out.set.examT)delete out.set.examT}
   out.it=Object.assign({},older.it||{});for(const [id,r] of Object.entries(newer.it||{})){const o=out.it[id];out.it[id]=o?pick(o,r):r}
   const seen=new Set(),h=[];for(const x of [...(older.hist||[]),...(newer.hist||[])]){const k=x.t+"|"+x.m+"|"+x.n;if(!seen.has(k)){seen.add(k);h.push(x)}}out.hist=h.sort((x,y)=>x.t-y.t).slice(-200);
+  // Tax Preparer Path: keep every finished step, lesson, check-in and minute from both copies, so a fresh device never wipes the course
+  {const ta=a.set&&a.set.tp,tb=b.set&&b.set.tp;if(ta||tb){const mx=(o,n)=>{if(o&&n&&typeof o==="object"&&typeof n==="object"&&!Array.isArray(o)&&!Array.isArray(n)){const r=Object.assign({},o);for(const k of Object.keys(n))r[k]=k in o?mx(o[k],n[k]):n[k];return r}if(typeof o==="number"&&typeof n==="number")return Math.max(o,n);return n===undefined||n===null||n===""||n===0?o:n};const ot=(newer===a?tb:ta)||{},nt=(newer===a?ta:tb)||{},t=mx(ot,nt);if(ot.first&&nt.first)t.first=Math.min(ot.first,nt.first);out.set=Object.assign({},out.set,{tp:t})}}
   out.au=Object.assign({},older.au||{});for(const [id,u] of Object.entries(newer.au||{})){const o=out.au[id];if(!o||(u[0]||0)>=(o[0]||0))out.au[id]=u}
   // domain history: one segment per device, the longer run of each device wins, then the segments are joined in time order
   const A=domNorm({dom:Object.assign({},a.dom||{}),dd:JSON.parse(JSON.stringify(a.dd||{})),upd:a.upd}),B=domNorm({dom:Object.assign({},b.dom||{}),dd:JSON.parse(JSON.stringify(b.dd||{})),upd:b.upd});
@@ -18345,7 +18347,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version v1211-audiofix · Dec 11";
+const BUILD="Version v1212-tpmerge · Dec 12";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
