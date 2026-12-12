@@ -26170,3 +26170,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-11 23:00 MT v1211-academylink: course links (?tp, ?academy, ?coah, ?course, ?part) now clear the kids lock, so a phone that once opened the kids app opens the course; Tax Academy hub gets a Practice and simulators block (Tax Pro simulator, QuickBooks simulator, Bookkeeping course, audio lessons).
