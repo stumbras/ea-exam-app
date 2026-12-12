@@ -18055,6 +18055,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-laopen],[d
 const BTN=(w,label,sub)=>`<button class="btn pri" data-laopen="${w}" style="display:block;width:100%;text-align:left;padding:14px 16px;margin:10px 0;background:#F4B740;color:#0A1B33;border-color:#F4B740;font-size:1.05em"><b>🎧 ${label}</b><br><span style="font-size:.85em">${sub}</span></button>`;
 window.LA_BTN=BTN;
 try{if(typeof tpHome==="function"){const P=tpHome;tpHome=function(){return BTN("tax","Audio only: Tax Basics on the Go","5 parts · about 55 min · how US taxes work, the preparer's duties, how a tax business works and our process")+P.apply(this,arguments)}}}catch(_){}
+try{if(window.TJX&&TJX.wrapHome)TJX.wrapHome(function(o){const h=o();return h.replace('<div class="tj">','<div class="tj">'+BTN("tax","Audio only: Tax Basics on the Go","5 parts · about 55 min · listen while you drive · works offline")+BTN("bk","Audio only: Bookkeeping Basics on the Go","4 parts · about 35 min · debits and credits, statements, payroll"))})}catch(_){}
 function inject(sel,w,label,sub){try{const v=document.getElementById("view");if(!v||v.querySelector("[data-laopen]"))return;const box=v.querySelector(sel)||v.firstElementChild;if(!box)return;
   const d=document.createElement("div");d.innerHTML=BTN(w,label,sub);box.parentNode.insertBefore(d.firstChild,box)}catch(_){}}
 try{const RS=renderStart;renderStart=function(){const r=RS.apply(this,arguments);inject(".startgrid","all","Audio only lessons · listen while you drive","Tax Basics (5 parts) + Bookkeeping Basics (4 parts) · dialog lessons · works offline");return r}}catch(_){}
@@ -18785,7 +18786,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="v1211 audio lessons";
+const BUILD="Version v1211-tpaudio · Dec 11";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
