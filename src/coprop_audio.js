@@ -35,7 +35,7 @@ function open(){if(el){el.remove();el=null}
   const total=COPROP_AUDIO.reduce((a,p)=>a+p.min,0);
   el.innerHTML=`<div style="max-width:640px;margin:0 auto"><button class="btn" data-apx>‹ Back</button>
   <h2 style="margin:10px 0 4px">🎧 Colorado Property audio course</h2>
-  <div class="small muted">Maya teaches, Nate answers, and you answer out loud in the pauses. Every Property exam area: policy types, terms, provisions and Colorado law. ${COPROP_AUDIO.length} parts, about ${Math.round(total/60*10)/10} hours. Keeps playing with the screen locked. Picks up where you stopped.</div>
+  <div class="small muted">Parts 1-4 teach every Property exam area. Parts 5-16 are real exam style: Maya reads each question with all four answers, you answer out loud in the pause, then Nate picks and Maya explains. ${COPROP_AUDIO.length} parts, about ${Math.round(total/60*10)/10} hours. Keeps playing with the screen locked. Picks up where you stopped.</div>
   <button class="btn pri" data-apsave style="margin:10px 0;width:100%;padding:14px">⬇ Save all for offline (do this on Wi-Fi)</button>
   <audio controls preload="none" style="width:100%"></audio>
   <div class="row" style="gap:6px;margin:6px 0"><span class="small">Speed:</span><button class="btn" data-rate="1">1×</button><button class="btn" data-rate="1.15">1.15×</button><button class="btn" data-rate="1.3">1.3×</button><button class="btn" data-rate="1.5">1.5×</button><button class="btn" data-skip="-15">↺ 15s</button><button class="btn" data-skip="30">30s ↻</button></div>

@@ -8573,6 +8573,9 @@ QPC(3,2,"The minimum coverage a policy will provide regardless of other wording,
 QPC(3,2,"A policy covering a building that names both the owner and a bank as loss payees would pay a claim:","To both, as their interests appear",["Only to the owner","Only to the bank","To whoever files first"],"The check usually names both the insured and the lender.");
 QPC(3,2,"The legal concept that an insured must suffer a financial loss to collect is:","Insurable interest",["Utmost good faith","Adhesion","Waiver"],"In property insurance, insurable interest must exist at the time of the loss.");
 QPC(3,2,"When must insurable interest exist for property insurance?","At the time of the loss",["Only when the policy starts","Only at application","Never"],"For life insurance it must exist at the start of the policy; for property, at the time of loss.");
+// ---------- Colorado controlled business (C.R.S. 10-2-401), added Dec 12, 2026 ----------
+QPC(4,2,"In Colorado, insurance a producer writes on his own or his spouse's life, property or risks, or on his employer or his own business, is called:","Controlled business",["Twisting","Rebating","Churning"],"C.R.S. 10-2-401: a license may not be granted or kept if it is used mainly to write controlled business.");
+QPC(4,3,"A Colorado producer's license is treated as used for controlled business when, in any 12-month period:","Premiums on controlled business exceed premiums on all other business",["Any controlled business is written","Controlled business is more than 10% of premium","The producer insures a family member"],"Producers may insure themselves and family, but most of their business must come from the public.");
 
 /* ===== Colorado Property (part 23): more questions on property policies (domain 1), Dec 12, 2026. Solving Life LLC, original wording.
    Forms: ISO HO 2000 (HO-2, HO-3, HO-4, HO-5, HO-6, HO-8), DP 1/2/3, Commercial Property CP 00 10 and causes of loss forms, CP 00 30 business income, BOP, NFIP, inland marine. ===== */
@@ -21920,7 +21923,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-coaudio],[
   const i=+t.dataset.ap;if(i===cur&&!au.paused){au.pause()}else if(i===cur&&au.src){au.play()}else play(i)});
 })();
 
-window.COPROP_AUDIO=[{"n": 1, "f": "e1.mp3?v=1212", "min": 14, "t": "Types of property policies"}, {"n": 2, "f": "e2.mp3?v=1212", "min": 14, "t": "Types of property policies, insurance terms and concepts, policy provisions and contract law"}, {"n": 3, "f": "e3.mp3?v=1212", "min": 14, "t": "Policy provisions and contract law, Colorado laws common to all lines"}, {"n": 4, "f": "e4.mp3?v=1212", "min": 13, "t": "Colorado laws common to all lines, Colorado laws for property and casualty, Colorado laws for property only"}];
+window.COPROP_AUDIO=[{"n": 1, "f": "e1.mp3?v=1212", "min": 14, "t": "Types of property policies"}, {"n": 2, "f": "e2.mp3?v=1212", "min": 14, "t": "Types of property policies, insurance terms and concepts, policy provisions and contract law"}, {"n": 3, "f": "e3.mp3?v=1212", "min": 14, "t": "Policy provisions and contract law, Colorado laws common to all lines"}, {"n": 4, "f": "e4.mp3?v=1212", "min": 13, "t": "Colorado laws common to all lines, Colorado laws for property and casualty, Colorado laws for property only"}, {"n": 5, "f": "e5.mp3?v=1212b", "min": 18, "t": "Exam style: Types of property policies"}, {"n": 6, "f": "e6.mp3?v=1212b", "min": 19, "t": "Exam style: Types of property policies"}, {"n": 7, "f": "e7.mp3?v=1212b", "min": 18, "t": "Exam style: Types of property policies"}, {"n": 8, "f": "e8.mp3?v=1212b", "min": 19, "t": "Exam style: Types of property policies, insurance terms and concepts"}, {"n": 9, "f": "e9.mp3?v=1212b", "min": 18, "t": "Exam style: Insurance terms and concepts"}, {"n": 10, "f": "e10.mp3?v=1212b", "min": 18, "t": "Exam style: Insurance terms and concepts"}, {"n": 11, "f": "e11.mp3?v=1212b", "min": 17, "t": "Exam style: Insurance terms and concepts, policy provisions and contract law"}, {"n": 12, "f": "e12.mp3?v=1212b", "min": 17, "t": "Exam style: Policy provisions and contract law"}, {"n": 13, "f": "e13.mp3?v=1212b", "min": 18, "t": "Exam style: Policy provisions and contract law, Colorado laws common to all lines"}, {"n": 14, "f": "e14.mp3?v=1212b", "min": 17, "t": "Exam style: Colorado laws common to all lines"}, {"n": 15, "f": "e15.mp3?v=1212b", "min": 17, "t": "Exam style: Colorado laws common to all lines, Colorado laws for property and casualty"}, {"n": 16, "f": "e16.mp3?v=1212b", "min": 16, "t": "Exam style: Colorado laws for property and casualty, Colorado laws for property only"}];
 
 /* ================= Colorado Property audio course (Dec 12, 2026; copy of the CO Health player, Solving Life LLC) =================
    Every CO Health fact and question read aloud: question, pause to answer in your head, then the answer.
@@ -21959,7 +21962,7 @@ function open(){if(el){el.remove();el=null}
   const total=COPROP_AUDIO.reduce((a,p)=>a+p.min,0);
   el.innerHTML=`<div style="max-width:640px;margin:0 auto"><button class="btn" data-apx>‹ Back</button>
   <h2 style="margin:10px 0 4px">🎧 Colorado Property audio course</h2>
-  <div class="small muted">Maya teaches, Nate answers, and you answer out loud in the pauses. Every Property exam area: policy types, terms, provisions and Colorado law. ${COPROP_AUDIO.length} parts, about ${Math.round(total/60*10)/10} hours. Keeps playing with the screen locked. Picks up where you stopped.</div>
+  <div class="small muted">Parts 1-4 teach every Property exam area. Parts 5-16 are real exam style: Maya reads each question with all four answers, you answer out loud in the pause, then Nate picks and Maya explains. ${COPROP_AUDIO.length} parts, about ${Math.round(total/60*10)/10} hours. Keeps playing with the screen locked. Picks up where you stopped.</div>
   <button class="btn pri" data-apsave style="margin:10px 0;width:100%;padding:14px">⬇ Save all for offline (do this on Wi-Fi)</button>
   <audio controls preload="none" style="width:100%"></audio>
   <div class="row" style="gap:6px;margin:6px 0"><span class="small">Speed:</span><button class="btn" data-rate="1">1×</button><button class="btn" data-rate="1.15">1.15×</button><button class="btn" data-rate="1.3">1.3×</button><button class="btn" data-rate="1.5">1.5×</button><button class="btn" data-skip="-15">↺ 15s</button><button class="btn" data-skip="30">30s ↻</button></div>
@@ -22973,7 +22976,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 1212-copc2 · Dec 12";
+const BUILD="Version 1212-cop16 · Dec 12";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
