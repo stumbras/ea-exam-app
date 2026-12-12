@@ -26950,3 +26950,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-11 23:25 MT v1211-iphonefit: Tax Preparer Path on iPhone: no double back bar inside lessons and the intro (only '‹ My path'), tab bar loses its cut card edge; checked in WebKit at 440 px (iPhone Pro Max), no sideways overflow.
