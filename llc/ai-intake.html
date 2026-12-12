@@ -102,7 +102,9 @@ if(SR){mic.hidden=false;mic.onclick=function(){if(rec){rec.stop();return}rec=new
   rec.onend=function(){mic.classList.remove("on");rec=null;if(txt.value.trim())form.requestSubmit()};rec.start()}}
 var TTS=window.speechSynthesis,talk=document.getElementById("ai-talk"),talkOn=false;
 function setTalk(){talk.classList.toggle("on",talkOn);talk.setAttribute("aria-pressed",talkOn);if(!talkOn&&TTS)TTS.cancel()}
-function speak(s){if(!talkOn||!TTS)return;var u=new SpeechSynthesisUtterance(String(s));u.lang=navigator.language||"en-US";u.onend=function(){if(talkOn&&SR&&!busy&&!rec)mic.click()};TTS.cancel();TTS.speak(u)}
+function bestVoice(lang){try{var vs=TTS.getVoices()||[],l=(lang||"en-US").slice(0,2).toLowerCase(),c=vs.filter(function(v){return(v.lang||"").toLowerCase().indexOf(l)===0});if(!c.length)return null;var pref=[/natural/i,/neural/i,/premium|enhanced/i,/google us english/i,/^(samantha|ava|allison|susan|zoe|jenny|aria)/i,/google/i,/female/i];for(var i=0;i<pref.length;i++){var m=c.filter(function(v){return pref[i].test(v.name)});if(m.length)return m[0]}return c[0]}catch(e){return null}}
+if(TTS&&TTS.onvoiceschanged!==undefined)TTS.onvoiceschanged=function(){};
+function speak(s){if(!talkOn||!TTS)return;var u=new SpeechSynthesisUtterance(String(s).replace(/https?:\/\/\S+/g,"the link on screen"));u.lang=navigator.language||"en-US";var bv=bestVoice(u.lang);if(bv){u.voice=bv;u.lang=bv.lang}u.rate=1.0;u.pitch=1.05;u.onend=function(){if(talkOn&&SR&&!busy&&!rec)mic.click()};TTS.cancel();TTS.speak(u)}
 if(TTS&&SR){talk.hidden=false;talk.onclick=function(){talkOn=!talkOn;setTalk();if(talkOn){var l=msgs.filter(function(m){return m.role==="assistant"}).pop();speak(l?strip(l.content):HELLO)}}}
 })();
 </script>
