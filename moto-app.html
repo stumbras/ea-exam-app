@@ -17972,7 +17972,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-propaudio]
   const i=+t.dataset.ap;if(i===cur&&!au.paused){au.pause()}else if(i===cur&&au.src){au.play()}else play(i)});
 })();
 
-window.COCAS_AUDIO=[{"n": 1, "f": "e1.mp3?v=1212", "min": 16, "t": "Types of casualty policies and bonds"}, {"n": 2, "f": "e2.mp3?v=1212", "min": 16, "t": "Types of casualty policies and bonds, insurance terms and concepts, policy provisions"}, {"n": 3, "f": "e3.mp3?v=1212", "min": 15, "t": "Policy provisions, Colorado laws common to all lines, Colorado laws for property and casualty"}, {"n": 4, "f": "e4.mp3?v=1212", "min": 16, "t": "Colorado laws for property and casualty, Colorado laws for casualty only"}];
+window.COCAS_AUDIO=[{"n": 1, "f": "e1.mp3?v=1212", "min": 16, "t": "Types of casualty policies and bonds"}, {"n": 2, "f": "e2.mp3?v=1212", "min": 16, "t": "Types of casualty policies and bonds, insurance terms and concepts, policy provisions"}, {"n": 3, "f": "e3.mp3?v=1212", "min": 15, "t": "Policy provisions, Colorado laws common to all lines, Colorado laws for property and casualty"}, {"n": 4, "f": "e4.mp3?v=1212", "min": 16, "t": "Colorado laws for property and casualty, Colorado laws for casualty only"}, {"n": 5, "f": "e5.mp3?v=1212c", "min": 20, "t": "Exam style: Types of casualty policies and bonds"}, {"n": 6, "f": "e6.mp3?v=1212c", "min": 21, "t": "Exam style: Types of casualty policies and bonds"}, {"n": 7, "f": "e7.mp3?v=1212c", "min": 21, "t": "Exam style: Types of casualty policies and bonds"}, {"n": 8, "f": "e8.mp3?v=1212c", "min": 20, "t": "Exam style: Types of casualty policies and bonds, insurance terms and concepts"}, {"n": 9, "f": "e9.mp3?v=1212c", "min": 20, "t": "Exam style: Insurance terms and concepts"}, {"n": 10, "f": "e10.mp3?v=1212c", "min": 21, "t": "Exam style: Insurance terms and concepts"}, {"n": 11, "f": "e11.mp3?v=1212c", "min": 20, "t": "Exam style: Insurance terms and concepts, policy provisions"}, {"n": 12, "f": "e12.mp3?v=1212c", "min": 20, "t": "Exam style: Policy provisions"}, {"n": 13, "f": "e13.mp3?v=1212c", "min": 20, "t": "Exam style: Policy provisions, Colorado laws common to all lines"}, {"n": 14, "f": "e14.mp3?v=1212c", "min": 20, "t": "Exam style: Colorado laws common to all lines"}, {"n": 15, "f": "e15.mp3?v=1212c", "min": 19, "t": "Exam style: Colorado laws common to all lines, Colorado laws for property and casualty"}, {"n": 16, "f": "e16.mp3?v=1212c", "min": 20, "t": "Exam style: Colorado laws for property and casualty, Colorado laws for casualty only"}];
 
 /* ================= Colorado Casualty audio course (Dec 12, 2026; copy of the CO Health player, Solving Life LLC) =================
    Every CO Health fact and question read aloud: question, pause to answer in your head, then the answer.
@@ -18011,7 +18011,7 @@ function open(){if(el){el.remove();el=null}
   const total=COCAS_AUDIO.reduce((a,p)=>a+p.min,0);
   el.innerHTML=`<div style="max-width:640px;margin:0 auto"><button class="btn" data-apx>‹ Back</button>
   <h2 style="margin:10px 0 4px">🎧 Colorado Casualty audio course</h2>
-  <div class="small muted">Maya teaches, Nate answers, and you answer out loud in the pauses. Every Casualty exam area: auto, commercial auto, liability, workers' comp and Colorado law. ${COCAS_AUDIO.length} parts, about ${Math.round(total/60*10)/10} hours. Keeps playing with the screen locked. Picks up where you stopped.</div>
+  <div class="small muted">Parts 1-4 teach every Casualty exam area: auto, commercial auto, liability, workers' comp and Colorado law. Parts 5-16 are real exam style: Maya reads each question with all four answers, you answer out loud in the pause, then Nate picks and Maya explains. ${COCAS_AUDIO.length} parts, about ${Math.round(total/60*10)/10} hours. Keeps playing with the screen locked. Picks up where you stopped.</div>
   <button class="btn pri" data-apsave style="margin:10px 0;width:100%;padding:14px">⬇ Save all for offline (do this on Wi-Fi)</button>
   <audio controls preload="none" style="width:100%"></audio>
   <div class="row" style="gap:6px;margin:6px 0"><span class="small">Speed:</span><button class="btn" data-rate="1">1×</button><button class="btn" data-rate="1.15">1.15×</button><button class="btn" data-rate="1.3">1.3×</button><button class="btn" data-rate="1.5">1.5×</button><button class="btn" data-skip="-15">↺ 15s</button><button class="btn" data-skip="30">30s ↻</button></div>
@@ -18964,7 +18964,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Version 1212-cop16 · Dec 12";
+const BUILD="Version 1212-cocas16 · Dec 12";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
