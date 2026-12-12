@@ -24632,3 +24632,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-11 22:15 MT: llc: phone recordings in Hope voice (ElevenLabs) hosted at /audio/phone/*.mp3 for the HQ phone line; website AI intake picks the most natural browser voice and offers the beat-last-year's-bill-by-20-dollars promise (v1211-voice).
