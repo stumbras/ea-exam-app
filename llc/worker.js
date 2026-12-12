@@ -651,7 +651,7 @@ function mailtoFallback(kind, name, email, mobile, situation) {
 function partnerWelcome(first, review) {
   const cost = review
     ? "YOUR COSTS\n$300 for the season. For offices in your state the per-return part is agreed in writing and billed by invoice; I'll send you the details. You keep 100% of what you charge."
-    : "YOUR COSTS\n$300 for the whole season + $15 per return. You keep 100% of what you charge.\nExample (not a promise, just the math): 40 clients x $175 = $7,000. Your cost: $300 + $600 = $900. You keep about $6,100.";
+    : "WHAT YOU PAY US (that's all)\n- $300 for the whole season\n- $15 per return: taken from the refund on bank-product returns, billed to you directly otherwise\n- Bank-product returns also carry a $10 add-on bank fee from the bank product provider\nNo cut of your prep fees, no setup or exit fee, no minimum. You keep 100% of what you charge, pick your own bank and set your own bank fees. Your clients, your rules.\nExample (not a promise, just the math): 40 clients x $175 = $7,000. Your cost: $300 + $600 = $900, plus $10 on each bank-product return. You keep about $6,100 or more.\nIf you find better conditions anywhere, send them to us and we will beat them.";
   return [
     "Hi " + first + ", it's Cristy from Solving Life LLC! Thanks for joining the partner waitlist. Here's the full picture: your own tax business, with us behind you every step.",
     "",
@@ -667,6 +667,10 @@ function partnerWelcome(first, review) {
     "Clients can pay your fee straight out of their refund (refund transfer through a bank product), or by card, Zelle or cash. We show you exactly how.",
     "",
     cost,
+    "",
+    "ALREADY HAVE A PTIN AND EFIN? Even better: skip steps 1 and 2 and we can set up your office right away.",
+    "",
+    "SEE IT FIRST: free demo of your office app and an example client page: https://www.solvinglifellc.com/partner-demo",
     "",
     "GETTING STARTED IS EASIER THAN YOU THINK",
     "1. PTIN (your preparer ID): one online IRS form, about 15 minutes, small yearly fee.",
