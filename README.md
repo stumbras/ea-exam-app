@@ -31,6 +31,8 @@ borrowing, step-up and estate basics (Part 1); employee vs independent contracto
 
 ## Rocket Genius (kids, ages 8–14)
 
+- **Kids overnight review: a clear next step, prize screens back, answer pops (Dec 13 2026, 1213-kids):** from a play-through as a new player on phone (390×844) and tablet (768×1024). (1) Bug: since Dec 11 the daily chest, the chess promotion and the birthday prize opened the Reward Theater instead of their prize screen, because the theater's reel player reused the screen name; the reel player is now its own screen and the prize screens are back. (2) Bug: the lit "2" tile in the 3-step strip only scrolled about 2,500 px down to the Mission Path; it now opens the step. (3) Home: a big "Play next" card right under the greeting (warm-up, then the Mission Path step, then "Your pick") with the day streak as 7 dots. Before, the first screen was Brain Battle and an empty "nobody is online" list. (4) Delight: right answers pop "Yes! / Nice! / Great!", 3, 5 and 10 in a row show a combo badge, a miss shows "Try the next one!" (visual only, works with sound off, off for reduced motion). (5) Readability and offline-safe progress: the smallest home labels go from 11-12 px to 13 px; the grown-ups' "save progress" button shows only on home so it no longer covers answers; every save stamps the kids profile, and if the main save ever fails while the kids backup copy is written, the newer backup comes back on the next start. New test tmp/t_delight.js (29 checks).
+
 Every subject adapts to the player: three right answers in a row (with 70%+ recent accuracy) moves a
 subject up a level, two misses move it down. Hints are always available but never earn points.
 

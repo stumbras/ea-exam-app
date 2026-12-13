@@ -979,6 +979,8 @@ function today(){const d=new Date();return Math.floor((d.getTime()-d.getTimezone
 function blank(){return{flag:{},v:1,upd:0,it:{},dom:{},hist:[],set:{newPer:"auto",size:30,exam:{...DEFAULT_EXAM}},day:{d:0,n:0,nw:0},streak:{last:0,n:0}}}
 let S=blank();
 try{const raw=localStorage.getItem(LKEY);if(raw){S=Object.assign(blank(),JSON.parse(raw))}}catch(e){}
+/* Dec 13 2026: offline-safe kids progress. Every save stamps S.kids._sv (kids_delight.js). If the main save failed (storage full) while the smaller kidsBackup copy was written, the newer backup wins here, before anything renders or saves. */
+try{const b=localStorage.getItem("kidsBackup");if(b){const bk=JSON.parse(b),cur=S.kids||{};if(bk&&bk.setup&&bk._sv&&(cur._sv||0)<bk._sv&&(!cur.setup||(bk.xp||0)>=(cur.xp||0))){S.kids=bk;try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}}}catch(e){}
 const startBlank=!S.upd;
 let db=null,mainRef=null,itemRef=null,statRef=null,testRef=null,saveTimer=null,remoteOk=false,loaded=false,syncNote="";
 let syncWhy="",connDone=false,acct=null,verified=false,retryN=0,testNote="",warnHide=false;

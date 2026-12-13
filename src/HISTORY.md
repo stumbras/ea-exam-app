@@ -33825,3 +33825,61 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-13 1213-qbank: Question bank audit: right answer no longer the longest choice in CO Property/Casualty/Health, citizenship, driving, CBLE, SIE, MLO, TX adjuster, CompTIA (about 1,050 items, stems unchanged); +30 Colorado law questions (C.R.S. 2024, co_law_dec13.js); 12 duplicate CO Health/Casualty items and 1 EA Part 3 duplicate removed; 35 short explanations rewritten; new test tmp/t_qbank.js (ids, one answer, explanations, length bias, CO figures). Pre-existing failing UI tests t130 t170 t195 t197 t_tp fail the same on the Dec 12 build.
+
+- 2026-12-13 1213-qbank: Question bank audit: no length giveaways, +30 Colorado law questions, duplicates removed
+- 2026-12-12 1212-copdf: Colorado practice exam questions added to Casualty, Property and Health
+- 2026-12-12 1212-propdrill: Property audio parts 5-16: quick drills, even volume
+- 2026-12-12 1212-casdrill: Casualty audio parts 5-16: quick drills, even volume
+- 2026-12-12 1212-coah3: Colorado Health set 3: Colorado law common to all lines
+- 2026-12-12 1212-prop3: Colorado Property set 3: Colorado law and homeowners reform act
+- 2026-12-12 llc-claude: website AI intake uses Claude via HQ, Llama backup
+- 2026-12-12 llc-voice: Whisper voice answers in AI intake, better phone speech recognition
+- 2026-12-12 1212-cas3: 1212-cas3: +122 CO Casualty questions
+- 2026-12-12 1212-coai2: 1212-coai2: Casualty first, correct audio lengths
+- 2026-12-12 1212-coai: 1212-coai: scroll fix, per-exam study time, CO insurance adaptive readiness + coach
+- 2026-12-12 1212-cocas16: CO Casualty exam-style audio parts 5-16
+- 2026-12-12 1212-cop16: CO Property exam-style audio parts 5-16
+- 2026-12-12 v1212-copc2: More Colorado Property and Casualty questions
+- 2026-12-12 v1212-copcaudio: Colorado P&C audio courses, start page order, Academy insurance section
+- 2026-12-12 v1212-copc: Colorado Property and Casualty exam prep
+- 2026-12-12 HISTORY: EA Part 3 audio course public on YouTube
+- 2026-12-12 v1212-ea3yt: Host EA Part 3 audio videos for YouTube upload
+- 2026-12-12 v1212-tpmerge: Sync merge keeps every Tax Preparer Path step from all devices
+- 2026-12-12 sync: daily and shrink backups of study progress (live d61f1635)
+- 2026-12-11 v1211-audiofix: Audio plays on iPhone tap
+- 2026-12-11 HISTORY: audiofix
+- 2026-12-11 v1211-iphonefit: Tax Preparer Path iPhone fit
+- 2026-12-11 HISTORY: iphonefit
+- 2026-12-11 v1211-academy2: Tax Academy training order card
+- 2026-12-11 HISTORY: academy2
+- 2026-12-11 v1211-academylink: Course links override kids lock; academy hub simulators block
+- 2026-12-11 HISTORY: academylink
+- 2026-12-11 v1211-coachfix: AI coach shows exact error and re-opens sign-in
+- 2026-12-11 HISTORY: coachfix
+- 2026-12-11 v1211-eaaudio: EA Part 3 2-hour audio course + audio buttons on top
+- 2026-12-11 HISTORY: tpaudio + eaaudio
+- 2026-12-11 v1211-tpaudio: Audio only buttons at the top of the Tax Preparer Path home
+- 2026-12-11 v1211-voice: Phone voice recordings, natural browser voice, beat-bill offer in AI intake
+- 2026-12-11 HISTORY: v1211-voice
+- 2026-12-11 llc: phone voice recordings, natural browser voice, beat-bill offer in AI intake
+- 2026-12-11 v1211-icons: Icon contact strip and prominent AI intake button
+- 2026-12-11 v1211-welcome: Clear partner fees in welcome email
+- 2026-12-11 v1211-fee: Partner fee wording on partners page and AI intake
+- 2026-12-11 v1211-hol: Host holiday video
+- 2026-12-11 v1211-pd2: Partner demo fee wording
+- 2026-12-11 v1211-pd: Partner demo and example office pages
+- 2026-12-11 v1211-wa: WhatsApp contact links on solvinglifellc.com
+- 2026-12-11 v1211-yt: Host lesson videos for YouTube upload
+- 2026-12-11 v1211-la: Audio only lessons: tax + bookkeeping dialog courses
+- 2026-12-11 coah-law2: CO Health: +48 Colorado law questions
+- 2026-12-11 llc: shorten 3 meta descriptions
+- 2026-12-11 llc: lead source from referrer (reddit, nextdoor, craigslist, social, AI, search) + HQ source-labelled alerts
+- 2026-12-11 HISTORY: HQ Nextdoor lead alert
+- 2026-12-11 coah-course-audio: CO Health: add 2-hour Full course audio (parts 11-19)
+- 2026-12-11 Dec 11 2026 · CO Health exam-style batch: 54 exam-style CO Health questions
+- 2026-12-13 1213-kids: Kids fix: daily chest, chess promotion and birthday prize show their own prize screen again (Reward Theater reel player renamed to its own screen "rwreel")
+- 2026-12-13 1213-kids: Kids fix: the lit step tile in the 3-step strip opens the Mission Path step instead of only scrolling to it
+- 2026-12-13 1213-kids: Kids home: "Play next" card under the greeting (warm-up, Mission step, Your pick) with a 7-day streak row
+- 2026-12-13 1213-kids: Kids delight: right-answer pops, combo badge at 3/5/10 in a row, kind nudge after a miss (visual, reduced-motion safe)
+- 2026-12-13 1213-kids: Kids readability: smallest home labels 13 px; grown-ups save button only on the home screen
+- 2026-12-13 1213-kids: Kids offline-safe progress: saves are time-stamped; a newer kids backup is restored at start if the main save failed (app.html + kids_delight.js); test tmp/t_delight.js
