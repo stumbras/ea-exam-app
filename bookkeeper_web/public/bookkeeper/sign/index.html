@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Review and sign</title>
+<meta name="theme-color" content="#14532d">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<style>
+:root{--g:#14532d;--g2:#15803d;--mut:#64748b;--line:#e2e8f0;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#0f172a;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--g);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;font-weight:700}header small{display:block;font-weight:400;opacity:.85;font-size:12px}
+main{max-width:720px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+pre{white-space:pre-wrap;font:15px/1.5 Georgia,"Times New Roman",serif;margin:0;max-height:55vh;overflow:auto;background:#fafafa;border:1px solid var(--line);border-radius:10px;padding:12px}
+label{display:block;font-weight:600;margin:10px 0 4px}input[type=text]{width:100%;padding:12px;font:inherit;font-size:17px;border:1px solid #cbd5e1;border-radius:10px}
+.pad{position:relative;border:2px dashed #94a3b8;border-radius:12px;background:#fff;touch-action:none;height:180px}.pad canvas{width:100%;height:100%;display:block;border-radius:12px}.pad span{position:absolute;left:14px;bottom:10px;color:#94a3b8;font-size:13px;pointer-events:none}
+.btn{font:inherit;font-weight:700;border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:12px 16px;min-height:50px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#0f172a}
+.pri{background:var(--g2);border-color:var(--g2);color:#fff}.wide{width:100%;margin:8px 0;font-size:18px}.bad{color:var(--bad)}.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px}.chk input{width:24px;height:24px;flex:none;margin-top:1px}
+.seg{display:flex;background:#e2e8f0;border-radius:12px;padding:3px;margin:6px 0;gap:3px}.seg button{flex:1;border:0;background:none;font:inherit;font-size:15px;font-weight:700;padding:9px 4px;border-radius:10px;color:#475569;cursor:pointer;min-height:44px}.seg button.on{background:#fff;color:var(--g);box-shadow:0 1px 3px #0002}.pad.sm{height:96px}.opt{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px}.stepno{display:inline-block;background:var(--g2);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-size:14px;line-height:24px;margin-right:6px}textarea,input[type=tel],input[type=email]{width:100%;padding:12px;font:inherit;font-size:17px;border:1px solid #cbd5e1;border-radius:10px}.sum{white-space:pre-wrap;font:14px/1.5 -apple-system,Arial,sans-serif;background:#f8fafc}
+.mut{color:var(--mut)}.small{font-size:13px}.ok{font-size:44px;text-align:center}.err{color:var(--bad);font-weight:600}
+.optc{display:flex;gap:10px;align-items:flex-start;border:2px solid #cbd5e1;border-radius:10px;padding:12px;margin:8px 0;cursor:pointer;min-height:44px}.optc:has(input:checked){border-color:var(--g);background:#f0fdf4}.optc.off{opacity:.6;cursor:default}.optc input{width:22px;height:22px;margin:2px 0 0;flex:none}
+.cot{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}.cot th{text-align:left;font-size:12px;color:var(--mut);font-weight:700;padding:4px 6px;border-bottom:1px solid var(--line)}.cot td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.cotot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:10px 0;padding:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;font-weight:700}.cotot b{font-size:22px}
+.paper{background:#fff;color:#0f172a;border:1px solid var(--line);border-radius:14px;padding:18px 16px 8px;margin:12px 0}
+.paper h1{font-size:22px;line-height:1.25;margin:0 0 4px}.paper>p{margin:4px 0}
+.sec{padding:12px 0 14px;border-top:1px solid var(--line);break-inside:avoid;page-break-inside:avoid}
+.sec h2{font-size:16px;margin:0 0 6px}.sec p{margin:4px 0}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;border-radius:999px;background:#14532d;color:#fff;font-size:13px;margin-right:8px}
+.sigblock{break-inside:avoid;page-break-inside:avoid;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;margin-top:8px}
+.sigline{min-height:72px;border-bottom:1.5px solid #0f172a;display:flex;align-items:flex-end;padding-bottom:4px}
+.sigimg{max-width:100%;max-height:72px;display:block}.sigtext{font:34px/1 Georgia,serif;color:#0b1f4d}
+@media (min-width:900px){.paper{padding:28px 32px 12px}.paper h1{font-size:28px}}
+@media print{header,.noprint,.btn,.seg{display:none !important}body{background:#fff}main{max-width:none;padding:0} .paper,.card,.sigblock,.sec{break-inside:avoid;page-break-inside:avoid} .paper{border:0;border-radius:0;margin:0}}
+</style>
+</head>
+<body>
+<header><span id="biz">Agreement</span><small>Secure electronic signature</small></header>
+<main id="m"><p class="mut">Loading…</p></main>
+<script>
+(function () {
+  "use strict";
+  var h = location.hash.slice(1), P = {}; h.split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) P[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); else if (kv) P[kv] = "1"; });
+  var Q = new URLSearchParams(location.search), LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  var API = LOCAL && Q.get("api") ? Q.get("api") : "https://books.solvinglifewith.com", T = P.t || "", DEMO = !!P.demo, $ = function (s) { return document.querySelector(s); }, M = $("#m");
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var pdfUrl = API + "/c/" + T + "/pdf";
+  var backBtn = P.back ? "<a class='btn wide' href='../" + esc(location.search) + "'>‹ Back to the app</a>" : "";
+  function fail(msg) { M.innerHTML = "<div class='card'><p class='err'>" + esc(msg) + "</p><p class='mut'>Please contact the business that sent you this link.</p></div>" + backBtn; }
+  var SAMPLE = { title: "Service Agreement (SAMPLE)", status: "Viewed", business: "Bright Path Services LLC (SAMPLE)", customer: "Jane Sample", text: "SERVICE AGREEMENT\n\nThis agreement is between Bright Path Services LLC (SAMPLE) (\"Business\") and Jane Sample (\"Customer\").\n\nJob: JOB-1071\nWork description: Fence install\nDate(s): next week, 8:30 am\nLocation: 4100 Kipling St, Wheat Ridge, CO\n\nPrice: $2400.00\nDeposit due at signing: $600.00\nPayment terms / schedule: 25% deposit, rest when done\n\n1. The Business will perform the work described above in a professional manner.\n2. Changes to the work or price must be agreed in writing (text or email is fine).\n3. The Customer will provide access to the work location on the scheduled date(s).\n4. Payments are due as described above. Late payments may delay the work.\n5. Either party may cancel in writing. Work already done and materials bought are still owed.\n6. This agreement is the full agreement between the parties.\n\nTHIS IS A DEMO. Nothing you sign here is sent or saved." };
+  function load() {
+    if (DEMO && P.mb) return showMB(window.MB_DEMO || SAMPLE); if (DEMO) return show(SAMPLE);
+    if (!/^[a-z0-9]{24}$/.test(T)) return fail("This signing link is not complete.");
+    fetch(API + "/c/" + T, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { if (j.error) return fail(j.error); show(j); }).catch(function () { fail("No connection. Please check your internet and reload."); });
+  }
+  function paper(j) { var d = j.doc; if (!d || !d.sections) return ""; var steps = j.steps || {}, h = "<article class='paper' id='paper'><h1>" + esc(d.title || "Contract") + "</h1><p><b>" + esc(d.biz || j.business || "") + "</b></p>" + (d.brand ? "<p class='small mut'>" + esc(d.brand) + "</p>" : "") + "<p class='small'>" + esc(d.note || "") + "</p>";
+    d.sections.forEach(function (s) { h += "<section class='sec'><h2><span class='num'>" + s.n + "</span>" + esc(s.title) + "</h2>"; (s.lines || []).forEach(function (ln) { h += "<p>" + esc(ln) + "</p>"; }); var m = (steps[s.slot] || (s.slot === "sign" ? steps.sig2 || steps.sig1 : null)); if (m && (m.text || m.image || m.name)) h += "<div class='sigblock'><div class='sigline'>" + (m.image ? "<img class='sigimg' alt='Signature' src='" + esc(m.image) + "'>" : "<b class='sigtext'>" + esc(m.text || "") + "</b>") + "</div><p><b>" + esc(m.name || "") + "</b></p>" + (m.at ? "<p class='small mut'>" + esc(new Date(m.at).toLocaleString()) + "</p>" : "") + "</div>"; h += "</section>"; }); return h + "</article>"; }
+  function show(j) {
+    $("#biz").textContent = j.business || "Agreement"; document.title = j.title + " – review and sign";
+    if (j.mb) return showMB(j);
+    if (j.status === "Signed") return done(j, true);
+    if (j.status === "Declined") return M.innerHTML = "<div class='card'><b>You declined this agreement.</b><p class='mut'>If that was a mistake, ask the business for a new link.</p></div>" + backBtn;
+    M.innerHTML = "<h2>" + esc(j.title) + "</h2><p class='mut'>From <b>" + esc(j.business) + "</b> for <b>" + esc(j.customer || "you") + "</b>. Please read it, then sign below.</p>" +
+      (j.brand ? "<p class='small mut'>" + esc(j.brand) + "</p>" : "") + (j.pdf && !DEMO ? "<div class='card'><iframe src='" + esc(pdfUrl) + "#view=FitH' title='Contract PDF' style='width:100%;height:70vh;border:1px solid #cbd5e1;border-radius:8px;background:#fff'></iframe></div>" : "") + "<div class='card'>" + (j.text ? "<pre>" + esc(j.text) + "</pre>" : "<pre>" + esc(j.summary || "") + "</pre>") + "<div class='row' style='margin-top:10px'>" + (DEMO ? "" : "<a class='btn' href='" + esc(pdfUrl) + "' target='_blank' rel='noopener'>📄 Open the full PDF</a>") + "</div></div>" +
+      "<div class='card'><label for='nm'>Your full name</label><input type='text' id='nm' autocomplete='name' value='" + esc(j.customer || "") + "'>" +
+      "<label>" + (matchMedia("(pointer:fine)").matches ? "Sign with your mouse or trackpad" : "Sign with your finger") + "</label><div class='pad'><canvas id='cv'></canvas><span>Sign here</span></div><div class='row' style='margin-top:6px'><button class='btn' id='clr'>Clear</button></div>" +
+      "<p class='small mut'>Date: " + esc(new Date().toLocaleString()) + "</p><label class='chk'><input type='checkbox' id='ok'><span>I have read this agreement and agree to it. I agree to sign electronically, and my electronic signature has the same effect as a handwritten one.</span></label>" +
+      "<button class='btn pri wide' id='go'>✍️ Sign</button><p id='msg' class='err' role='alert'></p><button class='btn wide bad' id='dec'>I don't agree (decline)</button></div>" + backBtn +
+      "<p class='small mut'>When you sign we record the time, your IP address and device, and a fingerprint (SHA-256) of the document, and add them to a signature page on the PDF. You can download the signed copy right after signing. " + (j.exp ? "This link works until " + esc(new Date(j.exp).toLocaleDateString()) + "." : "") + "</p>";
+    pad(); $("#go").onclick = sign; $("#dec").onclick = decline;
+  }
+  var cv, ctx, inked = false;
+  function pad() { cv = $("#cv"); var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx = cv.getContext("2d"); ctx.scale(d, d); ctx.lineWidth = 2.6; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#0b1f4d";
+    var down = false, pos = function (e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    cv.addEventListener("pointerdown", function (e) { down = true; cv.setPointerCapture(e.pointerId); var p = pos(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] + 0.1, p[1] + 0.1); ctx.stroke(); inked = true; e.preventDefault(); });
+    cv.addEventListener("pointermove", function (e) { if (!down) return; var p = pos(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); e.preventDefault(); });
+    cv.addEventListener("pointerup", function () { down = false; }); cv.addEventListener("pointercancel", function () { down = false; });
+    $("#clr").onclick = function () { ctx.clearRect(0, 0, cv.width, cv.height); inked = false; }; }
+  function sigPng() { var o = document.createElement("canvas"); o.width = 600; o.height = 200; var c = o.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, 600, 200); c.drawImage(cv, 0, 0, 600, 200); return o.toDataURL("image/png"); }
+  function sign() {
+    var nm = $("#nm").value.trim(), ok = $("#ok").checked, msg = $("#msg"); msg.textContent = "";
+    if (!nm) return msg.textContent = "Please type your full name."; if (!inked) return msg.textContent = "Please sign in the box."; if (!ok) return msg.textContent = "Please tick the box to agree.";
+    if (DEMO) return done({ business: SAMPLE.business, title: SAMPLE.title }, false, "demo");
+    $("#go").disabled = true; $("#go").textContent = "Signing…";
+    var body = JSON.stringify({ name: nm, consent: true, sig: sigPng() }), send = function (n) { return fetch(API + "/c/" + T + "/sign", { method: "POST", headers: { "content-type": "application/json" }, body: body }).then(function (r) { if (r.status >= 500 && n > 0) return new Promise(function (ok) { setTimeout(ok, 800); }).then(function () { return send(n - 1); }); return r.json(); }); };
+    send(2).then(function (j) { if (j.error) { $("#go").disabled = false; $("#go").textContent = "✍️ Sign"; return msg.textContent = j.error; } done({}, false, j.hash); })
+      .catch(function () { $("#go").disabled = false; $("#go").textContent = "✍️ Sign"; msg.textContent = "No connection. Please try again."; });
+  }
+  function decline() { var why = prompt("Decline this agreement? You can add a short reason (optional):"); if (why === null) return; if (DEMO) { M.innerHTML = "<div class='card'><b>Declined (demo).</b></div>" + backBtn; return; }
+    fetch(API + "/c/" + T + "/decline", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reason: why }) }).then(function (r) { return r.json(); }).then(function () { M.innerHTML = "<div class='card'><b>You declined this agreement.</b><p class='mut'>The business has been told.</p></div>" + backBtn; }); }
+  function done(j, already, hash) {
+    M.innerHTML = "<div class='card'><div class='ok'>✅</div><h2 style='text-align:center'>" + (already ? "Already signed" : "Signed. Thank you!") + "</h2>" + (hash && hash !== "demo" ? "<p class='small mut' style='word-break:break-all'>Document fingerprint (SHA-256): " + esc(hash) + "</p>" : "") +
+      (hash === "demo" ? "<p class='mut' style='text-align:center'>This was the demo. Nothing was sent or saved.</p>" : "<a class='btn pri wide' href='" + esc(pdfUrl) + "' target='_blank' rel='noopener'>⬇️ Download your signed copy (PDF)</a><p class='small mut'>Save it for your records. The link to the signed copy works for 30 days.</p>") + "</div>" + backBtn;
+  }
+
+  // ---------- Moving Brothers template: stage 1 (before the move) and stage 2 (final, after the move) ----------
+  function padOn(cv, lw) { var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; cv.width = Math.max(1, r.width * d); cv.height = Math.max(1, r.height * d); var c = cv.getContext("2d"); c.scale(d, d); c.lineWidth = lw || 2.6; c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = "#0b1f4d";
+    var o = { inked: false }, down = false, pos = function (e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    cv.addEventListener("pointerdown", function (e) { down = true; cv.setPointerCapture(e.pointerId); var p = pos(e); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0] + 0.1, p[1] + 0.1); c.stroke(); o.inked = true; e.preventDefault(); });
+    cv.addEventListener("pointermove", function (e) { if (!down) return; var p = pos(e); c.lineTo(p[0], p[1]); c.stroke(); e.preventDefault(); });
+    cv.addEventListener("pointerup", function () { down = false; }); cv.addEventListener("pointercancel", function () { down = false; });
+    o.clear = function () { c.clearRect(0, 0, cv.width, cv.height); o.inked = false; };
+    o.png = function (w, h) { var t = document.createElement("canvas"); t.width = w; t.height = h; var x = t.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(cv, 0, 0, w, h); return t.toDataURL("image/png"); }; return o; }
+  function initBox(id, label) { return "<div class='iw' id='" + id + "'><label>" + label + "</label><div class='seg'><button type='button' data-m='t' class='on'>Type</button><button type='button' data-m='d'>Draw</button></div><div class='itype'><input type='text' maxlength='5' placeholder='Your initials' autocapitalize='characters' autocomplete='off'></div><div class='idraw' style='display:none'><div class='pad sm'><canvas></canvas><span>Initial here</span></div><button type='button' class='btn' data-clr='1'>Clear</button></div></div>"; }
+  function initWire(id) { var b = document.getElementById(id), st = { mode: "t", pad: null }; var segs = b.querySelectorAll(".seg button");
+    segs.forEach(function (x) { x.onclick = function () { st.mode = x.getAttribute("data-m"); segs.forEach(function (y) { y.className = y === x ? "on" : ""; }); b.querySelector(".itype").style.display = st.mode === "t" ? "" : "none"; b.querySelector(".idraw").style.display = st.mode === "d" ? "" : "none"; if (st.mode === "d" && !st.pad) st.pad = padOn(b.querySelector("canvas"), 2.4); }; });
+    b.querySelector("[data-clr]").onclick = function () { if (st.pad) st.pad.clear(); };
+    st.get = function () { if (st.mode === "t") { var v = b.querySelector("input").value.replace(/[^A-Za-z.\- ]/g, "").trim(); return v ? { t: "text", v: v } : null; } return st.pad && st.pad.inked ? { t: "png", v: st.pad.png(240, 80) } : null; };
+    st.setText = function (t) { var i = b.querySelector("input"); if (!i.value) i.value = t; }; return st; }
+  var sigPad;
+  function showMB(j) {
+    if (j.status === "Declined") return M.innerHTML = "<div class='card'><b>You declined this agreement.</b><p class='mut'>If that was a mistake, ask the business for a new link.</p></div>" + backBtn;
+    if (j.done) return doneMB(j);
+    var s1 = j.stage === 1, co = j.stage === "co", lbl = co ? "Sign the change order" : s1 ? "Sign (step 1)" : "Sign (final)", pdfCard = "<div class='card noprint'>" + (DEMO ? "" : "<div class='row'><a class='btn' href='" + esc(pdfUrl) + "' target='_blank' rel='noopener'>Open the form PDF</a></div>") + "</div>";
+    var f = j.fields || {}, h = paper(j) + "<h2 class='noprint'>" + esc(j.title) + "</h2><p class='mut'>From <b>" + esc(j.business) + "</b> for <b>" + esc(j.customer || "you") + "</b>. " + (co ? "Your mover asks you to approve a change to your move. Please review it and sign only if you agree." : s1 ? "Step 1 of 2: please review, choose your coverage, initial and sign <b>before your move</b>." : "Step 2 of 2: your move is done. Please review the final times and amounts, then sign.") + "</p>" + (j.brand ? "<p class='small mut'>" + esc(j.brand) + "</p>" : "") + pdfCard;
+    if (s1) {
+      h += "<div class='card'><b><span class='stepno'>1</span>Your details</b><label for='nm'>Your full name</label><input type='text' id='nm' autocomplete='name' value='" + esc(f.customer || "") + "'><label for='ph'>Phone</label><input type='tel' id='ph' autocomplete='tel' value='" + esc(f.phone || "") + "'><label for='em'>Email</label><input type='email' id='em' autocomplete='email' value='" + esc(f.email || "") + "'><label for='th'>List of things (valuable or special items to note, such as a piano, art, glass)</label><textarea id='th' rows='3' maxlength='600' placeholder='Optional'>" + esc(f.things || "") + "</textarea></div>" +
+        "<div class='card'><b><span class='stepno'>2</span>Insurance: choose one option</b><div class='optpick' role='radiogroup' aria-label='Coverage option'>" +
+          "<label class='optc'><input type='radio' name='opt' value='1'" + (j.opt2 ? "" : " checked") + "><span><b>Option One · included in your move</b><br>I accept transit coverage at a maximum valuation of <b>$0.60 per pound per article</b>, not to exceed the actual cash value of the property. This coverage is <b>included in the cost of your move</b>.</span></label>" +
+          "<label class='optc" + (j.opt2 ? "" : " off") + "'><input type='radio' name='opt' value='2'" + (j.opt2 ? "" : " disabled") + "><span><b>Option Two · full replacement coverage" + (j.opt2 ? " · " + esc(j.opt2) : "") + "</b><br>" + (j.opt2 ? "Full replacement (full value) coverage instead of Option One, for <b>" + esc(j.opt2) + "</b>. This price is added to the total of your move." : "No price has been set for Option Two on this move. Ask the business if you would like it.") + "</span></label></div>" +
+          "<p class='small mut'>Choose only one. The other option is marked declined on your signed copy.</p><div class='grid2'><div><label for='dv'>Declared value (Option 2)</label><input id='dv' inputmode='decimal' placeholder='Optional' value='" + esc(f.declared || "") + "'></div><div><label for='dd'>Deductible (Option 2)</label><input id='dd' inputmode='decimal' placeholder='Optional' value='" + esc(f.deductible || "") + "'></div></div><label class='chk' style='margin-top:10px'><input type='checkbox' id='acc'><span><b>I ACCEPT THE OPTION I CHOSE AS COVERAGE</b></span></label>" + initBox("iw_ins", "Your initials for the coverage") + "</div>" +
+        "<div class='card'><b><span class='stepno'>3</span>Terms and Conditions</b><div class='opt'>I have read the Terms and Conditions page and acknowledge, understand and agree to all.</div>" + initBox("iw_terms", "Your initials") + "</div>";
+    } else if (co) { // CC-1: change order (what changed, quoted vs now, the new not-to-exceed total)
+      var k = j.co || {}, usd = function (x) { return "$" + Number(x || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+      h += "<div class='card'><b>Change order " + esc(k.n || "") + "</b><label>What changed and why</label><div class='opt'>" + esc(k.reason || "") + "</div>" +
+        ((k.rows || []).length ? "<table class='cot'><thead><tr><th>Item</th><th>Quoted</th><th>Now</th></tr></thead><tbody>" + k.rows.map(function (x) { return "<tr><td>" + esc(x[0]) + "</td><td>" + esc(x[1]) + "</td><td><b>" + esc(x[2]) + "</b></td></tr>"; }).join("") + "</tbody></table>" : "") +
+        (k.est ? "<p class='small mut'>Original estimate: " + usd(k.est) + "." + (k.from && Math.abs(k.from - k.est) > 0.004 ? " Previous agreed total: " + usd(k.from) + "." : "") + "</p>" : "") +
+        "<div class='cotot'><span>New agreed total</span><b>" + usd(k.to) + "</b></div><p class='small mut'>If you do not agree, do not sign. Tell the crew or call the business. Nothing changes until you sign. Built to support Colorado PUC requirements; not legal advice.</p></div>";
+      h += "<div class='card'><label for='nm'>Your full name</label><input type='text' id='nm' autocomplete='name' value='" + esc(j.customer || "") + "'></div>";
+    } else {
+      h += "<div class='card noprint'><b>Final times and amounts</b><pre class='sum'>" + esc(j.summary || "") + "</pre>" + (j.missing && j.missing.length ? "<p class='small mut'>Not filled in by the crew: " + esc(j.missing.join(", ")) + "</p>" : "") + "</div><div class='card'><label for='ex'>Any exceptions? (items received in unacceptable condition)</label><textarea id='ex' rows='3' maxlength='400' placeholder='None'></textarea><p class='small mut'>By signing I confirm that all items conveyed this day were received in acceptable condition, except as noted. I have three days to notify the business of any item received in unacceptable condition of which I am currently unaware.</p>" + initBox("iw_load", "Load-complete initials") + initBox("iw_claims", "Claims-notice initials") + initBox("iw_rcpt", "Payment and receipt initials") + "</div>";
+      h += "<div class='card'><label for='nm'>Your full name</label><input type='text' id='nm' autocomplete='name' value='" + esc(j.customer || "") + "'></div>";
+    }
+    h += "<div class='card'>" + (s1 ? "<b><span class='stepno'>4</span>Sign</b>" : "<b>Sign</b>") + "<label>" + (matchMedia("(pointer:fine)").matches ? "Sign with your mouse or trackpad" : "Sign with your finger") + "</label><div class='pad'><canvas id='cv'></canvas><span>Sign here</span></div><div class='row' style='margin-top:6px'><button class='btn' id='clr'>Clear</button></div><p class='small mut'>Date: " + esc(new Date().toLocaleString()) + "</p><label class='chk'><input type='checkbox' id='ok'><span>I have read this agreement and agree to it. I agree to sign electronically, and my electronic signature has the same effect as a handwritten one.</span></label><button class='btn pri wide' id='go'>✍️ " + lbl + "</button><p id='msg' class='err' role='alert'></p>" + (s1 ? "<button class='btn wide bad' id='dec'>I don't agree (decline)</button>" : "") + "</div>" + backBtn +
+      "<p class='small mut'>When you sign we record the time, your IP address and device, and a fingerprint (SHA-256) of the document, and add them to a signature page on the PDF. You can download the signed copy right after signing. " + (j.exp ? "This link works until " + esc(new Date(j.exp).toLocaleDateString()) + "." : "") + "</p>";
+    M.innerHTML = h; var pd = $("#cv"); sigPad = padOn(pd, 2.6); $("#clr").onclick = function () { sigPad.clear(); };
+    var wi = null, wt = null, wLoad = null, wClaims = null, wRcpt = null; if (s1) { wi = initWire("iw_ins"); wt = initWire("iw_terms"); var init = function () { var n = $("#nm").value.trim().split(/\s+/).filter(Boolean).map(function (w) { return w[0].toUpperCase(); }).join("").slice(0, 3); wi.setText(n); wt.setText(n); }; init(); }
+    if (!s1 && !co && $("#iw_load")) { wLoad = initWire("iw_load"); wClaims = initWire("iw_claims"); wRcpt = initWire("iw_rcpt"); }
+    var dec = $("#dec"); if (dec) dec.onclick = decline;
+    $("#go").onclick = function () {
+      var nm = $("#nm").value.trim(), msg = $("#msg"); msg.textContent = ""; var go = $("#go");
+      if (!nm) return msg.textContent = "Please type your full name.";
+      var body = { name: nm, consent: true };
+      if (s1) { var rp = document.querySelector("input[name=opt]:checked"), a = $("#acc").checked, i1 = wi.get(), i2 = wt.get();
+        if (!rp) { msg.textContent = "Please choose Option One or Option Two."; try { document.querySelector(".optpick").scrollIntoView({ block: "center" }); } catch (e) {} return; } if (!a) return msg.textContent = "Please tick \"I accept the option I chose as coverage\"."; if (!i1) return msg.textContent = "Please add your initials for the insurance option."; if (!i2) return msg.textContent = "Please add your initials for the Terms and Conditions.";
+        Object.assign(body, { opt: rp.value, accept: true, initIns: i1, initTerms: i2, things: $("#th").value, phone: $("#ph").value, email: $("#em").value, declared: ($("#dv") || {}).value || "", deductible: ($("#dd") || {}).value || "" }); } else if (!co) { body.exceptions = $("#ex").value; if (wLoad && wLoad.get()) body.initLoad = wLoad.get(); if (wClaims && wClaims.get()) body.initClaims = wClaims.get(); if (wRcpt && wRcpt.get()) body.initRcpt = wRcpt.get(); }
+      if (!sigPad.inked) return msg.textContent = "Please sign in the box."; if (!$("#ok").checked) return msg.textContent = "Please tick the box to agree.";
+      body.sig = sigPad.png(420, 140);
+      if (DEMO) return done({ business: j.business, title: j.title }, false, "demo");
+      go.disabled = true; go.textContent = "Signing…"; var data = JSON.stringify(body), send = function (n) { return fetch(API + "/c/" + T + "/sign", { method: "POST", headers: { "content-type": "application/json" }, body: data }).then(function (r) { if (r.status >= 500 && n > 1) return new Promise(function (ok) { setTimeout(ok, 900); }).then(function () { return send(n - 1); }); return r.json().catch(function () { return { error: "The server was busy. Please tap Sign again." }; }); }); };
+      send(3).then(function (r) { if (r.error) { go.disabled = false; go.textContent = "✍️ " + lbl; return msg.textContent = r.error; } doneMB({ stage: r.stage === "co" ? "co" : r.stage === 1 ? 1 : 3, done: true }, r.hash, true); })
+        .catch(function () { go.disabled = false; go.textContent = "✍️ " + lbl; msg.textContent = "No connection. Please try again."; });
+    };
+  }
+  function doneMB(j, hash, fresh) { var s1 = j.stage === 1 || j.stage === "co", co = j.stage === "co";
+    M.innerHTML = "<div class='card'><div class='ok'>✅</div><h2 style='text-align:center'>" + (co ? "Change approved. Thank you!" : s1 ? (fresh ? "Signed. Thank you!" : "Already signed") : (fresh ? "All done. Thank you!" : "Completed")) + "</h2><p style='text-align:center'>" + (co ? "Your signature on the change order is saved and added to your copy. The crew will take your final signature after the move." : s1 ? "Your coverage choice, initials and signature are saved. The crew will take your final signature after the move." : "Your move is complete and signed.") + "</p>" + (hash ? "<p class='small mut' style='word-break:break-all'>Document fingerprint (SHA-256): " + esc(hash) + "</p>" : "") + "<a class='btn pri wide' href='" + esc(pdfUrl) + "' target='_blank' rel='noopener'>⬇️ Download your signed copy (PDF)</a><p class='small mut'>Save it for your records. The link to the signed copy works for 30 days.</p></div>" + backBtn; }
+  load();
+})();
+</script>
+</body>
+</html>

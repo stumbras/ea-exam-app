@@ -1,0 +1,22 @@
+{
+ "name": "Moving Systems",
+ "short_name": "Moving Systems",
+ "description": "Leads, quotes, calendar, dispatch, crews and payments for a local residential mover. Built to support Colorado mover requirements. This is not legal advice.",
+ "id": "/bookkeeper/",
+ "start_url": "/bookkeeper/",
+ "scope": "/bookkeeper/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f4f7fb",
+ "theme_color": "#0b1f3a",
+ "categories": ["business", "finance", "productivity"],
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "Today", "url": "/bookkeeper/"},
+  {"name": "Demo", "url": "/bookkeeper/#demo"}
+ ]
+}
