@@ -33935,3 +33935,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-11 llc: lead source from referrer (reddit, nextdoor, craigslist, social, AI, search) + HQ source-labelled alerts
 - 2026-12-11 HISTORY: HQ Nextdoor lead alert
 - 2026-12-11 coah-course-audio: CO Health: add 2-hour Full course audio (parts 11-19)
+- 2026-12-13 05:00 MT (Claude cloud, design session): New page llc/data-deletion.html (www.solvinglifellc.com/data-deletion): how to ask Solving Life LLC to delete your data, incl. Facebook/Instagram/Messenger data; needed as the Data deletion URL so Meta lets the app 'Solving Life Posting' (id 1675160164250297) be published. Reels posted while the app was Unpublished are visible only to app roles, which is why Cristy saw 'This reel isn't available'. Undo: git revert.
