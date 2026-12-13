@@ -71,5 +71,5 @@ Q(22,1,3,"All of the following are activities of daily living EXCEPT:","Managing
 // ---------- application and delivery ----------
 Q(22,5,2,"Dating an application earlier than the day it was signed, usually to get a lower age, is:","Backdating",["Rebating","Twisting","Sliding fees"],"Backdating is limited by law, commonly to no more than 6 months.");
 Q(22,5,2,"A report from the applicant's doctor describing their medical history is the:","Attending physician statement",["MIB report","Investigative consumer report","Statement of continued good health"],"An APS is a key underwriting source for medical history.");
-Q(22,5,2,"An applicant with better than average health may be classed as a:","Preferred risk",["Standard risk","Substandard risk","Declined risk"],"Preferred risks get lower rates.");
+Q(22,5,2,"An applicant with better than average health may be classed as a:","Preferred risk",["Standard risk","Substandard risk","Declined risk"],"Applicants are classed as preferred (better than average, lower rates), standard (average) or substandard (higher risk, rated or with exclusions).");
 Q(22,5,3,"All of the following are sources of underwriting information EXCEPT:","The producer's sales goals",["The application","An attending physician statement","The MIB"],"Underwriting uses the application, medical records, MIB and consumer reports.");
