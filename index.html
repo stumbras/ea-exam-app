@@ -17613,7 +17613,7 @@ function kLogAns(i){const L=KV.logQ;if(!L)return;if(i===-1){L.Q=kHeroQ(kLogTopic
 function kPlanTap(n,st){try{if(st==="lock"){kToast=n===2?"🔒 Do the Warm-up first, then this opens!":"🔒 Finish steps 1 and 2 first, then pick anything!";renderKids();return}
   if(st==="done"){kToast="✅ Done! Nice work.";renderKids();return}
   let el=null;if(n===1){el=document.querySelector(".kwarmcard");if(!el){renderKids();setTimeout(()=>{const e=document.querySelector(".kwarmcard");if(e){e.scrollIntoView({behavior:"smooth",block:"center"});e.classList.add("kflash");setTimeout(()=>e.classList.remove("kflash"),1600)}},250);return}}
-  if(n===2){const m=kMust();const b=m&&document.querySelector(`[data-rot="${m}"],[data-kpath="${m}"]`);if(b){b.click();return}el=document.querySelector(".kmust,.kpathnext,.kwarmcard")}
+  if(n===2){const m=kMust();const b=m&&document.querySelector(`[data-rot="${m}"],[data-kpath="${m}"],.kpathb[data-k="${m}"]`);if(b){b.click();return}el=document.querySelector(".kmust,.kpathnext,.kwarmcard")}
   if(!el)el=document.querySelector(".kwarmcard,.kcard");if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("kflash");setTimeout(()=>el.classList.remove("kflash"),1400)}}catch(_){}}
 (function(){const st=document.createElement("style");st.textContent=".kplanrow button.kplan{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.kplanrow button.kplan:active{transform:scale(.96)}.kflash{outline:4px solid #ffd54a;outline-offset:3px;transition:outline .3s}@keyframes kpulse{0%,100%{box-shadow:0 0 0 2px #fde047,0 0 0 0 rgba(253,224,71,.7)}50%{box-shadow:0 0 0 2px #fde047,0 0 0 10px rgba(253,224,71,0)}}.kplanrow .kplan.now,.kwopt.rec{animation:kpulse 1.6s ease-in-out infinite}";document.head.appendChild(st)})();
 
@@ -18599,7 +18599,8 @@ const KREWARDS=[["r_botdance", "🕺", "Bolt learns to dance", ["mochi", "bolt"]
 /* ================= 🍿 Reward Theater (Nov 30 2026, owner: "plus superfun reward videos") =================
    Pure-fun comedy reels with the Genius Shorts cast. They are rewards for learning, never free scrolling:
    finishing today's Mission Path unlocks one reel free (once a day), or a reel can be unlocked for 2 🎟️ (tickets only come
-   from learning). Unlocked reels can be rewatched any time. Videos: solvinglifellc-site /media/rewards/<id>.mp4 + .jpg. */
+   from learning). Unlocked reels can be rewatched any time. Dec 13 2026: the reel player is its own screen ("rwreel", kRwReelView); it used to reuse the name kRewardView and the screen "reward",
+   which replaced the daily chest, chess promotion and birthday prize screens with the theater. Videos: solvinglifellc-site /media/rewards/<id>.mp4 + .jpg. */
 const KRW_BASE="https://www.solvinglifellc.com/media/rewards/",KRW_COST=2;
 function kRwK(){const k=KS();k.rw=k.rw||{u:{},free:""};k.rw.u=k.rw.u||{};return k.rw}
 function kRwFree(){try{return !!kRot().pathBon&&kRwK().free!==kToday()}catch(_){return false}}
@@ -18609,15 +18610,15 @@ function kRewardsView(v){const R=kRwK(),k=KS(),fr=kRwFree();
   v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("🍿 Reward Theater","home")}
    <div class="kcard"><div class="ksmall">${fr?"🎁 <b>Today's free reel is ready</b>, because you finished your Mission Path. Pick any locked reel!":`Finish today's Mission Path for a free reel, or unlock one for ${KRW_COST} 🎟️. You have ${k.tix||0} 🎟️.`}</div></div>
    <div class="kshgrid">${KREWARDS.map(r=>{const u=R.u[r[0]];return `<button class="kshg krw${u?"":" locked"}" data-krw="${r[0]}"><img src="${KRW_BASE}${r[0]}.jpg" alt="" loading="lazy"><b>${r[1]} ${esc(r[2])}</b><i>${u?"▶ Watch":fr?"🎁 Free today":`🔒 ${KRW_COST} 🎟️`}</i></button>`}).join("")}</div></div>`}
-function kRewardView(v){const r=KREWARDS.find(x=>x[0]===KV.id);if(!r){KV={scr:"rewards"};return kRewardsView(v)}
+function kRwReelView(v){const r=KREWARDS.find(x=>x[0]===KV.id);if(!r){KV={scr:"rewards"};return kRewardsView(v)}
   v.innerHTML=`<div class="kids">${kToastHtml()}${kTop(r[1]+" "+r[2],"rewards")}<div class="kshplay"><video src="${KRW_BASE}${r[0]}.mp4" poster="${KRW_BASE}${r[0]}.jpg" controls playsinline autoplay preload="metadata"></video></div>
    <button class="kbtn green" data-k="rewards" style="width:100%;margin-top:10px">🍿 Back to Reward Theater</button><button class="kbtn" data-k="learnhub" style="width:100%;margin-top:8px">🎓 Earn more: Learning Center</button></div>`}
-function kRwOpen(id){const R=kRwK(),k=KS();if(R.u[id]){KV={scr:"reward",id};return}
-  if(kRwFree()){R.u[id]=1;R.free=kToday();persist();kT("🎁 Free reel unlocked for finishing your Mission Path!");kBeep("yes");KV={scr:"reward",id};return}
-  if((k.tix||0)>=KRW_COST){k.tix-=KRW_COST;R.u[id]=1;persist();kT(`🔓 Reel unlocked for ${KRW_COST} 🎟️. Enjoy!`);kBeep("yes");KV={scr:"reward",id};return}
+function kRwOpen(id){const R=kRwK(),k=KS();if(R.u[id]){KV={scr:"rwreel",id};return}
+  if(kRwFree()){R.u[id]=1;R.free=kToday();persist();kT("🎁 Free reel unlocked for finishing your Mission Path!");kBeep("yes");KV={scr:"rwreel",id};return}
+  if((k.tix||0)>=KRW_COST){k.tix-=KRW_COST;R.u[id]=1;persist();kT(`🔓 Reel unlocked for ${KRW_COST} 🎟️. Enjoy!`);kBeep("yes");KV={scr:"rwreel",id};return}
   kBeep("no");kT(`You need ${KRW_COST} 🎟️. Learn to earn tickets, or finish today's Mission Path for a free reel!`)}
 (function(){
-  const RK=renderKids;renderKids=function(){if(KV&&(KV.scr==="rewards"||KV.scr==="reward")&&KS().setup){const v=$("#view");KV.scr==="rewards"?kRewardsView(v):kRewardView(v);try{const root=v.querySelector(".kids");if(root)root.classList.add("th-"+(KS().theme||"galaxy"))}catch(_){}try{kAfterRender()}catch(_){}return}return RK.apply(this,arguments)};
+  const RK=renderKids;renderKids=function(){if(KV&&(KV.scr==="rewards"||KV.scr==="rwreel")&&KS().setup){const v=$("#view");KV.scr==="rewards"?kRewardsView(v):kRwReelView(v);try{const root=v.querySelector(".kids");if(root)root.classList.add("th-"+(KS().theme||"galaxy"))}catch(_){}try{kAfterRender()}catch(_){}return}return RK.apply(this,arguments)};
   const G=kGate;kGate=function(d){if(d&&d.k==="rewards"){KV={scr:"rewards"};kBeep("click");return true}if(d&&d.krw){kRwOpen(d.krw);return true}return G(d)};
   const BC=kGeniusCard;kGeniusCard=function(){let h=BC();try{h+=kRwCard()}catch(_){}return h};
   if(typeof kPathCheck==="function"){const PC=kPathCheck;kPathCheck=function(lines){const had=!!kRot().pathBon;PC.apply(this,arguments);try{if(!had&&kRot().pathBon&&lines)lines.push("🍿 Bonus: a free Reward Theater reel is waiting for you!")}catch(_){}}}
@@ -32669,6 +32670,54 @@ const scrub=r=>{try{r.querySelectorAll("[data-k],.kbtcard").forEach(e=>{if(e.cla
 const start=()=>{scrub(document);new MutationObserver(m=>{for(const x of m)for(const n of x.addedNodes)if(n.nodeType===1)scrub(n.parentNode||n)}).observe(document.documentElement,{childList:true,subtree:true})};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
+
+/* ================= Delight + clear next step (Dec 13 2026, overnight review) =================
+   From a play-through as a new player at phone (390x844) and tablet (820x1180) size:
+   1) Home: the thing to do now (warm-up, then Mission Path step 1) sat about 2,500 px down, under Brain Battle and grown-up cards.
+      A "Play next" card now sits right under the greeting, with the day streak as 7 dots (today glows).
+   2) Right answers get a small pop (+ a combo badge at 3, 5, 10 in a row); a miss gets a gentle "try the next one" nudge.
+      Visual only, works with sound off, skipped for reduced-motion users.
+   3) Readability: the smallest labels on home tiles and path rows (11-12 px) go to 13 px. The grown-ups' floating
+      "save progress" button shows only on the home screen, so it no longer covers answers and Next buttons in games.
+   4) Offline-safe progress: every save stamps the kids profile with a time. If the main save ever fails (storage full) while the
+      kids backup copy succeeded, the newer backup comes back on the next start, even when it is only a few answers ahead. */
+let KDL={combo:0,last:0};
+function kDlHome(){const s=KV&&KV.scr;return !s||s==="home"}
+function kDlStreakDots(k){const days=k.days||{},out=[];for(let i=6;i>=0;i--){const d=kToday(-i),on=!!days[d];out.push(`<i class="kdlday${on?" on":""}${i===0?" now":""}" title="${d}"></i>`)}return out.join("")}
+function kDlNext(){const k=KS();let wd=true,m=null,I=null;try{wd=!kWarmNeeded()}catch(_){}try{m=kMust();I=m&&kPathInfo(m)}catch(_){}
+  if(!wd)return {ic:"🌅",t:"Brain warm-up",sub:"Step 1 of 3 · a quick start for your brain",attr:`onclick="kPlanTap(1,'now')"`};
+  if(m&&I)return {ic:I.x[1]||"🧭",t:I.x[2]||"Mission step",sub:"Step 2 of 3 · Mission Path · win a round",attr:`data-k="${m}"`};
+  return {ic:"🎮",t:"Your pick!",sub:"Today's plan is done. Play anything you like",attr:`data-k="gameroom"`}}
+function kDlHero(){const k=KS(),n=kDlNext(),sn=(k.streak&&k.streak.n)||0;
+  return `<div class="kdlhero"><button type="button" class="kdlgo" ${n.attr}><span class="kdlic">${n.ic}</span><span class="kdltx"><em>▶ Play next</em><b>${esc(n.t)}</b><small>${esc(n.sub)}</small></span></button>
+   <div class="kdlstreak"><span>${sn?`🔥 <b>${sn}</b>-day streak`:"🔥 Start your streak"}</span><span class="kdldots">${kDlStreakDots(k)}</span><span class="kdlhint">${sn>=7?"Amazing week!":sn?"Play tomorrow to grow it":"Answer one question today!"}</span></div></div>`}
+function kDlHook(){try{const k=KS(),v=$("#view");document.body.classList.toggle("kdlhome",!!(k.setup&&kDlHome()&&!v.querySelector(".kcert")));
+  if(!k.setup||!kDlHome())return;const root=v.querySelector(".kids");if(!root||root.querySelector(".kdlhero"))return;if((k.trophyQ||[]).length)return;
+  const top=root.querySelector(".ktop");if(!top)return;top.insertAdjacentHTML("afterend",kDlHero())}catch(_){}}
+function kDlPop(txt,cls){try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const e=document.createElement("div");e.className="kdlpop "+(cls||"");e.textContent=txt;document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}catch(_){}}
+function kDlAnswer(ok){try{if(!document.body.classList.contains("kidsmode"))return;const now=Date.now();if(now-KDL.last<250)return;KDL.last=now;
+  if(ok){KDL.combo++;const c=KDL.combo;if(c===3||c===5||c===10||(c>10&&c%5===0))kDlPop(`🔥 ${c} in a row!`,"combo");else kDlPop(["✨ Yes!","⭐ Nice!","🚀 Great!","💎 Smart!","🎯 Got it!"][c%5],"ok")}
+  else{KDL.combo=0;kDlPop("💪 Try the next one!","no")}}catch(_){}}
+/* save stamp; the newer-backup restore itself runs in app.html right after the state loads (S is not ready yet here) */
+(function(){
+  try{const P=persist;persist=function(){try{if(S.kids&&S.kids.setup)S.kids._sv=Date.now()}catch(_){}return P.apply(this,arguments)}}catch(_){}
+  try{const B=kBeep;kBeep=function(kind){if(kind==="ok"||kind==="yes")kDlAnswer(true);else if(kind==="no")kDlAnswer(false);return B.apply(this,arguments)}}catch(_){}
+  try{const RK=renderKids;renderKids=function(){const r=RK.apply(this,arguments);kDlHook();return r}}catch(_){}
+  try{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&S.kids&&S.kids.setup)try{persist()}catch(_){}})}catch(_){}
+})();
+(function(){const st=document.createElement("style");st.textContent=`
+.kdlhero{margin:6px 0 12px}.kdlgo{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:0;border-radius:22px;background:linear-gradient(135deg,#22c55e,#0ea5e9);color:#fff;text-align:left;font:inherit;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.25);animation:kdlbreath 2.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.kdlgo:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.25)}.kdlic{font-size:42px;line-height:1}.kdltx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kdltx em{font-style:normal;font-weight:900;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.95}.kdltx b{font-size:22px;line-height:1.15}.kdltx small{font-size:14px;opacity:.92}
+.kdlstreak{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.08);font-size:15px}
+.kdldots{display:inline-flex;gap:5px}.kdlday{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.18)}.kdlday.on{background:#ff9f1c}.kdlday.now{outline:2px solid #ffd23f;outline-offset:1px}.kdlhint{font-size:13px;opacity:.8}
+@keyframes kdlbreath{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+.kdlpop{position:fixed;left:50%;top:38%;z-index:9999;transform:translate(-50%,0);padding:10px 18px;border-radius:999px;font:900 22px system-ui,sans-serif;color:#14163a;background:#ffd23f;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none;animation:kdlpop 1.2s ease-out forwards}
+.kdlpop.combo{background:linear-gradient(135deg,#ff9f1c,#ff4d6d);color:#fff;font-size:26px}.kdlpop.no{background:#e0e7ff;color:#14163a;font-size:18px}
+@keyframes kdlpop{0%{opacity:0;transform:translate(-50%,20px) scale(.7)}18%{opacity:1;transform:translate(-50%,0) scale(1.08)}30%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px) scale(1)}}
+@media (prefers-reduced-motion:reduce){.kdlgo{animation:none}}
+.kids .kpathb em,.kids .kplan span,.kids .kgr,.kids .knew,.kids .krwcard i{font-size:13px}
+body.kidsmode:not(.kdlhome) #cskid{display:none!important}`;document.head.appendChild(st)})();
 
 /* ================= Tap-to-explain glossary (study app and Foundation course, every section) =================
    Any abbreviation or term of art in lesson, question and explanation text gets a dotted underline. Tap it: a small sheet
@@ -55439,6 +55488,8 @@ function today(){const d=new Date();return Math.floor((d.getTime()-d.getTimezone
 function blank(){return{flag:{},v:1,upd:0,it:{},dom:{},hist:[],set:{newPer:"auto",size:30,exam:{...DEFAULT_EXAM}},day:{d:0,n:0,nw:0},streak:{last:0,n:0}}}
 let S=blank();
 try{const raw=localStorage.getItem(LKEY);if(raw){S=Object.assign(blank(),JSON.parse(raw))}}catch(e){}
+/* Dec 13 2026: offline-safe kids progress. Every save stamps S.kids._sv (kids_delight.js). If the main save failed (storage full) while the smaller kidsBackup copy was written, the newer backup wins here, before anything renders or saves. */
+try{const b=localStorage.getItem("kidsBackup");if(b){const bk=JSON.parse(b),cur=S.kids||{};if(bk&&bk.setup&&bk._sv&&(cur._sv||0)<bk._sv&&(!cur.setup||(bk.xp||0)>=(cur.xp||0))){S.kids=bk;try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}}}catch(e){}
 const startBlank=!S.upd;
 let db=null,mainRef=null,itemRef=null,statRef=null,testRef=null,saveTimer=null,remoteOk=false,loaded=false,syncNote="";
 let syncWhy="",connDone=false,acct=null,verified=false,retryN=0,testNote="",warnHide=false;
@@ -55503,7 +55554,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="1213-qbank · Dec 13";
+const BUILD="1213-kids · Dec 13";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
