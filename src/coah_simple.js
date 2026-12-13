@@ -2,7 +2,7 @@
    Linas: "drill, give info, test me, nothing else". One tap starts an adaptive smart drill (misses come back,
    weakest areas first, a short fact after every miss). Misses and a full timed 80-question mock sit right under it. */
 (function(){const prev=typeof doNextHtml==="function"?doNextHtml:null;
-doNextHtml=function(){try{const X=PARTS[part].x;if(!["coah","coprop","cocas"].includes(X))return prev?prev():"";const AU=X==="coah"?["data-coaudio","4 hours · cram + full course"]:X==="coprop"?["data-propaudio","4½ hours · 16 parts"]:["data-casaudio","2¼ hours · 16 parts"],MK=X==="coah"?80:X==="coprop"?75:81;
+doNextHtml=function(){try{const X=PARTS[part].x;if(!["coah","coprop","cocas"].includes(X))return prev?prev():"";const AU=X==="coah"?["data-coaudio","4 hours · cram + full course"]:X==="coprop"?["data-propaudio","2 hours · 16 parts"]:["data-casaudio","2¼ hours · 16 parts"],MK=X==="coah"?80:X==="coprop"?75:81;
   const miss=missedPool(part,"all").length,n=S.set.qd||10;let tot=0,seen=0;BANK.forEach(i=>{if(i.p==part&&i.t==="q"){tot++;if(S.it[i.id])seen++}});
   return `<section class="section"><div class="ledger qd" style="border:2px solid #0e7c66">
   <h3 style="margin:0 0 4px">Drill</h3><div class="small muted">Answer. Miss one and you get the fact in one line, then it comes back until you know it. Weakest areas first. ${seen} of ${tot} questions seen.</div>
