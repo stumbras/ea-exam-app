@@ -38182,3 +38182,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-14 llc-intake: website AI intake (live solvinglifellc-site 4cb600ca, rollback 1c569797): real tax prices, no CAA/IRIS claims, insurance waitlist, tax year 2026, Spanish language lock, IRS-letter years, fixed cut-off replies (max tokens 2000, strict DONE marker, CHOICES leak), Spanish voice hints. HQ phone AI (sl-board 27a99571, rollback a523d4cd): same claim/price/insurance fixes. Tested: 8 text chats EN/ES, 5 voice clips, 5 phone simulations.
