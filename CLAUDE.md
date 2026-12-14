@@ -20,6 +20,10 @@ Nothing is reported as done, live or working until it is proven end to end. Sett
 - **Any number, price, phone or claim you change:** search the whole repo and the live sites for the old value afterwards and report what is left, including places you may not change.
 - **When a check fails:** say so in the first line of your report, with what is and is not working. Never report the plan as the result.
 
+
+## Study audio rule (owner, Dec 13 2026, repeated)
+- Audio NEVER reads answer choices or wrong answers. Only: the question, then the correct answer. No multiple choice, no dialog. `src/tmp/t_audio_rule.js` fails the test run if an audio list has exam-style parts.
+
 ## Repo rules
 - `main` is the only source of truth. Always `git pull --rebase` before pushing. Never force-push.
 - Never deploy `company/`. It targets the production Worker `solvinglife-site` (solvinglifewith.com). The config is `company/wrangler.jsonc.DO_NOT_DEPLOY`. Ship the study app only by committing to `main` so Cloudflare Workers Builds deploys `ea-exam-app`. Do not run `wrangler deploy`.
