@@ -54316,6 +54316,167 @@ function tpClick(a){const l=tpLesson(tpv.id);
   try{const q=new URLSearchParams(location.search).get("tp");if(q!=null&&q!=="me"&&q!=="path"){const go=()=>{try{if(typeof render!=="function"||!document.getElementById("view"))return setTimeout(go,300);view="tp";tpv=q==="join"?{s:"join"}:q==="start"?{s:"start"}:{s:"home"};if(q==="join")tpJ={src:"link",t0:Date.now()};render()}catch(_){}};setTimeout(go,900)}}catch(_){}
 }catch(_){}})();
 
+/* ---- Running an insurance office: staff training (Solving Life Tax Academy, unit "ui") ----
+   For Cristy and any office staff. Linas is the licensed producer for Property, Casualty, Life and
+   Accident & Health. Plain, practical, realistic. Every check-in: answer [0] is right (shuffled on screen). */
+Object.assign(TP_SRC,{
+  crs105:["C.R.S. 10-2-105: who is not an insurance producer (clerical exemption)","https://colorado.public.law/statutes/crs_10-2-105"],
+  crs401:["C.R.S. 10-2-401: a license is required to sell, solicit or negotiate","https://colorado.public.law/statutes/crs_10-2-401"],
+  crs406:["C.R.S. 10-2-406: insurance agencies must be licensed","https://colorado.public.law/statutes/crs_10-2-406"],
+  crs407:["C.R.S. 10-2-407: lines of authority","https://colorado.public.law/statutes/crs_10-2-407"],
+  codoi:["Colorado Division of Insurance","https://doi.colorado.gov/"],
+  coauto:["Colorado DOI: auto insurance basics","https://doi.colorado.gov/insurance-products/auto-insurance"],
+  cowc:["Colorado Division of Workers' Compensation: employer requirements","https://cdle.colorado.gov/dwc"],
+  c4hco:["Connect for Health Colorado: 2027 open enrollment dates","https://connectforhealthco.com/find-answers/before-you-buy/whats-new/"],
+  medicare:["Medicare.gov: when you can join or switch plans","https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan"],
+  naic:["NAIC: consumer insurance guides","https://content.naic.org/consumer"],
+  tcpa:["FCC: robocalls, texts and consent (TCPA)","https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts"],
+  ftcsafe:["FTC Safeguards Rule (protecting customer information)","https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know"],
+  r7216:["IRS: section 7216 consents to use tax return information","https://www.irs.gov/tax-professionals/section-7216-information-center"]
+});
+const TP_UNITI=[
+{id:"io1",ic:"🏢",t:"How an insurance office works",mins:8,src:["crs401","crs406","crs407","codoi"],forms:[],s:[
+ ["🧩","Three players","The customer buys protection. The insurance company (the carrier) takes the risk and pays claims. The agency sits in the middle: it finds the right policy, helps with paperwork and serves the customer for years."],
+ ["🪪","Who is licensed","In Colorado, only a licensed producer may sell, solicit or negotiate insurance. Linas holds the four lines: Property, Casualty, Life, and Accident and Health. The agency itself (Solving Life LLC) also needs its own agency license with a licensed person responsible for it."],
+ ["🤝","Appointments with carriers","A license lets you sell. An appointment with each carrier lets you sell that carrier's policies and get paid. Our office will be independent: several carriers, so we can shop for the customer."],
+ ["💵","How the office is paid","Carriers pay the agency a commission, a percentage of the premium, when a policy is written and again at each renewal. Keeping customers year after year is how an agency grows."],
+ ["👥","Our roles","Linas: licensed producer, quotes, recommends, binds and signs off. Office staff: first contact, intake, scheduling, paperwork, follow-ups and service. HQ ties it together."],
+ ["🧭","The big idea","Most of an insurance office is service: answering fast, getting the facts right, and never letting a renewal or a request slip. That is the part you will run day to day."]],
+ q:[["Who may recommend a policy and quote a price to a customer?",["A licensed producer","Any office staff member","The customer's employer"],"Selling, soliciting and negotiating need a producer license in Colorado."],
+    ["What lets an agency sell a specific company's policies?",["An appointment with that carrier","A business card with the logo","A signed customer intake form"],"The license allows selling; each carrier appoints the agency or producer."],
+    ["Where does most of an agency's long-term income come from?",["Commissions on renewals","One-time setup fees from clients","Fees for answering the phone"],"Carriers pay commission at new business and again every renewal."]]},
+{id:"io2",ic:"🚦",t:"What staff may and may not do",mins:8,src:["crs105","crs401"],forms:[],s:[
+ ["✅","You may","Greet and answer, take down the customer's facts, schedule calls, send forms and links, take an application in the office, receive a payment, send ID cards and certificates already issued, and follow up."],
+ ["⛔","You may not (until licensed)","Recommend coverage, compare policies, explain what a policy covers in a specific situation, quote or negotiate a price, or bind coverage. Those go to Linas."],
+ ["⚖️","Why","Colorado exempts office staff who do clerical and administrative work, including incidentally taking applications and receiving premiums, as long as they are not paid commission on them and their pay does not rise or fall with sales volume."],
+ ["💬","The magic sentence","\"Great question. Let me get our licensed agent to review that and get back to you today.\" Then make the task for Linas in HQ with every fact you already collected.",{chat:[[0,"Do I need full coverage on my truck?"],[1,"Great question. Our licensed agent will review your truck and loan details and call you back today. Can I confirm the best number?"]],who:"Customer"}],
+ ["🚫","Never","Never say a claim will be paid, never promise a price, never say \"you're covered\", and never backdate anything. Only the policy decides coverage, and only the carrier decides claims."],
+ ["🎓","Grow into it","Staff who want to quote and advise later can take the Personal Lines or Property and Casualty license. The prep courses are right here in the Academy."]],
+ q:[["A caller asks, \"Is my roof leak covered?\" What do you do?",["Collect the facts and route it to Linas","Tell them it is covered under HO-3","Tell them it is never covered"],"Explaining coverage for a situation is for the licensed producer."],
+    ["Which task can unlicensed office staff do?",["Schedule a quote call and send an intake form","Recommend higher liability limits","Negotiate a lower premium with the carrier"],"Clerical and administrative work is allowed; advice and negotiation are not."],
+    ["Unlicensed staff may be paid how?",["A wage that does not change with sales volume","A commission on each policy they help write","A bonus for every application they take in"],"The clerical exemption requires no commission and pay not tied to volume."]]},
+{id:"io3",ic:"🚗",t:"Products 1: auto, home and renters",mins:9,src:["coauto","naic"],forms:[],s:[
+ ["🚗","Personal auto","Liability pays for injuries and damage you cause to others. Collision fixes your car after a crash. Comprehensive covers theft, hail, glass and animals. Uninsured motorist protects you from drivers with little or no insurance."],
+ ["🔢","Colorado minimum","Colorado requires liability of at least 25/50/15: $25,000 per injured person, $50,000 per accident, $15,000 property damage. Most people should carry more; that advice comes from Linas."],
+ ["🏠","Homeowners","A home policy covers the house, belongings, liability if someone is hurt, and extra living costs while repairs happen. Hail and wildfire are big topics in Colorado."],
+ ["🏢","Condo and renters","Condo owners insure the inside and their belongings (the association insures the building). Renters insure belongings and liability, usually for a small monthly cost. Landlords often require it."],
+ ["☂️","Umbrella","Extra liability on top of auto and home, often $1 million. Good for people with savings, rentals, teen drivers or a pool."],
+ ["👀","Who needs what","Car owner: auto. Homeowner: home plus auto, a natural bundle. Renter: renters. Landlord: a dwelling (landlord) policy. Teen driver in the house: call Linas, it changes the auto quote."]],
+ q:[["What does collision coverage pay for?",["Damage to your own car in a crash","Injuries you cause to other people","Theft of the car from a driveway"],"Collision repairs your car; liability pays others."],
+    ["Colorado's minimum auto liability is written as:",["25/50/15","10/20/5","50/100/50"],"$25k per person, $50k per accident, $15k property damage."],
+    ["Who insures the building of a condo complex?",["The homeowners association","Each condo owner's renters policy","The city where it is located"],"The owner's HO-6 covers the inside and belongings."]]},
+{id:"io4",ic:"🚚",t:"Products 2: business insurance",mins:9,src:["cowc","naic"],forms:[],s:[
+ ["🚚","Commercial auto","Trucks, vans and cars used for business need a commercial auto policy. Movers and truckers carry big liability limits, and often cargo (motor truck cargo) for customers' goods."],
+ ["🦺","Workers' compensation","Pays medical bills and lost wages when an employee is hurt at work. In Colorado most employers with even one employee must carry it."],
+ ["🏗️","General liability","Covers injuries and property damage the business causes to others, like a customer tripping in the shop or a mover scratching a wall."],
+ ["🧰","Business owner's policy (BOP)","A bundle for small businesses: property plus general liability, often cheaper together. Common for offices and small shops."],
+ ["📄","Certificates of insurance (COI)","Customers, landlords and building managers often ask for proof of insurance. Making and sending a COI from the carrier portal is one of the most common office tasks.",{scr:1,t:"Certificate request",f:[["Insured","QA Fake Moving Co."],["Certificate holder","Sample Tower Property Mgmt"],["Needs","General liability, auto"]],btn:"Send to Linas to approve",done:"Queued"}],
+ ["🎯","Who to look for","Our own tax and bookkeeping clients with a business, movers, truckers, contractors and cleaners. Every business with workers, vehicles or customers on site needs something here."]],
+ q:[["A mover's customer wants proof of insurance before move day. What is that document?",["A certificate of insurance","A declarations page renewal","A claim form"],"COIs prove coverage to third parties."],
+    ["Which policy pays an employee hurt on the job?",["Workers' compensation","Commercial auto liability","Personal umbrella policy"],"Workers' comp covers work injuries."],
+    ["What usually bundles property and general liability for a small business?",["A business owner's policy","A personal umbrella policy","A renters policy"],"The BOP bundles them."]]},
+{id:"io5",ic:"❤️",t:"Products 3: life and health",mins:9,src:["c4hco","medicare","naic"],forms:[],s:[
+ ["🛡️","Term life","Covers a set number of years (like 20 or 30) for a lower price. Common for parents with a mortgage and young kids."],
+ ["🏦","Permanent life","Whole life and universal life last a lifetime and build cash value. Higher price. Final expense is a small whole life policy for funeral costs."],
+ ["🩺","Health insurance","Individual and family plans in Colorado are sold through Connect for Health Colorado or directly from carriers. For 2027, open enrollment runs Nov 1, 2026 to Jan 15, 2027; sign up by Dec 15 for coverage from Jan 1. A life event like a move, marriage or job loss can open a special enrollment period."],
+ ["👴","Medicare","Medicare Advantage and Part D plans can be changed in the annual period from Oct 15 to Dec 7. Medicare sales have extra federal marketing rules, so Linas handles every Medicare conversation."],
+ ["🦷","Extras","Dental, vision, short and long term disability, and accident plans. Small add-ons that many families never think about."],
+ ["👀","Who needs what","New baby or new house: life insurance. Self-employed or lost a job: health insurance. Turning 65: Medicare. Your job is to notice and pass it on to Linas."]],
+ q:[["Which type of life insurance is usually cheapest for a young family?",["Term life","Whole life","Universal life with cash value"],"Term covers a set period at a lower cost."],
+    ["To have a 2027 Connect for Health Colorado plan start on Jan 1, the enrollment deadline is:",["Dec 15, 2026","Jan 15, 2027","Oct 15, 2026"],"Enroll by Dec 15 for Jan 1; Dec 16 to Jan 15 starts Feb 1."],
+    ["Who handles a Medicare plan conversation in our office?",["Linas, the licensed producer","Any staff member on the phone","The customer's tax preparer"],"Medicare has extra marketing rules; Linas handles it."]]},
+{id:"io6",ic:"🧲",t:"Where clients come from",mins:8,src:["tcpa","r7216"],forms:[],s:[
+ ["🧾","Our tax clients (with permission)","Our biggest advantage is the people who already trust us with taxes. But tax return information can only be used to offer insurance with the client's signed consent. Ask for it on the intake: one checkbox and an e-signature in HQ."],
+ ["🚛","Business clients","Moving Brothers, truckers and our bookkeeping clients need commercial auto, workers' comp and liability. Renewal dates (x-dates) are gold: write them down and follow up 60 days before."],
+ ["🌐","Website and smart intake","The website quote form, the phone front desk and texts all land in HQ as leads, already sorted. Fast replies win: answer within minutes during business hours."],
+ ["🤝","Referrals","Realtors, mortgage brokers, car dealers and happy customers. Ask every new customer: \"Who else do you know who might want a second look at their insurance?\""],
+ ["📵","Rules for contacting people","Call or text people who asked us to contact them. Never cold-text, never use robocalls, respect the Do Not Call list, and stop the moment someone says stop. B2B cold email is fine with an unsubscribe link."],
+ ["📈","Track the source","Every lead in HQ keeps where it came from, so we can see which sources turn into paying customers and spend time where it works."]],
+ q:[["Before offering insurance to a tax client using their tax information, we need:",["The client's signed consent","Nothing, they are already our client","Only a verbal OK from the preparer"],"Section 7216 rules require the client's consent to use return information this way."],
+    ["When should you follow up on a business's policy renewal date?",["About 60 days before it renews","The day after it renews","Only when the customer calls"],"Early enough to quote before it renews."],
+    ["Which outreach is not allowed?",["Cold text messages to people who never asked","Calling back a website lead","Emailing a referral partner with an unsubscribe link"],"Texts need prior consent."]]},
+{id:"io7",ic:"🖥️",t:"HQ for insurance: from lead to callback",mins:10,src:[],forms:[],s:[
+ ["📥","Everything lands in HQ","Website forms, the phone front desk, texts, emails, WhatsApp and Messenger all arrive in the HQ Inbox. Each one is sorted (new quote, policy change, claim, payment, question) and you get a phone alert."],
+ ["🧾","The smart intake card","HQ pulls out the facts it heard: name, phone, email, what they want, vehicles, address, dates. Your job: check them, fill the gaps, and mark what is missing.",{scr:1,t:"HQ · New lead",crumb:"Inbox › Insurance",f:[["Name","QA Fake Dana Ruiz"],["Wants","Auto + renters quote"],["Vehicles","2019 Honda Civic"],["Missing","Driver license #s, current carrier"]],btn:"Create task for Linas",done:"Task created"}],
+ ["⏱️","The 5-minute rule","During business hours, reply to every new lead within 5 minutes. HQ drafts the first reply; you read it, fix anything wrong, and send. A fast, friendly first reply is the biggest win in sales."],
+ ["📋","Intake checklists","Auto: every driver, birth dates, license numbers, vehicles (VIN), current carrier and limits, renewal date. Home: address, year built, roof age, current policy. Business: what they do, revenue, employees, vehicles, current policies. Collect through the secure intake link, never in a text."],
+ ["✋","Hand-off to Linas","When the file is complete, make an HQ task: \"Quote ready to run\" with the intake attached. Linas quotes in the carrier portals and records the options. You schedule the call back."],
+ ["🔁","Close the loop","Every lead ends in one of three places: quoted and sold, quoted and waiting (with a follow-up date), or not interested (with the reason). Nothing stays open with no next step."]],
+ q:[["During business hours, how fast should a new lead get a reply?",["Within about 5 minutes","Within 2 business days","At the end of the week"],"Speed wins sales."],
+    ["How should a customer send driver license numbers?",["Through the secure intake link","In a regular text message","By posting them in a social message"],"Sensitive data goes only through secure links."],
+    ["When the intake file is complete, what is the next step?",["Create a quote task for Linas in HQ","Pick a carrier and quote it yourself","Wait for the customer to call again"],"Linas quotes; you prepare and schedule."]]},
+{id:"io8",ic:"🔄",t:"The sale, step by step",mins:9,src:["crs401"],forms:[],s:[
+ ["1️⃣","Contact","Reply fast, introduce the office, confirm what they need and the best time to talk."],
+ ["2️⃣","Fact-finding","Complete the intake checklist. Ask about current coverage and when it renews. Ask what matters most: price, coverage, or service."],
+ ["3️⃣","Quote (Linas)","Linas runs quotes with several carriers and picks two or three good options with clear differences."],
+ ["4️⃣","Present (Linas)","Linas explains the options and recommends one. You can set up the call, send the summary, and answer scheduling questions."],
+ ["5️⃣","Apply and sign","The customer signs the application by e-sign link from HQ. You check every page is signed and every field is filled."],
+ ["6️⃣","Pay and bind","The first payment goes to the carrier (or into the agency's premium trust account if we collect it). Linas binds coverage with the carrier. Only then is the customer covered."],
+ ["7️⃣","Deliver and welcome","Send the ID cards, the policy and a welcome note. Set the renewal reminder in HQ and note other policies they might need later."]],
+ q:[["When is a new customer actually covered?",["After Linas binds it with the carrier","When the intake form is complete","When the quote is emailed"],"Coverage starts at binding, not at quote."],
+    ["Who presents and recommends the options?",["Linas","The newest staff member","The customer's realtor"],"Recommending is a licensed activity."],
+    ["After a sale, what should you set in HQ?",["A renewal reminder","A reminder to delete the file","Nothing more is needed"],"Renewals keep the customer and the income."]]},
+{id:"io9",ic:"☎️",t:"Customer service every day",mins:10,src:["naic"],forms:[],s:[
+ ["🪪","ID cards and proof","Customers lose ID cards and need proof for a new car or a landlord. Send documents already issued by the carrier from the portal or from HQ."],
+ ["✏️","Policy changes","New car, new driver, new address, sold a vehicle. Write down exactly what changed and when, then route it to Linas to process. Never say \"done\" until the carrier confirms."],
+ ["🚨","Claims: first notice","Be calm and kind: \"I'm sorry that happened. Is everyone safe?\" Take the facts (what, when, where, photos), give them the carrier's claim number and help them report it. Never say whether it will be paid.",{chat:[[0,"Someone hit my truck in a parking lot."],[1,"I'm sorry that happened. Is everyone okay? Let's get your claim started now. When and where did it happen?"]],who:"Customer"}],
+ ["💳","Billing","Late notices and cancellations for nonpayment are time-sensitive. Call the same day, explain the date shown on the notice, and help them pay the carrier directly."],
+ ["😤","Upset customers","Listen fully, repeat the problem back, say what you will do and by when, then do it. Write it all in HQ notes. If they ask for a manager or mention a lawyer, hand it to Linas right away."],
+ ["📝","Write it down","Every call, email and change goes into HQ notes with the date. If it is not written down, it did not happen. Good notes protect the customer and the office."]],
+ q:[["A customer reports an accident. What should you never say?",["\"Don't worry, it will be paid.\"","\"Is everyone safe?\"","\"Let's start your claim now.\""],"Only the carrier decides claims."],
+    ["A customer adds a new car. When can you tell them it is done?",["After the carrier confirms the change","As soon as they tell you about it","After you send them an email"],"Confirm with the carrier first."],
+    ["A customer threatens to call a lawyer. What do you do?",["Write it down and hand it to Linas now","Argue that the office did nothing wrong","Ignore it until they calm down"],"Escalate immediately."]]},
+{id:"io10",ic:"🔐",t:"Renewals, records and staying safe",mins:8,src:["ftcsafe","codoi"],forms:[],s:[
+ ["📆","Renewal season never ends","HQ lists policies renewing in the next 45 days. Check for big price jumps; if the price rose a lot, ask Linas to remarket with other carriers before it renews."],
+ ["🔁","Retention","A customer with two or three policies with us rarely leaves. At renewal, look for gaps: no umbrella, no renters, no life insurance, a new business."],
+ ["🔒","Protecting information","Driver licenses, birth dates and policy data are private. Keep them only in HQ and the carrier portals, never in personal email or texts. Our written security plan (WISP) covers insurance too."],
+ ["💰","Customer money","Premium we collect belongs to the customer and the carrier until it is paid over. Keep it separate from office money and record every payment the same day."],
+ ["🛡️","Errors and omissions","Mistakes happen: a missed change, a wrong date. Write everything down, double-check before sending, and tell Linas at once if something looks wrong. Fast fixes keep customers safe."],
+ ["📚","Keep learning","Carriers and the state change rules and forms. Linas will share updates; the Colorado license courses in the Academy are the next step if you want to grow."]],
+ q:[["A renewal price went up a lot. What do you do?",["Ask Linas to remarket before it renews","Let it renew and hope they don't notice","Cancel the policy right away"],"Shop it early with other carriers."],
+    ["Where may customer driver license numbers be kept?",["In HQ and the carrier portals only","In your personal email folders","In a shared group text"],"Keep private data only in secure systems."],
+    ["Premium money collected from a customer is:",["Kept separate from office money","Office income to spend right away","Split with whoever took the call"],"It is held for the customer and carrier."]]},
+{id:"io11",ic:"📅",t:"Your day in the insurance office",mins:7,src:[],forms:[],s:[
+ ["🌅","Morning (15 minutes)","Open HQ. Clear new leads first (reply within 5 minutes). Then service requests: ID cards, changes, billing notices. Then claims follow-ups."],
+ ["📞","Late morning","Call back every lead that did not answer by text. Complete intake files and create quote tasks for Linas."],
+ ["🧑‍💼","Linas time","Bundle questions for Linas into one list in HQ: quotes to run, coverage questions, signatures, anything upset or legal. He answers in one block."],
+ ["🌇","Afternoon","Present-ready summaries, e-sign links, welcome packets. Then renewals in the next 45 days and x-date follow-ups."],
+ ["✅","End of day","Every lead and request has a next step and a date. Nothing open without a note. Send Linas the day summary from HQ."],
+ ["🌟","What great looks like","Fast first replies, complete files, clean notes, no missed renewals, and customers who feel looked after. That is a successful insurance office."]],
+ q:[["What do you handle first each morning?",["New leads","Filing old emails","Updating your profile photo"],"Fresh leads go cold fast."],
+    ["How should you bring questions to Linas?",["One organized list in HQ","A separate text for each question","Only when he asks"],"Bundled lists save his time."],
+    ["At the end of the day, every open item should have:",["A next step and a date","A deleted status","A note saying it was too hard"],"Nothing stays open without a plan."]]},
+{id:"io12",ic:"🎭",t:"Practice: five real calls",mins:12,src:[],forms:[],s:[
+ ["🚗","Call 1: new auto quote","A web lead says \"need car insurance, just moved\". You call back within 5 minutes.",{chat:[[1,"Hi, this is Cristy from Solving Life LLC, you asked for a car insurance quote. Is now a good time?"],[0,"Yes, I just moved to Arvada."],[1,"Welcome! I'll send you a short secure form for your drivers and car. Our licensed agent runs the quotes and calls you today. What time works?"],[0,"After 5."],[1,"Perfect, 5:30 it is. The link is on its way."]],who:"Dana (practice)"}],
+ ["🧾","What you do next","In HQ: mark the lead Contacted, send the auto intake link, create the task \"Quote auto, call 5:30\" for Linas, and set a reminder if the form is not back in 2 hours.",{scr:1,t:"HQ · Lead",crumb:"Leads › QA Fake Dana",f:[["Status","Contacted"],["Sent","Auto intake link"],["Task for Linas","Quote auto, call at 5:30 PM"]],btn:"Save",done:"Saved"}],
+ ["🚚","Call 2: certificate request","A mover's office manager needs a certificate today for a high-rise move.",{chat:[[0,"The building needs proof of insurance by 3 PM with them named."],[1,"No problem. Please email the building's exact name, address and their wording. I'll have it ready for our agent to approve right away."]],who:"Office manager (practice)"}],
+ ["🚨","Call 3: a claim","A customer was rear-ended. Calm first, facts second, carrier claim line third.",{chat:[[0,"Someone hit me at a red light!"],[1,"I'm so sorry. Are you and everyone else okay?"],[0,"Yes, just shaken."],[1,"Good. Let's report it now. I'll text you your carrier's claim number. Please send photos, the other driver's info and the police report number if you have it."]],who:"Customer (practice)"}],
+ ["❓","Call 4: a coverage question","Someone asks if their policy covers a rental car while theirs is in the shop.",{chat:[[0,"Does my policy pay for a rental car?"],[1,"Good question. Our licensed agent will look at your exact policy and text you the answer today. What's the best number?"]],who:"Customer (practice)"}],
+ ["📅","Call 5: a renewal jump","A renewal went up 30%. You catch it in the 45-day list and call before the customer does.",{chat:[[1,"Hi, it's Cristy from Solving Life LLC. Your auto policy renews next month and the price went up. Our agent is shopping other companies for you now, and we'll call you with options this week."],[0,"Thank you, I didn't even know."]],who:"Customer (practice)"}],
+ ["🏆","The pattern","Every call: warm greeting, find out what they need, collect facts the safe way, hand coverage questions to Linas, set the next step and the time, and write it in HQ."]],
+ q:[["A lead's intake form is not back after 2 hours. What next?",["A friendly reminder text or call","Close the lead as not interested","Run the quote with guesses"],"Follow up; never guess facts."],
+    ["A building needs a certificate by 3 PM. What do you collect?",["The holder's exact name, address and wording","The building owner's tax ID","A copy of the mover's bank statement"],"Certificates need the exact holder details."],
+    ["Which call do you hand to Linas?",["\"Does my policy pay for a rental car?\"","\"Can you resend my auto ID cards to me?\"","\"What time is my phone appointment today?\""],"Coverage questions go to the licensed producer."]]},
+{id:"io13",ic:"✉️",t:"Ready-to-use texts and emails",mins:8,src:["tcpa"],forms:[],s:[
+ ["⚡","First reply to a lead","\"Hi {name}, this is Cristy from Solving Life LLC. Thanks for asking about {insurance}! Here is a short secure form (about 3 minutes): {link}. Our licensed agent will review it and call you. What time works best?\""],
+ ["⏰","Reminder","\"Hi {name}, just checking in. Your quote is almost ready; we only need {missing}. Here's the link again: {link}. Reply STOP to opt out.\""],
+ ["📄","Quote ready","\"Hi {name}, your quotes are ready. Our agent {agent} can walk you through them today at {time} or tomorrow at {time2}. Which works?\""],
+ ["🎉","Welcome","\"Welcome to Solving Life LLC, {name}! Your {policy} starts {date}. Your ID cards and policy are attached. Save this number for anything you need.\""],
+ ["🔁","Renewal heads-up","\"Hi {name}, your {policy} renews on {date}. We're checking it against other companies so you keep the best value. We'll be in touch this week.\""],
+ ["✍️","How to use them","HQ fills in the {blanks} from the lead. Read every message before sending, make it sound like you, and never add a price, a promise or coverage advice."]],
+ q:[["Which line should never be added to a template?",["\"You're definitely covered for that.\"","\"What time works best for a quick call?\"","\"Here is the secure link for your form.\""],"Never promise coverage."],
+    ["What must every marketing text include?",["A way to opt out, like Reply STOP","The customer's full date of birth","A limited-time discount code"],"Opt-out keeps texting legal and respectful."],
+    ["Before sending a template, you should:",["Read it and fix the blanks","Send it to everyone at once","Delete the greeting"],"Check every message before it goes."]]}
+];
+TP_UNITS.ui=["Running an insurance office","Hands-on staff training, like the Tax Preparer Path but practical: real calls, real screens, ready messages. The products, who buys them, where clients come from, the sale step by step, service, and how HQ runs it all. For office staff; Linas is the licensed producer.",TP_UNITI];
+(function(){
+  const _les=tpLesson,_due=tpDue,_hub=tpHubV,_unit=tpUnit;
+  tpLesson=function(id){return _les(id)||TP_UNITI.find(l=>l.id===id)};
+  tpDue=function(){const out=_due(),t=TPS(),now=Date.now();TP_UNITI.forEach(l=>l.q.forEach((q,i)=>{const r=t.rev[tpQid(l,i)];if(r&&r.due<=now)out.push([l,i])}));return out};
+  tpHubV=function(){const h=_hub(),p=tpPct("ui");const card=`<h2>Insurance office (staff training)</h2><div class="tpgrid"><button class="tpcard tpbig" data-tp="go:ui" style="background:linear-gradient(135deg,#0A1B33,#1e3a8a)"><span class="ic">🛡️</span><span><b>Running an insurance office</b><span>${TP_UNITI.length} short lessons: auto, home, business, life and health basics, who buys what, where clients come from, the sale step by step, customer service, and how HQ runs it all.</span><span class="tpbar" style="margin-top:8px"><i style="width:${Math.max(2,p)}%"></i></span><span>${p}% done</span></span></button></div>`;const k=h.indexOf("<h2>4. Series 65</h2>");return k<0?h+card:h.slice(0,k)+card+h.slice(k)};
+  tpUnit=function(){const h=_unit();return tpv.u==="ui"?h.replace('data-tp="home">‹ Road map','data-tp="hub">‹ Academy'):h};
+})();
+
 /* ================= MY TAX SCHOOL: the guided path (owner Dec 10 2026) =================
    "super fool proof, easy to follow, fun, not confusing, even for someone with no knowledge of the U.S. tax system.
    Start easy, early wins, build confidence, show performance and readiness, AI coach help, small bits, from zero to expert.
@@ -55918,7 +56079,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="1213-lifeaud · Dec 13";
+const BUILD="1214-insoffice";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
