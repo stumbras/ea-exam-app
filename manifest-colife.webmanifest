@@ -1,0 +1,30 @@
+{
+ "name": "Solving Life Colorado Life Insurance Prep",
+ "short_name": "CO Life",
+ "description": "Colorado Life insurance license exam study app by Solving Life LLC. Works offline.",
+ "start_url": "./?colife",
+ "id": "./?colife",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#2e1247",
+ "theme_color": "#6b2fa3",
+ "icons": [
+  {
+   "src": "icon-colife-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-colife-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-colife-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
