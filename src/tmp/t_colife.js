@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/ea-exam-app/?colife');await p.waitForTimeout(3000);
+const r=await p.evaluate(()=>{const L=BANK.filter(i=>i.p==25);const c={};L.forEach(i=>{const k=i.d+i.t;c[k]=(c[k]||0)+1});return {part,x:PARTS[part]&&PARTS[part].x,title:document.title,n:L.length,c,h1:(document.querySelector('h1')||{}).textContent,au:typeof COLIFE_AUDIO,btn:!!document.querySelector('[data-lifeaudio]'),drill:!!document.querySelector('[data-qd="smart"]')}});
+console.log(JSON.stringify(r));
+await p.click('[data-qd="smart"]').catch(e=>console.log('noclick',e.message));await p.waitForTimeout(1500);
+const q=await p.evaluate(()=>document.body.innerText.slice(0,600));console.log(q.replace(/\n+/g,' | ').slice(0,500));
+await p.screenshot({path:'/home/claude/work/colife_drill.png'});
+await p.goto('http://localhost:8765/ea-exam-app/?colife');await p.waitForTimeout(2500);await p.screenshot({path:'/home/claude/work/colife_home.png',fullPage:false});
+console.log('errors',errs.slice(0,5));await b.close()})();
