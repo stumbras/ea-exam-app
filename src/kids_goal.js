@@ -8,7 +8,7 @@
   const STUDY=new Set(["genius","learn","term","mine","jobs","music","hosp","show","brain","body","cyber","court","biz","desk","gui","powers"]);
   const studying=()=>{try{if(typeof KBT!=="undefined"&&KBT)return true}catch(_){}try{return STUDY.has(KV.scr)}catch(_){return false}};
   const BASE=30,MAX=120,STEP=5000,IDLE=60000,URL="https://sync.solvinglifewith.com/api/kidsgoal",ME="rutakerbelis@gmail.com";
-  let lastIn=0,lastTick=0,lastSent=0,lastRep=0,nudged={};
+  let lastIn=0,lastTick=0,lastSent=0,lastRep=0,lastMins=-1,nudged={};
   const day=(off=0)=>{const d=new Date(Date.now()+off*864e5);try{return d.toLocaleDateString("en-CA",{timeZone:"America/Denver"})}catch(_){return d.toISOString().slice(0,10)}};
   const hourMT=()=>{try{return +new Date().toLocaleString("en-US",{timeZone:"America/Denver",hour:"numeric",hour12:false})%24}catch(_){return new Date().getHours()}};
   function isTomas(){try{if(typeof cs!=="undefined"&&cs&&String(cs.email||"").toLowerCase()===ME)return true}catch(_){}try{const k=S.kids;if(k&&/^tomas\b/i.test(String(k.name||"").trim()))return true}catch(_){}return /[?&]kgtest\b/.test(location.search)}
@@ -20,7 +20,7 @@
   function streak(g){let n=0;for(let i=0;i<400;i++){const r=g.d[day(-i)];if(!r){if(i===0)continue;break}if(r.ms>=r.goal*60000)n++;else if(i===0)continue;else break}return n}
   function best(g){let b=g.best||0;const s=streak(g);if(s>b)g.best=s;return Math.max(b,s)}
   const fmt=ms=>{const m=Math.floor(ms/60000);return m+" min"};
-  function report(force){if(!isTomas())return;const g=G(),r=g.d[day()],now=Date.now();if(!force&&now-lastRep<120000)return;lastRep=now;
+  function report(force){if(!isTomas())return;const g=G(),r=g.d[day()],now=Date.now();const mm=Math.floor(r.ms/60000);if(!force&&now-lastRep<180000)return;if(mm===lastMins&&(force||now-lastRep<36e5))return;lastRep=now;lastMins=mm;
     const body={kid:"Tomas",day:day(),mins:Math.floor(r.ms/60000),goal:r.goal,streak:streak(g),chunks:r.ch,t:now,qa:/[?&]kgtest\b/.test(location.search)||undefined};
     const h={"content-type":"text/plain"};try{if(typeof cs!=="undefined"&&cs&&cs.token)h.authorization="Bearer "+cs.token}catch(_){}
     try{fetch(URL,{method:"POST",keepalive:true,headers:h,body:JSON.stringify(body)}).catch(()=>{})}catch(_){}}
