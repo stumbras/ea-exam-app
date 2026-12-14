@@ -50,6 +50,7 @@ export function cleanReply(text, opts = {}) {
   }
   const cm = /\**CHOICES\**\s*:?\s*([^\n]+)/i.exec(t);
   if (cm) { choices = cm[1].split("|").map(x => x.replace(/[*_`"\[\]]/g, "").trim()).filter(x => x && x.length <= 40).slice(0, 6); t = t.slice(0, cm.index) + t.slice(cm.index + cm[0].length); }
+  t = t.replace(/\n\s*C(H(O(I(C(E(S)?)?)?)?)?)?\s*:?\s*$/i, "");
   t = t.replace(/\*\*|__|`+/g, "").replace(/^#+\s*/gm, "").replace(/\n{3,}/g, "\n\n").trim();
   if (opts.noPrices) {
     // Dec 8 2026: the published partner program terms may be stated. A sentence with money stays only when every amount in it
