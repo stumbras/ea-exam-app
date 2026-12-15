@@ -115,15 +115,15 @@ export const CHECKLISTS = {
 
 /** Prices match /pricing and the service pages. The intake form and confirmation email use this list. */
 export const SERVICES = [
-  { id: "individual", label: "Individual or family return", price: "$60 single, $80 married filing jointly, or $100 if the return includes children. One state return and e-file are included.", lists: ["everyone", "w2"] },
-  { id: "self-employed", label: "Self-employed or gig income (Schedule C)", price: "+$60 for each business, added to the individual return. Past-year and late returns, and returns with more than one business, are priced by the work involved; you get that price in writing after a few questions. A partnership (Form 1065) or S corporation (Form 1120-S) is $250.", lists: ["everyone", "self"] },
-  { id: "investments", label: "Investments, stock sales, or crypto", price: "Stocks, ETFs and funds are +$25. Crypto sales, swaps and staking start at +$50. High-volume day trading starts at $250. A trader tax-status review starts at $150.", lists: ["everyone", "invest"] },
-  { id: "rental", label: "Rental property (Schedule E)", price: "+$40 for each rental property, added to the return.", lists: ["everyone", "w2"] },
+  { id: "individual", label: "Individual or family return", price: "$120 single, $140 married filing jointly, or $160 if the return includes children. One state return and e-file are included.", lists: ["everyone", "w2"] },
+  { id: "self-employed", label: "Self-employed or gig income (Schedule C)", price: "+$95 for each business, added to the individual return. A past-year or late return adds $75 for each year. You get the full price in writing before any work starts. A partnership (Form 1065) or S corporation (Form 1120-S) is $495.", lists: ["everyone", "self"] },
+  { id: "investments", label: "Investments, stock sales, or crypto", price: "Stocks, ETFs and funds are +$50. Crypto sales, swaps and staking start at +$50. High-volume day trading starts at $250. A trader tax-status review starts at $150.", lists: ["everyone", "invest"] },
+  { id: "rental", label: "Rental property (Schedule E)", price: "+$90 for each rental property, added to the return.", lists: ["everyone", "w2"] },
   { id: "nonresident", label: "Nonresident return (Form 1040-NR)", price: "$170.", lists: ["everyone", "student"] },
   { id: "expat", label: "Expat return", price: "From $200, including the FBAR when one is required.", lists: ["everyone", "abroad"] },
-  { id: "business-return", label: "Partnership (1065) or S corporation (1120-S)", price: "$250.", lists: ["business"] },
+  { id: "business-return", label: "Partnership (1065) or S corporation (1120-S)", price: "$495.", lists: ["business"] },
   { id: "itin", label: "ITIN (Form W-7) with a return we prepare", price: "$150 for the first person. A renewal is $100 per person.", lists: ["itin"] },
-  { id: "gambling", label: "Casino or gambling winnings", price: "For a U.S. return, winnings are included in the Form 1040 price, from $60. For a foreign visitor, the treaty review is free, an ITIN is $150, and Form 1040-NR is $170. We confirm the price before work starts.", lists: ["casino"] },
+  { id: "gambling", label: "Casino or gambling winnings", price: "For a U.S. return, winnings are included in the Form 1040 price, from $120. For a foreign visitor, the treaty review is free, an ITIN is $150, and Form 1040-NR is $170. We confirm the price before work starts.", lists: ["casino"] },
   { id: "irs-letter", label: "IRS notice review", price: "$75 to review the letter and draft a response for you to sign and send.", lists: ["everyone"] },
   { id: "bookkeeping", label: "Monthly bookkeeping", price: "From $150 a month. Bookkeeping with payroll starts at $250 a month. Form 1099-NEC filing is $15 per contractor.", lists: ["books"] },
   { id: "cleanup", label: "Bookkeeping cleanup", price: "$40 an hour. QuickBooks Online setup is $150.", lists: ["books"] },

@@ -577,7 +577,7 @@ function clientBody({ name, kind, service, price, checklist, pref, requestCall, 
     ""
   ];
   if (service) {
-    lines.push(`Service: ${service.label}`, `Posted price: ${price}`, "Itemized deductions are +$20. Each extra state return is +$20. You get the full price in writing before we start.", "");
+    lines.push(`Service: ${service.label}`, `Posted price: ${price}`, "Itemized deductions are +$40. Each extra state return is +$50. A past-year or late return adds $75 for each year. Show us last year's preparer bill or any paid preparer's written estimate and we beat it by at least $20. We are open to negotiation, and clients who bring referrals always get a discount. You get the full price in writing before we start.", "");
   }
   lines.push(pref === "email" ? "You asked us to reply by email." : "You asked us to reply by text.", "");
   if (requestCall) lines.push("You asked for a phone call. We will use that only because you checked the box. Most of the work still happens by text and email.", "");
