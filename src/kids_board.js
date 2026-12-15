@@ -1,7 +1,9 @@
 /* ================= Kids: 💬 Message Board (owner Nov 30 2026: "add message board, real live chat moderated by me the owner
    and Tomas, people can add feature requests or chat"; "add warning that bad behavior will be recorded, tracked and reported") =================
-   Server: solvinglife-seo /mb. Every player post waits for a grown-up moderator to approve it (moderator page: mod.html with
-   the moderator key). Links, emails, phone numbers, addresses, usernames and meet-ups are refused. Tomas's posts appear at once
+   Server: solvinglife-seo /mb. Since Dec 15 2026 (owner: "use ai to screen and approve message board posts immediately, if ai
+   dont know send me email") every player post is screened by AI on the server: safe posts show at once, clearly bad ones are
+   refused, and anything the AI is not sure about waits for a grown-up moderator and is emailed to the owner (moderator page:
+   mod.html with the moderator key). Links, emails, phone numbers, addresses, usernames and meet-ups are refused. Tomas's posts appear at once
    with his App Creator badge; the owner's posts appear as Admin. The board refreshes every 10 s while open. */
 const KMBURL="https://solvinglife-seo.linaskerbelis.workers.dev/mb";
 let kMbData={m:[],mine:[]},kMbBusy=false,kMbTimer=null,kMbKind="chat",kMbMsg="";
@@ -14,7 +16,7 @@ function kMbPaint(){const box=document.getElementById("kmblist");if(!box)return;
   box.innerHTML=(D.m&&D.m.length?D.m.map(r=>kMbRow(r)).join(""):'<p class="ksmall">No messages yet. Be the first! Share an idea for the app or say hi.</p>')+(D.mine||[]).map(r=>kMbRow(r,1)).join("");
   const s=document.getElementById("kmbstat");if(s)s.textContent=kMbMsg;}
 function kBoardView(v){v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("💬 Message Board","home")}
-  <div class="kcard kmbwarn"><b>⚠️ Board rules</b><p>Be kind. No bullying, bad words, or personal info: no full names, school, address, phone, email, social media or meet-ups. Every post is checked by a grown-up before anyone sees it. <b>Bad behavior is recorded, tracked and reported</b>, and players who break the rules are blocked.</p></div>
+  <div class="kcard kmbwarn"><b>⚠️ Board rules</b><p>Be kind. No bullying, bad words, or personal info: no full names, school, address, phone, email, social media or meet-ups. Every post is checked by our safety filter before anyone sees it, and a grown-up looks at anything it is not sure about. <b>Bad behavior is recorded, tracked and reported</b>, and players who break the rules are blocked.</p></div>
   <div class="kcard"><div class="kmbtabs"><button class="${kMbKind==="chat"?"on":""}" data-k="mbkind" data-v="chat">💬 Chat</button><button class="${kMbKind==="idea"?"on":""}" data-k="mbkind" data-v="idea">💡 Feature idea</button></div>
   <textarea id="kmbtext" maxlength="200" rows="3" placeholder="${kMbKind==="idea"?"What should we add to the app?":"Say something nice…"}"></textarea>
   <div class="kmbrow"><span class="ksmall" id="kmbstat"></span><button class="kbtn" data-k="mbsend">Send</button></div></div>

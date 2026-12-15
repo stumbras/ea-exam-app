@@ -40375,3 +40375,10 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-15 1215-kidssocial: kids store app: battles and leaderboard on, Message Board behind parent consent, report and hide
 - 2026-12-15 1215-kidsbar: kids store app hides the website bar (links out of a children's app)
 - 2026-12-15 [llc] Certifying Acceptance Agent: coming soon until IRS approval (owner yes Dec 15)
+- 2026-12-15 10:50 MT cloud-kidsqa 1215-kidsai + Worker solvinglife-seo v6.3 (version 7761219a, rollback c7184f55): kids Message Board posts are now screened by AI at once (owner: "use ai to screen and aprover mesage board posts immediatelly, if ai dont know send me email to my personal email"). Worker: new service binding HQ -> sl-board (other bindings unchanged: DB, P, MBKEY, RUNKEY); function mbAI asks HQ /tx/ai; safe -> st ok (shown at once), clearly bad -> st no and the child sees "That message can't be posted", unsure / AI down / REPORT -> st p and one email to linaskerbelis@gmail.com through HQ /tx/mail; text starting FEEDBACK: -> st fb (private, never on the board). Proof (real posts, then set to del): insult refused, personal info refused, dinosaur-quiz idea approved in 1.2 s, slang / a child in distress / a prompt-injection held, 3 emails arrived in Gmail. Note: a Worker upload takes a few seconds to reach every edge, early test posts still hit the old version. App texts changed to say safety filter + grown-up for unsure posts (src/kids_board.js, src/kids_native_safe.js). Worker source is not in this repo (read it from Cloudflare).
+
+- 2026-12-15 1215-kidsai: kids Message Board: texts for AI screening (server v6.3)
+- 2026-12-15 1215-kidsinvite: kids app: Comments for the developers page and Invite a friend to battle button
+- 2026-12-15 1215-kidssocial: kids store app: battles and leaderboard on, Message Board behind parent consent, report and hide
+- 2026-12-15 1215-kidsbar: kids store app hides the website bar (links out of a children's app)
+- 2026-12-15 [llc] Certifying Acceptance Agent: coming soon until IRS approval (owner yes Dec 15)

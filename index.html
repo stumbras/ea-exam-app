@@ -19923,8 +19923,10 @@ function kMathNext(){try{const L=kLearnState();for(const t of ["mfrac","malg","m
 
 /* ================= Kids: 💬 Message Board (owner Nov 30 2026: "add message board, real live chat moderated by me the owner
    and Tomas, people can add feature requests or chat"; "add warning that bad behavior will be recorded, tracked and reported") =================
-   Server: solvinglife-seo /mb. Every player post waits for a grown-up moderator to approve it (moderator page: mod.html with
-   the moderator key). Links, emails, phone numbers, addresses, usernames and meet-ups are refused. Tomas's posts appear at once
+   Server: solvinglife-seo /mb. Since Dec 15 2026 (owner: "use ai to screen and approve message board posts immediately, if ai
+   dont know send me email") every player post is screened by AI on the server: safe posts show at once, clearly bad ones are
+   refused, and anything the AI is not sure about waits for a grown-up moderator and is emailed to the owner (moderator page:
+   mod.html with the moderator key). Links, emails, phone numbers, addresses, usernames and meet-ups are refused. Tomas's posts appear at once
    with his App Creator badge; the owner's posts appear as Admin. The board refreshes every 10 s while open. */
 const KMBURL="https://solvinglife-seo.linaskerbelis.workers.dev/mb";
 let kMbData={m:[],mine:[]},kMbBusy=false,kMbTimer=null,kMbKind="chat",kMbMsg="";
@@ -19937,7 +19939,7 @@ function kMbPaint(){const box=document.getElementById("kmblist");if(!box)return;
   box.innerHTML=(D.m&&D.m.length?D.m.map(r=>kMbRow(r)).join(""):'<p class="ksmall">No messages yet. Be the first! Share an idea for the app or say hi.</p>')+(D.mine||[]).map(r=>kMbRow(r,1)).join("");
   const s=document.getElementById("kmbstat");if(s)s.textContent=kMbMsg;}
 function kBoardView(v){v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("💬 Message Board","home")}
-  <div class="kcard kmbwarn"><b>⚠️ Board rules</b><p>Be kind. No bullying, bad words, or personal info: no full names, school, address, phone, email, social media or meet-ups. Every post is checked by a grown-up before anyone sees it. <b>Bad behavior is recorded, tracked and reported</b>, and players who break the rules are blocked.</p></div>
+  <div class="kcard kmbwarn"><b>⚠️ Board rules</b><p>Be kind. No bullying, bad words, or personal info: no full names, school, address, phone, email, social media or meet-ups. Every post is checked by our safety filter before anyone sees it, and a grown-up looks at anything it is not sure about. <b>Bad behavior is recorded, tracked and reported</b>, and players who break the rules are blocked.</p></div>
   <div class="kcard"><div class="kmbtabs"><button class="${kMbKind==="chat"?"on":""}" data-k="mbkind" data-v="chat">💬 Chat</button><button class="${kMbKind==="idea"?"on":""}" data-k="mbkind" data-v="idea">💡 Feature idea</button></div>
   <textarea id="kmbtext" maxlength="200" rows="3" placeholder="${kMbKind==="idea"?"What should we add to the app?":"Say something nice…"}"></textarea>
   <div class="kmbrow"><span class="ksmall" id="kmbstat"></span><button class="kbtn" data-k="mbsend">Send</button></div></div>
@@ -32678,8 +32680,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 /* ---------- Kids app from Google Play / App Store (?app=native): children's-store safe mode ----------
    Dec 15 2026 (owner: "battles and leaderboards open to all no parent switch needed", "chat make it safe approved by
    parent add that function"): Brain Battle, who-is-online and the leaderboard are ON in the store app. They show a
-   nickname and an avatar only; there is no free typing in them. The Message Board (moderated: every post waits for a
-   grown-up moderator) stays OFF on a device until a parent turns it on behind a grown-up question, shows a stay-safe
+   nickname and an avatar only; there is no free typing in them. The Message Board (moderated: AI screen on the server,
+   unsure posts wait for a grown-up moderator) stays OFF on a device until a parent turns it on behind a grown-up question, shows a stay-safe
    reminder to the child, and can be turned off again in Grown-ups. The website is unchanged.
    Progress saving stays a grown-up step ("Parents: save progress"). */
 (function(){
@@ -32696,7 +32698,7 @@ let BV=null,ML=null,MS=null;try{BV=kBoardView}catch(_){} try{ML=kMbLoad}catch(_)
 const G={a:0,b:0,msg:""};const newQ=()=>{G.a=11+Math.floor(Math.random()*8);G.b=6+Math.floor(Math.random()*4);G.msg=""};newQ();
 const gateView=v=>{v.innerHTML=`<div class="kids">${kTop("💬 Message Board","home")}
   <div class="kcard" id="kcggate"><div class="kh">🔒 Ask a grown-up</div>
-  <p class="ksmall" style="font-size:15px;line-height:1.5">The Message Board lets players post short messages and ideas for the app. Every post is checked by a grown-up moderator before anyone sees it. Links, phone numbers, emails, addresses and meet-ups are refused.</p>
+  <p class="ksmall" style="font-size:15px;line-height:1.5">The Message Board lets players post short messages and ideas for the app. Every post is checked by our safety filter before anyone sees it, and a grown-up moderator looks at anything it is not sure about. Links, phone numbers, emails, addresses and meet-ups are refused.</p>
   <p class="ksmall" style="font-size:15px;line-height:1.5"><b>Parents:</b> to turn the Message Board on for this device, tick the box, answer the question and tap Allow. You can turn it off any time in 👨 Grown-ups.</p>
   <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;line-height:1.4"><input type="checkbox" id="kcgchk" style="width:24px;height:24px;flex:none"><span>I am this child's parent or guardian and I allow the moderated Message Board on this device.</span></label>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:18px">What is ${G.a} × ${G.b}?</b><input id="kcgans" type="number" inputmode="numeric" autocomplete="off" style="width:110px;min-height:46px;border-radius:12px;border:0;padding:8px 12px;font:inherit;font-size:18px"><button class="kbtn" data-kcg="allow">Allow</button></div>
@@ -32711,7 +32713,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     try{localStorage.setItem(KEY,"1");localStorage.setItem(KEY+"At",String(Date.now()))}catch(_){}newQ();try{KV={scr:"board"};renderKids();scrollTo(0,0)}catch(_){}}
   else if(k==="off"){try{localStorage.removeItem(KEY)}catch(_){}newQ();try{renderKids()}catch(_){}}
   else if(k==="on"){newQ();try{KV={scr:"board"};renderKids();scrollTo(0,0)}catch(_){}}},true);
-try{const RK=renderKids;renderKids=function(){const r=RK.apply(this,arguments);try{if(KV&&KV.scr==="grown"&&!document.getElementById("kcgcard")){const box=document.querySelector(".kids");if(box)box.insertAdjacentHTML("beforeend",`<div class="kcard" id="kcgcard"><div class="kh">💬 Message Board on this device</div><p class="ksmall" style="font-size:15px;line-height:1.5">${ok()?"ON. Your child can read the board and send posts. Every post waits for a grown-up moderator before anyone sees it.":"OFF. Your child cannot read or post on the Message Board. Battles and the leaderboard show a nickname and an avatar only."}</p><button class="kbtn" data-kcg="${ok()?"off":"on"}">${ok()?"Turn the Message Board off":"Turn the Message Board on"}</button>${hid().length?`<p class="ksmall" style="margin-top:10px">${hid().length} hidden player(s) on this device. <button class="kbtn" data-kcg="unhide">Show them again</button></p>`:""}</div>`)}}catch(_){}return r}}catch(_){}
+try{const RK=renderKids;renderKids=function(){const r=RK.apply(this,arguments);try{if(KV&&KV.scr==="grown"&&!document.getElementById("kcgcard")){const box=document.querySelector(".kids");if(box)box.insertAdjacentHTML("beforeend",`<div class="kcard" id="kcgcard"><div class="kh">💬 Message Board on this device</div><p class="ksmall" style="font-size:15px;line-height:1.5">${ok()?"ON. Your child can read the board and send posts. Every post is checked by our safety filter first, and a grown-up moderator looks at anything it is not sure about.":"OFF. Your child cannot read or post on the Message Board. Battles and the leaderboard show a nickname and an avatar only."}</p><button class="kbtn" data-kcg="${ok()?"off":"on"}">${ok()?"Turn the Message Board off":"Turn the Message Board on"}</button>${hid().length?`<p class="ksmall" style="margin-top:10px">${hid().length} hidden player(s) on this device. <button class="kbtn" data-kcg="unhide">Show them again</button></p>`:""}</div>`)}}catch(_){}return r}}catch(_){}
 
 /* Report and hide (block) on the Message Board in the store app (Google Play user-content rules). Hide is kept on this device;
    a report goes to the same grown-up moderator queue as posts. */
@@ -58004,7 +58006,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="1215-kidsinvite";
+const BUILD="1215-kidsai";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
