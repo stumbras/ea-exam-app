@@ -40369,3 +40369,9 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-15 1215-kidssocial: kids store app: battles and leaderboard on, Message Board behind parent consent, report and hide
 - 2026-12-15 1215-kidsbar: kids store app hides the website bar (links out of a children's app)
 - 2026-12-15 [llc] Certifying Acceptance Agent: coming soon until IRS approval (owner yes Dec 15)
+- 2026-12-15 10:45 MT cloud-kidsqa 1215-kidsinvite: kids app (web and store) gets a private page "Comments for the developers" (home button; sends to the moderator queue as kind idea, text starts "FEEDBACK:"; owner: "add in app page to leave comments") and an "Invite a friend to battle" button on the battle result screen (share link ?kids&utm_source=invite, so invites show in the visit counter). Files: src/kids_board.js, src/kids_battle.js. Tests: /home/claude/qa/t_fb.py (10 pass on store and web), t_social.py (13), audio rule, t140, t96. Rollback: main f775c13.
+
+- 2026-12-15 1215-kidsinvite: kids app: Comments for the developers page and Invite a friend to battle button
+- 2026-12-15 1215-kidssocial: kids store app: battles and leaderboard on, Message Board behind parent consent, report and hide
+- 2026-12-15 1215-kidsbar: kids store app hides the website bar (links out of a children's app)
+- 2026-12-15 [llc] Certifying Acceptance Agent: coming soon until IRS approval (owner yes Dec 15)
