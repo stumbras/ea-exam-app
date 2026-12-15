@@ -133,3 +133,24 @@ export const SERVICES = [
 export const STATES = [
   "AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","Outside the US"
 ];
+
+// Visitor counter (added Dec 15 2026). The same free tracker solvinglifewith.com uses (Worker solvinglife-seo, POST /hit):
+// one page-view ping and one "engaged" ping (15 seconds on the page plus a real scroll, tap or key). No cookies, no personal data.
+// This file is also bundled into the Worker, so everything here runs only in a browser.
+if (typeof document !== "undefined" && typeof window !== "undefined" && typeof navigator !== "undefined" && navigator.sendBeacon && !window.__slHit) {
+  window.__slHit = 1;
+  try {
+    const qa = /[?&]utm_source=qa/.test(location.search);
+    if (!navigator.webdriver || qa) {
+      const B = "https://solvinglife-seo.linaskerbelis.workers.dev/hit";
+      const U = new URLSearchParams(location.search).get("utm_source") || "";
+      const S = (o) => { o.h = location.hostname; o.p = location.pathname; o.r = document.referrer; o.u = U; navigator.sendBeacon(B, JSON.stringify(o)); };
+      S({});
+      if (!window.slEv) window.slEv = (e, l) => { try { S({ e: e, l: l || "" }); } catch (x) {} };
+      let t = 0, a = 0, s = 0;
+      const c = () => { if (!s && a && t >= 15) { s = 1; window.slEv("engaged", location.pathname.slice(0, 40)); } };
+      ["scroll", "pointerdown", "keydown", "touchstart"].forEach((n) => addEventListener(n, () => { a = 1; c(); }, { passive: true, once: true }));
+      setInterval(() => { if (document.visibilityState === "visible") { t++; c(); } }, 1000);
+    }
+  } catch (e) {}
+}

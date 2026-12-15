@@ -464,7 +464,7 @@ def build_pages():
     ])
     vids = video_card("OCh7EJj8PQw", "2:27", "How to install the free tax organizer") + video_card("NhELFHhFvak", "5:00", "Contractor and 1099 bookkeeping sheet") + video_card("f-ehtHOIoKQ", "4:24", "Free contractor and 1099 manager")
     page("/", "Online Tax Prep & Bookkeeping | Arvada & Denver",
-         "Federal and state returns from $60, prepared online in all 50 states. Your price is in writing before we start. Start your return online.",
+         "Tax preparation and bookkeeping in Arvada and Denver, online for all 50 states. Personal, self-employed and small business returns from $120, plus ITIN help. Your price in writing first.",
          f"""<section class="hero"><div class="wrap">
 <div>
 <p class="kicker">Family-run · Arvada and Denver</p>
@@ -631,7 +631,7 @@ def build_pages():
 
     page("/tax-preparation", "Individual Tax Returns | Solving Life LLC",
          "Federal and state tax preparation for families and individuals, from $120 with the state return included. Fully online, all 50 states.",
-         f"""<section class="block"><div class="wrap"><div class="head">{h1("Individual tax returns")}<p>Professional preparation for families and individuals. W-2 jobs, retirees and students. From $60, with one state return included.</p></div>
+         f"""<section class="block"><div class="wrap"><div class="head">{h1("Individual tax returns")}<p>Professional preparation for families and individuals. W-2 jobs, retirees and students. From $120, with one state return included.</p></div>
 <h2>What's included</h2><ul class="list"><li>Federal Form 1040 and one state return</li><li>E-file and direct deposit</li><li>A review of credits and deductions you qualify for</li><li>A plain-language explanation of the result</li><li>Copies in the encrypted client portal (uploaded through Solving Life Tax)</li><li>Help understanding an IRS letter, if one arrives ($75 if you want a written response drafted)</li></ul>
 <h2>Price</h2>{price_table()}
 <p>The IRS often issues e-filed refunds with direct deposit in less than 21 days. Refunds that include the earned income credit or the additional child tax credit cannot be released before mid-February. Timing is set by the IRS, not by us. We do not take our fee out of your refund.</p>
@@ -745,13 +745,13 @@ def build_pages():
 
     cities = [
         ("/tax-preparation-arvada", "Tax Preparation in Arvada | Solving Life LLC",
-         "Online tax preparation for Arvada households from $60, with the Colorado return included. Based in Arvada. No office visits.",
+         "Online tax preparation for Arvada households from $120, with the Colorado return included. Based in Arvada. No office visits.",
          "Tax preparation in Arvada",
          "We live and work here. Solving Life LLC is a family-run tax and bookkeeping practice based in Arvada, serving neighbors fully online: upload, review and sign from your phone.",
          [("No city head tax", "Arvada does not charge an occupational privilege tax. If your job is in Denver, the $5.75 monthly Denver tax can still come out of your pay, and we account for it."),
           ("Colorado return included", "Colorado uses a flat income tax (4.4% for tax year 2025). Your state return is prepared with the federal one.")]),
         ("/tax-preparation-aurora", "Tax Preparation in Aurora | Solving Life LLC",
-         "Online tax preparation for Aurora households from $60, with the Colorado return included. No office visits. Based in Arvada.",
+         "Online tax preparation for Aurora households from $120, with the Colorado return included. No office visits. Based in Arvada.",
          "Tax preparation in Aurora",
          "Aurora households work with us fully online: secure upload from your phone, your price in writing first, and help by text or email from 5:00 AM to 11:00 PM.",
          [("Aurora's head tax ended", "Aurora repealed its $2 monthly occupational privilege tax effective January 1, 2025. If it still shows on a pay stub after that date, ask your employer about it."),

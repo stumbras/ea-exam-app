@@ -682,7 +682,7 @@ function partnerWelcome(first, review) {
     "FINDING CLIENTS",
     "Start with people who already know you: your family group chat, coworkers, church, neighbors, friends who drive for Uber or DoorDash, small business owners you know. We give you ready-made texts, flyers and posts.",
     "",
-    "NOT READY YET? Be a Referral Partner: send people to us with your code (usually your last name) and earn $20 per personal return and $30 per business return.",
+    "NOT READY YET? Be a Referral Partner: send people to us with your code (usually your last name) and earn $20 per personal return, $40 per business return, or $75 for a client catching up on two or more late years.",
     "",
     "NEXT STEPS",
     "1. Start the free course: https://study.solvinglifewith.com/?tp=me",
@@ -1079,7 +1079,7 @@ filing: kids if any dependents or children; married if married filing jointly; e
     await env.DB.prepare("INSERT INTO estimate_leads (id, created_at, email, phone, situation, total, lines, page, ip_hash) VALUES (?,?,?,?,?,?,?,?,?)").bind(id, new Date().toISOString(), okE ? email : "", okP ? phone : "", text, total, JSON.stringify(lines), String(b.page || "").slice(0, 120), ip).run();
     if (okE) {
       const body = "Hi,\n\nThanks for using our AI price estimate. Here is what we found:\n\n" + lines.map(l => "- " + l[0] + ": $" + l[1]).join("\n") + "\n\nEstimated total: $" + total + "\n\n" + notes.join(" ") +
-        "\n\nWhat you can do next:\n1. Lock in this price with our AI intake (about 3 minutes): https://www.solvinglifellc.com/ai-intake\n2. Book a free 15-minute consultation: just reply to this email or text (720) 640-1644.\n3. Not sure what you need? Reply with your question and we answer in writing.\n\nAuthorized IRS e-file Provider · IRS Certifying Acceptance Agent (ITIN) · Any tax year · All 50 states · No hidden fees.";
+        "\n\nWhat you can do next:\n1. Lock in this price with our AI intake (about 3 minutes): https://www.solvinglifellc.com/ai-intake\n2. Book a free 15-minute consultation: just reply to this email or text (720) 640-1644.\n3. Not sure what you need? Reply with your question and we answer in writing.\n\nAuthorized IRS e-file Provider · ITIN applications (Form W-7) · Any tax year · All 50 states · No hidden fees.";
       await sendMail(env, siteConfig(env), email, "Your tax price estimate: $" + total + " (Solving Life LLC)", body);
     }
     await sendMail(env, siteConfig(env), siteConfig(env).notify || "info@solvinglifellc.com", "NEW LEAD: AI price estimate $" + total + " - " + [okE ? email : "", okP ? phone : ""].filter(Boolean).join(", "), "New lead from the AI price estimator (also on the HQ Leads board).\n\nEmail: " + (okE ? email : "-") + "\nMobile: " + (okP ? phone : "-") + "\nPage: " + String(b.page || "") + "\n\nSituation: " + text + "\n\n" + lines.map(l => "- " + l[0] + ": $" + l[1]).join("\n") + "\nTotal: $" + total + "\n\nThey got the breakdown by email with a free consultation offer. Reply within 15 minutes if you can.");
