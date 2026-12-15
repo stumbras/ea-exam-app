@@ -40353,3 +40353,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- Dec 15 2026: llc/config.js now sends the free visitor-counter ping (solvinglife-seo /hit) from every solvinglifellc.com page that imports it (75 of 85 pages). The main site had sent no visitor data since the Dec 7 move off Wix, so the daily SEO report counted only solvinglifewith.com and the study app.
