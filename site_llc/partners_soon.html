@@ -145,7 +145,7 @@ document.querySelectorAll("form.stack").forEach(function (form) {
 document.querySelectorAll("form.estimator").forEach(function (form) {
   function money(n) { return "$" + n; }
   function total() {
-    var n = Number(form.querySelector("[name=base]").value || 60);
+    var n = Number(form.querySelector("[name=base]").value || 120);
     form.querySelectorAll("[data-add]").forEach(function (box) { if (box.checked) n += Number(box.getAttribute("data-add")); });
     form.querySelectorAll("[data-each]").forEach(function (input) { n += Number(input.value || 0) * Number(input.getAttribute("data-each")); });
     return n;
