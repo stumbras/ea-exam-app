@@ -682,7 +682,7 @@ function partnerWelcome(first, review) {
     "FINDING CLIENTS",
     "Start with people who already know you: your family group chat, coworkers, church, neighbors, friends who drive for Uber or DoorDash, small business owners you know. We give you ready-made texts, flyers and posts.",
     "",
-    "NOT READY YET? Be a Referral Partner: send people to us with your code (usually your last name) and earn $20 per personal return and $30 per business return.",
+    "NOT READY YET? Be a Referral Partner: send people to us with your code (usually your last name) and earn $20 per personal return, $40 per business return, or $75 for a client catching up on two or more late years.",
     "",
     "NEXT STEPS",
     "1. Start the free course: https://study.solvinglifewith.com/?tp=me",
