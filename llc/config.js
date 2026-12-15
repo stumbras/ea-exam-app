@@ -116,7 +116,7 @@ export const CHECKLISTS = {
 /** Prices match /pricing and the service pages. The intake form and confirmation email use this list. */
 export const SERVICES = [
   { id: "individual", label: "Individual or family return", price: "$60 single, $80 married filing jointly, or $100 if the return includes children. One state return and e-file are included.", lists: ["everyone", "w2"] },
-  { id: "self-employed", label: "Self-employed or gig income (Schedule C)", price: "+$60 added to the individual return. A partnership (Form 1065) or S corporation (Form 1120-S) is $250.", lists: ["everyone", "self"] },
+  { id: "self-employed", label: "Self-employed or gig income (Schedule C)", price: "+$60 for each business, added to the individual return. Past-year and late returns, and returns with more than one business, are priced by the work involved; you get that price in writing after a few questions. A partnership (Form 1065) or S corporation (Form 1120-S) is $250.", lists: ["everyone", "self"] },
   { id: "investments", label: "Investments, stock sales, or crypto", price: "Stocks, ETFs and funds are +$25. Crypto sales, swaps and staking start at +$50. High-volume day trading starts at $250. A trader tax-status review starts at $150.", lists: ["everyone", "invest"] },
   { id: "rental", label: "Rental property (Schedule E)", price: "+$40 for each rental property, added to the return.", lists: ["everyone", "w2"] },
   { id: "nonresident", label: "Nonresident return (Form 1040-NR)", price: "$170.", lists: ["everyone", "student"] },

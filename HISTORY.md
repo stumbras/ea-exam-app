@@ -39913,3 +39913,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-14 16:25 PT: llc/config.js, start-form automatic reply for "Self-employed or gig income (Schedule C)": price line now says +$60 for each business and that past-year, late and multi-business returns are priced in writing after a few questions. Reason: lead with two LLCs and three late years was shown "+$60". Same day HQ sl-board a6922356 gave the phone and website AI the same rule (no totals for complex cases). Undo: git revert this commit; HQ rollback 30b05996.
