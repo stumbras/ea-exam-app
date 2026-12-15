@@ -40364,3 +40364,8 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 
 - 2026-12-15 1215-kidsbar: kids store app hides the website bar (links out of a children's app)
 - 2026-12-15 [llc] Certifying Acceptance Agent: coming soon until IRS approval (owner yes Dec 15)
+- 2026-12-15 09:55 MT cloud-kidsqa 1215-kidssocial: kids store app (Android) now has Brain Battle, who-is-online and the leaderboard ON for everyone (nickname + avatar only, plays against web players). Message Board is locked on a device until a parent ticks a consent box and answers a multiplication question; a Stay safe online card shows on the board; Grown-ups has an on/off card. Board rows get Report (goes to the moderator queue) and Hide this player (this device). Website unchanged. File: src/kids_native_safe.js. Tests: /home/claude/qa/t_social.py (13 pass), t_report.py (6 pass), t_kidsbar.py, audio rule, bias guard, t140, t96. Play Console declarations NOT changed: owner said "dont do new aprovals, no delays", "just ship all" (9:51 AM). Rollback: main f456e4c.
+
+- 2026-12-15 1215-kidssocial: kids store app: battles and leaderboard on, Message Board behind parent consent, report and hide
+- 2026-12-15 1215-kidsbar: kids store app hides the website bar (links out of a children's app)
+- 2026-12-15 [llc] Certifying Acceptance Agent: coming soon until IRS approval (owner yes Dec 15)
