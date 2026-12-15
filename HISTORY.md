@@ -40354,3 +40354,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - Dec 15 2026: llc/config.js now sends the free visitor-counter ping (solvinglife-seo /hit) from every solvinglifellc.com page that imports it (75 of 85 pages). The main site had sent no visitor data since the Dec 7 move off Wix, so the daily SEO report counted only solvinglifewith.com and the study app.
+- Dec 15 2026: fixed 20 leftover "from $60" price mentions on solvinglifellc.com (pricing title, home, tax-preparation, Arvada, Aurora, refer, partners and 5 blog footers; missed on Dec 14 because they were followed by a comma) and in site_llc/build_site.py; now $120. Home page description rewritten to name tax preparation, bookkeeping, Arvada, Denver, self-employed, small business and ITIN.
