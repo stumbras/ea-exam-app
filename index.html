@@ -18959,8 +18959,6 @@ function kBtClick(a,b){if(!KBT)return;KBT.err="";
   if(a==="join"){const i=document.getElementById("kbtcode");return kBtJoin(i?i.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,4):"")}
   if(a==="share"){const url="https://study.solvinglifewith.com/?kids&battle="+KBT.code,text="Brain Battle me in Becoming Genius! 🧠⚔️ Code: "+KBT.code;
     if(navigator.share)navigator.share({text,url}).catch(()=>{});else{kCopy(text+" "+url,()=>{if(!KBT)return;KBT.err="Copied! Paste it in a message.";kBtDraw()},()=>{if(!KBT)return;KBT.err="Tell them the code: "+KBT.code;kBtDraw()})}return}
-  if(a==="invite"){const url="https://study.solvinglifewith.com/?kids&utm_source=invite",text="Battle me in Becoming Genius! 🧠⚔️ A free brain game: math, science, space and more.";
-    if(navigator.share)navigator.share({text,url}).catch(()=>{});else{kCopy(text+" "+url,()=>{if(!KBT)return;KBT.err="Copied! Paste it in a message to a friend.";kBtDraw()},()=>{})}try{slEv("invite","battle")}catch(_){}return}
   if(a==="again"){kBtLiveSet("");return kBtOpen()}
   if(a[0]==="w"&&a[1]===":"){KBT.where=a.slice(2);return kBtDraw(true)}
   if(a==="lgo"&&KBT.L){KBT.st="play";KBT.qt=Date.now();return kBtDraw(true)}
@@ -19002,7 +19000,7 @@ function kBtDraw(force){const o=document.getElementById("kbt");if(!o||!KBT)retur
       h=`${top}<div class="kbtc"><div class="kbtbig">${tie?"🤝":win?"🏆":"💪"}</div><div class="kbth">${tie?"It's a tie!":win?"YOU WIN!":"So close! Rematch?"}</div>${kBtBar()}
       <div class="kbts">You: ${me.c}/${N} in ${(me.ms/1000).toFixed(1)} s · ${esc(op.nick)}: ${op.c}/${N} in ${(op.ms/1000).toFixed(1)} s${me.c===op.c&&!tie?" · same score, faster brain wins":""}</div>
       ${(()=>{try{return KS().setup?`<div class="kbts">+${5*B.c} ⚡ XP · +${10+(win?15:0)} coins${B.tix?" · +1 🎟️":""}</div>`:""}catch(_){return ""}})()}
-      <button class="kbtb go" data-bt="again">🔁 New battle</button><button class="kbtb" data-bt="invite" style="background:#3b2a7a">📣 Invite a friend to battle</button><button class="kbtb" data-bt="x">Done</button></div>`}}
+      <button class="kbtb go" data-bt="again">🔁 New battle</button><button class="kbtb" data-bt="x">Done</button></div>`}}
   if(B.st==="menu"&&!force&&document.activeElement&&document.activeElement.id==="kbtcode")return;if(B.st==="menu"){const ci=document.getElementById("kbtcode");if(ci)B.join=ci.value}o.innerHTML=h}
 function kBtCard(){const v=kBtLive();return `<div class="kcard kbtcard"><div class="kh">⚔️ Brain Battle <span class="ksmall">new!</span></div><div class="ksmall">Challenge a friend, or your mom or dad, on two phones. Same questions, fastest brain wins.</div><button class="kbtn green" style="width:100%;margin-top:8px" onclick="kBtOpen()">${v?"↩️ Back to battle "+esc(v.code):"⚔️ Battle!"}</button><button class="kbtn" style="width:100%;margin-top:8px" onclick="kDuOpen()">🎲 Checkers · Connect 4 · Reversi · Mancala · more</button></div>`}
 /* an app update reloads the page: never in the middle of a battle (it threw players out); it is applied after */
@@ -19923,10 +19921,8 @@ function kMathNext(){try{const L=kLearnState();for(const t of ["mfrac","malg","m
 
 /* ================= Kids: 💬 Message Board (owner Nov 30 2026: "add message board, real live chat moderated by me the owner
    and Tomas, people can add feature requests or chat"; "add warning that bad behavior will be recorded, tracked and reported") =================
-   Server: solvinglife-seo /mb. Since Dec 15 2026 (owner: "use ai to screen and approve message board posts immediately, if ai
-   dont know send me email") every player post is screened by AI on the server: safe posts show at once, clearly bad ones are
-   refused, and anything the AI is not sure about waits for a grown-up moderator and is emailed to the owner (moderator page:
-   mod.html with the moderator key). Links, emails, phone numbers, addresses, usernames and meet-ups are refused. Tomas's posts appear at once
+   Server: solvinglife-seo /mb. Every player post waits for a grown-up moderator to approve it (moderator page: mod.html with
+   the moderator key). Links, emails, phone numbers, addresses, usernames and meet-ups are refused. Tomas's posts appear at once
    with his App Creator badge; the owner's posts appear as Admin. The board refreshes every 10 s while open. */
 const KMBURL="https://solvinglife-seo.linaskerbelis.workers.dev/mb";
 let kMbData={m:[],mine:[]},kMbBusy=false,kMbTimer=null,kMbKind="chat",kMbMsg="";
@@ -19939,7 +19935,7 @@ function kMbPaint(){const box=document.getElementById("kmblist");if(!box)return;
   box.innerHTML=(D.m&&D.m.length?D.m.map(r=>kMbRow(r)).join(""):'<p class="ksmall">No messages yet. Be the first! Share an idea for the app or say hi.</p>')+(D.mine||[]).map(r=>kMbRow(r,1)).join("");
   const s=document.getElementById("kmbstat");if(s)s.textContent=kMbMsg;}
 function kBoardView(v){v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("💬 Message Board","home")}
-  <div class="kcard kmbwarn"><b>⚠️ Board rules</b><p>Be kind. No bullying, bad words, or personal info: no full names, school, address, phone, email, social media or meet-ups. Every post is checked by our safety filter before anyone sees it, and a grown-up looks at anything it is not sure about. <b>Bad behavior is recorded, tracked and reported</b>, and players who break the rules are blocked.</p></div>
+  <div class="kcard kmbwarn"><b>⚠️ Board rules</b><p>Be kind. No bullying, bad words, or personal info: no full names, school, address, phone, email, social media or meet-ups. Every post is checked by a grown-up before anyone sees it. <b>Bad behavior is recorded, tracked and reported</b>, and players who break the rules are blocked.</p></div>
   <div class="kcard"><div class="kmbtabs"><button class="${kMbKind==="chat"?"on":""}" data-k="mbkind" data-v="chat">💬 Chat</button><button class="${kMbKind==="idea"?"on":""}" data-k="mbkind" data-v="idea">💡 Feature idea</button></div>
   <textarea id="kmbtext" maxlength="200" rows="3" placeholder="${kMbKind==="idea"?"What should we add to the app?":"Say something nice…"}"></textarea>
   <div class="kmbrow"><span class="ksmall" id="kmbstat"></span><button class="kbtn" data-k="mbsend">Send</button></div></div>
@@ -19963,27 +19959,6 @@ function kMbSend(){const t=document.getElementById("kmbtext"),text=(t&&t.value||
 #kmbtext{width:100%;box-sizing:border-box;border-radius:12px;border:0;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}.kmbrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
 .kmbr{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.1)}.kmbr:first-child{border-top:0}.kmbr.pend{opacity:.6}.kmbr.idea p{border-left:3px solid #ffd54a;padding-left:8px}.kmba{font-size:26px;line-height:1}
 .kmbr b{font-size:15px}.kmbr i{display:block;font-style:normal;font-size:12px;opacity:.7;margin-top:2px}.kmbr p{margin:4px 0 0;font-size:15px;line-height:1.4;word-break:break-word}.kmbadm{background:linear-gradient(135deg,#86efac,#22c55e)!important;color:#052e16!important}`;document.head.appendChild(st)})();
-
-/* ================= Kids: 💌 Comments for the developers (owner Dec 15 2026: "add in app page to leave comments") =================
-   A private page: the comment goes to the same grown-up moderator queue as board posts (kind "idea", text starts "FEEDBACK:").
-   Other players never see it unless a moderator approves it. Works in the store app without the Message Board switch,
-   because nothing from other players is shown here. */
-(function(){
-  if(typeof renderKids!=="function")return;let fbMsg="";
-  function fbView(v){v.innerHTML=`<div class="kids">${kTop("💌 Comments","home")}
-  <div class="kcard"><div class="kh">Tell the developers</div><p class="ksmall" style="font-size:15px;line-height:1.5">What do you like? What is broken? What should we add? Your comment goes only to the grown-ups who make the app. Do not write your real name, address, phone or school.</p>
-  <textarea id="kfbtext" maxlength="185" rows="4" placeholder="Write your comment or idea…" style="width:100%;box-sizing:border-box;border-radius:12px;border:0;padding:10px 12px;font:inherit;font-size:16px;resize:vertical"></textarea>
-  <div class="kmbrow"><span class="ksmall" id="kfbstat">${esc(fbMsg)}</span><button class="kbtn" data-k="fbsend">Send</button></div></div></div>`}
-  function fbSend(){const t=document.getElementById("kfbtext"),s=document.getElementById("kfbstat"),text=(t&&t.value||"").trim();const say=m=>{fbMsg=m;if(s)s.textContent=m};
-    if(text.length<3)return say("Type a comment first.");if(!KS().setup)return say("Make your profile first.");try{kLbSync(true)}catch(_){}
-    say("Sending…");fetch(KMBURL,{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify({id:kMbId(),kind:"idea",text:("FEEDBACK: "+text).slice(0,200)})}).then(r=>r.json()).then(d=>{
-      if(d&&d.ok){if(t)t.value="";say("✅ Sent! Thank you, we read every comment.");try{slEv("feedback","kids")}catch(_){}}else say("⚠️ "+((d&&d.msg)||"Couldn't send. Try again."))}).catch(()=>say("⚠️ No connection. Try again."))}
-  const RK=renderKids;renderKids=function(){if(KV&&KV.scr==="fb"){const v=document.getElementById("view");if(v){fbView(v);return}}const r=RK.apply(this,arguments);
-    try{if(KV.scr==="home"&&KS().setup&&!document.getElementById("kfbbtn")){const s=document.getElementById("kmbbtn")||document.getElementById("klbstrip")||document.querySelector(".kpilot");if(s)s.insertAdjacentHTML("afterend",'<button class="kmbbtn" id="kfbbtn" data-k="fb" style="background:linear-gradient(135deg,#fde68a,#f59e0b)">💌 Comments for the developers <b>tell us ›</b></button>')}}catch(_){}return r};
-  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-k]");if(!b||!document.querySelector(".kids"))return;const k=b.dataset.k;
-    if(k==="fb"){e.stopPropagation();e.preventDefault();fbMsg="";KV={scr:"fb"};renderKids();scrollTo(0,0)}
-    else if(k==="fbsend"){e.stopPropagation();e.preventDefault();fbSend()}},true);
-})();
 
 /* QR libraries for no-internet battles: jsQR 1.4 (Apache-2.0, Cosmo Wolfe) and qrcode-generator 2.0.4 (MIT, Kazuhiko Arase). */
 (function(){var define,module,exports;
@@ -32678,54 +32653,22 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 /* ---------- Kids app from Google Play / App Store (?app=native): children's-store safe mode ----------
-   Dec 15 2026 (owner: "battles and leaderboards open to all no parent switch needed", "chat make it safe approved by
-   parent add that function"): Brain Battle, who-is-online and the leaderboard are ON in the store app. They show a
-   nickname and an avatar only; there is no free typing in them. The Message Board (moderated: AI screen on the server,
-   unsure posts wait for a grown-up moderator) stays OFF on a device until a parent turns it on behind a grown-up question, shows a stay-safe
-   reminder to the child, and can be turned off again in Grown-ups. The website is unchanged.
-   Progress saving stays a grown-up step ("Parents: save progress"). */
+   No chat or user-to-user content: the Message Board, live Brain Battle (online codes) and the online leaderboard
+   are switched off. Everything else (lessons, games, pass-and-play battles vs friend/robot) works offline as before.
+   Progress saving stays a grown-up step ("Parents: save progress"). The website keeps all features. */
 (function(){
 let nat=false;try{nat=/[?&]app=native/.test(location.search)||localStorage.getItem("slNative")==="1"}catch(_){}
 if(!nat)return;
 try{const st=document.createElement("style");st.textContent="#instcard{display:none!important}";(document.head||document.documentElement).appendChild(st)}catch(_){}
-/* Dec 15 2026: the kids store app must not show the website bar (All apps, Home, Tax & bookkeeping help): those are links out of a children's app to the tax business. The bar is added at the edge (x-slb), so it is hidden here and its links are removed. Kids app only; the adult store app keeps it. */
-try{if(/[?&]kids\b/.test(location.search)){const sb=document.createElement("style");sb.textContent=".slb,[class^=\"slb-\"],[class*=\" slb-\"]{display:none!important}";(document.head||document.documentElement).appendChild(sb);const zap=()=>{try{document.querySelectorAll(".slb,[class^=\"slb-\"],[class*=\" slb-\"]").forEach(e=>e.remove())}catch(_){}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",zap);else zap();setTimeout(zap,1500)}}catch(_){}
-
-try{kInCard=function(){return ""}}catch(_){}
-const KEY="slKidsChatOK";
-const ok=()=>{try{return localStorage.getItem(KEY)==="1"}catch(_){return false}};
-let BV=null,ML=null,MS=null;try{BV=kBoardView}catch(_){} try{ML=kMbLoad}catch(_){} try{MS=kMbSend}catch(_){}
-const G={a:0,b:0,msg:""};const newQ=()=>{G.a=11+Math.floor(Math.random()*8);G.b=6+Math.floor(Math.random()*4);G.msg=""};newQ();
-const gateView=v=>{v.innerHTML=`<div class="kids">${kTop("💬 Message Board","home")}
-  <div class="kcard" id="kcggate"><div class="kh">🔒 Ask a grown-up</div>
-  <p class="ksmall" style="font-size:15px;line-height:1.5">The Message Board lets players post short messages and ideas for the app. Every post is checked by our safety filter before anyone sees it, and a grown-up moderator looks at anything it is not sure about. Links, phone numbers, emails, addresses and meet-ups are refused.</p>
-  <p class="ksmall" style="font-size:15px;line-height:1.5"><b>Parents:</b> to turn the Message Board on for this device, tick the box, answer the question and tap Allow. You can turn it off any time in 👨 Grown-ups.</p>
-  <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;line-height:1.4"><input type="checkbox" id="kcgchk" style="width:24px;height:24px;flex:none"><span>I am this child's parent or guardian and I allow the moderated Message Board on this device.</span></label>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:18px">What is ${G.a} × ${G.b}?</b><input id="kcgans" type="number" inputmode="numeric" autocomplete="off" style="width:110px;min-height:46px;border-radius:12px;border:0;padding:8px 12px;font:inherit;font-size:18px"><button class="kbtn" data-kcg="allow">Allow</button></div>
-  <p class="ksmall" id="kcgmsg" style="min-height:20px;margin-top:8px">${G.msg}</p></div></div>`};
-try{kBoardView=function(v){if(ok()&&BV){BV(v);try{const w=v.querySelector(".kmbwarn");if(w&&!v.querySelector("#kcgsafe"))w.insertAdjacentHTML("beforebegin",'<div class="kcard" id="kcgsafe"><b>🛡️ Stay safe online</b><p class="ksmall" style="font-size:14px;line-height:1.45;margin:6px 0 0">Never share your real name, school, address, phone number, passwords or photos. If a message makes you feel bad or confused, stop and tell a grown-up you trust.</p></div>')}catch(_){}return}gateView(v)}}catch(_){}
-try{kMbLoad=function(){if(ok()&&ML)return ML.apply(this,arguments)}}catch(_){}
-try{kMbSend=function(){if(ok()&&MS)return MS.apply(this,arguments)}}catch(_){}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-kcg]");if(!b)return;e.stopPropagation();e.preventDefault();const k=b.getAttribute("data-kcg");
-  if(k==="allow"){const c=document.getElementById("kcgchk"),a=document.getElementById("kcgans"),m=document.getElementById("kcgmsg");
-    if(!c||!c.checked){if(m)m.textContent="A parent or guardian must tick the box first.";return}
-    if(!a||Number(a.value)!==G.a*G.b){newQ();G.msg="That is not right. Please ask a grown-up to help.";try{renderKids()}catch(_){}return}
-    try{localStorage.setItem(KEY,"1");localStorage.setItem(KEY+"At",String(Date.now()))}catch(_){}newQ();try{KV={scr:"board"};renderKids();scrollTo(0,0)}catch(_){}}
-  else if(k==="off"){try{localStorage.removeItem(KEY)}catch(_){}newQ();try{renderKids()}catch(_){}}
-  else if(k==="on"){newQ();try{KV={scr:"board"};renderKids();scrollTo(0,0)}catch(_){}}},true);
-try{const RK=renderKids;renderKids=function(){const r=RK.apply(this,arguments);try{if(KV&&KV.scr==="grown"&&!document.getElementById("kcgcard")){const box=document.querySelector(".kids");if(box)box.insertAdjacentHTML("beforeend",`<div class="kcard" id="kcgcard"><div class="kh">💬 Message Board on this device</div><p class="ksmall" style="font-size:15px;line-height:1.5">${ok()?"ON. Your child can read the board and send posts. Every post is checked by our safety filter first, and a grown-up moderator looks at anything it is not sure about.":"OFF. Your child cannot read or post on the Message Board. Battles and the leaderboard show a nickname and an avatar only."}</p><button class="kbtn" data-kcg="${ok()?"off":"on"}">${ok()?"Turn the Message Board off":"Turn the Message Board on"}</button>${hid().length?`<p class="ksmall" style="margin-top:10px">${hid().length} hidden player(s) on this device. <button class="kbtn" data-kcg="unhide">Show them again</button></p>`:""}</div>`)}}catch(_){}return r}}catch(_){}
-
-/* Report and hide (block) on the Message Board in the store app (Google Play user-content rules). Hide is kept on this device;
-   a report goes to the same grown-up moderator queue as posts. */
-const BK="slKidsMbHide";const hid=()=>{try{return JSON.parse(localStorage.getItem(BK)||"[]")}catch(_){return []}};
-try{const MR=kMbRow;kMbRow=function(r,pending){try{if(!pending&&hid().indexOf(String(r.nick))>=0)return ""}catch(_){}let h=MR(r,pending);
-  if(!pending&&r.role!=="creator"&&r.role!=="admin"){const q=String(r.text||"").slice(0,90).replace(/"/g,"'");h=h.replace(/<\/div><\/div>$/,`<span class="kcgact"><button data-kcg="report" data-n="${esc(r.nick)}" data-t="${esc(q)}">🚩 Report</button><button data-kcg="hide" data-n="${esc(r.nick)}">🙈 Hide this player</button></span></div></div>`)}return h}}catch(_){}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-kcg]");if(!b)return;const k=b.getAttribute("data-kcg");if(k!=="report"&&k!=="hide"&&k!=="unhide")return;e.stopPropagation();e.preventDefault();
-  if(k==="hide"){const a=hid();if(a.indexOf(b.dataset.n)<0)a.push(b.dataset.n);try{localStorage.setItem(BK,JSON.stringify(a.slice(-200)))}catch(_){}kMbMsg="🙈 Hidden on this device. A grown-up can undo it in Grown-ups.";try{kMbPaint()}catch(_){}}
-  else if(k==="unhide"){try{localStorage.removeItem(BK)}catch(_){}try{renderKids()}catch(_){}}
-  else{b.disabled=true;kMbMsg="Sending report…";try{kMbPaint()}catch(_){}
-    fetch(KMBURL,{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify({id:kMbId(),kind:"idea",text:("REPORT about "+b.dataset.n+": "+b.dataset.t).slice(0,200)})}).then(r=>r.json()).then(d=>{kMbMsg=d&&d.ok?"🚩 Reported. A grown-up moderator will look at it.":"🚩 Could not send the report. Please tell a grown-up.";try{kMbPaint()}catch(_){}}).catch(()=>{kMbMsg="🚩 No connection. Please tell a grown-up.";try{kMbPaint()}catch(_){}})}},true);
-try{const st2=document.createElement("style");st2.textContent=".kcgact{display:flex;gap:8px;margin-top:6px}.kcgact button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:12px;border-radius:10px;padding:5px 9px;cursor:pointer}";document.head.appendChild(st2)}catch(_){}
+const off=()=>"";
+try{kBtCard=off}catch(_){} try{kBtOpen=function(){}}catch(_){}
+try{kLbCard=off}catch(_){} try{kInCard=off}catch(_){} try{kLbStrip=off}catch(_){} try{kLbSync=function(){}}catch(_){} try{kHbPut=function(){}}catch(_){}
+try{kMbLoad=function(){}}catch(_){} try{kMbSend=function(){}}catch(_){}
+try{kBoardView=function(v){v.innerHTML=`<div class="kids">${kTop("Becoming Genius","home")}<div class="kcard"><div class="kh">📚 Keep learning!</div><div class="ksmall">Tap the home button to pick your next lesson or game.</div></div></div>`}}catch(_){}
+const BAD=new Set(["board","mbkind","mbsend"]);
+const scrub=r=>{try{r.querySelectorAll("[data-k],.kbtcard").forEach(e=>{if(e.classList.contains("kbtcard")||BAD.has(e.getAttribute("data-k")))e.remove()})}catch(_){}};
+const start=()=>{scrub(document);new MutationObserver(m=>{for(const x of m)for(const n of x.addedNodes)if(n.nodeType===1)scrub(n.parentNode||n)}).observe(document.documentElement,{childList:true,subtree:true})};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 
 /* ================= Delight + clear next step (Dec 13 2026, overnight review) =================
@@ -55512,6 +55455,9 @@ const TP_SRC={p17:["IRS Publication 17: Your Federal Income Tax (the plain guide
   afsp:["IRS: Annual Filing Season Program requirements","https://www.irs.gov/tax-professionals/general-requirements-for-the-annual-filing-season-program-record-of-completion"],
   dd:["IRS: News and updates for paid preparers (due diligence)","https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/news-and-updates-for-paid-preparers"],
   wisp:["IRS Publication 5708: Written Information Security Plan","https://www.irs.gov/pub/irs-pdf/p5708.pdf"],
+  p4557:["IRS Publication 4557: Safeguarding Taxpayer Data","https://www.irs.gov/pub/irs-pdf/p4557.pdf"],
+  theft:["IRS: Data theft information for tax professionals","https://www.irs.gov/individuals/data-theft-information-for-tax-professionals"],
+  s7216:["IRS: Tax preparer penalties (disclosure or use of client information)","https://www.irs.gov/payments/tax-preparer-penalties"],
   p1345:["IRS Publication 1345: Handbook for e-file providers","https://www.irs.gov/pub/irs-pdf/p1345.pdf"],
   pros:["IRS: Tax professionals","https://www.irs.gov/tax-professionals"],
   ea:["IRS: Become an enrolled agent","https://www.irs.gov/tax-professionals/enrolled-agents/become-an-enrolled-agent"]};
@@ -55578,7 +55524,20 @@ const TP_UNIT1=[
  ["🔁","Then it repeats","Good preparers keep one calendar with these dates and never miss a renewal."]],
  q:[["An extension on Form 4868 gives the client more time to do what?",["File the return","Pay the tax","Both file and pay"],"It extends the time to file, not the time to pay."],
     ["When should a new preparer apply for an EFIN?",["In the fall, well before the season","The first week of April","After the first client arrives"],"Approval can take up to 45 days."],
-    ["What happens to your PTIN on December 31?",["It expires and must be renewed","Nothing","It becomes permanent"],"Every PTIN expires on December 31."]]}];
+    ["What happens to your PTIN on December 31?",["It expires and must be renewed","Nothing","It becomes permanent"],"Every PTIN expires on December 31."]]},
+{id:"u1g",ic:"🔐",t:"Protect client data: privacy and security",mins:6,src:["p4557","wisp","theft","s7216"],forms:[],s:[
+ ["🎯","Why thieves want your files","A tax file holds a name, a Social Security number, a birth date, a bank account and last year's income. That is everything a thief needs to file a false return. Tax offices of every size are targets, including a one-person office at home."],
+ ["⚖️","It is the law, even for one person","Paid tax preparers fall under the Federal Trade Commission Safeguards Rule. It requires a written information security plan and multi-factor sign-in wherever client information is kept. When you renew your PTIN you also confirm that you know your duty to protect client data."],
+ ["📝","Write your plan","The plan is called a WISP. For a small office it can be a few pages: who is in charge of security, what client information you keep and where, the risks, the protections you use, and what you do if something goes wrong. IRS Publication 5708 has a sample you can fill in. Read it again before every season."],
+ ["🛡️","Six basic protections","1. Anti-virus software, kept up to date.\n2. A firewall.\n3. Multi-factor sign-in on tax software, email and cloud storage.\n4. Backups, kept apart from the computer.\n5. Drive encryption on every laptop and phone.\n6. A virtual private network when you work away from the office."],
+ ["📨","How papers travel","Never ask a client to email or text a Social Security number, a bank account or a tax form. Use the secure upload link. Shred paper you do not need. Lock the screen when you step away. Do not open client files on a shared family computer."],
+ ["🎣","Fake emails","Most break-ins start with an email that looks real: a \"new client\" with an attachment, a message that seems to come from your software company, a warning that your account is locked. Do not open the attachment and do not use the link. Go to the real website yourself."],
+ ["🤐","Client information is for the return only","You may use what a client gives you to prepare and file the return. To use it or share it for anything else, you need the client's signed consent first. Sharing it without consent can bring a $250 penalty for each time, up to $10,000 a year. Doing it knowingly or recklessly is a crime: up to $1,000 and up to one year in prison."],
+ ["🚨","If data is lost or stolen","Speed matters. Call your local IRS Stakeholder Liaison at once, so the IRS can block false returns for your clients. Tell the tax agency of each state you file in. If 500 or more people are affected, report it to the Federal Trade Commission within 30 days. Then tell your clients and follow your plan."]],
+ q:[["Does a one-person tax office working from home need a written security plan?",["Yes","No, only offices with employees","Only after the first data theft"],"The Safeguards Rule covers every paid preparer. The plan can be short, but it must be written."],
+    ["A client offers to text you a photo of her Social Security card. What do you do?",["Ask her to use the secure upload link","Accept it, a text is private","Ask her to email it"],"Text and ordinary email are not safe for tax papers. Use the secure link."],
+    ["Client data was stolen from your laptop. Who do you call first?",["Your local IRS Stakeholder Liaison","Nobody until you are sure what was taken","Only your software company"],"Report at once. The liaison alerts the right IRS offices so false returns can be stopped."],
+    ["You want to send a client's tax information to a lender she did not mention. What do you need first?",["Her signed consent","Nothing, it helps her","A phone call to the lender"],"Client tax information can be used or shared for other purposes only with signed consent."]]}];
 
 /* Unit 2 (owner Dec 6 2026): "dont just talk show real forms, how each document client brings looks, what to ask, show short video of in person
    tax preparation and or fully remote, animated short videos ok, goal is to create ready to work tax preparer ... ptin is enough for workers
@@ -58006,7 +57965,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="1215-kidsai";
+const BUILD="1215-tpprivacy";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");

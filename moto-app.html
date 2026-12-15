@@ -19371,6 +19371,9 @@ const TP_SRC={p17:["IRS Publication 17: Your Federal Income Tax (the plain guide
   afsp:["IRS: Annual Filing Season Program requirements","https://www.irs.gov/tax-professionals/general-requirements-for-the-annual-filing-season-program-record-of-completion"],
   dd:["IRS: News and updates for paid preparers (due diligence)","https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/news-and-updates-for-paid-preparers"],
   wisp:["IRS Publication 5708: Written Information Security Plan","https://www.irs.gov/pub/irs-pdf/p5708.pdf"],
+  p4557:["IRS Publication 4557: Safeguarding Taxpayer Data","https://www.irs.gov/pub/irs-pdf/p4557.pdf"],
+  theft:["IRS: Data theft information for tax professionals","https://www.irs.gov/individuals/data-theft-information-for-tax-professionals"],
+  s7216:["IRS: Tax preparer penalties (disclosure or use of client information)","https://www.irs.gov/payments/tax-preparer-penalties"],
   p1345:["IRS Publication 1345: Handbook for e-file providers","https://www.irs.gov/pub/irs-pdf/p1345.pdf"],
   pros:["IRS: Tax professionals","https://www.irs.gov/tax-professionals"],
   ea:["IRS: Become an enrolled agent","https://www.irs.gov/tax-professionals/enrolled-agents/become-an-enrolled-agent"]};
@@ -19437,7 +19440,20 @@ const TP_UNIT1=[
  ["🔁","Then it repeats","Good preparers keep one calendar with these dates and never miss a renewal."]],
  q:[["An extension on Form 4868 gives the client more time to do what?",["File the return","Pay the tax","Both file and pay"],"It extends the time to file, not the time to pay."],
     ["When should a new preparer apply for an EFIN?",["In the fall, well before the season","The first week of April","After the first client arrives"],"Approval can take up to 45 days."],
-    ["What happens to your PTIN on December 31?",["It expires and must be renewed","Nothing","It becomes permanent"],"Every PTIN expires on December 31."]]}];
+    ["What happens to your PTIN on December 31?",["It expires and must be renewed","Nothing","It becomes permanent"],"Every PTIN expires on December 31."]]},
+{id:"u1g",ic:"🔐",t:"Protect client data: privacy and security",mins:6,src:["p4557","wisp","theft","s7216"],forms:[],s:[
+ ["🎯","Why thieves want your files","A tax file holds a name, a Social Security number, a birth date, a bank account and last year's income. That is everything a thief needs to file a false return. Tax offices of every size are targets, including a one-person office at home."],
+ ["⚖️","It is the law, even for one person","Paid tax preparers fall under the Federal Trade Commission Safeguards Rule. It requires a written information security plan and multi-factor sign-in wherever client information is kept. When you renew your PTIN you also confirm that you know your duty to protect client data."],
+ ["📝","Write your plan","The plan is called a WISP. For a small office it can be a few pages: who is in charge of security, what client information you keep and where, the risks, the protections you use, and what you do if something goes wrong. IRS Publication 5708 has a sample you can fill in. Read it again before every season."],
+ ["🛡️","Six basic protections","1. Anti-virus software, kept up to date.\n2. A firewall.\n3. Multi-factor sign-in on tax software, email and cloud storage.\n4. Backups, kept apart from the computer.\n5. Drive encryption on every laptop and phone.\n6. A virtual private network when you work away from the office."],
+ ["📨","How papers travel","Never ask a client to email or text a Social Security number, a bank account or a tax form. Use the secure upload link. Shred paper you do not need. Lock the screen when you step away. Do not open client files on a shared family computer."],
+ ["🎣","Fake emails","Most break-ins start with an email that looks real: a \"new client\" with an attachment, a message that seems to come from your software company, a warning that your account is locked. Do not open the attachment and do not use the link. Go to the real website yourself."],
+ ["🤐","Client information is for the return only","You may use what a client gives you to prepare and file the return. To use it or share it for anything else, you need the client's signed consent first. Sharing it without consent can bring a $250 penalty for each time, up to $10,000 a year. Doing it knowingly or recklessly is a crime: up to $1,000 and up to one year in prison."],
+ ["🚨","If data is lost or stolen","Speed matters. Call your local IRS Stakeholder Liaison at once, so the IRS can block false returns for your clients. Tell the tax agency of each state you file in. If 500 or more people are affected, report it to the Federal Trade Commission within 30 days. Then tell your clients and follow your plan."]],
+ q:[["Does a one-person tax office working from home need a written security plan?",["Yes","No, only offices with employees","Only after the first data theft"],"The Safeguards Rule covers every paid preparer. The plan can be short, but it must be written."],
+    ["A client offers to text you a photo of her Social Security card. What do you do?",["Ask her to use the secure upload link","Accept it, a text is private","Ask her to email it"],"Text and ordinary email are not safe for tax papers. Use the secure link."],
+    ["Client data was stolen from your laptop. Who do you call first?",["Your local IRS Stakeholder Liaison","Nobody until you are sure what was taken","Only your software company"],"Report at once. The liaison alerts the right IRS offices so false returns can be stopped."],
+    ["You want to send a client's tax information to a lender she did not mention. What do you need first?",["Her signed consent","Nothing, it helps her","A phone call to the lender"],"Client tax information can be used or shared for other purposes only with signed consent."]]}];
 
 /* Unit 2 (owner Dec 6 2026): "dont just talk show real forms, how each document client brings looks, what to ask, show short video of in person
    tax preparation and or fully remote, animated short videos ok, goal is to create ready to work tax preparer ... ptin is enough for workers
@@ -21865,7 +21881,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="1215-kidsai";
+const BUILD="1215-tpprivacy";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
