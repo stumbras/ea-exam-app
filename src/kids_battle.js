@@ -103,8 +103,6 @@ function kBtClick(a,b){if(!KBT)return;KBT.err="";
   if(a==="join"){const i=document.getElementById("kbtcode");return kBtJoin(i?i.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,4):"")}
   if(a==="share"){const url="https://study.solvinglifewith.com/?kids&battle="+KBT.code,text="Brain Battle me in Becoming Genius! 🧠⚔️ Code: "+KBT.code;
     if(navigator.share)navigator.share({text,url}).catch(()=>{});else{kCopy(text+" "+url,()=>{if(!KBT)return;KBT.err="Copied! Paste it in a message.";kBtDraw()},()=>{if(!KBT)return;KBT.err="Tell them the code: "+KBT.code;kBtDraw()})}return}
-  if(a==="invite"){const url="https://study.solvinglifewith.com/?kids&utm_source=invite",text="Battle me in Becoming Genius! 🧠⚔️ A free brain game: math, science, space and more.";
-    if(navigator.share)navigator.share({text,url}).catch(()=>{});else{kCopy(text+" "+url,()=>{if(!KBT)return;KBT.err="Copied! Paste it in a message to a friend.";kBtDraw()},()=>{})}try{slEv("invite","battle")}catch(_){}return}
   if(a==="again"){kBtLiveSet("");return kBtOpen()}
   if(a[0]==="w"&&a[1]===":"){KBT.where=a.slice(2);return kBtDraw(true)}
   if(a==="lgo"&&KBT.L){KBT.st="play";KBT.qt=Date.now();return kBtDraw(true)}
@@ -146,7 +144,7 @@ function kBtDraw(force){const o=document.getElementById("kbt");if(!o||!KBT)retur
       h=`${top}<div class="kbtc"><div class="kbtbig">${tie?"🤝":win?"🏆":"💪"}</div><div class="kbth">${tie?"It's a tie!":win?"YOU WIN!":"So close! Rematch?"}</div>${kBtBar()}
       <div class="kbts">You: ${me.c}/${N} in ${(me.ms/1000).toFixed(1)} s · ${esc(op.nick)}: ${op.c}/${N} in ${(op.ms/1000).toFixed(1)} s${me.c===op.c&&!tie?" · same score, faster brain wins":""}</div>
       ${(()=>{try{return KS().setup?`<div class="kbts">+${5*B.c} ⚡ XP · +${10+(win?15:0)} coins${B.tix?" · +1 🎟️":""}</div>`:""}catch(_){return ""}})()}
-      <button class="kbtb go" data-bt="again">🔁 New battle</button><button class="kbtb" data-bt="invite" style="background:#3b2a7a">📣 Invite a friend to battle</button><button class="kbtb" data-bt="x">Done</button></div>`}}
+      <button class="kbtb go" data-bt="again">🔁 New battle</button><button class="kbtb" data-bt="x">Done</button></div>`}}
   if(B.st==="menu"&&!force&&document.activeElement&&document.activeElement.id==="kbtcode")return;if(B.st==="menu"){const ci=document.getElementById("kbtcode");if(ci)B.join=ci.value}o.innerHTML=h}
 function kBtCard(){const v=kBtLive();return `<div class="kcard kbtcard"><div class="kh">⚔️ Brain Battle <span class="ksmall">new!</span></div><div class="ksmall">Challenge a friend, or your mom or dad, on two phones. Same questions, fastest brain wins.</div><button class="kbtn green" style="width:100%;margin-top:8px" onclick="kBtOpen()">${v?"↩️ Back to battle "+esc(v.code):"⚔️ Battle!"}</button><button class="kbtn" style="width:100%;margin-top:8px" onclick="kDuOpen()">🎲 Checkers · Connect 4 · Reversi · Mancala · more</button></div>`}
 /* an app update reloads the page: never in the middle of a battle (it threw players out); it is applied after */

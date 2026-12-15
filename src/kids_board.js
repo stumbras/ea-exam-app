@@ -1,9 +1,7 @@
 /* ================= Kids: 💬 Message Board (owner Nov 30 2026: "add message board, real live chat moderated by me the owner
    and Tomas, people can add feature requests or chat"; "add warning that bad behavior will be recorded, tracked and reported") =================
-   Server: solvinglife-seo /mb. Since Dec 15 2026 (owner: "use ai to screen and approve message board posts immediately, if ai
-   dont know send me email") every player post is screened by AI on the server: safe posts show at once, clearly bad ones are
-   refused, and anything the AI is not sure about waits for a grown-up moderator and is emailed to the owner (moderator page:
-   mod.html with the moderator key). Links, emails, phone numbers, addresses, usernames and meet-ups are refused. Tomas's posts appear at once
+   Server: solvinglife-seo /mb. Every player post waits for a grown-up moderator to approve it (moderator page: mod.html with
+   the moderator key). Links, emails, phone numbers, addresses, usernames and meet-ups are refused. Tomas's posts appear at once
    with his App Creator badge; the owner's posts appear as Admin. The board refreshes every 10 s while open. */
 const KMBURL="https://solvinglife-seo.linaskerbelis.workers.dev/mb";
 let kMbData={m:[],mine:[]},kMbBusy=false,kMbTimer=null,kMbKind="chat",kMbMsg="";
@@ -16,7 +14,7 @@ function kMbPaint(){const box=document.getElementById("kmblist");if(!box)return;
   box.innerHTML=(D.m&&D.m.length?D.m.map(r=>kMbRow(r)).join(""):'<p class="ksmall">No messages yet. Be the first! Share an idea for the app or say hi.</p>')+(D.mine||[]).map(r=>kMbRow(r,1)).join("");
   const s=document.getElementById("kmbstat");if(s)s.textContent=kMbMsg;}
 function kBoardView(v){v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("💬 Message Board","home")}
-  <div class="kcard kmbwarn"><b>⚠️ Board rules</b><p>Be kind. No bullying, bad words, or personal info: no full names, school, address, phone, email, social media or meet-ups. Every post is checked by our safety filter before anyone sees it, and a grown-up looks at anything it is not sure about. <b>Bad behavior is recorded, tracked and reported</b>, and players who break the rules are blocked.</p></div>
+  <div class="kcard kmbwarn"><b>⚠️ Board rules</b><p>Be kind. No bullying, bad words, or personal info: no full names, school, address, phone, email, social media or meet-ups. Every post is checked by a grown-up before anyone sees it. <b>Bad behavior is recorded, tracked and reported</b>, and players who break the rules are blocked.</p></div>
   <div class="kcard"><div class="kmbtabs"><button class="${kMbKind==="chat"?"on":""}" data-k="mbkind" data-v="chat">💬 Chat</button><button class="${kMbKind==="idea"?"on":""}" data-k="mbkind" data-v="idea">💡 Feature idea</button></div>
   <textarea id="kmbtext" maxlength="200" rows="3" placeholder="${kMbKind==="idea"?"What should we add to the app?":"Say something nice…"}"></textarea>
   <div class="kmbrow"><span class="ksmall" id="kmbstat"></span><button class="kbtn" data-k="mbsend">Send</button></div></div>
@@ -40,24 +38,3 @@ function kMbSend(){const t=document.getElementById("kmbtext"),text=(t&&t.value||
 #kmbtext{width:100%;box-sizing:border-box;border-radius:12px;border:0;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}.kmbrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
 .kmbr{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.1)}.kmbr:first-child{border-top:0}.kmbr.pend{opacity:.6}.kmbr.idea p{border-left:3px solid #ffd54a;padding-left:8px}.kmba{font-size:26px;line-height:1}
 .kmbr b{font-size:15px}.kmbr i{display:block;font-style:normal;font-size:12px;opacity:.7;margin-top:2px}.kmbr p{margin:4px 0 0;font-size:15px;line-height:1.4;word-break:break-word}.kmbadm{background:linear-gradient(135deg,#86efac,#22c55e)!important;color:#052e16!important}`;document.head.appendChild(st)})();
-
-/* ================= Kids: 💌 Comments for the developers (owner Dec 15 2026: "add in app page to leave comments") =================
-   A private page: the comment goes to the same grown-up moderator queue as board posts (kind "idea", text starts "FEEDBACK:").
-   Other players never see it unless a moderator approves it. Works in the store app without the Message Board switch,
-   because nothing from other players is shown here. */
-(function(){
-  if(typeof renderKids!=="function")return;let fbMsg="";
-  function fbView(v){v.innerHTML=`<div class="kids">${kTop("💌 Comments","home")}
-  <div class="kcard"><div class="kh">Tell the developers</div><p class="ksmall" style="font-size:15px;line-height:1.5">What do you like? What is broken? What should we add? Your comment goes only to the grown-ups who make the app. Do not write your real name, address, phone or school.</p>
-  <textarea id="kfbtext" maxlength="185" rows="4" placeholder="Write your comment or idea…" style="width:100%;box-sizing:border-box;border-radius:12px;border:0;padding:10px 12px;font:inherit;font-size:16px;resize:vertical"></textarea>
-  <div class="kmbrow"><span class="ksmall" id="kfbstat">${esc(fbMsg)}</span><button class="kbtn" data-k="fbsend">Send</button></div></div></div>`}
-  function fbSend(){const t=document.getElementById("kfbtext"),s=document.getElementById("kfbstat"),text=(t&&t.value||"").trim();const say=m=>{fbMsg=m;if(s)s.textContent=m};
-    if(text.length<3)return say("Type a comment first.");if(!KS().setup)return say("Make your profile first.");try{kLbSync(true)}catch(_){}
-    say("Sending…");fetch(KMBURL,{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify({id:kMbId(),kind:"idea",text:("FEEDBACK: "+text).slice(0,200)})}).then(r=>r.json()).then(d=>{
-      if(d&&d.ok){if(t)t.value="";say("✅ Sent! Thank you, we read every comment.");try{slEv("feedback","kids")}catch(_){}}else say("⚠️ "+((d&&d.msg)||"Couldn't send. Try again."))}).catch(()=>say("⚠️ No connection. Try again."))}
-  const RK=renderKids;renderKids=function(){if(KV&&KV.scr==="fb"){const v=document.getElementById("view");if(v){fbView(v);return}}const r=RK.apply(this,arguments);
-    try{if(KV.scr==="home"&&KS().setup&&!document.getElementById("kfbbtn")){const s=document.getElementById("kmbbtn")||document.getElementById("klbstrip")||document.querySelector(".kpilot");if(s)s.insertAdjacentHTML("afterend",'<button class="kmbbtn" id="kfbbtn" data-k="fb" style="background:linear-gradient(135deg,#fde68a,#f59e0b)">💌 Comments for the developers <b>tell us ›</b></button>')}}catch(_){}return r};
-  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-k]");if(!b||!document.querySelector(".kids"))return;const k=b.dataset.k;
-    if(k==="fb"){e.stopPropagation();e.preventDefault();fbMsg="";KV={scr:"fb"};renderKids();scrollTo(0,0)}
-    else if(k==="fbsend"){e.stopPropagation();e.preventDefault();fbSend()}},true);
-})();
