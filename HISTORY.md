@@ -40382,3 +40382,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-15 1215-kidssocial: kids store app: battles and leaderboard on, Message Board behind parent consent, report and hide
 - 2026-12-15 1215-kidsbar: kids store app hides the website bar (links out of a children's app)
 - 2026-12-15 [llc] Certifying Acceptance Agent: coming soon until IRS approval (owner yes Dec 15)
+- 2026-12-15 [llc] NATP membership (joined Dec 15) added to home and about trust rows, FAQ, llms.txt and AI intake; toll-free in llms.txt and AI intake (owner yes Dec 15)
