@@ -32660,6 +32660,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 let nat=false;try{nat=/[?&]app=native/.test(location.search)||localStorage.getItem("slNative")==="1"}catch(_){}
 if(!nat)return;
 try{const st=document.createElement("style");st.textContent="#instcard{display:none!important}";(document.head||document.documentElement).appendChild(st)}catch(_){}
+/* Dec 15 2026: the kids store app must not show the website bar (All apps, Home, Tax & bookkeeping help): those are links out of a children's app to the tax business. The bar is added at the edge (x-slb), so it is hidden here and its links are removed. Kids app only; the adult store app keeps it. */
+try{if(/[?&]kids\b/.test(location.search)){const sb=document.createElement("style");sb.textContent=".slb,[class^=\"slb-\"],[class*=\" slb-\"]{display:none!important}";(document.head||document.documentElement).appendChild(sb);const zap=()=>{try{document.querySelectorAll(".slb,[class^=\"slb-\"],[class*=\" slb-\"]").forEach(e=>e.remove())}catch(_){}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",zap);else zap();setTimeout(zap,1500)}}catch(_){}
 const off=()=>"";
 try{kBtCard=off}catch(_){} try{kBtOpen=function(){}}catch(_){}
 try{kLbCard=off}catch(_){} try{kInCard=off}catch(_){} try{kLbStrip=off}catch(_){} try{kLbSync=function(){}}catch(_){} try{kHbPut=function(){}}catch(_){}
@@ -57949,7 +57951,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="1214-insgloss";
+const BUILD="1215-kidsbar";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");

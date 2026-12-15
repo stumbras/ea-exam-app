@@ -6,6 +6,8 @@
 let nat=false;try{nat=/[?&]app=native/.test(location.search)||localStorage.getItem("slNative")==="1"}catch(_){}
 if(!nat)return;
 try{const st=document.createElement("style");st.textContent="#instcard{display:none!important}";(document.head||document.documentElement).appendChild(st)}catch(_){}
+/* Dec 15 2026: the kids store app must not show the website bar (All apps, Home, Tax & bookkeeping help): those are links out of a children's app to the tax business. The bar is added at the edge (x-slb), so it is hidden here and its links are removed. Kids app only; the adult store app keeps it. */
+try{if(/[?&]kids\b/.test(location.search)){const sb=document.createElement("style");sb.textContent=".slb,[class^=\"slb-\"],[class*=\" slb-\"]{display:none!important}";(document.head||document.documentElement).appendChild(sb);const zap=()=>{try{document.querySelectorAll(".slb,[class^=\"slb-\"],[class*=\" slb-\"]").forEach(e=>e.remove())}catch(_){}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",zap);else zap();setTimeout(zap,1500)}}catch(_){}
 const off=()=>"";
 try{kBtCard=off}catch(_){} try{kBtOpen=function(){}}catch(_){}
 try{kLbCard=off}catch(_){} try{kInCard=off}catch(_){} try{kLbStrip=off}catch(_){} try{kLbSync=function(){}}catch(_){} try{kHbPut=function(){}}catch(_){}
