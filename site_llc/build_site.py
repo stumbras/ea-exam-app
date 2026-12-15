@@ -49,17 +49,18 @@ STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL",
 STATE_NAMES = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","DC":"District of Columbia","FL":"Florida","GA":"Georgia","HI":"Hawaii","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"New Hampshire","NJ":"New Jersey","NM":"New Mexico","NY":"New York","NC":"North Carolina","ND":"North Dakota","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","RI":"Rhode Island","SC":"South Carolina","SD":"South Dakota","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"West Virginia","WI":"Wisconsin","WY":"Wyoming","Outside the US":"Outside the United States"}
 
 PRICES = [
-    ("Single, simple return (W-2, standard deduction)", "$60"),
-    ("Married filing jointly", "$80"),
-    ("Any return with children", "$100"),
-    ("Self-employed or gig income (Schedule C), added", "+$60"),
-    ("Itemized deductions, added", "+$20"),
-    ("Investments and stock sales, added", "+$25"),
+    ("Single, simple return (W-2, standard deduction)", "$120"),
+    ("Married filing jointly", "$140"),
+    ("Any return with children", "$160"),
+    ("Self-employed or gig income (Schedule C), added for each business", "+$95"),
+    ("Itemized deductions, added", "+$40"),
+    ("Investments and stock sales, added", "+$50"),
     ("Crypto sales, swaps and staking", "from +$50"),
-    ("Rental property (Schedule E), each", "+$40"),
+    ("Rental property (Schedule E), each", "+$90"),
     ("Nonresident return (Form 1040-NR)", "$170"),
-    ("Partnership (1065) or S corporation (1120-S)", "$250"),
-    ("Each extra state return", "+$20"),
+    ("Partnership (1065) or S corporation (1120-S)", "$495"),
+    ("Each extra state return", "+$50"),
+    ("Past-year or late return, added for each year", "+$75"),
     ("Expat return (Form 2555 or 1116, FBAR, Form 8938)", "From $200"),
     ("ITIN (Form W-7) with a return we prepare", "$150 first person"),
     ("ITIN renewal", "$100 per person"),
@@ -74,13 +75,13 @@ PRICES = [
 ]
 
 FORM_SERVICES = [
-    ("individual", "Individual or family return — from $60"),
-    ("self-employed", "Self-employed or gig income — +$60"),
-    ("investments", "Investments, stocks, or crypto — from +$25"),
-    ("rental", "Rental property — +$40 each"),
+    ("individual", "Individual or family return — from $120"),
+    ("self-employed", "Self-employed or gig income — +$95 per business"),
+    ("investments", "Investments, stocks, or crypto — from +$50"),
+    ("rental", "Rental property — +$90 each"),
     ("nonresident", "Nonresident return (1040-NR) — $170"),
     ("expat", "Expat return — from $200"),
-    ("business-return", "Partnership or S corporation — $250"),
+    ("business-return", "Partnership or S corporation — $495"),
     ("itin", "ITIN with a return we prepare — $150 first person"),
     ("gambling", "Casino or gambling winnings — price confirmed first"),
     ("irs-letter", "IRS notice review — $75"),
@@ -98,7 +99,7 @@ JSONLD = {
     "email": EMAIL,
     "image": SITE + "/media/shorts/money.jpg",
     "description": "Online tax preparation and bookkeeping for all 50 states, from a Filipino-American, family-owned practice in Arvada, Colorado.",
-    "priceRange": "$60-$250",
+    "priceRange": "$120-$495",
     "address": {"@type": "PostalAddress", "streetAddress": "6350 Quitman Ct", "addressLocality": "Arvada", "addressRegion": "CO", "postalCode": "80003", "addressCountry": "US"},
     "areaServed": {"@type": "Country", "name": "United States"},
     "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "05:00", "closes": "23:00"},
@@ -117,7 +118,7 @@ SITEMAP = []
 
 def price_table():
     rows = "".join(f"<tr><td>{E(a)}</td><td><b>{E(b)}</b></td></tr>" for a, b in PRICES)
-    return f'<div class="tw"><table class="prices"><thead><tr><th>Service</th><th>Price</th></tr></thead><tbody>{rows}</tbody></table></div><p>These are posted starting prices. Itemized deductions are +$20. You get the full price in writing before any work starts. Our fee is never based on the size of your refund, and we do not take the fee out of your refund.</p>'
+    return f'<div class="tw"><table class="prices"><thead><tr><th>Service</th><th>Price</th></tr></thead><tbody>{rows}</tbody></table></div><p>These are posted starting prices. Itemized deductions are +$40. A past-year or late return adds $75 for each year. Show us last year&#x27;s preparer bill or any paid preparer&#x27;s written estimate and we beat it by at least $20. We are open to negotiation, and clients who bring referrals always get a discount. You get the full price in writing before any work starts. Our fee is never based on the size of your refund, and we do not take the fee out of your refund.</p>'
 
 def cta():
     return '<div class="row"><a class="btn btn-main" href="/get-started">Start your return</a><a class="btn btn-line" href="/contact" style="color:#0F1B2D;border-color:#5B6B82">Text or email us</a></div>'
@@ -287,7 +288,7 @@ document.querySelectorAll("form.stack").forEach(function (form) {{
 document.querySelectorAll("form.estimator").forEach(function (form) {{
   function money(n) {{ return "$" + n; }}
   function total() {{
-    var n = Number(form.querySelector("[name=base]").value || 60);
+    var n = Number(form.querySelector("[name=base]").value || 120);
     form.querySelectorAll("[data-add]").forEach(function (box) {{ if (box.checked) n += Number(box.getAttribute("data-add")); }});
     form.querySelectorAll("[data-each]").forEach(function (input) {{ n += Number(input.value || 0) * Number(input.getAttribute("data-each")); }});
     return n;
@@ -425,17 +426,17 @@ def svc(href, title, text, price, icon, accent=False):
     return f'<article class="{klass}">{icon}<h3>{title}</h3><p>{text}</p><span class="price">{price}</span><a href="{href}">See details and start</a></article>'
 
 def estimator(compact=False):
-    extra = "" if compact else """<label class="check"><input type="checkbox" data-add="20"> Itemized deductions, +$20 added to an individual return</label>"""
+    extra = "" if compact else """<label class="check"><input type="checkbox" data-add="40"> Itemized deductions, +$40 added to an individual return</label>"""
     return f"""<form class="estimator card">
 <p class="kicker">Estimate</p>
-<label>Return<select name="base"><option value="60">Single, simple W-2 · $60</option><option value="80">Married filing jointly · $80</option><option value="100">Return with children · $100</option></select></label>
-<label class="check"><input type="checkbox" data-add="60"> Gig work or Schedule C, +$60 added to an individual return</label>
-<label class="check"><input type="checkbox" data-add="25"> Stocks, +$25 added to an individual return</label>
+<label>Return<select name="base"><option value="120">Single, simple W-2 · $120</option><option value="140">Married filing jointly · $140</option><option value="160">Return with children · $160</option></select></label>
+<label class="check"><input type="checkbox" data-add="95"> Gig work or Schedule C, +$95 for each business, added to an individual return</label>
+<label class="check"><input type="checkbox" data-add="50"> Stocks, +$50 added to an individual return</label>
 <label class="check"><input type="checkbox" data-add="50"> Crypto, from +$50 added to an individual return</label>
-<label>Rental properties, +$40 each <input type="number" min="0" max="8" value="0" data-each="40"></label>
-<label>Extra state returns, +$20 each <input type="number" min="0" max="5" value="0" data-each="20"></label>
+<label>Rental properties, +$90 each <input type="number" min="0" max="8" value="0" data-each="90"></label>
+<label>Extra state returns, +$50 each <input type="number" min="0" max="5" value="0" data-each="50"></label>
 {extra}
-<p class="est-total">Estimate <b data-total>$60</b></p>
+<p class="est-total">Estimate <b data-total>$120</b></p>
 <p class="note">This is an estimate from the prices on this site. The final price is confirmed in writing before we start.</p>
 <a class="btn btn-main" data-quote href="/get-started">Get this price in writing</a>
 </form>"""
@@ -451,14 +452,14 @@ def build_pages():
     plane = ico('<path d="M14 28 34 16l-6 16-6-4-4 6" fill="#A7F3D0" stroke="#0F766E" stroke-width="1.6" stroke-linejoin="round"/>')
     form = ico('<rect x="14" y="12" width="20" height="24" rx="2" fill="#A7F3D0" stroke="#0F766E" stroke-width="1.6"/><path d="M18 20h12M18 26h12M18 32h8" stroke="#0F766E" stroke-width="1.6"/>')
     cards = "".join([
-        svc("/tax-preparation", "Individual and family taxes", "W-2 jobs, families, retirees and students. One state return and e-file are included.", "Single $60 · married filing jointly $80 · with children $100", people, True),
-        svc("/self-employed", "Self-employed and business", "Gig work: +$60 added to your individual return. A partnership or S corporation is its own return.", "Gig +$60 added · entity $250 on its own", brief, True),
+        svc("/tax-preparation", "Individual and family taxes", "W-2 jobs, families, retirees and students. One state return and e-file are included.", "Single $120 · married filing jointly $140 · with children $160", people, True),
+        svc("/self-employed", "Self-employed and business", "Gig work: +$95 for each business, added to your individual return. A partnership or S corporation is its own return.", "Gig +$95 per business · entity $495 on its own", brief, True),
         svc("/bookkeeping", "Bookkeeping", "Monthly books, a payroll add-on and catch-up. This price stands on its own.", "From $150 a month", book, True),
         svc("/itin-services", "ITIN services", "Form W-7 with a return we prepare. This price stands on its own.", "$150 first · $100 renewal", form),
         svc("/expat-taxes", "Expat taxes", "U.S. citizens and green-card holders abroad. This price stands on its own. The FBAR is included when it is required.", "From $200", plane),
         svc("/nonresident-tax", "Nonresident returns", "Form 1040-NR for visa holders, students and others who are not U.S. tax residents. This price stands on its own.", "$170", form),
         svc("/gambling-taxes", "Casino and gambling taxes", "W-2G, losses and Form 1042-S. A U.S. return uses the individual price. A foreign visitor's price is confirmed first.", "Ask for a quote", form),
-        svc("/investments-crypto-taxes", "Investments and crypto", "Stocks: +$25 added to your individual return. Crypto: from +$50 added to your individual return.", "Stocks +$25 · crypto from +$50", form),
+        svc("/investments-crypto-taxes", "Investments and crypto", "Stocks: +$50 added to your individual return. Crypto: from +$50 added to your individual return.", "Stocks +$50 · crypto from +$50", form),
         svc("/irs-letters", "IRS letters", "We explain the notice and draft a response for you to sign and send. This price stands on its own. We do not represent you before the IRS.", "$75", form),
     ])
     vids = video_card("OCh7EJj8PQw", "2:27", "How to install the free tax organizer") + video_card("NhELFHhFvak", "5:00", "Contractor and 1099 bookkeeping sheet") + video_card("f-ehtHOIoKQ", "4:24", "Free contractor and 1099 manager")
@@ -467,7 +468,7 @@ def build_pages():
          f"""<section class="hero"><div class="wrap">
 <div>
 <p class="kicker">Family-run · Arvada and Denver</p>
-{h1("Online tax prep and bookkeeping, from $60.")}
+{h1("Online tax prep and bookkeeping, from $120.")}
 <p class="lead">Family-run in Arvada and Denver, serving all 50 states and U.S. expats worldwide. Your price in writing before we start.</p>
 <div class="row"><a class="btn btn-main" href="/get-started">Start your return online</a><a class="btn btn-line" href="sms:{TEL}">Text us {PHONE}</a><a class="btn btn-line msg-btn" href="{MSG}">{MSG_ICON} Messenger</a></div>
 {TRUST}
@@ -557,7 +558,7 @@ def build_pages():
 </div></section>""")
 
     page("/pricing", "Pricing | Solving Life LLC",
-         "Tax return prices from $60 with your state return included. Posted prices for W-2, self-employed, nonresident and ITIN returns, all online.",
+         "Tax return prices from $120 with your state return included. Posted prices for W-2, self-employed, nonresident and ITIN returns, all online.",
          f"""<section class="block" id="estimate"><div class="wrap"><div class="head">{h1("Tax preparation and bookkeeping prices")}<p>Flat posted prices. Every individual return price includes your federal return, one state return and e-filing of both. You get your price in writing before any work starts. Our fee is never based on the size of your refund.</p></div>
 <div class="split">{estimator(False)}<div>{price_table()}{cta()}</div></div>
 </div></section>""")
@@ -587,7 +588,7 @@ def build_pages():
 <p>Follow Cristy on <a href="https://www.tiktok.com/@xty_anne" rel="noopener">TikTok</a> and <a href="https://www.facebook.com/xtyjazz" rel="noopener">Facebook</a>. Follow Solving Life LLC on <a href="https://www.facebook.com/solvinglifellc" rel="noopener">Facebook</a>, <a href="https://www.instagram.com/solvinglifellc/" rel="noopener">Instagram</a>, <a href="https://www.tiktok.com/@solvinglifellc" rel="noopener">TikTok</a>, <a href="https://www.youtube.com/@solvinglifellc" rel="noopener">YouTube</a> and <a href="https://x.com/solvinglifellc" rel="noopener">X</a>.</p>
 </div>
 </div>
-<p>We prepare individual and family returns, from $60 with one state return included; self-employed and gig returns; partnership and S corporation returns; expat returns, including the FBAR when it applies; nonresident Form 1040-NR; gambling winnings, including foreign visitors with Form 1042-S; stocks, funds, and crypto; and monthly QuickBooks Online bookkeeping. ITIN help on Form W-7 is opening soon and is prepared only together with a return. An IRS letter review is $75. We explain the notice and draft a response for you to sign and send.</p>
+<p>We prepare individual and family returns, from $120 with one state return included; self-employed and gig returns; partnership and S corporation returns; expat returns, including the FBAR when it applies; nonresident Form 1040-NR; gambling winnings, including foreign visitors with Form 1042-S; stocks, funds, and crypto; and monthly QuickBooks Online bookkeeping. ITIN help on Form W-7 is opening soon and is prepared only together with a return. An IRS letter review is $75. We explain the notice and draft a response for you to sign and send.</p>
 <p>Tax documents do not travel by ordinary email. The firm keeps a Written Information Security Plan under the FTC Safeguards Rule and follows the safeguards described in IRS Publication 4557, including multi-factor sign-in on the systems that hold client files. You get the price in writing before any work starts. The fee is never a share of the refund.</p>
 <p>We are the local preparer for Arvada, and we work the same way with households and small businesses in Denver, Aurora, and Lakewood. Hours are every day, 5:00 AM to 11:00 PM Mountain Time. Text {PHONE} or email {EMAIL}, or start your return on this site.</p>
 </div></section>""")
@@ -629,7 +630,7 @@ def build_pages():
          f"""<section class="block"><div class="wrap"><div class="head">{h1("What to bring: document checklists")}<p>Everything is online. Find the cards that fit you and upload what applies through the secure portal. Missing something? Send what you have and we will tell you what else we need. We use Solving Life Tax for tax documents. Do not email these documents.</p></div><div class="grid">{cards}</div></div></section>""")
 
     page("/tax-preparation", "Individual Tax Returns | Solving Life LLC",
-         "Federal and state tax preparation for families and individuals, from $60 with the state return included. Fully online, all 50 states.",
+         "Federal and state tax preparation for families and individuals, from $120 with the state return included. Fully online, all 50 states.",
          f"""<section class="block"><div class="wrap"><div class="head">{h1("Individual tax returns")}<p>Professional preparation for families and individuals. W-2 jobs, retirees and students. From $60, with one state return included.</p></div>
 <h2>What's included</h2><ul class="list"><li>Federal Form 1040 and one state return</li><li>E-file and direct deposit</li><li>A review of credits and deductions you qualify for</li><li>A plain-language explanation of the result</li><li>Copies in the encrypted client portal (uploaded through Solving Life Tax)</li><li>Help understanding an IRS letter, if one arrives ($75 if you want a written response drafted)</li></ul>
 <h2>Price</h2>{price_table()}
@@ -637,11 +638,11 @@ def build_pages():
 {cta()}</div></section>""")
 
     page("/self-employed", "Self-Employed and Small Business Taxes | Solving Life LLC",
-         "Schedule C, partnership and S corporation returns prepared online. Gig income is +$60. A partnership or S corporation return is $250.",
+         "Schedule C, partnership and S corporation returns prepared online. Gig income is +$95 per business. A partnership or S corporation return is $495.",
          f"""<section class="block"><div class="wrap">{h1("Self-employed and small business")}
 <p>Schedule C, partnerships and S corporations, prepared online for clients in every state.</p>
 <h2>What's included</h2><ul class="list"><li>Schedule C and self-employment tax</li><li>A review of business expenses, including home office, vehicle and mileage</li><li>Quarterly estimated-tax planning</li><li>Federal and state e-file</li></ul>
-<p><b>+$60</b> added to your individual return for gig or Schedule C income. A partnership (Form 1065) or S corporation (Form 1120-S) is <b>$250</b>.</p>
+<p><b>+$95</b> for each business, added to your individual return for gig or Schedule C income. A partnership (Form 1065) or S corporation (Form 1120-S) is <b>$495</b>.</p>
 <h2>Didn't keep receipts?</h2><p>We help you rebuild reasonable records from bank statements, app reports and a mileage history.</p>
 {cta()}</div></section>""")
 
@@ -692,18 +693,18 @@ def build_pages():
          f"""<section class="block"><div class="wrap">{h1("Casino, jackpot and poker winnings")}
 <p>U.S. players report winnings. Foreign visitors may be able to claim back tax a U.S. casino withheld. This is general information. A refund depends on the treaty and the IRS. We do not promise a refund or a date.</p>
 <h2>If you live in the U.S.</h2><ul class="list"><li>Forms W-2G for jackpots and larger wins</li><li>Form 1099-MISC for prizes and drawings</li><li>Winnings with no form, which are still taxable</li><li>Losses if you itemize</li><li>Professional gambler returns on Schedule C</li><li>State tax on winnings</li></ul>
-<p>All gambling winnings are taxable, even without a W-2G. For 2026 returns, slot, bingo and keno jackpots under $2,000 generally do not get a W-2G, and they are still income. Deductible gambling losses are limited and cannot exceed winnings, and you must itemize. Check the rules for the year you are filing. Included in the Form 1040 price, from $60.</p>
+<p>All gambling winnings are taxable, even without a W-2G. For 2026 returns, slot, bingo and keno jackpots under $2,000 generally do not get a W-2G, and they are still income. Deductible gambling losses are limited and cannot exceed winnings, and you must itemize. Check the rules for the year you are filing. Included in the Form 1040 price, from $120.</p>
 <h2>If you are a foreign visitor</h2><p>U.S. casinos usually withhold 30% of a nonresident's slot, keno, bingo or poker-tournament winnings and issue Form 1042-S. A tax treaty may let you claim some or all of it back. Blackjack, baccarat, craps, roulette and big-6 wheel winnings generally are not withheld for nonresidents.</p>
 <ul class="list"><li>We check whether your country's treaty allows a claim before you pay anything beyond the review. That review is free.</li><li>ITIN (Form W-7) is $150 if you need one. We do not certify identification documents for the IRS.</li><li>Form 1040-NR with the treaty claim is $170.</li><li>Bring Form 1042-S, your passport, visa or ESTA, travel dates, and a casino win/loss statement if you are a resident of Canada.</li></ul>
 {cta()}</div></section>""")
 
     page("/investments-crypto-taxes", "Taxes on Stocks, Day Trading and Crypto | Solving Life LLC",
-         "Stock, fund, day-trading and crypto taxes, including Form 1099-DA. Stock sales +$25. Crypto from +$50. Prepared online.",
+         "Stock, fund, day-trading and crypto taxes, including Form 1099-DA. Stock sales +$50. Crypto from +$50. Prepared online.",
          f"""<section class="block"><div class="wrap">{h1("Taxes on stocks, day trading and crypto")}
 <p>From a few stock sales to a busy trading year. Upload securely, review by text or email, then e-sign and we e-file.</p>
 <h2>Who it's for</h2><p>App investors, day traders, options and futures traders, and people who hold, stake or mine crypto.</p>
 <h2>What we handle</h2><ul class="list"><li>Form 8949 and Schedule D</li><li>Short-term and long-term gains</li><li>Wash sales on stocks</li><li>Capital losses, including the $3,000 yearly limit against other income and the carryforward</li><li>Dividends and interest</li><li>Options and Section 1256 contracts (Form 6781)</li><li>Crypto sales, swaps, spending, staking and mining</li><li>Form 1099-DA and the digital-asset question on Form 1040</li><li>The state return</li></ul>
-<h2>Prices</h2><ul class="list"><li>Stocks, ETFs and funds: +$25</li><li>Crypto sales, swaps and staking: from +$50</li><li>High-volume day trading: from $250</li><li>Trader tax-status and mark-to-market review: from $150</li></ul>
+<h2>Prices</h2><ul class="list"><li>Stocks, ETFs and funds: +$50</li><li>Crypto sales, swaps and staking: from +$50</li><li>High-volume day trading: from $250</li><li>Trader tax-status and mark-to-market review: from $150</li></ul>
 <p>These are 2027 introductory prices. You get a written quote before we start. An amended return to add missing trades is $75.</p>
 <p>General information, not investment or tax advice for your trades.</p>
 {cta()}</div></section>""")
@@ -754,22 +755,22 @@ def build_pages():
          "Tax preparation in Aurora",
          "Aurora households work with us fully online: secure upload from your phone, your price in writing first, and help by text or email from 5:00 AM to 11:00 PM.",
          [("Aurora's head tax ended", "Aurora repealed its $2 monthly occupational privilege tax effective January 1, 2025. If it still shows on a pay stub after that date, ask your employer about it."),
-          ("Several states in one year", "Moved to Colorado mid-year, or keeping a different home state? Each extra state return is +$20."),
+          ("Several states in one year", "Moved to Colorado mid-year, or keeping a different home state? Each extra state return is +$50."),
           ("Returns with ITIN holders", "We prepare returns for families where a spouse or dependent uses an ITIN instead of a Social Security number. We do not certify identification documents for the IRS.")]),
         ("/tax-preparation-denver", "Tax Preparation in Denver | Solving Life LLC",
-         "Online federal and Colorado tax preparation for Denver households, gig workers and small businesses. From $60. No office visits.",
+         "Online federal and Colorado tax preparation for Denver households, gig workers and small businesses. From $120. No office visits.",
          "Tax preparation for Denver",
          "A family-run tax practice in Arvada, just northwest of Denver. We prepare federal and Colorado returns for Denver households, gig workers and small businesses, fully online.",
          [("Denver's head tax", "If you work in Denver and earn $500 or more in a month, your employer withholds the $5.75 monthly occupational privilege tax. Self-employed owners working in Denver owe the $4.00 business portion each month. We check that it was handled."),
           ("Colorado return included", "Colorado uses a flat income tax (4.4% for tax year 2025). Your state return is prepared with the federal one."),
           ("Rideshare and delivery", "Driving for apps around the airport or downtown? We use your mileage, phone and fee records so the return is based on profit, not on gross payouts.")]),
         ("/tax-preparation-lakewood", "Tax Preparation in Lakewood | Solving Life LLC",
-         "Online tax preparation for Lakewood households, retirees and small businesses. From $60 with the Colorado return included. No office visits.",
+         "Online tax preparation for Lakewood households, retirees and small businesses. From $120 with the Colorado return included. No office visits.",
          "Tax preparation in Lakewood",
          "Based next door in Arvada, we prepare federal and Colorado returns for Lakewood households, retirees and small-business owners, fully online.",
          [("No city head tax", "Lakewood does not charge an occupational privilege tax. If you commute to a Denver job, the $5.75 monthly Denver tax can still apply, and we account for it."),
           ("Retirement income", "Social Security, pensions and IRA withdrawals follow different Colorado rules. We apply the subtractions you qualify for."),
-          ("Side business or rental", "Schedule C for a side business adds $60, and each rental property adds $40, so you know the price before we start.")]),
+          ("Side business or rental", "Schedule C adds $95 for each side business, and each rental property adds $90, so you know the price before we start.")]),
     ]
     city_faq = """<h2>Questions</h2>
 <details><summary>Can I drop off paper documents?</summary><p>No. We do not take walk-ins or paper drop-offs. Documents go through the secure upload, and we never ask you to email tax documents.</p></details>
