@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Crew Safety Course · Moving Brothers LLC</title>
-<meta name="claude:search" content="Crew Safety Course for Moving Brothers LLC movers and drivers. A phone-first training app with 14 short lessons of voiced comic panels, tap tasks and picture quizzes on backing, spotting, parking, clearances, lifting and health, then a final exam, a signed rules page and a certificate. Dark navy and gold look; also called a driver safety course or mover training.">
+<meta name="claude:search" content="Crew Safety Course for Moving Brothers LLC movers and drivers. A phone-first training app with 15 short lessons of voiced comic panels, tap tasks and picture quizzes on backing, spotting, parking, clearances, lifting and health, then a final exam, a signed safety rules page first, then a certificate. Dark navy and gold look; also called a driver safety course or mover training.">
 <meta name="description" content="Moving Brothers LLC crew safety course for movers and drivers.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0A1B33">
+<meta name="theme-color" content="#0C1B36">
 <script src="course.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="art/icon-192.png">
@@ -19,7 +19,7 @@
 @font-face{font-family:Fraunces;src:url(fonts/fraunces-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Outfit;src:url(fonts/outfit-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Outfit;src:url(fonts/outfit-600.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--navy:#0A1B33;--navy-2:#13294B;--line:#22385C;--text:#F6F1E7;--muted:#A9B6C9;--brand:#0E7C66;--brand-2:#0A5F4E;--gold:#F4B740;--gold-ink:#3B2A00;--err:#E5484D;--ok:#2FBF71}
+:root{--navy:#0C1B36;--navy-2:#16305A;--line:#2C4E86;--text:#F6F1E7;--muted:#A9B6C9;--brand:#2F5BA0;--brand-2:#244A86;--gold:#EC8C22;--gold-ink:#1E1206;--err:#E5484D;--ok:#2FBF71}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--navy);color:var(--text);font:400 18px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
 body{min-height:100dvh;display:flex;flex-direction:column}
@@ -28,6 +28,7 @@ h1{font-size:clamp(34px,9vw,48px)}h2{font-size:clamp(26px,7vw,34px)}
 p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .top{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 20px 12px;border-bottom:1px solid var(--line)}
+.top .logo{height:40px;width:auto;flex:none;background:#fff;border-radius:9px;padding:3px 7px;display:block}
 .top .bar{width:6px;height:28px;background:var(--gold);border-radius:3px;flex:none}
 .top b{font-weight:600;font-size:15px;letter-spacing:.02em}
 .top span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
@@ -48,7 +49,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:14px 20px max
 .media{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 24px 60px rgba(0,0,0,.4);border:2px solid #000}
 .media img,.media video{display:block;width:100%;height:100%;object-fit:cover}
 .hero{margin:-20px -20px 0;border-radius:0 0 28px 28px;border:0;aspect-ratio:16/10}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,27,51,0) 45%,rgba(10,27,51,.92))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,27,54,0) 45%,rgba(12,27,54,.92))}
 .tag{display:inline-block;background:var(--gold);color:var(--gold-ink);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:6px;transform:rotate(-2deg)}
 label{display:block;font-size:15px;font-weight:600;color:var(--muted);margin:0 0 6px}
 input,select{width:100%;height:56px;border-radius:12px;border:2px solid var(--line);background:var(--navy);color:var(--text);font:400 19px Outfit,system-ui,sans-serif;padding:0 14px;color-scheme:dark}
@@ -82,11 +83,11 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
 .playing .spk i:nth-child(2){animation-delay:.15s}.playing .spk i:nth-child(3){animation-delay:.3s}
 @keyframes eq{0%,100%{height:5px}50%{height:16px}}
 .grow{flex:1}
-.playbig{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,27,51,.35)}
+.playbig{position:absolute;inset:0;display:grid;place-items:center;background:rgba(12,27,54,.35)}
 .playbig span{width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.5)}
 .playbig svg{margin-left:6px}
 .tapimg{cursor:crosshair;touch-action:manipulation}
-.mark{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;border:4px solid var(--gold);background:rgba(244,183,64,.25);display:grid;place-items:center;color:#fff;font-weight:600;font-size:22px;text-shadow:0 1px 3px #000;animation:pop .3s}
+.mark{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;border:4px solid var(--gold);background:rgba(236,140,34,.25);display:grid;place-items:center;color:#fff;font-weight:600;font-size:22px;text-shadow:0 1px 3px #000;animation:pop .3s}
 .miss{position:absolute;transform:translate(-50%,-50%);pointer-events:none;color:var(--err);font-size:34px;font-weight:600;text-shadow:0 1px 4px #000;animation:fade 1s forwards}
 .hint{position:absolute;border:3px dashed #fff;border-radius:12px;pointer-events:none;animation:pulse 1s infinite}
 @keyframes pop{from{transform:translate(-50%,-50%) scale(.3)}}
@@ -116,7 +117,7 @@ svg.yard{width:100%;height:auto;display:block;border-radius:18px;background:#1b2
 .sheet>div{width:100%;max-width:520px;background:var(--navy-2);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;margin-bottom:env(safe-area-inset-bottom)}
 .sheet p{font-size:20px;font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn.yes{background:#0E7C66}.btn.no{background:#8E2A33}
+.btn.yes{background:#2F5BA0}.btn.no{background:#8E2A33}
 .sortcard{min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:transform .2s,opacity .2s}
 .sortcard .cnt{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .sortcard.out{transform:translateX(30px);opacity:0}
@@ -139,10 +140,10 @@ svg.yard{width:100%;height:auto;display:block;border-radius:18px;background:#1b2
 .rules ol{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:8px;font-size:16.5px}
 .agree{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4;cursor:pointer}
 .agree input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--brand)}
-.cert{background:#FBF6EC;color:#0F172A;border-radius:18px;padding:26px 22px;text-align:center;border:8px double #C9A23A;box-shadow:0 24px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:8px}
-.cert .co{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#0E7C66}
-.cert h2{color:#0A1B33;font-size:30px}
-.cert .who{font-family:Fraunces,Georgia,serif;font-size:34px;color:#0A1B33;border-bottom:2px solid #C9A23A;padding-bottom:6px;margin:6px 10px}
+.cert{background:#FBF6EC;color:#0F172A;border-radius:18px;padding:26px 22px;text-align:center;border:8px double #DD8626;box-shadow:0 24px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:8px}
+.cert .co{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#2F5BA0}
+.cert h2{color:#0C1B36;font-size:30px}
+.cert .who{font-family:Fraunces,Georgia,serif;font-size:34px;color:#0C1B36;border-bottom:2px solid #DD8626;padding-bottom:6px;margin:6px 10px}
 .cert dl{display:grid;grid-template-columns:auto auto;gap:4px 14px;justify-content:center;text-align:left;font-size:15px;margin:6px 0}
 .cert dt{color:#475569}.cert dd{margin:0;font-weight:600}
 .cert .fine{font-size:12px;color:#475569;line-height:1.4}
@@ -157,7 +158,7 @@ svg.yard{width:100%;height:auto;display:block;border-radius:18px;background:#1b2
 </style>
 </head>
 <body>
-<header class="top"><i class="bar"></i><div><b>Moving Brothers LLC</b><span>Crew Safety Course</span></div><button class="x" id="xbtn" hidden aria-label="Leave this lesson">✕</button></header>
+<header class="top"><img class="logo" src="art/mb-logo.png" alt="Moving Brothers" width="110" height="40"><div><b>Moving Brothers LLC</b><span>Crew Safety Course</span></div><button class="x" id="xbtn" hidden aria-label="Leave this lesson">✕</button></header>
 <main id="app"></main>
 <footer>Built by Solving Life LLC</footer>
 <script>
@@ -176,7 +177,8 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function isDone(n){return !!(S.prog["m"+n]&&S.prog["m"+n].done)}
 function doneCount(){var c=0;for(var n=1;n<=TOTAL;n++)if(isDone(n))c++;return c}
 function nextLesson(){for(var n=1;n<=TOTAL;n++)if(!isDone(n))return n;return 0}
-function isOpen(n){return !!S.demo||n===1||isDone(n)||isDone(n-1)}
+function isOpen(n){return !!S.demo||isDone(n)||(!!S.signed&&(n===1||isDone(n-1)))}
+function issueCert(){var now=Date.now(),d=new Date(now);S.cert={no:"MB-"+d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+"-"+S.id.slice(0,6).toUpperCase(),at:now,score:S.exam.best}}
 function show(html,cls){app.className=cls||"";app.innerHTML=html;window.scrollTo(0,0)}
 function fmtDate(t){return new Date(t).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}
 function ask(text,yes,cb){var d=document.createElement("div");d.className="sheet";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
@@ -224,13 +226,29 @@ addEventListener("online",sync);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")sync()});
 
 /* ---------- welcome / sign-up ---------- */
+/* ---------- install help: phone home screen, computer, or just the browser ---------- */
+var BIP=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();BIP=e});
+function standalone(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
+function installHelp(){var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),and=/Android/.test(ua),pick=ios?"ios":and?"and":"pc";
+  var T={ios:["iPhone or iPad","<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow up).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>Crew Safety</b> from your home screen.</li></ol>"],
+    and:["Android","<ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>, then <b>Install</b>.</li><li>Open <b>Crew Safety</b> from your home screen.</li></ol>"],
+    pc:["Computer","<ol><li>Open this page in <b>Chrome</b> or <b>Edge</b>.</li><li>Click the <b>install</b> icon at the right end of the address bar (a screen with a down arrow), or open the <b>⋮</b> menu and pick <b>Install</b> / <b>Apps › Install this site as an app</b>.</li><li>On Safari for Mac: <b>File › Add to Dock</b>.</li><li>Or just bookmark this page.</li></ol>"]};
+  var d=document.createElement("div");d.className="sheet";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+  d.innerHTML='<div style="max-height:90vh;overflow:auto"><p>Put the course on your phone or computer</p><span class="muted">Nothing to download from a store. It works like an app, even with a weak signal. Or just use it in your browser: open the same link any time.</span>'+
+    (BIP?'<button class="btn gold" id="bip">Install now</button>':'')+
+    '<div class="roles" id="ost">'+["ios","and","pc"].map(function(k){return '<button type="button" data-k="'+k+'" aria-pressed="'+(k===pick)+'">'+T[k][0]+'</button>'}).join("")+'</div><div id="ohow" class="card rules"></div>'+
+    '<span class="muted" style="font-size:14px">Your progress is saved to Moving Brothers when you are online, so you can also finish on another phone or computer: tap “I already started” and use the same email and date of birth.</span><button class="btn quiet" id="ocl">Close</button></div>';
+  document.body.appendChild(d);var set=function(k){$("#ohow").innerHTML=T[k][1];[].forEach.call($("#ost").children,function(b){b.setAttribute("aria-pressed",b.dataset.k===k)})};set(pick);
+  $("#ost").onclick=function(e){var b=e.target.closest("button");if(b)set(b.dataset.k)};
+  $("#ocl").onclick=function(){d.remove()};d.onclick=function(e){if(e.target===d)d.remove()};
+  if($("#bip"))$("#bip").onclick=function(){BIP.prompt();BIP.userChoice.then(function(){BIP=null;d.remove()})}}
 function welcome(){xbtn.hidden=true;stopSay();
   show('<div class="media hero"><img src="art/hero.jpg" alt="Three movers in orange vests beside a box truck" width="1280" height="720"></div>'+
   '<span class="tag" style="align-self:flex-start">Movers · Drivers</span>'+
   '<h1>Don’t wreck the truck. Don’t wreck your back.</h1>'+
-  '<p class="muted">'+TOTAL+' short lessons, about 5 minutes each. Cartoons, tap tasks, almost no reading. Then a quick exam and your certificate.</p>'+
-  '<div class="grow"></div><button class="btn" id="go">Start</button><button class="link" id="back">I already started</button><button class="link" id="dm" style="font-size:14px;padding:4px">Have a demo code?</button>');
-  $("#go").onclick=function(){signup()};$("#back").onclick=function(){signin()};$("#dm").onclick=demoAsk}
+  '<p class="muted">First you read and sign the Moving Brothers safety rules. Then '+TOTAL+' short lessons, about 5 minutes each: cartoons, tap tasks, almost no reading. Then a quick exam and your certificate.</p>'+
+  '<div class="grow"></div><button class="btn" id="go">Start</button><button class="link" id="back">I already started</button><button class="link" id="inst" style="font-size:14px;padding:4px">Put it on my phone or computer</button><button class="link" id="dm" style="font-size:14px;padding:4px">Have a demo code?</button>');
+  $("#inst").onclick=installHelp;$("#go").onclick=function(){signup()};$("#back").onclick=function(){signin()};$("#dm").onclick=demoAsk}
 function startDemo(){S={id:"demo"+rid().slice(0,8),user:{first:"Demo",last:"Viewer",role:"Mover",dob:"",email:""},prog:{},demo:true,dirty:false,synced:0,created:Date.now()};save();home()}
 function demoAsk(){var d=document.createElement("div");d.className="sheet";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
   d.innerHTML='<div><p>Demo code</p><input id="dcode" autocapitalize="characters" autocomplete="off" placeholder="Type the code"><p class="err" id="der" role="alert"></p><button class="btn" id="dgo">Open demo</button><button class="btn quiet" id="dno">Cancel</button></div>';
@@ -247,7 +265,7 @@ function signup(){var role="Mover";
   '<p class="err" id="er" role="alert"></p><button class="btn" type="submit">Let’s go</button></form><button class="link" id="bk">Back</button>');
   $("#bk").onclick=welcome;
   $("#roles").onclick=function(e){var b=e.target.closest("button");if(!b)return;role=b.textContent;[].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===b)})};
-  $("#f").onsubmit=function(e){e.preventDefault();var u=readUser(true);if(!u)return;u.role=role;S={id:rid(),user:u,prog:{},dirty:true,synced:0,created:Date.now()};save();sync();home()}}
+  $("#f").onsubmit=function(e){e.preventDefault();var u=readUser(true);if(!u)return;u.role=role;S={id:rid(),user:u,prog:{},dirty:true,synced:0,created:Date.now()};save();sync();rules()}}
 function readUser(full){var er=$("#er"),em=$("#em").value.trim().toLowerCase(),dob=$("#dob").value,fn,ln;
   if(full){fn=$("#fn").value.trim();ln=$("#ln").value.trim();if(!fn||!ln){er.textContent="Type your first and last name.";return null}}
   var d=new Date(dob+"T12:00:00"),age=(Date.now()-d)/31557600000;
@@ -267,9 +285,10 @@ function signin(){
 /* ---------- home ---------- */
 function due(){return S.cert?S.cert.at+365*864e5:0}
 function home(){xbtn.hidden=true;stopSay();R=null;clearInterval(tick);var n=doneCount(),nx=nextLesson(),btn,sub;
-  if(nx){var L=COURSE[nx-1];btn=(n?"Next: ":"Start: ")+L.t;sub="Lesson "+nx+" · about "+L.min+" min · sound on"}
+  if(!S.signed&&!S.demo){btn="Read and sign the safety rules";sub="Step 1 · before lesson 1 · about 5 min"}
+  else if(nx){var L=COURSE[nx-1];btn=(n?"Next: ":"Start: ")+L.t;sub="Lesson "+nx+" · about "+L.min+" min · sound on"}
   else if(!(S.exam&&S.exam.passed)){btn="Final exam";sub="25 questions · 20 to pass"}
-  else if(!S.signed){btn="Sign the safety rules";sub="Last step before your certificate"}
+  else if(!S.cert){btn="Get my certificate";sub="You passed. Your certificate is ready."}
   else{btn="My certificate";sub="Refresher due "+fmtDate(due())}
   var li=COURSE.map(function(L){var k=L.n,d=isDone(k),open=isOpen(k),cls=d?"done open":open?"open":"lock";
     return '<li class="'+cls+'" data-m="'+k+'"'+(open?' role="button" tabindex="0"':'')+'><span class="n">'+(d?"✓":k)+'</span><span>'+esc(L.t)+'</span><small>'+(d?"Done":open?L.min+" min":"🔒")+'</small></li>'}).join("");
@@ -283,12 +302,14 @@ function home(){xbtn.hidden=true;stopSay();R=null;clearInterval(tick);var n=done
   '<ul class="mods">'+li+'</ul>'+
   '<div class="card stack"><b>Final exam</b><span class="muted">'+(S.exam&&S.exam.passed?"Passed: "+S.exam.best+" of "+EXAMN:nx&&!S.demo?"Opens after all "+TOTAL+" lessons.":"Ready.")+'</span>'+
   (S.demo&&!(S.exam&&S.exam.passed)?'<button class="btn quiet" id="dex">Open the final exam</button>':'')+(S.cert?'<button class="btn quiet" id="cert">My certificate</button>':'')+(late?'<button class="btn quiet" id="refresh">Start my refresher</button>':'')+'</div>'+
+  (S.signed?'<div class="card stack"><b>Safety rules</b><span class="muted">Signed '+fmtDate(S.signed.at)+' as “'+esc(S.signed.name)+'”</span><button class="btn quiet" id="rd">Read the rules again</button></div>':'')+
+  (standalone()?'':'<button class="btn quiet" id="inst">Put the course on my home screen</button>')+
   '<button class="link" id="out">Not '+esc(S.user.first)+'? Switch person</button>');
   badge();
-  $("#next").onclick=function(){if(nx)playLesson(nx);else if(!(S.exam&&S.exam.passed))exam();else if(!S.signed)rules();else cert()};
+  $("#next").onclick=function(){if(!S.signed&&!S.demo)rules();else if(nx)playLesson(nx);else if(!(S.exam&&S.exam.passed))exam();else if(!S.signed)rules();else{if(!S.cert){issueCert();mark()}cert(true)}};
   var pick=function(e){var l=e.target.closest("li.open");if(l)playLesson(+l.dataset.m)};
   $(".mods").onclick=pick;$(".mods").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}};
-  if($("#cert"))$("#cert").onclick=cert;if($("#dex"))$("#dex").onclick=exam;
+  if($("#cert"))$("#cert").onclick=cert;if($("#rd"))$("#rd").onclick=function(){rules(true)};if($("#inst"))$("#inst").onclick=installHelp;if($("#dex"))$("#dex").onclick=exam;
   if($("#exd"))$("#exd").onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}S=load();welcome()};
   if($("#refresh"))$("#refresh").onclick=function(){ask("Start your yearly refresher? Your lessons reset. Your old certificate stays on file.","Start refresher",function(){S.history=(S.history||[]).concat([{cert:S.cert,exam:S.exam,signed:S.signed}]);S.prog={};S.exam=null;S.signed=null;S.cert=null;mark();home()})};
   $("#out").onclick=function(){ask("Switch person on this phone? Progress saved only on this phone will be cleared.","Yes, switch",function(){try{localStorage.removeItem(KEY)}catch(e){}S=load();welcome()})}}
@@ -314,7 +335,7 @@ function img(k,alt){return '<div class="media"><img src="art/'+k+'.jpg" alt="'+e
 function step(){stopSay();var s=R.steps[R.i];({panel:sPanel,clip:sClip,haz:sHaz,spot:sSpot,sig:sSig,q:sQ,sort:sSort,order:sOrder,check:sCheck,hold:sHold,done:sDone})[s.t](s)}
 function sPanel(s){var nx=frame(eb()+img(s.img)+'<p class="cap">'+s.c+'</p>'+againBtn());
   if(R.replay)nx.disabled=false;var en=function(){nx.disabled=false};say(s.a,en);$("#ag").onclick=function(){say(s.a,en)}}
-function sClip(s){var k=s.src||"clip";var nx=frame('<span class="eyebrow">Watch this</span><div class="media"><video id="v" poster="art/'+(s.poster||"poster")+'.jpg" playsinline preload="auto"></video><button class="playbig" id="pb" aria-label="Play the clip"><span><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#3B2A00"/></svg></span></button></div><p class="cap">'+(s.c||'“Relax. I’ve got mirrors.” <em>Famous last words.</em>')+'</p>');
+function sClip(s){var k=s.src||"clip";var nx=frame('<span class="eyebrow">Watch this</span><div class="media"><video id="v" poster="art/'+(s.poster||"poster")+'.jpg" playsinline preload="auto"></video><button class="playbig" id="pb" aria-label="Play the clip"><span><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#1E1206"/></svg></span></button></div><p class="cap">'+(s.c||'“Relax. I’ve got mirrors.” <em>Famous last words.</em>')+'</p>');
   var v=$("#v"),pb=$("#pb");if(R.replay)nx.disabled=false;getClip(k).then(function(u){if(v.isConnected&&!v.src)v.src=u});
   pb.onclick=function(){pb.hidden=true;if(!v.src)v.src=CLIPS[k]||"art/"+k+".mp4";v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){nx.disabled=false;pb.hidden=false})};
   v.onended=function(){nx.disabled=false;pb.hidden=false};v.onerror=function(){nx.disabled=false}}
@@ -341,10 +362,10 @@ function sSpot(){var tried=0;
   '<text x="323" y="22" fill="#f6f1e7" font-size="13" font-family="Outfit,sans-serif" text-anchor="middle" font-weight="600">WALL</text>'+
   '<rect x="142" y="58" width="78" height="50" rx="10" fill="#dfe5ee" stroke="#000" stroke-width="3"/><rect x="150" y="64" width="62" height="16" rx="4" fill="#5b7fa6"/>'+
   '<rect x="134" y="104" width="94" height="170" rx="4" fill="#fff" stroke="#000" stroke-width="3"/><rect x="124" y="72" width="12" height="18" rx="3" fill="#111"/><rect x="226" y="72" width="12" height="18" rx="3" fill="#111"/>'+
-  '<text x="181" y="194" fill="#22385C" font-size="15" font-family="Outfit,sans-serif" text-anchor="middle" font-weight="600">TRUCK</text>'+
-  '<text x="108" y="66" fill="#F4B740" font-size="12" font-family="Outfit,sans-serif" text-anchor="end" font-weight="600">DRIVER</text><text x="108" y="80" fill="#F4B740" font-size="12" font-family="Outfit,sans-serif" text-anchor="end" font-weight="600">SIDE</text>'+
-  '<g stroke="#F4B740" stroke-width="5" fill="none" stroke-linecap="round"><path d="M181 290v40"/><path d="M169 320l12 14 12-14"/></g>'+
-  '<text x="181" y="352" fill="#F4B740" font-size="13" font-family="Outfit,sans-serif" text-anchor="middle" font-weight="600">BACKING UP</text>'+
+  '<text x="181" y="194" fill="#2C4E86" font-size="15" font-family="Outfit,sans-serif" text-anchor="middle" font-weight="600">TRUCK</text>'+
+  '<text x="108" y="66" fill="#EC8C22" font-size="12" font-family="Outfit,sans-serif" text-anchor="end" font-weight="600">DRIVER</text><text x="108" y="80" fill="#EC8C22" font-size="12" font-family="Outfit,sans-serif" text-anchor="end" font-weight="600">SIDE</text>'+
+  '<g stroke="#EC8C22" stroke-width="5" fill="none" stroke-linecap="round"><path d="M181 290v40"/><path d="M169 320l12 14 12-14"/></g>'+
+  '<text x="181" y="352" fill="#EC8C22" font-size="13" font-family="Outfit,sans-serif" text-anchor="middle" font-weight="600">BACKING UP</text>'+
   [["A",181,378],["B",84,330],["C",258,190],["D",181,28]].map(function(p){return '<g class="spot" data-k="'+p[0]+'" tabindex="0" role="button" aria-label="Spot '+p[0]+'"><circle cx="'+p[1]+'" cy="'+p[2]+'" r="24"/><text x="'+p[1]+'" y="'+p[2]+'">'+p[0]+'</text></g>'}).join("")+
   '</svg><p class="say" id="say">Tap A, B, C or D.</p>');
   say("t2");var sy=$("#say"),done=false;
@@ -436,26 +457,28 @@ function eDone(){clearInterval(tick);var pts=R.pts,pass=pts>=PASS,e=S.exam||{tri
   S.exam={tries:(e.tries||0)+1,best:Math.max(e.best||0,pts),last:pts,passed:!!(e.passed||pass),at:pass&&!e.passed?Date.now():(e.at||0),secs:(e.secs||0)+R.secs};mark();
   var wrong=R.wrong;R=null;xbtn.hidden=true;
   show('<div class="grow"></div><span class="tag">'+(pass?"Passed":"Not yet")+'</span><div class="score"><b>'+pts+'/'+EXAMN+'</b><span class="muted">'+PASS+' needed to pass</span></div>'+
-  (pass?'<h2>Nice. One last step: sign the safety rules.</h2>':'<h2>Close. Look over these, then try again.</h2>'+
+  (pass?'<h2>You passed. Your certificate is ready.</h2>':'<h2>Close. Look over these, then try again.</h2>'+
   '<ul class="stack" style="list-style:none;padding:0;margin:0;text-align:left">'+wrong.slice(0,8).map(function(s){return '<li class="say">'+esc(s.q)+' <b>'+esc(s.a[s.ok])+'.</b></li>'}).join("")+'</ul>')+
-  '<div class="grow"></div>'+(pass?'<button class="btn gold" id="sg">Sign the safety rules</button>':'<button class="btn" id="ag2">Try again (new questions)</button>')+'<button class="btn quiet" id="hm">Back to my course</button>',"center");
-  if($("#sg"))$("#sg").onclick=rules;if($("#ag2"))$("#ag2").onclick=exam;$("#hm").onclick=home}
+  '<div class="grow"></div>'+(pass?'<button class="btn gold" id="sg">'+(S.signed?'Get my certificate':'Sign the safety rules')+'</button>':'<button class="btn" id="ag2">Try again (new questions)</button>')+'<button class="btn quiet" id="hm">Back to my course</button>',"center");
+  if($("#sg"))$("#sg").onclick=function(){if(!S.signed)return rules();if(!S.cert){issueCert();mark()}cert(true)};if($("#ag2"))$("#ag2").onclick=exam;$("#hm").onclick=home}
 
 /* ---------- rules page + signature ---------- */
-function rules(){xbtn.hidden=true;stopSay();var n=0;
-  show('<span class="eyebrow">Safety rules</span><h2>Read them. Sign them.</h2><p class="muted">Every Moving Brothers mover and driver follows these rules on every job.</p>'+
+function rules(view){xbtn.hidden=true;stopSay();var n=0,signed=!!S.signed&&view;
+  show('<span class="eyebrow">Step 1 · Safety rules</span><h2>'+(signed?'Moving Brothers safety rules':'Read them. Sign them. Then start.')+'</h2><p class="muted">Every Moving Brothers mover and driver follows these rules on every job. The lessons show you how.</p>'+
   '<div class="card rules">'+RULES.map(function(g){return '<h3>'+esc(g[0])+'</h3><ol start="'+(n+1)+'">'+g[1].map(function(r){n++;return '<li>'+esc(r)+'</li>'}).join("")+'</ol>'}).join("")+'</div>'+
-  '<form id="f" class="stack" novalidate><label class="agree"><input type="checkbox" id="ok1"> I read these rules and I will follow them. I will repeat this course every year and after any at-fault incident.</label>'+
+  (signed?'<p class="say good">Signed '+fmtDate(S.signed.at)+' as \u201C'+esc(S.signed.name)+'\u201D. Your managers have a copy.</p><button class="btn" id="bk">Back to my course</button>':
+  '<form id="f" class="stack" novalidate><label class="agree"><input type="checkbox" id="ok1"> I read all '+n+' rules and I will follow them on every job. I will repeat this course every year and after any at-fault incident.</label>'+
   '<div><label for="sig">Type your full name to sign</label><input id="sig" autocomplete="name" autocapitalize="words" placeholder="'+esc(S.user.first+" "+S.user.last)+'"></div>'+
-  '<p class="err" id="er" role="alert"></p><button class="btn gold" type="submit">Sign and get my certificate</button></form><button class="link" id="bk">Back to my course</button>');
-  $("#bk").onclick=home;
+  '<p class="err" id="er" role="alert"></p><button class="btn gold" type="submit">Sign and start the course</button></form><button class="link" id="bk">Back</button>'));
+  $("#bk").onclick=home;if(signed)return;
   $("#f").onsubmit=function(e){e.preventDefault();var er=$("#er"),v=$("#sig").value.trim().replace(/\s+/g," ");
     if(!$("#ok1").checked){er.textContent="Tick the box first.";return}
     if(v.toLowerCase()!==(S.user.first+" "+S.user.last).toLowerCase().replace(/\s+/g," ")){er.textContent="Type your name exactly: "+S.user.first+" "+S.user.last;return}
-    var now=Date.now(),d=new Date(now);S.signed={name:v,at:now};
-    S.cert={no:"MB-"+d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+"-"+S.id.slice(0,6).toUpperCase(),at:now,score:S.exam.best};mark();cert(true)}}
+    S.signed={name:S.user.first+" "+S.user.last,at:Date.now()};
+    if(S.exam&&S.exam.passed&&!S.cert){issueCert();mark();cert(true);return}
+    mark();var nx=nextLesson();if(nx&&!doneCount())playLesson(nx);else home()}}
 function cert(fresh){xbtn.hidden=true;stopSay();if(!S.cert){home();return}var c=S.cert,u=S.user;
-  show('<div class="cert" id="crt">'+(S.demo?'<span class="tag" style="align-self:center;background:#B91C1C;color:#fff">Demo only, not a real certificate</span>':'')+'<span class="co">Moving Brothers LLC</span><h2>Crew Safety Course</h2><span class="muted" style="color:#475569">Certificate of completion</span>'+
+  show('<div class="cert" id="crt">'+(S.demo?'<span class="tag" style="align-self:center;background:#B91C1C;color:#fff">Demo only, not a real certificate</span>':'')+'<img src="art/mb-logo.png" alt="Moving Brothers" style="height:64px;width:auto;align-self:center"><span class="co">Moving Brothers LLC</span><h2>Crew Safety Course</h2><span class="muted" style="color:#475569">Certificate of completion</span>'+
   '<div class="who">'+esc(u.first+" "+u.last)+'</div>'+
   '<dl><dt>Role</dt><dd>'+esc(u.role||"Mover")+'</dd><dt>Completed</dt><dd>'+fmtDate(c.at)+'</dd><dt>Final exam</dt><dd>'+c.score+' of '+EXAMN+'</dd><dt>Rules signed</dt><dd>'+(S.signed?fmtDate(S.signed.at):"")+'</dd><dt>Refresher due</dt><dd>'+fmtDate(c.at+365*864e5)+'</dd><dt>Certificate</dt><dd>'+esc(c.no)+'</dd></dl>'+
   '<p class="fine">'+TOTAL+' lessons: backing and spotting, alleys, parking, clearances, defensive driving, winter, rain and night driving, lifting, body care, health habits and incident reporting. This is Moving Brothers LLC’s own company safety program. It is not a state-approved defensive driving course.</p>'+
