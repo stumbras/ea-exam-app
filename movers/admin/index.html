@@ -125,13 +125,14 @@ function home(){var ms=DATA.movers.map(function(m){m._=info(m);return m}),c={all
   '<details class="card"><summary style="font-weight:600;cursor:pointer;min-height:32px">Put this page on your phone or computer</summary><div class="small" style="display:flex;flex-direction:column;gap:8px;margin-top:10px">'+
   '<p><b>iPhone:</b> open in Safari, tap Share (square with arrow), then Add to Home Screen.</p><p><b>Android:</b> open in Chrome, tap ⋮, then Add to Home screen (or Install app).</p>'+
   '<p><b>Computer:</b> open in Chrome or Edge and click the install icon in the address bar, or just bookmark this page.</p><p class="muted">Or just use it in any browser: '+location.href.split("?")[0]+'</p></div></details>'+
+  '<button class="btn quiet small" id="rmv" style="align-self:center">Removed ('+((DATA.removed||[]).length)+')</button>'+
   '<button class="btn quiet small" id="out" style="align-self:center">Sign out</button>';
   [].forEach.call(app.querySelectorAll("[data-f]"),function(b){b.onclick=function(){FILTER=FILTER===b.dataset.f&&b.dataset.f!=="all"?"all":b.dataset.f;home()}});
   $("#q").oninput=function(){Q=this.value;var p=this.selectionStart;home();var q=$("#q");q.focus();try{q.setSelectionRange(p,p)}catch(e){}};
   $("#ros").onclick=function(e){var b=e.target.closest("[data-id]");if(b)person(b.dataset.id)};
   $("#inv").onclick=invite;$("#drv").onclick=function(){driveSave(true)};$("#pk").onclick=function(){pdfPacket().then(function(d){d.save("Moving Brothers LLC - Crew Safety insurance packet "+day()+".pdf")})};
   $("#rp").onclick=function(){pdfRoster().then(function(d){d.save("Moving Brothers LLC - Crew Safety roster "+day()+".pdf")})};
-  $("#rx").onclick=excel;$("#rg").onclick=function(){driveSave(true,true)};$("#mg").onclick=managers;$("#dm").onclick=function(){window.open(COURSE_URL+"?demo=MBDEMO","_blank")};
+  $("#rx").onclick=excel;$("#rg").onclick=function(){driveSave(true,true)};$("#mg").onclick=managers;$("#rmv").onclick=removedList;$("#dm").onclick=function(){window.open(COURSE_URL+"?demo=MBDEMO","_blank")};
   $("#out").onclick=function(){TOK=null;try{sessionStorage.removeItem("mbtok");google.accounts.id.disableAutoSelect()}catch(e){}signinView()}}
 function day(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 
@@ -143,12 +144,34 @@ function person(id){var m=DATA.movers.filter(function(x){return x.id===id})[0];i
   '<dt>Rules signed</dt><dd>'+(m.signed?fmt(m.signed.at)+' as “'+esc(m.signed.name)+'”':"Not yet")+'</dd><dt>Certificate</dt><dd>'+(m.cert?esc(m.cert.no)+' · '+fmt(m.cert.at):"Not yet")+'</dd>'+(m.cert?'<dt>Refresher due</dt><dd>'+fmt(i.due)+'</dd>':'')+'</dl>'+
   '<ul class="les">'+COURSE.map(function(L){var p=m.prog&&m.prog["m"+L.n];return '<li class="'+(p&&p.done?"d":"")+'"><i>'+(p&&p.done?"✓":L.n)+'</i>'+esc(L.t)+(p&&p.done?' <span class="muted">· '+p.best+'/'+p.max+' · '+fmt(p.at)+'</span>':'')+'</li>'}).join("")+'</ul>'+
   (m.cert?'<button class="btn gold" id="pc">Certificate (PDF)</button>':'')+(m.signed?'<button class="btn quiet" id="ps">Signed rules (PDF)</button>':'')+'<button class="btn quiet" id="pr">Full record (PDF)</button>'+
-  '<button class="btn quiet small" id="ar" style="align-self:center">Remove from roster</button>');
+  '<button class="btn quiet" id="ed">Edit name, email, birth date or job</button>'+
+  '<div class="grid"><button class="btn quiet small" id="ar" style="width:100%">Remove (can undo)</button><button class="btn quiet small" id="dl" style="width:100%;color:#FFB4B4;border-color:#5a2430">Delete forever</button></div>'+
+  '<p class="muted small center">Test run? Use Delete forever.</p>');
   var nm=m.first+" "+m.last;
   if($("#pc",d))$("#pc",d).onclick=function(){pdfDoc([certPage],[m]).then(function(x){x.save(nm+" - Crew Safety certificate.pdf")})};
   if($("#ps",d))$("#ps",d).onclick=function(){pdfDoc([rulesPage],[m]).then(function(x){x.save(nm+" - signed safety rules.pdf")})};
   $("#pr",d).onclick=function(){pdfDoc([recordPage],[m]).then(function(x){x.save(nm+" - Crew Safety record.pdf")})};
-  $("#ar",d).onclick=function(){if(!confirm("Remove "+nm+" from the roster? The record stays on the server and can be restored."))return;api("/admin/archive",{id:m.id}).then(function(j){if(j.ok){d.remove();toast("Removed");load()}})}}
+  $("#ar",d).onclick=function(){if(!confirm("Remove "+nm+" from the roster? You can restore them later from \u201CRemoved\u201D at the bottom of the page."))return;api("/admin/archive",{id:m.id}).then(function(j){if(j.ok){d.remove();toast("Removed");load()}else toast("Could not remove")})};
+  $("#dl",d).onclick=function(){if(!confirm("Delete "+nm+" forever? Their lessons, exam, signed rules and certificate are erased and cannot come back. Files already saved in Google Drive stay there."))return;
+    api("/admin/delete",{id:m.id}).then(function(j){if(j.ok){d.remove();toast("Deleted");load()}else toast("Could not delete")})};
+  $("#ed",d).onclick=function(){d.remove();editPerson(m)}}
+
+function editPerson(m){var R0=["Mover","Driver","Mover & Driver"];
+  var d=sheet('<div class="hd"><h2>Edit details</h2><button class="x" aria-label="Close">\u2715</button></div><p class="muted small">Fix a typo or a wrong job. Lessons, exam and signature stay as they are. The mover\u2019s phone picks up the change the next time it is online.</p>'+
+  '<div><label for="e1">First name</label><input id="e1" value="'+esc(m.first)+'"></div><div><label for="e2">Last name</label><input id="e2" value="'+esc(m.last)+'"></div>'+
+  '<div><label for="e3">Email</label><input id="e3" type="email" autocapitalize="off" value="'+esc(m.email)+'"></div><div><label for="e4">Date of birth</label><input id="e4" type="date" value="'+esc(m.dob)+'"></div>'+
+  '<div><label for="e5">Job</label><select id="e5">'+R0.map(function(x){return '<option'+(x===(m.role||"Mover")?' selected':'')+'>'+esc(x)+'</option>'}).join("")+'</select></div>'+
+  '<p class="err" id="ee"></p><button class="btn gold" id="es">Save changes</button>');
+  $("#es",d).onclick=function(){var v={id:m.id,first:$("#e1",d).value.trim(),last:$("#e2",d).value.trim(),email:$("#e3",d).value.trim(),dob:$("#e4",d).value,role:$("#e5",d).value};
+    if(!v.first||!v.last){$("#ee",d).textContent="First and last name are needed.";return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)){$("#ee",d).textContent="Type a full email address.";return}
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(v.dob)){$("#ee",d).textContent="Pick the date of birth.";return}
+    var b=this;b.disabled=true;api("/admin/edit",v).then(function(j){b.disabled=false;if(j.ok){d.remove();toast("Saved");load()}else $("#ee",d).textContent="Could not save. Check the fields."})}}
+function removedList(){var rm=DATA.removed||[];
+  var d=sheet('<div class="hd"><h2>Removed ('+rm.length+')</h2><button class="x" aria-label="Close">\u2715</button></div>'+(rm.length?'<ul class="list">'+rm.map(function(m){return '<li class="row"><span class="grow"><span class="nm">'+esc(m.first+" "+m.last)+'</span><br><span class="sub">'+esc(m.email)+'</span></span><button class="btn quiet small" data-rs="'+m.id+'">Restore</button><button class="btn quiet small" data-dl="'+m.id+'" style="color:#FFB4B4">Delete</button></li>'}).join("")+'</ul>':'<p class="muted">Nobody removed.</p>'));
+  d.onclick=function(e){if(e.target===d||e.target.closest(".x")){d.remove();return}var a=e.target.closest("[data-rs]"),z=e.target.closest("[data-dl]");
+    if(a)api("/admin/archive",{id:a.dataset.rs,undo:true}).then(function(j){d.remove();toast(j.ok?"Restored":"Could not restore");load()});
+    if(z&&confirm("Delete forever? This cannot be undone."))api("/admin/delete",{id:z.dataset.dl}).then(function(j){d.remove();toast(j.ok?"Deleted":"Could not delete");load()})}}
 
 /* ---------- invites ---------- */
 function invite(){var d=sheet('<div class="hd"><h2>Invite movers</h2><button class="x" aria-label="Close">✕</button></div><p class="muted">One link works for the whole crew. Add a name if you want to track who you sent it to.</p>'+

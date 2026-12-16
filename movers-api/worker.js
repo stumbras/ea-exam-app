@@ -12,11 +12,13 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS admins (email TEXT PRIMARY KEY, added_by TEXT, added INTEGER)`,
   `CREATE TABLE IF NOT EXISTS invites (code TEXT PRIMARY KEY, name TEXT, contact TEXT, by_email TEXT, created INTEGER, used INTEGER DEFAULT 0)`,
   `CREATE TABLE IF NOT EXISTS log (t INTEGER, who TEXT, what TEXT)`,
+  `CREATE TABLE IF NOT EXISTS deleted (id TEXT PRIMARY KEY, t INTEGER, who TEXT)`,
 ];
 let ready = false;
 async function setup(env) {
   if (ready) return;
   for (const s of SCHEMA) await env.DB.prepare(s).run();
+  try { await env.DB.prepare("ALTER TABLE movers ADD COLUMN edited INTEGER DEFAULT 0").run() } catch (e) {}
   const n = await env.DB.prepare("SELECT COUNT(*) n FROM admins").first();
   if (!n.n) for (const e of FIRST_ADMINS) await env.DB.prepare("INSERT OR IGNORE INTO admins VALUES (?,?,?)").bind(e, "setup", Date.now()).run();
   ready = true;
@@ -49,16 +51,18 @@ function examMerge(a, b) {
   return { tries: Math.max(a.tries || 0, b.tries || 0), best: Math.max(a.best || 0, b.best || 0), last: (b.at || 0) >= (a.at || 0) ? b.last : a.last, passed: !!(a.passed || b.passed), at: Math.max(a.at || 0, b.at || 0), secs: Math.max(a.secs || 0, b.secs || 0) };
 }
 function pub(r) {
-  return { id: r.id, email: r.email, first: r.first, last: r.last, dob: r.dob, role: r.role, prog: J(r.prog, {}), exam: J(r.exam, null), signed: J(r.signed, null), cert: J(r.cert, null), history: J(r.history, []), invite: r.invite, created: r.created, updated: r.updated, archived: r.archived };
+  return { edited: r.edited || 0, id: r.id, email: r.email, first: r.first, last: r.last, dob: r.dob, role: r.role, prog: J(r.prog, {}), exam: J(r.exam, null), signed: J(r.signed, null), cert: J(r.cert, null), history: J(r.history, []), invite: r.invite, created: r.created, updated: r.updated, archived: r.archived };
 }
 
 async function moverSync(req, env, b) {
   const id = clean(b.id, 40), u = b.user || {};
   if (!/^[a-f0-9]{24}$/.test(id)) return json(req, { ok: false, err: "id" }, 400);
-  const email = clean(u.email, 120).toLowerCase(), first = clean(u.first, 60), last = clean(u.last, 60), dob = clean(u.dob, 10), role = ROLES.includes(u.role) ? u.role : "Mover";
+  let email = clean(u.email, 120).toLowerCase(), first = clean(u.first, 60), last = clean(u.last, 60), dob = clean(u.dob, 10), role = ROLES.includes(u.role) ? u.role : "Mover";
   if (!okEmail(email) || !first || !last || !okDob(dob)) return json(req, { ok: false, err: "user" }, 400);
   const prog = small(b.prog || {}, 8000), exam = small(b.exam, 1000), signed = small(b.signed, 600), cert = small(b.cert, 600), hist = small(b.history || [], 8000);
   if (prog == null || exam == null || signed == null || cert == null || hist == null) return json(req, { ok: false, err: "size" }, 413);
+  const gone = await env.DB.prepare("SELECT id FROM deleted WHERE id=?").bind(id).first();
+  if (gone) return json(req, { ok: false, err: "deleted" }, 410);
   const cur = await env.DB.prepare("SELECT * FROM movers WHERE id=?").bind(id).first();
   const now = Date.now();
   if (!cur) {
@@ -69,15 +73,20 @@ async function moverSync(req, env, b) {
     return json(req, { ok: true, prog: J(prog, {}) });
   }
   // same person only: email and date of birth must match the stored record
-  if (cur.email !== email || cur.dob !== dob) return json(req, { ok: false, err: "owner" }, 403);
+  // a manager may have corrected the name, email or date of birth: the phone that holds this record id takes the office copy
+  if (cur.email !== email || cur.dob !== dob) {
+    if (cur.edited && b.edited !== cur.edited) return json(req, { ok: false, err: "edited", user: { first: cur.first, last: cur.last, email: cur.email, dob: cur.dob, role: cur.role }, edited: cur.edited }, 409);
+    return json(req, { ok: false, err: "owner" }, 403);
+  }
   // a yearly refresher (longer history on the phone) starts a fresh round: take the phone's copy as is
   const fresh = J(hist, []).length > J(cur.history, []).length;
   const mp = fresh ? J(prog, {}) : mergeProg(J(cur.prog, {}), J(prog, {}));
   const ex = fresh ? J(exam, null) : examMerge(J(cur.exam, null), J(exam, null)), sg = fresh ? J(signed, null) : newer(J(cur.signed, null), J(signed, null)), ct = fresh ? J(cert, null) : newer(J(cur.cert, null), J(cert, null));
   const hs = J(hist, []).length >= J(cur.history, []).length ? hist : cur.history;
+  if (cur.edited && b.edited !== cur.edited) { first = cur.first; last = cur.last; role = cur.role }
   await env.DB.prepare("UPDATE movers SET first=?,last=?,role=?,prog=?,exam=?,signed=?,cert=?,history=?,updated=? WHERE id=?")
     .bind(first, last, role, JSON.stringify(mp), JSON.stringify(ex), JSON.stringify(sg), JSON.stringify(ct), hs, now, id).run();
-  return json(req, { ok: true, prog: mp, exam: ex, signed: sg, cert: ct });
+  return json(req, { ok: true, prog: mp, exam: ex, signed: sg, cert: ct, user: { first, last, email, dob, role }, edited: cur.edited || 0 });
 }
 async function moverLogin(req, env, b) {
   const email = clean(b.email, 120).toLowerCase(), dob = clean(b.dob, 10);
@@ -110,8 +119,9 @@ async function admin(req, env, path, b) {
   }
   if (path === "/admin/roster") {
     const rs = await env.DB.prepare("SELECT * FROM movers WHERE archived=0 ORDER BY last,first").all();
+    const rm = await env.DB.prepare("SELECT id,first,last,email,role,updated FROM movers WHERE archived=1 ORDER BY updated DESC LIMIT 200").all();
     const inv = await env.DB.prepare("SELECT * FROM invites ORDER BY created DESC LIMIT 200").all();
-    return json(req, { ok: true, movers: rs.results.map(pub), invites: inv.results, at: Date.now() });
+    return json(req, { ok: true, movers: rs.results.map(pub), removed: rm.results, invites: inv.results, at: Date.now() });
   }
   if (path === "/admin/invite") {
     const a = new Uint8Array(6); crypto.getRandomValues(a);
@@ -140,6 +150,25 @@ async function admin(req, env, path, b) {
     const id = clean(b.id, 40);
     await env.DB.prepare("UPDATE movers SET archived=? WHERE id=?").bind(b.undo ? 0 : 1, id).run();
     await log((b.undo ? "restore " : "archive ") + id);
+    return json(req, { ok: true });
+  }
+  if (path === "/admin/edit") {
+    const id = clean(b.id, 40), email = clean(b.email, 120).toLowerCase(), first = clean(b.first, 60), last = clean(b.last, 60), dob = clean(b.dob, 10), role = ROLES.includes(b.role) ? b.role : "";
+    if (!okEmail(email) || !first || !last || !okDob(dob) || !role) return json(req, { ok: false, err: "fields" }, 400);
+    const cur = await env.DB.prepare("SELECT id FROM movers WHERE id=?").bind(id).first();
+    if (!cur) return json(req, { ok: false, err: "missing" }, 404);
+    const now = Date.now();
+    await env.DB.prepare("UPDATE movers SET first=?,last=?,email=?,dob=?,role=?,edited=?,updated=? WHERE id=?").bind(first, last, email, dob, role, now, now, id).run();
+    await log("edit " + id + " -> " + first + " " + last + " " + email + " " + role);
+    return json(req, { ok: true });
+  }
+  if (path === "/admin/delete") {
+    const id = clean(b.id, 40);
+    const cur = await env.DB.prepare("SELECT first,last,email FROM movers WHERE id=?").bind(id).first();
+    if (!cur) return json(req, { ok: false, err: "missing" }, 404);
+    await env.DB.prepare("DELETE FROM movers WHERE id=?").bind(id).run();
+    await env.DB.prepare("INSERT OR REPLACE INTO deleted VALUES (?,?,?)").bind(id, Date.now(), who.email).run();
+    await log("delete forever " + id + " " + cur.first + " " + cur.last + " " + cur.email);
     return json(req, { ok: true });
   }
   if (path === "/admin/log") {
