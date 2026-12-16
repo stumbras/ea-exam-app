@@ -42,7 +42,8 @@ function tjSim(){let o=null;try{o=JSON.parse(localStorage.getItem(TJ_SIMKEY)||"n
   if(Object.values(R).some(r=>r&&r.ack==="Accepted")&&!j.sim.efile){j.sim.efile={b:100,t:Date.now()};ch=1}
   if(o&&o.examPass&&!j.sim.exam){j.sim.exam={b:o.examPass.score||100,t:o.examPass.t,ex:o.examPass.ms};ch=1}
   if(ch)try{persist()}catch(_){}return j.sim}
-function tjDone(s){const t=TPS(),j=tjS();if(s[0]==="les")return !!t.done[s[1]];if(s[0]==="intro")return !!j.wins[s[1]];const r=j.sim[s[1]];return !!(r&&r.b>=90)}
+function tjSkipped(id){try{return !!(JSON.parse(localStorage.getItem("tjSkip")||"{}")[id])}catch(_){return false}}
+function tjDone(s){const t=TPS(),j=tjS();if(s[0]==="les")return !!t.done[s[1]];if(s[0]==="intro")return !!j.wins[s[1]];const r=j.sim[s[1]];return !!(r&&r.b>=90)||(s[0]==="sim"&&tjSkipped(s[1]))}
 function tjAll(){const out=[];TJ.forEach((g,gi)=>g.st.forEach((s,si)=>out.push({g,gi,s,si,key:g.id+"."+si})));return out}
 function tjTitle(s){if(s[0]==="les"){const l=tpLesson(s[1]);return l?l.t:s[1]}return s[2]}
 function tjMins(s){if(s[0]==="les"){const l=tpLesson(s[1]);return l?l.mins:5}return s[3]&&typeof s[3]==="number"?s[3]:s[4]||10}
