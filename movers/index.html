@@ -265,7 +265,7 @@ function signup(){var role="Mover";
   '<div><label for="em">Email</label><input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="off" required></div>'+
   '<div><label>Your job</label><div class="roles" id="roles"><button type="button" aria-pressed="true">Mover</button><button type="button" aria-pressed="false">Driver</button><button type="button" aria-pressed="false">Mover &amp; Driver</button></div></div>'+
   '<p class="err" id="er" role="alert"></p><button class="btn" type="submit">Let’s go</button></form><button class="link" id="bk">Back</button>');
-  $("#bk").onclick=welcome;
+  $("#bk").onclick=welcome;try{var pe=localStorage.getItem("mb_pre");if(pe)$("#em").value=pe}catch(x){}
   $("#roles").onclick=function(e){var b=e.target.closest("button");if(!b)return;role=b.textContent;[].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===b)})};
   $("#f").onsubmit=function(e){e.preventDefault();var u=readUser(true);if(!u)return;u.role=role;S={id:rid(),user:u,prog:{},dirty:true,synced:0,created:Date.now()};save();sync();rules()}}
 function readUser(full){var er=$("#er"),em=$("#em").value.trim().toLowerCase(),dob=$("#dob").value,fn,ln;
@@ -497,6 +497,7 @@ function cert(fresh){xbtn.hidden=true;stopSay();if(!S.cert){home();return}var c=
   $("#pr").onclick=function(){try{window.print()}catch(e){}};$("#hm").onclick=home}
 
 /* ---------- start ---------- */
+(function(){var e=new URLSearchParams(location.search).get("e");if(e&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){try{localStorage.setItem("mb_pre",e);history.replaceState(null,"",location.pathname)}catch(x){}}})();
 (function(){var iv=new URLSearchParams(location.search).get("i");if(iv&&/^[A-Z0-9]{4,12}$/.test(iv)){try{localStorage.setItem("mb_inv",iv);history.replaceState(null,"",location.pathname)}catch(e){}}})();
 (function(){var q=new URLSearchParams(location.search).get("demo");if(q){try{history.replaceState(null,"",location.pathname)}catch(e){}
   if(q.toUpperCase()===DEMO_CODE&&(!S.user||S.demo)){startDemo();return}}if(S.user){home();sync()}else welcome()})();

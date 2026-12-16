@@ -22,7 +22,7 @@ p{margin:0}button{font:inherit;color:inherit;cursor:pointer;border:0;background:
 .top{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--navy);z-index:5}
 .top .logo{height:40px;width:auto;flex:none;background:#fff;border-radius:9px;padding:3px 7px;display:block}
 .top .bar{width:6px;height:28px;background:var(--gold);border-radius:3px}
-.top b{font-weight:600;font-size:15px}.top span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.top b{font-weight:600;font-size:15px;white-space:nowrap}.top span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .top .who{margin-left:auto;font-size:13px;color:var(--muted);text-align:right;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 main{max-width:860px;margin:0 auto;padding:18px 18px 40px;display:flex;flex-direction:column;gap:16px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 20px;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:18px}
@@ -35,6 +35,11 @@ main{max-width:860px;margin:0 auto;padding:18px 18px 40px;display:flex;flex-dire
 .stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:36px;line-height:1}
 .stat span{font-size:14px;color:var(--muted)}
 .stat[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--navy-2);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:108px}
+.tile .ic{font-size:26px;line-height:1}.tile b{font-size:17px;line-height:1.2}.tile span{font-size:13px;color:var(--muted);line-height:1.3}
+.tile.main{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}.tile.main span{color:var(--gold-ink);opacity:.85}
+.tile:active{transform:scale(.98)}
 .acts{display:grid;grid-template-columns:1fr;gap:10px}
 .card{background:var(--navy-2);border:1px solid var(--line);border-radius:18px;padding:16px}
 .muted{color:var(--muted)}.small{font-size:14px}
@@ -66,6 +71,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 0 24px}
 
 /* the study-site gateway adds a bar with links to other Solving Life LLC apps: never show it to the crew */
 .slb,#slb-app,#slb-sheet{display:none!important}
+@media(max-width:480px){.top .who{display:none}}
 </style>
 </head>
 <body>
@@ -116,12 +122,16 @@ function home(){var ms=DATA.movers.map(function(m){m._=info(m);return m}),c={all
   var stat=function(k,b,l){return '<button class="stat" data-f="'+k+'" aria-pressed="'+(FILTER===k)+'"><b>'+b+'</b><span>'+l+'</span></button>'};
   app.innerHTML='<div><h1>Your crew</h1><p class="muted small">Updated '+new Date(DATA.at).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+' · tap a box to filter</p></div>'+
   '<div class="grid four">'+stat("cert",c.cert,"Certified")+stat("prog",c.prog,"In progress")+stat("none",c.none,"Not started")+stat("due",c.due,"Refresher due")+'</div>'+
-  '<div class="acts"><button class="btn gold" id="inv">＋ Invite movers</button><button class="btn" id="drv">Save all to Google Drive</button><button class="btn quiet" id="pk">Insurance packet (PDF)</button></div>'+
-  '<p class="muted small center" id="drvst">'+driveStatus()+'</p>'+
+  '<h3 style="margin-top:4px">What do you want to do?</h3><div class="tiles">'+
+  '<button class="tile main" id="inv"><i class="ic">＋</i><b>Invite movers</b><span>Send the course by text, WhatsApp or email</span></button>'+
+  '<button class="tile" id="me"><i class="ic">🎓</i><b>Take the course myself</b><span>Same course as the crew. You show up on the list.</span></button>'+
+  '<button class="tile" id="fl"><i class="ic">📄</i><b>Files and reports</b><span>Roster, Excel, Google Sheet, insurance packet</span></button>'+
+  '<button class="tile" id="drv"><i class="ic">☁️</i><b>Save all to Google Drive</b><span id="drvst">'+driveStatus()+'</span></button>'+
+  '<button class="tile" id="mg"><i class="ic">👥</i><b>Managers</b><span>Add or remove who can see this page</span></button>'+
+  '<button class="tile" id="dm"><i class="ic">👀</i><b>Look at the course</b><span>Demo: every lesson open, nothing saved</span></button></div>'+
   '<div class="card" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>'+(FILTER==="all"?"Everyone":{cert:"Certified",prog:"In progress",none:"Not started",due:"Refresher due"}[FILTER])+' ('+shown.length+')</h3>'+(FILTER!=="all"?'<button class="btn quiet small" data-f="all">Show all</button>':'')+'</div>'+
-  '<input id="q" type="search" placeholder="Search by name or email" value="'+esc(Q)+'">'+
+  '<p class="muted small">Tap a name to see details, print a certificate, edit or delete.</p><input id="q" type="search" placeholder="Search by name or email" value="'+esc(Q)+'">'+
   '<ul class="list" id="ros">'+(shown.length?shown.map(function(m){var i=m._;return '<li><button class="row" data-id="'+m.id+'"><span class="grow"><span class="nm">'+esc(m.first+" "+m.last)+'</span><br><span class="sub">'+esc(m.role||"Mover")+' · '+(m.signed?'rules signed':'rules NOT signed')+' · '+i.n+' of '+TOTAL+' lessons'+(m.cert?' · due '+fmt(i.due):'')+'</span><span class="bar2"><i style="width:'+(i.n/TOTAL*100)+'%"></i></span></span><span class="pill p-'+i.st+'">'+i.lbl+'</span></button></li>'}).join(""):'<li class="muted center" style="padding:20px">'+(ms.length?"Nobody here.":"No movers yet. Tap Invite movers to send the course.")+'</li>')+'</ul></div>'+
-  '<div class="acts"><button class="btn quiet" id="rp">Roster (PDF)</button><button class="btn quiet" id="rx">Roster (Excel)</button><button class="btn quiet" id="rg">Roster in Google Sheets</button><button class="btn quiet" id="mg">Managers</button><button class="btn quiet" id="dm">Try the course (demo)</button></div>'+
   '<details class="card"><summary style="font-weight:600;cursor:pointer;min-height:32px">Put this page on your phone or computer</summary><div class="small" style="display:flex;flex-direction:column;gap:8px;margin-top:10px">'+
   '<p><b>iPhone:</b> open in Safari, tap Share (square with arrow), then Add to Home Screen.</p><p><b>Android:</b> open in Chrome, tap ⋮, then Add to Home screen (or Install app).</p>'+
   '<p><b>Computer:</b> open in Chrome or Edge and click the install icon in the address bar, or just bookmark this page.</p><p class="muted">Or just use it in any browser: '+location.href.split("?")[0]+'</p></div></details>'+
@@ -130,10 +140,15 @@ function home(){var ms=DATA.movers.map(function(m){m._=info(m);return m}),c={all
   [].forEach.call(app.querySelectorAll("[data-f]"),function(b){b.onclick=function(){FILTER=FILTER===b.dataset.f&&b.dataset.f!=="all"?"all":b.dataset.f;home()}});
   $("#q").oninput=function(){Q=this.value;var p=this.selectionStart;home();var q=$("#q");q.focus();try{q.setSelectionRange(p,p)}catch(e){}};
   $("#ros").onclick=function(e){var b=e.target.closest("[data-id]");if(b)person(b.dataset.id)};
-  $("#inv").onclick=invite;$("#drv").onclick=function(){driveSave(true)};$("#pk").onclick=function(){pdfPacket().then(function(d){d.save("Moving Brothers LLC - Crew Safety insurance packet "+day()+".pdf")})};
-  $("#rp").onclick=function(){pdfRoster().then(function(d){d.save("Moving Brothers LLC - Crew Safety roster "+day()+".pdf")})};
-  $("#rx").onclick=excel;$("#rg").onclick=function(){driveSave(true,true)};$("#mg").onclick=managers;$("#rmv").onclick=removedList;$("#dm").onclick=function(){window.open(COURSE_URL+"?demo=MBDEMO","_blank")};
+  $("#inv").onclick=invite;$("#drv").onclick=function(){driveSave(true)};$("#fl").onclick=files;
+  $("#me").onclick=function(){window.open(COURSE_URL+"?e="+encodeURIComponent(ME.email),"_blank")};
+  $("#mg").onclick=managers;$("#rmv").onclick=removedList;$("#dm").onclick=function(){window.open(COURSE_URL+"?demo=MBDEMO","_blank")};
   $("#out").onclick=function(){TOK=null;try{sessionStorage.removeItem("mbtok");google.accounts.id.disableAutoSelect()}catch(e){}signinView()}}
+function files(){var d=sheet('<div class="hd"><h2>Files and reports</h2><button class="x" aria-label="Close">\u2715</button></div><p class="muted small">Tap one to download it. A certificate for one person: close this and tap their name.</p>'+
+  '<button class="btn" id="pk">Insurance packet (PDF)</button><button class="btn quiet" id="rp">Crew roster (PDF)</button><button class="btn quiet" id="rx">Crew roster (Excel)</button><button class="btn quiet" id="rg">Crew roster in Google Sheets</button>');
+  $("#pk",d).onclick=function(){pdfPacket().then(function(x){x.save("Moving Brothers LLC - Crew Safety insurance packet "+day()+".pdf")})};
+  $("#rp",d).onclick=function(){pdfRoster().then(function(x){x.save("Moving Brothers LLC - Crew Safety roster "+day()+".pdf")})};
+  $("#rx",d).onclick=excel;$("#rg",d).onclick=function(){d.remove();driveSave(true,true)}}
 function day(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 
 /* ---------- one person ---------- */
@@ -272,7 +287,7 @@ function pdfPacket(){return lib().then(function(P){var doc=new P({unit:"pt",form
 
 /* ---------- Google Drive ---------- */
 var DTOK=null,DEXP=0,tc=null,busy=false;
-function driveStatus(){var t=0;try{t=+localStorage.getItem("mbdrive_at")||0}catch(e){}return t?"Last saved to Google Drive "+new Date(t).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" in “"+FOLDER+"”":"Files go to a folder called “"+FOLDER+"” in your own Google Drive."}
+function driveStatus(){var t=0;try{t=+localStorage.getItem("mbdrive_at")||0}catch(e){}return t?"Last saved "+new Date(t).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"All files into your own Drive folder"}
 function dtoken(interactive){return new Promise(function(res,rej){if(DTOK&&Date.now()<DEXP-60000)return res(DTOK);
   waitG(function(){tc=google.accounts.oauth2.initTokenClient({client_id:CID,scope:"https://www.googleapis.com/auth/drive.file",hint:ME&&ME.email,prompt:interactive?"":"none",callback:function(r){if(r.error)return rej(r);DTOK=r.access_token;DEXP=Date.now()+(+r.expires_in||3000)*1000;try{localStorage.setItem("mbdrive","1")}catch(e){}res(DTOK)},error_callback:rej});tc.requestAccessToken()})})}
 function gd(path,opt){opt=opt||{};opt.headers=Object.assign({authorization:"Bearer "+DTOK},opt.headers||{});return fetch("https://www.googleapis.com"+path,opt).then(function(r){if(!r.ok)throw r.status;return r.json()})}
