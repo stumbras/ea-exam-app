@@ -228,8 +228,10 @@ var STEPS=[{t:"panel",img:"hero",a:"v1",c:"Most trucks don’t get wrecked on th
   {t:"panel",img:"danger",a:"v5",c:"Never stand between the truck and a wall. <em>Never</em> walk behind a moving truck."},
   {t:"panel",img:"stop",a:"v6",c:"Drivers: lose sight of your spotter? <em>Stop.</em> Right now."},
   {t:"haz"},{t:"spot"},{t:"sig"},{t:"q",i:0},{t:"q",i:1},{t:"q",i:2},{t:"done"}];
-var R=null,tick=null;
-function play5(){R={i:0,pts:0,max:6,secs:0,replay:!!(S.prog.m5&&S.prog.m5.done)};xbtn.hidden=false;
+var R=null,tick=null,CLIP=null,clipP=null;
+function getClip(){if(CLIP)return Promise.resolve(CLIP);if(clipP)return clipP;
+  clipP=fetch("art/clip.mp4").then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){CLIP=URL.createObjectURL(b);return CLIP}).catch(function(){clipP=null;return "art/clip.mp4"});return clipP}
+function play5(){getClip();R={i:0,pts:0,max:6,secs:0,replay:!!(S.prog.m5&&S.prog.m5.done)};xbtn.hidden=false;
   clearInterval(tick);tick=setInterval(function(){if(R&&document.visibilityState==="visible")R.secs++},1000);step()}
 xbtn.onclick=function(){ask("Leave this lesson? You’ll start it over next time.","Leave",function(){clearInterval(tick);R=null;home()})};
 function frame(body,nextLabel){var pct=Math.round(R.i/(STEPS.length-1)*100);
@@ -240,9 +242,9 @@ function againBtn(){return '<button class="again" id="ag"><span class="spk"><i><
 function step(){stopSay();var s=STEPS[R.i];({panel:sPanel,clip:sClip,haz:sHaz,spot:sSpot,sig:sSig,q:sQ,done:sDone})[s.t](s)}
 function sPanel(s){var nx=frame('<span class="eyebrow">Lesson 5 · The spotter rule</span><div class="media"><img src="art/'+s.img+'.jpg" alt="" width="1280" height="720"></div><p class="cap">'+s.c+'</p>'+againBtn());
   if(R.replay)nx.disabled=false;var en=function(){nx.disabled=false};say(s.a,en);$("#ag").onclick=function(){say(s.a,en)}}
-function sClip(){var nx=frame('<span class="eyebrow">Watch this</span><div class="media"><video id="v" src="art/clip.mp4" poster="art/poster.jpg" playsinline preload="auto"></video><button class="playbig" id="pb" aria-label="Play the clip"><span><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#3B2A00"/></svg></span></button></div><p class="cap">“Relax. I’ve got mirrors.” <em>Famous last words.</em></p>');
-  var v=$("#v"),pb=$("#pb");if(R.replay)nx.disabled=false;
-  pb.onclick=function(){pb.hidden=true;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){nx.disabled=false;pb.hidden=false})};
+function sClip(){var nx=frame('<span class="eyebrow">Watch this</span><div class="media"><video id="v" poster="art/poster.jpg" playsinline preload="auto"></video><button class="playbig" id="pb" aria-label="Play the clip"><span><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#3B2A00"/></svg></span></button></div><p class="cap">“Relax. I’ve got mirrors.” <em>Famous last words.</em></p>');
+  var v=$("#v"),pb=$("#pb");if(R.replay)nx.disabled=false;getClip().then(function(u){if(v.isConnected&&!v.src)v.src=u});
+  pb.onclick=function(){pb.hidden=true;if(!v.src)v.src=CLIP||"art/clip.mp4";v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){nx.disabled=false;pb.hidden=false})};
   v.onended=function(){nx.disabled=false;pb.hidden=false};v.onerror=function(){nx.disabled=false}}
 function sHaz(){var found={},n=0,miss=0;
   var nx=frame('<span class="eyebrow">Your turn</span><h2>Find 5 things this truck could hit.</h2><div class="media tapimg" id="hz"><img src="art/hazards.jpg" alt="Alley seen from above with a box truck" width="1280" height="720" draggable="false"></div><p class="say" id="say">Tap each one in the picture. <b id="cnt">0 of 5</b></p>');
