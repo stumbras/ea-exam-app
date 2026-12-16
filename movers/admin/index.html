@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Managers · Crew Safety Course · Moving Brothers LLC</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A1B33">
+<link rel="icon" href="../art/icon-192.png">
+<script src="../course.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<style>
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Outfit;src:url(../fonts/outfit-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Outfit;src:url(../fonts/outfit-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--navy:#0A1B33;--navy-2:#13294B;--line:#22385C;--text:#F6F1E7;--muted:#A9B6C9;--brand:#0E7C66;--brand-2:#0A5F4E;--gold:#F4B740;--gold-ink:#3B2A00;--err:#E5484D;--ok:#2FBF71;--warn:#F59E0B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--navy);color:var(--text);font:400 17px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:30px}h2{font-size:24px}h3{font-size:19px}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.top{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--navy);z-index:5}
+.top .bar{width:6px;height:28px;background:var(--gold);border-radius:3px}
+.top b{font-weight:600;font-size:15px}.top span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.top .who{margin-left:auto;font-size:13px;color:var(--muted);text-align:right;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:18px 18px 40px;display:flex;flex-direction:column;gap:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 20px;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:18px}
+.btn:active{background:var(--brand-2)}.btn.gold{background:var(--gold);color:var(--gold-ink)}.btn.quiet{background:var(--navy-2);border:1px solid var(--line)}
+.btn.small{min-height:44px;font-size:15px;width:auto;padding:8px 16px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:700px){.grid.four{grid-template-columns:repeat(4,1fr)}.acts{grid-template-columns:repeat(3,1fr)!important}}
+.stat{background:var(--navy-2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:36px;line-height:1}
+.stat span{font-size:14px;color:var(--muted)}
+.stat[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.acts{display:grid;grid-template-columns:1fr;gap:10px}
+.card{background:var(--navy-2);border:1px solid var(--line);border-radius:18px;padding:16px}
+.muted{color:var(--muted)}.small{font-size:14px}
+input,select{width:100%;height:52px;border-radius:12px;border:2px solid var(--line);background:var(--navy);color:var(--text);font:400 17px Outfit,system-ui,sans-serif;padding:0 14px;color-scheme:dark}
+input:focus{outline:none;border-color:var(--gold)}
+label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row .nm{font-weight:600}.row .sub{font-size:13px;color:var(--muted)}
+.row .grow{flex:1;min-width:0}
+.pill{flex:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.p-cert{background:#0f3a2a;color:#7ee2a8}.p-soon{background:#3a2a0a;color:#FFD27A}.p-over{background:#3a1620;color:#FFB4B4}.p-prog{background:#13355e;color:#9cc7ff}.p-none{background:#22385C;color:#A9B6C9}
+.bar2{height:6px;border-radius:999px;background:var(--navy);overflow:hidden;margin-top:6px}.bar2 i{display:block;height:100%;background:var(--gold)}
+.sheet{position:fixed;inset:0;background:rgba(4,12,24,.75);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet>div{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:var(--navy-2);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{width:44px;height:44px;border-radius:50%;background:var(--navy);font-size:20px;flex:none}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}dt{color:var(--muted)}dd{margin:0;font-weight:600;word-break:break-word}
+.les{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:4px;font-size:14px}
+.les li{display:flex;gap:8px;align-items:center}.les i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--navy);flex:none}
+.les .d i{background:var(--ok);color:#04200f}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:var(--gold-ink);font-weight:600;padding:12px 18px;border-radius:12px;z-index:30;max-width:90vw;text-align:center}
+.err{color:#FFB4B4}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.center{text-align:center}
+.linkbox{display:flex;gap:8px;align-items:center}.linkbox input{flex:1;font-size:14px}
+.hide{display:none!important}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 0 24px}
+</style>
+</head>
+<body>
+<header class="top"><i class="bar"></i><div><b>Moving Brothers LLC</b><span>Crew Safety · Managers</span></div><div class="who" id="who"></div></header>
+<main id="app"><p class="muted center" style="padding:40px 0">Loading…</p></main>
+<footer>Built by Solving Life LLC</footer>
+<script>
+"use strict";
+var API="https://mb-crew.linaskerbelis.workers.dev", CID="184315933690-kq6qmc1qjsi177ht716s3ignsn0osd4u.apps.googleusercontent.com";
+var COURSE_URL="https://study.solvinglifewith.com/movers/", FOLDER="Moving Brothers LLC - Crew Safety Records";
+var TOTAL=COURSE.length, DAY=864e5;
+var $=function(s,r){return (r||document).querySelector(s)}, app=$("#app");
+var TOK=null, ME=null, ADMINS=[], DATA=null, FILTER="all", Q="";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(t){return t?new Date(t).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}):"—"}
+function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function api(path,body){return fetch(API+path,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+TOK},body:JSON.stringify(body||{})}).then(function(r){return r.json().then(function(j){j.status=r.status;return j})})}
+function sheet(html){var d=document.createElement("div");d.className="sheet";d.innerHTML='<div role="dialog" aria-modal="true">'+html+'</div>';document.body.appendChild(d);
+  d.onclick=function(e){if(e.target===d||e.target.closest(".x"))d.remove()};return d}
+
+/* ---------- status ---------- */
+function info(m){var n=0;for(var k=1;k<=TOTAL;k++)if(m.prog&&m.prog["m"+k]&&m.prog["m"+k].done)n++;
+  var secs=0;for(var x in (m.prog||{}))secs+=m.prog[x].secs||0;if(m.exam)secs+=m.exam.secs||0;
+  var due=m.cert?m.cert.at+365*DAY:0,now=Date.now(),st,lbl;
+  if(m.cert){if(now>due){st="over";lbl="Overdue"}else if(due-now<30*DAY){st="soon";lbl="Due soon"}else{st="cert";lbl="Certified"}}
+  else if(n||m.exam){st="prog";lbl="In progress"}else{st="none";lbl="Not started"}
+  return {n:n,secs:secs,due:due,st:st,lbl:lbl}}
+
+/* ---------- sign-in ---------- */
+function signinView(msg){$("#who").textContent="";
+  app.innerHTML='<div class="card center" style="margin-top:30px;display:flex;flex-direction:column;gap:14px;align-items:center"><h1>Managers</h1><p class="muted">Sign in with the Google account Moving Brothers added as a manager.</p><div id="gbtn" style="min-height:44px"></div>'+(msg?'<p class="err">'+esc(msg)+'</p>':'')+'</div>';
+  waitG(function(){google.accounts.id.initialize({client_id:CID,callback:function(r){TOK=r.credential;try{sessionStorage.setItem("mbtok",TOK)}catch(e){}start()},ux_mode:"popup",auto_select:true});
+    google.accounts.id.renderButton($("#gbtn"),{theme:"filled_black",size:"large",shape:"pill",text:"signin_with"});google.accounts.id.prompt()})}
+function waitG(cb){if(window.google&&google.accounts&&google.accounts.id)cb();else setTimeout(function(){waitG(cb)},150)}
+function start(){app.innerHTML='<p class="muted center" style="padding:40px 0">Loading the crew…</p>';
+  api("/admin/me").then(function(j){
+    if(j.err==="signin"){TOK=null;try{sessionStorage.removeItem("mbtok")}catch(e){}return signinView("Please sign in again.")}
+    if(j.err==="notadmin"){return signinView(j.email+" is not a manager yet. Ask a manager to add this email.")}
+    if(!j.ok)return signinView("Something went wrong. Try again.");
+    ME=j.me;ADMINS=j.admins;$("#who").textContent=ME.email;return load()}).catch(function(){signinView("No connection. Try again.")})}
+function load(){return api("/admin/roster").then(function(j){if(!j.ok){if(j.status===401)return signinView("Please sign in again.");return toast("Could not load the roster")}DATA=j;home();autoDrive()})}
+
+/* ---------- home ---------- */
+function home(){var ms=DATA.movers.map(function(m){m._=info(m);return m}),c={all:ms.length,cert:0,prog:0,none:0,due:0};
+  ms.forEach(function(m){if(m._.st==="cert")c.cert++;else if(m._.st==="prog")c.prog++;else if(m._.st==="none")c.none++;else c.due++});
+  var shown=ms.filter(function(m){var f=FILTER==="all"||(FILTER==="due"?(m._.st==="soon"||m._.st==="over"):m._.st===FILTER);
+    var q=Q.toLowerCase();return f&&(!q||(m.first+" "+m.last+" "+m.email).toLowerCase().indexOf(q)>=0)});
+  var stat=function(k,b,l){return '<button class="stat" data-f="'+k+'" aria-pressed="'+(FILTER===k)+'"><b>'+b+'</b><span>'+l+'</span></button>'};
+  app.innerHTML='<div><h1>Your crew</h1><p class="muted small">Updated '+new Date(DATA.at).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+' · tap a box to filter</p></div>'+
+  '<div class="grid four">'+stat("cert",c.cert,"Certified")+stat("prog",c.prog,"In progress")+stat("none",c.none,"Not started")+stat("due",c.due,"Refresher due")+'</div>'+
+  '<div class="acts"><button class="btn gold" id="inv">＋ Invite movers</button><button class="btn" id="drv">Save all to Google Drive</button><button class="btn quiet" id="pk">Insurance packet (PDF)</button></div>'+
+  '<p class="muted small center" id="drvst">'+driveStatus()+'</p>'+
+  '<div class="card" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>'+(FILTER==="all"?"Everyone":{cert:"Certified",prog:"In progress",none:"Not started",due:"Refresher due"}[FILTER])+' ('+shown.length+')</h3>'+(FILTER!=="all"?'<button class="btn quiet small" data-f="all">Show all</button>':'')+'</div>'+
+  '<input id="q" type="search" placeholder="Search by name or email" value="'+esc(Q)+'">'+
+  '<ul class="list" id="ros">'+(shown.length?shown.map(function(m){var i=m._;return '<li><button class="row" data-id="'+m.id+'"><span class="grow"><span class="nm">'+esc(m.first+" "+m.last)+'</span><br><span class="sub">'+esc(m.role||"Mover")+' · '+i.n+' of '+TOTAL+' lessons'+(m.cert?' · due '+fmt(i.due):'')+'</span><span class="bar2"><i style="width:'+(i.n/TOTAL*100)+'%"></i></span></span><span class="pill p-'+i.st+'">'+i.lbl+'</span></button></li>'}).join(""):'<li class="muted center" style="padding:20px">'+(ms.length?"Nobody here.":"No movers yet. Tap Invite movers to send the course.")+'</li>')+'</ul></div>'+
+  '<div class="acts"><button class="btn quiet" id="rp">Roster (PDF)</button><button class="btn quiet" id="mg">Managers</button><button class="btn quiet" id="dm">Try the course (demo)</button></div>'+
+  '<button class="btn quiet small" id="out" style="align-self:center">Sign out</button>';
+  [].forEach.call(app.querySelectorAll("[data-f]"),function(b){b.onclick=function(){FILTER=FILTER===b.dataset.f&&b.dataset.f!=="all"?"all":b.dataset.f;home()}});
+  $("#q").oninput=function(){Q=this.value;var p=this.selectionStart;home();var q=$("#q");q.focus();try{q.setSelectionRange(p,p)}catch(e){}};
+  $("#ros").onclick=function(e){var b=e.target.closest("[data-id]");if(b)person(b.dataset.id)};
+  $("#inv").onclick=invite;$("#drv").onclick=function(){driveSave(true)};$("#pk").onclick=function(){pdfPacket().then(function(d){d.save("Moving Brothers LLC - Crew Safety insurance packet "+day()+".pdf")})};
+  $("#rp").onclick=function(){pdfRoster().then(function(d){d.save("Moving Brothers LLC - Crew Safety roster "+day()+".pdf")})};
+  $("#mg").onclick=managers;$("#dm").onclick=function(){window.open(COURSE_URL+"?demo=MBDEMO","_blank")};
+  $("#out").onclick=function(){TOK=null;try{sessionStorage.removeItem("mbtok");google.accounts.id.disableAutoSelect()}catch(e){}signinView()}}
+function day(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+
+/* ---------- one person ---------- */
+function person(id){var m=DATA.movers.filter(function(x){return x.id===id})[0];if(!m)return;var i=m._;
+  var d=sheet('<div class="hd"><h2>'+esc(m.first+" "+m.last)+'</h2><button class="x" aria-label="Close">✕</button></div><span class="pill p-'+i.st+'" style="align-self:flex-start">'+i.lbl+'</span>'+
+  '<dl><dt>Role</dt><dd>'+esc(m.role||"Mover")+'</dd><dt>Email</dt><dd>'+esc(m.email)+'</dd><dt>Date of birth</dt><dd>'+esc(m.dob)+'</dd><dt>Started</dt><dd>'+fmt(m.created)+'</dd><dt>Lessons</dt><dd>'+i.n+' of '+TOTAL+'</dd><dt>Time in course</dt><dd>'+Math.round(i.secs/60)+' min</dd>'+
+  '<dt>Final exam</dt><dd>'+(m.exam?(m.exam.passed?"Passed, best "+m.exam.best+" of 25":"Not passed yet, best "+m.exam.best+" of 25")+" ("+m.exam.tries+" tr"+(m.exam.tries===1?"y":"ies")+")":"Not taken")+'</dd>'+
+  '<dt>Rules signed</dt><dd>'+(m.signed?fmt(m.signed.at)+' as “'+esc(m.signed.name)+'”':"Not yet")+'</dd><dt>Certificate</dt><dd>'+(m.cert?esc(m.cert.no)+' · '+fmt(m.cert.at):"Not yet")+'</dd>'+(m.cert?'<dt>Refresher due</dt><dd>'+fmt(i.due)+'</dd>':'')+'</dl>'+
+  '<ul class="les">'+COURSE.map(function(L){var p=m.prog&&m.prog["m"+L.n];return '<li class="'+(p&&p.done?"d":"")+'"><i>'+(p&&p.done?"✓":L.n)+'</i>'+esc(L.t)+(p&&p.done?' <span class="muted">· '+p.best+'/'+p.max+' · '+fmt(p.at)+'</span>':'')+'</li>'}).join("")+'</ul>'+
+  (m.cert?'<button class="btn gold" id="pc">Certificate (PDF)</button>':'')+(m.signed?'<button class="btn quiet" id="ps">Signed rules (PDF)</button>':'')+'<button class="btn quiet" id="pr">Full record (PDF)</button>'+
+  '<button class="btn quiet small" id="ar" style="align-self:center">Remove from roster</button>');
+  var nm=m.first+" "+m.last;
+  if($("#pc",d))$("#pc",d).onclick=function(){pdfDoc([certPage],[m]).then(function(x){x.save(nm+" - Crew Safety certificate.pdf")})};
+  if($("#ps",d))$("#ps",d).onclick=function(){pdfDoc([rulesPage],[m]).then(function(x){x.save(nm+" - signed safety rules.pdf")})};
+  $("#pr",d).onclick=function(){pdfDoc([recordPage],[m]).then(function(x){x.save(nm+" - Crew Safety record.pdf")})};
+  $("#ar",d).onclick=function(){if(!confirm("Remove "+nm+" from the roster? The record stays on the server and can be restored."))return;api("/admin/archive",{id:m.id}).then(function(j){if(j.ok){d.remove();toast("Removed");load()}})}}
+
+/* ---------- invites ---------- */
+function invite(){var d=sheet('<div class="hd"><h2>Invite movers</h2><button class="x" aria-label="Close">✕</button></div><p class="muted">One link works for the whole crew. Add a name if you want to track who you sent it to.</p>'+
+  '<div><label for="in">Name (optional)</label><input id="in" placeholder="For example: Juan Perez"></div><button class="btn gold" id="mk">Make the invite link</button><div id="out2"></div>');
+  $("#mk",d).onclick=function(){var b=this;b.disabled=true;api("/admin/invite",{name:$("#in",d).value}).then(function(j){b.disabled=false;if(!j.ok)return toast("Could not make the link");
+    var link=COURSE_URL+"?i="+j.code,nm=$("#in",d).value.trim(),hi=nm?"Hi "+nm.split(" ")[0]+", ":"Hi, ";
+    var msg=hi+"please do the Moving Brothers Crew Safety Course on your phone before your next job. About an hour total, short lessons. Start here: "+link;
+    $("#out2",d).innerHTML='<div class="card" style="display:flex;flex-direction:column;gap:10px;background:var(--navy)"><div class="linkbox"><input readonly value="'+esc(link)+'"><button class="btn small" id="cp">Copy</button></div>'+
+    '<div class="grid"><a class="btn" href="sms:?&body='+encodeURIComponent(msg)+'">Text</a><a class="btn" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">WhatsApp</a>'+
+    '<a class="btn quiet" href="mailto:?subject='+encodeURIComponent("Moving Brothers Crew Safety Course")+'&body='+encodeURIComponent(msg)+'">Email</a><button class="btn quiet" id="sh">Share…</button></div></div>';
+    $("#cp",d).onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){toast("Link copied")}).catch(function(){$(".linkbox input",d).select();toast("Press and hold to copy")})};
+    $("#sh",d).onclick=function(){if(navigator.share)navigator.share({title:"Moving Brothers Crew Safety Course",text:msg}).catch(function(){});else toast("Use Text, WhatsApp or Email")}})}}
+
+/* ---------- managers ---------- */
+function managers(){api("/admin/me").then(function(j){if(j.ok)ADMINS=j.admins;
+  var d=sheet('<div class="hd"><h2>Managers</h2><button class="x" aria-label="Close">✕</button></div><p class="muted">Managers sign in here with Google and see the whole crew.</p><ul class="list">'+
+  ADMINS.map(function(a){return '<li class="row"><span class="grow"><span class="nm">'+esc(a.email)+'</span><br><span class="sub">'+(a.added_by==="setup"?"Set up at launch":"Added by "+esc(a.added_by))+'</span></span>'+(a.email!==ME.email?'<button class="btn quiet small" data-rm="'+esc(a.email)+'">Remove</button>':'<span class="pill p-cert">You</span>')+'</li>'}).join("")+'</ul>'+
+  '<div><label for="ne">Add a manager (Google email)</label><input id="ne" type="email" inputmode="email" autocapitalize="off" placeholder="name@gmail.com"></div><p class="err" id="me"></p><button class="btn gold" id="ad">Add manager</button>');
+  $("#ad",d).onclick=function(){var e=$("#ne",d).value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){$("#me",d).textContent="Type a full email address.";return}
+    api("/admin/addadmin",{email:e}).then(function(j){if(j.ok){d.remove();toast("Added. They can sign in now.");managers()}else $("#me",d).textContent="Could not add."})};
+  [].forEach.call(d.querySelectorAll("[data-rm]"),function(b){b.onclick=function(){if(!confirm("Remove "+b.dataset.rm+" as a manager?"))return;api("/admin/removeadmin",{email:b.dataset.rm}).then(function(j){d.remove();toast(j.ok?"Removed":"Could not remove");managers()})}})})}
+
+/* ---------- PDFs ---------- */
+var jsp=null;
+function lib(){if(jsp)return jsp;jsp=new Promise(function(res,rej){var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=function(){res(window.jspdf.jsPDF)};s.onerror=function(){jsp=null;rej()};document.head.appendChild(s)});return jsp}
+function pdfDoc(pages,people,landscapeFirst){return lib().then(function(P){var doc=null;
+  people.forEach(function(m){pages.forEach(function(fn){var o=fn===certPage?"landscape":"portrait";if(!doc)doc=new P({orientation:o,unit:"pt",format:"letter"});else doc.addPage("letter",o);fn(doc,m)})});
+  return doc}).catch(function(){toast("Could not load the PDF maker. Check your connection.");throw 0})}
+function foot(doc){var w=doc.internal.pageSize.getWidth(),h=doc.internal.pageSize.getHeight();doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(110);
+  doc.text("Moving Brothers LLC · Crew Safety Course · printed "+fmt(Date.now())+" · Built by Solving Life LLC",w/2,h-12,{align:"center"});doc.setTextColor(0)}
+function certPage(doc,m){var w=doc.internal.pageSize.getWidth(),h=doc.internal.pageSize.getHeight(),c=m.cert;
+  doc.setDrawColor(201,162,58);doc.setLineWidth(6);doc.rect(26,26,w-52,h-52);doc.setLineWidth(1.5);doc.rect(38,38,w-76,h-76);
+  doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(14,124,102);doc.text("MOVING BROTHERS LLC",w/2,100,{align:"center"});
+  doc.setTextColor(10,27,51);doc.setFont("times","bold");doc.setFontSize(36);doc.text("Crew Safety Course",w/2,150,{align:"center"});
+  doc.setFont("helvetica","normal");doc.setFontSize(14);doc.setTextColor(71,85,105);doc.text("Certificate of completion",w/2,178,{align:"center"});
+  doc.setTextColor(10,27,51);doc.setFont("times","bold");doc.setFontSize(34);doc.text(m.first+" "+m.last,w/2,246,{align:"center"});
+  doc.setDrawColor(201,162,58);doc.setLineWidth(1.5);doc.line(w/2-200,260,w/2+200,260);
+  var rows=[["Role",m.role||"Mover"],["Completed",fmt(c&&c.at)],["Final exam",(c?c.score:"")+" of 25"],["Rules signed",m.signed?fmt(m.signed.at):"—"],["Refresher due",fmt(c?c.at+365*DAY:0)],["Certificate no.",c?c.no:""]];
+  doc.setFontSize(12);rows.forEach(function(r,k){var y=296+k*20;doc.setFont("helvetica","normal");doc.setTextColor(71,85,105);doc.text(r[0],w/2-10,y,{align:"right"});doc.setFont("helvetica","bold");doc.setTextColor(10,27,51);doc.text(String(r[1]),w/2+10,y)});
+  doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(71,85,105);
+  doc.text(doc.splitTextToSize(TOTAL+" lessons: backing and spotting, alleys, parking, clearances, defensive driving, winter, rain and night driving, lifting, body care, health habits and incident reporting. This is Moving Brothers LLC's own company safety program. It is not a state-approved defensive driving course.",w-200),w/2,h-110,{align:"center"});
+  foot(doc)}
+function head(doc,title,sub){var w=doc.internal.pageSize.getWidth();doc.setFillColor(10,27,51);doc.rect(0,0,w,70,"F");doc.setFillColor(244,183,64);doc.rect(0,70,w,4,"F");
+  doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text("MOVING BROTHERS LLC · CREW SAFETY COURSE",40,30);doc.setFont("times","bold");doc.setFontSize(20);doc.text(title,40,55);
+  doc.setTextColor(0);if(sub){doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(80);doc.text(sub,40,94);doc.setTextColor(0)}return 112}
+function line(doc,y,need){var h=doc.internal.pageSize.getHeight();if(y+(need||16)>h-40){foot(doc);doc.addPage("letter","portrait");return 50}return y}
+function rulesPage(doc,m){var w=doc.internal.pageSize.getWidth(),y=head(doc,"Safety rules: signed copy",m.first+" "+m.last+" · "+(m.role||"Mover")+" · "+m.email),n=0;
+  RULES.forEach(function(g){y=line(doc,y,30);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text(g[0],40,y);y+=16;
+    g[1].forEach(function(r){n++;var t=doc.splitTextToSize(n+". "+r,w-90);y=line(doc,y,t.length*13);doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text(t,50,y);y+=t.length*13+3})});
+  y=line(doc,y,110)+10;doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Agreement",40,y);y+=15;doc.setFont("helvetica","normal");doc.setFontSize(10);
+  var a=doc.splitTextToSize("I have completed the Moving Brothers safety course, I understand these rules and I will follow them. I understand I must repeat the course every year and after any at-fault incident.",w-80);doc.text(a,40,y);y+=a.length*13+10;
+  doc.text("Signed electronically by typing the full name: “"+(m.signed?m.signed.name:"")+"”",40,y);y+=14;doc.text("Date signed: "+(m.signed?new Date(m.signed.at).toLocaleString("en-US"):""),40,y);y+=14;
+  doc.text("Date of birth: "+m.dob+"    Record id: "+m.id,40,y);y+=26;doc.text("Supervisor: ______________________________   Date: ______________",40,y);foot(doc)}
+function recordPage(doc,m){var w=doc.internal.pageSize.getWidth(),i=info(m),y=head(doc,"Training record: "+m.first+" "+m.last,(m.role||"Mover")+" · "+m.email+" · born "+m.dob+" · status: "+i.lbl);
+  var kv=[["Started",fmt(m.created)],["Lessons done",i.n+" of "+TOTAL],["Time in course",Math.round(i.secs/60)+" minutes"],["Final exam",m.exam?(m.exam.passed?"Passed":"Not passed")+", best "+m.exam.best+" of 25, "+m.exam.tries+" attempt(s)":"Not taken"],["Rules signed",m.signed?fmt(m.signed.at)+" as “"+m.signed.name+"”":"Not yet"],["Certificate",m.cert?m.cert.no+", "+fmt(m.cert.at):"Not yet"],["Refresher due",m.cert?fmt(i.due):"—"]];
+  doc.setFontSize(10);kv.forEach(function(r){doc.setFont("helvetica","bold");doc.text(r[0],40,y);doc.setFont("helvetica","normal");doc.text(String(r[1]),150,y);y+=15});y+=10;
+  doc.setFont("helvetica","bold");doc.text("Lesson",40,y);doc.text("First-try score",330,y);doc.text("Tries",430,y);doc.text("Completed",480,y);y+=6;doc.setDrawColor(200);doc.line(40,y,w-40,y);y+=14;doc.setFont("helvetica","normal");
+  COURSE.forEach(function(L){var p=m.prog&&m.prog["m"+L.n];y=line(doc,y);doc.text(L.n+". "+L.t,40,y);doc.text(p&&p.done?p.best+" of "+p.max:"—",330,y);doc.text(p?String(p.tries||0):"—",430,y);doc.text(p&&p.done?fmt(p.at):"Not done",480,y);y+=15});
+  if(m.history&&m.history.length){y=line(doc,y,30)+10;doc.setFont("helvetica","bold");doc.text("Earlier certificates",40,y);y+=15;doc.setFont("helvetica","normal");m.history.forEach(function(h){if(h&&h.cert){y=line(doc,y);doc.text(h.cert.no+" · "+fmt(h.cert.at),40,y);y+=14}})}
+  foot(doc)}
+function pdfRoster(){return lib().then(function(P){var doc=new P({orientation:"landscape",unit:"pt",format:"letter"}),w=doc.internal.pageSize.getWidth(),ms=DATA.movers.slice();
+  var y=head(doc,"Crew roster","Printed "+fmt(Date.now())+" · "+ms.length+" people");
+  var cols=[["Name",40],["Role",190],["Status",290],["Lessons",370],["Exam",430],["Certificate",490],["Completed",600],["Refresher due",680]];
+  function hdr(){doc.setFont("helvetica","bold");doc.setFontSize(9);cols.forEach(function(c){doc.text(c[0],c[1],y)});y+=5;doc.setDrawColor(200);doc.line(40,y,w-40,y);y+=13;doc.setFont("helvetica","normal")}
+  hdr();ms.forEach(function(m){var i=info(m);if(y>doc.internal.pageSize.getHeight()-50){foot(doc);doc.addPage("letter","landscape");y=50;hdr()}
+    [m.first+" "+m.last,m.role||"Mover",i.lbl,i.n+"/"+TOTAL,m.exam?m.exam.best+"/25":"—",m.cert?m.cert.no:"—",m.cert?fmt(m.cert.at):"—",m.cert?fmt(i.due):"—"].forEach(function(v,k){doc.text(String(v).slice(0,k===0?28:24),cols[k][1],y)});y+=14});
+  foot(doc);return doc})}
+function pdfPacket(){return lib().then(function(P){var doc=new P({unit:"pt",format:"letter"}),w=doc.internal.pageSize.getWidth(),ms=DATA.movers.slice(),cs=ms.filter(function(m){return m.cert});
+  var y=head(doc,"Driver and crew safety program","Summary for insurance carriers · printed "+fmt(Date.now()));
+  function para(t,b,size){var s=doc.splitTextToSize(t,w-80);y=line(doc,y,s.length*14);doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(size||10);doc.text(s,40,y);y+=s.length*14+6}
+  para("Every Moving Brothers LLC mover and driver completes an online course before working, passes a final exam, signs the company safety rules and repeats the course every 12 months and after any at-fault incident. Records are kept on a central server and in the company's Google Drive.");
+  para("Course: "+TOTAL+" short lessons with voiced cartoon panels, tap tasks and picture quizzes, then a 25-question final exam (20 needed to pass, retakes use new questions).",false);
+  COURSE.forEach(function(L){para(L.n+". "+L.t)});
+  y+=6;var c={cert:0,soon:0,over:0,prog:0,none:0};ms.forEach(function(m){c[info(m).st]++});
+  para("Crew status today: "+ms.length+" people · "+(c.cert+c.soon)+" certified and current · "+c.soon+" refresher due within 30 days · "+c.over+" overdue · "+c.prog+" in progress · "+c.none+" not started.",true,11);
+  para("This is Moving Brothers LLC's own documented safety program. It is not a state-approved or nationally accredited defensive-driving certificate.",false,9);
+  foot(doc);doc.addPage("letter","portrait");y=50;doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("Signed company safety rules (text)",40,y);y+=22;var n=0;
+  RULES.forEach(function(g){y=line(doc,y,30);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text(g[0],40,y);y+=15;g[1].forEach(function(r){n++;var t=doc.splitTextToSize(n+". "+r,w-90);y=line(doc,y,t.length*13);doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text(t,50,y);y+=t.length*13+3})});
+  foot(doc);
+  return pdfRoster().then(function(r){doc.addPage("letter","landscape");var wl=doc.internal.pageSize.getWidth();y=head(doc,"Crew roster",ms.length+" people");
+    var cols=[["Name",40],["Role",190],["Status",290],["Lessons",370],["Exam",430],["Certificate",490],["Completed",600],["Refresher due",680]];
+    doc.setFont("helvetica","bold");doc.setFontSize(9);cols.forEach(function(c2){doc.text(c2[0],c2[1],y)});y+=5;doc.line(40,y,wl-40,y);y+=13;doc.setFont("helvetica","normal");
+    ms.forEach(function(m){var i=info(m);if(y>doc.internal.pageSize.getHeight()-50){foot(doc);doc.addPage("letter","landscape");y=50}
+      [m.first+" "+m.last,m.role||"Mover",i.lbl,i.n+"/"+TOTAL,m.exam?m.exam.best+"/25":"—",m.cert?m.cert.no:"—",m.cert?fmt(m.cert.at):"—",m.cert?fmt(i.due):"—"].forEach(function(v,k){doc.text(String(v).slice(0,k===0?28:24),cols[k][1],y)});y+=14});
+    foot(doc);cs.forEach(function(m){doc.addPage("letter","landscape");certPage(doc,m)});return doc})})}
+
+/* ---------- Google Drive ---------- */
+var DTOK=null,DEXP=0,tc=null,busy=false;
+function driveStatus(){var t=0;try{t=+localStorage.getItem("mbdrive_at")||0}catch(e){}return t?"Last saved to Google Drive "+new Date(t).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" in “"+FOLDER+"”":"Files go to a folder called “"+FOLDER+"” in your own Google Drive."}
+function dtoken(interactive){return new Promise(function(res,rej){if(DTOK&&Date.now()<DEXP-60000)return res(DTOK);
+  waitG(function(){tc=google.accounts.oauth2.initTokenClient({client_id:CID,scope:"https://www.googleapis.com/auth/drive.file",hint:ME&&ME.email,prompt:interactive?"":"none",callback:function(r){if(r.error)return rej(r);DTOK=r.access_token;DEXP=Date.now()+(+r.expires_in||3000)*1000;try{localStorage.setItem("mbdrive","1")}catch(e){}res(DTOK)},error_callback:rej});tc.requestAccessToken()})})}
+function gd(path,opt){opt=opt||{};opt.headers=Object.assign({authorization:"Bearer "+DTOK},opt.headers||{});return fetch("https://www.googleapis.com"+path,opt).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+function findOrFolder(name,parent){var q="mimeType='application/vnd.google-apps.folder' and trashed=false and name='"+name.replace(/'/g,"\\'")+"'"+(parent?" and '"+parent+"' in parents":"");
+  return gd("/drive/v3/files?fields=files(id)&q="+encodeURIComponent(q)).then(function(j){if(j.files&&j.files.length)return j.files[0].id;
+    return gd("/drive/v3/files?fields=id",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:name,mimeType:"application/vnd.google-apps.folder",parents:parent?[parent]:undefined})}).then(function(f){return f.id})})}
+function putFile(name,parent,blob){var q="trashed=false and '"+parent+"' in parents and name='"+name.replace(/'/g,"\\'")+"'";
+  return gd("/drive/v3/files?fields=files(id)&q="+encodeURIComponent(q)).then(function(j){var id=j.files&&j.files[0]&&j.files[0].id,bd="mbx"+Date.now();
+    var meta=id?{}:{name:name,parents:[parent]},body=new Blob(["--"+bd+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(meta)+"\r\n--"+bd+"\r\nContent-Type: application/pdf\r\n\r\n",blob,"\r\n--"+bd+"--"]);
+    return gd("/upload/drive/v3/files"+(id?"/"+id:"")+"?uploadType=multipart&fields=id",{method:id?"PATCH":"POST",headers:{"content-type":"multipart/related; boundary="+bd},body:body})})}
+function driveSave(interactive){if(busy)return;busy=true;var st=$("#drvst"),b=$("#drv");if(b)b.disabled=true;if(st)st.textContent="Saving to Google Drive…";
+  return dtoken(interactive).then(function(){return findOrFolder(FOLDER)}).then(function(root){
+    return Promise.all([findOrFolder("Certificates",root),findOrFolder("Signed rules",root),findOrFolder("Training records",root)]).then(function(f){
+      var jobs=[function(){return pdfPacket().then(function(d){return putFile("Insurance packet (latest).pdf",root,d.output("blob"))})},function(){return pdfRoster().then(function(d){return putFile("Crew roster (latest).pdf",root,d.output("blob"))})}];
+      DATA.movers.forEach(function(m){var nm=m.first+" "+m.last+" ("+m.email+")";
+        if(m.cert)jobs.push(function(){return pdfDoc([certPage],[m]).then(function(d){return putFile(nm+" - certificate "+m.cert.no+".pdf",f[0],d.output("blob"))})});
+        if(m.signed)jobs.push(function(){return pdfDoc([rulesPage],[m]).then(function(d){return putFile(nm+" - signed rules.pdf",f[1],d.output("blob"))})});
+        jobs.push(function(){return pdfDoc([recordPage],[m]).then(function(d){return putFile(nm+" - training record.pdf",f[2],d.output("blob"))})})});
+      var k=0;function next(){if(k>=jobs.length)return Promise.resolve();if(st)st.textContent="Saving to Google Drive… "+(k+1)+" of "+jobs.length;return jobs[k++]().then(next)}
+      return next()})}).then(function(){try{localStorage.setItem("mbdrive_at",Date.now())}catch(e){}busy=false;if(b)b.disabled=false;if(st)st.textContent=driveStatus();toast("Saved to Google Drive")})
+  .catch(function(e){busy=false;if(b)b.disabled=false;if(st)st.textContent=interactive?"Could not save to Google Drive. Tap the button and allow access.":driveStatus()})}
+function autoDrive(){var on=false;try{on=localStorage.getItem("mbdrive")==="1"}catch(e){}if(on&&DATA.movers.length)driveSave(false)}
+
+/* ---------- start ---------- */
+try{TOK=sessionStorage.getItem("mbtok")}catch(e){}
+if(TOK)start();else signinView();
+</script>
+</body>
+</html>

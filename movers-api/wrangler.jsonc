@@ -1,0 +1,8 @@
+{
+  // Moving Brothers LLC Crew Safety Course records server. Deployed with the Cloudflare API (not Workers Builds).
+  "name": "mb-crew",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "d1_databases": [{ "binding": "DB", "database_name": "mb-crew", "database_id": "1b708217-e51f-46b6-b4c4-762332b702b8" }]
+}
