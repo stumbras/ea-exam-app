@@ -107,9 +107,29 @@ var COURSE=[
   ["Setting the GPS before leaving",0,"Hands free once you roll."]]},
  {t:"q",img:"l9a",q:"How far behind the car ahead?",a:["1 second","At least 4 seconds"],ok:1,why:"More when loaded, wet, icy or dark."},
  {t:"q",img:"l9c",q:"Your light turns green.",a:["Go right away","Look left, right, left first"],ok:1,why:"Someone may be running the red."},
- {t:"q",img:"l9b",q:"You’re running late.",a:["Speed a little","Drive the limit, let the office know"],ok:1,why:"Pull over to call, or let the helper text."},
+ {t:"q",img:"l9b",q:"You’re running late.",a:["Speed a little","Drive the limit, let the office know"],ok:1,why:"Pull over to call, or let the other mover text."},
  {t:"done"}]},
-{n:10,t:"Warm-up and stretches",min:6,steps:[
+{n:10,t:"Winter, rain and night driving",min:6,steps:[
+ {t:"panel",img:"lwa",a:"wa",c:"Snow and ice: <em>slow way down.</em> Bridges and shade freeze first. Long downhill? <em>Lower gear.</em>"},
+ {t:"clip",src:"clipw",poster:"posterw",c:"\u201CSlow is fast in the snow.\u201D"},
+ {t:"panel",img:"lwb",a:"wb",c:"Mountain trip? Check <em>COtrip.org or call 511</em> first. Quarter test: see the top of the head? <em>Not enough tread.</em>"},
+ {t:"panel",img:"lwc",a:"wc",c:"Truck rated <em>16,001 lb or more</em> (door sticker)? Sept\u2013May on I-70 in the mountains: <em>carry chains</em>, chain up when the law is on."},
+ {t:"panel",img:"lwd",a:"wd",c:"Rain: first rain is the slickest. <em>Headlights on, double the gap,</em> no hard braking."},
+ {t:"panel",img:"lwe",a:"we",c:"Night: you see only as far as your lights. <em>Eyes on the right edge</em> when high beams hit. Sleepy? <em>Pull over.</em>"},
+ {t:"sort",title:"Bad weather and night: smart or not smart?",l:"Smart",r:"Not smart",items:[
+  ["Lower gear down a long mountain grade",0,"Saves your brakes for when you need them."],
+  ["Riding the brakes all the way down",1,"Brakes overheat and fade. Use a lower gear."],
+  ["Checking COtrip.org or 511 before the mountains",0,"Know about chain laws and closures before you go."],
+  ["Same speed on a bridge when it\u2019s freezing",1,"Bridges freeze first. Slow down before you get there."],
+  ["Doubling the gap in rain and snow",0,"Wet and icy roads need way more room to stop."],
+  ["Staring into oncoming high beams",1,"Look at the right edge of your lane instead."],
+  ["Driving on when your eyes keep closing",1,"Pull over somewhere safe and call the office."]]},
+ {t:"q",img:"lwa",q:"Snowy road. You need to stop ahead.",a:["Brake early and gently","Brake hard at the last second"],ok:0,why:"Hard braking on snow or ice means sliding."},
+ {t:"q",img:"lwb",q:"Quarter test: you can see the top of Washington\u2019s head.",a:["Tread is fine","Not enough tread for the mountains"],ok:1,why:"Colorado\u2019s traction law needs at least 3/16 inch of tread."},
+ {t:"q",img:"lwc",q:"January, I-70 in the mountains, truck rated 16,001 lb or more.",a:["Chains are optional","Carry chains, put them on when the chain law is on"],ok:1,why:"From Sept. 1 to May 31 those trucks must carry chains there."},
+ {t:"q",img:"lwe",q:"Driving at night, your eyes keep closing.",a:["Open the window and push on","Pull over somewhere safe and call the office"],ok:1,why:"No job is worth falling asleep at the wheel."},
+ {t:"done"}]},
+{n:11,t:"Warm-up and stretches",min:6,steps:[
  {t:"panel",img:"l10a",a:"l10a",c:"5 minutes <em>before the first lift</em> and after a long drive."},
  {t:"panel",img:"l10b",a:"l10b",c:"Hold about 20 seconds. <em>No bouncing.</em> Sharp pain? Stop. Old injury? Ask your doctor what’s OK."},
  {t:"hold",title:"Do it with me",moves:[
@@ -126,7 +146,7 @@ var COURSE=[
  {t:"q",img:"l10b",q:"A stretch causes sharp pain.",a:["Push through it","Stop"],ok:1,why:"Stretch should feel like a pull, never sharp pain."},
  {t:"q",img:"l10b",q:"How long do you hold a stretch?",a:["2 seconds","About 20 seconds"],ok:1,why:"Slow and steady. No bouncing."},
  {t:"done"}]},
-{n:11,t:"Safe lifting and carrying",min:5,steps:[
+{n:12,t:"Safe lifting and carrying",min:5,steps:[
  {t:"panel",img:"l11a",a:"l11a",c:"Test it first. Heavy or awkward = <em>two people or a dolly.</em>"},
  {t:"panel",img:"l11b",a:"l11b",c:"Close. Knees bent. Back straight. <em>Turn your feet, don’t twist.</em>"},
  {t:"panel",img:"l11c",a:"l11c",c:"One person calls the lift. <em>Use the tools.</em>"},
@@ -135,7 +155,7 @@ var COURSE=[
  {t:"q",img:"l11b",q:"You’re carrying and need to turn.",a:["Twist at the waist","Turn with your feet"],ok:1,why:"Twisting with weight is how backs get hurt."},
  {t:"q",img:"l11c",q:"Team lift. Who calls it?",a:["Nobody, just go","One person"],ok:1,why:"“Ready, lift.” Everyone moves together."},
  {t:"done"}]},
-{n:12,t:"Protecting your body",min:5,steps:[
+{n:13,t:"Protecting your body",min:5,steps:[
  {t:"panel",img:"l12a",a:"l12a",c:"Pinch points: <em>doorways, the truck door, the liftgate.</em>"},
  {t:"panel",img:"l12b",a:"l12b",c:"Closed, <em>non-slip</em> shoes. Gloves on. Every job."},
  {t:"panel",img:"l12c",a:"l12c",c:"Something hurts? <em>Speak up early.</em>"},
@@ -150,7 +170,7 @@ var COURSE=[
  {t:"q",img:"l12b",q:"Best shoes for a move?",a:["Closed and non-slip","Whatever is comfy"],ok:0,why:"Ramps get wet and stairs get slick."},
  {t:"q",img:"l12c",q:"Your back started hurting this morning.",a:["Hide it","Tell the lead now"],ok:1,why:"Early is easy to fix. Late is expensive."},
  {t:"done"}]},
-{n:13,t:"Health habits on the job",min:5,steps:[
+{n:14,t:"Health habits on the job",min:5,steps:[
  {t:"panel",img:"l13a",a:"l13a",c:"Water all day, <em>before you’re thirsty.</em> Shade breaks in the heat."},
  {t:"panel",img:"l13b",a:"l13b",c:"Dizzy or confused in the heat? <em>Shade, cool down, call 911.</em>"},
  {t:"panel",img:"l13c",a:"l13c",c:"Layers. Watch for ice. <em>Sleep.</em>"},
@@ -165,7 +185,7 @@ var COURSE=[
  {t:"q",img:"l13a",q:"When do you drink water?",a:["Only when thirsty","All day, before you’re thirsty"],ok:1,why:"Thirsty means you’re already behind."},
  {t:"q",img:"l13c",q:"You’re too tired to drive safely.",a:["Turn up the music","Stop and call the office"],ok:1,why:"That’s a company rule. No one gets in trouble for it."},
  {t:"done"}]},
-{n:14,t:"Incidents and near misses",min:5,steps:[
+{n:15,t:"Incidents and near misses",min:5,steps:[
  {t:"panel",img:"l14a",a:"l14a",c:"Stop. Hazards on. <em>People first.</em> Anyone hurt? Call 911."},
  {t:"panel",img:"l14b",a:"l14b",c:"Photos of everything. <em>Don’t argue. Don’t promise.</em>"},
  {t:"panel",img:"l14c",a:"l14c",c:"Report it today. <em>Near misses too.</em> Honest reports are never punished."},
@@ -176,7 +196,7 @@ var COURSE=[
  {t:"done"}]}
 ];
 /* One-page rules every mover signs (same text as the program doc). */
-var RULES=[["Driving",["Seat belt on, every seat, every trip. No phone in your hand while the truck is moving.","Walk around the truck before every trip: tires, lights, mirrors, ramp, rear door latched, nothing and nobody behind or under it.","Keep at least 4 seconds behind the vehicle ahead, more when loaded, wet, icy or dark. Drive at or below the limit.","Know your truck’s height. Never drive under a bridge, garage, drive-through, awning, tree limb or wire unless you are sure it clears.","No alcohol, drugs or impairing medicine before or during work. Too tired to drive safely means you stop and call the office."]],
-["Backing, alleys and parking",["Avoid backing when you can. Pull through, or back in on arrival so you leave driving forward.","Before any backing, the driver gets out and looks: behind, both sides, the ground and overhead.","A helper always gets out and spots. The driver and spotter agree on hand signals first. Windows down, radio off, hazard lights on.","If the driver cannot see the spotter, the driver stops at once. The spotter never walks behind a moving truck and never stands between the truck and a wall, pole or car.","In alleys and narrow streets, stop and walk the path first. If it does not fit, do not try it. Park farther away and carry.","When parked: parking brake set, wheels chocked on a slope, hazards on, cones out, ramp and walk path clear of people."]],
+var RULES=[["Driving",["Seat belt on, every seat, every trip. No phone in your hand while the truck is moving.","Walk around the truck before every trip: tires, lights, mirrors, ramp, rear door latched, nothing and nobody behind or under it.","Keep at least 4 seconds behind the vehicle ahead, more when loaded, wet, icy or dark. Drive at or below the limit.","In snow, ice, rain and at night, slow down. Before a mountain trip check COtrip.org or 511, and carry and use chains when the law requires.","Know your truck’s height. Never drive under a bridge, garage, drive-through, awning, tree limb or wire unless you are sure it clears.","No alcohol, drugs or impairing medicine before or during work. Too tired to drive safely means you stop and call the office."]],
+["Backing, alleys and parking",["Avoid backing when you can. Pull through, or back in on arrival so you leave driving forward.","Before any backing, the driver gets out and looks: behind, both sides, the ground and overhead.","The other mover always gets out and spots. The driver and spotter agree on hand signals first. Windows down, radio off, hazard lights on.","If the driver cannot see the spotter, the driver stops at once. The spotter never walks behind a moving truck and never stands between the truck and a wall, pole or car.","In alleys and narrow streets, stop and walk the path first. If it does not fit, do not try it. Park farther away and carry.","When parked: parking brake set, wheels chocked on a slope, hazards on, cones out, ramp and walk path clear of people."]],
 ["Lifting and body care",["Warm up and stretch for 5 minutes before the first lift of the day and after a long drive.","Test the weight first. Use the dolly, straps, sliders or ramp before your back. Anything heavy, bulky or awkward is a two-person lift.","Lift with your legs, keep the load close, turn with your feet, never twist. One person calls the lift on team carries.","Wear closed, non-slip shoes and gloves. Drink water through the day and take short breaks, more in heat."]],
 ["On the job and after an incident",["Keep stairs, ramps and walkways clear and dry. Never ride on the liftgate, tailgate or in the cargo box.","Secure the load before the truck moves: straps tight, heavy items low, rear door locked.","Any crash, damage, injury or near miss is reported to the office the same day, with photos, even when it seems small. Honest reports are never punished.","Anyone on the crew may stop the job when something looks unsafe."]]];
