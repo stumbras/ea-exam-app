@@ -41747,3 +41747,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-15 Moving Brothers Crew Safety Course: new standalone app at /movers/ (own manifest, own service worker scoped to /movers/, own sign-up). Lesson 5 "The spotter rule" (clip, voiced comic panels, 3 tap tasks, 3 picture questions). Progress saved on the phone; server sync not built yet. Tested at 390x844 with a fake mover, no errors.
+- 2026-12-15 Crew Safety Course: clip loads into the page before playing (iPhone Safari needs byte ranges; Cloudflare returns the whole file), cache movers-1215c.
