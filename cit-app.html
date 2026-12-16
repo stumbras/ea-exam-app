@@ -13966,15 +13966,16 @@ function renderJel(){if(!jel)jelStart();const e=esc,J=bkJel(),ev=jel.ev,n=jel.li
   $("#view").innerHTML=`<section class="section">${head}<div class="card"><div class="small muted">${e(JCAT[JEV[jel.k].c])}</div>${jelDoc(ev.doc)}<div class="stem" style="margin:8px 0">${e(ev.t)}</div>
     ${doneLines.length?visHtml({k:"je",r:doneLines}):""}
     <div class="jq"><span class="jside ${ln[1]>0?"dr":"cr"}">${jelSide(ln[1])}${sideCount>1?` ${sideIdx} of ${sideCount}`:""} · ${$$(Math.abs(ln[1]))}</span> Which account?</div>
-    <div class="opts">${jel.opts.map(a=>{let c="";if(jel.pick){if(a===ln[0])c="right";else if(a===jel.pick)c="wrong"}return `<button class="opt jopt ${c}" data-jel="pick" data-a="${e(a)}" ${jel.pick?"disabled":""}><span>${e(a)}</span><span class="small muted" style="margin-left:auto">${e(JTYPE[JACC[a]].split(" (")[0])}</span></button>`}).join("")}</div>
-    ${jel.pick&&jel.pick!==ln[0]?`<div class="explain"><b style="color:var(--bad)">Not ${e(jel.pick)}.</b> ${e(jel.pick)} is ${e(JTYPE[JACC[jel.pick]])}; it grows with a ${JUP[JACC[jel.pick]]}. Here the ${jelSide(ln[1]).toLowerCase()} goes to <b>${e(ln[0])}</b>, ${e(JTYPE[JACC[ln[0]]])}.<div class="row" style="margin-top:8px"><button class="btn pri" data-jel="cont">Got it</button></div></div>`:rule}
+    <div class="opts">${jel.opts.map(a=>{let c="";if(jel.pick){if(a===ln[0])c="right";else if(a===jel.pick)c="wrong"}return `<button class="opt jopt ${jel.shown&&a===ln[0]?"right":c}" data-jel="pick" data-a="${e(a)}" ${jel.pick||jel.shown?"disabled":""}><span>${e(a)}</span><span class="small muted" style="margin-left:auto">${e(JTYPE[JACC[a]].split(" (")[0])}</span></button>`}).join("")}</div>
+    ${jel.shown?`<div class="explain"><b style="color:var(--warn)">The answer is ${e(ln[0])}.</b> ${e(ln[0])} is ${e(JTYPE[JACC[ln[0]]])}; it grows with a ${JUP[JACC[ln[0]]]}. Here it gets the ${jelSide(ln[1]).toLowerCase()}.<div class="row" style="margin-top:8px"><button class="btn pri" data-jel="cont">Got it</button></div></div>`:""}${!jel.pick&&!jel.shown?`<button class="btn ghost small" data-jel="show" style="margin-top:8px">🤔 Not sure? Show me</button>`:""}${jel.pick&&jel.pick!==ln[0]?`<div class="explain"><b style="color:var(--bad)">Not ${e(jel.pick)}.</b> ${e(jel.pick)} is ${e(JTYPE[JACC[jel.pick]])}; it grows with a ${JUP[JACC[jel.pick]]}. Here the ${jelSide(ln[1]).toLowerCase()} goes to <b>${e(ln[0])}</b>, ${e(JTYPE[JACC[ln[0]]])}.<div class="row" style="margin-top:8px"><button class="btn pri" data-jel="cont">Got it</button></div></div>`:rule}
   </div></section>`}
 function jelClick(d){const J=bkJel();
   if(d.jel==="home"){jel=null;view=CLOCK()?"bkland":"home";render();window.scrollTo(0,0);return true}
   if(d.jel==="again"){jel=null;render();window.scrollTo(0,0);return true}
   if(!jel)return false;const ev=jel.ev,ln=ev.L[jel.li];
   if(d.jel==="pick"&&!jel.pick){const a=d.a;if(a===ln[0]){jelAdv()}else{jel.pick=a;jel.first=false;render()}return true}
-  if(d.jel==="cont"){jelAdv();return true}
+  if(d.jel==="cont"){jel.shown=false;jelAdv();return true}
+  if(d.jel==="show"&&!jel.pick){jel.shown=true;jel.first=false;render();return true}
   if(d.jel==="next"){jel.i++;if(jel.i<jel.list.length)jelLoad();render();window.scrollTo(0,0);return true}
   return false}
 function jelAdv(){const ev=jel.ev;jel.pick=null;jel.li++;
@@ -14496,7 +14497,7 @@ function campSlidesN(){return CAMP.reduce((n,s)=>n+s.slides.length,0)}
 function campPassed(){const st=campS().st;return CAMP.filter(s=>(st[s.id]||{}).ok).length+(CT.cap&&campS().cap.done?1:0)}
 function campDone(){return campPassed()>=campN()}
 function campNextInfo(){const st=campS().st;
-  for(let i=0;i<CAMP.length;i++){const s=CAMP[i],r=st[s.id]||{};if(!r.ok)return{i,tr:CT.id,phase:r.l?"do":"learn",t:`${CT.short} step ${i+1} of ${campN()}: ${s.t}`,d:r.l?`Practice · ${r.n?"best so far "+Math.round((r.best||0)*100)+"% · ":""}80% passes the step`:`${s.slides.length} short slides, then hands-on practice · about ${Math.round(s.slides.length*1.2+6)} min`}}
+  for(let i=0;i<CAMP.length;i++){const s=CAMP[i],r=st[s.id]||{};if(!r.ok&&!r.skip)return{i,tr:CT.id,phase:r.l?"do":"learn",t:`${CT.short} step ${i+1} of ${campN()}: ${s.t}`,d:r.l?`Practice · ${r.n?"best so far "+Math.round((r.best||0)*100)+"% · ":""}80% passes the step`:`${s.slides.length} short slides, then hands-on practice · about ${Math.round(s.slides.length*1.2+6)} min`}}
   if(CT.cap&&!campS().cap.done){const c=campS().cap;return{cap:1,tr:CT.id,t:`${CT.short} step ${campN()} of ${campN()}: Close December for ${CAMPCO}`,d:c.i?`Pick up at item ${c.i+1} · your own entries become the statements`:"16 documents, a bank reconciliation, adjusting entries and the statements · about 25 min"}}
   return null}
 function campOpen(tr){campT(tr||"bk");part=BK;cv={scr:"hub",tr:CT.id};view="camp";render();window.scrollTo(0,0)}
@@ -14599,7 +14600,7 @@ ${CT.cap?`      <div class="cstep${S0.cap.done?" ok":""}${n&&n.cap?" cur":" mini
     h=`<section class="section"><div class="cres ${pass?"ok":"no"}"><div class="cbig2">${Math.round(cv.pct*100)}%</div><h2>${pass?"Step passed":"Not yet: 80% passes"}</h2><p>${cv.ok} of ${cv.total} right on the first try · ${e(s.t)}</p>${pass?`<p class="small">You can now: ${e(s.goal.charAt(0).toLowerCase()+s.goal.slice(1))}</p>`:`<p class="small">The ones you missed come first next time, mixed with new ones.</p>`}</div>
      ${pass&&n?`<button class="donext" data-camp="go"><span class="dn1">👉 DO THIS NEXT</span><b>${e(n.t.replace(/^.*? step /,"Step "))}</b><span class="dn2">${e(n.d)}</span><span class="dn3">Tap here ▶</span></button>`:""}
      ${pass&&!n&&CT.after?`<button class="btn pri pcert" data-camp="after">${e(CT.after.t)} ▶</button>`:""}
-     <div class="row cnav">${pass?"":`<button class="btn pri" data-camp="do" data-i="${cv.step}">Try again ▶</button>`}<button class="btn" data-camp="learn" data-i="${cv.step}">📖 Reread the lesson</button>${pass?`<button class="btn" data-camp="do" data-i="${cv.step}">Practice again</button>`:""}<button class="btn" data-camp="hub">All steps</button></div></section>`}
+     <div class="row cnav">${pass?"":`<button class="btn pri" data-camp="do" data-i="${cv.step}">Try again ▶</button>`}<button class="btn" data-camp="learn" data-i="${cv.step}">📖 Reread the lesson</button>${pass?`<button class="btn" data-camp="do" data-i="${cv.step}">Practice again</button>`:""}${pass?"":`<button class="btn" data-camp="skip" data-i="${cv.step}">Skip for now ⏭</button>`}<button class="btn" data-camp="hub">All steps</button></div>${pass?"":`<p class="small muted" style="margin-top:8px">Skipping is fine: the step stays open, so you can come back to it any time.</p>`}</section>`}
   else if(cv.scr==="capres"){const pass=cv.pct>=0.8,F=cv.F;
     h=`<section class="section"><div class="cres ${pass?"ok":"no"}"><div class="cbig2">${Math.round(cv.pct*100)}%</div><h2>${pass?"December is closed":"Close again: 80% passes"}</h2><p>${cv.ok} of ${cv.total} right on the first try</p><p class="small">${pass?"You recorded a month of documents, tied the books to the bank, adjusted, and produced the statements. That is the monthly job of a bookkeeper.":"The entries are the same next time, so use the feedback you just saw."}</p></div>
      <h3 style="margin:16px 0 6px">${e(CAMPCO)} · Profit and loss · December</h3>${visHtml(campPLVis(F))}
@@ -14621,6 +14622,7 @@ function campClick(d){campT((cv&&cv.tr)||"bk");const a=d.camp,c=cv&&cv.cur;
   if(a==="cheat"){campCheat();return true}
   if(a==="open"){const r=campS().st[CAMP[+d.i].id]||{};if(r.l||r.ok){campStartDo(+d.i)}else cv={scr:"learn",tr:CT.id,step:+d.i,idx:0};window.scrollTo(0,0);return true}
   if(a==="learn"){cv={scr:"learn",tr:CT.id,step:+d.i,idx:0};window.scrollTo(0,0);return true}
+  if(a==="skip"){const r=campS().st[CAMP[+d.i].id]=campS().st[CAMP[+d.i].id]||{};r.skip=Date.now();persist();campGoNext(CT.id);window.scrollTo(0,0);return true}
   if(a==="prev"){cv.idx=Math.max(0,cv.idx-1);window.scrollTo(0,0);return true}
   if(a==="fwd"){cv.idx++;if(cv.idx>=CAMP[cv.step].slides.length-1){const r=campS().st[CAMP[cv.step].id]=campS().st[CAMP[cv.step].id]||{};r.l=1;persist()}window.scrollTo(0,0);return true}
   if(a==="do"){const i=+d.i,r=campS().st[CAMP[i].id]=campS().st[CAMP[i].id]||{};r.l=1;persist();campStartDo(i);window.scrollTo(0,0);return true}
@@ -20194,7 +20196,7 @@ function tpLes(){const l=tpLesson(tpv.id),e=esc;if(!l){tpv={s:"unit",u:tpv.u};re
   const top=`<div class="tprow"><button class="tpbtn alt" data-tp="unit">‹ Lessons</button><button class="tpbtn alt" data-tp="${tpAud.on?"stop":"listen"}" style="margin-left:auto">${tpAud.on?"⏸ Stop":l.play?"▶ Play it":"🎧 Listen"}</button></div><h2 style="margin-top:12px">${l.ic} ${e(l.t)}</h2>`;
   if(i<n){const s=l.s[i];return top+`<div class="tpslide" id="tpslide"><div class="art" aria-hidden="true">${s[0]}</div><h3>${e(s[1])}</h3>${s[3]&&s[3].only?"":`<p>${e(s[2])}</p>`}${s[3]?tpPaper(s[3]):""}</div><div class="tpdots" aria-hidden="true">${l.s.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><div class="tprow"><button class="tpbtn alt" data-tp="prev" ${i?"":"disabled"}>‹ Back</button><button class="tpbtn" data-tp="next" style="flex:1">${i===n-1?"Check-in ›":"Next ›"}</button></div>`}
   const qi=tpv.qi||0;if(qi<l.q.length){const q=l.q[qi],ord=tpv.ord||(tpv.ord=[0,1,2].sort(()=>Math.random()-.5)),picked=tpv.q;
-    return top+`<div class="tpq"><span style="font-size:13px;opacity:.8">Check-in ${qi+1} of ${l.q.length}</span><b>${e(q[0])}</b>${ord.map(k=>`<button class="tpa ${picked!=null?(k===0?"right":k===picked?"wrong":""):""}" data-tp="ans:${k}" ${picked!=null?"disabled":""}>${e(q[1][k])}</button>`).join("")}${picked!=null?`<div class="tpwhy"><b style="display:inline;font-size:15px">${picked===0?"Yes. ":"Not quite. "}</b>${e(q[2])}</div><div class="tprow" style="margin-top:12px"><button class="tpbtn" data-tp="qnext" style="flex:1">${qi===l.q.length-1?"Finish ›":"Next ›"}</button></div>`:""}</div>`}
+    return top+`<div class="tpq"><span style="font-size:13px;opacity:.8">Check-in ${qi+1} of ${l.q.length}</span><b>${e(q[0])}</b>${ord.map(k=>`<button class="tpa ${picked!=null?(k===0?"right":k===picked?"wrong":""):""}" data-tp="ans:${k}" ${picked!=null?"disabled":""}>${e(q[1][k])}</button>`).join("")}${picked==null?`<div class="tprow" style="margin-top:10px"><button class="tpbtn" data-tp="qshow" style="flex:1;background:transparent;border:2px dashed currentColor;opacity:.85">🤔 Not sure? Show me the answer</button></div>`:""}${picked!=null?`<div class="tpwhy"><b style="display:inline;font-size:15px">${picked===0?"Yes. ":picked===-1?"Here is the answer. ":"Not quite. "}</b>${e(q[2])}</div><div class="tprow" style="margin-top:12px"><button class="tpbtn" data-tp="qnext" style="flex:1">${qi===l.q.length-1?"Finish ›":"Next ›"}</button></div>`:""}</div>`}
   return top+`<div class="tpslide" style="background:linear-gradient(160deg,#065f46,#10b981);text-align:center;align-items:center"><div class="art">🎉</div><h3>Lesson done</h3><p>The check-in questions will come back in a few days, so they stay with you.</p></div>
   ${l.forms.length?`<h2>See the real forms</h2><div class="tpgrid">${l.forms.filter(f=>typeof FORMIDX==="undefined"||FORMIDX[f[0]]).map(f=>`<button class="tpform" data-tp="form:${f[0]}"><span><b>${e(f[1])}</b><span>Tap any box to see what goes in it</span></span><span aria-hidden="true">›</span></button>`).join("")}</div>`:""}
   <div class="tpsrc"><b>Where this comes from</b><br>${l.src.map(k=>`<a href="${TP_SRC[k][1]}" target="_blank" rel="noopener">${e(TP_SRC[k][0])}</a>`).join("<br>")}</div><div class="tprow" style="margin-top:16px"><button class="tpbtn" data-tp="unit" style="flex:1">Back to lessons</button></div><div style="margin-top:16px">${tpAd("lesson")}</div>`}
@@ -20226,6 +20228,7 @@ function tpClick(a){const l=tpLesson(tpv.id);
   else if(a==="listen"&&l){if((tpv.i||0)>=l.s.length)tpv.i=0;tpListen(l,tpv.i||0);return}
   else if(a==="stop"){tpStop()}
   else if(a.slice(0,4)==="ans:"&&l){const k=+a.slice(4);tpv.q=k;tpMark(l,tpv.qi||0,k===0)}
+  else if(a==="qshow"&&l){tpv.q=-1;tpMark(l,tpv.qi||0,false)}
   else if(a==="qnext"&&l){tpv.qi=(tpv.qi||0)+1;tpv.q=null;tpv.ord=null;if(tpv.qi>=l.q.length){TPS().done[l.id]=Date.now();persist()}}
   else if(a==="review"){tpv={s:"review",k:0}}
   else if(a.slice(0,5)==="rans:"){const d=tpv.due[tpv.k||0],k=+a.slice(5);tpv.q=k;tpMark(d[0],d[1],k===0)}
@@ -20455,7 +20458,8 @@ function tjSim(){let o=null;try{o=JSON.parse(localStorage.getItem(TJ_SIMKEY)||"n
   if(Object.values(R).some(r=>r&&r.ack==="Accepted")&&!j.sim.efile){j.sim.efile={b:100,t:Date.now()};ch=1}
   if(o&&o.examPass&&!j.sim.exam){j.sim.exam={b:o.examPass.score||100,t:o.examPass.t,ex:o.examPass.ms};ch=1}
   if(ch)try{persist()}catch(_){}return j.sim}
-function tjDone(s){const t=TPS(),j=tjS();if(s[0]==="les")return !!t.done[s[1]];if(s[0]==="intro")return !!j.wins[s[1]];const r=j.sim[s[1]];return !!(r&&r.b>=90)}
+function tjSkipped(id){try{return !!(JSON.parse(localStorage.getItem("tjSkip")||"{}")[id])}catch(_){return false}}
+function tjDone(s){const t=TPS(),j=tjS();if(s[0]==="les")return !!t.done[s[1]];if(s[0]==="intro")return !!j.wins[s[1]];const r=j.sim[s[1]];return !!(r&&r.b>=90)||(s[0]==="sim"&&tjSkipped(s[1]))}
 function tjAll(){const out=[];TJ.forEach((g,gi)=>g.st.forEach((s,si)=>out.push({g,gi,s,si,key:g.id+"."+si})));return out}
 function tjTitle(s){if(s[0]==="les"){const l=tpLesson(s[1]);return l?l.t:s[1]}return s[2]}
 function tjMins(s){if(s[0]==="les"){const l=tpLesson(s[1]);return l?l.mins:5}return s[3]&&typeof s[3]==="number"?s[3]:s[4]||10}
@@ -22013,7 +22017,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="1215-stuck2";
+const BUILD="1216-kids";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
@@ -22428,7 +22432,8 @@ function renderLabs(){
     <div class="progress"><i style="width:${Math.round(lab.i/n*100)}%"></i></div>
     ${lab.i===0||lab.showDocs?`<div class="card"><div>${esc(o.intro)}</div>${docs}</div>`:`<button class="btn ghost small" id="labdocs" style="margin:8px 0">Show the case facts and documents</button>`}
     <div class="card"><div class="front" style="font-size:18px">${esc(st.q)}</div>${body}
-    ${lab.fb?`<div class="how" style="border-left:4px solid ${lab.fb==="ok"?"var(--good)":"var(--bad)"}"><b>${lab.fb==="ok"?"Correct. ":"Not quite. "}</b>${st.type==="num"?`Answer: ${esc(labFmt(st.ans))}. `:""}${esc(st.why||"")}</div>${visHtml(st.show)}<button class="btn pri" id="labnext">${lab.i<n-1?"Next step":"Finish"}</button>`:""}</div>
+    ${lab.fb?"":`<button class="btn ghost small" id="labshow" style="margin-top:10px">🤔 Not sure? Show me the answer</button>`}
+    ${lab.fb?`<div class="how" style="border-left:4px solid ${lab.fb==="ok"?"var(--good)":"var(--bad)"}"><b>${lab.fb==="ok"?"Correct. ":lab.shown?"Here is the answer. ":"Not quite. "}</b>${st.type==="num"?`Answer: ${esc(labFmt(st.ans))}. `:""}${esc(st.why||"")}</div>${visHtml(st.show)}<button class="btn pri" id="labnext">${lab.i<n-1?"Next step":"Finish"}</button>`:""}</div>
     ${labPanel(lab.i+(lab.fb?1:0),st.key)}</section>`;
   const inp=document.getElementById("labin");if(inp&&!lab.fb)inp.focus()}
 function labPanel(upto,cur){const o=lab.o,P=o.panel;if(!P)return "";const val={};o.steps.forEach((st,k)=>{if(st.key&&k<upto)val[st.key]=st.disp||(st.type==="num"?st.ans.toLocaleString():st.opts[0])});
@@ -22447,9 +22452,10 @@ function labClick(b){
   if(b.dataset.lab){labOpen(LABS.find(o=>o.id===b.dataset.lab));return true}
   if(b.id==="labagain"){labOpen(lab.o);return true}
   if(b.id==="labdocs"){lab.showDocs=true;render();return true}
-  if(b.id==="labcheck"){const st=lab.o.steps[lab.i],raw=(document.getElementById("labin").value||"").trim();if(!raw)return true;const v=parseFloat(raw.replace(/[$,\s]/g,""));
+  if(b.id==="labcheck"){const st=lab.o.steps[lab.i],raw=(document.getElementById("labin").value||"").trim();if(!raw)return true;lab.shown=false;const v=parseFloat(raw.replace(/[$,\s]/g,""));
     labAnswer(!isNaN(v)&&Math.abs(v-st.ans)<=(st.tol!==undefined?st.tol:0.51),raw);return true}
-  if(b.dataset.labopt!==undefined){const k=+b.dataset.labopt;labAnswer(k===0,"",k);return true}
+  if(b.dataset.labopt!==undefined){const k=+b.dataset.labopt;lab.shown=false;labAnswer(k===0,"",k);return true}
+  if(b.id==="labshow"){lab.shown=true;labAnswer(false,"",-1);return true}
   if(b.id==="labnext"){lab.i++;lab.fb=null;lab.showDocs=false;if(lab.i>=lab.o.steps.length){S.set.labs=S.set.labs||{};const old=S.set.labs[lab.o.id];if(!old||lab.ok>old[0])S.set.labs[lab.o.id]=[lab.ok,lab.o.steps.length];persist()}else labOrder();render();window.scrollTo(0,0);return true}
   return false}
 document.addEventListener("keydown",e=>{if(view==="labs"&&lab&&e.key==="Enter"){const c=document.getElementById(lab.fb?"labnext":"labcheck");if(c){e.preventDefault();c.click()}}});
