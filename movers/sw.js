@@ -1,8 +1,8 @@
 /* Crew Safety Course: works with no signal. Scope: /movers/ only.
    The app shell is stored on install; pictures, voice and the clip are stored the first time they load
    (each lesson loads all of its own files when it starts). */
-var V="movers-1215g";
-var SHELL=["./","course.js","manifest.webmanifest","fonts/fraunces-600.woff2","fonts/outfit-400.woff2","fonts/outfit-600.woff2","art/hero.jpg","art/icon-192.png","art/icon-512.png","audio/gdone.mp3"];
+var V="movers-1215i";
+var SHELL=["./","course.js","manifest.webmanifest","fonts/fraunces-600.woff2","fonts/outfit-400.woff2","fonts/outfit-600.woff2","art/hero.jpg","art/icon-192.png","art/icon-512.png","art/mb-logo.png","audio/gdone.mp3"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("movers-")===0&&k!==V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 function ranged(req,res){var m=/bytes=(\d+)-(\d*)/.exec(req.headers.get("range")||"");if(!m)return res;

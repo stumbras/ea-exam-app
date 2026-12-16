@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Managers · Crew Safety Course · Moving Brothers LLC</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0A1B33">
+<meta name="theme-color" content="#0C1B36">
 <link rel="icon" href="../art/icon-192.png">
 <script src="../course.js"></script>
 <script src="https://accounts.google.com/gsi/client" async></script>
@@ -13,13 +13,14 @@
 @font-face{font-family:Fraunces;src:url(../fonts/fraunces-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Outfit;src:url(../fonts/outfit-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Outfit;src:url(../fonts/outfit-600.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--navy:#0A1B33;--navy-2:#13294B;--line:#22385C;--text:#F6F1E7;--muted:#A9B6C9;--brand:#0E7C66;--brand-2:#0A5F4E;--gold:#F4B740;--gold-ink:#3B2A00;--err:#E5484D;--ok:#2FBF71;--warn:#F59E0B}
+:root{--navy:#0C1B36;--navy-2:#16305A;--line:#2C4E86;--text:#F6F1E7;--muted:#A9B6C9;--brand:#2F5BA0;--brand-2:#244A86;--gold:#EC8C22;--gold-ink:#1E1206;--err:#E5484D;--ok:#2FBF71;--warn:#F59E0B}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--navy);color:var(--text);font:400 17px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
 h1{font-size:30px}h2{font-size:24px}h3{font-size:19px}
 p{margin:0}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .top{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--navy);z-index:5}
+.top .logo{height:40px;width:auto;flex:none;background:#fff;border-radius:9px;padding:3px 7px;display:block}
 .top .bar{width:6px;height:28px;background:var(--gold);border-radius:3px}
 .top b{font-weight:600;font-size:15px}.top span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .top .who{margin-left:auto;font-size:13px;color:var(--muted);text-align:right;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -45,7 +46,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin:0 0
 .row .nm{font-weight:600}.row .sub{font-size:13px;color:var(--muted)}
 .row .grow{flex:1;min-width:0}
 .pill{flex:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.p-cert{background:#0f3a2a;color:#7ee2a8}.p-soon{background:#3a2a0a;color:#FFD27A}.p-over{background:#3a1620;color:#FFB4B4}.p-prog{background:#13355e;color:#9cc7ff}.p-none{background:#22385C;color:#A9B6C9}
+.p-cert{background:#0f3a2a;color:#7ee2a8}.p-soon{background:#3a2a0a;color:#FFD27A}.p-over{background:#3a1620;color:#FFB4B4}.p-prog{background:#13355e;color:#9cc7ff}.p-none{background:#2C4E86;color:#A9B6C9}
 .bar2{height:6px;border-radius:999px;background:var(--navy);overflow:hidden;margin-top:6px}.bar2 i{display:block;height:100%;background:var(--gold)}
 .sheet{position:fixed;inset:0;background:rgba(4,12,24,.75);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheet>div{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:var(--navy-2);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
@@ -68,7 +69,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 0 24px}
 </style>
 </head>
 <body>
-<header class="top"><i class="bar"></i><div><b>Moving Brothers LLC</b><span>Crew Safety · Managers</span></div><div class="who" id="who"></div></header>
+<header class="top"><img class="logo" src="../art/mb-logo.png" alt="Moving Brothers" width="110" height="40"><div><b>Moving Brothers LLC</b><span>Crew Safety · Managers</span></div><div class="who" id="who"></div></header>
 <main id="app"><p class="muted center" style="padding:40px 0">Loading…</p></main>
 <footer>Built by Solving Life LLC</footer>
 <script>
@@ -119,15 +120,18 @@ function home(){var ms=DATA.movers.map(function(m){m._=info(m);return m}),c={all
   '<p class="muted small center" id="drvst">'+driveStatus()+'</p>'+
   '<div class="card" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>'+(FILTER==="all"?"Everyone":{cert:"Certified",prog:"In progress",none:"Not started",due:"Refresher due"}[FILTER])+' ('+shown.length+')</h3>'+(FILTER!=="all"?'<button class="btn quiet small" data-f="all">Show all</button>':'')+'</div>'+
   '<input id="q" type="search" placeholder="Search by name or email" value="'+esc(Q)+'">'+
-  '<ul class="list" id="ros">'+(shown.length?shown.map(function(m){var i=m._;return '<li><button class="row" data-id="'+m.id+'"><span class="grow"><span class="nm">'+esc(m.first+" "+m.last)+'</span><br><span class="sub">'+esc(m.role||"Mover")+' · '+i.n+' of '+TOTAL+' lessons'+(m.cert?' · due '+fmt(i.due):'')+'</span><span class="bar2"><i style="width:'+(i.n/TOTAL*100)+'%"></i></span></span><span class="pill p-'+i.st+'">'+i.lbl+'</span></button></li>'}).join(""):'<li class="muted center" style="padding:20px">'+(ms.length?"Nobody here.":"No movers yet. Tap Invite movers to send the course.")+'</li>')+'</ul></div>'+
-  '<div class="acts"><button class="btn quiet" id="rp">Roster (PDF)</button><button class="btn quiet" id="mg">Managers</button><button class="btn quiet" id="dm">Try the course (demo)</button></div>'+
+  '<ul class="list" id="ros">'+(shown.length?shown.map(function(m){var i=m._;return '<li><button class="row" data-id="'+m.id+'"><span class="grow"><span class="nm">'+esc(m.first+" "+m.last)+'</span><br><span class="sub">'+esc(m.role||"Mover")+' · '+(m.signed?'rules signed':'rules NOT signed')+' · '+i.n+' of '+TOTAL+' lessons'+(m.cert?' · due '+fmt(i.due):'')+'</span><span class="bar2"><i style="width:'+(i.n/TOTAL*100)+'%"></i></span></span><span class="pill p-'+i.st+'">'+i.lbl+'</span></button></li>'}).join(""):'<li class="muted center" style="padding:20px">'+(ms.length?"Nobody here.":"No movers yet. Tap Invite movers to send the course.")+'</li>')+'</ul></div>'+
+  '<div class="acts"><button class="btn quiet" id="rp">Roster (PDF)</button><button class="btn quiet" id="rx">Roster (Excel)</button><button class="btn quiet" id="rg">Roster in Google Sheets</button><button class="btn quiet" id="mg">Managers</button><button class="btn quiet" id="dm">Try the course (demo)</button></div>'+
+  '<details class="card"><summary style="font-weight:600;cursor:pointer;min-height:32px">Put this page on your phone or computer</summary><div class="small" style="display:flex;flex-direction:column;gap:8px;margin-top:10px">'+
+  '<p><b>iPhone:</b> open in Safari, tap Share (square with arrow), then Add to Home Screen.</p><p><b>Android:</b> open in Chrome, tap ⋮, then Add to Home screen (or Install app).</p>'+
+  '<p><b>Computer:</b> open in Chrome or Edge and click the install icon in the address bar, or just bookmark this page.</p><p class="muted">Or just use it in any browser: '+location.href.split("?")[0]+'</p></div></details>'+
   '<button class="btn quiet small" id="out" style="align-self:center">Sign out</button>';
   [].forEach.call(app.querySelectorAll("[data-f]"),function(b){b.onclick=function(){FILTER=FILTER===b.dataset.f&&b.dataset.f!=="all"?"all":b.dataset.f;home()}});
   $("#q").oninput=function(){Q=this.value;var p=this.selectionStart;home();var q=$("#q");q.focus();try{q.setSelectionRange(p,p)}catch(e){}};
   $("#ros").onclick=function(e){var b=e.target.closest("[data-id]");if(b)person(b.dataset.id)};
   $("#inv").onclick=invite;$("#drv").onclick=function(){driveSave(true)};$("#pk").onclick=function(){pdfPacket().then(function(d){d.save("Moving Brothers LLC - Crew Safety insurance packet "+day()+".pdf")})};
   $("#rp").onclick=function(){pdfRoster().then(function(d){d.save("Moving Brothers LLC - Crew Safety roster "+day()+".pdf")})};
-  $("#mg").onclick=managers;$("#dm").onclick=function(){window.open(COURSE_URL+"?demo=MBDEMO","_blank")};
+  $("#rx").onclick=excel;$("#rg").onclick=function(){driveSave(true,true)};$("#mg").onclick=managers;$("#dm").onclick=function(){window.open(COURSE_URL+"?demo=MBDEMO","_blank")};
   $("#out").onclick=function(){TOK=null;try{sessionStorage.removeItem("mbtok");google.accounts.id.disableAutoSelect()}catch(e){}signinView()}}
 function day(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 
@@ -167,28 +171,40 @@ function managers(){api("/admin/me").then(function(j){if(j.ok)ADMINS=j.admins;
     api("/admin/addadmin",{email:e}).then(function(j){if(j.ok){d.remove();toast("Added. They can sign in now.");managers()}else $("#me",d).textContent="Could not add."})};
   [].forEach.call(d.querySelectorAll("[data-rm]"),function(b){b.onclick=function(){if(!confirm("Remove "+b.dataset.rm+" as a manager?"))return;api("/admin/removeadmin",{email:b.dataset.rm}).then(function(j){d.remove();toast(j.ok?"Removed":"Could not remove");managers()})}})})}
 
+/* ---------- roster as a table: Excel and Google Sheet ---------- */
+var HEAD=["First name","Last name","Email","Date of birth","Role","Status","Rules signed","Signed as","Lessons done","Exam best (of 25)","Exam passed","Certificate no.","Certified on","Refresher due","Started","Last activity"];
+function d10(t){if(!t)return "";var d=new Date(t);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function rows(){return DATA.movers.map(function(m){var i=info(m);return [m.first,m.last,m.email,m.dob,m.role||"Mover",i.lbl,m.signed?d10(m.signed.at):"NOT SIGNED",m.signed?m.signed.name:"",i.n+" of "+TOTAL,m.exam?m.exam.best:"",m.exam&&m.exam.passed?"Yes":"No",m.cert?m.cert.no:"",m.cert?d10(m.cert.at):"",m.cert?d10(i.due):"",d10(m.created),d10(m.updated)]})}
+function csv(){return [HEAD].concat(rows()).map(function(r){return r.map(function(v){v=String(v==null?"":v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")}).join("\r\n")}
+var xl=null;function xlsxLib(){if(xl)return xl;xl=new Promise(function(res,rej){var s2=document.createElement("script");s2.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s2.onload=function(){res(window.XLSX)};s2.onerror=function(){xl=null;rej()};document.head.appendChild(s2)});return xl}
+function excelBlob(){return xlsxLib().then(function(X){var ws=X.utils.aoa_to_sheet([HEAD].concat(rows()));var wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,"Crew roster");return new Blob([X.write(wb,{type:"array",bookType:"xlsx"})],{type:"application/octet-stream"})}).catch(function(){return null})}
+function excel(){xlsxLib().then(function(X){var ws=X.utils.aoa_to_sheet([HEAD].concat(rows()));ws["!cols"]=HEAD.map(function(h,k){return {wch:[12,14,28,12,14,12,12,18,10,10,8,20,12,12,12,12][k]}});
+  var wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,"Crew roster");X.writeFile(wb,"Moving Brothers LLC - Crew Safety roster "+day()+".xlsx")}).catch(function(){toast("Could not make the Excel file. Check your connection.")})}
+
 /* ---------- PDFs ---------- */
 var jsp=null;
-function lib(){if(jsp)return jsp;jsp=new Promise(function(res,rej){var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=function(){res(window.jspdf.jsPDF)};s.onerror=function(){jsp=null;rej()};document.head.appendChild(s)});return jsp}
+var LOGO=null;function logoP(){if(LOGO)return Promise.resolve(LOGO);return fetch("../art/mb-logo.png").then(function(r){return r.blob()}).then(function(b){return new Promise(function(res){var f=new FileReader();f.onload=function(){LOGO=f.result;res(LOGO)};f.readAsDataURL(b)})}).catch(function(){return null})}
+function lib(){if(jsp)return jsp;jsp=logoP().then(function(){return new Promise(function(res,rej){var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=function(){res(window.jspdf.jsPDF)};s.onerror=function(){jsp=null;rej()};document.head.appendChild(s)})});return jsp}
 function pdfDoc(pages,people,landscapeFirst){return lib().then(function(P){var doc=null;
   people.forEach(function(m){pages.forEach(function(fn){var o=fn===certPage?"landscape":"portrait";if(!doc)doc=new P({orientation:o,unit:"pt",format:"letter"});else doc.addPage("letter",o);fn(doc,m)})});
   return doc}).catch(function(){toast("Could not load the PDF maker. Check your connection.");throw 0})}
 function foot(doc){var w=doc.internal.pageSize.getWidth(),h=doc.internal.pageSize.getHeight();doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(110);
-  doc.text("Moving Brothers LLC · Crew Safety Course · printed "+fmt(Date.now())+" · Built by Solving Life LLC",w/2,h-12,{align:"center"});doc.setTextColor(0)}
+  doc.text("Moving Brothers LLC · 7301 Montview Blvd, Denver, CO 80220 · CO mover license HHG-00376 · USDOT 2371440 · Crew Safety Course · printed "+fmt(Date.now()),w/2,h-12,{align:"center"});doc.setTextColor(0)}
 function certPage(doc,m){var w=doc.internal.pageSize.getWidth(),h=doc.internal.pageSize.getHeight(),c=m.cert;
-  doc.setDrawColor(201,162,58);doc.setLineWidth(6);doc.rect(26,26,w-52,h-52);doc.setLineWidth(1.5);doc.rect(38,38,w-76,h-76);
-  doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(14,124,102);doc.text("MOVING BROTHERS LLC",w/2,100,{align:"center"});
-  doc.setTextColor(10,27,51);doc.setFont("times","bold");doc.setFontSize(36);doc.text("Crew Safety Course",w/2,150,{align:"center"});
-  doc.setFont("helvetica","normal");doc.setFontSize(14);doc.setTextColor(71,85,105);doc.text("Certificate of completion",w/2,178,{align:"center"});
-  doc.setTextColor(10,27,51);doc.setFont("times","bold");doc.setFontSize(34);doc.text(m.first+" "+m.last,w/2,246,{align:"center"});
-  doc.setDrawColor(201,162,58);doc.setLineWidth(1.5);doc.line(w/2-200,260,w/2+200,260);
+  doc.setDrawColor(221,134,38);doc.setLineWidth(6);doc.rect(26,26,w-52,h-52);doc.setLineWidth(1.5);doc.rect(38,38,w-76,h-76);
+  if(LOGO)doc.addImage(LOGO,"PNG",w/2-80,46,160,58,undefined,"FAST");doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(44,78,134);doc.text("MOVING BROTHERS LLC",w/2,LOGO?126:100,{align:"center"});
+  doc.setTextColor(12,27,54);doc.setFont("times","bold");doc.setFontSize(34);doc.text("Crew Safety Course",w/2,158,{align:"center"});
+  doc.setFont("helvetica","normal");doc.setFontSize(14);doc.setTextColor(71,85,105);doc.text("Certificate of completion",w/2,182,{align:"center"});
+  doc.setTextColor(12,27,54);doc.setFont("times","bold");doc.setFontSize(34);doc.text(m.first+" "+m.last,w/2,246,{align:"center"});
+  doc.setDrawColor(221,134,38);doc.setLineWidth(1.5);doc.line(w/2-200,260,w/2+200,260);
   var rows=[["Role",m.role||"Mover"],["Completed",fmt(c&&c.at)],["Final exam",(c?c.score:"")+" of 25"],["Rules signed",m.signed?fmt(m.signed.at):"—"],["Refresher due",fmt(c?c.at+365*DAY:0)],["Certificate no.",c?c.no:""]];
-  doc.setFontSize(12);rows.forEach(function(r,k){var y=296+k*20;doc.setFont("helvetica","normal");doc.setTextColor(71,85,105);doc.text(r[0],w/2-10,y,{align:"right"});doc.setFont("helvetica","bold");doc.setTextColor(10,27,51);doc.text(String(r[1]),w/2+10,y)});
+  doc.setFontSize(12);rows.forEach(function(r,k){var y=296+k*20;doc.setFont("helvetica","normal");doc.setTextColor(71,85,105);doc.text(r[0],w/2-10,y,{align:"right"});doc.setFont("helvetica","bold");doc.setTextColor(12,27,54);doc.text(String(r[1]),w/2+10,y)});
   doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(71,85,105);
   doc.text(doc.splitTextToSize(TOTAL+" lessons: backing and spotting, alleys, parking, clearances, defensive driving, winter, rain and night driving, lifting, body care, health habits and incident reporting. This is Moving Brothers LLC's own company safety program. It is not a state-approved defensive driving course.",w-200),w/2,h-110,{align:"center"});
   foot(doc)}
-function head(doc,title,sub){var w=doc.internal.pageSize.getWidth();doc.setFillColor(10,27,51);doc.rect(0,0,w,70,"F");doc.setFillColor(244,183,64);doc.rect(0,70,w,4,"F");
+function head(doc,title,sub){var w=doc.internal.pageSize.getWidth();doc.setFillColor(12,27,54);doc.rect(0,0,w,70,"F");doc.setFillColor(236,140,34);doc.rect(0,70,w,4,"F");
   doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text("MOVING BROTHERS LLC · CREW SAFETY COURSE",40,30);doc.setFont("times","bold");doc.setFontSize(20);doc.text(title,40,55);
+  if(LOGO){doc.setFillColor(255,255,255);doc.roundedRect(w-150,11,112,48,6,6,"F");doc.addImage(LOGO,"PNG",w-145,14,102,37,undefined,"FAST")}
   doc.setTextColor(0);if(sub){doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(80);doc.text(sub,40,94);doc.setTextColor(0)}return 112}
 function line(doc,y,need){var h=doc.internal.pageSize.getHeight();if(y+(need||16)>h-40){foot(doc);doc.addPage("letter","portrait");return 50}return y}
 function rulesPage(doc,m){var w=doc.internal.pageSize.getWidth(),y=head(doc,"Safety rules: signed copy",m.first+" "+m.last+" · "+(m.role||"Mover")+" · "+m.email),n=0;
@@ -207,10 +223,10 @@ function recordPage(doc,m){var w=doc.internal.pageSize.getWidth(),i=info(m),y=he
   foot(doc)}
 function pdfRoster(){return lib().then(function(P){var doc=new P({orientation:"landscape",unit:"pt",format:"letter"}),w=doc.internal.pageSize.getWidth(),ms=DATA.movers.slice();
   var y=head(doc,"Crew roster","Printed "+fmt(Date.now())+" · "+ms.length+" people");
-  var cols=[["Name",40],["Role",190],["Status",290],["Lessons",370],["Exam",430],["Certificate",490],["Completed",600],["Refresher due",680]];
+  var cols=[["Name",40],["Role",165],["Status",250],["Rules signed",325],["Lessons",410],["Exam",458],["Certificate",505],["Completed",625],["Refresher due",700]];
   function hdr(){doc.setFont("helvetica","bold");doc.setFontSize(9);cols.forEach(function(c){doc.text(c[0],c[1],y)});y+=5;doc.setDrawColor(200);doc.line(40,y,w-40,y);y+=13;doc.setFont("helvetica","normal")}
   hdr();ms.forEach(function(m){var i=info(m);if(y>doc.internal.pageSize.getHeight()-50){foot(doc);doc.addPage("letter","landscape");y=50;hdr()}
-    [m.first+" "+m.last,m.role||"Mover",i.lbl,i.n+"/"+TOTAL,m.exam?m.exam.best+"/25":"—",m.cert?m.cert.no:"—",m.cert?fmt(m.cert.at):"—",m.cert?fmt(i.due):"—"].forEach(function(v,k){doc.text(String(v).slice(0,k===0?28:24),cols[k][1],y)});y+=14});
+    [m.first+" "+m.last,m.role||"Mover",i.lbl,m.signed?fmt(m.signed.at):"NOT SIGNED",i.n+"/"+TOTAL,m.exam?m.exam.best+"/25":"—",m.cert?m.cert.no:"—",m.cert?fmt(m.cert.at):"—",m.cert?fmt(i.due):"—"].forEach(function(v,k){doc.text(String(v).slice(0,k===0?24:22),cols[k][1],y)});y+=14});
   foot(doc);return doc})}
 function pdfPacket(){return lib().then(function(P){var doc=new P({unit:"pt",format:"letter"}),w=doc.internal.pageSize.getWidth(),ms=DATA.movers.slice(),cs=ms.filter(function(m){return m.cert});
   var y=head(doc,"Driver and crew safety program","Summary for insurance carriers · printed "+fmt(Date.now()));
@@ -225,10 +241,10 @@ function pdfPacket(){return lib().then(function(P){var doc=new P({unit:"pt",form
   RULES.forEach(function(g){y=line(doc,y,30);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text(g[0],40,y);y+=15;g[1].forEach(function(r){n++;var t=doc.splitTextToSize(n+". "+r,w-90);y=line(doc,y,t.length*13);doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text(t,50,y);y+=t.length*13+3})});
   foot(doc);
   return pdfRoster().then(function(r){doc.addPage("letter","landscape");var wl=doc.internal.pageSize.getWidth();y=head(doc,"Crew roster",ms.length+" people");
-    var cols=[["Name",40],["Role",190],["Status",290],["Lessons",370],["Exam",430],["Certificate",490],["Completed",600],["Refresher due",680]];
+    var cols=[["Name",40],["Role",165],["Status",250],["Rules signed",325],["Lessons",410],["Exam",458],["Certificate",505],["Completed",625],["Refresher due",700]];
     doc.setFont("helvetica","bold");doc.setFontSize(9);cols.forEach(function(c2){doc.text(c2[0],c2[1],y)});y+=5;doc.line(40,y,wl-40,y);y+=13;doc.setFont("helvetica","normal");
     ms.forEach(function(m){var i=info(m);if(y>doc.internal.pageSize.getHeight()-50){foot(doc);doc.addPage("letter","landscape");y=50}
-      [m.first+" "+m.last,m.role||"Mover",i.lbl,i.n+"/"+TOTAL,m.exam?m.exam.best+"/25":"—",m.cert?m.cert.no:"—",m.cert?fmt(m.cert.at):"—",m.cert?fmt(i.due):"—"].forEach(function(v,k){doc.text(String(v).slice(0,k===0?28:24),cols[k][1],y)});y+=14});
+      [m.first+" "+m.last,m.role||"Mover",i.lbl,m.signed?fmt(m.signed.at):"NOT SIGNED",i.n+"/"+TOTAL,m.exam?m.exam.best+"/25":"—",m.cert?m.cert.no:"—",m.cert?fmt(m.cert.at):"—",m.cert?fmt(i.due):"—"].forEach(function(v,k){doc.text(String(v).slice(0,k===0?24:22),cols[k][1],y)});y+=14});
     foot(doc);cs.forEach(function(m){doc.addPage("letter","landscape");certPage(doc,m)});return doc})})}
 
 /* ---------- Google Drive ---------- */
@@ -240,21 +256,22 @@ function gd(path,opt){opt=opt||{};opt.headers=Object.assign({authorization:"Bear
 function findOrFolder(name,parent){var q="mimeType='application/vnd.google-apps.folder' and trashed=false and name='"+name.replace(/'/g,"\\'")+"'"+(parent?" and '"+parent+"' in parents":"");
   return gd("/drive/v3/files?fields=files(id)&q="+encodeURIComponent(q)).then(function(j){if(j.files&&j.files.length)return j.files[0].id;
     return gd("/drive/v3/files?fields=id",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:name,mimeType:"application/vnd.google-apps.folder",parents:parent?[parent]:undefined})}).then(function(f){return f.id})})}
-function putFile(name,parent,blob){var q="trashed=false and '"+parent+"' in parents and name='"+name.replace(/'/g,"\\'")+"'";
+function putFile(name,parent,blob,mime,gmime){mime=mime||"application/pdf";var q="trashed=false and '"+parent+"' in parents and name='"+name.replace(/'/g,"\\'")+"'";
   return gd("/drive/v3/files?fields=files(id)&q="+encodeURIComponent(q)).then(function(j){var id=j.files&&j.files[0]&&j.files[0].id,bd="mbx"+Date.now();
-    var meta=id?{}:{name:name,parents:[parent]},body=new Blob(["--"+bd+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(meta)+"\r\n--"+bd+"\r\nContent-Type: application/pdf\r\n\r\n",blob,"\r\n--"+bd+"--"]);
-    return gd("/upload/drive/v3/files"+(id?"/"+id:"")+"?uploadType=multipart&fields=id",{method:id?"PATCH":"POST",headers:{"content-type":"multipart/related; boundary="+bd},body:body})})}
-function driveSave(interactive){if(busy)return;busy=true;var st=$("#drvst"),b=$("#drv");if(b)b.disabled=true;if(st)st.textContent="Saving to Google Drive…";
+    var meta=id?{}:{name:name,parents:[parent]};if(gmime&&!id)meta.mimeType=gmime;var body=new Blob(["--"+bd+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(meta)+"\r\n--"+bd+"\r\nContent-Type: "+mime+"\r\n\r\n",blob,"\r\n--"+bd+"--"]);
+    return gd("/upload/drive/v3/files"+(id?"/"+id:"")+"?uploadType=multipart&fields=id,webViewLink",{method:id?"PATCH":"POST",headers:{"content-type":"multipart/related; boundary="+bd},body:body})})}
+var SHEET=null;try{SHEET=localStorage.getItem("mbsheet")}catch(e){}
+function driveSave(interactive,openSheet){var win=openSheet?window.open("about:blank","_blank"):null;if(busy)return;busy=true;var st=$("#drvst"),b=$("#drv");if(b)b.disabled=true;if(st)st.textContent="Saving to Google Drive…";
   return dtoken(interactive).then(function(){return findOrFolder(FOLDER)}).then(function(root){
     return Promise.all([findOrFolder("Certificates",root),findOrFolder("Signed rules",root),findOrFolder("Training records",root)]).then(function(f){
-      var jobs=[function(){return pdfPacket().then(function(d){return putFile("Insurance packet (latest).pdf",root,d.output("blob"))})},function(){return pdfRoster().then(function(d){return putFile("Crew roster (latest).pdf",root,d.output("blob"))})}];
+      var jobs=[function(){return putFile("Crew roster (Google Sheet)",root,new Blob([csv()],{type:"text/csv"}),"text/csv","application/vnd.google-apps.spreadsheet").then(function(f){SHEET=f.webViewLink||("https://docs.google.com/spreadsheets/d/"+f.id);try{localStorage.setItem("mbsheet",SHEET)}catch(e){}if(win){win.location=SHEET;win=null}})},function(){return excelBlob().then(function(b){return b?putFile("Crew roster (latest).xlsx",root,b,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"):null})},function(){return pdfPacket().then(function(d){return putFile("Insurance packet (latest).pdf",root,d.output("blob"))})},function(){return pdfRoster().then(function(d){return putFile("Crew roster (latest).pdf",root,d.output("blob"))})}];
       DATA.movers.forEach(function(m){var nm=m.first+" "+m.last+" ("+m.email+")";
         if(m.cert)jobs.push(function(){return pdfDoc([certPage],[m]).then(function(d){return putFile(nm+" - certificate "+m.cert.no+".pdf",f[0],d.output("blob"))})});
         if(m.signed)jobs.push(function(){return pdfDoc([rulesPage],[m]).then(function(d){return putFile(nm+" - signed rules.pdf",f[1],d.output("blob"))})});
         jobs.push(function(){return pdfDoc([recordPage],[m]).then(function(d){return putFile(nm+" - training record.pdf",f[2],d.output("blob"))})})});
       var k=0;function next(){if(k>=jobs.length)return Promise.resolve();if(st)st.textContent="Saving to Google Drive… "+(k+1)+" of "+jobs.length;return jobs[k++]().then(next)}
       return next()})}).then(function(){try{localStorage.setItem("mbdrive_at",Date.now())}catch(e){}busy=false;if(b)b.disabled=false;if(st)st.textContent=driveStatus();toast("Saved to Google Drive")})
-  .catch(function(e){busy=false;if(b)b.disabled=false;if(st)st.textContent=interactive?"Could not save to Google Drive. Tap the button and allow access.":driveStatus()})}
+  .catch(function(e){if(win){try{win.close()}catch(x){}}busy=false;if(b)b.disabled=false;if(st)st.textContent=interactive?"Could not save to Google Drive. Tap the button and allow access.":driveStatus()})}
 function autoDrive(){var on=false;try{on=localStorage.getItem("mbdrive")==="1"}catch(e){}if(on&&DATA.movers.length)driveSave(false)}
 
 /* ---------- start ---------- */
