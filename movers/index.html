@@ -169,7 +169,10 @@ var KEY="mb_crew_v1", TOTAL=COURSE.length, PASS=20, EXAMN=25, DEMO_CODE="MBDEMO"
 var $=function(s,r){return (r||document).querySelector(s)};
 var app=$("#app"), xbtn=$("#xbtn");
 var S=load();
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.user){s.prog=s.prog||{};return s}}catch(e){}return {id:"",user:null,prog:{},dirty:false,synced:0}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  /* a demo lasts only for the visit it was started in: opening the course link again starts clean */
+  if(s&&s.demo){var live=false;try{live=sessionStorage.getItem("mb_demo_live")==="1"}catch(e){}if(!live){localStorage.removeItem(KEY);s=null}}
+  if(s&&s.user){s.prog=s.prog||{};return s}}catch(e){}return {id:"",user:null,prog:{},dirty:false,synced:0}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function rid(){var a=new Uint8Array(12);(window.crypto||window.msCrypto).getRandomValues(a);return Array.prototype.map.call(a,function(b){return ("0"+b.toString(16)).slice(-2)}).join("")}
@@ -251,7 +254,7 @@ function welcome(){xbtn.hidden=true;stopSay();
   '<p class="muted">First you read and sign the Moving Brothers safety rules. Then '+TOTAL+' short lessons, about 5 minutes each: cartoons, tap tasks, almost no reading. Then a quick exam and your certificate. Do it all at once or a little at a time: your place is always saved.</p>'+
   '<div class="grow"></div><button class="btn" id="go">Start</button><button class="link" id="back">I already started</button><button class="link" id="inst" style="font-size:14px;padding:4px">Put it on my phone or computer</button><button class="link" id="dm" style="font-size:14px;padding:4px">Have a demo code?</button>');
   $("#inst").onclick=installHelp;$("#go").onclick=function(){signup()};$("#back").onclick=function(){signin()};$("#dm").onclick=demoAsk}
-function startDemo(){S={id:"demo"+rid().slice(0,8),user:{first:"Demo",last:"Viewer",role:"Mover",dob:"",email:""},prog:{},demo:true,dirty:false,synced:0,created:Date.now()};save();home()}
+function startDemo(){try{sessionStorage.setItem("mb_demo_live","1")}catch(e){}S={id:"demo"+rid().slice(0,8),user:{first:"Demo",last:"Viewer",role:"Mover",dob:"",email:""},prog:{},demo:true,dirty:false,synced:0,created:Date.now()};save();home()}
 function demoAsk(){var d=document.createElement("div");d.className="sheet";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
   d.innerHTML='<div><p>Demo code</p><input id="dcode" autocapitalize="characters" autocomplete="off" placeholder="Type the code"><p class="err" id="der" role="alert"></p><button class="btn" id="dgo">Open demo</button><button class="btn quiet" id="dno">Cancel</button></div>';
   document.body.appendChild(d);var inp=d.querySelector("#dcode");inp.focus();
