@@ -1461,7 +1461,8 @@ function renderLabs(){
     <div class="progress"><i style="width:${Math.round(lab.i/n*100)}%"></i></div>
     ${lab.i===0||lab.showDocs?`<div class="card"><div>${esc(o.intro)}</div>${docs}</div>`:`<button class="btn ghost small" id="labdocs" style="margin:8px 0">Show the case facts and documents</button>`}
     <div class="card"><div class="front" style="font-size:18px">${esc(st.q)}</div>${body}
-    ${lab.fb?`<div class="how" style="border-left:4px solid ${lab.fb==="ok"?"var(--good)":"var(--bad)"}"><b>${lab.fb==="ok"?"Correct. ":"Not quite. "}</b>${st.type==="num"?`Answer: ${esc(labFmt(st.ans))}. `:""}${esc(st.why||"")}</div>${visHtml(st.show)}<button class="btn pri" id="labnext">${lab.i<n-1?"Next step":"Finish"}</button>`:""}</div>
+    ${lab.fb?"":`<button class="btn ghost small" id="labshow" style="margin-top:10px">🤔 Not sure? Show me the answer</button>`}
+    ${lab.fb?`<div class="how" style="border-left:4px solid ${lab.fb==="ok"?"var(--good)":"var(--bad)"}"><b>${lab.fb==="ok"?"Correct. ":lab.shown?"Here is the answer. ":"Not quite. "}</b>${st.type==="num"?`Answer: ${esc(labFmt(st.ans))}. `:""}${esc(st.why||"")}</div>${visHtml(st.show)}<button class="btn pri" id="labnext">${lab.i<n-1?"Next step":"Finish"}</button>`:""}</div>
     ${labPanel(lab.i+(lab.fb?1:0),st.key)}</section>`;
   const inp=document.getElementById("labin");if(inp&&!lab.fb)inp.focus()}
 function labPanel(upto,cur){const o=lab.o,P=o.panel;if(!P)return "";const val={};o.steps.forEach((st,k)=>{if(st.key&&k<upto)val[st.key]=st.disp||(st.type==="num"?st.ans.toLocaleString():st.opts[0])});
@@ -1480,9 +1481,10 @@ function labClick(b){
   if(b.dataset.lab){labOpen(LABS.find(o=>o.id===b.dataset.lab));return true}
   if(b.id==="labagain"){labOpen(lab.o);return true}
   if(b.id==="labdocs"){lab.showDocs=true;render();return true}
-  if(b.id==="labcheck"){const st=lab.o.steps[lab.i],raw=(document.getElementById("labin").value||"").trim();if(!raw)return true;const v=parseFloat(raw.replace(/[$,\s]/g,""));
+  if(b.id==="labcheck"){const st=lab.o.steps[lab.i],raw=(document.getElementById("labin").value||"").trim();if(!raw)return true;lab.shown=false;const v=parseFloat(raw.replace(/[$,\s]/g,""));
     labAnswer(!isNaN(v)&&Math.abs(v-st.ans)<=(st.tol!==undefined?st.tol:0.51),raw);return true}
-  if(b.dataset.labopt!==undefined){const k=+b.dataset.labopt;labAnswer(k===0,"",k);return true}
+  if(b.dataset.labopt!==undefined){const k=+b.dataset.labopt;lab.shown=false;labAnswer(k===0,"",k);return true}
+  if(b.id==="labshow"){lab.shown=true;labAnswer(false,"",-1);return true}
   if(b.id==="labnext"){lab.i++;lab.fb=null;lab.showDocs=false;if(lab.i>=lab.o.steps.length){S.set.labs=S.set.labs||{};const old=S.set.labs[lab.o.id];if(!old||lab.ok>old[0])S.set.labs[lab.o.id]=[lab.ok,lab.o.steps.length];persist()}else labOrder();render();window.scrollTo(0,0);return true}
   return false}
 document.addEventListener("keydown",e=>{if(view==="labs"&&lab&&e.key==="Enter"){const c=document.getElementById(lab.fb?"labnext":"labcheck");if(c){e.preventDefault();c.click()}}});

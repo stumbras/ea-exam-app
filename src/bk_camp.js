@@ -21,7 +21,7 @@ function campSlidesN(){return CAMP.reduce((n,s)=>n+s.slides.length,0)}
 function campPassed(){const st=campS().st;return CAMP.filter(s=>(st[s.id]||{}).ok).length+(CT.cap&&campS().cap.done?1:0)}
 function campDone(){return campPassed()>=campN()}
 function campNextInfo(){const st=campS().st;
-  for(let i=0;i<CAMP.length;i++){const s=CAMP[i],r=st[s.id]||{};if(!r.ok)return{i,tr:CT.id,phase:r.l?"do":"learn",t:`${CT.short} step ${i+1} of ${campN()}: ${s.t}`,d:r.l?`Practice · ${r.n?"best so far "+Math.round((r.best||0)*100)+"% · ":""}80% passes the step`:`${s.slides.length} short slides, then hands-on practice · about ${Math.round(s.slides.length*1.2+6)} min`}}
+  for(let i=0;i<CAMP.length;i++){const s=CAMP[i],r=st[s.id]||{};if(!r.ok&&!r.skip)return{i,tr:CT.id,phase:r.l?"do":"learn",t:`${CT.short} step ${i+1} of ${campN()}: ${s.t}`,d:r.l?`Practice · ${r.n?"best so far "+Math.round((r.best||0)*100)+"% · ":""}80% passes the step`:`${s.slides.length} short slides, then hands-on practice · about ${Math.round(s.slides.length*1.2+6)} min`}}
   if(CT.cap&&!campS().cap.done){const c=campS().cap;return{cap:1,tr:CT.id,t:`${CT.short} step ${campN()} of ${campN()}: Close December for ${CAMPCO}`,d:c.i?`Pick up at item ${c.i+1} · your own entries become the statements`:"16 documents, a bank reconciliation, adjusting entries and the statements · about 25 min"}}
   return null}
 function campOpen(tr){campT(tr||"bk");part=BK;cv={scr:"hub",tr:CT.id};view="camp";render();window.scrollTo(0,0)}
@@ -124,7 +124,7 @@ ${CT.cap?`      <div class="cstep${S0.cap.done?" ok":""}${n&&n.cap?" cur":" mini
     h=`<section class="section"><div class="cres ${pass?"ok":"no"}"><div class="cbig2">${Math.round(cv.pct*100)}%</div><h2>${pass?"Step passed":"Not yet: 80% passes"}</h2><p>${cv.ok} of ${cv.total} right on the first try · ${e(s.t)}</p>${pass?`<p class="small">You can now: ${e(s.goal.charAt(0).toLowerCase()+s.goal.slice(1))}</p>`:`<p class="small">The ones you missed come first next time, mixed with new ones.</p>`}</div>
      ${pass&&n?`<button class="donext" data-camp="go"><span class="dn1">👉 DO THIS NEXT</span><b>${e(n.t.replace(/^.*? step /,"Step "))}</b><span class="dn2">${e(n.d)}</span><span class="dn3">Tap here ▶</span></button>`:""}
      ${pass&&!n&&CT.after?`<button class="btn pri pcert" data-camp="after">${e(CT.after.t)} ▶</button>`:""}
-     <div class="row cnav">${pass?"":`<button class="btn pri" data-camp="do" data-i="${cv.step}">Try again ▶</button>`}<button class="btn" data-camp="learn" data-i="${cv.step}">📖 Reread the lesson</button>${pass?`<button class="btn" data-camp="do" data-i="${cv.step}">Practice again</button>`:""}<button class="btn" data-camp="hub">All steps</button></div></section>`}
+     <div class="row cnav">${pass?"":`<button class="btn pri" data-camp="do" data-i="${cv.step}">Try again ▶</button>`}<button class="btn" data-camp="learn" data-i="${cv.step}">📖 Reread the lesson</button>${pass?`<button class="btn" data-camp="do" data-i="${cv.step}">Practice again</button>`:""}${pass?"":`<button class="btn" data-camp="skip" data-i="${cv.step}">Skip for now ⏭</button>`}<button class="btn" data-camp="hub">All steps</button></div>${pass?"":`<p class="small muted" style="margin-top:8px">Skipping is fine: the step stays open, so you can come back to it any time.</p>`}</section>`}
   else if(cv.scr==="capres"){const pass=cv.pct>=0.8,F=cv.F;
     h=`<section class="section"><div class="cres ${pass?"ok":"no"}"><div class="cbig2">${Math.round(cv.pct*100)}%</div><h2>${pass?"December is closed":"Close again: 80% passes"}</h2><p>${cv.ok} of ${cv.total} right on the first try</p><p class="small">${pass?"You recorded a month of documents, tied the books to the bank, adjusted, and produced the statements. That is the monthly job of a bookkeeper.":"The entries are the same next time, so use the feedback you just saw."}</p></div>
      <h3 style="margin:16px 0 6px">${e(CAMPCO)} · Profit and loss · December</h3>${visHtml(campPLVis(F))}
@@ -146,6 +146,7 @@ function campClick(d){campT((cv&&cv.tr)||"bk");const a=d.camp,c=cv&&cv.cur;
   if(a==="cheat"){campCheat();return true}
   if(a==="open"){const r=campS().st[CAMP[+d.i].id]||{};if(r.l||r.ok){campStartDo(+d.i)}else cv={scr:"learn",tr:CT.id,step:+d.i,idx:0};window.scrollTo(0,0);return true}
   if(a==="learn"){cv={scr:"learn",tr:CT.id,step:+d.i,idx:0};window.scrollTo(0,0);return true}
+  if(a==="skip"){const r=campS().st[CAMP[+d.i].id]=campS().st[CAMP[+d.i].id]||{};r.skip=Date.now();persist();campGoNext(CT.id);window.scrollTo(0,0);return true}
   if(a==="prev"){cv.idx=Math.max(0,cv.idx-1);window.scrollTo(0,0);return true}
   if(a==="fwd"){cv.idx++;if(cv.idx>=CAMP[cv.step].slides.length-1){const r=campS().st[CAMP[cv.step].id]=campS().st[CAMP[cv.step].id]||{};r.l=1;persist()}window.scrollTo(0,0);return true}
   if(a==="do"){const i=+d.i,r=campS().st[CAMP[i].id]=campS().st[CAMP[i].id]||{};r.l=1;persist();campStartDo(i);window.scrollTo(0,0);return true}

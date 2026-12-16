@@ -214,15 +214,16 @@ function renderJel(){if(!jel)jelStart();const e=esc,J=bkJel(),ev=jel.ev,n=jel.li
   $("#view").innerHTML=`<section class="section">${head}<div class="card"><div class="small muted">${e(JCAT[JEV[jel.k].c])}</div>${jelDoc(ev.doc)}<div class="stem" style="margin:8px 0">${e(ev.t)}</div>
     ${doneLines.length?visHtml({k:"je",r:doneLines}):""}
     <div class="jq"><span class="jside ${ln[1]>0?"dr":"cr"}">${jelSide(ln[1])}${sideCount>1?` ${sideIdx} of ${sideCount}`:""} · ${$$(Math.abs(ln[1]))}</span> Which account?</div>
-    <div class="opts">${jel.opts.map(a=>{let c="";if(jel.pick){if(a===ln[0])c="right";else if(a===jel.pick)c="wrong"}return `<button class="opt jopt ${c}" data-jel="pick" data-a="${e(a)}" ${jel.pick?"disabled":""}><span>${e(a)}</span><span class="small muted" style="margin-left:auto">${e(JTYPE[JACC[a]].split(" (")[0])}</span></button>`}).join("")}</div>
-    ${jel.pick&&jel.pick!==ln[0]?`<div class="explain"><b style="color:var(--bad)">Not ${e(jel.pick)}.</b> ${e(jel.pick)} is ${e(JTYPE[JACC[jel.pick]])}; it grows with a ${JUP[JACC[jel.pick]]}. Here the ${jelSide(ln[1]).toLowerCase()} goes to <b>${e(ln[0])}</b>, ${e(JTYPE[JACC[ln[0]]])}.<div class="row" style="margin-top:8px"><button class="btn pri" data-jel="cont">Got it</button></div></div>`:rule}
+    <div class="opts">${jel.opts.map(a=>{let c="";if(jel.pick){if(a===ln[0])c="right";else if(a===jel.pick)c="wrong"}return `<button class="opt jopt ${jel.shown&&a===ln[0]?"right":c}" data-jel="pick" data-a="${e(a)}" ${jel.pick||jel.shown?"disabled":""}><span>${e(a)}</span><span class="small muted" style="margin-left:auto">${e(JTYPE[JACC[a]].split(" (")[0])}</span></button>`}).join("")}</div>
+    ${jel.shown?`<div class="explain"><b style="color:var(--warn)">The answer is ${e(ln[0])}.</b> ${e(ln[0])} is ${e(JTYPE[JACC[ln[0]]])}; it grows with a ${JUP[JACC[ln[0]]]}. Here it gets the ${jelSide(ln[1]).toLowerCase()}.<div class="row" style="margin-top:8px"><button class="btn pri" data-jel="cont">Got it</button></div></div>`:""}${!jel.pick&&!jel.shown?`<button class="btn ghost small" data-jel="show" style="margin-top:8px">🤔 Not sure? Show me</button>`:""}${jel.pick&&jel.pick!==ln[0]?`<div class="explain"><b style="color:var(--bad)">Not ${e(jel.pick)}.</b> ${e(jel.pick)} is ${e(JTYPE[JACC[jel.pick]])}; it grows with a ${JUP[JACC[jel.pick]]}. Here the ${jelSide(ln[1]).toLowerCase()} goes to <b>${e(ln[0])}</b>, ${e(JTYPE[JACC[ln[0]]])}.<div class="row" style="margin-top:8px"><button class="btn pri" data-jel="cont">Got it</button></div></div>`:rule}
   </div></section>`}
 function jelClick(d){const J=bkJel();
   if(d.jel==="home"){jel=null;view=CLOCK()?"bkland":"home";render();window.scrollTo(0,0);return true}
   if(d.jel==="again"){jel=null;render();window.scrollTo(0,0);return true}
   if(!jel)return false;const ev=jel.ev,ln=ev.L[jel.li];
   if(d.jel==="pick"&&!jel.pick){const a=d.a;if(a===ln[0]){jelAdv()}else{jel.pick=a;jel.first=false;render()}return true}
-  if(d.jel==="cont"){jelAdv();return true}
+  if(d.jel==="cont"){jel.shown=false;jelAdv();return true}
+  if(d.jel==="show"&&!jel.pick){jel.shown=true;jel.first=false;render();return true}
   if(d.jel==="next"){jel.i++;if(jel.i<jel.list.length)jelLoad();render();window.scrollTo(0,0);return true}
   return false}
 function jelAdv(){const ev=jel.ev;jel.pick=null;jel.li++;
