@@ -219,7 +219,9 @@ function post(body){return fetch(SYNC_URL+"/"+body.a,{method:"POST",headers:{"co
 var syncing=false;
 function sync(){if(!SYNC_URL||!S.user||S.demo||syncing||!navigator.onLine)return;syncing=true;
   var inv="";try{inv=localStorage.getItem("mb_inv")||""}catch(e){}var sent=S.rev||0,again=false;
-  post({a:"sync",id:S.id,user:S.user,prog:S.prog,exam:S.exam||null,signed:S.signed||null,cert:S.cert||null,history:S.history||[],invite:inv}).then(function(j){if(j&&j.ok){if(j.prog)S.prog=mergeProg(S.prog,j.prog);if(j.exam!==undefined&&j.exam)S.exam=j.exam;if(j.signed)S.signed=j.signed;if(j.cert)S.cert=j.cert;if((S.rev||0)===sent)S.dirty=false;else again=true;S.synced=Date.now();save();badge()}}).catch(function(){}).then(function(){syncing=false;if(again)setTimeout(sync,300)})}
+  post({a:"sync",edited:S.edited||0,id:S.id,user:S.user,prog:S.prog,exam:S.exam||null,signed:S.signed||null,cert:S.cert||null,history:S.history||[],invite:inv}).then(function(j){if(j&&!j.ok&&j.err==="deleted"){try{localStorage.removeItem(KEY)}catch(e){}S=load();welcome();return}
+    if(j&&!j.ok&&j.err==="edited"&&j.user){S.user=j.user;S.edited=j.edited;save();again=true;return}
+    if(j&&j.ok){if(j.user&&j.edited){S.user=j.user;S.edited=j.edited}if(j.prog)S.prog=mergeProg(S.prog,j.prog);if(j.exam!==undefined&&j.exam)S.exam=j.exam;if(j.signed)S.signed=j.signed;if(j.cert)S.cert=j.cert;if((S.rev||0)===sent)S.dirty=false;else again=true;S.synced=Date.now();save();badge()}}).catch(function(){}).then(function(){syncing=false;if(again)setTimeout(sync,300)})}
 function badge(){var b=$("#badge");if(!b)return;var ok=SYNC_URL&&!S.dirty&&S.synced;b.className="badge"+(ok?" ok":"");b.lastChild.textContent=ok?"Synced":"Saved on this phone"}
 function mark(){S.dirty=true;S.rev=(S.rev||0)+1;save();sync()}
 addEventListener("online",sync);
