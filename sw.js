@@ -24,6 +24,7 @@ async function mediaResp(e,r,key){const c=await caches.open(SHORTS),hit=await c.
   if(/\.jpg$/i.test(key)){try{const res=await fetch(key,{mode:"cors"});if(res&&res.ok)c.put(key,res.clone());return res}catch(_){return new Response("",{status:503})}}
   try{return await fetch(r)}catch(_){return new Response("",{status:503})}}
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
+  if(u.origin===self.location.origin&&/^\/movers(\/|$)/.test(u.pathname))return; // Moving Brothers crew course: its own app with its own service worker (Dec 15 2026). Never answer it with the study app.
   if(MEDIA.test(r.url.split(/[?#]/)[0])){const key=r.url.split(/[?#]/)[0];e.respondWith(mediaResp(e,r,key));return}
   if(u.origin===self.location.origin&&(u.pathname.indexOf("/audio/")>=0||u.pathname.indexOf("/video/")>=0))return; // recorded audio: the app keeps its own saved copies
   if(u.origin===self.location.origin&&u.href.startsWith(BASE+"forms/")){ // forms: saved copy first, then the network with a time limit, never a forever spinner

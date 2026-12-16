@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Crew Safety Course · Moving Brothers LLC</title>
-<meta name="claude:search" content="Crew Safety Course for Moving Brothers LLC movers, helpers and drivers. A phone-first training app with a short cartoon clip, voiced comic panels, tap tasks and a quick quiz about backing up a box truck with a spotter. Dark navy and gold look; also called a driver safety course or mover training.">
+<meta name="claude:search" content="Crew Safety Course for Moving Brothers LLC movers, helpers and drivers. A phone-first training app with 14 short lessons of voiced comic panels, tap tasks and picture quizzes on backing, spotting, parking, clearances, lifting and health, then a final exam, a signed rules page and a certificate. Dark navy and gold look; also called a driver safety course or mover training.">
 <meta name="description" content="Moving Brothers LLC crew safety course for movers, helpers and drivers.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A1B33">
+<script src="course.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="art/icon-192.png">
 <link rel="apple-touch-icon" href="art/icon-192.png">
@@ -114,6 +115,40 @@ svg.yard{width:100%;height:auto;display:block;border-radius:18px;background:#1b2
 .sheet{position:fixed;inset:0;background:rgba(4,12,24,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:9}
 .sheet>div{width:100%;max-width:520px;background:var(--navy-2);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;margin-bottom:env(safe-area-inset-bottom)}
 .sheet p{font-size:20px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn.yes{background:#0E7C66}.btn.no{background:#8E2A33}
+.sortcard{min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:transform .2s,opacity .2s}
+.sortcard .cnt{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.sortcard.out{transform:translateX(30px);opacity:0}
+.olist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.olist li{display:flex;gap:12px;align-items:center;background:#0f3a2a;border:2px solid var(--ok);border-radius:14px;padding:10px 14px;font-weight:600;animation:pop2 .25s}
+.olist b{width:30px;height:30px;border-radius:50%;background:var(--ok);color:#04200f;display:grid;place-items:center;flex:none}
+@keyframes pop2{from{transform:scale(.9);opacity:0}}
+.chk{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;text-align:left;padding:10px 16px;border-radius:14px;background:var(--navy-2);border:2px solid var(--line);font-size:18px;font-weight:600}
+.chk i{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--muted);display:grid;place-items:center;font-style:normal;font-size:18px}
+.chk[aria-pressed=true]{border-color:var(--ok);background:#0f3a2a}
+.chk[aria-pressed=true] i{background:var(--ok);border-color:var(--ok);color:#04200f}
+.ring{position:relative;width:190px;height:190px;margin:4px auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:var(--navy-2)}.ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:64px;color:var(--gold)}
+.mvname{font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.1}
+.note{font-size:15px;color:var(--muted)}
+.rules h3{font-family:Fraunces,Georgia,serif;font-size:21px;margin:14px 0 6px;color:var(--gold)}
+.rules ol{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:8px;font-size:16.5px}
+.agree{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4;cursor:pointer}
+.agree input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--brand)}
+.cert{background:#FBF6EC;color:#0F172A;border-radius:18px;padding:26px 22px;text-align:center;border:8px double #C9A23A;box-shadow:0 24px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:8px}
+.cert .co{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#0E7C66}
+.cert h2{color:#0A1B33;font-size:30px}
+.cert .who{font-family:Fraunces,Georgia,serif;font-size:34px;color:#0A1B33;border-bottom:2px solid #C9A23A;padding-bottom:6px;margin:6px 10px}
+.cert dl{display:grid;grid-template-columns:auto auto;gap:4px 14px;justify-content:center;text-align:left;font-size:15px;margin:6px 0}
+.cert dt{color:#475569}.cert dd{margin:0;font-weight:600}
+.cert .fine{font-size:12px;color:#475569;line-height:1.4}
+.banner{background:#3a2a0a;border:2px solid var(--gold);border-radius:14px;padding:12px 16px;font-weight:600}
+.mods li.lock small{color:var(--muted)}
+@media print{@page{margin:12mm}html,body{background:#fff!important;color:#000}header.top,footer,.noprint,.btn,.link{display:none!important}main{padding:0;max-width:none}.cert{box-shadow:none;margin-top:30mm}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (min-width:700px){main{padding-top:32px}.hero{margin:0;border-radius:28px}}
 </style>
@@ -124,32 +159,53 @@ svg.yard{width:100%;height:auto;display:block;border-radius:18px;background:#1b2
 <footer>Built by Solving Life LLC</footer>
 <script>
 "use strict";
-/* Crew Safety Course. State lives on this phone (localStorage) and syncs when online. */
-var SYNC_URL="";            /* set when the sync service is live; empty = keep on this phone only */
-var KEY="mb_crew_v1", TOTAL=14;
-var MODS=["Why this matters","Know your truck","Walk-around check","Backing: get out and look","The spotter rule","Alleys, narrow streets, tight turns","Parking and loading zones","Low clearances","Defensive driving","Warm-up and stretches","Safe lifting and carrying","Protecting your body","Health habits on the job","Incidents and near misses"];
-var READY={5:1};
+/* Moving Brothers LLC Crew Safety Course. Progress lives on this phone (localStorage) and syncs when a sync address is set. */
+var SYNC_URL="";            /* empty = keep on this phone only (server sync not built yet) */
+var KEY="mb_crew_v1", TOTAL=14, PASS=20, EXAMN=25;
 var $=function(s,r){return (r||document).querySelector(s)};
 var app=$("#app"), xbtn=$("#xbtn");
 var S=load();
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.user)return s}catch(e){}return {id:"",user:null,prog:{},dirty:false,synced:0}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.user){s.prog=s.prog||{};return s}}catch(e){}return {id:"",user:null,prog:{},dirty:false,synced:0}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function rid(){var a=new Uint8Array(12);(window.crypto||window.msCrypto).getRandomValues(a);return Array.prototype.map.call(a,function(b){return ("0"+b.toString(16)).slice(-2)}).join("")}
-function doneCount(){var n=0;for(var k in S.prog)if(S.prog[k]&&S.prog[k].done)n++;return n}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function isDone(n){return !!(S.prog["m"+n]&&S.prog["m"+n].done)}
+function doneCount(){var c=0;for(var n=1;n<=TOTAL;n++)if(isDone(n))c++;return c}
+function nextLesson(){for(var n=1;n<=TOTAL;n++)if(!isDone(n))return n;return 0}
+function isOpen(n){return n===1||isDone(n)||isDone(n-1)}
 function show(html,cls){app.className=cls||"";app.innerHTML=html;window.scrollTo(0,0)}
-
+function fmtDate(t){return new Date(t).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}
 function ask(text,yes,cb){var d=document.createElement("div");d.className="sheet";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
   d.innerHTML='<div><p>'+esc(text)+'</p><button class="btn" data-y="1">'+esc(yes)+'</button><button class="btn quiet">Stay here</button></div>';
   d.onclick=function(e){var b=e.target.closest("button");if(!b&&e.target!==d)return;d.remove();if(b&&b.dataset.y)cb()};document.body.appendChild(d);d.querySelector("button").focus()}
+
+/* ---------- lesson 5 (built first, with its own clip and tasks) ---------- */
+var STEPS5=[{t:"panel",img:"hero",a:"v1",c:"Most trucks don’t get wrecked on the highway. They get wrecked <em>backing up</em>. At 2 miles an hour."},
+  {t:"clip"},
+  {t:"panel",img:"out",a:"v2",c:"<em>Rule one.</em> Before the truck backs up, the helper gets out. Every time."},
+  {t:"panel",img:"mirror",a:"v3",c:"Stand off the driver-side rear corner, 10 feet back. You see his face in the mirror? <em>He sees you.</em>"},
+  {t:"panel",img:"signals",a:"v4",c:"Agree on signals first. <em>Windows down. Radio off. Hazards on.</em>"},
+  {t:"panel",img:"danger",a:"v5",c:"Never stand between the truck and a wall. <em>Never</em> walk behind a moving truck."},
+  {t:"panel",img:"stop",a:"v6",c:"Drivers: lose sight of your spotter? <em>Stop.</em> Right now."},
+  {t:"haz"},{t:"spot"},{t:"sig"},
+  {t:"q",img:"mirror",q:"You’re backing up. You can’t see your spotter anymore.",a:["Stop right now","Keep going, slow","Honk and keep going"],ok:0,why:"No spotter in sight means stop. No guessing."},
+  {t:"q",img:"danger",q:"The truck is rolling back. Can you cut behind it real quick?",a:["Sure, if I’m fast","Never"],ok:1,why:"Never walk behind a moving truck. The driver can’t see you there."},
+  {t:"q",img:"out",q:"No helper today. Before you back up, you…",a:["Trust the mirrors","Get out and look, then back up slow","Back up fast to get it over with"],ok:1,why:"Alone? Get out and look first. Every time."},
+  {t:"done",a:"done",line:"Mirrors don’t have eyes. Your spotter does."}];
+COURSE[4].steps=STEPS5;
+var LINES={1:"Slow down. Look first. Go home in one piece.",2:"Know your height, your blind spots, your stopping distance.",3:"Two minutes. Every trip. All the way around.",4:"G.O.A.L.: Get Out And Look.",6:"Doesn’t fit? Park farther and carry.",7:"Brake. Hazards. Cones. Every stop.",8:"Not sure it clears? Stop and look up.",9:"Four seconds back. Phone down.",10:"Movers are athletes. Warm up.",11:"Your back is not a forklift.",12:"Gloves on. Fingers out of the pinch.",13:"Water, shade, sleep. Speak up.",14:"Report it today. Near misses too."};
 
 /* ---------- audio ---------- */
 var au=new Audio();au.preload="auto";
 function say(name,onend){stopSay();au.src="audio/"+name+".mp3";var fired=false;
   function fin(){if(fired)return;fired=true;clearTimeout(t);document.body.classList.remove("playing");onend&&onend()}
-  au.onended=fin;au.onerror=fin;var t=setTimeout(fin,16000);
+  au.onended=fin;au.onerror=fin;var t=setTimeout(fin,20000);
   var p=au.play();document.body.classList.add("playing");if(p&&p.catch)p.catch(function(){document.body.classList.remove("playing");setTimeout(fin,2500)})}
 function stopSay(){au.onended=au.onerror=null;try{au.pause()}catch(e){}document.body.classList.remove("playing")}
+
+/* Warm the cache for a whole lesson so it keeps working if the signal drops. */
+function prefetch(steps){var seen={};steps.forEach(function(s){["img","a"].forEach(function(k){if(typeof s[k]!=="string")return;var u=(k==="img"?"art/"+s[k]+".jpg":"audio/"+s[k]+".mp3");if(!seen[u]){seen[u]=1;fetch(u).catch(function(){})}})})}
 
 /* ---------- sync ---------- */
 function mergeProg(a,b){var o={},k;for(k in a)o[k]=a[k];for(k in b){var x=o[k],y=b[k];if(!x){o[k]=y;continue}
@@ -157,8 +213,9 @@ function mergeProg(a,b){var o={},k;for(k in a)o[k]=a[k];for(k in b){var x=o[k],y
 function post(body){return fetch(SYNC_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 var syncing=false;
 function sync(){if(!SYNC_URL||!S.user||syncing||!navigator.onLine)return;syncing=true;
-  post({a:"sync",id:S.id,user:S.user,prog:S.prog}).then(function(j){if(j&&j.ok){if(j.prog)S.prog=mergeProg(S.prog,j.prog);S.dirty=false;S.synced=Date.now();save();badge()}}).catch(function(){}).then(function(){syncing=false})}
+  post({a:"sync",id:S.id,user:S.user,prog:S.prog,exam:S.exam||null,signed:S.signed||null,cert:S.cert||null}).then(function(j){if(j&&j.ok){if(j.prog)S.prog=mergeProg(S.prog,j.prog);S.dirty=false;S.synced=Date.now();save();badge()}}).catch(function(){}).then(function(){syncing=false})}
 function badge(){var b=$("#badge");if(!b)return;var ok=SYNC_URL&&!S.dirty&&S.synced;b.className="badge"+(ok?" ok":"");b.lastChild.textContent=ok?"Synced":"Saved on this phone"}
+function mark(){S.dirty=true;save();sync()}
 addEventListener("online",sync);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")sync()});
 
@@ -167,11 +224,11 @@ function welcome(){xbtn.hidden=true;stopSay();
   show('<div class="media hero"><img src="art/hero.jpg" alt="Three movers in orange vests beside a box truck" width="1280" height="720"></div>'+
   '<span class="tag" style="align-self:flex-start">Movers · Helpers · Drivers</span>'+
   '<h1>Don’t wreck the truck. Don’t wreck your back.</h1>'+
-  '<p class="muted">Short cartoons. Tap tasks. Almost no reading. Do it on your phone, a little at a time.</p>'+
+  '<p class="muted">14 short lessons, about 5 minutes each. Cartoons, tap tasks, almost no reading. Then a quick exam and your certificate.</p>'+
   '<div class="grow"></div><button class="btn" id="go">Start</button><button class="link" id="back">I already started</button>');
   $("#go").onclick=function(){signup()};$("#back").onclick=function(){signin()}}
 function signup(){var role="Mover";
-  show('<span class="eyebrow">Step 1 of 1</span><h2>Who are you?</h2><p class="muted">This goes on your certificate.</p>'+
+  show('<span class="eyebrow">Before you start</span><h2>Who are you?</h2><p class="muted">This goes on your certificate.</p>'+
   '<form id="f" class="stack" novalidate><div class="row"><div><label for="fn">First name</label><input id="fn" autocomplete="given-name" autocapitalize="words" required></div>'+
   '<div><label for="ln">Last name</label><input id="ln" autocomplete="family-name" autocapitalize="words" required></div></div>'+
   '<div><label for="dob">Date of birth</label><input id="dob" type="date" autocomplete="bday" min="1930-01-01" required></div>'+
@@ -181,8 +238,8 @@ function signup(){var role="Mover";
   $("#bk").onclick=welcome;
   $("#roles").onclick=function(e){var b=e.target.closest("button");if(!b)return;role=b.textContent;[].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===b)})};
   $("#f").onsubmit=function(e){e.preventDefault();var u=readUser(true);if(!u)return;u.role=role;S={id:rid(),user:u,prog:{},dirty:true,synced:0,created:Date.now()};save();sync();home()}}
-function readUser(full){var er=$("#er"),em=$("#em").value.trim().toLowerCase(),dob=$("#dob").value;
-  if(full){var fn=$("#fn").value.trim(),ln=$("#ln").value.trim();if(!fn||!ln){er.textContent="Type your first and last name.";return null}}
+function readUser(full){var er=$("#er"),em=$("#em").value.trim().toLowerCase(),dob=$("#dob").value,fn,ln;
+  if(full){fn=$("#fn").value.trim();ln=$("#ln").value.trim();if(!fn||!ln){er.textContent="Type your first and last name.";return null}}
   var d=new Date(dob+"T12:00:00"),age=(Date.now()-d)/31557600000;
   if(!dob||isNaN(d)||age<14||age>95){er.textContent="Pick your date of birth.";return null}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent="That email doesn’t look right.";return null}
@@ -194,60 +251,68 @@ function signin(){
   '<p class="err" id="er" role="alert"></p><button class="btn" type="submit">Find my progress</button></form><button class="link" id="bk">Back</button>');
   $("#bk").onclick=welcome;
   $("#f").onsubmit=function(e){e.preventDefault();var u=readUser(false),er=$("#er");if(!u)return;
-    if(!SYNC_URL||!navigator.onLine){er.textContent=SYNC_URL?"No signal. Try again when you’re online.":"Sign-in from a new phone isn’t open yet. Tap Back, then Start.";return}
-    er.textContent="Looking…";post({a:"login",email:u.email,dob:u.dob}).then(function(j){if(j&&j.ok&&j.user){S={id:j.id,user:j.user,prog:j.prog||{},dirty:false,synced:Date.now()};save();home()}else er.textContent="No match. Check the email and date, or tap Back and Start."}).catch(function(){er.textContent="No signal. Try again when you’re online."})}}
+    if(!SYNC_URL||!navigator.onLine){er.textContent=SYNC_URL?"No signal. Try again when you’re online.":"Your progress is saved on the phone you started on. Open the course there, or tap Back and Start.";return}
+    er.textContent="Looking…";post({a:"login",email:u.email,dob:u.dob}).then(function(j){if(j&&j.ok&&j.user){S={id:j.id,user:j.user,prog:j.prog||{},exam:j.exam,signed:j.signed,cert:j.cert,dirty:false,synced:Date.now()};save();home()}else er.textContent="No match. Check the email and date, or tap Back and Start."}).catch(function(){er.textContent="No signal. Try again when you’re online."})}}
 
 /* ---------- home ---------- */
-function home(){xbtn.hidden=true;stopSay();var n=doneCount(),p5=S.prog.m5;
-  var li=MODS.map(function(t,i){var k=i+1,d=S.prog["m"+k]&&S.prog["m"+k].done,cls=d?"done open":READY[k]?"open":"lock";
-    return '<li class="'+cls+'" data-m="'+k+'"><span class="n">'+(d?"✓":k)+'</span><span>'+esc(t)+'</span><small>'+(d?"Done":READY[k]?"Ready":"Coming soon")+'</small></li>'}).join("");
+function due(){return S.cert?S.cert.at+365*864e5:0}
+function home(){xbtn.hidden=true;stopSay();R=null;clearInterval(tick);var n=doneCount(),nx=nextLesson(),btn,sub;
+  if(nx){var L=COURSE[nx-1];btn=(n?"Next: ":"Start: ")+L.t;sub="Lesson "+nx+" · about "+L.min+" min · sound on"}
+  else if(!(S.exam&&S.exam.passed)){btn="Final exam";sub="25 questions · 20 to pass"}
+  else if(!S.signed){btn="Sign the safety rules";sub="Last step before your certificate"}
+  else{btn="My certificate";sub="Refresher due "+fmtDate(due())}
+  var li=COURSE.map(function(L){var k=L.n,d=isDone(k),open=isOpen(k),cls=d?"done open":open?"open":"lock";
+    return '<li class="'+cls+'" data-m="'+k+'"'+(open?' role="button" tabindex="0"':'')+'><span class="n">'+(d?"✓":k)+'</span><span>'+esc(L.t)+'</span><small>'+(d?"Done":open?L.min+" min":"🔒")+'</small></li>'}).join("");
+  var late=S.cert&&Date.now()>due();
   show('<div><span class="eyebrow">Your course</span><h2>Hey, '+esc(S.user.first)+'.</h2></div>'+
+  (late?'<p class="banner">Your yearly refresher is due. Do the course again to stay certified.</p>':'')+
   '<div class="card stack"><div class="count"><b>'+n+'</b><span>of '+TOTAL+' lessons done</span></div><div class="prog"><i style="width:'+(n/TOTAL*100)+'%"></i></div>'+
   '<span class="badge" id="badge"><i></i><span></span></span></div>'+
-  '<button class="btn" id="next">'+(p5&&p5.done?"Do it again: The spotter rule":"Next: The spotter rule")+'</button>'+
-  (p5&&p5.done?'<p class="muted center">More lessons are on the way. You’ll see them here.</p>':'<p class="muted center">About 6 minutes. Sound on.</p>')+
-  '<ul class="mods">'+li+'</ul><button class="link" id="out">Not '+esc(S.user.first)+'? Switch person</button>');
-  badge();$("#next").onclick=function(){play5()};
-  $(".mods").onclick=function(e){var l=e.target.closest("li.open");if(l&&READY[l.dataset.m])play5()};
+  '<button class="btn" id="next">'+esc(btn)+'</button><p class="muted center">'+esc(sub)+'</p>'+
+  '<ul class="mods">'+li+'</ul>'+
+  '<div class="card stack"><b>Final exam</b><span class="muted">'+(S.exam&&S.exam.passed?"Passed: "+S.exam.best+" of "+EXAMN:nx?"Opens after all 14 lessons.":"Ready.")+'</span>'+
+  (S.cert?'<button class="btn quiet" id="cert">My certificate</button>':'')+(late?'<button class="btn quiet" id="refresh">Start my refresher</button>':'')+'</div>'+
+  '<button class="link" id="out">Not '+esc(S.user.first)+'? Switch person</button>');
+  badge();
+  $("#next").onclick=function(){if(nx)playLesson(nx);else if(!(S.exam&&S.exam.passed))exam();else if(!S.signed)rules();else cert()};
+  var pick=function(e){var l=e.target.closest("li.open");if(l)playLesson(+l.dataset.m)};
+  $(".mods").onclick=pick;$(".mods").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}};
+  if($("#cert"))$("#cert").onclick=cert;
+  if($("#refresh"))$("#refresh").onclick=function(){ask("Start your yearly refresher? Your lessons reset. Your old certificate stays on file.","Start refresher",function(){S.history=(S.history||[]).concat([{cert:S.cert,exam:S.exam,signed:S.signed}]);S.prog={};S.exam=null;S.signed=null;S.cert=null;mark();home()})};
   $("#out").onclick=function(){ask("Switch person on this phone? Progress saved only on this phone will be cleared.","Yes, switch",function(){try{localStorage.removeItem(KEY)}catch(e){}S=load();welcome()})}}
 
-/* ---------- module 5 ---------- */
-var HZ=[["A kid on a bike",function(x,y){return Math.hypot(x-665,y-170)<95},665,170],
-        ["A dumpster",function(x,y){return x>255&&x<480&&y>150&&y<410},367,280],
-        ["A parked car",function(x,y){return x>785&&x<1055&&y>140&&y<350},920,245],
-        ["A concrete post",function(x,y){return x>960&&x<1105&&y>450&&y<660},1032,555],
-        ["A low power cable",function(x,y){return x>200&&x<1180&&y<115},300,48]];
-var QS=[{img:"mirror",q:"You’re backing up. You can’t see your spotter anymore.",a:["Stop right now","Keep going, slow","Honk and keep going"],ok:0,why:"No spotter in sight means stop. No guessing."},
-        {img:"danger",q:"The truck is rolling back. Can you cut behind it real quick?",a:["Sure, if I’m fast","Never"],ok:1,why:"Never walk behind a moving truck. The driver can’t see you there."},
-        {img:"out",q:"No helper today. Before you back up, you…",a:["Trust the mirrors","Get out and look, then back up slow","Back up fast to get it over with"],ok:1,why:"Alone? Get out and look first. Every time."}];
-var STEPS=[{t:"panel",img:"hero",a:"v1",c:"Most trucks don’t get wrecked on the highway. They get wrecked <em>backing up</em>. At 2 miles an hour."},
-  {t:"clip"},
-  {t:"panel",img:"out",a:"v2",c:"<em>Rule one.</em> Before the truck backs up, the helper gets out. Every time."},
-  {t:"panel",img:"mirror",a:"v3",c:"Stand off the driver-side rear corner, 10 feet back. You see his face in the mirror? <em>He sees you.</em>"},
-  {t:"panel",img:"signals",a:"v4",c:"Agree on signals first. <em>Windows down. Radio off. Hazards on.</em>"},
-  {t:"panel",img:"danger",a:"v5",c:"Never stand between the truck and a wall. <em>Never</em> walk behind a moving truck."},
-  {t:"panel",img:"stop",a:"v6",c:"Drivers: lose sight of your spotter? <em>Stop.</em> Right now."},
-  {t:"haz"},{t:"spot"},{t:"sig"},{t:"q",i:0},{t:"q",i:1},{t:"q",i:2},{t:"done"}];
+/* ---------- lesson player ---------- */
 var R=null,tick=null,CLIP=null,clipP=null;
 function getClip(){if(CLIP)return Promise.resolve(CLIP);if(clipP)return clipP;
   clipP=fetch("art/clip.mp4").then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){CLIP=URL.createObjectURL(b);return CLIP}).catch(function(){clipP=null;return "art/clip.mp4"});return clipP}
-function play5(){getClip();R={i:0,pts:0,max:6,secs:0,replay:!!(S.prog.m5&&S.prog.m5.done)};xbtn.hidden=false;
+function scorable(s){return ["haz","spot","sig","sort","order","q"].indexOf(s.t)>=0}
+function playLesson(n){var L=COURSE[n-1];if(n===5)getClip();prefetch(L.steps);
+  R={n:n,L:L,steps:L.steps,i:0,pts:0,max:L.steps.filter(scorable).length,secs:0,replay:isDone(n)};xbtn.hidden=false;
   clearInterval(tick);tick=setInterval(function(){if(R&&document.visibilityState==="visible")R.secs++},1000);step()}
-xbtn.onclick=function(){ask("Leave this lesson? You’ll start it over next time.","Leave",function(){clearInterval(tick);R=null;home()})};
-function frame(body,nextLabel){var pct=Math.round(R.i/(STEPS.length-1)*100);
-  show('<div class="prog" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+Math.max(3,pct)+'%"></i></div>'+body+
+xbtn.onclick=function(){ask(R&&R.exam?"Leave the exam? You’ll start it over next time.":"Leave this lesson? You’ll start it over next time.","Leave",function(){clearInterval(tick);R=null;home()})};
+function frame(body,nextLabel){var pct=Math.round(R.i/(R.steps.length-1)*100);
+  show('<div class="prog" role="progressbar" aria-label="Lesson progress" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'+body+
   '<div class="grow"></div><button class="btn" id="nx" disabled>'+(nextLabel||"Next")+'</button>');
-  var nx=$("#nx");nx.onclick=function(){R.i++;step()};return nx}
+  var nx=$("#nx");nx.onclick=function(){R.i++;step()};
+  var nxt=R.steps[R.i+1];if(nxt&&nxt.img){var im=new Image();im.src="art/"+nxt.img+".jpg"}
+  return nx}
+function eb(){return '<span class="eyebrow">Lesson '+R.n+' · '+esc(R.L.t)+'</span>'}
 function againBtn(){return '<button class="again" id="ag"><span class="spk"><i></i><i></i><i></i></span>Hear it again</button>'}
-function step(){stopSay();var s=STEPS[R.i];({panel:sPanel,clip:sClip,haz:sHaz,spot:sSpot,sig:sSig,q:sQ,done:sDone})[s.t](s)}
-function sPanel(s){var nx=frame('<span class="eyebrow">Lesson 5 · The spotter rule</span><div class="media"><img src="art/'+s.img+'.jpg" alt="" width="1280" height="720"></div><p class="cap">'+s.c+'</p>'+againBtn());
+function img(k,alt){return '<div class="media"><img src="art/'+k+'.jpg" alt="'+esc(alt||"")+'" width="1280" height="720"></div>'}
+function step(){stopSay();var s=R.steps[R.i];({panel:sPanel,clip:sClip,haz:sHaz,spot:sSpot,sig:sSig,q:sQ,sort:sSort,order:sOrder,check:sCheck,hold:sHold,done:sDone})[s.t](s)}
+function sPanel(s){var nx=frame(eb()+img(s.img)+'<p class="cap">'+s.c+'</p>'+againBtn());
   if(R.replay)nx.disabled=false;var en=function(){nx.disabled=false};say(s.a,en);$("#ag").onclick=function(){say(s.a,en)}}
 function sClip(){var nx=frame('<span class="eyebrow">Watch this</span><div class="media"><video id="v" poster="art/poster.jpg" playsinline preload="auto"></video><button class="playbig" id="pb" aria-label="Play the clip"><span><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#3B2A00"/></svg></span></button></div><p class="cap">“Relax. I’ve got mirrors.” <em>Famous last words.</em></p>');
   var v=$("#v"),pb=$("#pb");if(R.replay)nx.disabled=false;getClip().then(function(u){if(v.isConnected&&!v.src)v.src=u});
   pb.onclick=function(){pb.hidden=true;if(!v.src)v.src=CLIP||"art/clip.mp4";v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){nx.disabled=false;pb.hidden=false})};
   v.onended=function(){nx.disabled=false;pb.hidden=false};v.onerror=function(){nx.disabled=false}}
+var HZ=[["A kid on a bike",function(x,y){return Math.hypot(x-665,y-170)<95},665,170],
+        ["A dumpster",function(x,y){return x>255&&x<480&&y>150&&y<410},367,280],
+        ["A parked car",function(x,y){return x>785&&x<1055&&y>140&&y<350},920,245],
+        ["A concrete post",function(x,y){return x>960&&x<1105&&y>450&&y<660},1032,555],
+        ["A low power cable",function(x,y){return x>200&&x<1180&&y<115},300,48]];
 function sHaz(){var found={},n=0,miss=0;
-  var nx=frame('<span class="eyebrow">Your turn</span><h2>Find 5 things this truck could hit.</h2><div class="media tapimg" id="hz"><img src="art/hazards.jpg" alt="Alley seen from above with a box truck" width="1280" height="720" draggable="false"></div><p class="say" id="say">Tap each one in the picture. <b id="cnt">0 of 5</b></p>');
+  var nx=frame('<span class="eyebrow">Your turn</span><h2>Find 5 things this truck could hit.</h2><div class="media tapimg" id="hz"><img src="art/hazards.jpg" alt="Alley seen from above with a box truck" width="1280" height="720" draggable="false"></div><p class="say" id="say">Tap each one in the picture. <b>0 of 5</b></p>');
   say("t1");var box=$("#hz"),sy=$("#say");
   function put(cls,x,y,txt){var m=document.createElement("span");m.className=cls;m.style.left=x/12.8+"%";m.style.top=y/7.2+"%";m.textContent=txt;box.appendChild(m);return m}
   box.onclick=function(e){if(n>=5)return;var r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1280,y=(e.clientY-r.top)/r.height*720;
@@ -282,20 +347,111 @@ function sSig(){var tried=0,done=false,names=["Keep coming","Stop","Turn that wa
   $(".thirds").onclick=function(e){var b=e.target.closest(".tapzone");if(!b||done)return;var i=+b.dataset.i;
     if(i===1){done=true;b.classList.add("good");if(!tried)R.pts++;sy.className="say good";sy.innerHTML="<b>Arms crossed = stop.</b> See it, hit the brake.";nx.disabled=false}
     else{tried++;b.classList.add("bad");sy.className="say bad";sy.innerHTML="That one means <b>"+names[i].toLowerCase()+"</b>. Try again."}}}
-function sQ(s){var q=QS[s.i],tried=0,done=false;
-  var nx=frame('<span class="eyebrow">Quick check '+(s.i+1)+' of 3</span><div class="media"><img src="art/'+q.img+'.jpg" alt="" width="1280" height="720"></div><p class="cap">'+esc(q.q)+'</p><div class="stack" id="as">'+
-  q.a.map(function(a,i){return '<button class="ans" data-i="'+i+'">'+esc(a)+'</button>'}).join("")+'</div><p class="say" id="say" hidden></p>',s.i===2?"Finish":"Next");
+function sSort(s){var i=0,miss=0,busy=false,items=s.items;
+  var nx=frame('<span class="eyebrow">Your turn</span><h2>'+esc(s.title)+'</h2><div class="card sortcard" id="sc" aria-live="polite"><span class="cnt" id="cn"></span><p class="cap" id="st"></p></div>'+
+  '<div class="two"><button class="btn yes" data-s="0">'+esc(s.l)+'</button><button class="btn no" data-s="1">'+esc(s.r)+'</button></div><p class="say" id="say">Tap one for each.</p>');
+  var sy=$("#say"),card=$("#sc");
+  function draw(){$("#cn").textContent=(i+1)+" of "+items.length;$("#st").textContent=items[i][0]}
+  draw();
+  app.querySelector(".two").onclick=function(e){var b=e.target.closest("button");if(!b||busy||i>=items.length)return;var it=items[i];
+    if(+b.dataset.s===it[1]){sy.className="say good";sy.innerHTML="<b>"+esc(b.textContent)+".</b> "+esc(it[2]);busy=true;card.classList.add("out");
+      setTimeout(function(){busy=false;card.classList.remove("out");i++;if(i<items.length)draw();else{card.innerHTML='<p class="cap">All sorted. <em>'+(miss?"Nice recovery.":"Perfect.")+'</em></p>';if(!miss)R.pts++;nx.disabled=false}},900)}
+    else{miss++;sy.className="say bad";sy.innerHTML="<b>Not quite.</b> "+esc(it[2]);card.style.animation="shake .3s";setTimeout(function(){card.style.animation=""},320)}}}
+function sOrder(s){var k=0,miss=0,items=s.items,mix=shuffle(items.map(function(t,i){return i}));
+  while(mix.length>1&&mix.every(function(v,i){return v===i}))mix=shuffle(mix);
+  var nx=frame('<span class="eyebrow">Your turn</span><h2>'+esc(s.title)+'</h2><ol class="olist" id="ol"></ol><div class="stack" id="as">'+
+  mix.map(function(i){return '<button class="ans" data-i="'+i+'">'+esc(items[i])+'</button>'}).join("")+'</div><p class="say" id="say">Step 1 of '+items.length+'</p>');
+  var sy=$("#say");
+  $("#as").onclick=function(e){var b=e.target.closest(".ans");if(!b)return;
+    if(+b.dataset.i===k){var li=document.createElement("li");li.innerHTML="<b>"+(k+1)+"</b>"+esc(items[k]);$("#ol").appendChild(li);b.remove();k++;
+      if(k===items.length){sy.className="say good";sy.innerHTML="<b>That’s the order.</b> "+(miss?"Got it.":"First try.");if(!miss)R.pts++;nx.disabled=false}
+      else{sy.className="say good";sy.textContent="Right. Step "+(k+1)+" of "+items.length+"?"}}
+    else{miss++;b.classList.add("bad");setTimeout(function(){b.classList.remove("bad")},400);sy.className="say bad";sy.innerHTML="<b>Not yet.</b> What comes before that?"}}}
+function sCheck(s){var left=s.items.length;
+  var nx=frame('<span class="eyebrow">Do it for real</span><h2>'+esc(s.title)+'</h2><div class="stack" id="ck">'+
+  s.items.map(function(t){return '<button class="chk" aria-pressed="false"><i></i>'+esc(t)+'</button>'}).join("")+'</div><p class="note">At your truck? Check it for real. Not at the truck? Tap through to learn the list.</p>');
+  if(R.replay)nx.disabled=false;
+  $("#ck").onclick=function(e){var b=e.target.closest(".chk");if(!b||b.getAttribute("aria-pressed")==="true")return;b.setAttribute("aria-pressed","true");b.firstChild.textContent="✓";left--;if(!left)nx.disabled=false}}
+function sHold(s){var j=0,t=null;
+  var nx=frame('<span class="eyebrow">'+esc(s.title)+'</span><p class="note" id="mn"></p><p class="mvname" id="mv"></p><p class="cap" id="cue" style="font-size:19px;font-weight:400"></p>'+
+  '<div class="ring" aria-live="polite"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="86"/><circle class="fg" id="fg" cx="100" cy="100" r="86" stroke-dasharray="540.4" stroke-dashoffset="0"/></svg><b id="sec"></b></div>'+
+  '<button class="btn gold" id="go">Start</button><button class="link" id="sk">Skip this one</button>');
+  var go=$("#go"),fg=$("#fg");
+  function draw(){var m=s.moves[j];$("#mn").textContent="Move "+(j+1)+" of "+s.moves.length;$("#mv").textContent=m[0];$("#cue").textContent=m[1];$("#sec").textContent=m[2];fg.style.transition="none";fg.style.strokeDashoffset=0;go.hidden=false;go.textContent="Start "+m[2]+" seconds"}
+  function next(){clearInterval(t);t=null;j++;if(j<s.moves.length)draw();else{go.hidden=true;$("#sk").hidden=true;$("#mv").textContent="All warmed up.";$("#cue").textContent="That’s the routine. Do it before the first lift every day.";$("#mn").textContent="";nx.disabled=false}}
+  draw();
+  go.onclick=function(){if(t)return;var m=s.moves[j],left=m[2];go.hidden=true;fg.style.transition="";
+    t=setInterval(function(){left--;$("#sec").textContent=Math.max(left,0);fg.style.strokeDashoffset=540.4*(1-left/m[2]);if(left<=0){if(navigator.vibrate)try{navigator.vibrate(120)}catch(e){};setTimeout(next,500);clearInterval(t)}},1000)};
+  $("#sk").onclick=next;
+  if(R.replay)nx.disabled=false;
+  var old=nx.onclick;nx.onclick=function(){clearInterval(t);old()}}
+function sQ(s){var tried=0,done=false,last=R.steps[R.i+1]&&R.steps[R.i+1].t==="done",qn=R.steps.slice(0,R.i+1).filter(function(x){return x.t==="q"}).length,qt=R.steps.filter(function(x){return x.t==="q"}).length;
+  var nx=frame('<span class="eyebrow">Quick check '+qn+' of '+qt+'</span>'+img(s.img)+'<p class="cap">'+esc(s.q)+'</p><div class="stack" id="as">'+
+  s.a.map(function(a,i){return '<button class="ans" data-i="'+i+'">'+esc(a)+'</button>'}).join("")+'</div><p class="say" id="say" hidden></p>',last?"Finish":"Next");
   var sy=$("#say");
   $("#as").onclick=function(e){var b=e.target.closest(".ans");if(!b||done)return;sy.hidden=false;
-    if(+b.dataset.i===q.ok){done=true;b.classList.add("good");if(!tried)R.pts++;sy.className="say good";sy.innerHTML="<b>Right.</b> "+esc(q.why);nx.disabled=false}
+    if(+b.dataset.i===s.ok){done=true;b.classList.add("good");if(!tried)R.pts++;sy.className="say good";sy.innerHTML="<b>Right.</b> "+esc(s.why);nx.disabled=false}
     else{tried++;b.classList.add("bad");sy.className="say bad";sy.innerHTML="<b>Nope.</b> Try again."}}}
-function sDone(){clearInterval(tick);var p=S.prog.m5||{tries:0,secs:0,best:0};
-  S.prog.m5={done:true,best:Math.max(p.best||0,R.pts),max:R.max,last:R.pts,tries:(p.tries||0)+1,secs:(p.secs||0)+R.secs,at:Date.now()};S.dirty=true;save();sync();
-  var m=Math.max(1,Math.round(R.secs/60)),pts=R.pts,mx=R.max;R=null;xbtn.hidden=true;
-  show('<div class="grow"></div><span class="tag">Lesson 5 done</span><div class="score"><b>'+pts+'/'+mx+'</b><span class="muted">first-try score · about '+m+' min</span></div>'+
-  '<h2>Mirrors don’t have eyes. Your spotter does.</h2><p class="muted">Saved. '+doneCount()+' of '+TOTAL+' lessons done.</p><div class="grow"></div><button class="btn" id="hm">Back to my course</button>'+(pts<mx?'<button class="btn quiet" id="re">Try again for '+mx+'/'+mx+'</button>':''),"center");
-  if($("#re"))$("#re").onclick=play5;
-  say("done");$("#hm").onclick=home}
+function sDone(s){clearInterval(tick);var n=R.n,k="m"+n,p=S.prog[k]||{tries:0,secs:0,best:0};
+  S.prog[k]={done:true,best:Math.max(p.best||0,R.pts),max:R.max,last:R.pts,tries:(p.tries||0)+1,secs:(p.secs||0)+R.secs,at:Date.now()};mark();
+  var m=Math.max(1,Math.round(R.secs/60)),pts=R.pts,mx=R.max,nl=nextLesson();R=null;xbtn.hidden=true;
+  show('<div class="grow"></div><span class="tag">Lesson '+n+' done</span><div class="score"><b>'+pts+'/'+mx+'</b><span class="muted">first-try score · about '+m+' min</span></div>'+
+  '<h2>'+esc(s.line||LINES[n]||"")+'</h2><p class="muted">Saved. '+doneCount()+' of '+TOTAL+' lessons done.</p><div class="grow"></div>'+
+  (nl?'<button class="btn" id="nl">Next lesson: '+esc(COURSE[nl-1].t)+'</button>':'<button class="btn gold" id="ex">Take the final exam</button>')+
+  '<button class="btn quiet" id="hm">Back to my course</button>'+(pts<mx?'<button class="link" id="re">Try again for '+mx+'/'+mx+'</button>':''),"center");
+  say(s.a||"gdone");$("#hm").onclick=home;if($("#nl"))$("#nl").onclick=function(){playLesson(nl)};if($("#ex"))$("#ex").onclick=exam;
+  if($("#re"))$("#re").onclick=function(){playLesson(n)}}
+
+/* ---------- final exam ---------- */
+function pool(){var out=[];COURSE.forEach(function(L){L.steps.forEach(function(s){if(s.t==="q")out.push(s)})});return out}
+function exam(){if(nextLesson()){home();return}
+  var qs=shuffle(pool()).slice(0,EXAMN);
+  R={exam:true,steps:qs.concat([{t:"x"}]),qs:qs,i:-1,pts:0,secs:0,wrong:[]};xbtn.hidden=false;
+  clearInterval(tick);tick=setInterval(function(){if(R&&document.visibilityState==="visible")R.secs++},1000);
+  show('<div class="grow"></div><span class="tag">Final exam</span><h2>'+EXAMN+' questions. '+PASS+' to pass.</h2><p class="muted">One try per question. You can take it again with new questions if you need to.</p><div class="grow"></div><button class="btn gold" id="go">Start the exam</button><button class="btn quiet" id="bk">Not now</button>',"center");
+  say("exam");$("#go").onclick=function(){R.i=0;eQ()};$("#bk").onclick=home}
+function eQ(){stopSay();var s=R.qs[R.i],done=false,last=R.i===R.qs.length-1;
+  var pct=Math.round(R.i/R.qs.length*100);
+  show('<div class="prog" role="progressbar" aria-label="Exam progress" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div><span class="eyebrow">Question '+(R.i+1)+' of '+R.qs.length+'</span>'+img(s.img)+'<p class="cap">'+esc(s.q)+'</p><div class="stack" id="as">'+
+  shuffle(s.a.map(function(a,i){return i})).map(function(i){return '<button class="ans" data-i="'+i+'">'+esc(s.a[i])+'</button>'}).join("")+'</div><p class="say" id="say" hidden></p><div class="grow"></div><button class="btn" id="nx" disabled>'+(last?"See my score":"Next")+'</button>');
+  var sy=$("#say"),nx=$("#nx");
+  $("#as").onclick=function(e){var b=e.target.closest(".ans");if(!b||done)return;done=true;sy.hidden=false;var ok=+b.dataset.i===s.ok;
+    if(ok){R.pts++;b.classList.add("good");sy.className="say good";sy.innerHTML="<b>Right.</b> "+esc(s.why)}
+    else{R.wrong.push(s);b.classList.add("bad");app.querySelector('.ans[data-i="'+s.ok+'"]').classList.add("good");sy.className="say bad";sy.innerHTML="<b>Not this one.</b> "+esc(s.why)}
+    nx.disabled=false};
+  nx.onclick=function(){R.i++;if(R.i<R.qs.length)eQ();else eDone()}}
+function eDone(){clearInterval(tick);var pts=R.pts,pass=pts>=PASS,e=S.exam||{tries:0,best:0};
+  S.exam={tries:(e.tries||0)+1,best:Math.max(e.best||0,pts),last:pts,passed:!!(e.passed||pass),at:pass&&!e.passed?Date.now():(e.at||0),secs:(e.secs||0)+R.secs};mark();
+  var wrong=R.wrong;R=null;xbtn.hidden=true;
+  show('<div class="grow"></div><span class="tag">'+(pass?"Passed":"Not yet")+'</span><div class="score"><b>'+pts+'/'+EXAMN+'</b><span class="muted">'+PASS+' needed to pass</span></div>'+
+  (pass?'<h2>Nice. One last step: sign the safety rules.</h2>':'<h2>Close. Look over these, then try again.</h2>'+
+  '<ul class="stack" style="list-style:none;padding:0;margin:0;text-align:left">'+wrong.slice(0,8).map(function(s){return '<li class="say">'+esc(s.q)+' <b>'+esc(s.a[s.ok])+'.</b></li>'}).join("")+'</ul>')+
+  '<div class="grow"></div>'+(pass?'<button class="btn gold" id="sg">Sign the safety rules</button>':'<button class="btn" id="ag2">Try again (new questions)</button>')+'<button class="btn quiet" id="hm">Back to my course</button>',"center");
+  if($("#sg"))$("#sg").onclick=rules;if($("#ag2"))$("#ag2").onclick=exam;$("#hm").onclick=home}
+
+/* ---------- rules page + signature ---------- */
+function rules(){xbtn.hidden=true;stopSay();var n=0;
+  show('<span class="eyebrow">Safety rules</span><h2>Read them. Sign them.</h2><p class="muted">Every Moving Brothers mover, helper and driver follows these rules on every job.</p>'+
+  '<div class="card rules">'+RULES.map(function(g){return '<h3>'+esc(g[0])+'</h3><ol start="'+(n+1)+'">'+g[1].map(function(r){n++;return '<li>'+esc(r)+'</li>'}).join("")+'</ol>'}).join("")+'</div>'+
+  '<form id="f" class="stack" novalidate><label class="agree"><input type="checkbox" id="ok1"> I read these rules and I will follow them. I will repeat this course every year and after any at-fault incident.</label>'+
+  '<div><label for="sig">Type your full name to sign</label><input id="sig" autocomplete="name" autocapitalize="words" placeholder="'+esc(S.user.first+" "+S.user.last)+'"></div>'+
+  '<p class="err" id="er" role="alert"></p><button class="btn gold" type="submit">Sign and get my certificate</button></form><button class="link" id="bk">Back to my course</button>');
+  $("#bk").onclick=home;
+  $("#f").onsubmit=function(e){e.preventDefault();var er=$("#er"),v=$("#sig").value.trim().replace(/\s+/g," ");
+    if(!$("#ok1").checked){er.textContent="Tick the box first.";return}
+    if(v.toLowerCase()!==(S.user.first+" "+S.user.last).toLowerCase().replace(/\s+/g," ")){er.textContent="Type your name exactly: "+S.user.first+" "+S.user.last;return}
+    var now=Date.now(),d=new Date(now);S.signed={name:v,at:now};
+    S.cert={no:"MB-"+d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+"-"+S.id.slice(0,6).toUpperCase(),at:now,score:S.exam.best};mark();cert(true)}}
+function cert(fresh){xbtn.hidden=true;stopSay();if(!S.cert){home();return}var c=S.cert,u=S.user;
+  show('<div class="cert" id="crt"><span class="co">Moving Brothers LLC</span><h2>Crew Safety Course</h2><span class="muted" style="color:#475569">Certificate of completion</span>'+
+  '<div class="who">'+esc(u.first+" "+u.last)+'</div>'+
+  '<dl><dt>Role</dt><dd>'+esc(u.role||"Mover")+'</dd><dt>Completed</dt><dd>'+fmtDate(c.at)+'</dd><dt>Final exam</dt><dd>'+c.score+' of '+EXAMN+'</dd><dt>Rules signed</dt><dd>'+(S.signed?fmtDate(S.signed.at):"")+'</dd><dt>Refresher due</dt><dd>'+fmtDate(c.at+365*864e5)+'</dd><dt>Certificate</dt><dd>'+esc(c.no)+'</dd></dl>'+
+  '<p class="fine">14 lessons: backing and spotting, alleys, parking, clearances, defensive driving, lifting, body care, health habits and incident reporting. This is Moving Brothers LLC’s own company safety program. It is not a state-approved defensive driving course.</p>'+
+  '<p class="fine">Built by Solving Life LLC</p></div>'+
+  '<p class="muted center noprint">Show this to the office, or save it as a PDF.</p>'+
+  '<button class="btn gold" id="pr">Save or print (PDF)</button><button class="btn quiet" id="hm">Back to my course</button>');
+  if(fresh)say("cert");
+  $("#pr").onclick=function(){try{window.print()}catch(e){}};$("#hm").onclick=home}
 
 /* ---------- start ---------- */
 if(S.user){home();sync()}else welcome();
