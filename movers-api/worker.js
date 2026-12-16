@@ -19,6 +19,7 @@ async function setup(env) {
   if (ready) return;
   for (const s of SCHEMA) await env.DB.prepare(s).run();
   try { await env.DB.prepare("ALTER TABLE movers ADD COLUMN edited INTEGER DEFAULT 0").run() } catch (e) {}
+  try { await env.DB.prepare("ALTER TABLE movers ADD COLUMN road TEXT").run() } catch (e) {}
   const n = await env.DB.prepare("SELECT COUNT(*) n FROM admins").first();
   if (!n.n) for (const e of FIRST_ADMINS) await env.DB.prepare("INSERT OR IGNORE INTO admins VALUES (?,?,?)").bind(e, "setup", Date.now()).run();
   ready = true;
@@ -51,7 +52,7 @@ function examMerge(a, b) {
   return { tries: Math.max(a.tries || 0, b.tries || 0), best: Math.max(a.best || 0, b.best || 0), last: (b.at || 0) >= (a.at || 0) ? b.last : a.last, passed: !!(a.passed || b.passed), at: Math.max(a.at || 0, b.at || 0), secs: Math.max(a.secs || 0, b.secs || 0) };
 }
 function pub(r) {
-  return { edited: r.edited || 0, id: r.id, email: r.email, first: r.first, last: r.last, dob: r.dob, role: r.role, prog: J(r.prog, {}), exam: J(r.exam, null), signed: J(r.signed, null), cert: J(r.cert, null), history: J(r.history, []), invite: r.invite, created: r.created, updated: r.updated, archived: r.archived };
+  return { road: J(r.road, []), edited: r.edited || 0, id: r.id, email: r.email, first: r.first, last: r.last, dob: r.dob, role: r.role, prog: J(r.prog, {}), exam: J(r.exam, null), signed: J(r.signed, null), cert: J(r.cert, null), history: J(r.history, []), invite: r.invite, created: r.created, updated: r.updated, archived: r.archived };
 }
 
 async function moverSync(req, env, b) {
@@ -161,6 +162,18 @@ async function admin(req, env, path, b) {
     await env.DB.prepare("UPDATE movers SET first=?,last=?,email=?,dob=?,role=?,edited=?,updated=? WHERE id=?").bind(first, last, email, dob, role, now, now, id).run();
     await log("edit " + id + " -> " + first + " " + last + " " + email + " " + role);
     return json(req, { ok: true });
+  }
+  if (path === "/admin/road") {
+    // behind-the-wheel road check signed off by a manager (kept as a list, newest last)
+    const id = clean(b.id, 40);
+    const cur = await env.DB.prepare("SELECT road FROM movers WHERE id=?").bind(id).first();
+    if (!cur) return json(req, { ok: false, err: "missing" }, 404);
+    const items = Array.isArray(b.items) ? b.items.slice(0, 20).map(x => !!x) : [];
+    const rec = { at: Date.now(), by: who.email, byName: clean(b.byName, 80), pass: !!b.pass, items, notes: clean(b.notes, 600), truck: clean(b.truck, 40) };
+    const list = J(cur.road, []); list.push(rec); while (list.length > 10) list.shift();
+    await env.DB.prepare("UPDATE movers SET road=?,updated=? WHERE id=?").bind(JSON.stringify(list), Date.now(), id).run();
+    await log("road check " + id + " " + (rec.pass ? "passed" : "needs practice"));
+    return json(req, { ok: true, road: list });
   }
   if (path === "/admin/delete") {
     const id = clean(b.id, 40);
