@@ -248,7 +248,7 @@ function welcome(){xbtn.hidden=true;stopSay();
   show('<div class="media hero"><img src="art/hero.jpg" alt="Three movers in orange vests beside a box truck" width="1280" height="720"></div>'+
   '<span class="tag" style="align-self:flex-start">Movers · Drivers</span>'+
   '<h1>Don’t wreck the truck. Don’t wreck your back.</h1>'+
-  '<p class="muted">First you read and sign the Moving Brothers safety rules. Then '+TOTAL+' short lessons, about 5 minutes each: cartoons, tap tasks, almost no reading. Then a quick exam and your certificate.</p>'+
+  '<p class="muted">First you read and sign the Moving Brothers safety rules. Then '+TOTAL+' short lessons, about 5 minutes each: cartoons, tap tasks, almost no reading. Then a quick exam and your certificate. Do it all at once or a little at a time: your place is always saved.</p>'+
   '<div class="grow"></div><button class="btn" id="go">Start</button><button class="link" id="back">I already started</button><button class="link" id="inst" style="font-size:14px;padding:4px">Put it on my phone or computer</button><button class="link" id="dm" style="font-size:14px;padding:4px">Have a demo code?</button>');
   $("#inst").onclick=installHelp;$("#go").onclick=function(){signup()};$("#back").onclick=function(){signin()};$("#dm").onclick=demoAsk}
 function startDemo(){S={id:"demo"+rid().slice(0,8),user:{first:"Demo",last:"Viewer",role:"Mover",dob:"",email:""},prog:{},demo:true,dirty:false,synced:0,created:Date.now()};save();home()}
@@ -287,7 +287,10 @@ function signin(){
 /* ---------- home ---------- */
 function due(){return S.cert?S.cert.at+365*864e5:0}
 function home(){xbtn.hidden=true;stopSay();R=null;clearInterval(tick);var n=doneCount(),nx=nextLesson(),btn,sub;
-  if(!S.signed&&!S.demo){btn="Read and sign the safety rules";sub="Step 1 · before lesson 1 · about 5 min"}
+  var cu=S.cur,resumeL=cu&&cu.n&&COURSE[cu.n-1]&&cu.i>0,resumeE=cu&&cu.exam&&cu.i>0&&!(S.exam&&S.exam.passed);
+  if(resumeL){btn="Continue: "+COURSE[cu.n-1].t;sub="Pick up where you left off · step "+(cu.i+1)+" of "+COURSE[cu.n-1].steps.length}
+  else if(resumeE){btn="Continue the final exam";sub="Pick up at question "+(cu.i+1)+" of "+cu.qs.length}
+  else if(!S.signed&&!S.demo){btn="Read and sign the safety rules";sub="Step 1 · before lesson 1 · about 5 min"}
   else if(nx){var L=COURSE[nx-1];btn=(n?"Next: ":"Start: ")+L.t;sub="Lesson "+nx+" · about "+L.min+" min · sound on"}
   else if(!(S.exam&&S.exam.passed)){btn="Final exam";sub="25 questions · 20 to pass"}
   else if(!S.cert){btn="Get my certificate";sub="You passed. Your certificate is ready."}
@@ -308,8 +311,8 @@ function home(){xbtn.hidden=true;stopSay();R=null;clearInterval(tick);var n=done
   (standalone()?'':'<button class="btn quiet" id="inst">Put the course on my home screen</button>')+
   '<button class="link" id="out">Not '+esc(S.user.first)+'? Switch person</button>');
   badge();
-  $("#next").onclick=function(){if(!S.signed&&!S.demo)rules();else if(nx)playLesson(nx);else if(!(S.exam&&S.exam.passed))exam();else if(!S.signed)rules();else{if(!S.cert){issueCert();mark()}cert(true)}};
-  var pick=function(e){var l=e.target.closest("li.open");if(l)playLesson(+l.dataset.m)};
+  $("#next").onclick=function(){if(resumeL)return playLesson(cu.n,true);if(resumeE)return exam(true);if(!S.signed&&!S.demo)rules();else if(nx)playLesson(nx);else if(!(S.exam&&S.exam.passed))exam();else if(!S.signed)rules();else{if(!S.cert){issueCert();mark()}cert(true)}};
+  var pick=function(e){var l=e.target.closest("li.open");if(l){var m=+l.dataset.m;playLesson(m,!!(S.cur&&S.cur.n===m))}};
   $(".mods").onclick=pick;$(".mods").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}};
   if($("#cert"))$("#cert").onclick=cert;if($("#rd"))$("#rd").onclick=function(){rules(true)};if($("#inst"))$("#inst").onclick=installHelp;if($("#dex"))$("#dex").onclick=exam;
   if($("#exd"))$("#exd").onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}S=load();welcome()};
@@ -321,10 +324,11 @@ var R=null,tick=null,CLIPS={},CLIPP={};
 function getClip(k){k=k||"clip";if(CLIPS[k])return Promise.resolve(CLIPS[k]);if(CLIPP[k])return CLIPP[k];var u="art/"+k+".mp4";
   CLIPP[k]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){CLIPS[k]=URL.createObjectURL(b);return CLIPS[k]}).catch(function(){CLIPP[k]=null;return u});return CLIPP[k]}
 function scorable(s){return ["haz","spot","sig","sort","order","q"].indexOf(s.t)>=0}
-function playLesson(n){var L=COURSE[n-1];L.steps.forEach(function(s){if(s.t==="clip")getClip(s.src)});prefetch(L.steps);
+function playLesson(n,resume){var L=COURSE[n-1];L.steps.forEach(function(s){if(s.t==="clip")getClip(s.src)});prefetch(L.steps);
   R={n:n,L:L,steps:L.steps,i:0,pts:0,max:L.steps.filter(scorable).length,secs:0,replay:isDone(n)||!!S.demo};xbtn.hidden=false;
+  var c=S.cur;if(resume&&c&&c.n===n&&c.i<L.steps.length){R.i=c.i;R.pts=c.pts||0;R.secs=c.secs||0}
   clearInterval(tick);tick=setInterval(function(){if(R&&document.visibilityState==="visible")R.secs++},1000);step()}
-xbtn.onclick=function(){ask(R&&R.exam?"Leave the exam? You’ll start it over next time.":"Leave this lesson? You’ll start it over next time.","Leave",function(){clearInterval(tick);R=null;home()})};
+xbtn.onclick=function(){ask(R&&R.exam?"Leave the exam? Your answers so far are saved. You’ll pick up at this question.":"Leave this lesson? It’s saved. You’ll pick up right here next time.","Leave",function(){clearInterval(tick);if(R&&S.cur){S.cur.secs=R.secs;save()}R=null;home()})};
 function frame(body,nextLabel){var pct=Math.round(R.i/(R.steps.length-1)*100);
   show('<div class="prog" role="progressbar" aria-label="Lesson progress" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'+body+
   '<div class="grow"></div><button class="btn" id="nx" disabled>'+(nextLabel||"Next")+'</button>');
@@ -334,7 +338,7 @@ function frame(body,nextLabel){var pct=Math.round(R.i/(R.steps.length-1)*100);
 function eb(){return '<span class="eyebrow">Lesson '+R.n+' · '+esc(R.L.t)+'</span>'}
 function againBtn(){return '<button class="again" id="ag"><span class="spk"><i></i><i></i><i></i></span>Hear it again</button>'}
 function img(k,alt){return '<div class="media"><img src="art/'+k+'.jpg" alt="'+esc(alt||"")+'" width="1280" height="720"></div>'}
-function step(){stopSay();var s=R.steps[R.i];({panel:sPanel,clip:sClip,haz:sHaz,spot:sSpot,sig:sSig,q:sQ,sort:sSort,order:sOrder,check:sCheck,hold:sHold,done:sDone})[s.t](s)}
+function step(){stopSay();var s=R.steps[R.i];if(s.t!=="done"){S.cur={n:R.n,i:R.i,pts:R.pts,secs:R.secs,at:Date.now()};save()}({panel:sPanel,clip:sClip,haz:sHaz,spot:sSpot,sig:sSig,q:sQ,sort:sSort,order:sOrder,check:sCheck,hold:sHold,done:sDone})[s.t](s)}
 function sPanel(s){var nx=frame(eb()+img(s.img)+'<p class="cap">'+s.c+'</p>'+againBtn());
   if(R.replay)nx.disabled=false;var en=function(){nx.disabled=false};say(s.a,en);$("#ag").onclick=function(){say(s.a,en)}}
 function sClip(s){var k=s.src||"clip";var nx=frame('<span class="eyebrow">Watch this</span><div class="media"><video id="v" poster="art/'+(s.poster||"poster")+'.jpg" playsinline preload="auto"></video><button class="playbig" id="pb" aria-label="Play the clip"><span><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#1E1206"/></svg></span></button></div><p class="cap">'+(s.c||'“Relax. I’ve got mirrors.” <em>Famous last words.</em>')+'</p>');
@@ -427,7 +431,7 @@ function sQ(s){var tried=0,done=false,last=R.steps[R.i+1]&&R.steps[R.i+1].t==="d
   $("#as").onclick=function(e){var b=e.target.closest(".ans");if(!b||done)return;sy.hidden=false;
     if(+b.dataset.i===s.ok){done=true;b.classList.add("good");if(!tried)R.pts++;sy.className="say good";sy.innerHTML="<b>Right.</b> "+esc(s.why);nx.disabled=false}
     else{tried++;b.classList.add("bad");sy.className="say bad";sy.innerHTML="<b>Nope.</b> Try again."}}}
-function sDone(s){clearInterval(tick);var n=R.n,k="m"+n,p=S.prog[k]||{tries:0,secs:0,best:0};
+function sDone(s){clearInterval(tick);delete S.cur;var n=R.n,k="m"+n,p=S.prog[k]||{tries:0,secs:0,best:0};
   S.prog[k]={done:true,best:Math.max(p.best||0,R.pts),max:R.max,last:R.pts,tries:(p.tries||0)+1,secs:(p.secs||0)+R.secs,at:Date.now()};mark();
   var m=Math.max(1,Math.round(R.secs/60)),pts=R.pts,mx=R.max,nl=nextLesson();R=null;xbtn.hidden=true;
   show('<div class="grow"></div><span class="tag">Lesson '+n+' done</span><div class="score"><b>'+pts+'/'+mx+'</b><span class="muted">first-try score · about '+m+' min</span></div>'+
@@ -439,13 +443,15 @@ function sDone(s){clearInterval(tick);var n=R.n,k="m"+n,p=S.prog[k]||{tries:0,se
 
 /* ---------- final exam ---------- */
 function pool(){var out=[];COURSE.forEach(function(L){L.steps.forEach(function(s){if(s.t==="q")out.push(s)})});return out}
-function exam(){if(nextLesson()&&!S.demo){home();return}
+function exam(resume){if(nextLesson()&&!S.demo){home();return}
+  var c=S.cur;if(resume&&c&&c.exam&&c.qs&&c.i<c.qs.length){R={exam:true,steps:c.qs.concat([{t:"x"}]),qs:c.qs,i:c.i,pts:c.pts||0,secs:c.secs||0,wrong:c.wrong||[]};xbtn.hidden=false;
+    clearInterval(tick);tick=setInterval(function(){if(R&&document.visibilityState==="visible")R.secs++},1000);eQ();return}
   var qs=shuffle(pool()).slice(0,EXAMN);
   R={exam:true,steps:qs.concat([{t:"x"}]),qs:qs,i:-1,pts:0,secs:0,wrong:[]};xbtn.hidden=false;
   clearInterval(tick);tick=setInterval(function(){if(R&&document.visibilityState==="visible")R.secs++},1000);
   show('<div class="grow"></div><span class="tag">Final exam</span><h2>'+EXAMN+' questions. '+PASS+' to pass.</h2><p class="muted">One try per question. You can take it again with new questions if you need to.</p><div class="grow"></div><button class="btn gold" id="go">Start the exam</button><button class="btn quiet" id="bk">Not now</button>',"center");
   say("exam");$("#go").onclick=function(){R.i=0;eQ()};$("#bk").onclick=home}
-function eQ(){stopSay();var s=R.qs[R.i],done=false,last=R.i===R.qs.length-1;
+function eQ(){stopSay();S.cur={exam:true,qs:R.qs,i:R.i,pts:R.pts,secs:R.secs,wrong:R.wrong,at:Date.now()};save();var s=R.qs[R.i],done=false,last=R.i===R.qs.length-1;
   var pct=Math.round(R.i/R.qs.length*100);
   show('<div class="prog" role="progressbar" aria-label="Exam progress" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div><span class="eyebrow">Question '+(R.i+1)+' of '+R.qs.length+'</span>'+img(s.img)+'<p class="cap">'+esc(s.q)+'</p><div class="stack" id="as">'+
   shuffle(s.a.map(function(a,i){return i})).map(function(i){return '<button class="ans" data-i="'+i+'">'+esc(s.a[i])+'</button>'}).join("")+'</div><p class="say" id="say" hidden></p><div class="grow"></div><button class="btn" id="nx" disabled>'+(last?"See my score":"Next")+'</button>');
@@ -455,7 +461,7 @@ function eQ(){stopSay();var s=R.qs[R.i],done=false,last=R.i===R.qs.length-1;
     else{R.wrong.push(s);b.classList.add("bad");app.querySelector('.ans[data-i="'+s.ok+'"]').classList.add("good");sy.className="say bad";sy.innerHTML="<b>Not this one.</b> "+esc(s.why)}
     nx.disabled=false};
   nx.onclick=function(){R.i++;if(R.i<R.qs.length)eQ();else eDone()}}
-function eDone(){clearInterval(tick);var pts=R.pts,pass=pts>=PASS,e=S.exam||{tries:0,best:0};
+function eDone(){clearInterval(tick);delete S.cur;var pts=R.pts,pass=pts>=PASS,e=S.exam||{tries:0,best:0};
   S.exam={tries:(e.tries||0)+1,best:Math.max(e.best||0,pts),last:pts,passed:!!(e.passed||pass),at:pass&&!e.passed?Date.now():(e.at||0),secs:(e.secs||0)+R.secs};mark();
   var wrong=R.wrong;R=null;xbtn.hidden=true;
   show('<div class="grow"></div><span class="tag">'+(pass?"Passed":"Not yet")+'</span><div class="score"><b>'+pts+'/'+EXAMN+'</b><span class="muted">'+PASS+' needed to pass</span></div>'+
