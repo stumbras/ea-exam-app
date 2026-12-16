@@ -131,7 +131,7 @@ function home(){var ms=DATA.movers.map(function(m){m._=info(m);return m}),c={all
   '<button class="tile" id="dm"><i class="ic">👀</i><b>Look at the course</b><span>Demo: every lesson open, nothing saved</span></button></div>'+
   '<div class="card" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>'+(FILTER==="all"?"Everyone":{cert:"Certified",prog:"In progress",none:"Not started",due:"Refresher due"}[FILTER])+' ('+shown.length+')</h3>'+(FILTER!=="all"?'<button class="btn quiet small" data-f="all">Show all</button>':'')+'</div>'+
   '<p class="muted small">Tap a name to see details, print a certificate, edit or delete.</p><input id="q" type="search" placeholder="Search by name or email" value="'+esc(Q)+'">'+
-  '<ul class="list" id="ros">'+(shown.length?shown.map(function(m){var i=m._;return '<li><button class="row" data-id="'+m.id+'"><span class="grow"><span class="nm">'+esc(m.first+" "+m.last)+'</span><br><span class="sub">'+esc(m.role||"Mover")+' · '+(m.signed?'rules signed':'rules NOT signed')+' · '+i.n+' of '+TOTAL+' lessons'+(m.cert?' · due '+fmt(i.due):'')+'</span><span class="bar2"><i style="width:'+(i.n/TOTAL*100)+'%"></i></span></span><span class="pill p-'+i.st+'">'+i.lbl+'</span></button></li>'}).join(""):'<li class="muted center" style="padding:20px">'+(ms.length?"Nobody here.":"No movers yet. Tap Invite movers to send the course.")+'</li>')+'</ul></div>'+
+  '<ul class="list" id="ros">'+(shown.length?shown.map(function(m){var i=m._;return '<li><button class="row" data-id="'+m.id+'"><span class="grow"><span class="nm">'+esc(m.first+" "+m.last)+'</span><br><span class="sub">'+esc(m.role||"Mover")+' · '+(m.signed?'rules signed':'rules NOT signed')+(lastRoad(m)&&lastRoad(m).pass?' · road ✓':'')+' · '+i.n+' of '+TOTAL+' lessons'+(m.cert?' · due '+fmt(i.due):'')+'</span><span class="bar2"><i style="width:'+(i.n/TOTAL*100)+'%"></i></span></span><span class="pill p-'+i.st+'">'+i.lbl+'</span></button></li>'}).join(""):'<li class="muted center" style="padding:20px">'+(ms.length?"Nobody here.":"No movers yet. Tap Invite movers to send the course.")+'</li>')+'</ul></div>'+
   '<details class="card"><summary style="font-weight:600;cursor:pointer;min-height:32px">Put this page on your phone or computer</summary><div class="small" style="display:flex;flex-direction:column;gap:8px;margin-top:10px">'+
   '<p><b>iPhone:</b> open in Safari, tap Share (square with arrow), then Add to Home Screen.</p><p><b>Android:</b> open in Chrome, tap ⋮, then Add to Home screen (or Install app).</p>'+
   '<p><b>Computer:</b> open in Chrome or Edge and click the install icon in the address bar, or just bookmark this page.</p><p class="muted">Or just use it in any browser: '+location.href.split("?")[0]+'</p></div></details>'+
@@ -156,13 +156,14 @@ function person(id){var m=DATA.movers.filter(function(x){return x.id===id})[0];i
   var d=sheet('<div class="hd"><h2>'+esc(m.first+" "+m.last)+'</h2><button class="x" aria-label="Close">✕</button></div><span class="pill p-'+i.st+'" style="align-self:flex-start">'+i.lbl+'</span>'+
   '<dl><dt>Role</dt><dd>'+esc(m.role||"Mover")+'</dd><dt>Email</dt><dd>'+esc(m.email)+'</dd><dt>Date of birth</dt><dd>'+esc(m.dob)+'</dd><dt>Started</dt><dd>'+fmt(m.created)+'</dd><dt>Lessons</dt><dd>'+i.n+' of '+TOTAL+'</dd><dt>Time in course</dt><dd>'+Math.round(i.secs/60)+' min</dd>'+
   '<dt>Final exam</dt><dd>'+(m.exam?(m.exam.passed?"Passed, best "+m.exam.best+" of 25":"Not passed yet, best "+m.exam.best+" of 25")+" ("+m.exam.tries+" tr"+(m.exam.tries===1?"y":"ies")+")":"Not taken")+'</dd>'+
-  '<dt>Rules signed</dt><dd>'+(m.signed?fmt(m.signed.at)+' as “'+esc(m.signed.name)+'”':"Not yet")+'</dd><dt>Certificate</dt><dd>'+(m.cert?esc(m.cert.no)+' · '+fmt(m.cert.at):"Not yet")+'</dd>'+(m.cert?'<dt>Refresher due</dt><dd>'+fmt(i.due)+'</dd>':'')+'</dl>'+
+  (function(){var rc=lastRoad(m);return '<dt>Road check</dt><dd>'+(rc?(rc.pass?'Passed ':'Needs practice ')+fmt(rc.at)+' by '+esc(rc.byName||rc.by):'Not yet')+'</dd>'})()+'<dt>Rules signed</dt><dd>'+(m.signed?fmt(m.signed.at)+' as “'+esc(m.signed.name)+'”':"Not yet")+'</dd><dt>Certificate</dt><dd>'+(m.cert?esc(m.cert.no)+' · '+fmt(m.cert.at):"Not yet")+'</dd>'+(m.cert?'<dt>Refresher due</dt><dd>'+fmt(i.due)+'</dd>':'')+'</dl>'+
   '<ul class="les">'+COURSE.map(function(L){var p=m.prog&&m.prog["m"+L.n];return '<li class="'+(p&&p.done?"d":"")+'"><i>'+(p&&p.done?"✓":L.n)+'</i>'+esc(L.t)+(p&&p.done?' <span class="muted">· '+p.best+'/'+p.max+' · '+fmt(p.at)+'</span>':'')+'</li>'}).join("")+'</ul>'+
   (m.cert?'<button class="btn gold" id="pc">Certificate (PDF)</button>':'')+(m.signed?'<button class="btn quiet" id="ps">Signed rules (PDF)</button>':'')+'<button class="btn quiet" id="pr">Full record (PDF)</button>'+
-  '<button class="btn quiet" id="ed">Edit name, email, birth date or job</button>'+
+  '<button class="btn" id="rc">🚚 Road check (behind the wheel)</button>'+(lastRoad(m)?'<button class="btn quiet" id="rcp">Road check (PDF)</button>':'')+'<button class="btn quiet" id="ed">Edit name, email, birth date or job</button>'+
   '<div class="grid"><button class="btn quiet small" id="ar" style="width:100%">Remove (can undo)</button><button class="btn quiet small" id="dl" style="width:100%;color:#FFB4B4;border-color:#5a2430">Delete forever</button></div>'+
   '<p class="muted small center">Test run? Use Delete forever.</p>');
   var nm=m.first+" "+m.last;
+  $("#rc",d).onclick=function(){d.remove();roadCheck(m)};if($("#rcp",d))$("#rcp",d).onclick=function(){pdfDoc([roadPage],[m]).then(function(x){x.save(nm+" - road check.pdf")})};
   if($("#pc",d))$("#pc",d).onclick=function(){pdfDoc([certPage],[m]).then(function(x){x.save(nm+" - Crew Safety certificate.pdf")})};
   if($("#ps",d))$("#ps",d).onclick=function(){pdfDoc([rulesPage],[m]).then(function(x){x.save(nm+" - signed safety rules.pdf")})};
   $("#pr",d).onclick=function(){pdfDoc([recordPage],[m]).then(function(x){x.save(nm+" - Crew Safety record.pdf")})};
@@ -188,6 +189,28 @@ function removedList(){var rm=DATA.removed||[];
     if(a)api("/admin/archive",{id:a.dataset.rs,undo:true}).then(function(j){d.remove();toast(j.ok?"Restored":"Could not restore");load()});
     if(z&&confirm("Delete forever? This cannot be undone."))api("/admin/delete",{id:z.dataset.dl}).then(function(j){d.remove();toast(j.ok?"Deleted":"Could not delete");load()})}}
 
+/* ---------- road check: a manager rides along or watches and signs off (behind the wheel) ---------- */
+var ROAD=["Did the pre-trip inspection (in the cab and walk-around)","Seat belt on, mirrors set, phone put away before moving","Backing with a spotter: stopped when the spotter was out of sight","Backing alone: got out and looked first, then backed slowly","Kept at least 4 seconds behind the vehicle ahead","Right turns: swung wide, checked mirrors, watched the curb side","At or below the speed limit, full stops, smooth braking","Knew the truck height and checked clearances","Parked safely: brake set, wheels chocked on a slope, hazards on","Did the end-of-day truck report"];
+function lastRoad(m){var r=m.road||[];return r.length?r[r.length-1]:null}
+function roadCheck(m){var d=sheet('<div class="hd"><h2>Road check</h2><button class="x" aria-label="Close">\u2715</button></div><p class="muted small">'+esc(m.first+" "+m.last)+' \u00B7 '+esc(m.role||"Mover")+'. Ride along or watch one short drive with backing. Tick what they did right.</p>'+
+  '<ul class="list" id="rci">'+ROAD.map(function(t,k){return '<li><label class="row" style="cursor:pointer"><input type="checkbox" data-k="'+k+'" style="width:26px;height:26px;flex:none"><span class="grow">'+esc(t)+'</span></label></li>'}).join("")+'</ul>'+
+  '<div><label for="rtk">Truck (optional)</label><input id="rtk" placeholder="For example: 26 ft #4"></div>'+
+  '<div><label for="rnt">Notes (optional)</label><input id="rnt" placeholder="What to practice next"></div>'+
+  '<div><label for="rnm">Your name (signs the check)</label><input id="rnm" value="'+esc(ME.name||"")+'"></div>'+
+  '<p class="err" id="rer"></p><div class="grid"><button class="btn gold" id="rpass">\u2713 Passed</button><button class="btn quiet" id="rmore">Needs more practice</button></div>');
+  function save(pass){var items=[].map.call(d.querySelectorAll("#rci input"),function(x){return x.checked}),n=items.filter(Boolean).length,nm=$("#rnm",d).value.trim();
+    if(!nm){$("#rer",d).textContent="Type your name to sign.";return}
+    if(pass&&n<ROAD.length&&!confirm("Only "+n+" of "+ROAD.length+" are ticked. Mark it passed anyway?"))return;
+    api("/admin/road",{id:m.id,items:items,pass:pass,notes:$("#rnt",d).value,truck:$("#rtk",d).value,byName:nm}).then(function(j){if(j.ok){d.remove();toast(pass?"Road check passed and saved":"Saved: needs more practice");load()}else $("#rer",d).textContent="Could not save. Try again."})}
+  $("#rpass",d).onclick=function(){save(true)};$("#rmore",d).onclick=function(){save(false)}}
+function roadPage(doc,m){var w=doc.internal.pageSize.getWidth(),rc=lastRoad(m),y=head(doc,"Road check: "+m.first+" "+m.last,(m.role||"Mover")+" \u00B7 "+m.email);
+  if(!rc){doc.setFontSize(11);doc.text("No road check on file yet.",40,y);foot(doc);return}
+  doc.setFontSize(11);doc.setFont("helvetica","bold");doc.text("Result: "+(rc.pass?"PASSED":"NEEDS MORE PRACTICE"),40,y);y+=18;doc.setFont("helvetica","normal");doc.setFontSize(10);
+  doc.text("Date: "+new Date(rc.at).toLocaleString("en-US")+(rc.truck?"    Truck: "+rc.truck:""),40,y);y+=20;
+  ROAD.forEach(function(t,k){y=line(doc,y);doc.text((rc.items[k]?"[X]  ":"[  ]  ")+t,50,y);y+=15});y+=8;
+  if(rc.notes){var nt=doc.splitTextToSize("Notes: "+rc.notes,w-80);doc.text(nt,40,y);y+=nt.length*13+8}
+  doc.text("Checked and signed electronically by: "+(rc.byName||"")+" ("+rc.by+")",40,y);y+=26;doc.text("Signature: ______________________________   Date: ______________",40,y);foot(doc)}
+
 /* ---------- invites ---------- */
 function invite(){var d=sheet('<div class="hd"><h2>Invite movers</h2><button class="x" aria-label="Close">✕</button></div><p class="muted">One link works for the whole crew. Add a name if you want to track who you sent it to.</p>'+
   '<div><label for="in">Name (optional)</label><input id="in" placeholder="For example: Juan Perez"></div><button class="btn gold" id="mk">Make the invite link</button><div id="out2"></div>');
@@ -210,9 +233,9 @@ function managers(){api("/admin/me").then(function(j){if(j.ok)ADMINS=j.admins;
   [].forEach.call(d.querySelectorAll("[data-rm]"),function(b){b.onclick=function(){if(!confirm("Remove "+b.dataset.rm+" as a manager?"))return;api("/admin/removeadmin",{email:b.dataset.rm}).then(function(j){d.remove();toast(j.ok?"Removed":"Could not remove");managers()})}})})}
 
 /* ---------- roster as a table: Excel and Google Sheet ---------- */
-var HEAD=["First name","Last name","Email","Date of birth","Role","Status","Rules signed","Signed as","Lessons done","Exam best (of 25)","Exam passed","Certificate no.","Certified on","Refresher due","Started","Last activity"];
+var HEAD=["First name","Last name","Email","Date of birth","Role","Status","Rules signed","Signed as","Lessons done","Exam best (of 25)","Exam passed","Road check","Road check date","Checked by","Certificate no.","Certified on","Refresher due","Started","Last activity"];
 function d10(t){if(!t)return "";var d=new Date(t);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
-function rows(){return DATA.movers.map(function(m){var i=info(m);return [m.first,m.last,m.email,m.dob,m.role||"Mover",i.lbl,m.signed?d10(m.signed.at):"NOT SIGNED",m.signed?m.signed.name:"",i.n+" of "+TOTAL,m.exam?m.exam.best:"",m.exam&&m.exam.passed?"Yes":"No",m.cert?m.cert.no:"",m.cert?d10(m.cert.at):"",m.cert?d10(i.due):"",d10(m.created),d10(m.updated)]})}
+function rows(){return DATA.movers.map(function(m){var i=info(m);return [m.first,m.last,m.email,m.dob,m.role||"Mover",i.lbl,m.signed?d10(m.signed.at):"NOT SIGNED",m.signed?m.signed.name:"",i.n+" of "+TOTAL,m.exam?m.exam.best:"",m.exam&&m.exam.passed?"Yes":"No",(function(){var rc=lastRoad(m);return rc?(rc.pass?"Passed":"Needs practice"):"Not yet"})(),lastRoad(m)?d10(lastRoad(m).at):"",lastRoad(m)?(lastRoad(m).byName||lastRoad(m).by):"",m.cert?m.cert.no:"",m.cert?d10(m.cert.at):"",m.cert?d10(i.due):"",d10(m.created),d10(m.updated)]})}
 function csv(){return [HEAD].concat(rows()).map(function(r){return r.map(function(v){v=String(v==null?"":v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")}).join("\r\n")}
 var xl=null;function xlsxLib(){if(xl)return xl;xl=new Promise(function(res,rej){var s2=document.createElement("script");s2.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s2.onload=function(){res(window.XLSX)};s2.onerror=function(){xl=null;rej()};document.head.appendChild(s2)});return xl}
 function excelBlob(){return xlsxLib().then(function(X){var ws=X.utils.aoa_to_sheet([HEAD].concat(rows()));var wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,"Crew roster");return new Blob([X.write(wb,{type:"array",bookType:"xlsx"})],{type:"application/octet-stream"})}).catch(function(){return null})}
@@ -253,7 +276,7 @@ function rulesPage(doc,m){var w=doc.internal.pageSize.getWidth(),y=head(doc,"Saf
   doc.text("Signed electronically by typing the full name: “"+(m.signed?m.signed.name:"")+"”",40,y);y+=14;doc.text("Date signed: "+(m.signed?new Date(m.signed.at).toLocaleString("en-US"):""),40,y);y+=14;
   doc.text("Date of birth: "+m.dob+"    Record id: "+m.id,40,y);y+=26;doc.text("Supervisor: ______________________________   Date: ______________",40,y);foot(doc)}
 function recordPage(doc,m){var w=doc.internal.pageSize.getWidth(),i=info(m),y=head(doc,"Training record: "+m.first+" "+m.last,(m.role||"Mover")+" · "+m.email+" · born "+m.dob+" · status: "+i.lbl);
-  var kv=[["Started",fmt(m.created)],["Lessons done",i.n+" of "+TOTAL],["Time in course",Math.round(i.secs/60)+" minutes"],["Final exam",m.exam?(m.exam.passed?"Passed":"Not passed")+", best "+m.exam.best+" of 25, "+m.exam.tries+" attempt(s)":"Not taken"],["Rules signed",m.signed?fmt(m.signed.at)+" as “"+m.signed.name+"”":"Not yet"],["Certificate",m.cert?m.cert.no+", "+fmt(m.cert.at):"Not yet"],["Refresher due",m.cert?fmt(i.due):"—"]];
+  var kv=[["Started",fmt(m.created)],["Lessons done",i.n+" of "+TOTAL],["Time in course",Math.round(i.secs/60)+" minutes"],["Final exam",m.exam?(m.exam.passed?"Passed":"Not passed")+", best "+m.exam.best+" of 25, "+m.exam.tries+" attempt(s)":"Not taken"],["Rules signed",m.signed?fmt(m.signed.at)+" as “"+m.signed.name+"”":"Not yet"],["Certificate",m.cert?m.cert.no+", "+fmt(m.cert.at):"Not yet"],["Refresher due",m.cert?fmt(i.due):"—"],["Road check",lastRoad(m)?(lastRoad(m).pass?"Passed":"Needs practice")+", "+fmt(lastRoad(m).at)+" by "+(lastRoad(m).byName||lastRoad(m).by):"Not yet"]];
   doc.setFontSize(10);kv.forEach(function(r){doc.setFont("helvetica","bold");doc.text(r[0],40,y);doc.setFont("helvetica","normal");doc.text(String(r[1]),150,y);y+=15});y+=10;
   doc.setFont("helvetica","bold");doc.text("Lesson",40,y);doc.text("First-try score",330,y);doc.text("Tries",430,y);doc.text("Completed",480,y);y+=6;doc.setDrawColor(200);doc.line(40,y,w-40,y);y+=14;doc.setFont("helvetica","normal");
   COURSE.forEach(function(L){var p=m.prog&&m.prog["m"+L.n];y=line(doc,y);doc.text(L.n+". "+L.t,40,y);doc.text(p&&p.done?p.best+" of "+p.max:"—",330,y);doc.text(p?String(p.tries||0):"—",430,y);doc.text(p&&p.done?fmt(p.at):"Not done",480,y);y+=15});
@@ -269,10 +292,11 @@ function pdfRoster(){return lib().then(function(P){var doc=new P({orientation:"l
 function pdfPacket(){return lib().then(function(P){var doc=new P({unit:"pt",format:"letter"}),w=doc.internal.pageSize.getWidth(),ms=DATA.movers.slice(),cs=ms.filter(function(m){return m.cert});
   var y=head(doc,"Driver and crew safety program","Summary for insurance carriers · printed "+fmt(Date.now()));
   function para(t,b,size){var s=doc.splitTextToSize(t,w-80);y=line(doc,y,s.length*14);doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(size||10);doc.text(s,40,y);y+=s.length*14+6}
-  para("Every Moving Brothers LLC mover and driver completes an online course before working, passes a final exam, signs the company safety rules and repeats the course every 12 months and after any at-fault incident. Records are kept on a central server and in the company's Google Drive.");
+  para("Every Moving Brothers LLC mover and driver completes an online course before working, passes a final exam, signs the company safety rules, gets a behind-the-wheel road check signed by a manager, and repeats the course every 12 months and after any at-fault incident. Records are kept on a central server and in the company's Google Drive.");
   para("Course: "+TOTAL+" short lessons with voiced cartoon panels, tap tasks and picture quizzes, then a 25-question final exam (20 needed to pass, retakes use new questions).",false);
   COURSE.forEach(function(L){para(L.n+". "+L.t)});
   y+=6;var c={cert:0,soon:0,over:0,prog:0,none:0};ms.forEach(function(m){c[info(m).st]++});
+  var rd=ms.filter(function(m){var x=lastRoad(m);return x&&x.pass}).length;para("Road checks passed: "+rd+" of "+ms.length+".",true,11);
   para("Crew status today: "+ms.length+" people · "+(c.cert+c.soon)+" certified and current · "+c.soon+" refresher due within 30 days · "+c.over+" overdue · "+c.prog+" in progress · "+c.none+" not started.",true,11);
   para("This is Moving Brothers LLC's own documented safety program. It is not a state-approved or nationally accredited defensive-driving certificate.",false,9);
   foot(doc);doc.addPage("letter","portrait");y=50;doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("Signed company safety rules (text)",40,y);y+=22;var n=0;
@@ -306,6 +330,7 @@ function driveSave(interactive,openSheet){var win=openSheet?window.open("about:b
       DATA.movers.forEach(function(m){var nm=m.first+" "+m.last+" ("+m.email+")";
         if(m.cert)jobs.push(function(){return pdfDoc([certPage],[m]).then(function(d){return putFile(nm+" - certificate "+m.cert.no+".pdf",f[0],d.output("blob"))})});
         if(m.signed)jobs.push(function(){return pdfDoc([rulesPage],[m]).then(function(d){return putFile(nm+" - signed rules.pdf",f[1],d.output("blob"))})});
+        if(lastRoad(m))jobs.push(function(){return pdfDoc([roadPage],[m]).then(function(d){return putFile(nm+" - road check.pdf",f[2],d.output("blob"))})});
         jobs.push(function(){return pdfDoc([recordPage],[m]).then(function(d){return putFile(nm+" - training record.pdf",f[2],d.output("blob"))})})});
       var k=0;function next(){if(k>=jobs.length)return Promise.resolve();if(st)st.textContent="Saving to Google Drive… "+(k+1)+" of "+jobs.length;return jobs[k++]().then(next)}
       return next()})}).then(function(){try{localStorage.setItem("mbdrive_at",Date.now())}catch(e){}busy=false;if(b)b.disabled=false;if(st)st.textContent=driveStatus();toast("Saved to Google Drive")})
