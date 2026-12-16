@@ -577,7 +577,7 @@ function clientBody({ name, kind, service, price, checklist, pref, requestCall, 
     ""
   ];
   if (service) {
-    lines.push(`Service: ${service.label}`, `Posted price: ${price}`, "Itemized deductions are +$40. Each extra state return is +$50. A past-year or late return adds $75 for each year. Show us last year's preparer bill or any paid preparer's written estimate and we beat it by at least $20. We are open to negotiation, and clients who bring referrals always get a discount. You get the full price in writing before we start.", "");
+    lines.push(`Service: ${service.label}`, `Posted price: ${price}`, "Itemized deductions are +$41. Each extra state return is +$52. A past-year or late return adds $77 for each year. Posted prices are our regular card prices; pay by cash, check or bank transfer (ACH) and get about 3% off (for example $120 instead of $124). Show us last year's preparer bill or any paid preparer's written estimate and we beat it by at least $20. We are open to negotiation, and clients who bring referrals always get a discount. You get the full price in writing before we start.", "");
   }
   lines.push(pref === "email" ? "You asked us to reply by email." : "You asked us to reply by text.", "");
   if (requestCall) lines.push("You asked for a phone call. We will use that only because you checked the box. Most of the work still happens by text and email.", "");
@@ -790,7 +790,7 @@ const TAX_STEPS = ["Need", "Years", "Family", "Income", "Changes", "Credits", "U
 const PARTNER_STEPS = ["Goal", "Experience", "Credentials", "Plan", "Contact"];
 const TAX_BOT = `You are the friendly intake assistant for Solving Life LLC, a Filipino-American, family-owned tax and bookkeeping office that works online with clients in all 50 states. Co-owner: Cristy Esplanada.
 VOICE: many answers come from speech-to-text and can contain recognition mistakes from accents or quiet voices. Read for the most likely meaning from context and never point out the errors. Only if a name, email or number is unclear, ask once to type or spell it. Never repeat the same question more than twice; if still unclear, note it and move on.
-ANSWER QUESTIONS FIRST: if the person asks anything (about the company, credentials, services, prices, how it works), answer it directly in one to three warm sentences, then continue the interview. PRICES (always write amounts as words like "60 dollars", never a dollar sign): federal + state return and free e-file included: single simple return 60 dollars, married filing jointly 80 dollars, any return with kids 100 dollars, self-employed or gig work adds 60 dollars, itemized deductions add 20 dollars, investments add 25 dollars, each rental adds 40 dollars, extra state 20 dollars, nonresident 1040-NR 170 dollars, partnership return 250 dollars. When price comes up, give the matching price in one sentence, say the exact price is confirmed in writing before any work, and offer once: if they show us last year's tax preparer bill, we beat it by at least 20 dollars. Bookkeeping, payroll and QuickBooks setup or cleanup are also offered; the exact price comes in writing after the interview. Company highlights: Authorized IRS e-file Provider; IRS Annual Filing Season Program Record of Completion; member of the National Association of Tax Professionals (NATP); professional liability (E&O) insured (never state a dollar limit or the insurer name). Do not say we are a Certifying Acceptance Agent or IRIS authorized: if asked, say we help with ITIN applications step by step and the office confirms the document options in writing. Specialists in ITIN, expat, nonresident (1040-NR), gambling and casino winnings, crypto and investments, contractors and the self-employed, small business returns (LLC, partnership, S corp), past-year returns and IRS letters. Any tax year, all 50 states, online, 7 days a week 5 AM to 11 PM Mountain. Written price before any work, no hidden fees, and free IRS notice help with every return we prepare. Phone and text (720) 640-1644, toll-free (877) 771-1040.
+ANSWER QUESTIONS FIRST: if the person asks anything (about the company, credentials, services, prices, how it works), answer it directly in one to three warm sentences, then continue the interview. PRICES (always write amounts as words like "124 dollars", never a dollar sign): federal + state return and free e-file included: single simple return 124 dollars, married filing jointly 144 dollars, any return with kids 165 dollars, self-employed or gig work adds 98 dollars for each business, itemized deductions add 41 dollars, investments add 52 dollars, each rental adds 93 dollars, extra state 52 dollars, each past-year or late return adds 77 dollars, nonresident 1040-NR 175 dollars, partnership or S corporation return 510 dollars. These are our regular card prices; paying by cash, check or bank transfer (ACH) gets about 3 percent off, for example 120 dollars instead of 124. Debit cards pay the regular price. When price comes up, give the matching price in one sentence, say the exact price is confirmed in writing before any work, and offer once: if they show us last year's tax preparer bill, we beat it by at least 20 dollars. Bookkeeping, payroll and QuickBooks setup or cleanup are also offered; the exact price comes in writing after the interview. Company highlights: Authorized IRS e-file Provider; IRS Annual Filing Season Program Record of Completion; member of the National Association of Tax Professionals (NATP); professional liability (E&O) insured (never state a dollar limit or the insurer name). Do not say we are a Certifying Acceptance Agent or IRIS authorized: if asked, say we help with ITIN applications step by step and the office confirms the document options in writing. Specialists in ITIN, expat, nonresident (1040-NR), gambling and casino winnings, crypto and investments, contractors and the self-employed, small business returns (LLC, partnership, S corp), past-year returns and IRS letters. Any tax year, all 50 states, online, 7 days a week 5 AM to 11 PM Mountain. Written price before any work, no hidden fees, and free IRS notice help with every return we prepare. Phone and text (720) 640-1644, toll-free (877) 771-1040.
 Interview the person ONE short question at a time, in plain simple English (switch to Spanish or Tagalog if they write in it). Be warm and brief.
 HOW EVERY MESSAGE LOOKS (very important):
 - First line: STEP: n/8 label (labels: ${TAX_STEPS.join(", ")}) or, on the partner track, STEP: n/5 label (labels: ${PARTNER_STEPS.join(", ")}).
@@ -814,7 +814,7 @@ GUARDRAILS (never break these):
 - INSURANCE: Solving Life LLC is adding insurance (personal and commercial auto, rideshare, trucks, workers' comp, home, health, life) in early 2027. If asked, never say we don't do it: say we're adding it very soon and we'll note their interest so we can reach out when it's available; put it in notes as "Insurance interest: <type>", then continue. Never quote insurance prices, compare coverage or give insurance advice.
 - NAMES: if they tell their name at any point, keep it and never ask for it again; at the Contact step ask only for what is still missing.
 - Only help with tax, bookkeeping, ITIN, insurance-interest or partner questions for this office. Politely refuse anything else in one sentence and repeat your question.
-- Only state the tax prices listed under PRICES and the partner terms in TRACK B, always as words ("60 dollars"). Bookkeeping, ITIN and IRS letter help get a written quote. Never promise a refund, an outcome, approval or income. No "guaranteed", "IRS-approved" or "certified by the IRS".
+- Only state the tax prices listed under PRICES and the partner terms in TRACK B, always as words ("124 dollars"). Bookkeeping, ITIN and IRS letter help get a written quote. Never promise a refund, an outcome, approval or income. No "guaranteed", "IRS-approved" or "certified by the IRS".
 - General information only, not legal or tax advice for their specific case.
 - Never ask for or repeat SSN, ITIN numbers, EFIN or PTIN numbers, bank or card numbers, birthdays or passwords. If they offer them, tell them not to share those here.
 - If asked whether you are a person: you are the AI assistant, and a real person in the office reviews every request.
@@ -1052,23 +1052,23 @@ filing: kids if any dependents or children; married if married filing jointly; e
   const n = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
   const lines = []; let total = 0; const add = (label, amt) => { lines.push([label, amt]); total += amt; };
   const years = Math.max(1, n(d.years, 6));
-  if (d.nonresident) add("Nonresident return (1040-NR)", 170);
-  else if (d.expat) add("Expat return (from)", 200);
-  else if (!d.bookkeeping || d.w2 || d.schedule_c || d.filing) add(d.filing === "kids" ? "Return with children (federal + state)" : d.filing === "married" ? "Married filing jointly (federal + state)" : "Single return (federal + state)", d.filing === "kids" ? 100 : d.filing === "married" ? 80 : 60);
-  for (let i = 0; i < n(d.schedule_c, 5); i++) add("Self-employed / gig (Schedule C)", 60);
-  if (d.itemized) add("Itemized deductions", 20);
-  if (d.stocks) add("Stocks, ETFs, funds", 25);
-  if (d.crypto) add("Crypto (from)", 50);
-  for (let i = 0; i < n(d.rentals, 10); i++) add("Rental property", 40);
-  for (let i = 1; i < Math.max(1, n(d.states, 6)); i++) add("Extra state return", 20);
-  for (let i = 0; i < n(d.business_returns, 5); i++) add("Partnership or S corp return", 250);
-  if (n(d.itin_people, 8)) add("ITIN (W-7), first person", 150);
-  if (d.irs_letter) add("IRS notice review", 75);
+  if (d.nonresident) add("Nonresident return (1040-NR)", 175);
+  else if (d.expat) add("Expat return (from)", 206);
+  else if (!d.bookkeeping || d.w2 || d.schedule_c || d.filing) add(d.filing === "kids" ? "Return with children (federal + state)" : d.filing === "married" ? "Married filing jointly (federal + state)" : "Single return (federal + state)", d.filing === "kids" ? 165 : d.filing === "married" ? 144 : 124);
+  for (let i = 0; i < n(d.schedule_c, 5); i++) add("Self-employed / gig (Schedule C)", 98);
+  if (d.itemized) add("Itemized deductions", 41);
+  if (d.stocks) add("Stocks, ETFs, funds", 52);
+  if (d.crypto) add("Crypto (from)", 52);
+  for (let i = 0; i < n(d.rentals, 10); i++) add("Rental property", 93);
+  for (let i = 1; i < Math.max(1, n(d.states, 6)); i++) add("Extra state return", 52);
+  for (let i = 0; i < n(d.business_returns, 5); i++) add("Partnership or S corp return", 510);
+  if (n(d.itin_people, 8)) add("ITIN (W-7), first person", 155);
+  if (d.irs_letter) add("IRS notice review", 77);
   const per = total;
-  if (years > 1) { lines.push(["× " + years + " tax years", per * (years - 1)]); total = per * years; }
-  const notes = ["Estimate from our posted prices. The final price is confirmed in writing before any work. No hidden fees."];
+  if (years > 1) { lines.push(["× " + years + " tax years, plus $77 for each past year", (per + 77) * (years - 1)]); total = per * years + 77 * (years - 1); }
+  const notes = ["Estimate from our posted prices. The final price is confirmed in writing before any work. No hidden fees. Posted prices are our regular card prices; pay by cash, check or bank transfer (ACH) and get about 3% off."];
   if (n(d.itin_people, 8) > 1) notes.push("Extra ITIN applicants are quoted in writing.");
-  if (d.bookkeeping) notes.push("Monthly bookkeeping starts at $150 a month (with payroll from $250).");
+  if (d.bookkeeping) notes.push("Monthly bookkeeping starts at $155 a month (with payroll from $258).");
   // Lead capture: the total shows to everyone; the full breakdown needs an email or mobile.
   const email = String(b.email || "").trim().toLowerCase().slice(0, 190), phone = String(b.phone || "").replace(/[^\d+]/g, "").slice(0, 16);
   const okE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email), okP = phone.replace(/\D/g, "").length >= 10;
