@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crew Safety Course · Moving Brothers LLC</title>
+<meta name="claude:search" content="Crew Safety Course for Moving Brothers LLC movers, helpers and drivers. A phone-first training app with a short cartoon clip, voiced comic panels, tap tasks and a quick quiz about backing up a box truck with a spotter. Dark navy and gold look; also called a driver safety course or mover training.">
+<meta name="description" content="Moving Brothers LLC crew safety course for movers, helpers and drivers.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1B33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="art/icon-192.png">
+<link rel="apple-touch-icon" href="art/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Crew Safety">
+<link rel="preload" href="fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--navy:#0A1B33;--navy-2:#13294B;--line:#22385C;--text:#F6F1E7;--muted:#A9B6C9;--brand:#0E7C66;--brand-2:#0A5F4E;--gold:#F4B740;--gold-ink:#3B2A00;--err:#E5484D;--ok:#2FBF71}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--navy);color:var(--text);font:400 18px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body{min-height:100dvh;display:flex;flex-direction:column}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,9vw,48px)}h2{font-size:clamp(26px,7vw,34px)}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.top{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 20px 12px;border-bottom:1px solid var(--line)}
+.top .bar{width:6px;height:28px;background:var(--gold);border-radius:3px;flex:none}
+.top b{font-weight:600;font-size:15px;letter-spacing:.02em}
+.top span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.top .x[hidden]{display:none}
+.top .x{margin-left:auto;width:44px;height:44px;border-radius:999px;background:var(--navy-2);font-size:20px;display:grid;place-items:center}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:20px 20px 28px;display:flex;flex-direction:column;gap:18px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:14px 20px max(16px,env(safe-area-inset-bottom))}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:14px 24px;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:20px;transition:transform .12s,background .15s,opacity .2s;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.btn:active{transform:scale(.97);background:var(--brand-2)}
+.btn:focus-visible,.ans:focus-visible,.tapzone:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn[disabled]{opacity:.38;box-shadow:none;pointer-events:none}
+.btn.gold{background:var(--gold);color:var(--gold-ink)}
+.btn.quiet{background:var(--navy-2);box-shadow:none;font-size:17px;min-height:52px;color:var(--text)}
+.link{color:var(--muted);text-decoration:underline;font-size:16px;padding:10px;align-self:center}
+.eyebrow{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--muted)}
+.card{background:var(--navy-2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.media{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 24px 60px rgba(0,0,0,.4);border:2px solid #000}
+.media img,.media video{display:block;width:100%;height:100%;object-fit:cover}
+.hero{margin:-20px -20px 0;border-radius:0 0 28px 28px;border:0;aspect-ratio:16/10}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,27,51,0) 45%,rgba(10,27,51,.92))}
+.tag{display:inline-block;background:var(--gold);color:var(--gold-ink);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:6px;transform:rotate(-2deg)}
+label{display:block;font-size:15px;font-weight:600;color:var(--muted);margin:0 0 6px}
+input,select{width:100%;height:56px;border-radius:12px;border:2px solid var(--line);background:var(--navy);color:var(--text);font:400 19px Outfit,system-ui,sans-serif;padding:0 14px;color-scheme:dark}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.roles button{height:56px;border-radius:12px;background:var(--navy);border:2px solid var(--line);font-weight:600}
+.roles button[aria-pressed=true]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.err{color:#FFB4B4;font-size:16px;min-height:24px}
+.prog{height:10px;border-radius:999px;background:var(--navy-2);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .35s}
+.count{display:flex;align-items:baseline;gap:10px}
+.count b{font-family:Fraunces,Georgia,serif;font-size:56px;line-height:1;color:var(--gold)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.badge i{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.badge.ok i{background:var(--ok)}
+.mods{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mods li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--navy-2);border:1px solid var(--line);font-size:17px}
+.mods li.lock{opacity:.5}
+.mods .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--navy);font-weight:600;font-size:15px}
+.mods li.open .n{background:var(--gold);color:var(--gold-ink)}
+.mods li.done .n{background:var(--ok);color:#04200f}
+.mods small{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+.mods li.open{border-color:var(--gold);cursor:pointer}
+.cap{font-size:22px;line-height:1.3;font-weight:600;text-wrap:balance}
+.cap em{font-style:normal;color:var(--gold)}
+.again{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--navy-2);border-radius:999px;padding:10px 16px;font-size:16px;font-weight:600}
+.spk{display:inline-flex;gap:3px;align-items:flex-end;height:16px}
+.spk i{width:4px;background:var(--gold);border-radius:2px;height:6px}
+.playing .spk i{animation:eq .7s infinite ease-in-out}
+.playing .spk i:nth-child(2){animation-delay:.15s}.playing .spk i:nth-child(3){animation-delay:.3s}
+@keyframes eq{0%,100%{height:5px}50%{height:16px}}
+.grow{flex:1}
+.playbig{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,27,51,.35)}
+.playbig span{width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.playbig svg{margin-left:6px}
+.tapimg{cursor:crosshair;touch-action:manipulation}
+.mark{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;border:4px solid var(--gold);background:rgba(244,183,64,.25);display:grid;place-items:center;color:#fff;font-weight:600;font-size:22px;text-shadow:0 1px 3px #000;animation:pop .3s}
+.miss{position:absolute;transform:translate(-50%,-50%);pointer-events:none;color:var(--err);font-size:34px;font-weight:600;text-shadow:0 1px 4px #000;animation:fade 1s forwards}
+.hint{position:absolute;border:3px dashed #fff;border-radius:12px;pointer-events:none;animation:pulse 1s infinite}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.3)}}
+@keyframes fade{to{opacity:0;transform:translate(-50%,-90%)}}
+@keyframes pulse{50%{opacity:.25}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ans{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;padding:12px 18px;border-radius:16px;background:var(--navy-2);border:2px solid var(--line);font-size:19px;font-weight:600}
+.ans.bad{border-color:var(--err);background:#3a1620;animation:shake .3s}
+.ans.good{border-color:var(--ok);background:#0f3a2a}
+.stack{display:flex;flex-direction:column;gap:10px}
+.say{border-left:4px solid var(--gold);padding:10px 14px;background:var(--navy-2);border-radius:0 12px 12px 0;font-size:17px;min-height:48px}
+.say.bad{border-color:var(--err)}.say.good{border-color:var(--ok)}
+.thirds{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.tapzone{border-radius:10px}
+.tapzone.good{box-shadow:inset 0 0 0 5px var(--ok);background:rgba(47,191,113,.22)}
+.tapzone.bad{box-shadow:inset 0 0 0 5px var(--err);background:rgba(229,72,77,.25)}
+svg.yard{width:100%;height:auto;display:block;border-radius:18px;background:#1b2636;border:2px solid #000}
+.spot{cursor:pointer;outline:none}
+.spot:focus-visible circle{stroke:#fff;stroke-width:5}
+.spot circle{fill:var(--gold);stroke:#000;stroke-width:3}
+.spot text{font:600 26px Outfit,sans-serif;fill:var(--gold-ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.spot.bad circle{fill:var(--err)}.spot.good circle{fill:var(--ok)}
+.score{text-align:center}
+.score b{font-family:Fraunces,Georgia,serif;font-size:88px;line-height:1;color:var(--gold);display:block}
+.center{text-align:center;align-items:center}
+.sheet{position:fixed;inset:0;background:rgba(4,12,24,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:9}
+.sheet>div{width:100%;max-width:520px;background:var(--navy-2);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;margin-bottom:env(safe-area-inset-bottom)}
+.sheet p{font-size:20px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:700px){main{padding-top:32px}.hero{margin:0;border-radius:28px}}
+</style>
+</head>
+<body>
+<header class="top"><i class="bar"></i><div><b>Moving Brothers LLC</b><span>Crew Safety Course</span></div><button class="x" id="xbtn" hidden aria-label="Leave this lesson">✕</button></header>
+<main id="app"></main>
+<footer>Built by Solving Life LLC</footer>
+<script>
+"use strict";
+/* Crew Safety Course. State lives on this phone (localStorage) and syncs when online. */
+var SYNC_URL="";            /* set when the sync service is live; empty = keep on this phone only */
+var KEY="mb_crew_v1", TOTAL=14;
+var MODS=["Why this matters","Know your truck","Walk-around check","Backing: get out and look","The spotter rule","Alleys, narrow streets, tight turns","Parking and loading zones","Low clearances","Defensive driving","Warm-up and stretches","Safe lifting and carrying","Protecting your body","Health habits on the job","Incidents and near misses"];
+var READY={5:1};
+var $=function(s,r){return (r||document).querySelector(s)};
+var app=$("#app"), xbtn=$("#xbtn");
+var S=load();
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.user)return s}catch(e){}return {id:"",user:null,prog:{},dirty:false,synced:0}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rid(){var a=new Uint8Array(12);(window.crypto||window.msCrypto).getRandomValues(a);return Array.prototype.map.call(a,function(b){return ("0"+b.toString(16)).slice(-2)}).join("")}
+function doneCount(){var n=0;for(var k in S.prog)if(S.prog[k]&&S.prog[k].done)n++;return n}
+function show(html,cls){app.className=cls||"";app.innerHTML=html;window.scrollTo(0,0)}
+
+function ask(text,yes,cb){var d=document.createElement("div");d.className="sheet";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+  d.innerHTML='<div><p>'+esc(text)+'</p><button class="btn" data-y="1">'+esc(yes)+'</button><button class="btn quiet">Stay here</button></div>';
+  d.onclick=function(e){var b=e.target.closest("button");if(!b&&e.target!==d)return;d.remove();if(b&&b.dataset.y)cb()};document.body.appendChild(d);d.querySelector("button").focus()}
+
+/* ---------- audio ---------- */
+var au=new Audio();au.preload="auto";
+function say(name,onend){stopSay();au.src="audio/"+name+".mp3";var fired=false;
+  function fin(){if(fired)return;fired=true;clearTimeout(t);document.body.classList.remove("playing");onend&&onend()}
+  au.onended=fin;au.onerror=fin;var t=setTimeout(fin,16000);
+  var p=au.play();document.body.classList.add("playing");if(p&&p.catch)p.catch(function(){document.body.classList.remove("playing");setTimeout(fin,2500)})}
+function stopSay(){au.onended=au.onerror=null;try{au.pause()}catch(e){}document.body.classList.remove("playing")}
+
+/* ---------- sync ---------- */
+function mergeProg(a,b){var o={},k;for(k in a)o[k]=a[k];for(k in b){var x=o[k],y=b[k];if(!x){o[k]=y;continue}
+  o[k]={done:!!(x.done||y.done),best:Math.max(x.best||0,y.best||0),max:Math.max(x.max||0,y.max||0),last:(y.at||0)>(x.at||0)?y.last:x.last,tries:Math.max(x.tries||0,y.tries||0),secs:Math.max(x.secs||0,y.secs||0),at:Math.max(x.at||0,y.at||0)}}return o}
+function post(body){return fetch(SYNC_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+var syncing=false;
+function sync(){if(!SYNC_URL||!S.user||syncing||!navigator.onLine)return;syncing=true;
+  post({a:"sync",id:S.id,user:S.user,prog:S.prog}).then(function(j){if(j&&j.ok){if(j.prog)S.prog=mergeProg(S.prog,j.prog);S.dirty=false;S.synced=Date.now();save();badge()}}).catch(function(){}).then(function(){syncing=false})}
+function badge(){var b=$("#badge");if(!b)return;var ok=SYNC_URL&&!S.dirty&&S.synced;b.className="badge"+(ok?" ok":"");b.lastChild.textContent=ok?"Synced":"Saved on this phone"}
+addEventListener("online",sync);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")sync()});
+
+/* ---------- welcome / sign-up ---------- */
+function welcome(){xbtn.hidden=true;stopSay();
+  show('<div class="media hero"><img src="art/hero.jpg" alt="Three movers in orange vests beside a box truck" width="1280" height="720"></div>'+
+  '<span class="tag" style="align-self:flex-start">Movers · Helpers · Drivers</span>'+
+  '<h1>Don’t wreck the truck. Don’t wreck your back.</h1>'+
+  '<p class="muted">Short cartoons. Tap tasks. Almost no reading. Do it on your phone, a little at a time.</p>'+
+  '<div class="grow"></div><button class="btn" id="go">Start</button><button class="link" id="back">I already started</button>');
+  $("#go").onclick=function(){signup()};$("#back").onclick=function(){signin()}}
+function signup(){var role="Mover";
+  show('<span class="eyebrow">Step 1 of 1</span><h2>Who are you?</h2><p class="muted">This goes on your certificate.</p>'+
+  '<form id="f" class="stack" novalidate><div class="row"><div><label for="fn">First name</label><input id="fn" autocomplete="given-name" autocapitalize="words" required></div>'+
+  '<div><label for="ln">Last name</label><input id="ln" autocomplete="family-name" autocapitalize="words" required></div></div>'+
+  '<div><label for="dob">Date of birth</label><input id="dob" type="date" autocomplete="bday" min="1930-01-01" required></div>'+
+  '<div><label for="em">Email</label><input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="off" required></div>'+
+  '<div><label>Your job</label><div class="roles" id="roles"><button type="button" aria-pressed="true">Mover</button><button type="button" aria-pressed="false">Helper</button><button type="button" aria-pressed="false">Driver</button></div></div>'+
+  '<p class="err" id="er" role="alert"></p><button class="btn" type="submit">Let’s go</button></form><button class="link" id="bk">Back</button>');
+  $("#bk").onclick=welcome;
+  $("#roles").onclick=function(e){var b=e.target.closest("button");if(!b)return;role=b.textContent;[].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===b)})};
+  $("#f").onsubmit=function(e){e.preventDefault();var u=readUser(true);if(!u)return;u.role=role;S={id:rid(),user:u,prog:{},dirty:true,synced:0,created:Date.now()};save();sync();home()}}
+function readUser(full){var er=$("#er"),em=$("#em").value.trim().toLowerCase(),dob=$("#dob").value;
+  if(full){var fn=$("#fn").value.trim(),ln=$("#ln").value.trim();if(!fn||!ln){er.textContent="Type your first and last name.";return null}}
+  var d=new Date(dob+"T12:00:00"),age=(Date.now()-d)/31557600000;
+  if(!dob||isNaN(d)||age<14||age>95){er.textContent="Pick your date of birth.";return null}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent="That email doesn’t look right.";return null}
+  er.textContent="";return full?{first:fn,last:ln,dob:dob,email:em}:{dob:dob,email:em}}
+function signin(){
+  show('<h2>Welcome back</h2><p class="muted">Use the same email and date of birth as before.</p>'+
+  '<form id="f" class="stack" novalidate><div><label for="em">Email</label><input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="off"></div>'+
+  '<div><label for="dob">Date of birth</label><input id="dob" type="date" autocomplete="bday" min="1930-01-01"></div>'+
+  '<p class="err" id="er" role="alert"></p><button class="btn" type="submit">Find my progress</button></form><button class="link" id="bk">Back</button>');
+  $("#bk").onclick=welcome;
+  $("#f").onsubmit=function(e){e.preventDefault();var u=readUser(false),er=$("#er");if(!u)return;
+    if(!SYNC_URL||!navigator.onLine){er.textContent=SYNC_URL?"No signal. Try again when you’re online.":"Sign-in from a new phone isn’t open yet. Tap Back, then Start.";return}
+    er.textContent="Looking…";post({a:"login",email:u.email,dob:u.dob}).then(function(j){if(j&&j.ok&&j.user){S={id:j.id,user:j.user,prog:j.prog||{},dirty:false,synced:Date.now()};save();home()}else er.textContent="No match. Check the email and date, or tap Back and Start."}).catch(function(){er.textContent="No signal. Try again when you’re online."})}}
+
+/* ---------- home ---------- */
+function home(){xbtn.hidden=true;stopSay();var n=doneCount(),p5=S.prog.m5;
+  var li=MODS.map(function(t,i){var k=i+1,d=S.prog["m"+k]&&S.prog["m"+k].done,cls=d?"done open":READY[k]?"open":"lock";
+    return '<li class="'+cls+'" data-m="'+k+'"><span class="n">'+(d?"✓":k)+'</span><span>'+esc(t)+'</span><small>'+(d?"Done":READY[k]?"Ready":"Coming soon")+'</small></li>'}).join("");
+  show('<div><span class="eyebrow">Your course</span><h2>Hey, '+esc(S.user.first)+'.</h2></div>'+
+  '<div class="card stack"><div class="count"><b>'+n+'</b><span>of '+TOTAL+' lessons done</span></div><div class="prog"><i style="width:'+(n/TOTAL*100)+'%"></i></div>'+
+  '<span class="badge" id="badge"><i></i><span></span></span></div>'+
+  '<button class="btn" id="next">'+(p5&&p5.done?"Do it again: The spotter rule":"Next: The spotter rule")+'</button>'+
+  (p5&&p5.done?'<p class="muted center">More lessons are on the way. You’ll see them here.</p>':'<p class="muted center">About 6 minutes. Sound on.</p>')+
+  '<ul class="mods">'+li+'</ul><button class="link" id="out">Not '+esc(S.user.first)+'? Switch person</button>');
+  badge();$("#next").onclick=function(){play5()};
+  $(".mods").onclick=function(e){var l=e.target.closest("li.open");if(l&&READY[l.dataset.m])play5()};
+  $("#out").onclick=function(){ask("Switch person on this phone? Progress saved only on this phone will be cleared.","Yes, switch",function(){try{localStorage.removeItem(KEY)}catch(e){}S=load();welcome()})}}
+
+/* ---------- module 5 ---------- */
+var HZ=[["A kid on a bike",function(x,y){return Math.hypot(x-665,y-170)<95},665,170],
+        ["A dumpster",function(x,y){return x>255&&x<480&&y>150&&y<410},367,280],
+        ["A parked car",function(x,y){return x>785&&x<1055&&y>140&&y<350},920,245],
+        ["A concrete post",function(x,y){return x>960&&x<1105&&y>450&&y<660},1032,555],
+        ["A low power cable",function(x,y){return x>200&&x<1180&&y<115},300,48]];
+var QS=[{img:"mirror",q:"You’re backing up. You can’t see your spotter anymore.",a:["Stop right now","Keep going, slow","Honk and keep going"],ok:0,why:"No spotter in sight means stop. No guessing."},
+        {img:"danger",q:"The truck is rolling back. Can you cut behind it real quick?",a:["Sure, if I’m fast","Never"],ok:1,why:"Never walk behind a moving truck. The driver can’t see you there."},
+        {img:"out",q:"No helper today. Before you back up, you…",a:["Trust the mirrors","Get out and look, then back up slow","Back up fast to get it over with"],ok:1,why:"Alone? Get out and look first. Every time."}];
+var STEPS=[{t:"panel",img:"hero",a:"v1",c:"Most trucks don’t get wrecked on the highway. They get wrecked <em>backing up</em>. At 2 miles an hour."},
+  {t:"clip"},
+  {t:"panel",img:"out",a:"v2",c:"<em>Rule one.</em> Before the truck backs up, the helper gets out. Every time."},
+  {t:"panel",img:"mirror",a:"v3",c:"Stand off the driver-side rear corner, 10 feet back. You see his face in the mirror? <em>He sees you.</em>"},
+  {t:"panel",img:"signals",a:"v4",c:"Agree on signals first. <em>Windows down. Radio off. Hazards on.</em>"},
+  {t:"panel",img:"danger",a:"v5",c:"Never stand between the truck and a wall. <em>Never</em> walk behind a moving truck."},
+  {t:"panel",img:"stop",a:"v6",c:"Drivers: lose sight of your spotter? <em>Stop.</em> Right now."},
+  {t:"haz"},{t:"spot"},{t:"sig"},{t:"q",i:0},{t:"q",i:1},{t:"q",i:2},{t:"done"}];
+var R=null,tick=null;
+function play5(){R={i:0,pts:0,max:6,secs:0,replay:!!(S.prog.m5&&S.prog.m5.done)};xbtn.hidden=false;
+  clearInterval(tick);tick=setInterval(function(){if(R&&document.visibilityState==="visible")R.secs++},1000);step()}
+xbtn.onclick=function(){ask("Leave this lesson? You’ll start it over next time.","Leave",function(){clearInterval(tick);R=null;home()})};
+function frame(body,nextLabel){var pct=Math.round(R.i/(STEPS.length-1)*100);
+  show('<div class="prog" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+Math.max(3,pct)+'%"></i></div>'+body+
+  '<div class="grow"></div><button class="btn" id="nx" disabled>'+(nextLabel||"Next")+'</button>');
+  var nx=$("#nx");nx.onclick=function(){R.i++;step()};return nx}
+function againBtn(){return '<button class="again" id="ag"><span class="spk"><i></i><i></i><i></i></span>Hear it again</button>'}
+function step(){stopSay();var s=STEPS[R.i];({panel:sPanel,clip:sClip,haz:sHaz,spot:sSpot,sig:sSig,q:sQ,done:sDone})[s.t](s)}
+function sPanel(s){var nx=frame('<span class="eyebrow">Lesson 5 · The spotter rule</span><div class="media"><img src="art/'+s.img+'.jpg" alt="" width="1280" height="720"></div><p class="cap">'+s.c+'</p>'+againBtn());
+  if(R.replay)nx.disabled=false;var en=function(){nx.disabled=false};say(s.a,en);$("#ag").onclick=function(){say(s.a,en)}}
+function sClip(){var nx=frame('<span class="eyebrow">Watch this</span><div class="media"><video id="v" src="art/clip.mp4" poster="art/poster.jpg" playsinline preload="auto"></video><button class="playbig" id="pb" aria-label="Play the clip"><span><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#3B2A00"/></svg></span></button></div><p class="cap">“Relax. I’ve got mirrors.” <em>Famous last words.</em></p>');
+  var v=$("#v"),pb=$("#pb");if(R.replay)nx.disabled=false;
+  pb.onclick=function(){pb.hidden=true;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){nx.disabled=false;pb.hidden=false})};
+  v.onended=function(){nx.disabled=false;pb.hidden=false};v.onerror=function(){nx.disabled=false}}
+function sHaz(){var found={},n=0,miss=0;
+  var nx=frame('<span class="eyebrow">Your turn</span><h2>Find 5 things this truck could hit.</h2><div class="media tapimg" id="hz"><img src="art/hazards.jpg" alt="Alley seen from above with a box truck" width="1280" height="720" draggable="false"></div><p class="say" id="say">Tap each one in the picture. <b id="cnt">0 of 5</b></p>');
+  say("t1");var box=$("#hz"),sy=$("#say");
+  function put(cls,x,y,txt){var m=document.createElement("span");m.className=cls;m.style.left=x/12.8+"%";m.style.top=y/7.2+"%";m.textContent=txt;box.appendChild(m);return m}
+  box.onclick=function(e){if(n>=5)return;var r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1280,y=(e.clientY-r.top)/r.height*720;
+    for(var i=0;i<HZ.length;i++)if(HZ[i][1](x,y)){if(found[i])return;found[i]=1;n++;put("mark",HZ[i][2],HZ[i][3],"✓");
+      sy.className="say good";sy.innerHTML=esc(HZ[i][0])+". <b>"+n+" of 5</b>";
+      if(n>=5){[].forEach.call(box.querySelectorAll(".hint"),function(h){h.remove()});if(miss<=3)R.pts++;sy.innerHTML="All 5. <b>Look up, down and both sides</b> before you back up.";nx.disabled=false}return}
+    miss++;var m=put("miss",x,y,"✕");setTimeout(function(){m.remove()},1000);sy.className="say bad";sy.innerHTML="Not that. Keep looking. <b>"+n+" of 5</b>";
+    if(miss===5){sy.innerHTML="Hint: check the white boxes. <b>"+n+" of 5</b>";HZ.forEach(function(h,i){if(!found[i]){var d=put("hint",h[2],h[3],"");d.style.width="18%";d.style.height="26%";d.style.transform="translate(-50%,-50%)"}})}}}
+function sSpot(){var tried=0;
+  var why={A:"Right in the truck’s path. If he rolls back, you’re under it.",C:"Between the truck and a wall. That’s the crush zone.",D:"In front of the cab, you can’t see what’s behind the truck."};
+  var nx=frame('<span class="eyebrow">Your turn</span><h2>Where does the spotter stand?</h2>'+
+  '<svg class="yard" viewBox="0 0 360 400" role="group" aria-label="Truck backing up next to a wall, seen from above">'+
+  '<rect width="360" height="400" fill="#2b3442"/><rect x="286" y="0" width="74" height="400" fill="#8a3b2a"/><g stroke="#5e2418" stroke-width="2">'+[40,80,120,160,200,240,280,320,360].map(function(y){return '<line x1="286" x2="360" y1="'+y+'" y2="'+y+'"/>'}).join("")+'</g>'+
+  '<text x="323" y="22" fill="#f6f1e7" font-size="13" font-family="Outfit,sans-serif" text-anchor="middle" font-weight="600">WALL</text>'+
+  '<rect x="142" y="58" width="78" height="50" rx="10" fill="#dfe5ee" stroke="#000" stroke-width="3"/><rect x="150" y="64" width="62" height="16" rx="4" fill="#5b7fa6"/>'+
+  '<rect x="134" y="104" width="94" height="170" rx="4" fill="#fff" stroke="#000" stroke-width="3"/><rect x="124" y="72" width="12" height="18" rx="3" fill="#111"/><rect x="226" y="72" width="12" height="18" rx="3" fill="#111"/>'+
+  '<text x="181" y="194" fill="#22385C" font-size="15" font-family="Outfit,sans-serif" text-anchor="middle" font-weight="600">TRUCK</text>'+
+  '<text x="108" y="66" fill="#F4B740" font-size="12" font-family="Outfit,sans-serif" text-anchor="end" font-weight="600">DRIVER</text><text x="108" y="80" fill="#F4B740" font-size="12" font-family="Outfit,sans-serif" text-anchor="end" font-weight="600">SIDE</text>'+
+  '<g stroke="#F4B740" stroke-width="5" fill="none" stroke-linecap="round"><path d="M181 290v40"/><path d="M169 320l12 14 12-14"/></g>'+
+  '<text x="181" y="352" fill="#F4B740" font-size="13" font-family="Outfit,sans-serif" text-anchor="middle" font-weight="600">BACKING UP</text>'+
+  [["A",181,378],["B",84,330],["C",258,190],["D",181,28]].map(function(p){return '<g class="spot" data-k="'+p[0]+'" tabindex="0" role="button" aria-label="Spot '+p[0]+'"><circle cx="'+p[1]+'" cy="'+p[2]+'" r="24"/><text x="'+p[1]+'" y="'+p[2]+'">'+p[0]+'</text></g>'}).join("")+
+  '</svg><p class="say" id="say">Tap A, B, C or D.</p>');
+  say("t2");var sy=$("#say"),done=false;
+  function pick(g){if(done||!g)return;var k=g.dataset.k;if(k==="B"){done=true;g.classList.add("good");if(!tried)R.pts++;sy.className="say good";sy.innerHTML="<b>Yes.</b> Off the driver-side corner, about 10 feet back, where he sees you in his mirror.";nx.disabled=false}
+    else{tried++;g.classList.add("bad");sy.className="say bad";sy.innerHTML="<b>Not "+k+".</b> "+why[k]}}
+  $(".yard").onclick=function(e){pick(e.target.closest(".spot"))};
+  $(".yard").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e.target.closest(".spot"))}}}
+function sSig(){var tried=0,done=false,names=["Keep coming","Stop","Turn that way"];
+  var nx=frame('<span class="eyebrow">Your turn</span><h2>Which signal means STOP?</h2><div class="media" style="background:#fff"><img src="art/signals.jpg" alt="Three hand signals" width="1280" height="720"><div class="thirds">'+
+  [0,1,2].map(function(i){return '<button class="tapzone" data-i="'+i+'" aria-label="Signal '+(i+1)+'"></button>'}).join("")+'</div></div><p class="say" id="say">Tap the one that means stop.</p>');
+  say("t3");var sy=$("#say");
+  $(".thirds").onclick=function(e){var b=e.target.closest(".tapzone");if(!b||done)return;var i=+b.dataset.i;
+    if(i===1){done=true;b.classList.add("good");if(!tried)R.pts++;sy.className="say good";sy.innerHTML="<b>Arms crossed = stop.</b> See it, hit the brake.";nx.disabled=false}
+    else{tried++;b.classList.add("bad");sy.className="say bad";sy.innerHTML="That one means <b>"+names[i].toLowerCase()+"</b>. Try again."}}}
+function sQ(s){var q=QS[s.i],tried=0,done=false;
+  var nx=frame('<span class="eyebrow">Quick check '+(s.i+1)+' of 3</span><div class="media"><img src="art/'+q.img+'.jpg" alt="" width="1280" height="720"></div><p class="cap">'+esc(q.q)+'</p><div class="stack" id="as">'+
+  q.a.map(function(a,i){return '<button class="ans" data-i="'+i+'">'+esc(a)+'</button>'}).join("")+'</div><p class="say" id="say" hidden></p>',s.i===2?"Finish":"Next");
+  var sy=$("#say");
+  $("#as").onclick=function(e){var b=e.target.closest(".ans");if(!b||done)return;sy.hidden=false;
+    if(+b.dataset.i===q.ok){done=true;b.classList.add("good");if(!tried)R.pts++;sy.className="say good";sy.innerHTML="<b>Right.</b> "+esc(q.why);nx.disabled=false}
+    else{tried++;b.classList.add("bad");sy.className="say bad";sy.innerHTML="<b>Nope.</b> Try again."}}}
+function sDone(){clearInterval(tick);var p=S.prog.m5||{tries:0,secs:0,best:0};
+  S.prog.m5={done:true,best:Math.max(p.best||0,R.pts),max:R.max,last:R.pts,tries:(p.tries||0)+1,secs:(p.secs||0)+R.secs,at:Date.now()};S.dirty=true;save();sync();
+  var m=Math.max(1,Math.round(R.secs/60)),pts=R.pts,mx=R.max;R=null;xbtn.hidden=true;
+  show('<div class="grow"></div><span class="tag">Lesson 5 done</span><div class="score"><b>'+pts+'/'+mx+'</b><span class="muted">first-try score · about '+m+' min</span></div>'+
+  '<h2>Mirrors don’t have eyes. Your spotter does.</h2><p class="muted">Saved. '+doneCount()+' of '+TOTAL+' lessons done.</p><div class="grow"></div><button class="btn" id="hm">Back to my course</button>'+(pts<mx?'<button class="btn quiet" id="re">Try again for '+mx+'/'+mx+'</button>':''),"center");
+  if($("#re"))$("#re").onclick=play5;
+  say("done");$("#hm").onclick=home}
+
+/* ---------- start ---------- */
+if(S.user){home();sync()}else welcome();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});
+</script>
+</body>
+</html>
