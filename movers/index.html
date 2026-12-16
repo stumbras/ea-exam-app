@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Crew Safety Course · Moving Brothers LLC</title>
-<meta name="claude:search" content="Crew Safety Course for Moving Brothers LLC movers and drivers. A phone-first training app with 15 short lessons of voiced comic panels, tap tasks and picture quizzes on backing, spotting, parking, clearances, lifting and health, then a final exam, a signed safety rules page first, then a certificate. Dark navy and gold look; also called a driver safety course or mover training.">
+<meta name="claude:search" content="Crew Safety Course for Moving Brothers LLC movers and drivers. A phone-first training app with 16 short lessons of voiced comic panels, tap tasks and picture quizzes on backing, spotting, parking, clearances, lifting and health, then a final exam, a signed safety rules page first, then a certificate. Dark navy and gold look; also called a driver safety course or mover training.">
 <meta name="description" content="Moving Brothers LLC crew safety course for movers and drivers.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0C1B36">
@@ -202,7 +202,7 @@ var STEPS5=[{t:"panel",img:"hero",a:"v1",c:"Most trucks don’t get wrecked on t
   {t:"q",img:"out",q:"Driving alone today. Before you back up, you…",a:["Trust the mirrors","Get out and look, then back up slow","Back up fast to get it over with"],ok:1,why:"Alone? Get out and look first. Every time."},
   {t:"done",a:"done",line:"Mirrors don’t have eyes. Your spotter does."}];
 COURSE[4].steps=STEPS5;
-var LINES={1:"Slow down. Look first. Go home in one piece.",2:"Know your height, your blind spots, your stopping distance.",3:"Two minutes. Every trip. All the way around.",4:"G.O.A.L.: Get Out And Look.",6:"Doesn’t fit? Park farther and carry.",7:"Brake. Hazards. Cones. Every stop.",8:"Not sure it clears? Stop and look up.",9:"Four seconds back. Phone down.",10:"Slow is fast in the snow.",11:"Movers are athletes. Warm up.",12:"Your back is not a forklift.",13:"Gloves on. Fingers out of the pinch.",14:"Water, shade, sleep. Speak up.",15:"Report it today. Near misses too."};
+var LINES={1:"Slow down. Look first. Go home in one piece.",2:"Know your height, your blind spots, your stopping distance.",3:"Two minutes. Every trip. All the way around.",4:"G.O.A.L.: Get Out And Look.",6:"Doesn’t fit? Park farther and carry.",7:"Brake. Hazards. Cones. Every stop.",8:"Not sure it clears? Stop and look up.",9:"Four seconds back. Phone down.",10:"Slow is fast in the snow.",11:"Movers are athletes. Warm up.",12:"Your back is not a forklift.",13:"Gloves on. Fingers out of the pinch.",14:"Water, shade, sleep. Speak up.",15:"Report it today. Near misses too.",16:"Check it before. Write it up after."};
 
 /* ---------- audio ---------- */
 var au=new Audio();au.preload="auto";
@@ -492,7 +492,7 @@ function cert(fresh){xbtn.hidden=true;stopSay();if(!S.cert){home();return}var c=
   show('<div class="cert" id="crt">'+(S.demo?'<span class="tag" style="align-self:center;background:#B91C1C;color:#fff">Demo only, not a real certificate</span>':'')+'<img src="art/mb-logo.png" alt="Moving Brothers" style="height:64px;width:auto;align-self:center"><span class="co">Moving Brothers LLC</span><h2>Crew Safety Course</h2><span class="muted" style="color:#475569">Certificate of completion</span>'+
   '<div class="who">'+esc(u.first+" "+u.last)+'</div>'+
   '<dl><dt>Role</dt><dd>'+esc(u.role||"Mover")+'</dd><dt>Completed</dt><dd>'+fmtDate(c.at)+'</dd><dt>Final exam</dt><dd>'+c.score+' of '+EXAMN+'</dd><dt>Rules signed</dt><dd>'+(S.signed?fmtDate(S.signed.at):"")+'</dd><dt>Refresher due</dt><dd>'+fmtDate(c.at+365*864e5)+'</dd><dt>Certificate</dt><dd>'+esc(c.no)+'</dd></dl>'+
-  '<p class="fine">'+TOTAL+' lessons: backing and spotting, alleys, parking, clearances, defensive driving, winter, rain and night driving, lifting, body care, health habits and incident reporting. This is Moving Brothers LLC’s own company safety program. It is not a state-approved defensive driving course.</p>'+
+  '<p class="fine">'+TOTAL+' lessons: backing and spotting, alleys, parking, clearances, defensive driving, winter, rain and night driving, lifting, body care, health habits, incident reporting and truck inspection. This is Moving Brothers LLC’s own company safety program. It is not a state-approved defensive driving course.</p>'+
   '<p class="fine">Built by Solving Life LLC</p></div>'+
   '<p class="muted center noprint">Show this to the office, or save it as a PDF.</p>'+
   '<button class="btn gold" id="pr">Save or print (PDF)</button><button class="btn quiet" id="hm">Back to my course</button>');

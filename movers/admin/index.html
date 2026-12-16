@@ -238,7 +238,7 @@ function certPage(doc,m){var w=doc.internal.pageSize.getWidth(),h=doc.internal.p
   var rows=[["Role",m.role||"Mover"],["Completed",fmt(c&&c.at)],["Final exam",(c?c.score:"")+" of 25"],["Rules signed",m.signed?fmt(m.signed.at):"—"],["Refresher due",fmt(c?c.at+365*DAY:0)],["Certificate no.",c?c.no:""]];
   doc.setFontSize(12);rows.forEach(function(r,k){var y=296+k*20;doc.setFont("helvetica","normal");doc.setTextColor(71,85,105);doc.text(r[0],w/2-10,y,{align:"right"});doc.setFont("helvetica","bold");doc.setTextColor(12,27,54);doc.text(String(r[1]),w/2+10,y)});
   doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(71,85,105);
-  doc.text(doc.splitTextToSize(TOTAL+" lessons: backing and spotting, alleys, parking, clearances, defensive driving, winter, rain and night driving, lifting, body care, health habits and incident reporting. This is Moving Brothers LLC's own company safety program. It is not a state-approved defensive driving course.",w-200),w/2,h-110,{align:"center"});
+  doc.text(doc.splitTextToSize(TOTAL+" lessons: backing and spotting, alleys, parking, clearances, defensive driving, winter, rain and night driving, lifting, body care, health habits, incident reporting and truck inspection. This is Moving Brothers LLC's own company safety program. It is not a state-approved defensive driving course.",w-200),w/2,h-110,{align:"center"});
   foot(doc)}
 function head(doc,title,sub){var w=doc.internal.pageSize.getWidth();doc.setFillColor(12,27,54);doc.rect(0,0,w,70,"F");doc.setFillColor(236,140,34);doc.rect(0,70,w,4,"F");
   doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text("MOVING BROTHERS LLC · CREW SAFETY COURSE",40,30);doc.setFont("times","bold");doc.setFontSize(20);doc.text(title,40,55);
