@@ -41764,3 +41764,56 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-16 (phone/chat Claude): NEW PRICING (owner): posted prices are now card prices, the Dec 14 list +3% rounded to whole dollars (single 124, MFJ 144, with kids 165, Schedule C +98 each, itemized +41, investments/crypto from +52, rental +93 each, extra state +52, past-year +77/yr, 1040-NR 175, partnership/S corp 510, expat from 206, ITIN 155 / renewal 103, IRS notice 77, bookkeeping from 155/mo, payroll from 258, cleanup 41/hr, QBO setup 155, day trader from 258, trader review from 155; 1099-NEC stays 15). Cash, check or ACH get about 3% off (example 120 instead of 124); debit pays posted price (Colorado 5-2-212: no surcharge used). Changed llc pages, config.js, llms.txt, worker.js (AI estimator now uses current prices and +77 per past year; AI intake price prompt updated from the stale 60/80/100 list), site_llc generator. Added cash/ACH notes on pricing, tax-preparation pages, FAQ (new question), pay-an-invoice. Referral and partner amounts unchanged. Blog exam-question numbers untouched. QuickBooks: 10 service items at card prices, Discount on, invoice payment instructions. Rollback: solvinglifellc-site version 7276b182.
 - 2026-12-16 ~11:40 MT (Claude, cloud-prices): VERIFIED LIVE commit 1513d49 on solvinglifellc.com: /, /pricing, /faq, /itin-services, /pay-an-invoice show $124 and the new prices (ITIN $155), schema priceRange $124-$510, 'about 3% off' cash/ACH note on /pricing, /faq, /pay-an-invoice, /tax-preparation; sizes / 46016 (same length, 120->124), /pricing 23101->23302, /faq 22795->23200, /itin-services 20873. Remaining '$120' on /pricing and /faq is the intended 'for example $120 instead of $124'. GUARD added: site_llc/build_site.py now refuses to run unless FORCE_STALE_BUILD=1, because a test run in a scratch copy changed 69 llc pages and removed 2,246 lines (generator is stale since Dec 8). Edit llc/*.html directly.
 - 2026-12-16 1216-movers14: managers page 'Road check (behind the wheel)': 10-item ride-along checklist (pre-trip, backing with spotter and alone, following distance, turns, speed, clearances, parking, end-of-day report), Passed / Needs more practice, truck, notes, signed by the manager's name and Google email; shown on the person, the roster list (road ✓), Excel/Google Sheet (3 new columns), full record PDF, its own Road check PDF, insurance packet ('Road checks passed: X of Y') and Save to Drive. Server mb-crew: /admin/road, movers.road column (last 10 checks kept). Tested with fake data and the live server (needs manager sign-in).
+- 2026-12-16 1216-kids: Kids app weekly review (scheduled, cloud). Phone sweep at 390x844 with a fake profile (QA Fake): all 21 home buttons and every section one level deep, once with guided mode on and once with the gates open so every game really opened. 0 page errors, 0 console errors, no sideways scroll. Fixed: (1) tapping a locked activity (Mission Path step 1 first, warm-up first, "opens at ⭐ N", not enough tickets) also popped the wrong-answer bubble "💪 Try the next one!", which sat on top of the gate card's title; the bubble now shows only for real wrong answers (kids_delight.js). (2) The Learning Center and Game Room tiles showed a cryptic "🔴 +🎟️" (red dot on a red pill); it now reads "+1 🎟️ bonus" like the other cards (kids_hubs.js). Added (kids_weekly2.js): 18 geography questions (map key, compass, island, peninsula, coast, map scale, Panama Canal, delta, Prime Meridian, Ring of Fire, tectonic plates, Atacama, Mountain vs Eastern time, latitude) and 8 English (ABC order, contractions, antonyms, mis-, future tense, persuasive text, subject-verb agreement); geography 71 to 89 (tier 1 and tier 5 were thinnest), English 70 to 78. New reward: 10 right in a row without a hint gives +1 🎟️, 20 in a row another, at most 2 a day. Tests: tmp/kidsreview3.js all pass (rewritten: the Dec 9 file was never committed because ship only syncs tmp/t*.js, so a copy is now tmp/tkidsreview3.js), tgate.js all pass, t651.js 2 failures that are identical on the published build before this change (study app home order, not the kids app).
+
+- 2026-12-16 1216-kids: Kids weekly review: gate card no longer covered by the wrong-answer bubble, clear +1 ticket bonus badge, 18 geography + 8 English questions, 10-in-a-row ticket
+- 2026-12-16 Movers: manager road check sign-off (1216-movers14)
+- 2026-12-16 Guard stale site_llc/build_site.py from rolling back llc/; log live price check
+- 2026-12-16 Prices: card prices +3%, cash/check/ACH discount notice, estimator and AI intake prices current
+- 2026-12-15 Movers: lesson 16 truck inspection and defect report (1215-movers13)
+- 2026-12-15 Movers: demo ends when the course link is opened again (1215-movers12)
+- 2026-12-15 1215-stuck2: show-me and skip in Tax Preparer, Cases, Journal Entry Lab, Bootcamp
+- 2026-12-15 1215-stuck: simulator Stuck helper (explain, show me, skip); course counts skipped steps
+- 2026-12-15 Movers: simple manager tiles, managers can take the course (1215-movers11)
+- 2026-12-15 Movers: resume mid-lesson and mid-exam (1215-movers10)
+- 2026-12-15 Movers: managers can edit, remove, restore and delete records (1215-movers9)
+- 2026-12-15 Movers: fix lost save during sync (1215-movers8)
+- 2026-12-15 Movers: rules first, Moving Brothers branding, Excel/Sheets roster, install help (1215-movers7)
+- 2026-12-15 Movers: hide other-apps bar (1215-movers6)
+- 2026-12-15 Movers: records server, managers page, Mover & Driver role (1215-movers5)
+- 2026-12-15 1215-movers4: Crew Safety Course: winter, rain and night lesson with clip, Mover/Driver/Both, demo code
+- 2026-12-15 1215-movers3: Crew Safety Course: all 14 lessons, final exam, signed rules, certificate; study sw skips /movers/
+- 2026-12-15 1215-movers2: Crew Safety Course clip plays on iPhone
+- 2026-12-15 1215-movers1: Moving Brothers Crew Safety Course at /movers/ (lesson 5)
+- 2026-12-15 1215-pcreview2: Colorado Property and Casualty: 32 underwriting review questions, one duplicate reworded
+- 2026-12-15 1215-pcreview: Colorado Property and Casualty: 66 exam-style review questions on terms and provisions
+- 2026-12-15 1215-tpprivacy: Tax Preparer Path: lesson on client data privacy and security (u1g)
+- 2026-12-15 [llc] E&O insured on home, about, FAQ, llms.txt, AI intake (owner yes Dec 15)
+- 2026-12-15 [llc] NATP membership on home, about, FAQ, llms.txt, AI intake; toll-free in llms.txt and intake (owner yes Dec 15)
+- 2026-12-15 1215-kidsai: kids Message Board: texts for AI screening (server v6.3)
+- 2026-12-15 1215-kidsinvite: kids app: Comments for the developers page and Invite a friend to battle button
+- 2026-12-15 1215-kidssocial: kids store app: battles and leaderboard on, Message Board behind parent consent, report and hide
+- 2026-12-15 1215-kidsbar: kids store app hides the website bar (links out of a children's app)
+- 2026-12-15 [llc] Certifying Acceptance Agent: coming soon until IRS approval (owner yes Dec 15)
+- 2026-12-15 [llc] new pages: late-tax-returns and referral-partners (owner yes Dec 15)
+- 2026-12-15 [llc] referral rewards: $40 business return, $75 late-year catch-up client (owner yes Dec 15)
+- 2026-12-15 [llc] add toll-free (877) 771-1040 to the contact strip on every page
+- 2026-12-15 [llc] stronger Arvada, Denver and bookkeeping pages for the local searches we lost
+- 2026-12-15 [llc] fix leftover $60 prices (now $120) and rewrite home description for the searches Google shows us for
+- 2026-12-15 [llc] visitor counter on solvinglifellc.com pages: main site was missing from the SEO report since Dec 7
+- 2026-12-14 1214-insgloss: Insurance abbreviations in the tap-to-explain glossary (83 terms, parts 22-25)
+- 2026-12-14 site_llc generator: same new tax price list as llc
+- 2026-12-14 llc: new tax price list (approved Dec 14): single 120, MFJ 140, kids 160, self-employed +95 per business, late year +75, entity 495; negotiation and referral discount lines
+- 2026-12-14 llc: self-employed auto-reply price is per business; late and multi-business returns quoted in writing
+- 2026-12-14 1214-guideq: Study guide questions: Health +556, Life +466, Property +89, Casualty +123; unique stems fix
+- 2026-12-14 1214-kidsgoal4: Kids goal: clear time-left display
+- 2026-12-14 1214-healthdrills: Health answer-only quick drills (16 parts)
+- 2026-12-14 1214-guides: Study guide audio: P&C part 3 + corrected part 2, Health parts 1-3, Life parts 1-3
+- 2026-12-14 llc-intake: AI intake prices, no unapproved CAA/IRIS claims, insurance waitlist, fixes
+- 2026-12-14 1214-kidsgoal3: Kids goal: games count 50% toward Tomas's daily study minutes
+- 2026-12-14 1214-kidsgoal2: Kids goal: report only on change
+- 2026-12-14 1214-kidsgoal: Kids daily study goal for Tomas; Casualty/Property drills 17-20
+- 2026-12-14 1214-guideaud: Casualty/Property audio: your study guide parts 1-2 (corrected)
+- 2026-12-14 1214-pcguide: CO Property/Casualty: 562 questions from Linas's own study guide, verified and deduplicated
+- 2026-12-14 1214-insoffice: Academy: Running an insurance office staff course (13 practical lessons)
+- 2026-12-13 1213-lifeaud: CO Life car audio: 4 lessons + 8 quick drills, answer only, no choices

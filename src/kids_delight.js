@@ -24,7 +24,11 @@ function kDlHook(){try{const k=KS(),v=$("#view");document.body.classList.toggle(
 function kDlPop(txt,cls){try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const e=document.createElement("div");e.className="kdlpop "+(cls||"");e.textContent=txt;document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}catch(_){}}
 function kDlAnswer(ok){try{if(!document.body.classList.contains("kidsmode"))return;const now=Date.now();if(now-KDL.last<250)return;KDL.last=now;
   if(ok){KDL.combo++;const c=KDL.combo;if(c===3||c===5||c===10||(c>10&&c%5===0))kDlPop(`🔥 ${c} in a row!`,"combo");else kDlPop(["✨ Yes!","⭐ Nice!","🚀 Great!","💎 Smart!","🎯 Got it!"][c%5],"ok")}
-  else{KDL.combo=0;kDlPop("💪 Try the next one!","no")}}catch(_){}}
+  else{KDL.combo=0;/* Dec 16 2026 weekly review: the same "no" sound also plays for locked doors and gates (Mission Path step 1 first,
+     warm-up first, "opens at ⭐ 10", not enough tickets). There the "Try the next one!" bubble sat on top of the gate card's title and
+     made no sense. Wait a moment and only nudge when no gate card or lock message came up. */
+    setTimeout(()=>{try{if(document.querySelector(".kpassov"))return;const tm=(typeof kToast==="string"?kToast:"")+" "+[...document.querySelectorAll(".ktoast")].map(x=>x.textContent).join(" ");
+      if(/🔒|opens (at|after)|You need \d|first[:!]|Not enough/i.test(tm))return;kDlPop("💪 Try the next one!","no")}catch(_){}},60)}}catch(_){}}
 /* save stamp; the newer-backup restore itself runs in app.html right after the state loads (S is not ready yet here) */
 (function(){
   try{const P=persist;persist=function(){try{if(S.kids&&S.kids.setup)S.kids._sv=Date.now()}catch(_){}return P.apply(this,arguments)}}catch(_){}
