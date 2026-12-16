@@ -1215,6 +1215,12 @@ Sitemap: https://www.solvinglifellc.com/sitemap.xml
         f.write(robots)
 
 def main():
+    # GUARD (Dec 16 2026): llc/*.html has been edited by hand since Dec 8 (prices, cash/ACH notes,
+    # FAQ, heroes, og:image, SMS sections). A test run on Dec 16 changed 69 pages and removed
+    # 2,246 lines. Do not rebuild until this generator is brought up to date with llc/.
+    if os.environ.get("FORCE_STALE_BUILD") != "1":
+        raise SystemExit("STOP: site_llc/build_site.py is out of date with llc/ and would roll back the live site. "
+                         "Edit llc/*.html directly. See HISTORY.md (Dec 16 2026).")
     post_dir = os.path.join(ROOT, "post")
     if os.path.isdir(post_dir):
         for name in os.listdir(post_dir):
