@@ -41871,3 +41871,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-16 Roblox: Reward Theater (unlock fun reels with tickets earned from learning). (Grok)
 - 2026-12-16 Roblox: smarter Reward Theater with full reel list, free daily after mission, and unlock tracking. (Grok)
 - 2026-12-16 Roblox: Guidance system ties zones together (free explore + gold arrow and coach tips). (Grok)
+- 2026-12-16 Roblox super patch: Career Paths (Hospital, Cyber, Courtroom, Business, Circuit, Computer Lab) required and tied into guidance. (Grok)

@@ -15,6 +15,7 @@ local ZONES = {
 	{ name = "City", pos = Vector3.new(0, 2, 90), tip = "Explore the city freely." },
 	{ name = "Reward Theater", pos = Vector3.new(0, 2, -30), tip = "Spend tickets on fun reels." },
 	{ name = "Space Explorer", pos = Vector3.new(120, 2, 40), tip = "Launch a rocket and feel different gravity." },
+	{ name = "Career Paths", pos = Vector3.new(0, 2, 60), tip = "Try every job: doctor, cyber, lawyer, business, engineer, computer." },
 }
 
 function Guidance.nextZone(plr)
