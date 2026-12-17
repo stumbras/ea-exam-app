@@ -31,6 +31,13 @@ function ZoneBuilder.buildAll()
 	try("SpaceExplorer", function()
 		require(script.Parent.SpaceExplorerZone).build(folder)
 	end)
+	try("EVCity", function()
+		require(script.Parent.EVCityZone).build(folder)
+	end)
+	try("WordTower", function()
+		require(script.Parent.WordTowerZone).build(folder, 6)
+	end)
+
 
 	-- Simple lighting polish
 	local lighting = game:GetService("Lighting")
