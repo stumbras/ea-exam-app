@@ -195,6 +195,21 @@ export async function handleCallCoach(request, env) {
     if (request.method !== "GET") return json({ ok: false, error: "GET only" }, 405);
     return live(request, env || {});
   }
+  if (path === "/api/ph/caller") {
+    if (request.method !== "GET") return json({ ok: false, error: "GET only" }, 405);
+    return callerCard(request, env || {});
+  }
+  if (path === "/tx/v/crec") {
+    if (!isInternal(request)) return json({ ok: false, error: "Not found" }, 404);
+    if (request.method !== "POST") return json({ ok: false, error: "POST only" }, 405);
+    return saveCallRecording(request, env || {});
+  }
+  if (path === "/tx/v/stream") {
+    const ns = env && env.CALL_COACH;
+    if (!ns || typeof ns.idFromName !== "function") return json({ ok: false, error: "CallCoachDO is not bound. The call continues." }, 501);
+    const id = ns.idFromName(url.searchParams.get("call") || "live");
+    return ns.get(id).fetch(request);
+  }
   if (path === "/tx/call-transcript") {
     if (!isInternal(request)) return json({ ok: false, error: "Not found" }, 404);
     if (request.method !== "POST") return json({ ok: false, error: "POST only" }, 405);
@@ -221,6 +236,79 @@ export async function forwardCallEventToHQ(env, telnyxBody) {
     headers: { "content-type": "application/json" },
     body: JSON.stringify(telnyxBody || {})
   });
+}
+
+async function callerCard(request, env) {
+  const phone = new URL(request.url).searchParams.get("phone") || "";
+  return json(await lookupCaller(env, phone));
+}
+
+export async function lookupCaller(env, phone) {
+  const last10 = digits(phone).slice(-10);
+  const card = { phone: phone, name: "", past: "", tasks: "", email: "", requests: "", lastAsk: "" };
+  if (env.LLC && typeof env.LLC.prepare === "function" && last10) {
+    try {
+      const row = await env.LLC.prepare("SELECT caller_name, summary, topic FROM call_coach WHERE from_number LIKE ? ORDER BY created_at DESC LIMIT 1").bind("%" + last10).first();
+      if (row) {
+        card.name = row.caller_name || "";
+        card.past = row.summary || "";
+        card.lastAsk = row.topic || "";
+      }
+    } catch (e) {}
+  }
+  if (env.HQ && typeof env.HQ.get === "function" && last10) {
+    const calls = (await env.HQ.get("ph:calls", "json")) || [];
+    const texts = (await env.HQ.get("ph:texts", "json")) || [];
+    const leads = (await env.HQ.get("leads", "json")) || [];
+    calls.concat(texts, leads).filter(function (row) {
+      return digits(row && (row.other || row.phone || row.from || "")).slice(-10) === last10;
+    }).forEach(function (hit) {
+      card.name = card.name || hit.name || "";
+      card.tasks = card.tasks || hit.tasks || "";
+      card.email = card.email || hit.email || "";
+      card.lastAsk = card.lastAsk || hit.text || hit.ask || hit.summary || "";
+    });
+    if (calls.length) card.past = card.past || (calls.length + " past calls");
+  }
+  card.requests = card.lastAsk;
+  return card;
+}
+
+async function saveCallRecording(request, env) {
+  const parsed = await readJson(request);
+  if (parsed.error) return parsed.error;
+  const body = parsed.body || {};
+  const action = String(body.action || "");
+  if (action.indexOf("/v/crec") < 0 && action.indexOf("/v/rec") >= 0) return json({ ok: false, error: "Voicemail stays on /v/rec" }, 404);
+  const callId = String(body.CallSid || body.callId || body.RecordingSid || "call");
+  let transcript = String(body.transcript || "");
+  if (!transcript && env.AI && typeof env.AI.run === "function") {
+    const heard = await env.AI.run("@cf/openai/whisper-large-v3-turbo", { audio: body.RecordingUrl || "" });
+    transcript = (heard && heard.text) || "";
+  }
+  let summary = "";
+  let actions = [];
+  const ai = await askAi(env, { system: SYSTEM, prompt: transcript || "No transcript", max: 800, smart: true, what: "coach", json: true });
+  if (ai && !ai.error) {
+    let data = ai;
+    if (!data.summary && (data.text || typeof data === "string")) {
+      try { data = parseModelJson(typeof data === "string" ? data : data.text); } catch (e) { data = {}; }
+    }
+    summary = data.summary || "";
+    actions = data.actions || [];
+  }
+  const created = new Date().toISOString();
+  let r2Key = "";
+  if (env.CALL_RECORDINGS && typeof env.CALL_RECORDINGS.put === "function") {
+    r2Key = "calls/" + callId + ".mp3";
+    await env.CALL_RECORDINGS.put(r2Key, body.RecordingUrl || "");
+  } else if (env.HQ && typeof env.HQ.put === "function") {
+    await env.HQ.put("phcr:" + callId, String(body.RecordingUrl || ""), { expirationTtl: 120 * 24 * 60 * 60 });
+  }
+  if (env.LLC && typeof env.LLC.prepare === "function") {
+    await env.LLC.prepare("INSERT INTO call_coach (id, from_number, caller_name, transcript, summary, actions_json, r2_key, created_at, owner_only) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)").bind(callId, body.From || "", body.name || "", transcript, summary, JSON.stringify(actions), r2Key, created).run();
+  } else savedCalls.set(callId, { id: callId, transcript: transcript, summary: summary });
+  return json({ ok: true, id: callId, route: "/tx/v/crec", summary: summary, r2: !!r2Key });
 }
 
 async function askAi(env, opts) {

@@ -11,7 +11,9 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { handleCallCoach, resetCoachMemory, forwardCallEventToHQ, shouldPlayNotice, objectionScript, isComplexCase, checklistFromTranscript, nextIntakeQuestion } from "./call-coach-worker.js";
-import { applyCoachTexml, LIVE_GATE, GATE_WITH_STREAM, recordingKind } from "./texml.js";
+import { applyCoachTexml, callPathTexml, LIVE_GATE, GATE_WITH_STREAM, recordingKind } from "./texml.js";
+import { describeForward } from "./sl-phone-index.js";
+import { CallCoachDO, parseTelnyxMedia, deepgramListenUrl } from "./call-coach-do.js";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const pageHtml = fs.readFileSync(path.join(dir, "page.html"));
@@ -168,7 +170,7 @@ function standardApi(route, url, hub, phone, inbox) {
   if (url.pathname === "/api/hub") return json(route, 200, hub);
   if (url.pathname === "/api/inbox/notif") return json(route, 200, inbox);
   if (url.pathname === "/api/ph") return json(route, 200, phone);
-  if (url.pathname === "/api/call-coach/caller") return json(route, 200, {});
+  if (url.pathname === "/api/ph/caller") return json(route, 200, {});
   if (url.pathname === "/api/call-coach/live") {
     const line = url.searchParams.get("line") === "tollfree" ? "tollfree" : "regular";
     const text = line === "tollfree" ? "Toll-free caller is on the line." : "Carrier stream says the books are ready.";
@@ -293,12 +295,60 @@ async function runWorkerChecks() {
   check("scam answer uses published wording", scam.indexOf("family-owned") >= 0 && scam.indexOf("do not represent") >= 0 && !/guaranteed|IRS-approved|enrolled agent/i.test(scam));
   const dial = "<Dial timeout=\"20\" action=\"https://sl-phone.linaskerbelis.workers.dev/v/after\" method=\"POST\"><Number>+17206401644</Number></Dial>";
   check("flags off leave TeXML byte-identical", applyCoachTexml(dial, { coach: false, recordCalls: false }) === dial);
-  const on = applyCoachTexml(dial, { coach: true, recordCalls: true, streamUrl: "wss://sl-phone.linaskerbelis.workers.dev/v/stream", recUrl: "https://sl-phone.linaskerbelis.workers.dev/v/rec", voice: "Telnyx.Ultra", noticeSay: true, noticeText: "This call may be recorded." });
-  check("flags on add stream, record, and say", on.indexOf("track=\"both_tracks\"") >= 0 && on.indexOf("record=\"record-from-answer-dual\"") >= 0 && on.indexOf("<Say voice=\"Telnyx.Ultra\">") >= 0);
+  const on = applyCoachTexml(dial, { coach: true, recordCalls: true, streamUrl: "wss://sl-phone.linaskerbelis.workers.dev/v/stream", voice: "Telnyx.Ultra", noticeSay: true, noticeText: "This call may be recorded." });
+  check("flags on add stream, record, and say", on.indexOf("track=\"both_tracks\"") >= 0 && on.indexOf("record=\"record-from-answer-dual\"") >= 0 && on.indexOf("/v/crec") >= 0 && on.indexOf("/v/rec\"") < 0 && on.indexOf("<Say voice=\"Telnyx.Ultra\">") >= 0);
+  ["ring", "bridge", "transfer"].forEach(function (path) {
+    const plain = callPathTexml(path, { coach: false, recordCalls: false, main: "+17206401644" });
+    check(path + " TeXML is byte-identical with flags off", plain === callPathTexml(path, { coach: false, recordCalls: false, main: "+17206401644" }) && plain.indexOf("<Start>") < 0 && plain.indexOf("record=") < 0);
+    const live = callPathTexml(path, { coach: true, recordCalls: true, main: "+17206401644", streamUrl: "wss://sl-phone.linaskerbelis.workers.dev/v/stream" });
+    check(path + " attaches coach and recording", live.indexOf("both_tracks") >= 0 && live.indexOf("/v/crec") >= 0 && live.indexOf("/v/rec\"") < 0);
+  });
+  const vm = "<Record maxLength=\"180\" playBeep=\"true\" action=\"https://sl-phone.linaskerbelis.workers.dev/v/done\" recordingStatusCallback=\"https://sl-phone.linaskerbelis.workers.dev/v/rec\"/>";
+  check("voicemail Record is not rewritten", applyCoachTexml(vm, { coach: true, recordCalls: true }) === vm);
   check("voicemail stays a voicemail", recordingKind({ action: "https://example/v/done" }) === "voicemail");
   check("call recording is distinct", recordingKind({ RecordingSource: "call" }) === "call");
   check("current gate still allows the live paths", LIVE_GATE.test("/v/in") && LIVE_GATE.test("/v/rec") && !LIVE_GATE.test("/v/stream"));
-  check("stream path is the only gate addition", GATE_WITH_STREAM.test("/v/stream") && GATE_WITH_STREAM.test("/v/talk") && !GATE_WITH_STREAM.test("/v/nope"));
+  check("stream path is the only gate addition", GATE_WITH_STREAM.test("/v/stream") && GATE_WITH_STREAM.test("/v/crec") && GATE_WITH_STREAM.test("/v/talk") && !GATE_WITH_STREAM.test("/v/nope"));
+  const wsReq = new Request("https://sl-phone.example/v/stream?k=test-hook", { headers: { Upgrade: "websocket", Connection: "Upgrade", "Sec-WebSocket-Key": "abc" } });
+  const wsPlan = describeForward(wsReq, { PHONE_HOOK: "test-hook" });
+  check("sl-phone keeps the WebSocket upgrade", wsPlan.mode === "websocket" && wsPlan.headers.get("Upgrade") === "websocket" && wsPlan.headers.get("x-phone-hook") === "test-hook" && wsPlan.url.indexOf("/tx/v/stream") >= 0);
+  check("sl-phone still rejects a bad hook", describeForward(wsReq, { PHONE_HOOK: "other" }).mode === "reject");
+  const start = parseTelnyxMedia(JSON.stringify({ event: "start", start: { call_control_id: "c1" } }));
+  const media = parseTelnyxMedia(JSON.stringify({ event: "media", media: { track: "inbound", payload: "AAAA" } }));
+  const stopped = parseTelnyxMedia(JSON.stringify({ event: "stop" }));
+  check("CallCoachDO parses Telnyx media events", start.event === "start" && media.track === "Caller" && media.payload === "AAAA" && stopped.event === "stop");
+  check("Deepgram URL is nova-3 English", deepgramListenUrl().indexOf("model=nova-3") >= 0 && deepgramListenUrl().indexOf("language=en") >= 0);
+  const doCalls = [];
+  const room = new CallCoachDO({}, { __ai: { ask: async function (_env, opts) { doCalls.push(opts); return { text: "{\"say\":\"Next step\"}" }; } } });
+  const quiet = await room.onTelnyxMessage(JSON.stringify({ event: "media", media: { track: "outbound", payload: "QQ" } }));
+  check("missing Deepgram key does not break the call", quiet.deepgram === false && quiet.ok === true);
+  const coached = await room.onDeepgramMessage(JSON.stringify({ channel: { alternatives: [{ transcript: "I need help with my return" }] }, is_final: true, channel_index: [0] }));
+  check("final caller line asks ai.js on the fast tier", coached.coached === true && doCalls[0].what === "coach" && doCalls[0].smart === false);
+  const kvPuts = [];
+  const crec = await handleCallCoach(new Request("https://sl-board.internal/tx/v/crec", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ CallSid: "CA1", From: "+17205550199", transcript: "Please file 2024" })
+  }), {
+    __ai: { ask: async function () { return { summary: "File 2024", actions: ["Send the organizer"] }; } },
+    HQ: { put: async function (key, value, opts) { kvPuts.push({ key: key, ttl: opts && opts.expirationTtl }); } }
+  });
+  const crecBody = await crec.json();
+  check("call recording uses /tx/v/crec and KV fallback", crec.status === 200 && crecBody.route === "/tx/v/crec" && kvPuts[0].key === "phcr:CA1" && kvPuts[0].ttl === 120 * 24 * 60 * 60);
+  const vmBlocked = await handleCallCoach(new Request("https://sl-board.internal/tx/v/crec", {
+    method: "POST",
+    body: JSON.stringify({ action: "https://sl-phone.example/v/rec", CallSid: "VM1" })
+  }), { __ai: { ask: async function () { return { summary: "no" }; } } });
+  check("voicemail is refused on the call-recording route", vmBlocked.status === 404);
+  const looked = await handleCallCoach(new Request("https://hq.example/api/ph/caller?phone=+17205550199"), {
+    HQ: { get: async function (key) {
+      if (key === "ph:calls") return [{ other: "+17205550199", name: "Ava Brooks" }];
+      if (key === "ph:texts") return [{ other: "+17205550199", text: "Need bookkeeping" }];
+      return [];
+    } }
+  });
+  const lookedBody = await looked.json();
+  check("caller card reads the phone log", lookedBody.name === "Ava Brooks" && lookedBody.lastAsk === "Need bookkeeping");
 
   resetCoachMemory();
   const kvStore = new Map();
@@ -552,7 +602,7 @@ async function runBrowser(browser, base) {
     const hints = [];
     let stream = false;
     const coach = await openBoard(browser, base, view, function (route, url, request) {
-      if (url.pathname === "/api/call-coach/caller") return json(route, 200, { name: "Ava Brooks", past: "2 past calls", tasks: "1 open task", email: "Last email Tuesday", requests: "Bookkeeping handoff" });
+      if (url.pathname === "/api/ph/caller") return json(route, 200, { name: "Ava Brooks", past: "2 past calls", tasks: "1 open task", email: "Last email Tuesday", requests: "Bookkeeping handoff" });
       if (url.pathname === "/api/call-coach/live" && !stream) {
         return json(route, 200, { ok: true, line: "regular", status: "idle", utterances: [] });
       }
