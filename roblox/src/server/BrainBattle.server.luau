@@ -12,6 +12,11 @@ local Bank = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Ques
 
 local BrainBattle = {}
 
+-- Bots are plain tables; real players are Player instances (reading p.IsBot on a Player errors).
+local function isBot(p): boolean
+	return typeof(p) ~= "Instance"
+end
+
 local lobby = {}
 local active = nil
 -- Main.server.luau creates the Remotes folder; wait for it so there is only one.
@@ -70,7 +75,9 @@ function BrainBattle.start(subject)
 	local players = table.clone(lobby)
 	for _, p in players do
 		scores[p.Name] = 0
-		p:SetAttribute("InBattle", true)
+		if not isBot(p) then
+			p:SetAttribute("InBattle", true)
+		end
 	end
 	active = {
 		code = code,
@@ -118,6 +125,7 @@ function BrainBattle.answer(plr, choice, timeLeft)
 			question = active.questions[active.index],
 			index = active.index,
 		})
+		BrainBattle.botAnswer()
 	end
 	return add
 end
@@ -130,7 +138,9 @@ function BrainBattle.finish()
 		local won = (p.Name == winner)
 		local r = BattleMatch.rewards(math.floor((active.scores[p.Name] or 0) / 10), won)
 		rewards[p.Name] = r
-		p:SetAttribute("InBattle", false)
+		if not isBot(p) then
+			p:SetAttribute("InBattle", false)
+		end
 		-- XP would be applied by GameLogic
 	end
 	BattleEnd:FireAllClients({
@@ -142,7 +152,6 @@ function BrainBattle.finish()
 	active = nil
 end
 
-
 local BOT_NAMES = { "Nova", "Pixel", "Atlas", "Luna" }
 
 function BrainBattle.addBots(count)
@@ -150,9 +159,14 @@ function BrainBattle.addBots(count)
 	for i = 1, count do
 		local name = BOT_NAMES[i] or ("Bot" .. i)
 		-- Fake player-like entry
-		local fake = { Name = name, UserId = -i, IsBot = true }
-		if not table.find(lobby, fake) then
-			table.insert(lobby, fake)
+		local exists = false
+		for _, p in lobby do
+			if p.Name == name then
+				exists = true
+			end
+		end
+		if not exists then
+			table.insert(lobby, { Name = name, UserId = -i, IsBot = true })
 		end
 	end
 	BattleUpdate:FireAllClients({ type = "lobby", count = #lobby })
@@ -161,7 +175,7 @@ end
 function BrainBattle.botAnswer()
 	if not active then return end
 	for _, p in active.players do
-		if p.IsBot then
+		if isBot(p) then
 			task.delay(math.random(2, 6), function()
 				if active then
 					local correct = math.random() > 0.35
@@ -199,9 +213,9 @@ Players.PlayerRemoving:Connect(function(plr)
 	BrainBattle.leave(plr)
 end)
 
-return BrainBattle
-
 local AddBots = re("AddBots")
-AddBots.OnServerEvent:Connect(function(plr, count)
-	BrainBattle.addBots(count or 1)
+AddBots.OnServerEvent:Connect(function(_plr, count)
+	BrainBattle.addBots(if typeof(count) == "number" then count else 1)
 end)
+
+return BrainBattle

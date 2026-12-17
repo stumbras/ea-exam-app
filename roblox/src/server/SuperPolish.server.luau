@@ -55,14 +55,17 @@ function SuperPolish.dailyChestPad(parent)
 	label.TextColor3 = Color3.new(1, 1, 1)
 	label.Parent = gui
 
+	-- InvokeServer only works from a client, so use GameLogic's server-side BindableFunction.
+	local lastTouch = {}
 	pad.Touched:Connect(function(hit)
 		local plr = game.Players:GetPlayerFromCharacter(hit.Parent)
-		if plr then
-			local remotes = game.ReplicatedStorage:FindFirstChild("Remotes")
-			local open = remotes and remotes:FindFirstChild("OpenChest")
-			if open then
-				open:InvokeServer()
-			end
+		if not plr then return end
+		if lastTouch[plr] and os.clock() - lastTouch[plr] < 3 then return end
+		lastTouch[plr] = os.clock()
+		local open = game:GetService("ServerStorage"):WaitForChild("OpenChestServer", 10)
+		if open then
+			local result = open:Invoke(plr)
+			plr:SetAttribute("LastChest", if result then os.clock() else nil)
 		end
 	end)
 	return pad
@@ -73,7 +76,8 @@ function SuperPolish.refreshLeaderboard()
 		while true do
 			task.wait(20)
 			local board = Workspace:FindFirstChild("Leaderboard", true)
-			if board then
+			-- SaveSystem and LeaderboardBoard are not in the repo yet; skip until they exist.
+			if board and script.Parent:FindFirstChild("SaveSystem") and script.Parent:FindFirstChild("LeaderboardBoard") then
 				local Save = require(script.Parent.SaveSystem)
 				local top = Save.top(8)
 				local LeaderboardBoard = require(script.Parent.LeaderboardBoard)

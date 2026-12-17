@@ -191,6 +191,13 @@ end
 rf("OpenChest").OnServerInvoke = function(plr)
 	return GameLogic.openChest(plr)
 end
+-- Lets other server scripts (the Daily Chest pad) open a chest for a player.
+local chestBindable = Instance.new("BindableFunction")
+chestBindable.Name = "OpenChestServer"
+chestBindable.OnInvoke = function(plr)
+	return GameLogic.openChest(plr)
+end
+chestBindable.Parent = game:GetService("ServerStorage")
 rf("MathAnswer").OnServerInvoke = function(plr, correct)
 	return GameLogic.mathAnswer(plr, correct == true)
 end
