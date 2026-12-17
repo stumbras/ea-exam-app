@@ -41817,3 +41817,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-14 1214-pcguide: CO Property/Casualty: 562 questions from Linas's own study guide, verified and deduplicated
 - 2026-12-14 1214-insoffice: Academy: Running an insurance office staff course (13 practical lessons)
 - 2026-12-13 1213-lifeaud: CO Life car audio: 4 lessons + 8 quick drills, answer only, no choices
+- 2026-12-16: llc/img/social/behind-on-taxes-2026-12-16.jpg added for social posts
