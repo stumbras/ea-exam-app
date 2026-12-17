@@ -4,6 +4,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local StarterGui = game:GetService("StarterGui")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")) :: any
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local StartRound = remotes:WaitForChild("StartRound") :: RemoteFunction
@@ -16,6 +17,13 @@ gui.Name = "BecomingGenius"
 gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
 gui.Parent = player:WaitForChild("PlayerGui")
+
+local function setPlayerList(visible: boolean)
+	pcall(function()
+		StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, visible)
+	end)
+end
+
 
 local GOLD = Color3.fromRGB(250, 204, 21)
 local NAVY = Color3.fromRGB(30, 27, 75)
@@ -124,6 +132,7 @@ local function exitRound()
 	inRound = false
 	frame.Visible = false
 	clear()
+	setPlayerList(true)
 end
 
 local function showQ(q: any, subjectName: string, subject: string)
@@ -174,13 +183,18 @@ local function showQ(q: any, subjectName: string, subject: string)
 end
 
 start = function(subject: string, subjectName: string)
-	local r = StartRound:InvokeServer(subject)
-	if not (r and r.first) then return end
 	inRound = true
 	frame.Visible = true
+	setPlayerList(false)
+	clear()
+	label("Loading…", 44, GOLD)
+	local r = StartRound:InvokeServer(subject)
+	if not (r and r.first) then
+		exitRound()
+		return
+	end
 	clear()
 	label(subjectName .. "  ·  Level " .. r.level .. (if r.mastery then "  🔥 Mastery" else ""), 44, GOLD)
-	task.wait(0.6)
 	showQ(r.first, subjectName, subject)
 end
 
