@@ -1,105 +1,136 @@
--- Becoming Genius (Roblox) server: quiz rounds, XP, levels per subject, saved progress, leaderboard stats.
+--!strict
+-- Becoming Genius (Roblox) server: profiles, quiz rounds checked on the server, endless levels, hub island, leaderboard.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataStoreService = game:GetService("DataStoreService")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local Bank = require(Shared:WaitForChild("QuestionBank"))
-local Config = require(Shared:WaitForChild("Config"))
+local Bank = require(Shared:WaitForChild("QuestionBank")) :: any
+local Config = require(Shared:WaitForChild("Config")) :: any
+local Quiz = require(Shared:WaitForChild("QuizEngine")) :: any
+local Hub = require(script.Parent:WaitForChild("HubBuilder")) :: any
 
 local store = DataStoreService:GetDataStore("BecomingGenius_v1")
+local board = DataStoreService:GetOrderedDataStore("BecomingGenius_XP_v1")
+
 local remotes = Instance.new("Folder"); remotes.Name = "Remotes"; remotes.Parent = ReplicatedStorage
-local StartRound = Instance.new("RemoteFunction"); StartRound.Name = "StartRound"; StartRound.Parent = remotes
-local Answer = Instance.new("RemoteFunction"); Answer.Name = "Answer"; Answer.Parent = remotes
+local function rf(name: string): RemoteFunction local r = Instance.new("RemoteFunction"); r.Name = name; r.Parent = remotes; return r end
+local function re(name: string): RemoteEvent local r = Instance.new("RemoteEvent"); r.Name = name; r.Parent = remotes; return r end
+local StartRound, Answer, GetProfile = rf("StartRound"), rf("Answer"), rf("GetProfile")
+local OpenSubject = re("OpenSubject") -- server -> client when a player steps into a portal
 
-local data = {}   -- [player] = {xp, coins, lv = {sci=0,...}}
-local rounds = {} -- [player] = {subject, list, i, right}
+type Profile = { xp: number, coins: number, lv: { [string]: number }, seen: { [string]: { [string]: boolean } }, streak: number, lastDay: number }
+local profiles: { [Player]: Profile } = {}
+local rounds: { [Player]: any } = {}
+local lastAsk: { [Player]: number } = {}
 
-local function topTier(subject)
-	local t = 1
-	for _, r in ipairs(Bank[subject] or {}) do if r[1] > t then t = r[1] end end
+local function blank(): Profile return { xp = 0, coins = 0, lv = {}, seen = {}, streak = 0, lastDay = 0 } end
+local function today(): number return math.floor(os.time() / 86400) end
+
+local function retry<T>(fn: () -> T): (boolean, T?)
+	for i = 1, 3 do
+		local ok, res = pcall(fn)
+		if ok then return true, res end
+		task.wait(i)
+	end
+	return false, nil
+end
+
+local function genius(p: Profile): number
+	local t = 0
+	for _, v in p.lv do t += v end
 	return t
 end
 
-local function pick(subject, level)
-	local rows = Bank[subject]
-	if not rows then return {} end
-	local tier = math.min(topTier(subject), 1 + math.floor(level / Config.LevelsPerTier))
-	local pool = {}
-	for _, r in ipairs(rows) do if r[1] == tier or (r[1] == tier - 1 and #pool < 3) then table.insert(pool, r) end end
-	local out = {}
-	for _ = 1, Config.QuestionsPerRound do
-		if #pool == 0 then break end
-		table.insert(out, table.remove(pool, math.random(#pool)))
-	end
-	return out
+local function refresh(plr: Player)
+	local p = profiles[plr]; local ls = plr:FindFirstChild("leaderstats")
+	if not (p and ls) then return end
+	(ls:FindFirstChild("XP") :: IntValue).Value = p.xp;
+	(ls:FindFirstChild("Genius Level") :: IntValue).Value = genius(p)
+	plr:SetAttribute("GeniusLevel", genius(p))
+	plr:SetAttribute("Streak", p.streak)
 end
 
-local function public(row)
-	local choices = { row[3], row[4], row[5], row[6] }
-	for i = #choices, 2, -1 do local j = math.random(i); choices[i], choices[j] = choices[j], choices[i] end
-	return { q = row[2], choices = choices }
+local function save(plr: Player)
+	local p = profiles[plr]
+	if not p then return end
+	retry(function() return store:UpdateAsync("u" .. plr.UserId, function() return p end) end)
+	retry(function() return board:SetAsync("u" .. plr.UserId, p.xp) end)
 end
 
-local function stats(p)
-	local ls = Instance.new("Folder"); ls.Name = "leaderstats"; ls.Parent = p
+Players.PlayerAdded:Connect(function(plr)
+	local ls = Instance.new("Folder"); ls.Name = "leaderstats"; ls.Parent = plr
 	local xp = Instance.new("IntValue"); xp.Name = "XP"; xp.Parent = ls
-	local lv = Instance.new("IntValue"); lv.Name = "Genius Level"; lv.Parent = ls
-	return ls
-end
-
-local function refresh(p)
-	local d, ls = data[p], p:FindFirstChild("leaderstats")
-	if not (d and ls) then return end
-	ls.XP.Value = d.xp
-	local total = 0
-	for _, v in pairs(d.lv) do total += v end
-	ls["Genius Level"].Value = total
-end
-
-Players.PlayerAdded:Connect(function(p)
-	stats(p)
-	local ok, saved = pcall(function() return store:GetAsync("u" .. p.UserId) end)
-	data[p] = (ok and saved) or { xp = 0, coins = 0, lv = {} }
-	refresh(p)
+	local gl = Instance.new("IntValue"); gl.Name = "Genius Level"; gl.Parent = ls
+	local ok, saved = retry(function() return store:GetAsync("u" .. plr.UserId) end)
+	local p: Profile = if ok and type(saved) == "table" then saved :: Profile else blank()
+	p.lv = p.lv or {}; p.seen = p.seen or {}; p.streak = p.streak or 0; p.lastDay = p.lastDay or 0
+	profiles[plr] = p
+	refresh(plr)
+	plr.CharacterAdded:Connect(function(ch) Hub.title(ch, plr) end)
+	if plr.Character then Hub.title(plr.Character, plr) end
 end)
 
-local function save(p)
-	local d = data[p]
-	if d then pcall(function() store:SetAsync("u" .. p.UserId, d) end) end
-end
-Players.PlayerRemoving:Connect(function(p) save(p); data[p] = nil; rounds[p] = nil end)
-game:BindToClose(function() for _, p in ipairs(Players:GetPlayers()) do save(p) end end)
+Players.PlayerRemoving:Connect(function(plr) save(plr); profiles[plr] = nil; rounds[plr] = nil; lastAsk[plr] = nil end)
+game:BindToClose(function() for _, plr in Players:GetPlayers() do save(plr) end end)
+task.spawn(function() while true do task.wait(60); for _, plr in Players:GetPlayers() do save(plr) end end end)
 
-StartRound.OnServerInvoke = function(p, subject)
-	local d = data[p]
-	if not d or not Bank[subject] then return nil end
-	local level = d.lv[subject] or 0
-	local list = pick(subject, level)
-	rounds[p] = { subject = subject, list = list, i = 1, right = 0 }
-	return { level = level + 1, total = #list, first = list[1] and public(list[1]) }
+local function public(q: any, i: number, total: number, limit: number?)
+	return { q = q.q, choices = q.choices, n = i, total = total, limit = limit }
 end
 
-Answer.OnServerInvoke = function(p, choice)
-	local r, d = rounds[p], data[p]
-	if not (r and d) then return nil end
-	local row = r.list[r.i]
-	if not row then return nil end
-	local ok = choice == row[3]
-	if ok then r.right += 1; d.xp += Config.XpPerCorrect end
-	r.i += 1
-	local res = { ok = ok, correct = row[3], fact = row[7], nextQ = r.list[r.i] and public(r.list[r.i]) }
-	if not res.nextQ then
-		res.done = true
-		res.right = r.right
-		if r.right >= math.ceil(#r.list * 0.8) then
-			d.lv[r.subject] = (d.lv[r.subject] or 0) + 1   -- levels never run out: past the top tier rounds stay at the hardest mix
-			d.coins += Config.CoinsPerRound
-			res.levelUp = d.lv[r.subject] + 1
+StartRound.OnServerInvoke = function(plr, subject)
+	local p = profiles[plr]
+	if not p or type(subject) ~= "string" then return nil end
+	if subject ~= "math" and not Bank[subject] then return nil end
+	local now = os.clock()
+	if lastAsk[plr] and now - lastAsk[plr] < 0.5 then return nil end
+	lastAsk[plr] = now
+	local level = p.lv[subject] or 0
+	p.seen[subject] = p.seen[subject] or {}
+	local list = Quiz.pickRound(Bank[subject], subject, level, math.random, p.seen[subject])
+	if #list == 0 then return nil end
+	local limit = if subject == "math" then (if level >= 30 then math.max(8, 30 - (level - 30)) else nil) else Quiz.timeLimit(Bank[subject], level)
+	rounds[plr] = { subject = subject, list = list, i = 1, right = 0, limit = limit, t0 = os.clock() }
+	return { level = level + 1, first = public(list[1], 1, #list, limit), mastery = limit ~= nil }
+end
+
+Answer.OnServerInvoke = function(plr, choice)
+	local r, p = rounds[plr], profiles[plr]
+	if not (r and p) or type(choice) ~= "string" then return nil end
+	local q = r.list[r.i]
+	if not q then return nil end
+	local late = r.limit and (os.clock() - r.t0) > r.limit + 1.5
+	local ok = (choice == q.answer) and not late
+	if ok then r.right += 1; p.xp += Config.XpPerCorrect end
+	if r.subject ~= "math" then p.seen[r.subject][q.q] = true end
+	r.i += 1; r.t0 = os.clock()
+	local res: any = { ok = ok, late = late, correct = q.answer, fact = q.fact }
+	local nextQ = r.list[r.i]
+	if nextQ then
+		res.nextQ = public(nextQ, r.i, #r.list, r.limit)
+	else
+		res.done, res.right, res.total = true, r.right, #r.list
+		if Quiz.passed(r.right) then
+			p.lv[r.subject] = (p.lv[r.subject] or 0) + 1
+			p.coins += Config.CoinsPerRound
+			res.levelUp = p.lv[r.subject] + 1
+			local d = today()
+			if p.lastDay ~= d then p.streak = if p.lastDay == d - 1 then p.streak + 1 else 1; p.lastDay = d end
 		end
-		rounds[p] = nil
-		save(p)
+		rounds[plr] = nil
+		task.spawn(save, plr)
 	end
-	refresh(p)
+	refresh(plr)
 	return res
 end
+
+GetProfile.OnServerInvoke = function(plr)
+	local p = profiles[plr]
+	if not p then return nil end
+	return { xp = p.xp, coins = p.coins, lv = p.lv, streak = p.streak, genius = genius(p) }
+end
+
+Hub.build(Config, function(plr: Player, subject: string) OpenSubject:FireClient(plr, subject) end)
+if RunService:IsStudio() then print("[Becoming Genius] server ready; questions loaded for", #Config.Subjects, "subjects") end
