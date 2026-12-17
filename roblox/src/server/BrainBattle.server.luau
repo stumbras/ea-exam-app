@@ -88,6 +88,7 @@ function BrainBattle.start(subject)
 		index = 1,
 		total = #questions,
 	})
+	BrainBattle.botAnswer()
 	return active
 end
 
@@ -141,6 +142,45 @@ function BrainBattle.finish()
 	active = nil
 end
 
+
+local BOT_NAMES = { "Nova", "Pixel", "Atlas", "Luna" }
+
+function BrainBattle.addBots(count)
+	count = math.clamp(count or 1, 1, 3)
+	for i = 1, count do
+		local name = BOT_NAMES[i] or ("Bot" .. i)
+		-- Fake player-like entry
+		local fake = { Name = name, UserId = -i, IsBot = true }
+		if not table.find(lobby, fake) then
+			table.insert(lobby, fake)
+		end
+	end
+	BattleUpdate:FireAllClients({ type = "lobby", count = #lobby })
+end
+
+function BrainBattle.botAnswer()
+	if not active then return end
+	for _, p in active.players do
+		if p.IsBot then
+			task.delay(math.random(2, 6), function()
+				if active then
+					local correct = math.random() > 0.35
+					local timeLeft = math.random(4, 12)
+					local add = BattleRules.score(correct, timeLeft, 15)
+					active.scores[p.Name] = (active.scores[p.Name] or 0) + add
+					BattleUpdate:FireAllClients({
+						type = "score",
+						player = p.Name,
+						add = add,
+						scores = active.scores,
+						correct = correct,
+					})
+				end
+			end)
+		end
+	end
+end
+
 JoinBattle.OnServerEvent:Connect(function(plr)
 	BrainBattle.join(plr)
 end)
@@ -160,3 +200,8 @@ Players.PlayerRemoving:Connect(function(plr)
 end)
 
 return BrainBattle
+
+local AddBots = re("AddBots")
+AddBots.OnServerEvent:Connect(function(plr, count)
+	BrainBattle.addBots(count or 1)
+end)
