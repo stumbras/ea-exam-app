@@ -1,24 +1,23 @@
 -- NPCs.server.luau
--- Spawns a few friendly bots so the island feels alive.
--- They stand near portals and the plaza. Simple idle movement.
+-- Friendly bots with chat lines and portal pointing.
 
 local Players = game:GetService("Players")
+local Chat = game:GetService("Chat")
 local NPCs = {}
 
-local BOT_NAMES = { "Nova", "Pixel", "Atlas", "Luna" }
-local BOT_COLORS = {
-	Color3.fromRGB(250, 204, 21),
-	Color3.fromRGB(59, 130, 246),
-	Color3.fromRGB(34, 197, 94),
-	Color3.fromRGB(236, 72, 153),
+local BOTS = {
+	{ name = "Nova", color = Color3.fromRGB(250, 204, 21), lines = { "Try the Math Arena!", "Correct answers make you faster!", "Keep your streak going!" } },
+	{ name = "Pixel", color = Color3.fromRGB(59, 130, 246), lines = { "Brain Battle is fun with friends!", "Join the gold pad!", "Same questions, fastest wins!" } },
+	{ name = "Atlas", color = Color3.fromRGB(34, 197, 94), lines = { "Space Explorer is that way →", "Moon gravity is 1/6 of Earth!", "Earn tickets by learning!" } },
+	{ name = "Luna", color = Color3.fromRGB(236, 72, 153), lines = { "Word Tower grows when you answer right!", "Daily chest gives tickets!", "You got this!" } },
 }
 
-local function makeBot(name, color, position)
+local function makeBot(bot, position)
 	local model = Instance.new("Model")
-	model.Name = name
+	model.Name = bot.name
 
 	local humanoid = Instance.new("Humanoid")
-	humanoid.DisplayName = name
+	humanoid.DisplayName = bot.name
 	humanoid.Parent = model
 
 	local root = Instance.new("Part")
@@ -33,7 +32,7 @@ local function makeBot(name, color, position)
 	head.Name = "Head"
 	head.Size = Vector3.new(2, 1, 1)
 	head.Position = position + Vector3.new(0, 1.5, 0)
-	head.Color = color
+	head.Color = bot.color
 	head.Parent = model
 
 	local weld = Instance.new("WeldConstraint")
@@ -44,46 +43,56 @@ local function makeBot(name, color, position)
 	model.PrimaryPart = root
 	model.Parent = workspace
 
-	-- Name tag
 	local gui = Instance.new("BillboardGui")
-	gui.Size = UDim2.fromOffset(100, 30)
-	gui.StudsOffset = Vector3.new(0, 3, 0)
+	gui.Size = UDim2.fromOffset(120, 40)
+	gui.StudsOffset = Vector3.new(0, 3.5, 0)
 	gui.Parent = head
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
 	label.BackgroundTransparency = 1
-	label.Text = "🤖 " .. name
+	label.Text = "🤖 " .. bot.name
 	label.TextScaled = true
 	label.Font = Enum.Font.FredokaOne
 	label.TextColor3 = Color3.new(1, 1, 1)
 	label.Parent = gui
+
+	-- Chat lines
+	task.spawn(function()
+		while model.Parent do
+			task.wait(math.random(8, 15))
+			local line = bot.lines[math.random(#bot.lines)]
+			pcall(function()
+				Chat:Chat(head, line, Enum.ChatColor.White)
+			end)
+		end
+	end)
 
 	return model
 end
 
 function NPCs.spawnAll()
 	local positions = {
-		Vector3.new(10, 3, 10),
-		Vector3.new(-10, 3, 10),
-		Vector3.new(15, 3, -5),
-		Vector3.new(-15, 3, -5),
+		Vector3.new(12, 3, 8),
+		Vector3.new(-12, 3, 8),
+		Vector3.new(18, 3, -8),
+		Vector3.new(-18, 3, -8),
 	}
-	for i, name in BOT_NAMES do
-		local pos = positions[i] or Vector3.new(0, 3, 0)
-		makeBot(name, BOT_COLORS[i], pos)
+	for i, bot in BOTS do
+		makeBot(bot, positions[i])
 	end
 end
 
--- Idle wander (simple)
 task.spawn(function()
 	while true do
-		task.wait(8)
+		task.wait(10)
 		for _, model in workspace:GetChildren() do
 			if model:IsA("Model") and model:FindFirstChild("Humanoid") and not Players:GetPlayerFromCharacter(model) then
 				local root = model:FindFirstChild("HumanoidRootPart")
 				if root then
-					local offset = Vector3.new(math.random(-8, 8), 0, math.random(-8, 8))
-					root.AssemblyLinearVelocity = offset.Unit * 4
+					local offset = Vector3.new(math.random(-6, 6), 0, math.random(-6, 6))
+					if offset.Magnitude > 0 then
+						root.AssemblyLinearVelocity = offset.Unit * 3
+					end
 				end
 			end
 		end
