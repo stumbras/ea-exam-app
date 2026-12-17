@@ -28,6 +28,9 @@ function ZoneBuilder.buildAll()
 	try("WorldExplorer", function()
 		require(script.Parent.WorldExplorerZone).build(folder)
 	end)
+	try("SpaceExplorer", function()
+		require(script.Parent.SpaceExplorerZone).build(folder)
+	end)
 
 	-- Simple lighting polish
 	local lighting = game:GetService("Lighting")
