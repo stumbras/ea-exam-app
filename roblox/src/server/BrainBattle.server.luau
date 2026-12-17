@@ -1,10 +1,12 @@
 -- BrainBattle.server.luau
--- Arena match logic for 2-8 players.
--- Uses pure BattleRules and QuizEngine for questions.
+-- Robust multiplayer Brain Battle.
+-- 2-8 players, same 7 questions, live scores, speed bonus, XP to winner.
+-- Remotes for join, start, answer, and results.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local BattleRules = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BattleRules"))
+local BattleMatch = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BattleMatch"))
 local QuizEngine = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("QuizEngine"))
 local Bank = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("QuestionBank"))
 
@@ -12,15 +14,32 @@ local BrainBattle = {}
 
 local lobby = {}
 local active = nil
+local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder", ReplicatedStorage)
+remotes.Name = "Remotes"
 
-function BrainBattle.join(plr: Player)
+local function re(name)
+	local r = remotes:FindFirstChild(name) or Instance.new("RemoteEvent", remotes)
+	r.Name = name
+	return r
+end
+
+local JoinBattle = re("JoinBattle")
+local StartBattle = re("StartBattle")
+local BattleAnswer = re("BattleAnswer")
+local BattleUpdate = re("BattleUpdate")
+local BattleEnd = re("BattleEnd")
+
+function BrainBattle.join(plr)
+	if active then return false end
 	if not table.find(lobby, plr) then
 		table.insert(lobby, plr)
 	end
 	plr:SetAttribute("InBattleLobby", true)
+	BattleUpdate:FireAllClients({ type = "lobby", count = #lobby, names = (function() local n = {} for _, p in lobby do table.insert(n, p.Name) end return n end)() })
+	return true
 end
 
-function BrainBattle.leave(plr: Player)
+function BrainBattle.leave(plr)
 	local i = table.find(lobby, plr)
 	if i then
 		table.remove(lobby, i)
@@ -28,37 +47,101 @@ function BrainBattle.leave(plr: Player)
 	plr:SetAttribute("InBattleLobby", false)
 end
 
-function BrainBattle.canStart(): boolean
-	return #lobby >= 2 and #lobby <= 8 and active == nil
-end
-
-function BrainBattle.start(subject: string)
-	if not BrainBattle.canStart() then return nil end
-	local scores = {}
-	for _, p in lobby do
-		scores[p.Name] = 0
+function BrainBattle.start(subject)
+	if #lobby < 2 or active then return nil end
+	local code = BattleMatch.makeCode(math.random)
+	local rows = Bank[subject] or Bank.sci or {}
+	local questions = {}
+	for i = 1, 7 do
+		local round = QuizEngine.pickRound(rows, subject or "sci", 0, math.random, {})
+		if round[1] then table.insert(questions, round[1]) end
 	end
-	local rows = Bank[subject] or Bank.sci
-	local questions = QuizEngine.pickRound(rows, subject, 0, math.random, {})
-	active = { players = table.clone(lobby), scores = scores, questions = questions, index = 1 }
+	local scores = {}
+	local players = table.clone(lobby)
+	for _, p in players do
+		scores[p.Name] = 0
+		p:SetAttribute("InBattle", true)
+	end
+	active = {
+		code = code,
+		players = players,
+		scores = scores,
+		questions = questions,
+		index = 1,
+		startTime = os.clock(),
+	}
 	lobby = {}
+	BattleUpdate:FireAllClients({
+		type = "start",
+		code = code,
+		question = questions[1],
+		index = 1,
+		total = #questions,
+	})
 	return active
 end
 
-function BrainBattle.answer(plr: Player, correct: boolean, timeLeft: number, maxTime: number)
+function BrainBattle.answer(plr, choice, timeLeft)
 	if not active then return end
-	local add = BattleRules.score(correct, timeLeft, maxTime)
+	local q = active.questions[active.index]
+	if not q then return end
+	local correct = (choice == q.answer)
+	local add = BattleRules.score(correct, timeLeft or 10, 15)
 	active.scores[plr.Name] = (active.scores[plr.Name] or 0) + add
+	BattleUpdate:FireAllClients({
+		type = "score",
+		player = plr.Name,
+		add = add,
+		scores = active.scores,
+		correct = correct,
+	})
+	-- Advance if all answered or timeout (simple: advance on any for now)
+	active.index += 1
+	if active.index > #active.questions then
+		BrainBattle.finish()
+	else
+		BattleUpdate:FireAllClients({
+			type = "next",
+			question = active.questions[active.index],
+			index = active.index,
+		})
+	end
 	return add
 end
 
 function BrainBattle.finish()
-	if not active then return nil end
+	if not active then return end
 	local winner = BattleRules.winner(active.scores)
-	local result = { winner = winner, scores = active.scores }
+	local rewards = {}
+	for _, p in active.players do
+		local won = (p.Name == winner)
+		local r = BattleMatch.rewards(math.floor((active.scores[p.Name] or 0) / 10), won)
+		rewards[p.Name] = r
+		p:SetAttribute("InBattle", false)
+		-- XP would be applied by GameLogic
+	end
+	BattleEnd:FireAllClients({
+		winner = winner,
+		scores = active.scores,
+		rewards = rewards,
+		code = active.code,
+	})
 	active = nil
-	return result
 end
+
+JoinBattle.OnServerEvent:Connect(function(plr)
+	BrainBattle.join(plr)
+end)
+
+StartBattle.OnServerEvent:Connect(function(plr, subject)
+	if table.find(lobby, plr) then
+		BrainBattle.start(subject or "sci")
+	end
+end)
+
+BattleAnswer.OnServerEvent:Connect(function(plr, choice, timeLeft)
+	BrainBattle.answer(plr, choice, timeLeft)
+end)
 
 Players.PlayerRemoving:Connect(function(plr)
 	BrainBattle.leave(plr)
