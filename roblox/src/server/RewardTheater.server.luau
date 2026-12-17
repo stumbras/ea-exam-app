@@ -1,26 +1,86 @@
 -- RewardTheater.server.luau
--- Reward Theater from the app.
--- Unlock short fun reels with tickets earned from learning, or free after daily mission.
--- Reels are simple 3D scenes for now (can later point to video assets).
+-- Smarter Reward Theater.
+-- Uses the real reel list from the app.
+-- Tickets from learning, free daily after mission, tracks unlocked reels.
+-- Video URLs noted for later asset upload.
 
 local Players = game:GetService("Players")
 local RewardTheater = {}
 
 local REELS = {
-	{ id = "r_botdance", emoji = "🕺", title = "Bolt learns to dance", cost = 2 },
-	{ id = "r_vacuum", emoji = "🌪️", title = "Mochi vs the vacuum", cost = 2 },
-	{ id = "r_rap", emoji = "🎤", title = "Zuri's fact rap", cost = 2 },
-	{ id = "r_countdown", emoji = "🚀", title = "The worst countdown ever", cost = 2 },
-	{ id = "r_party", emoji = "🎉", title = "Genius victory party", cost = 2 },
+	{ id = "r_botdance", emoji = "🕺", title = "Bolt learns to dance" },
+	{ id = "r_vacuum", emoji = "🌪️", title = "Mochi vs the vacuum" },
+	{ id = "r_rap", emoji = "🎤", title = "Zuri's fact rap" },
+	{ id = "r_countdown", emoji = "🚀", title = "The worst countdown ever" },
+	{ id = "r_bloopers", emoji = "🎬", title = "Bloopers!" },
+	{ id = "r_dancebattle", emoji = "💃", title = "Dance battle: cat vs robot" },
+	{ id = "r_jokes", emoji = "😂", title = "Bolt tells jokes" },
+	{ id = "r_cooking", emoji = "🥣", title = "Mochi's cooking show" },
+	{ id = "r_cookiecourt", emoji = "🍪", title = "Who ate the cookie?" },
+	{ id = "r_party", emoji = "🎉", title = "Genius victory party" },
 }
 
-local function getTickets(plr)
+local COST = 2
+local BASE = "https://www.solvinglifellc.com/media/rewards/"
+
+local function getOrCreate(plr, name, default)
 	local d = plr:FindFirstChild("AppData")
-	if d then
-		local t = d:FindFirstChild("Tickets")
-		if t then return t end
+	if not d then
+		d = Instance.new("Folder")
+		d.Name = "AppData"
+		d.Parent = plr
 	end
-	return nil
+	local v = d:FindFirstChild(name)
+	if not v then
+		v = Instance.new("IntValue")
+		v.Name = name
+		v.Value = default or 0
+		v.Parent = d
+	end
+	return v
+end
+
+local function isUnlocked(plr, id)
+	return plr:GetAttribute("Unlocked_" .. id) == true
+end
+
+local function unlock(plr, id)
+	plr:SetAttribute("Unlocked_" .. id, true)
+end
+
+local function hasFreeToday(plr)
+	local today = math.floor(os.time() / 86400)
+	return plr:GetAttribute("FreeReelDay") == today
+end
+
+function RewardTheater.tryOpen(plr, reel)
+	if isUnlocked(plr, reel.id) then
+		plr:SetAttribute("Watching", reel.title)
+		plr:SetAttribute("Coach", "Enjoy " .. reel.title .. " again!")
+		return true
+	end
+
+	local tickets = getOrCreate(plr, "Tickets", 0)
+	local free = hasFreeToday(plr)
+
+	if free then
+		unlock(plr, reel.id)
+		plr:SetAttribute("FreeReelDay", math.floor(os.time() / 86400))
+		plr:SetAttribute("Watching", reel.title)
+		plr:SetAttribute("Coach", "Free reel for finishing today's mission!")
+		return true
+	end
+
+	if tickets.Value >= COST then
+		tickets.Value -= COST
+		unlock(plr, reel.id)
+		plr:SetAttribute("Watching", reel.title)
+		plr:SetAttribute("Coach", "Unlocked for " .. COST .. " tickets. Enjoy!")
+		return true
+	end
+
+	plr:SetAttribute("Coach", "Need " .. COST .. " tickets or finish the daily mission for a free reel.")
+	return false
 end
 
 function RewardTheater.build(parent)
@@ -30,15 +90,16 @@ function RewardTheater.build(parent)
 
 	local board = Instance.new("Part")
 	board.Name = "TheaterBoard"
-	board.Size = Vector3.new(12, 8, 1)
-	board.Position = Vector3.new(0, 5, -30)
+	board.Size = Vector3.new(16, 10, 1)
+	board.Position = Vector3.new(0, 6, -30)
 	board.Anchored = true
-	board.Color = Color3.fromRGB(20, 20, 40)
+	board.Color = Color3.fromRGB(15, 15, 35)
 	board.Parent = zone
 
 	local sg = Instance.new("SurfaceGui", board)
+	sg.Face = Enum.NormalId.Front
 	local title = Instance.new("TextLabel", sg)
-	title.Size = UDim2.new(1, 0, 0.2, 0)
+	title.Size = UDim2.new(1, 0, 0.15, 0)
 	title.BackgroundTransparency = 1
 	title.Text = "🍿 Reward Theater"
 	title.TextScaled = true
@@ -46,33 +107,34 @@ function RewardTheater.build(parent)
 	title.TextColor3 = Color3.fromRGB(250, 204, 21)
 
 	local info = Instance.new("TextLabel", sg)
-	info.Name = "Info"
-	info.Size = UDim2.new(1, 0, 0.15, 0)
-	info.Position = UDim2.new(0, 0, 0.2, 0)
+	info.Size = UDim2.new(1, 0, 0.12, 0)
+	info.Position = UDim2.new(0, 0, 0.16, 0)
 	info.BackgroundTransparency = 1
-	info.Text = "Unlock reels with 2 tickets from learning"
+	info.Text = "2 tickets or free after daily mission"
 	info.TextScaled = true
 	info.Font = Enum.Font.Gotham
 	info.TextColor3 = Color3.new(1, 1, 1)
 
 	for i, reel in REELS do
+		local col = (i - 1) % 5
+		local row = math.floor((i - 1) / 5)
 		local pad = Instance.new("Part")
 		pad.Name = "Reel_" .. reel.id
-		pad.Size = Vector3.new(6, 1, 6)
-		pad.Position = Vector3.new(-12 + (i - 1) * 6, 1.5, -40)
+		pad.Size = Vector3.new(5, 1, 5)
+		pad.Position = Vector3.new(-10 + col * 5, 1.5, -42 - row * 6)
 		pad.Anchored = true
-		pad.Color = Color3.fromRGB(100, 50, 150)
+		pad.Color = Color3.fromRGB(120, 60, 180)
 		pad.Material = Enum.Material.Neon
 		pad.Parent = zone
 
 		local gui = Instance.new("BillboardGui")
-		gui.Size = UDim2.fromOffset(100, 40)
+		gui.Size = UDim2.fromOffset(110, 50)
 		gui.StudsOffset = Vector3.new(0, 2.5, 0)
 		gui.Parent = pad
 		local label = Instance.new("TextLabel")
 		label.Size = UDim2.fromScale(1, 1)
 		label.BackgroundTransparency = 1
-		label.Text = reel.emoji .. " " .. reel.title
+		label.Text = reel.emoji .. "\n" .. reel.title
 		label.TextScaled = true
 		label.Font = Enum.Font.FredokaOne
 		label.TextColor3 = Color3.new(1, 1, 1)
@@ -80,14 +142,8 @@ function RewardTheater.build(parent)
 
 		pad.Touched:Connect(function(hit)
 			local plr = Players:GetPlayerFromCharacter(hit.Parent)
-			if not plr then return end
-			local tickets = getTickets(plr)
-			if tickets and tickets.Value >= reel.cost then
-				tickets.Value -= reel.cost
-				plr:SetAttribute("Watching", reel.title)
-				plr:SetAttribute("Coach", "Enjoy the reel! You earned it by learning.")
-			else
-				plr:SetAttribute("Coach", "Need " .. reel.cost .. " tickets. Learn to earn more!")
+			if plr then
+				RewardTheater.tryOpen(plr, reel)
 			end
 		end)
 	end
@@ -95,7 +151,6 @@ function RewardTheater.build(parent)
 	return zone
 end
 
--- Build on load
 RewardTheater.build(workspace)
 
 return RewardTheater
