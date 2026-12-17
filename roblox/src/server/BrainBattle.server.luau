@@ -22,7 +22,9 @@ end
 
 function BrainBattle.leave(plr: Player)
 	local i = table.find(lobby, plr)
-	if i then table.remove(lobby, i) end
+	if i then
+		table.remove(lobby, i)
+	end
 	plr:SetAttribute("InBattleLobby", false)
 end
 
