@@ -5,25 +5,36 @@
  * Do not run wrangler deploy from this repo to publish these routes.
  *
  * No API keys, tokens, or account numbers belong in this file.
- * sl-board already holds the Claude key. Read it from env.ANTHROPIC_API_KEY.
- * The model is env.CALL_COACH_MODEL, otherwise claude-sonnet-4-5.
+ * The Claude key on sl-board is env.ANTHROPIC_KEY.
+ * Suggestions and summaries go through ai.js ask(), feature tag "coach".
+ * ai.js chooses the fast tier or the smart tier. This file does not name a model
+ * and does not call the Claude API itself.
  *
- * Wire-up in sl-board (pseudo):
- *   import { handleCallCoach } from "./call-coach-worker.js";
+ * Phone call control lives in sl-board phone.js, which holds TELNYX_KEY.
+ * sl-phone only checks PHONE_HOOK and forwards webhooks to sl-board.
+ * Deepgram on the live phone is Telnyx Gather model deepgram/nova-3.
+ * There is no Deepgram API secret binding. This module streams with that
+ * same model id, English only, through a Durable Object. It does not invent
+ * a new secret name.
+ *
+ * Wire-up in sl-board phone.js (not sl-phone):
+ *   import { handleCallCoach, onAnsweredCall } from "./call-coach-worker.js";
  *   const coach = await handleCallCoach(request, env);
  *   if (coach) return coach;
  *
- * Routes:
- *   POST /api/call-coach          browser, behind the existing HQ sign-in
- *   GET  /api/call-coach/live     browser, same sign-in
- *   POST /tx/call-transcript      only from the private sl-board.internal host
- *
- * Optional binding: KV namespace env.COACH_KV (recent utterances, 6 hour expiry).
- * Without KV, utterances stay in this isolate's memory, which is fine for one
- * instance and for tests, and is not shared across isolates.
+ * Saved transcripts and summaries go in D1 binding LLC.
+ * Recordings go in R2 binding CALL_RECORDINGS. Not in KV.
  */
 
 const memory = new Map();
+const savedCalls = new Map();
+const spendMem = new Map();
+
+export const DEEPGRAM_GATHER_MODEL = "deepgram/nova-3";
+export const NOTICE_TEXT = "Thank you for calling Solving Life LLC. This call may be recorded and transcribed for quality and record keeping.";
+export const CREDENTIALS = "Solving Life LLC is a Filipino-American, family-owned business based in Arvada, Colorado. We are an Authorized IRS e-file Provider. We prepare tax returns and bookkeeping for people in all 50 states. We do not represent clients before the IRS.";
+
+const ALL_PARTY_CODES = new Set(["203","206","207","209","213","215","217","223","224","227","231","239","240","248","253","267","269","272","279","301","305","309","310","312","321","323","331","339","341","351","352","360","386","406","407","408","410","412","413","415","424","425","442","443","445","448","464","475","484","508","509","510","517","530","559","561","562","564","570","586","603","610","616","617","618","619","626","628","630","650","657","661","667","669","689","702","707","714","717","724","725","727","734","747","754","760","772","773","774","775","779","781","786","805","810","813","814","815","818","831","847","850","857","858","860","863","872","878","904","906","909","916","925","941","947","949","951","954","959","978","989"]);
 
 const SYSTEM = [
   "You are the live call coach for Solving Life LLC.",
@@ -53,13 +64,124 @@ export function parseModelJson(text) {
   return JSON.parse(s.slice(i, j + 1));
 }
 
+export function coachLines(env) {
+  const source = env && env.LINES;
+  let parsed = null;
+  if (typeof source === "string" && source.trim()) {
+    try { parsed = JSON.parse(source); } catch (e) { parsed = null; }
+  } else if (Array.isArray(source)) parsed = source;
+  const fallback = [{ id: "regular", label: "Regular Line", e164: (env && env.REGULAR_LINE_E164) || "+17206401644", enabled: true }];
+  const rows = Array.isArray(parsed) && parsed.length ? parsed : fallback;
+  return rows.map(function (row) {
+    return {
+      id: String(row.id || "regular"),
+      label: String(row.label || "Regular Line"),
+      e164: String(row.e164 || ""),
+      enabled: row.enabled !== false
+    };
+  }).filter(function (row) { return row.enabled && row.e164; });
+}
+
 export function lineForPayload(env, payload) {
   const body = payload && typeof payload === "object" ? payload : {};
+  const lines = coachLines(env || {});
   const hint = String(body.line || body.sl_line || "").toLowerCase();
-  if (hint === "tollfree" || hint === "toll-free") return "tollfree";
-  if (hint === "regular") return "regular";
-  const found = matchBusinessLine(env || {}, body);
-  return found || "regular";
+  const hinted = lines.filter(function (row) { return row.id === hint; })[0];
+  if (hinted) return hinted.id;
+  const nums = [body.to, body.to_number, body.from, body.from_number];
+  for (let i = 0; i < nums.length; i++) {
+    const hit = lines.filter(function (row) { return sameLine(nums[i], row.e164); })[0];
+    if (hit) return hit.id;
+  }
+  return lines[0] ? lines[0].id : "regular";
+}
+
+export function noticeMode(env) {
+  const raw = env && env.RECORDING_NOTICE != null && String(env.RECORDING_NOTICE).trim() !== "" ? String(env.RECORDING_NOTICE).toLowerCase() : "auto";
+  if (raw === "on" || raw === "always" || raw === "1" || raw === "true") return "on";
+  if (raw === "off" || raw === "0" || raw === "false") return "off";
+  return "auto";
+}
+
+export function areaCode(number) {
+  let d = digits(number);
+  if (d.length === 11 && d[0] === "1") d = d.slice(1);
+  return d.length >= 10 ? d.slice(0, 3) : "";
+}
+
+export function shouldPlayNotice(env, callerNumber) {
+  const mode = noticeMode(env);
+  if (mode === "on") return true;
+  if (mode === "off") return false;
+  return ALL_PARTY_CODES.has(areaCode(callerNumber));
+}
+
+export function isComplexCase(text) {
+  const t = String(text || "").toLowerCase();
+  const years = (t.match(/20\d{2}/g) || []).filter(function (y, i, a) { return a.indexOf(y) === i; });
+  if (years.length > 1) return true;
+  if (/\brentals?\b/.test(t) && !/\bno rentals?\b/.test(t)) return true;
+  if (/\bllcs?\b|\bpartnership\b|\bs corp\b|\bs-corp\b|more than one business|two businesses/.test(t)) return true;
+  return false;
+}
+
+export function checklistFromTranscript(text) {
+  const t = String(text || "").toLowerCase();
+  return {
+    years: /20\d{2}|tax year/.test(t),
+    filing: /filing status|\bsingle\b|\bmarried\b|head of household/.test(t),
+    businesses: /business|\bllc\b|self-employed|\bgig\b/.test(t),
+    states: /\b(state|colorado|california|florida|texas|arizona|new york)\b/.test(t),
+    rentals: /\brental/.test(t),
+    irs: /irs letter|cp2000|irs notice/.test(t)
+  };
+}
+
+export function nextIntakeQuestion(flags) {
+  const items = [
+    ["years", "Which tax years do you need filed?"],
+    ["filing", "What is your filing status?"],
+    ["businesses", "How many businesses are in the return?"],
+    ["states", "Which states do you need to file?"],
+    ["rentals", "Do you have any rental properties?"],
+    ["irs", "Have you received any IRS letters?"]
+  ];
+  for (let i = 0; i < items.length; i++) if (!flags[items[i][0]]) return items[i][1];
+  return "";
+}
+
+export function objectionScript(kind) {
+  const base = CREDENTIALS;
+  if (kind === "expensive") return "I hear you. I will not throw out a number on a complicated return. We use the prices published by Solving Life LLC, and I can send those in writing.";
+  if (kind === "myself") return "You can file it yourself. If you want a second set of eyes, Solving Life LLC can review the return with you. " + base;
+  if (kind === "other") return "Stay with whoever you trust. If you want to compare, Solving Life LLC publishes its prices and serves all 50 states. I will not talk down another company. " + base;
+  if (kind === "scam") return base + " You can call us back at (720) 640-1644 or read solvinglifellc.com.";
+  return base;
+}
+
+export function streamingStartPlan(callControlId, wsBase) {
+  return ["inbound_track", "outbound_track"].map(function (track) {
+    const who = track === "outbound_track" ? "outbound" : "inbound";
+    return {
+      path: "/v2/calls/" + encodeURIComponent(callControlId) + "/actions/streaming_start",
+      body: { stream_url: wsBase + "?track=" + who + "&call=" + encodeURIComponent(callControlId), stream_track: track }
+    };
+  });
+}
+
+export function recordStartPlan(callControlId) {
+  return { path: "/v2/calls/" + encodeURIComponent(callControlId) + "/actions/record_start", body: { format: "mp3", channels: "dual" } };
+}
+
+export function tagTrack(track) {
+  return track === "outbound" || track === "outbound_track" ? "Me" : "Caller";
+}
+
+export function readDeepgramTranscript(message) {
+  const msg = message && typeof message === "object" ? message : {};
+  const alt = msg.channel && msg.channel.alternatives && msg.channel.alternatives[0];
+  const text = String((alt && alt.transcript) || msg.transcript || "").replace(/\s+/g, " ").trim();
+  return { text: text, final: msg.is_final === true || msg.speech_final === true };
 }
 
 export async function handleCallCoach(request, env) {
@@ -101,84 +223,67 @@ export async function forwardCallEventToHQ(env, telnyxBody) {
   });
 }
 
+async function askAi(env, opts) {
+  const ai = env && env.__ai;
+  if (!ai || typeof ai.ask !== "function") {
+    try {
+      const loaded = await import("./ai.js");
+      return loaded.ask(env, opts);
+    } catch (e) {
+      return { error: "Coach uses ai.js ask() with feature tag coach. This copy does not include ai.js." };
+    }
+  }
+  return ai.ask(env, opts);
+}
+
 async function coach(request, env) {
   const parsed = await readJson(request);
   if (parsed.error) return parsed.error;
   const body = parsed.body;
   const mode = body.mode === "summary" ? "summary" : "coach";
-  const key = env.ANTHROPIC_API_KEY;
-  if (!key) return json({ ok: false, error: "ANTHROPIC_API_KEY is not set on sl-board." }, 503);
-  const model = env.CALL_COACH_MODEL || "claude-sonnet-4-5";
+  if (mode === "coach" && body.final === false) return json({ ok: true, skipped: true });
   const transcript = (Array.isArray(body.transcript) ? body.transcript : []).slice(-24).map(function (row) {
-    return {
-      speaker: row && row.speaker === "Me" ? "Me" : "Caller",
-      text: clip(row && row.text, 500)
-    };
+    return { speaker: row && row.speaker === "Me" ? "Me" : "Caller", text: clip(row && row.text, 500) };
   });
-  const packed = {
+  const joined = transcript.map(function (row) { return row.speaker + ": " + row.text; }).join("\n");
+  const complex = isComplexCase(joined);
+  const nextQ = nextIntakeQuestion(checklistFromTranscript(joined));
+  const prompt = JSON.stringify({
     mode: mode,
-    line: body.line === "tollfree" ? "tollfree" : "regular",
-    lineNumber: clip(body.lineNumber, 40),
+    line: "regular",
     topic: clip(body.topic, 40) || "General",
     caller: clip(body.caller, 80),
     notes: clip(body.notes, 400),
     hint: clip(body.hint, 160),
-    transcript: transcript
-  };
-  let upstream;
-  try {
-    upstream = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": key,
-        "anthropic-version": "2023-06-01"
-      },
-      body: JSON.stringify({
-        model: model,
-        max_tokens: 800,
-        temperature: 0.2,
-        system: SYSTEM,
-        messages: [{ role: "user", content: "Coach this call. Data follows as JSON.\n" + JSON.stringify(packed) }]
-      }),
-      signal: timeoutSignal(25000)
-    });
-  } catch (e) {
-    return json({ ok: false, error: "The coach could not reach Claude." }, 502);
-  }
-  if (!upstream.ok) return json({ ok: false, error: "Claude returned " + upstream.status + "." }, 502);
-  let payload;
-  try {
-    payload = await upstream.json();
-  } catch (e) {
-    return json({ ok: false, error: "Claude returned an unreadable answer." }, 502);
-  }
-  const text = (payload.content || []).map(function (part) { return part && part.text || ""; }).join("\n");
-  let data;
-  try {
-    data = parseModelJson(text);
-  } catch (e) {
-    return json({ ok: false, error: "Claude returned an unreadable answer." }, 502);
-  }
-  if (mode === "summary") {
-    return json({
-      ok: true,
-      mode: "summary",
-      model: model,
-      summary: clip(data.summary, 1200),
-      actions: asList(data.actions, 6, 180),
-      note: clip(data.note || data.summary, 1200)
-    });
-  }
-  return json({
-    ok: true,
-    mode: "coach",
-    model: model,
-    say: clip(data.say, 600),
-    advice: asList(data.advice, 4, 180),
-    facts: asList(data.facts, 4, 220),
-    verify: true
+    transcript: transcript,
+    complex: complex,
+    askNext: nextQ,
+    priceRule: complex ? "Do not give a total. The price rules stay in intake.js." : "Use intake.js for any price. Do not invent one."
   });
+  let result;
+  try {
+    result = await askAi(env, {
+      system: SYSTEM,
+      prompt: prompt,
+      max: mode === "summary" ? 800 : 400,
+      smart: mode === "summary",
+      what: "coach",
+      json: true
+    });
+  } catch (e) {
+    return json({ ok: false, error: "The coach could not use ai.js." }, 502);
+  }
+  if (result && result.error && !result.text && !result.say && !result.summary) return json({ ok: false, error: result.error }, 501);
+  const text = typeof result === "string" ? result : (result && (result.text || result.content) || "");
+  let data = result && typeof result === "object" && (result.say || result.summary) ? result : null;
+  if (!data) {
+    try { data = parseModelJson(text); } catch (e) { return json({ ok: false, error: "ai.js returned an unreadable answer." }, 502); }
+  }
+  if (complex) data.say = data.say || "This needs a written quote. I will not give a total on this call.";
+  if (mode === "summary") {
+    return json({ ok: true, mode: "summary", summary: clip(data.summary, 1200), actions: asList(data.actions, 6, 180), note: clip(data.note || data.summary, 1200), askNext: nextQ });
+  }
+  return json({ ok: true, mode: "coach", say: clip(data.say, 600), advice: asList(data.advice, 4, 180), facts: asList(data.facts, 4, 220), verify: true, askNext: nextQ });
 }
 
 async function live(request, env) {

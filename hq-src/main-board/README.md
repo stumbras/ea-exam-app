@@ -20,7 +20,9 @@ Quick actions are Call, Text, Email, Fax, New client, Simulator, and Live Call C
 
 ## Live Call Coach
 
-The top bar and the quick row open Live Call Coach. It covers the Regular Line and the Toll-Free Line.
+The full phone architecture, the flags, and the go-live checklist are in `docs/HQ_CALL_COACH.md`. The coach uses the regular line only. Toll-free stays a config setting and stays off. Suggestions go through `ai.js`, not a direct model call.
+
+The top bar and the quick row open Live Call Coach for the regular line, (720) 640-1644.
 
 - Regular Line uses `S.ph.cfg.prettyNumber` when the phone API sends it, otherwise (720) 640-1644.
 - Toll-Free Line uses `S.ph.cfg.tollFreeNumber` when the phone API sends it, otherwise the label Toll-Free Line.
@@ -44,11 +46,9 @@ Once `page.html` and `client.js` are the live `PAGE` and `JS`, and `POST /api/ca
 
 The browser is the microphone. Speakerphone is enough for a first call: start the mic, let it hear the room, and read Say this next.
 
-## One-time setup for automatic transcripts on both lines
+## One-time setup
 
-Automatic streaming needs the phone worker, not a change to this page.
-
-1. On `sl-board`, set `REGULAR_LINE_E164` to the regular Telnyx number and `TOLLFREE_LINE_E164` to the toll-free number, in E.164 form. Set `CALL_COACH_MODEL` only if you want a model other than `claude-sonnet-4-5`. `ANTHROPIC_API_KEY` is already the Claude key on this worker. An optional KV binding named `COACH_KV` keeps the rolling lines across isolates for 6 hours. Without it, lines stay in the isolate memory.
+Follow `docs/HQ_CALL_COACH.md`. Do not turn `coach` or `recordCalls` on until that checklist is done. The Claude secret is `ANTHROPIC_KEY`. Do not add a second key name. Toll-free stays off.
 2. In `sl-phone`, when a call is answered on either number, start Telnyx transcription (`transcription_start` on that call). Confirm the current Telnyx field names before you ship that change. The Telnyx key stays on `sl-phone`.
 3. Forward `call.transcription`, `call.initiated`, `call.answered`, and `call.hangup` through the existing `HQ_APP` binding to `https://sl-board.internal/tx/call-transcript`. `forwardCallEventToHQ` in `call-coach-worker.js` is that forwarder. The public host does not accept `/tx/call-transcript`.
 4. `handleCallCoach` returns a Response for the three routes and `null` for everything else, so `hq.js` can do this before its other routes:

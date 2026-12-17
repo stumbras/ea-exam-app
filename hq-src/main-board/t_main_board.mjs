@@ -10,7 +10,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { handleCallCoach, resetCoachMemory, forwardCallEventToHQ } from "./call-coach-worker.js";
+import { handleCallCoach, resetCoachMemory, forwardCallEventToHQ, shouldPlayNotice, objectionScript, isComplexCase, checklistFromTranscript, nextIntakeQuestion } from "./call-coach-worker.js";
+import { applyCoachTexml, LIVE_GATE, GATE_WITH_STREAM, recordingKind } from "./texml.js";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const pageHtml = fs.readFileSync(path.join(dir, "page.html"));
@@ -167,6 +168,7 @@ function standardApi(route, url, hub, phone, inbox) {
   if (url.pathname === "/api/hub") return json(route, 200, hub);
   if (url.pathname === "/api/inbox/notif") return json(route, 200, inbox);
   if (url.pathname === "/api/ph") return json(route, 200, phone);
+  if (url.pathname === "/api/call-coach/caller") return json(route, 200, {});
   if (url.pathname === "/api/call-coach/live") {
     const line = url.searchParams.get("line") === "tollfree" ? "tollfree" : "regular";
     const text = line === "tollfree" ? "Toll-free caller is on the line." : "Carrier stream says the books are ready.";
@@ -248,51 +250,55 @@ async function poll(fn, ms) {
 
 async function runWorkerChecks() {
   resetCoachMemory();
-  const env = { REGULAR_LINE_E164: "+17206401644", TOLLFREE_LINE_E164: "+18005550199" };
-  const original = globalThis.fetch;
-  let fetchCalls = 0;
-  globalThis.fetch = async function () { fetchCalls++; throw new Error("fetch should not run"); };
-  try {
-    const missing = await handleCallCoach(new Request("https://hq.example/api/call-coach", { method: "POST", body: "{}" }), {});
-    const missingBody = await missing.json();
-    check("coach without key is 503", missing.status === 503 && missingBody.ok === false && fetchCalls === 0, JSON.stringify(missingBody));
-    check("503 does not contain a key", JSON.stringify(missingBody).indexOf("sk-") < 0);
-  } finally {
-    globalThis.fetch = original;
-  }
-
-  const seen = [];
-  globalThis.fetch = async function (url, opts) {
-    seen.push({ url: String(url), opts: opts });
-    const sent = JSON.parse(opts.body);
-    const payload = sent.messages ? { say: "Say the next step.", advice: ["Ask one question."], facts: ["Verify the date."] } : {};
-    if (sent.messages && sent.messages[0].content.indexOf('"mode":"summary"') >= 0) {
-      return new Response(JSON.stringify({ content: [{ type: "text", text: JSON.stringify({ summary: "Short recap.", actions: ["Call back"], note: "Recap note" }) }] }), { status: 200, headers: { "content-type": "application/json" } });
+  const env = { REGULAR_LINE_E164: "+17206401644" };
+  const asked = [];
+  const fakeAi = {
+    ask: async function (_env, opts) {
+      asked.push(opts);
+      const packed = JSON.parse(opts.prompt);
+      if (packed.mode === "summary") return { text: JSON.stringify({ summary: "Short recap.", actions: ["Call back"], note: "Recap note" }) };
+      return { text: JSON.stringify({ say: "Say the next step.", advice: ["Ask one question."], facts: ["Verify the date."] }) };
     }
-    return new Response(JSON.stringify({ content: [{ type: "text", text: "```json\n" + JSON.stringify(payload) + "\n```" }] }), { status: 200, headers: { "content-type": "application/json" } });
   };
-  try {
-    const key = "unit-test-key";
-    const res = await handleCallCoach(new Request("https://hq.example/api/call-coach", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ mode: "coach", line: "regular", topic: "Tax", transcript: [{ speaker: "Caller", text: "Hello" }] })
-    }), { ANTHROPIC_API_KEY: key });
-    const body = await res.json();
-    const sent = JSON.parse(seen[0].opts.body);
-    check("default model is claude-sonnet-4-5", sent.model === "claude-sonnet-4-5", sent.model);
-    check("coach key stays out of the response", JSON.stringify(body).indexOf(key) < 0 && seen[0].opts.headers["x-api-key"] === key);
-    check("coach card fields", res.status === 200 && body.say === "Say the next step." && body.advice.length === 1 && body.verify === true);
-    seen.length = 0;
-    const custom = await handleCallCoach(new Request("https://hq.example/api/call-coach", {
-      method: "POST",
-      body: JSON.stringify({ mode: "summary", transcript: [] })
-    }), { ANTHROPIC_API_KEY: key, CALL_COACH_MODEL: "claude-test-model" });
-    const customBody = await custom.json();
-    check("model comes from CALL_COACH_MODEL", JSON.parse(seen[0].opts.body).model === "claude-test-model" && customBody.summary === "Short recap." && customBody.model === "claude-test-model");
-  } finally {
-    globalThis.fetch = original;
-  }
+  const missing = await handleCallCoach(new Request("https://hq.example/api/call-coach", { method: "POST", body: "{}" }), {});
+  const missingBody = await missing.json();
+  check("coach without ai.js explains itself", missing.status === 501 && missingBody.ok === false, JSON.stringify(missingBody));
+  const res = await handleCallCoach(new Request("https://hq.example/api/call-coach", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ mode: "coach", line: "regular", topic: "Tax", final: true, transcript: [{ speaker: "Caller", text: "Hello" }] })
+  }), { __ai: fakeAi, ANTHROPIC_KEY: "unit-test-key" });
+  const body = await res.json();
+  check("coach uses ai.js ask and not a hardcoded model", asked[0].what === "coach" && asked[0].smart === false && res.status === 200 && body.say === "Say the next step." && body.advice.length === 1);
+  check("coach response hides the key", JSON.stringify(body).indexOf("unit-test-key") < 0);
+  const summary = await handleCallCoach(new Request("https://hq.example/api/call-coach", {
+    method: "POST",
+    body: JSON.stringify({ mode: "summary", final: true, transcript: [] })
+  }), { __ai: fakeAi });
+  const summaryBody = await summary.json();
+  check("summary uses the smart tier through ai.js", asked[1].smart === true && summaryBody.summary === "Short recap.");
+  const stillTalking = await handleCallCoach(new Request("https://hq.example/api/call-coach", {
+    method: "POST",
+    body: JSON.stringify({ mode: "coach", final: false, transcript: [{ speaker: "Caller", text: "um" }] })
+  }), { __ai: fakeAi });
+  check("partial speech does not call the model", (await stillTalking.json()).skipped === true && asked.length === 2);
+  check("Colorado area code does not force a notice", shouldPlayNotice({}, "+17206401644") === false);
+  check("California area code asks for the notice", shouldPlayNotice({}, "+14155550100") === true);
+  check("always-on notice override", shouldPlayNotice({ RECORDING_NOTICE: "on" }, "+17206401644") === true);
+  check("always-off notice override", shouldPlayNotice({ RECORDING_NOTICE: "off" }, "+14155550100") === false);
+  check("complex case gets no total", isComplexCase("two rentals and an LLC for 2024 and 2025") === true);
+  const flags = checklistFromTranscript("We filed 2024 as married in Colorado and got an IRS letter");
+  check("checklist ticks from the transcript", flags.years && flags.filing && flags.states && flags.irs && nextIntakeQuestion(flags).indexOf("business") >= 0);
+  const scam = objectionScript("scam");
+  check("scam answer uses published wording", scam.indexOf("family-owned") >= 0 && scam.indexOf("do not represent") >= 0 && !/guaranteed|IRS-approved|enrolled agent/i.test(scam));
+  const dial = "<Dial timeout=\"20\" action=\"https://sl-phone.linaskerbelis.workers.dev/v/after\" method=\"POST\"><Number>+17206401644</Number></Dial>";
+  check("flags off leave TeXML byte-identical", applyCoachTexml(dial, { coach: false, recordCalls: false }) === dial);
+  const on = applyCoachTexml(dial, { coach: true, recordCalls: true, streamUrl: "wss://sl-phone.linaskerbelis.workers.dev/v/stream", recUrl: "https://sl-phone.linaskerbelis.workers.dev/v/rec", voice: "Telnyx.Ultra", noticeSay: true, noticeText: "This call may be recorded." });
+  check("flags on add stream, record, and say", on.indexOf("track=\"both_tracks\"") >= 0 && on.indexOf("record=\"record-from-answer-dual\"") >= 0 && on.indexOf("<Say voice=\"Telnyx.Ultra\">") >= 0);
+  check("voicemail stays a voicemail", recordingKind({ action: "https://example/v/done" }) === "voicemail");
+  check("call recording is distinct", recordingKind({ RecordingSource: "call" }) === "call");
+  check("current gate still allows the live paths", LIVE_GATE.test("/v/in") && LIVE_GATE.test("/v/rec") && !LIVE_GATE.test("/v/stream"));
+  check("stream path is the only gate addition", GATE_WITH_STREAM.test("/v/stream") && GATE_WITH_STREAM.test("/v/talk") && !GATE_WITH_STREAM.test("/v/nope"));
 
   resetCoachMemory();
   const kvStore = new Map();
@@ -325,17 +331,11 @@ async function runWorkerChecks() {
   const live = await handleCallCoach(new Request("https://hq.example/api/call-coach/live?line=regular"), { COACH_KV: kv });
   const liveBody = await live.json();
   check("live read uses KV and skips interim", liveBody.utterances.length === 1 && liveBody.utterances[0].text === "Hello from Telnyx" && liveBody.status === "live");
-  const tf = await handleCallCoach(new Request("https://sl-board.internal/tx/call-transcript", {
+  const other = await handleCallCoach(new Request("https://sl-board.internal/tx/call-transcript", {
     method: "POST",
-    body: JSON.stringify({ data: { event_type: "call.transcription", payload: { to: "+18005550199", from: "+13035550123", transcription_data: { transcript: "Toll-free hello", is_final: true } } } })
-  }), Object.assign({ COACH_KV: kv }, env));
-  check("toll-free number tags tollfree", (await tf.json()).line === "tollfree");
-  const hinted = await handleCallCoach(new Request("https://sl-board.internal/tx/call-transcript", {
-    method: "POST",
-    body: JSON.stringify({ data: { event_type: "call.answered", payload: { line: "tollfree" } } })
-  }), env);
-  const hintedBody = await hinted.json();
-  check("explicit line hint is accepted", hintedBody.line === "tollfree" && hintedBody.status === "listening", JSON.stringify(hintedBody));
+    body: JSON.stringify({ data: { event_type: "call.transcription", payload: { to: "+17206401644", from: "+13035550123", transcription_data: { transcript: "Regular line hello", is_final: true } } } })
+  }), Object.assign({ COACH_KV: kv }, env, { LINES: JSON.stringify([{ id: "regular", e164: "+17206401644", enabled: true }, { id: "tollfree", e164: "+18777711040", enabled: false }]) }));
+  check("disabled toll-free config stays off the regular line", (await other.json()).line === "regular");
   const blocked = await handleCallCoach(new Request("https://sl-board.linaskerbelis.workers.dev/tx/call-transcript", { method: "POST", body: "{}" }), env);
   check("public transcript route is hidden", blocked.status === 404);
   const sse = await handleCallCoach(new Request("https://hq.example/api/call-coach/live?line=regular", { headers: { accept: "text/event-stream" } }), { COACH_KV: kv });
@@ -552,9 +552,9 @@ async function runBrowser(browser, base) {
     const hints = [];
     let stream = false;
     const coach = await openBoard(browser, base, view, function (route, url, request) {
+      if (url.pathname === "/api/call-coach/caller") return json(route, 200, { name: "Ava Brooks", past: "2 past calls", tasks: "1 open task", email: "Last email Tuesday", requests: "Bookkeeping handoff" });
       if (url.pathname === "/api/call-coach/live" && !stream) {
-        const line = url.searchParams.get("line") === "tollfree" ? "tollfree" : "regular";
-        return json(route, 200, { ok: true, line: line, status: "idle", utterances: [] });
+        return json(route, 200, { ok: true, line: "regular", status: "idle", utterances: [] });
       }
       if (url.pathname === "/api/call-coach") {
         const body = JSON.parse(request.postData() || "{}");
@@ -569,18 +569,13 @@ async function runBrowser(browser, base) {
       await page.locator("#coachbtn").click();
       check(label + " coach dialog opens", await page.locator("#coach").isVisible());
       check(label + " regular line number", (await page.locator("#linenum").innerText()).indexOf("(720) 640-1644") >= 0);
-      await page.locator("#line-tollfree").click();
-      check(label + " toll-free line number", (await page.locator("#linenum").innerText()).indexOf("1-800-555-0199") >= 0);
-      await page.locator("#line-regular").click();
-      await page.locator("#caller").fill("Ava Brooks");
-      await page.locator("#line-tollfree").click();
-      check(label + " each line keeps its own caller", (await page.locator("#caller").inputValue()) === "");
-      await page.locator("#line-regular").click();
-      check(label + " caller comes back with the line", (await page.locator("#caller").inputValue()) === "Ava Brooks");
+      check(label + " no toll-free picker", await page.locator("#line-tollfree").count() === 0);
+      check(label + " caller card", await poll(async function () { return (await page.locator("#caller-name").innerText()).indexOf("Ava Brooks") >= 0; }, 3000));
+      check(label + " mic fallback is labeled", (await page.locator("#mic-fallback").innerText()).toLowerCase().indexOf("same") >= 0);
       await page.getByRole("button", { name: "Tax", exact: true }).click();
       check(label + " topic is selected", (await page.locator("[data-topic='Tax']").getAttribute("aria-pressed")) === "true");
       await page.locator("#mic-start").click();
-      check(label + " mic start listens", (await page.locator("#st-regular").innerText()) === "Listening");
+      check(label + " mic start listens", (await page.locator("#linestatus").innerText()) === "Listening");
       await page.evaluate(function () {
         window.__slRec.onresult({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: "Hello from the mic" }, length: 1 }] });
       });
@@ -590,30 +585,28 @@ async function runBrowser(browser, base) {
       await page.locator("#addform button").click();
       check(label + " typed line is in the transcript", (await page.locator("#transcript").innerText()).indexOf("Please send the organizer today.") >= 0);
       await page.locator("#coachnow").click();
-      const coached = await poll(async function () { return (await page.locator("#coachcards").innerText()).indexOf("I can walk you through the next step") >= 0; }, 4000);
+      const coached = await poll(async function () { return (await page.locator("#saybig").innerText()).indexOf("I can walk you through the next step") >= 0; }, 4000);
+      check(label + " large suggestion is on screen", coached);
+      await page.locator("summary", { hasText: "Details" }).click();
       const cards = (await page.locator("#coachcards").innerText()).toLowerCase();
-      check(label + " say this next", coached && cards.indexOf("say this next") >= 0);
+      check(label + " say this next", cards.indexOf("say this next") >= 0);
       check(label + " tactical advice", cards.indexOf("tactical advice") >= 0 && cards.indexOf("ask what decision they need before friday.") >= 0);
       check(label + " key facts and verify line", cards.indexOf("key facts and rules") >= 0 && cards.indexOf("verify official rules before you quote them.") >= 0);
-      await page.getByRole("button", { name: "Handle objection" }).click();
-      const hinted = await poll(async function () { return hints.some(function (h) { return h.hint === "Handle objection" && h.line === "regular" && h.topic === "Tax"; }); }, 4000);
-      check(label + " quick prompt is sent with the line and topic", hinted);
+      await page.getByRole("button", { name: "Is this a scam?" }).click();
+      check(label + " scam answer stays within published wording", (await page.locator("#saybig").innerText()).indexOf("do not represent") >= 0);
+      await page.locator("#typed").fill("We filed 2024 as married in Colorado and got an IRS letter");
+      await page.locator("#addform button").click();
+      check(label + " checklist ticks", await page.locator("#checklist li.done").count() >= 3);
       stream = true;
       await page.locator("#summarybtn").click();
       const summed = await poll(async function () { return (await page.locator("#coachcards").innerText()).indexOf("Caller asked about a bookkeeping handoff.") >= 0 && (await page.locator("#summarynote").count()) === 1; }, 4000);
       check(label + " end of call summary", summed);
       const carrier = await poll(async function () { return (await page.locator("#transcript").innerText()).indexOf("Carrier stream says the books are ready.") >= 0; }, 5000);
       check(label + " carrier stream for the regular line", carrier);
-      await page.locator("#line-tollfree").click();
-      const tf = await poll(async function () {
-        const t = await page.locator("#transcript").innerText();
-        return t.indexOf("Toll-free caller is on the line.") >= 0 && t.indexOf("Carrier stream says the books are ready.") < 0;
-      }, 5000);
-      check(label + " toll-free stream is separate", tf);
-      check(label + " live status badge", (await page.locator("#st-tollfree").innerText()) === "Live Call");
+      check(label + " live status badge", (await page.locator("#linestatus").innerText()) === "Live Call");
       await page.locator("#exportbtn").click();
       const exported = await page.locator("#exportout").innerText();
-      check(label + " export includes the company and the line", exported.indexOf("Solving Life LLC") >= 0 && exported.indexOf("Toll-Free Line") >= 0);
+      check(label + " export includes the company and the line", exported.indexOf("Solving Life LLC") >= 0 && exported.indexOf("Regular Line") >= 0);
       await page.locator("#typed").fill("A".repeat(180));
       await page.locator("#addform button").click();
       const over = await overflowOf(page);

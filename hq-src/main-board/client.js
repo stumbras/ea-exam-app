@@ -245,12 +245,12 @@ function effectiveDark(){
  return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
 var activeLine="regular",speaker="Caller",autoOn=true,drawerOpen=false,lastFocus=null;
-var talk={regular:[],tollfree:[]},seen={regular:{},tollfree:{}},carrierStatus={regular:"idle",tollfree:"idle"},lastUtterAt={regular:0,tollfree:0};
-var ctx={regular:{topic:"General",caller:"",notes:""},tollfree:{topic:"General",caller:"",notes:""}};
+var talk={regular:[]},seen={regular:{}},carrierStatus={regular:"idle"},lastUtterAt={regular:0};
+var ctx={regular:{topic:"General",caller:"",notes:""}};
 var micOn=false,micPaused=false,rec=null,interim="",localSeq=1,carrierOff=false,liveCtl=null;
 var coachTimer=null,coachAt=0,coachBusy=false,coachAgain=null;
-function lineName(line){return line==="tollfree"?"Toll-Free Line":"Regular Line"}
-function lineLabel(line){var cfg=(S.ph&&S.ph.cfg)||{};if(line==="tollfree")return cfg.tollFreeNumber||"Toll-Free Line";return cfg.prettyNumber||"(720) 640-1644"}
+function lineName(){return "Regular Line"}
+function lineLabel(){var cfg=(S.ph&&S.ph.cfg)||{};return cfg.prettyNumber||"(720) 640-1644"}
 function lineState(line){
  var c=carrierStatus[line]||"idle";
  var recent=lastUtterAt[line]&&Date.now()-lastUtterAt[line]<20000;
@@ -259,13 +259,8 @@ function lineState(line){
  return "Idle";
 }
 function paintStatus(){
- ["regular","tollfree"].forEach(function(line){
-  var el=document.getElementById(line==="regular"?"st-regular":"st-tollfree");
-  var btn=document.getElementById(line==="regular"?"line-regular":"line-tollfree");
-  var label=lineState(line);
-  if(el)el.textContent=label;
-  if(btn){btn.classList.toggle("live",label==="Live Call");btn.classList.toggle("listen",label==="Listening");btn.classList.toggle("on",line===activeLine);btn.setAttribute("aria-pressed",line===activeLine?"true":"false")}
- });
+ var el=document.getElementById("linestatus");
+ if(el)el.textContent=lineState("regular");
  var sp=document.getElementById("speaker");
  if(sp){sp.textContent="Speaker: "+speaker;sp.setAttribute("aria-pressed",speaker==="Me"?"true":"false");sp.classList.toggle("on",speaker==="Me")}
  var ac=document.getElementById("autocoach");
@@ -303,11 +298,7 @@ function loadCtx(){
   b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on);
  });
 }
-function setLine(line){
- if(line!=="regular"&&line!=="tollfree")return;
- saveCtx();activeLine=line;interim="";loadCtx();paintLineMeta();paintTranscript();
- if(drawerOpen)startLive();
-}
+function setLine(){activeLine="regular"}
 function paintTranscript(){
  var box=document.getElementById("transcript");if(!box)return;
  var rows=talk[activeLine]||[];
@@ -322,14 +313,40 @@ function addUtterance(line,who,text,t,coachable,id){
  if(talk[line].some(function(u){return u.id===row.id}))return;
  talk[line].push(row);if(talk[line].length>80)talk[line]=talk[line].slice(-80);
  lastUtterAt[line]=Date.now();
- if(line===activeLine)paintTranscript();
+ if(line===activeLine){paintTranscript();paintChecklist()}
  paintStatus();
  if(coachable&&row.speaker==="Caller"&&autoOn)scheduleCoach();
+}
+function paintChecklist(){
+ var box=document.getElementById("checklist");if(!box)return;
+ var text=(talk.regular||[]).map(function(u){return u.text}).join(" ");
+ var items=[["years","Tax years",/20\d{2}|tax year/],["filing","Filing status",/filing status|\bsingle\b|\bmarried\b|head of household/],["businesses","Businesses",/business|\bllc\b|self-employed/],["states","States",/\b(state|colorado|california|florida|texas)\b/],["rentals","Rentals",/\brental/],["irs","IRS letters",/irs letter|cp2000|irs notice/]];
+ var next="";
+ box.innerHTML=items.map(function(item){
+  var on=item[2].test(text.toLowerCase());
+  if(!on&&!next)next=item[1];
+  return '<li class="'+(on?"done":"")+'">'+esc(item[0]==="years"?"Tax years":item[1])+'</li>';
+ }).join("");
+ var ask=document.getElementById("asknext");
+ if(ask)ask.textContent=next?("Ask next: "+(next==="Tax years"?"Which tax years do you need filed?":next==="Filing status"?"What is your filing status?":next==="Businesses"?"How many businesses are in the return?":next==="States"?"Which states do you need to file?":next==="Rentals"?"Do you have any rental properties?":"Have you received any IRS letters?")):"";
+}
+function loadCaller(){
+ fetch("/api/call-coach/caller",{credentials:"same-origin",headers:{accept:"application/json"}}).then(function(r){if(!r.ok)return null;return r.json()}).then(function(data){
+  var card=document.getElementById("caller-card");if(!card)return;
+  if(!data||!data.name){card.hidden=true;return}
+  card.hidden=false;
+  document.getElementById("caller-name").textContent=data.name;
+  document.getElementById("caller-meta").textContent=[data.past,data.tasks,data.email,data.requests].filter(Boolean).join(" · ");
+ }).catch(function(){});
+}
+function showObjection(kind){
+ var text=kind==="scam"?"Solving Life LLC is a Filipino-American, family-owned business based in Arvada, Colorado. We are an Authorized IRS e-file Provider. We do not represent clients before the IRS. You can call (720) 640-1644.":kind==="expensive"?"I will not give a total for a complicated return. I can send the prices Solving Life LLC has published.":kind==="myself"?"You can file it yourself. Solving Life LLC can still review the return with you if you want.":"Stay with the company you trust. Solving Life LLC publishes its prices and serves all 50 states.";
+ var big=document.getElementById("saybig");if(big)big.textContent=text;
 }
 function openCoach(){
  var dlg=document.getElementById("coach");if(!dlg)return;
  lastFocus=document.activeElement;drawerOpen=true;dlg.hidden=false;document.body.classList.add("coach-open");
- loadCtx();paintLineMeta();paintTranscript();startLive();
+ loadCtx();paintLineMeta();paintTranscript();paintChecklist();startLive();loadCaller();
  var close=document.getElementById("coach-close");if(close)close.focus();
 }
 function closeCoach(){
@@ -435,7 +452,9 @@ function renderCards(data){
  }
  var advice=(data.advice||[]).map(function(a){return "<li>"+esc(a)+"</li>"}).join("");
  var facts=(data.facts||[]).map(function(a){return "<li>"+esc(a)+"</li>"}).join("");
- box.innerHTML='<article class="card"><h3>Say this next</h3><p id="saytext">'+esc(data.say||"")+'</p><button type="button" class="btn main" data-copy="say">Copy</button></article><article class="card"><h3>Tactical advice</h3>'+(advice?"<ul>"+advice+"</ul>":"<p>None yet.</p>")+'</article><article class="card"><h3>Key facts and rules</h3><p class="verify">Verify official rules before you quote them.</p>'+(facts?"<ul>"+facts+"</ul>":"")+"</article>";
+ var big=document.getElementById("saybig");if(big)big.textContent=data.say||"";
+ var ask=document.getElementById("asknext");if(ask&&data.askNext)ask.textContent="Ask next: "+data.askNext;
+ box.innerHTML='<details><summary>Details</summary><article class="card"><h3>Say this next</h3><p id="saytext">'+esc(data.say||"")+'</p><button type="button" class="btn main" data-copy="say">Copy</button></article><article class="card"><h3>Tactical advice</h3>'+(advice?"<ul>"+advice+"</ul>":"<p>None yet.</p>")+'</article><article class="card"><h3>Key facts and rules</h3><p class="verify">Verify official rules before you quote them.</p>'+(facts?"<ul>"+facts+"</ul>":"")+"</article></details>";
 }
 function copyText(text,btn){
  function done(){if(btn)btn.textContent="Copied"}
@@ -512,8 +531,7 @@ document.addEventListener("DOMContentLoaded",function(){
  document.getElementById("grid").addEventListener("dragend",function(){dragK=null;document.querySelectorAll(".dragover").forEach(function(n){n.classList.remove("dragover")})});
  document.getElementById("coach-close").addEventListener("click",closeCoach);
  document.getElementById("coach").addEventListener("click",function(ev){if(ev.target.id==="coach")closeCoach()});
- document.getElementById("line-regular").addEventListener("click",function(){setLine("regular")});
- document.getElementById("line-tollfree").addEventListener("click",function(){setLine("tollfree")});
+ document.querySelectorAll("[data-obj]").forEach(function(b){b.addEventListener("click",function(){showObjection(b.getAttribute("data-obj"))})});
  document.querySelectorAll("[data-topic]").forEach(function(b){b.addEventListener("click",function(){ctx[activeLine].topic=b.getAttribute("data-topic");loadCtx()})});
  document.getElementById("caller").addEventListener("input",saveCtx);
  document.getElementById("callnotes").addEventListener("input",saveCtx);

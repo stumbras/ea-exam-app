@@ -99,6 +99,11 @@ h3.more{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(-
 .trow.interim span{color:var(--muted);font-style:italic}
 .card{border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;background:var(--field);min-width:0}
 .card h3{margin:0 0 6px;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--teal2)}
+.saybig{font:800 clamp(22px,5vw,34px)/1.25 system-ui,sans-serif;margin:8px 0;overflow-wrap:anywhere}
+.asknext{margin:0 0 8px;overflow-wrap:anywhere}
+#checklist{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#checklist li{border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:12px}
+#checklist li.done{background:var(--icbg)}
 .card p,.card li{overflow-wrap:anywhere}
 .card ul{margin:6px 0 0;padding-left:18px}
 .verify{margin:0;font-size:12.5px;color:var(--muted)}
@@ -143,9 +148,13 @@ body.coach-open{overflow:hidden}
 </div>
 <div class="coach" id="coach" hidden role="dialog" aria-modal="true" aria-labelledby="coach-title">
   <div class="coach-panel">
-    <div class="coach-h"><div><h2 id="coach-title">Live Call Coach</h2><p>Solving Life LLC · both business lines</p></div><button class="btn" id="coach-close" type="button">Close</button></div>
-    <div class="lines" role="group" aria-label="Phone line"><button type="button" id="line-regular" data-line="regular" aria-pressed="true">Regular Line <em id="st-regular">Idle</em></button><button type="button" id="line-tollfree" data-line="tollfree" aria-pressed="false">Toll-Free Line <em id="st-tollfree">Idle</em></button></div>
-    <p class="linenum" id="linenum">(720) 640-1644</p>
+    <div class="coach-h"><div><h2 id="coach-title">Live Call Coach</h2><p>Solving Life LLC · regular line</p></div><button class="btn" id="coach-close" type="button">Close</button></div>
+    <p class="linenum" id="linenum">Regular Line · (720) 640-1644</p>
+    <p class="note" id="linestatus">Idle</p>
+    <p class="note" id="notice-state">Recording notice: auto</p>
+    <p class="note" id="mic-fallback">The mic below is a fallback. It cannot hear a call on this same phone. Use speaker on a second device, or the line stream.</p>
+    <section id="caller-card" hidden><h3 id="caller-name"></h3><p id="caller-meta"></p></section>
+    <ul id="checklist" aria-label="Intake checklist"></ul>
     <div class="topics" role="group" aria-label="Call topic"><button class="btn" type="button" data-topic="Tax">Tax</button><button class="btn" type="button" data-topic="Bookkeeping">Bookkeeping</button><button class="btn" type="button" data-topic="Insurance">Insurance</button><button class="btn" type="button" data-topic="Moving">Moving</button><button class="btn on" type="button" data-topic="General" aria-pressed="true">General</button></div>
     <label class="field">Caller name<input id="caller" list="callers" autocomplete="off" placeholder="Name, or pick a recent caller"></label>
     <datalist id="callers"></datalist>
@@ -155,7 +164,9 @@ body.coach-open{overflow:hidden}
     <form class="addform" id="addform"><input class="typed" id="typed" type="text" autocomplete="off" placeholder="Type a line" aria-label="Type a transcript line"><button class="btn" type="submit">Add</button></form>
     <div class="transcript" id="transcript" aria-live="polite"><p class="empty">No lines yet. Start the mic or type what you hear.</p></div>
     <p class="note" id="carriernote" hidden></p>
-    <div class="prompts"><button class="btn on" id="autocoach" type="button" aria-pressed="true">Auto-Coach</button><button class="btn main" id="coachnow" type="button">Coach Now</button><button class="btn" type="button" data-hint="Handle objection">Handle objection</button><button class="btn" type="button" data-hint="Quote and next steps">Quote &amp; next steps</button><button class="btn" type="button" data-hint="Check IRS or rule fact">Check IRS/rule fact</button><button class="btn" type="button" data-hint="Summarize and close">Summarize &amp; close</button></div>
+    <div class="prompts"><button class="btn on" id="autocoach" type="button" aria-pressed="true">Auto-Coach</button><button class="btn main" id="coachnow" type="button">Coach Now</button><button class="btn" type="button" data-obj="expensive">Too expensive</button><button class="btn" type="button" data-obj="myself">I'll do it myself</button><button class="btn" type="button" data-obj="other">I use another tax company</button><button class="btn" type="button" data-obj="scam">Is this a scam?</button></div>
+    <p class="saybig" id="saybig"></p>
+    <p class="asknext" id="asknext"></p>
     <p id="coachstatus" aria-live="polite"></p>
     <div id="coachnotice" class="notice" hidden></div>
     <div id="coachcards"></div>
