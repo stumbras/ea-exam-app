@@ -1,0 +1,19 @@
+# Copy to .github/workflows/roblox-publish.yml at the REPO ROOT once Linas has created the Roblox experience and an Open Cloud key.
+# Secrets needed (GitHub > Settings > Secrets): ROBLOX_API_KEY (universe-places write), ROBLOX_UNIVERSE_ID, ROBLOX_PLACE_ID.
+name: Publish Becoming Genius to Roblox
+on:
+  workflow_dispatch: {}
+  push: { branches: [main], paths: ["roblox/**"] }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: CompeyDev/setup-rokit@v0.1.2
+        with: { path: roblox }
+      - run: cd roblox && rojo build default.project.json -o BecomingGenius.rbxl
+      - name: Publish with Open Cloud
+        run: |
+          curl -sf -X POST "https://apis.roblox.com/universes/v1/${{ secrets.ROBLOX_UNIVERSE_ID }}/places/${{ secrets.ROBLOX_PLACE_ID }}/versions?versionType=Published" \
+            -H "x-api-key: ${{ secrets.ROBLOX_API_KEY }}" -H "Content-Type: application/octet-stream" \
+            --data-binary @roblox/BecomingGenius.rbxl
