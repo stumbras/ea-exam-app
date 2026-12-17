@@ -41843,3 +41843,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-16 Roblox: World Explorer walk-on map zone with continent markers and region tracking. (Grok)
 - 2026-12-16 Roblox: CircuitGen closer to web kCirGen (same size/bulb/turn growth). (Grok)
 - 2026-12-16 Roblox: BattleMatch closer port of web Brain Battle (7 questions, 4-letter code, tie to faster, XP/coin rewards). (Grok)
+- 2026-12-16 Roblox: DailyGoal milestones + Badges rules ported from web app. (Grok)
