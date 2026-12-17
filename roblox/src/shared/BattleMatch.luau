@@ -35,7 +35,9 @@ end
 function BattleMatch.record(match, name: string, correct: boolean, timeMs: number)
 	for _, p in match.players do
 		if p.name == name then
-			if correct then p.correct += 1 end
+			if correct then
+				p.correct += 1
+			end
 			p.timeMs += timeMs
 			p.index += 1
 			return true
