@@ -13,11 +13,16 @@ jobs:
       - name: Question bank matches the web app
         run: node roblox/tools/export_bank.js --check
       - name: Install Rokit tools (rojo, selene, lune)
+        env:
+          # Authenticated GitHub API calls, so the installer is not rate-limited (403).
+          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
         run: |
           curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
           echo "$HOME/.rokit/bin" >> $GITHUB_PATH
       - name: rokit install
         working-directory: roblox
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: rokit install --no-trust-check
       - name: Lint (selene)
         working-directory: roblox
@@ -25,6 +30,14 @@ jobs:
       - name: Quiz engine tests (lune)
         working-directory: roblox
         run: lune run tests/quiz_engine.luau
+      - name: All other game rule tests (lune)
+        working-directory: roblox
+        run: |
+          for t in tests/*.luau; do
+            [ "$t" = "tests/quiz_engine.luau" ] && continue
+            echo "== $t"
+            lune run "$t"
+          done
       - name: Build place (rojo)
         working-directory: roblox
         run: rojo build default.project.json -o BecomingGenius.rbxl && ls -la BecomingGenius.rbxl

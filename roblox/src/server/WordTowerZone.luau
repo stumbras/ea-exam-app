@@ -6,7 +6,9 @@ local WordTowerZone = {}
 local function part(props, parent)
 	local p = Instance.new("Part")
 	p.Anchored = true
-	for k, v in props do (p :: any)[k] = v end
+	for k, v in props do
+		(p :: any)[k] = v
+	end
 	p.Parent = parent
 	return p
 end

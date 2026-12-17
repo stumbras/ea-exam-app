@@ -12,7 +12,6 @@ local DailyChest = require(ReplicatedStorage.Shared.DailyChest)
 local SpaceExplorer = require(ReplicatedStorage.Shared.SpaceExplorer)
 local MathArena = require(ReplicatedStorage.Shared.MathArena)
 local WordTower = require(ReplicatedStorage.Shared.WordTower)
-local BattleMatch = require(ReplicatedStorage.Shared.BattleMatch)
 local DailyGoal = require(ReplicatedStorage.Shared.DailyGoal)
 local Badges = require(ReplicatedStorage.Shared.Badges)
 
@@ -169,13 +168,20 @@ function GameLogic.dailyProgress(plr)
 	return DailyGoal.progress(p.todayMinutes or 0, p.todayCorrect or 0, 30, 20)
 end
 
--- Remotes
-local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder", ReplicatedStorage)
-remotes.Name = "Remotes"
+Players.PlayerRemoving:Connect(function(plr)
+	profiles[plr] = nil
+end)
+
+-- Remotes: Main.server.luau creates the Remotes folder; wait for it so there is only one.
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
 
 local function rf(name)
-	local r = remotes:FindFirstChild(name) or Instance.new("RemoteFunction", remotes)
-	r.Name = name
+	local r = remotes:FindFirstChild(name)
+	if not r then
+		r = Instance.new("RemoteFunction")
+		r.Name = name
+		r.Parent = remotes
+	end
 	return r
 end
 
