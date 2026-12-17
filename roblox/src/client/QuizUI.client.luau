@@ -10,6 +10,7 @@ local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local StartRound = remotes:WaitForChild("StartRound") :: RemoteFunction
 local Answer = remotes:WaitForChild("Answer") :: RemoteFunction
 local OpenSubject = remotes:WaitForChild("OpenSubject") :: RemoteEvent
+local SoundPlayer = require(script.Parent:WaitForChild("SoundPlayer"))
 
 local player = Players.LocalPlayer
 local gui = Instance.new("ScreenGui")
@@ -158,6 +159,7 @@ local function showQ(q: any, subjectName: string, subject: string)
 			end
 			clear()
 			local msg = if r.ok then "✅ Correct!" elseif r.late then ("⏱️ Too slow! It was: " .. r.correct) else ("❌ It was: " .. r.correct)
+			if r.ok then SoundPlayer.play("correct") else SoundPlayer.play("wrong") end
 			label(msg, 50)
 			if r.fact and r.fact ~= "" then
 				label("💡 " .. r.fact, 70)
@@ -165,6 +167,7 @@ local function showQ(q: any, subjectName: string, subject: string)
 			if r.done then
 				label(("You got %d of %d"):format(r.right, r.total), 44, GOLD)
 				if r.levelUp then
+					SoundPlayer.play("levelup")
 					label(("⬆️ Level %d unlocked! It gets harder."):format(r.levelUp), 44)
 				else
 					label("Get 4 of 5 to level up. Try again!", 36)

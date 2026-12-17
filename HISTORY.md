@@ -41833,3 +41833,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-16 Roblox quiz UI: ScrollingFrame so Close never off-screen, question labels auto-size (no header overlap), Study mid-round safely exits the round. (Grok)
 - 2026-12-16 Roblox quiz UI: show Loading… immediately, hide player list while quiz open, restore on exit. (Grok)
 - 2026-12-16 Roblox: Audio.luau + SoundPlayer client (ids 0 until uploaded) and pure BattleRules + Lune test for Brain Battle. (Grok)
+- 2026-12-16 Roblox: wired SoundPlayer into quiz UI (correct/wrong/levelup) and added BrainBattle server stub using BattleRules. (Grok)
