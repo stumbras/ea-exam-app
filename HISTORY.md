@@ -41818,3 +41818,7 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-14 1214-insoffice: Academy: Running an insurance office staff course (13 practical lessons)
 - 2026-12-13 1213-lifeaud: CO Life car audio: 4 lessons + 8 quick drills, answer only, no choices
 - 2026-12-16: llc/img/social/behind-on-taxes-2026-12-16.jpg added for social posts
+- 2026-12-16 Kids app Circuit Lab: endless levels (Tomas finished all 5 and they repeated). Level 6+ built from the level number (same layout for everyone), boards grow to 8x9, up to 9 bulbs, more decoy wires; from level 16 a turn limit that tightens every 3 levels; +1 ticket every 10 levels. Tested at 390x844: levels 1, 6, 15, 30 solved by taps, 0 page errors; levels 6-80 all solvable (tmp/t_circ_endless.js). (Claude, Linas's phone chat)
+
+- 2026-12-16 1216-circinf: Kids Circuit Lab endless harder levels
+- 2026-12-16 HISTORY: social image
