@@ -1,0 +1,81 @@
+-- Retention.server.luau
+-- Lessons from top Roblox games applied:
+-- 1. Fun in first 30 seconds
+-- 2. Early reward
+-- 3. Clear next goal
+-- 4. Daily reason to return
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Retention = {}
+
+local function giveWelcome(plr)
+	task.delay(2, function()
+		if not plr.Parent then return end
+		local ls = plr:FindFirstChild("leaderstats")
+		if ls then
+			local xp = ls:FindFirstChild("XP")
+			if xp then
+				xp.Value += 5
+			end
+		end
+		-- Soft toast via attribute the client can read
+		plr:SetAttribute("WelcomeBonus", 5)
+	end)
+end
+
+local function dailyLogin(plr)
+	local key = "lastLogin"
+	local today = math.floor(os.time() / 86400)
+	local last = plr:GetAttribute(key) or 0
+	if today > last then
+		plr:SetAttribute(key, today)
+		local streak = (plr:GetAttribute("LoginStreak") or 0) + 1
+		plr:SetAttribute("LoginStreak", streak)
+		local bonus = 5 + math.min(streak, 7) * 2
+		local ls = plr:FindFirstChild("leaderstats")
+		if ls and ls:FindFirstChild("XP") then
+			ls.XP.Value += bonus
+		end
+		plr:SetAttribute("DailyBonus", bonus)
+	end
+end
+
+Players.PlayerAdded:Connect(function(plr)
+	giveWelcome(plr)
+	dailyLogin(plr)
+end)
+
+-- Clear goal marker near spawn
+local marker = Instance.new("Part")
+marker.Name = "FirstGoal"
+marker.Size = Vector3.new(6, 1, 6)
+marker.Position = Vector3.new(0, 1.5, 12)
+marker.Anchored = true
+marker.Color = Color3.fromRGB(34, 197, 94)
+marker.Material = Enum.Material.Neon
+marker.Parent = workspace
+
+local gui = Instance.new("BillboardGui")
+gui.Size = UDim2.fromOffset(180, 50)
+gui.StudsOffset = Vector3.new(0, 3, 0)
+gui.Parent = marker
+local label = Instance.new("TextLabel")
+label.Size = UDim2.fromScale(1, 1)
+label.BackgroundTransparency = 1
+label.Text = "👉 Step here to start"
+label.TextScaled = true
+label.Font = Enum.Font.FredokaOne
+label.TextColor3 = Color3.new(1, 1, 1)
+label.Parent = gui
+
+marker.Touched:Connect(function(hit)
+	local plr = Players:GetPlayerFromCharacter(hit.Parent)
+	if plr then
+		plr:SetAttribute("FirstGoalDone", true)
+		marker.Transparency = 0.6
+	end
+end)
+
+return Retention
