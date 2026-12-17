@@ -1,0 +1,153 @@
+-- BrainBattleUI.client.luau
+-- Client UI for multiplayer Brain Battle.
+-- Join lobby, start with bots, answer questions, see live scores and winner.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local JoinBattle = remotes:WaitForChild("JoinBattle")
+local StartBattle = remotes:WaitForChild("StartBattle")
+local BattleAnswer = remotes:WaitForChild("BattleAnswer")
+local AddBots = remotes:WaitForChild("AddBots")
+local BattleUpdate = remotes:WaitForChild("BattleUpdate")
+local BattleEnd = remotes:WaitForChild("BattleEnd")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "BrainBattleUI"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(420, 520)
+frame.Position = UDim2.new(0.5, -210, 0.5, -260)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 40)
+frame.Visible = false
+frame.Parent = gui
+
+local corner = Instance.new("UICorner", frame)
+corner.CornerRadius = UDim.new(0, 12)
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 50)
+title.BackgroundTransparency = 1
+title.Text = "🧠 Brain Battle"
+title.TextScaled = true
+title.Font = Enum.Font.FredokaOne
+title.TextColor3 = Color3.fromRGB(250, 204, 21)
+
+local info = Instance.new("TextLabel", frame)
+info.Size = UDim2.new(1, -20, 0, 80)
+info.Position = UDim2.new(0, 10, 0, 55)
+info.BackgroundTransparency = 1
+info.Text = "Walk to the arena or press Join"
+info.TextScaled = true
+info.Font = Enum.Font.Gotham
+info.TextColor3 = Color3.new(1, 1, 1)
+info.TextWrapped = true
+
+local questionLabel = Instance.new("TextLabel", frame)
+questionLabel.Size = UDim2.new(1, -20, 0, 100)
+questionLabel.Position = UDim2.new(0, 10, 0, 140)
+questionLabel.BackgroundTransparency = 1
+questionLabel.Text = ""
+questionLabel.TextScaled = true
+questionLabel.Font = Enum.Font.GothamBold
+questionLabel.TextColor3 = Color3.new(1, 1, 1)
+questionLabel.TextWrapped = true
+
+local buttons = Instance.new("Frame", frame)
+buttons.Size = UDim2.new(1, -20, 0, 180)
+buttons.Position = UDim2.new(0, 10, 0, 250)
+buttons.BackgroundTransparency = 1
+
+local function clearButtons()
+	for _, c in buttons:GetChildren() do
+		c:Destroy()
+	end
+end
+
+local function makeBtn(text, y, callback)
+	local b = Instance.new("TextButton", buttons)
+	b.Size = UDim2.new(1, 0, 0, 40)
+	b.Position = UDim2.new(0, 0, 0, y)
+	b.BackgroundColor3 = Color3.fromRGB(59, 130, 246)
+	b.Text = text
+	b.TextScaled = true
+	b.Font = Enum.Font.GothamBold
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Activated:Connect(callback)
+	return b
+end
+
+local openBtn = Instance.new("TextButton", gui)
+openBtn.Size = UDim2.fromOffset(140, 50)
+openBtn.Position = UDim2.new(1, -160, 1, -70)
+openBtn.BackgroundColor3 = Color3.fromRGB(250, 204, 21)
+openBtn.Text = "Battle"
+openBtn.TextScaled = true
+openBtn.Font = Enum.Font.FredokaOne
+openBtn.TextColor3 = Color3.fromRGB(20, 20, 40)
+openBtn.Activated:Connect(function()
+	frame.Visible = not frame.Visible
+end)
+
+local function showLobby()
+	clearButtons()
+	info.Text = "Join the lobby, add bots, then start"
+	questionLabel.Text = ""
+	makeBtn("Join Lobby", 0, function()
+		JoinBattle:FireServer()
+	end)
+	makeBtn("Add 2 Bots", 50, function()
+		AddBots:FireServer(2)
+	end)
+	makeBtn("Start Battle", 100, function()
+		StartBattle:FireServer("sci")
+	end)
+end
+
+local currentQ = nil
+local startTime = 0
+
+local function showQuestion(q, index, total)
+	currentQ = q
+	startTime = os.clock()
+	clearButtons()
+	info.Text = string.format("Question %d of %d", index or 1, total or 7)
+	questionLabel.Text = q and (q.q or q.question or "...") or "..."
+	if q and q.o then
+		for i, opt in ipairs(q.o) do
+			makeBtn(tostring(opt), (i - 1) * 45, function()
+				local timeLeft = math.max(0, 15 - (os.clock() - startTime))
+				BattleAnswer:FireServer(i - 1, timeLeft)
+			end)
+		end
+	end
+end
+
+BattleUpdate.OnClientEvent:Connect(function(data)
+	frame.Visible = true
+	if data.type == "lobby" then
+		info.Text = "Lobby: " .. tostring(data.count or 0) .. " players"
+	elseif data.type == "start" or data.type == "next" then
+		showQuestion(data.question, data.index, data.total)
+	elseif data.type == "score" then
+		info.Text = (data.player or "") .. (data.correct and " correct!" or " wrong") .. " +" .. tostring(data.add or 0)
+	end
+end)
+
+BattleEnd.OnClientEvent:Connect(function(data)
+	clearButtons()
+	info.Text = "Winner: " .. tostring(data.winner or "?")
+	questionLabel.Text = "Battle over!"
+	makeBtn("Close", 0, function()
+		frame.Visible = false
+		showLobby()
+	end)
+end)
+
+showLobby()
+
+return {}
