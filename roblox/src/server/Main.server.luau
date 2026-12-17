@@ -11,8 +11,21 @@ local Config = require(Shared:WaitForChild("Config")) :: any
 local Quiz = require(Shared:WaitForChild("QuizEngine")) :: any
 local Hub = require(script.Parent:WaitForChild("HubBuilder")) :: any
 
-local store = DataStoreService:GetDataStore("BecomingGenius_v1")
-local board = DataStoreService:GetOrderedDataStore("BecomingGenius_XP_v1")
+-- DataStores throw in a place that is not published (or has API access off). Then the game still runs, it just doesn't save.
+local function openStore(open: () -> any): any
+	local ok, s = pcall(open)
+	if ok then
+		return s
+	end
+	warn("[Becoming Genius] DataStores unavailable, progress will not be saved:", s)
+	return nil
+end
+local store = openStore(function()
+	return DataStoreService:GetDataStore("BecomingGenius_v1")
+end)
+local board = openStore(function()
+	return DataStoreService:GetOrderedDataStore("BecomingGenius_XP_v1")
+end)
 
 local remotes = Instance.new("Folder")
 remotes.Name = "Remotes"
@@ -89,14 +102,18 @@ local function save(plr: Player)
 	if not p then
 		return
 	end
-	retry(function()
-		return store:UpdateAsync("u" .. plr.UserId, function()
-			return p
+	if store then
+		retry(function()
+			return store:UpdateAsync("u" .. plr.UserId, function()
+				return p
+			end)
 		end)
-	end)
-	retry(function()
-		return board:SetAsync("u" .. plr.UserId, p.xp)
-	end)
+	end
+	if board then
+		retry(function()
+			return board:SetAsync("u" .. plr.UserId, p.xp)
+		end)
+	end
 end
 
 Players.PlayerAdded:Connect(function(plr)
@@ -109,9 +126,12 @@ Players.PlayerAdded:Connect(function(plr)
 	local gl = Instance.new("IntValue")
 	gl.Name = "Genius Level"
 	gl.Parent = ls
-	local ok, saved = retry(function()
-		return store:GetAsync("u" .. plr.UserId)
-	end)
+	local ok, saved = false, nil :: any
+	if store then
+		ok, saved = retry(function()
+			return store:GetAsync("u" .. plr.UserId)
+		end)
+	end
 	local p: Profile = if ok and type(saved) == "table" then saved :: Profile else blank()
 	p.lv = p.lv or {}
 	p.seen = p.seen or {}
