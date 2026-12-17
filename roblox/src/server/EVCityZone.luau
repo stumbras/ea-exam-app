@@ -29,6 +29,7 @@ function EVCityZone.build(parent: Instance)
 			Color = Color3.fromRGB(250, 204, 21),
 			Material = Enum.Material.Neon,
 			Anchored = true,
+			CanCollide = false, -- paint only, so driving over it is not a crash
 		}, zone)
 	end
 

@@ -1,15 +1,21 @@
--- CrashSystem.server.luau
+-- CrashSystem.luau (ModuleScript, required by EVCityZone.luau)
 -- Detects high-speed impacts and creates crash debris + slowdown.
 -- Works with any unanchored vehicle.
 
 local CrashSystem = {}
 
+local lastCrash = {}
+
 local function onTouched(hit, vehicle)
 	if not hit or not hit.Parent then return end
+	-- Ignore our own debris and parts of the same car, and crash at most once a second.
+	if hit.Name == "Debris" or hit:IsDescendantOf(vehicle.Parent) then return end
+	if lastCrash[vehicle] and os.clock() - lastCrash[vehicle] < 1 then return end
 	local speed = vehicle.AssemblyLinearVelocity.Magnitude
 	if speed < 25 then return end
 
 	-- Crash!
+	lastCrash[vehicle] = os.clock()
 	local PhysicsKit = require(script.Parent.PhysicsKit)
 	PhysicsKit.debris(vehicle.Position, 8, vehicle.Parent)
 

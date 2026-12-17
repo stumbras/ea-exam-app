@@ -14,12 +14,16 @@ local BrainBattle = {}
 
 local lobby = {}
 local active = nil
-local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder", ReplicatedStorage)
-remotes.Name = "Remotes"
+-- Main.server.luau creates the Remotes folder; wait for it so there is only one.
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
 
 local function re(name)
-	local r = remotes:FindFirstChild(name) or Instance.new("RemoteEvent", remotes)
-	r.Name = name
+	local r = remotes:FindFirstChild(name)
+	if not r then
+		r = Instance.new("RemoteEvent")
+		r.Name = name
+		r.Parent = remotes
+	end
 	return r
 end
 
@@ -35,7 +39,11 @@ function BrainBattle.join(plr)
 		table.insert(lobby, plr)
 	end
 	plr:SetAttribute("InBattleLobby", true)
-	BattleUpdate:FireAllClients({ type = "lobby", count = #lobby, names = (function() local n = {} for _, p in lobby do table.insert(n, p.Name) end return n end)() })
+	local names = {}
+	for _, p in lobby do
+		table.insert(names, p.Name)
+	end
+	BattleUpdate:FireAllClients({ type = "lobby", count = #lobby, names = names })
 	return true
 end
 
@@ -52,9 +60,11 @@ function BrainBattle.start(subject)
 	local code = BattleMatch.makeCode(math.random)
 	local rows = Bank[subject] or Bank.sci or {}
 	local questions = {}
-	for i = 1, 7 do
+	for _ = 1, 7 do
 		local round = QuizEngine.pickRound(rows, subject or "sci", 0, math.random, {})
-		if round[1] then table.insert(questions, round[1]) end
+		if round[1] then
+			table.insert(questions, round[1])
+		end
 	end
 	local scores = {}
 	local players = table.clone(lobby)
@@ -83,6 +93,8 @@ end
 
 function BrainBattle.answer(plr, choice, timeLeft)
 	if not active then return end
+	-- Only players in this match can answer.
+	if not table.find(active.players, plr) then return end
 	local q = active.questions[active.index]
 	if not q then return end
 	local correct = (choice == q.answer)

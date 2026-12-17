@@ -50,8 +50,9 @@ function PhysicsKit.makeVehicle(name, position, parent)
 end
 
 function PhysicsKit.debris(position, count, parent)
-	for i = 1, count do
+	for _ = 1, count do
 		local d = PhysicsKit.makePart({
+			Name = "Debris",
 			Size = Vector3.new(1, 1, 1),
 			Position = position + Vector3.new(math.random(-3, 3), 2, math.random(-3, 3)),
 			Color = Color3.fromRGB(80, 80, 80),
@@ -59,6 +60,8 @@ function PhysicsKit.debris(position, count, parent)
 			Anchored = false,
 		}, parent)
 		d.AssemblyLinearVelocity = Vector3.new(math.random(-20, 20), math.random(10, 30), math.random(-20, 20))
+		-- Clean up so crash debris does not pile up forever.
+		game:GetService("Debris"):AddItem(d, 5)
 	end
 end
 

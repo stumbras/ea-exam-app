@@ -2,7 +2,6 @@
 -- Smart visual + attribute feedback when player answers.
 -- Ties into GameLogic.
 
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Polish = require(script.Parent.Polish)
 
 local Feedback = {}

@@ -5,7 +5,7 @@
 local Polish = {}
 
 function Polish.confetti(position, parent)
-	for i = 1, 12 do
+	for _ = 1, 12 do
 		local p = Instance.new("Part")
 		p.Size = Vector3.new(0.4, 0.4, 0.4)
 		p.Position = position + Vector3.new(math.random(-2, 2), 3, math.random(-2, 2))
@@ -20,7 +20,8 @@ function Polish.confetti(position, parent)
 end
 
 function Polish.correctBurst(part)
-	local att = Instance.new("Attachment", part)
+	local att = Instance.new("Attachment")
+	att.Parent = part
 	local pe = Instance.new("ParticleEmitter")
 	pe.Texture = "rbxasset://textures/particles/sparkles_main.dds"
 	pe.Color = ColorSequence.new(Color3.fromRGB(50, 255, 100))
@@ -35,7 +36,7 @@ end
 
 function Polish.wrongShake(part)
 	local orig = part.CFrame
-	for i = 1, 6 do
+	for _ = 1, 6 do
 		part.CFrame = orig * CFrame.new(math.random(-1, 1) * 0.3, 0, 0)
 		task.wait(0.05)
 	end
@@ -50,9 +51,11 @@ function Polish.sign(text, position, parent, color)
 	p.Color = color or Color3.fromRGB(30, 27, 75)
 	p.Material = Enum.Material.SmoothPlastic
 	p.Parent = parent
-	local sg = Instance.new("SurfaceGui", p)
+	local sg = Instance.new("SurfaceGui")
+	sg.Parent = p
 	sg.Face = Enum.NormalId.Front
-	local tl = Instance.new("TextLabel", sg)
+	local tl = Instance.new("TextLabel")
+	tl.Parent = sg
 	tl.Size = UDim2.fromScale(1, 1)
 	tl.BackgroundTransparency = 1
 	tl.Text = text
