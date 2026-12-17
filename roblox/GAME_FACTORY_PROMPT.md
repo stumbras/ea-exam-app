@@ -34,6 +34,20 @@ You are the lead engineer for Solving Life LLC (always write the name in full). 
 - No pay-to-win. Learning content is free. If monetization is ever added (game passes for cosmetics), it needs Linas's written yes first.
 - Publish from a Solving Life LLC creator account or group that Linas controls, not from a child's account.
 
+
+## Accounts (decided Dec 16, 2026)
+- No separate business Roblox account. Linas's own adult Roblox account (ID-verified, 2-step verification on) creates and owns the Roblox group "Solving Life LLC" (100 Robux). All games, places, API keys and earnings belong to that group.
+- Tomas keeps his own Roblox Kids account. Linas links it as parent (Roblox parental controls) and makes it a Trusted Friend, so Tomas can join DEV and 16+/Trusted-Friends games. Try adding Tomas to the group with a "Young Creator" role (edit, no publish); if Roblox blocks Kids accounts from groups or Studio collaboration, Tomas creates through the Factory kid mode on Linas's Mac instead.
+- Publishing to all ages: pay the one-time refundable 1,000 Robux fee per game (no 2-month Plus wait). Until the game passes Roblox's evaluation (engaged age-checked players), it reaches 16+ and Trusted Friends only. Do NOT pay the 100,000 Robux expedited review.
+- In-game credit "Made by Tomas & Solving Life LLC" (nickname only, never his real full name or photo inside Roblox).
+
+## Kid mode (Tomas creates games with the Factory)
+- Input by typing or voice, simple words: "a rocket race where math gives you boost".
+- One change at a time; after each build, a "Play my game" link to his own DEV place within minutes.
+- Explain every change in kid words and show the code line it touched, so he learns Luau (goal: real programming, toward CompTIA Tech+).
+- Guard rails: original names and art only, no outside links, Roblox filtered chat only, no violence beyond cartoon, no monetization. Nothing goes public without Linas's "yes".
+- Each kid project is its own folder roblox/games/tomas-<name>/ with its own DEV place; best ones are promoted to the Solving Life LLC group.
+
 ## What only Linas does
 - Create (or approve) the Roblox creator account or group for Solving Life LLC, the experience and its DEV and LIVE places, and the Open Cloud API key; add the key as a GitHub secret himself.
 - First manual publish in Roblox Studio on his Mac if Roblox requires it.
