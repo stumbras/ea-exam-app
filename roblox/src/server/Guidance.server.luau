@@ -59,7 +59,7 @@ task.spawn(function()
 		local plrs = Players:GetPlayers()
 		if #plrs > 0 then
 			local zone = Guidance.nextZone(plrs[1])
-			arrow.Position = zone.pos + Vector3.new(0, 4, 0)
+			arrow.Position = zone.pos + Vector3.new(0, 14, 0) -- float above heads, not on the spawn
 		end
 	end
 end)
@@ -68,13 +68,15 @@ end)
 local board = Instance.new("Part")
 board.Name = "GuidanceBoard"
 board.Size = Vector3.new(10, 6, 1)
-board.Position = Vector3.new(0, 4, 8)
+board.Position = Vector3.new(14, 4, 6) -- off to the side so it does not block the spawn
 board.Anchored = true
 board.Color = Color3.fromRGB(25, 25, 50)
 board.Parent = workspace
 
-local sg = Instance.new("SurfaceGui", board)
-local label = Instance.new("TextLabel", sg)
+local sg = Instance.new("SurfaceGui")
+sg.Parent = board
+local label = Instance.new("TextLabel")
+label.Parent = sg
 label.Size = UDim2.fromScale(1, 1)
 label.BackgroundTransparency = 1
 label.Text = "Explore freely.\nFollow the gold arrow\nwhen you want a goal."

@@ -11,20 +11,24 @@ local function getData(plr)
 		d = Instance.new("Folder")
 		d.Name = "AppData"
 		d.Parent = plr
-		local lv = Instance.new("IntValue", d)
+		local lv = Instance.new("IntValue")
+		lv.Parent = d
 		lv.Name = "Level"
 		lv.Value = 1
-		local streak = Instance.new("IntValue", d)
+		local streak = Instance.new("IntValue")
+		streak.Parent = d
 		streak.Name = "CorrectStreak"
-		local misses = Instance.new("IntValue", d)
+		local misses = Instance.new("IntValue")
+		misses.Parent = d
 		misses.Name = "Misses"
-		local tickets = Instance.new("IntValue", d)
+		local tickets = Instance.new("IntValue")
+		tickets.Parent = d
 		tickets.Name = "Tickets"
 	end
 	return d
 end
 
-function AppPort.onAnswer(plr, correct, subject)
+function AppPort.onAnswer(plr, correct, _subject)
 	local d = getData(plr)
 	local streak = d:FindFirstChild("CorrectStreak")
 	local level = d:FindFirstChild("Level")

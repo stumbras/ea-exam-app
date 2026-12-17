@@ -30,7 +30,7 @@ function SkyPilotZone.build(parent)
 
 	-- Rings
 	for i = 1, 5 do
-		local ring = part({
+		part({
 			Name = "Ring" .. i,
 			Size = Vector3.new(12, 12, 2),
 			Position = Vector3.new(160 + i * 15, 8 + i * 2, 10),

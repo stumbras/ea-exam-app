@@ -21,7 +21,6 @@ local REELS = {
 }
 
 local COST = 2
-local BASE = "https://www.solvinglifellc.com/media/rewards/"
 
 local function getOrCreate(plr, name, default)
 	local d = plr:FindFirstChild("AppData")
@@ -96,9 +95,11 @@ function RewardTheater.build(parent)
 	board.Color = Color3.fromRGB(15, 15, 35)
 	board.Parent = zone
 
-	local sg = Instance.new("SurfaceGui", board)
+	local sg = Instance.new("SurfaceGui")
+	sg.Parent = board
 	sg.Face = Enum.NormalId.Front
-	local title = Instance.new("TextLabel", sg)
+	local title = Instance.new("TextLabel")
+	title.Parent = sg
 	title.Size = UDim2.new(1, 0, 0.15, 0)
 	title.BackgroundTransparency = 1
 	title.Text = "🍿 Reward Theater"
@@ -106,7 +107,8 @@ function RewardTheater.build(parent)
 	title.Font = Enum.Font.FredokaOne
 	title.TextColor3 = Color3.fromRGB(250, 204, 21)
 
-	local info = Instance.new("TextLabel", sg)
+	local info = Instance.new("TextLabel")
+	info.Parent = sg
 	info.Size = UDim2.new(1, 0, 0.12, 0)
 	info.Position = UDim2.new(0, 0, 0.16, 0)
 	info.BackgroundTransparency = 1

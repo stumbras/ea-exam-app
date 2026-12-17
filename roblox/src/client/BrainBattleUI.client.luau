@@ -134,7 +134,11 @@ local function showQuestion(q, index, total)
 end
 
 BattleUpdate.OnClientEvent:Connect(function(data)
-	frame.Visible = true
+	-- Only pop up for players who joined; others (e.g. solo bots being added) are left alone.
+	local involved = player:GetAttribute("InBattleLobby") or player:GetAttribute("InBattle")
+	if data.type ~= "lobby" and data.type ~= "score" and involved then
+		frame.Visible = true
+	end
 	if data.type == "lobby" then
 		info.Text = "Lobby: " .. tostring(data.count or 0) .. " players"
 	elseif data.type == "start" or data.type == "next" then

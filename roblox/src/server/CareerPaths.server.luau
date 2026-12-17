@@ -17,7 +17,11 @@ local CAREERS = {
 
 local function getVisited(plr)
 	local d = plr:FindFirstChild("AppData")
-	if not d then return {} end
+	if not d then
+		d = Instance.new("Folder")
+		d.Name = "AppData"
+		d.Parent = plr
+	end
 	local v = d:FindFirstChild("VisitedCareers")
 	if not v then
 		v = Instance.new("Folder")
@@ -89,8 +93,10 @@ function CareerPaths.build(parent)
 	board.Color = Color3.fromRGB(20, 30, 60)
 	board.Parent = zone
 
-	local sg = Instance.new("SurfaceGui", board)
-	local title = Instance.new("TextLabel", sg)
+	local sg = Instance.new("SurfaceGui")
+	sg.Parent = board
+	local title = Instance.new("TextLabel")
+	title.Parent = sg
 	title.Size = UDim2.new(1, 0, 0.3, 0)
 	title.BackgroundTransparency = 1
 	title.Text = "Career Paths"
@@ -98,7 +104,8 @@ function CareerPaths.build(parent)
 	title.Font = Enum.Font.FredokaOne
 	title.TextColor3 = Color3.fromRGB(250, 204, 21)
 
-	local body = Instance.new("TextLabel", sg)
+	local body = Instance.new("TextLabel")
+	body.Parent = sg
 	body.Size = UDim2.new(1, 0, 0.7, 0)
 	body.Position = UDim2.new(0, 0, 0.3, 0)
 	body.BackgroundTransparency = 1

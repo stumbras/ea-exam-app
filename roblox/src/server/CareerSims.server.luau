@@ -46,10 +46,10 @@ function CareerSims.build(parent)
 	zone.Parent = parent
 
 	local sims = {
-		{ id = "hospital", pos = Vector3.new(-40, 1.5, 60), fn = CareerSims.hospital },
-		{ id = "cyber", pos = Vector3.new(-24, 1.5, 60), fn = CareerSims.cyber },
-		{ id = "circuit", pos = Vector3.new(-8, 1.5, 60), fn = CareerSims.circuit },
-		{ id = "business", pos = Vector3.new(8, 1.5, 60), fn = CareerSims.business },
+		{ id = "hospital", pos = Vector3.new(-40, 1.5, 74), fn = CareerSims.hospital },
+		{ id = "cyber", pos = Vector3.new(-24, 1.5, 74), fn = CareerSims.cyber },
+		{ id = "circuit", pos = Vector3.new(-8, 1.5, 74), fn = CareerSims.circuit },
+		{ id = "business", pos = Vector3.new(8, 1.5, 74), fn = CareerSims.business },
 	}
 
 	for _, sim in sims do
@@ -62,9 +62,12 @@ function CareerSims.build(parent)
 		pad.Material = Enum.Material.Neon
 		pad.Parent = zone
 
+		local last = {}
 		pad.Touched:Connect(function(hit)
 			local plr = Players:GetPlayerFromCharacter(hit.Parent)
-			if plr then
+			-- Touched fires many times per step: one sim (and one ticket) per 10s per player.
+			if plr and not (last[plr] and os.clock() - last[plr] < 10) then
+				last[plr] = os.clock()
 				sim.fn(plr)
 				local tickets = getTickets(plr)
 				if tickets then
