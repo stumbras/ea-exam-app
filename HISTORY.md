@@ -41859,3 +41859,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-16 Roblox: added 4 friendly NPC bots (Nova, Pixel, Atlas, Luna) that wander the plaza. (Grok)
 - 2026-12-16 Roblox: NPCs now chat helpful lines and wander near portals. (Grok)
 - 2026-12-16 Roblox: Brain Battle can add bot opponents (Nova, Pixel, Atlas) that answer automatically. (Grok)
+- 2026-12-16 Roblox super patch: portal pulse glow, daily chest pad, live leaderboard refresh. (Grok)
