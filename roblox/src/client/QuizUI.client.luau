@@ -159,7 +159,11 @@ local function showQ(q: any, subjectName: string, subject: string)
 			end
 			clear()
 			local msg = if r.ok then "✅ Correct!" elseif r.late then ("⏱️ Too slow! It was: " .. r.correct) else ("❌ It was: " .. r.correct)
-			if r.ok then SoundPlayer.play("correct") else SoundPlayer.play("wrong") end
+			if r.ok then
+				SoundPlayer.play("correct")
+			else
+				SoundPlayer.play("wrong")
+			end
 			label(msg, 50)
 			if r.fact and r.fact ~= "" then
 				label("💡 " .. r.fact, 70)

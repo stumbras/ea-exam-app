@@ -1,4 +1,4 @@
--- SoundPlayer.client.luau
+-- SoundPlayer.luau (ModuleScript, required by QuizUI.client.luau)
 -- Plays SFX and looping theme. Skips if asset id is 0.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -21,15 +21,21 @@ function SoundPlayer.play(name: string)
 	local s = make(id, false)
 	if s then
 		s:Play()
-		s.Ended:Connect(function() s:Destroy() end)
+		s.Ended:Connect(function()
+			s:Destroy()
+		end)
 	end
 end
 
 local theme: Sound? = nil
 function SoundPlayer.playTheme()
-	if theme then return end
+	if theme then
+		return
+	end
 	theme = make(Audio.get("theme"), true)
-	if theme then theme:Play() end
+	if theme then
+		theme:Play()
+	end
 end
 
 function SoundPlayer.stopTheme()
