@@ -41822,3 +41822,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 
 - 2026-12-16 1216-circinf: Kids Circuit Lab endless harder levels
 - 2026-12-16 HISTORY: social image
+- 2026-12-16 Grok handoff for the kids app: GROK_KIDS.md (how to build, test, ship, rules) and roblox/ starter (Rojo project, quiz server with DataStore levels and leaderstats, quiz UI, bank export script, Open Cloud publish workflow example; not built yet, no Rojo here). roblox/, GROK_KIDS.md, CLAUDE.md, DESIGN.md added to .assetsignore so they are not served. (Claude)
