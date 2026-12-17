@@ -41845,3 +41845,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-16 Roblox: BattleMatch closer port of web Brain Battle (7 questions, 4-letter code, tie to faster, XP/coin rewards). (Grok)
 - 2026-12-16 Roblox: DailyGoal milestones + Badges rules ported from web app. (Grok)
 - 2026-12-16 Roblox: TicketGate for EV Drive, Sky Pilot, and Rocket (spend 1 ticket to enter). (Grok)
+- 2026-12-16 Roblox: WordTower climb rules and EVDrive scoring (ticket-gated) ported from web app. (Grok)
