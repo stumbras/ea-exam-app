@@ -46,6 +46,15 @@ function ZoneBuilder.buildAll()
 	lighting.Ambient = Color3.fromRGB(80, 80, 100)
 	lighting.OutdoorAmbient = Color3.fromRGB(120, 120, 140)
 
+	
+	-- Polish: signs and learning path
+	local Polish = require(script.Parent.Polish)
+	Polish.learningPath(folder)
+	Polish.sign("Math Arena →", Vector3.new(40, 5, 0), folder, Color3.fromRGB(239, 68, 68))
+	Polish.sign("Brain Battle ←", Vector3.new(-40, 5, 0), folder, Color3.fromRGB(59, 130, 246))
+	Polish.sign("Circuit Lab ↑", Vector3.new(0, 5, 40), folder, Color3.fromRGB(34, 197, 94))
+	Polish.sign("Space Explorer →", Vector3.new(60, 5, 20), folder)
+
 	return folder
 end
 
