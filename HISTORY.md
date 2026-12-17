@@ -41832,3 +41832,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-16 roblox/GROK_FULL_PORT.md: directions for Grok to port the full Becoming Genius game to Roblox with sound and music (render the web kBeep synth and kMusicTick theme to OGG, zone music, settings, voice rules, upload steps), plus Studio test results from the Mac (all 5 subjects, portal entry, level up) and 4 bugs found (panel overflow hides Close, question overlaps header, round dropped on Study, no audio). GROK_KIDS.md section 5 now points to it. Docs only. (Claude, Mac)
 - 2026-12-16 Roblox quiz UI: ScrollingFrame so Close never off-screen, question labels auto-size (no header overlap), Study mid-round safely exits the round. (Grok)
 - 2026-12-16 Roblox quiz UI: show Loading… immediately, hide player list while quiz open, restore on exit. (Grok)
+- 2026-12-16 Roblox: Audio.luau + SoundPlayer client (ids 0 until uploaded) and pure BattleRules + Lune test for Brain Battle. (Grok)
