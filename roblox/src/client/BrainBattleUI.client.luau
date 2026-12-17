@@ -26,10 +26,12 @@ frame.BackgroundColor3 = Color3.fromRGB(20, 20, 40)
 frame.Visible = false
 frame.Parent = gui
 
-local corner = Instance.new("UICorner", frame)
+local corner = Instance.new("UICorner")
+corner.Parent = frame
 corner.CornerRadius = UDim.new(0, 12)
 
-local title = Instance.new("TextLabel", frame)
+local title = Instance.new("TextLabel")
+title.Parent = frame
 title.Size = UDim2.new(1, 0, 0, 50)
 title.BackgroundTransparency = 1
 title.Text = "🧠 Brain Battle"
@@ -37,7 +39,8 @@ title.TextScaled = true
 title.Font = Enum.Font.FredokaOne
 title.TextColor3 = Color3.fromRGB(250, 204, 21)
 
-local info = Instance.new("TextLabel", frame)
+local info = Instance.new("TextLabel")
+info.Parent = frame
 info.Size = UDim2.new(1, -20, 0, 80)
 info.Position = UDim2.new(0, 10, 0, 55)
 info.BackgroundTransparency = 1
@@ -47,7 +50,8 @@ info.Font = Enum.Font.Gotham
 info.TextColor3 = Color3.new(1, 1, 1)
 info.TextWrapped = true
 
-local questionLabel = Instance.new("TextLabel", frame)
+local questionLabel = Instance.new("TextLabel")
+questionLabel.Parent = frame
 questionLabel.Size = UDim2.new(1, -20, 0, 100)
 questionLabel.Position = UDim2.new(0, 10, 0, 140)
 questionLabel.BackgroundTransparency = 1
@@ -57,7 +61,8 @@ questionLabel.Font = Enum.Font.GothamBold
 questionLabel.TextColor3 = Color3.new(1, 1, 1)
 questionLabel.TextWrapped = true
 
-local buttons = Instance.new("Frame", frame)
+local buttons = Instance.new("Frame")
+buttons.Parent = frame
 buttons.Size = UDim2.new(1, -20, 0, 180)
 buttons.Position = UDim2.new(0, 10, 0, 250)
 buttons.BackgroundTransparency = 1
@@ -69,7 +74,8 @@ local function clearButtons()
 end
 
 local function makeBtn(text, y, callback)
-	local b = Instance.new("TextButton", buttons)
+	local b = Instance.new("TextButton")
+	b.Parent = buttons
 	b.Size = UDim2.new(1, 0, 0, 40)
 	b.Position = UDim2.new(0, 0, 0, y)
 	b.BackgroundColor3 = Color3.fromRGB(59, 130, 246)
@@ -81,7 +87,8 @@ local function makeBtn(text, y, callback)
 	return b
 end
 
-local openBtn = Instance.new("TextButton", gui)
+local openBtn = Instance.new("TextButton")
+openBtn.Parent = gui
 openBtn.Size = UDim2.fromOffset(140, 50)
 openBtn.Position = UDim2.new(1, -160, 1, -70)
 openBtn.BackgroundColor3 = Color3.fromRGB(250, 204, 21)
@@ -108,20 +115,19 @@ local function showLobby()
 	end)
 end
 
-local currentQ = nil
 local startTime = 0
 
 local function showQuestion(q, index, total)
-	currentQ = q
 	startTime = os.clock()
 	clearButtons()
 	info.Text = string.format("Question %d of %d", index or 1, total or 7)
 	questionLabel.Text = q and (q.q or q.question or "...") or "..."
-	if q and q.o then
-		for i, opt in ipairs(q.o) do
+	if q and q.choices then
+		for i, opt in ipairs(q.choices) do
 			makeBtn(tostring(opt), (i - 1) * 45, function()
 				local timeLeft = math.max(0, 15 - (os.clock() - startTime))
-				BattleAnswer:FireServer(i - 1, timeLeft)
+				BattleAnswer:FireServer(opt, timeLeft)
+				clearButtons()
 			end)
 		end
 	end
@@ -150,4 +156,3 @@ end)
 
 showLobby()
 
-return {}

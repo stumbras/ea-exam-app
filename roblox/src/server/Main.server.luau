@@ -254,6 +254,19 @@ ZoneBuilder.buildAll()
 Hub.build(Config, function(plr: Player, subject: string)
 	OpenSubject:FireClient(plr, subject)
 end)
+-- Other server scripts award XP through this, so it lands in the saved profile
+-- (writing leaderstats.XP directly is overwritten by refresh()).
+local awardXP = Instance.new("BindableEvent")
+awardXP.Name = "AwardXP"
+awardXP.Event:Connect(function(plr: Player, amount: number)
+	local p = profiles[plr]
+	if p and typeof(amount) == "number" and amount > 0 then
+		p.xp += math.floor(amount)
+		refresh(plr)
+	end
+end)
+awardXP.Parent = game:GetService("ServerStorage")
+
 if RunService:IsStudio() then
 	print("[Becoming Genius] server ready; questions loaded for", #Config.Subjects, "subjects")
 end

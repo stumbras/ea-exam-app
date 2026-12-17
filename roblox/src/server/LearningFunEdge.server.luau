@@ -4,7 +4,6 @@
 -- Fun: speed bonuses, streaks, confetti.
 -- Edge: close-call messages, rival bot taunts, "almost" tension.
 
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local LearningFunEdge = {}
@@ -47,7 +46,7 @@ task.spawn(function()
 	if remotes then
 		local quizAnswer = remotes:FindFirstChild("QuizAnswer")
 		if quizAnswer then
-			quizAnswer.OnServerEvent:Connect(function(plr, choice, timeLeft)
+			quizAnswer.OnServerEvent:Connect(function(plr, _choice, timeLeft)
 				if timeLeft and timeLeft < 3 then
 					LearningFunEdge.onClose(plr)
 				end

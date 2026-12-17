@@ -198,6 +198,12 @@ chestBindable.OnInvoke = function(plr)
 	return GameLogic.openChest(plr)
 end
 chestBindable.Parent = game:GetService("ServerStorage")
+local suggestBindable = Instance.new("BindableFunction")
+suggestBindable.Name = "SuggestNextServer"
+suggestBindable.OnInvoke = function(plr)
+	return GameLogic.suggestNext(plr)
+end
+suggestBindable.Parent = game:GetService("ServerStorage")
 rf("MathAnswer").OnServerInvoke = function(plr, correct)
 	return GameLogic.mathAnswer(plr, correct == true)
 end

@@ -218,4 +218,12 @@ AddBots.OnServerEvent:Connect(function(_plr, count)
 	BrainBattle.addBots(if typeof(count) == "number" then count else 1)
 end)
 
+-- SoloMultiFun (server) adds bots through this; FireServer only works from a client.
+local addBotsServer = Instance.new("BindableEvent")
+addBotsServer.Name = "AddBotsServer"
+addBotsServer.Event:Connect(function(count)
+	BrainBattle.addBots(count)
+end)
+addBotsServer.Parent = game:GetService("ServerStorage")
+
 return BrainBattle

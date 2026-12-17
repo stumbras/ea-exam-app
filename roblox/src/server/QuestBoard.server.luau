@@ -3,7 +3,6 @@
 -- Shows the smart suggested next subject from GameLogic.
 
 local Workspace = game:GetService("Workspace")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local function build()
 	local board = Instance.new("Part")
@@ -15,9 +14,11 @@ local function build()
 	board.Material = Enum.Material.SmoothPlastic
 	board.Parent = Workspace
 
-	local sg = Instance.new("SurfaceGui", board)
+	local sg = Instance.new("SurfaceGui")
+	sg.Parent = board
 	sg.Face = Enum.NormalId.Front
-	local title = Instance.new("TextLabel", sg)
+	local title = Instance.new("TextLabel")
+	title.Parent = sg
 	title.Size = UDim2.new(1, 0, 0.25, 0)
 	title.BackgroundTransparency = 1
 	title.Text = "📜 Today's Quest"
@@ -25,7 +26,8 @@ local function build()
 	title.Font = Enum.Font.FredokaOne
 	title.TextColor3 = Color3.fromRGB(250, 204, 21)
 
-	local body = Instance.new("TextLabel", sg)
+	local body = Instance.new("TextLabel")
+	body.Parent = sg
 	body.Name = "Body"
 	body.Size = UDim2.new(1, -10, 0.7, 0)
 	body.Position = UDim2.new(0, 5, 0.28, 0)
@@ -45,13 +47,11 @@ local board = build()
 task.spawn(function()
 	while true do
 		task.wait(15)
-		local ok, GameLogic = pcall(function()
-			return require(script.Parent.GameLogic)
-		end)
-		if ok and GameLogic and GameLogic.suggestNext then
+		local suggest = game:GetService("ServerStorage"):FindFirstChild("SuggestNextServer")
+		if suggest then
 			local plrs = game.Players:GetPlayers()
 			if #plrs > 0 then
-				local sug = GameLogic.suggestNext(plrs[1])
+				local sug = suggest:Invoke(plrs[1])
 				local body = board:FindFirstChild("Body", true)
 				if body then
 					body.Text = "Suggested next:\n" .. tostring(sug or "math") .. "\nKeep your streak!"
@@ -61,4 +61,3 @@ task.spawn(function()
 	end
 end)
 
-return {}

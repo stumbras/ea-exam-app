@@ -4,7 +4,7 @@
 -- Multi: shared events, team bonus, visible other players.
 
 local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
 
 local SoloMultiFun = {}
 
@@ -16,10 +16,9 @@ function SoloMultiFun.setupSolo(plr)
 	-- Auto-add bots for solo so battles feel alive
 	task.delay(5, function()
 		if isSolo() and plr.Parent then
-			local remotes = ReplicatedStorage:FindFirstChild("Remotes")
-			local addBots = remotes and remotes:FindFirstChild("AddBots")
+			local addBots = ServerStorage:FindFirstChild("AddBotsServer")
 			if addBots then
-				addBots:FireServer(2)
+				addBots:Fire(2)
 			end
 			plr:SetAttribute("SoloMode", true)
 			plr:SetAttribute("SoloTip", "Practice vs bots. Beat your best!")
@@ -40,9 +39,9 @@ function SoloMultiFun.teamBonus()
 			end
 			if #real >= 2 then
 				for _, p in real do
-					local ls = p:FindFirstChild("leaderstats")
-					if ls and ls:FindFirstChild("XP") then
-						ls.XP.Value += 2
+					local award = ServerStorage:FindFirstChild("AwardXP")
+					if award then
+						award:Fire(p, 2)
 					end
 					p:SetAttribute("TeamPulse", true)
 				end
