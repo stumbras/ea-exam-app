@@ -116,17 +116,17 @@ export const CHECKLISTS = {
 /** Prices match /pricing and the service pages. The intake form and confirmation email use this list. */
 export const SERVICES = [
   { id: "individual", label: "Individual or family return", price: "$124 single, $144 married filing jointly, or $165 if the return includes children. One state return and e-file are included.", lists: ["everyone", "w2"] },
-  { id: "self-employed", label: "Self-employed or gig income (Schedule C)", price: "+$98 for each business, added to the individual return. A past-year or late return adds $77 for each year. You get the full price in writing before any work starts. A partnership (Form 1065) or S corporation (Form 1120-S) is $495.", lists: ["everyone", "self"] },
-  { id: "investments", label: "Investments, stock sales, or crypto", price: "Stocks, ETFs and funds are +$50. Crypto sales, swaps and staking start at +$50. High-volume day trading starts at $250. A trader tax-status review starts at $150.", lists: ["everyone", "invest"] },
+  { id: "self-employed", label: "Self-employed or gig income (Schedule C)", price: "+$98 for each business, added to the individual return. A past-year or late return adds $77 for each year. You get the full price in writing before any work starts. A partnership (Form 1065) or S corporation (Form 1120-S) is $510.", lists: ["everyone", "self"] },
+  { id: "investments", label: "Investments, stock sales, or crypto", price: "Stocks, ETFs and funds are +$52. Crypto sales, swaps and staking start at +$52. High-volume day trading starts at $258. A trader tax-status review starts at $155.", lists: ["everyone", "invest"] },
   { id: "rental", label: "Rental property (Schedule E)", price: "+$93 for each rental property, added to the return.", lists: ["everyone", "w2"] },
-  { id: "nonresident", label: "Nonresident return (Form 1040-NR)", price: "$170.", lists: ["everyone", "student"] },
-  { id: "expat", label: "Expat return", price: "From $200, including the FBAR when one is required.", lists: ["everyone", "abroad"] },
-  { id: "business-return", label: "Partnership (1065) or S corporation (1120-S)", price: "$495.", lists: ["business"] },
+  { id: "nonresident", label: "Nonresident return (Form 1040-NR)", price: "$175.", lists: ["everyone", "student"] },
+  { id: "expat", label: "Expat return", price: "From $206, including the FBAR when one is required.", lists: ["everyone", "abroad"] },
+  { id: "business-return", label: "Partnership (1065) or S corporation (1120-S)", price: "$510.", lists: ["business"] },
   { id: "itin", label: "ITIN (Form W-7) with a return we prepare", price: "$155 for the first person. A renewal is $103 per person.", lists: ["itin"] },
-  { id: "gambling", label: "Casino or gambling winnings", price: "For a U.S. return, winnings are included in the Form 1040 price, from $124. For a foreign visitor, the treaty review is free, an ITIN is $150, and Form 1040-NR is $170. We confirm the price before work starts.", lists: ["casino"] },
+  { id: "gambling", label: "Casino or gambling winnings", price: "For a U.S. return, winnings are included in the Form 1040 price, from $124. For a foreign visitor, the treaty review is free, an ITIN is $155, and Form 1040-NR is $175. We confirm the price before work starts.", lists: ["casino"] },
   { id: "irs-letter", label: "IRS notice review", price: "$77 to review the letter and draft a response for you to sign and send.", lists: ["everyone"] },
-  { id: "bookkeeping", label: "Monthly bookkeeping", price: "From $155 a month. Bookkeeping with payroll starts at $258 a month. Form 1099-NEC filing is $15 per contractor.", lists: ["books"] },
-  { id: "cleanup", label: "Bookkeeping cleanup", price: "$41 an hour. QuickBooks Online setup is $150.", lists: ["books"] },
+  { id: "bookkeeping", label: "Monthly bookkeeping", price: "From $155 a month. Bookkeeping with payroll starts at $258 a month. Form 1099-NEC filing is included with monthly bookkeeping.", lists: ["books"] },
+  { id: "cleanup", label: "Bookkeeping cleanup", price: "$41 an hour. QuickBooks Online setup is $155.", lists: ["books"] },
   { id: "other", label: "Something else", price: "We confirm the price in writing before any work starts.", lists: ["everyone"] }
 ];
 
