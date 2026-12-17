@@ -1,56 +1,241 @@
--- Simple quiz screen: pick a subject, answer 5 questions, pass 4 of 5 to level up. The 3D world (portals per subject) comes next.
+-- QuizUI.client.luau (fixed overflow, header overlap, and Study mid-round)
+-- Phone-first. ScrollingFrame so Close and buttons never go off-screen.
+-- Study button safely exits the current round.
+
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local StarterGui = game:GetService("StarterGui")
+local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")) :: any
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local StartRound = remotes:WaitForChild("StartRound") :: RemoteFunction
+local Answer = remotes:WaitForChild("Answer") :: RemoteFunction
+local OpenSubject = remotes:WaitForChild("OpenSubject") :: RemoteEvent
+local SoundPlayer = require(script.Parent:WaitForChild("SoundPlayer"))
+
 local player = Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "BecomingGenius"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.Parent = player:WaitForChild("PlayerGui")
 
-local gui = Instance.new("ScreenGui"); gui.Name = "BecomingGenius"; gui.ResetOnSpawn = false; gui.Parent = player:WaitForChild("PlayerGui")
-local frame = Instance.new("Frame"); frame.Size = UDim2.fromScale(0.9, 0.8); frame.Position = UDim2.fromScale(0.05, 0.1)
-frame.BackgroundColor3 = Color3.fromRGB(30, 27, 75); frame.Parent = gui
-Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 18)
-local layout = Instance.new("UIListLayout", frame); layout.Padding = UDim.new(0, 10); layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-Instance.new("UIPadding", frame).PaddingTop = UDim.new(0, 16)
-
-local function clear() for _, c in ipairs(frame:GetChildren()) do if c:IsA("GuiObject") then c:Destroy() end end end
-local function label(text, size)
-	local t = Instance.new("TextLabel"); t.Size = UDim2.new(0.92, 0, 0, size or 60); t.BackgroundTransparency = 1
-	t.TextColor3 = Color3.new(1, 1, 1); t.Font = Enum.Font.FredokaOne; t.TextScaled = true; t.TextWrapped = true; t.Text = text; t.Parent = frame
+local function setPlayerList(visible: boolean)
+	pcall(function()
+		StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, visible)
+	end)
 end
-local function button(text, color, onClick)
-	local b = Instance.new("TextButton"); b.Size = UDim2.new(0.92, 0, 0, 56); b.BackgroundColor3 = color or Color3.fromRGB(250, 204, 21)
-	b.TextColor3 = Color3.fromRGB(15, 23, 42); b.Font = Enum.Font.FredokaOne; b.TextScaled = true; b.Text = text; b.Parent = frame
+
+
+local GOLD = Color3.fromRGB(250, 204, 21)
+local NAVY = Color3.fromRGB(30, 27, 75)
+local WHITE = Color3.new(1, 1, 1)
+
+local openBtn = Instance.new("TextButton")
+openBtn.Size = UDim2.fromOffset(150, 54)
+openBtn.Position = UDim2.new(0, 12, 1, -70)
+openBtn.BackgroundColor3 = GOLD
+openBtn.TextColor3 = NAVY
+openBtn.Font = Enum.Font.FredokaOne
+openBtn.TextScaled = true
+openBtn.Text = "📚 Study"
+openBtn.Parent = gui
+Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 14)
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromScale(0.92, 0.78)
+frame.Position = UDim2.fromScale(0.04, 0.1)
+frame.BackgroundColor3 = NAVY
+frame.Visible = false
+frame.Parent = gui
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 18)
+local stroke = Instance.new("UIStroke")
+stroke.Color = GOLD
+stroke.Thickness = 3
+stroke.Parent = frame
+
+local scroll = Instance.new("ScrollingFrame")
+scroll.Size = UDim2.new(1, -16, 1, -70)
+scroll.Position = UDim2.fromOffset(8, 8)
+scroll.BackgroundTransparency = 1
+scroll.ScrollBarThickness = 6
+scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+scroll.Parent = frame
+
+local list = Instance.new("UIListLayout")
+list.Padding = UDim.new(0, 8)
+list.HorizontalAlignment = Enum.HorizontalAlignment.Center
+list.SortOrder = Enum.SortOrder.LayoutOrder
+list.Parent = scroll
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0.9, 0, 0, 48)
+closeBtn.Position = UDim2.new(0.05, 0, 1, -56)
+closeBtn.BackgroundColor3 = Color3.fromRGB(148, 163, 184)
+closeBtn.TextColor3 = NAVY
+closeBtn.Font = Enum.Font.FredokaOne
+closeBtn.TextScaled = true
+closeBtn.Text = "Close"
+closeBtn.Parent = frame
+Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 12)
+
+local order = 0
+local timerToken = 0
+local inRound = false
+
+local function clear()
+	order = 0
+	timerToken += 1
+	for _, c in scroll:GetChildren() do
+		if c:IsA("GuiObject") then
+			c:Destroy()
+		end
+	end
+end
+
+local function label(text: string, minH: number, color: Color3?)
+	order += 1
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.new(0.94, 0, 0, minH)
+	t.BackgroundTransparency = 1
+	t.TextColor3 = color or WHITE
+	t.Font = Enum.Font.FredokaOne
+	t.TextScaled = false
+	t.TextSize = 22
+	t.TextWrapped = true
+	t.Text = text
+	t.LayoutOrder = order
+	t.Parent = scroll
+	-- Let long questions grow instead of overlapping
+	t.AutomaticSize = Enum.AutomaticSize.Y
+	return t
+end
+
+local function button(text: string, color: Color3?, onClick: () -> ())
+	order += 1
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(0.94, 0, 0, 52)
+	b.BackgroundColor3 = color or GOLD
+	b.TextColor3 = NAVY
+	b.Font = Enum.Font.FredokaOne
+	b.TextScaled = true
+	b.Text = text
+	b.LayoutOrder = order
+	b.Parent = scroll
 	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 12)
 	b.Activated:Connect(onClick)
 end
 
-local menu
-local function showQ(q, n, total)
-	clear(); label(("Question %d of %d"):format(n, total), 30); label(q.q, 110)
-	for _, c in ipairs(q.choices) do
+local menu: () -> ()
+local start: (string, string) -> ()
+
+local function exitRound()
+	inRound = false
+	frame.Visible = false
+	clear()
+	setPlayerList(true)
+end
+
+local function showQ(q: any, subjectName: string, subject: string)
+	clear()
+	label(subjectName .. "  ·  question " .. q.n .. " of " .. q.total, 36, GOLD)
+	label(q.q, 60)
+	if q.limit then
+		local tl = label("⏱️ " .. q.limit, 32, Color3.fromRGB(252, 165, 165))
+		local token = timerToken
+		task.spawn(function()
+			for s = q.limit, 0, -1 do
+				if token ~= timerToken then return end
+				tl.Text = "⏱️ " .. s
+				task.wait(1)
+			end
+		end)
+	end
+	for _, c in q.choices do
 		button(c, nil, function()
-			local r = remotes.Answer:InvokeServer(c)
-			if not r then return menu() end
-			clear(); label(r.ok and "✅ Correct!" or ("❌ It was: " .. r.correct), 60)
-			if r.fact and r.fact ~= "" then label("💡 " .. r.fact, 90) end
-			if r.done then
-				label(("You got %d of %d"):format(r.right, total), 50)
-				if r.levelUp then label(("⬆️ Level %d unlocked!"):format(r.levelUp), 50) end
-				button("Back to subjects", nil, menu)
+			local r = Answer:InvokeServer(c)
+			if not r then
+				return menu()
+			end
+			clear()
+			local msg = if r.ok then "✅ Correct!" elseif r.late then ("⏱️ Too slow! It was: " .. r.correct) else ("❌ It was: " .. r.correct)
+			if r.ok then
+				SoundPlayer.play("correct")
 			else
-				button("Next ▶", nil, function() showQ(r.nextQ, n + 1, total) end)
+				SoundPlayer.play("wrong")
+			end
+			label(msg, 50)
+			if r.fact and r.fact ~= "" then
+				label("💡 " .. r.fact, 70)
+			end
+			if r.done then
+				label(("You got %d of %d"):format(r.right, r.total), 44, GOLD)
+				if r.levelUp then
+					SoundPlayer.play("levelup")
+					label(("⬆️ Level %d unlocked! It gets harder."):format(r.levelUp), 44)
+				else
+					label("Get 4 of 5 to level up. Try again!", 36)
+				end
+				button("▶ Next round", nil, function()
+					start(subject, subjectName)
+				end)
+				button("Back to the island", Color3.fromRGB(148, 163, 184), exitRound)
+			else
+				button("Next ▶", nil, function()
+					showQ(r.nextQ, subjectName, subject)
+				end)
 			end
 		end)
 	end
 end
 
+start = function(subject: string, subjectName: string)
+	inRound = true
+	frame.Visible = true
+	setPlayerList(false)
+	clear()
+	label("Loading…", 44, GOLD)
+	local r = StartRound:InvokeServer(subject)
+	if not (r and r.first) then
+		exitRound()
+		return
+	end
+	clear()
+	label(subjectName .. "  ·  Level " .. r.level .. (if r.mastery then "  🔥 Mastery" else ""), 44, GOLD)
+	showQ(r.first, subjectName, subject)
+end
+
 menu = function()
-	clear(); label("🧠 Becoming Genius", 70)
-	for _, s in ipairs(Config.Subjects) do
+	inRound = false
+	frame.Visible = true
+	clear()
+	label("🧠 Becoming Genius", 50, GOLD)
+	label("Pick a world, or walk into a glowing portal", 32)
+	for _, s in Config.Subjects do
 		button(s.name, s.color, function()
-			local r = remotes.StartRound:InvokeServer(s.key)
-			if r and r.first then label("", 1); showQ(r.first, 1, r.total) end
+			start(s.key, s.name)
 		end)
 	end
 end
-menu()
+
+closeBtn.Activated:Connect(exitRound)
+
+openBtn.Activated:Connect(function()
+	if inRound then
+		-- Safe exit: hide panel, round ends on server timeout / next StartRound
+		exitRound()
+	elseif frame.Visible then
+		frame.Visible = false
+	else
+		menu()
+	end
+end)
+
+OpenSubject.OnClientEvent:Connect(function(subject: string)
+	if inRound then return end
+	for _, s in Config.Subjects do
+		if s.key == subject then
+			start(s.key, s.name)
+		end
+	end
+end)

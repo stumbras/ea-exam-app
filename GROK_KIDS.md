@@ -33,7 +33,7 @@ Tomas finishes topics and they repeat. Content must never run out: every finishe
 - Coordinate on the Bot Board sheet (1jEqGq0IyFYMG5XstIsYtbpVgPAwWhEtDQ02ZxrIeO4o): set your task doing/done with a short note and link.
 
 ## 5. Roblox port (Linas: "port this app to Roblox!")
-Starter project is in roblox/ (Rojo, Luau). Not built or tested yet: no Roblox Studio or Rojo binary was available to Claude.
+Starter project is in roblox/ (Rojo, Luau). Built, CI green and tested in Roblox Studio on Linas's Mac on Dec 16, 2026. NEXT STEPS FOR GROK: roblox/GROK_FULL_PORT.md (bugs found, full port, sound and music plan).
 - roblox/default.project.json: Rojo tree (ReplicatedStorage.Shared, ServerScriptService.Server, StarterPlayerScripts.Client).
 - roblox/src/shared/QuestionBank.luau: GENERATED from the web bank by node roblox/tools/export_bank.js (run from repo root). Today it exports only the base KB (151 questions); make the script also pick up kids_data2 and the weekly packs.
 - roblox/src/shared/Config.luau: subjects, round size, XP.
