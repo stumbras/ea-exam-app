@@ -248,6 +248,9 @@ GetProfile.OnServerInvoke = function(plr)
 	return { xp = p.xp, coins = p.coins, lv = p.lv, streak = p.streak, genius = genius(p) }
 end
 
+local ZoneBuilder = require(script.Parent:WaitForChild("ZoneBuilder"))
+ZoneBuilder.buildAll()
+
 Hub.build(Config, function(plr: Player, subject: string)
 	OpenSubject:FireClient(plr, subject)
 end)
