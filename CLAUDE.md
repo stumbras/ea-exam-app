@@ -30,6 +30,7 @@ Nothing is reported as done, live or working until it is proven end to end. Sett
 - `src/tmp/ship.sh` refuses to ship when origin has commits you lack.
 - Log every change as one bullet at the end of `HISTORY.md`.
 - Full context: project docs "MASTER HANDOFF - Claude Desktop on MacBook" and "WORK BOARD", plus `HISTORY.md`.
+- Developer guide for Linas (apps, build, test, deploy, access): DEVELOPER.md
 
 ## Owner's standing rules (short)
 - No passwords, codes, EIN, SSN or bank/card numbers typed or published.
