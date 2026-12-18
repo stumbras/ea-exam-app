@@ -7,6 +7,9 @@
 
 local Players = game:GetService("Players")
 local ServerStorage = game:GetService("ServerStorage")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local DailyBonus = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("DailyBonus"))
 
 local Retention = {}
 
@@ -31,23 +34,26 @@ local function giveWelcome(plr)
 	end)
 end
 
+-- BonusDay and LoginStreak come from the saved profile (Main restores them, then sets ProfileLoaded),
+-- so the bonus must wait for the profile or it would be given again every session.
 local function dailyLogin(plr)
-	local key = "lastLogin"
-	local today = math.floor(os.time() / 86400)
-	local last = plr:GetAttribute(key) or 0
-	if today > last then
-		plr:SetAttribute(key, today)
-		local streak = (plr:GetAttribute("LoginStreak") or 0) + 1
-		plr:SetAttribute("LoginStreak", streak)
-		local bonus = 5 + math.min(streak, 7) * 2
-		task.spawn(award, plr, bonus)
-		plr:SetAttribute("DailyBonus", bonus)
+	for _ = 1, 60 do
+		if plr:GetAttribute("ProfileLoaded") or not plr.Parent then break end
+		task.wait(0.5)
 	end
+	if not (plr.Parent and plr:GetAttribute("ProfileLoaded")) then return end
+	local today = DailyBonus.day(os.time())
+	local streak, bonus = DailyBonus.claim(plr:GetAttribute("BonusDay") or 0, today, plr:GetAttribute("LoginStreak") or 0)
+	if not streak then return end
+	plr:SetAttribute("BonusDay", today)
+	plr:SetAttribute("LoginStreak", streak)
+	award(plr, bonus)
+	plr:SetAttribute("DailyBonus", bonus)
 end
 
 local function onJoin(plr)
 	giveWelcome(plr)
-	dailyLogin(plr)
+	task.spawn(dailyLogin, plr)
 end
 Players.PlayerAdded:Connect(onJoin)
 -- In Studio the player can join before this script runs.
