@@ -538,10 +538,67 @@ const TP_UNIT7=[
     ["What do you collect from a contractor before paying them?",["Form W-9","Form W-2","Form 8879"],"The W-9 gives the name and tax number for the 1099-NEC."],
     ["By what date do W-2 and 1099-NEC forms go out?",["January 31","April 15","December 31"],"January 31."],
     ["Sales tax collected from customers belongs to whom?",["The state","The owner","The preparer"],"The business only passes it on."]]}];
-const TP_UNITS={u4:["More returns","Three more invented clients: a married couple, a homeowner and a gig worker. The numbers are illustrative.",TP_UNIT4],u5:["Fees and the money side","How an office is paid, what a fair price list looks like, and how bank products work.",TP_UNIT5],u6:["Other tax software","What stays the same in every program, and what changes.",TP_UNIT6],u7:["Running a tax business","How the business works, setting it up, finding clients, adding bookkeeping, and small business basics.",TP_UNIT7],u0:["U.S. taxes from zero","For anyone new to the United States tax system. Six short lessons. Start here if words like W-2, withholding or filing status are new.",TP_UNIT0],u1:["Becoming a paid tax preparer","Six short lessons. About 25 minutes in all. Read or listen.",TP_UNIT1],u2:["Clients and their documents","What they bring, what to ask, and two full appointments you can watch.",TP_UNIT2],u3:["Practice returns, step by step","Three invented clients with the real numbers, then a map of every other return. After each one, do the same kind of return on the practice software.",TP_UNIT3]},TP_ALL=TP_UNIT0.concat(TP_UNIT1,TP_UNIT2,TP_UNIT3,TP_UNIT4,TP_UNIT5,TP_UNIT6,TP_UNIT7);
+/* HQ guide videos (owner t663u, Dec 17 2026): slots for live videos of the HQ guides, calls and the Call Coach.
+   Video production belongs to the Video bot. Each slot stays hidden from learners until it has a real url.
+   To publish a video, set url to its real address (and handout if there is one). Never put a placeholder url here. */
+const TP_HQ_VIDEOS=[
+ {lesson:"uhq1",slot:"hq-install",title:"HQ guide: add HQ to your iPhone and MacBook",url:"",handout:""},
+ {lesson:"uhq2",slot:"hq-screens",title:"HQ guide: your daily HQ screens",url:"",handout:""},
+ {lesson:"uhq3",slot:"hq-calls",title:"Calls, texts, choosing the outgoing number, and prescreened calls",url:"",handout:""},
+ {lesson:"uhq4",slot:"hq-coach",title:"Using the Live Call Coach and after-call summaries",url:"",handout:""}
+];
+function tpHqVideoHtml(lessonId){
+ try{const v=TP_HQ_VIDEOS.find(x=>x.lesson===lessonId&&x.url);if(!v)return "";
+  const e=esc,u=String(v.url);if(!/^https:\/\//.test(u))return "";
+  const yt=/youtube\.com\/watch\?v=([\w-]{6,})/.exec(u);
+  const media=yt?'<iframe src="https://www.youtube.com/embed/'+yt[1]+'" title="'+e(v.title)+'" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe>'
+   :'<video controls preload="metadata" playsinline src="'+e(u)+'" style="width:100%;border-radius:12px"></video>';
+  return '<div class="tphqvid" style="margin:12px 0"><b>🎬 '+e(v.title)+'</b>'+media+(v.handout?'<p><a href="'+e(v.handout)+'" target="_blank" rel="noopener">Handout</a></p>':'')+'</div>';
+ }catch(_){return ""}
+}
+const TP_UNITHQ=[
+{id:"uhq1",ic:"📱",t:"Install Solving Life HQ on iPhone & MacBook",mins:3,s:[
+ ["🔗","Open the HQ link","Go to https://sl-board.linaskerbelis.workers.dev/hq in your browser. Sign in with your Google account that is added to the Solving Life LLC team."],
+ ["📱","Add HQ to your iPhone Home Screen","Open the HQ link in Safari. Tap the Share button (the square with an arrow pointing up). Scroll down and tap Add to Home Screen, then tap Add. From now on, open HQ from that app icon."],
+ ["💻","Add HQ to your MacBook","In Safari: open the HQ link, then click File in the top menu bar and choose Add to Dock. In Chrome or Edge: click the install icon on the right side of the address bar (or menu -> Cast, save and share -> Install page as app)."],
+ ["🔔","Turn on alerts","Allow notifications when HQ asks, and install the free ntfy app on your phone so you never miss a new lead, text, or incoming call."],
+ ["✅","Stay signed in on both devices","You can be signed in on your iPhone and MacBook at the same time. Everything stays in sync automatically."]],
+ q:[["Which browser should you use to add HQ to an iPhone Home Screen?",["Safari (Share -> Add to Home Screen)","Notes app","Mail app"],"Open the HQ link in Safari, tap Share, then tap Add to Home Screen."],
+    ["How do you add HQ to the Dock on a MacBook using Safari?",["File -> Add to Dock","Restart the MacBook","Download a ZIP file"],"In Safari on macOS, open HQ and choose File -> Add to Dock."],
+    ["How do you sign in to Solving Life HQ?",["With your team Google account","By creating a brand-new password each day","No sign-in is used"],"Sign in with your Google account that is on the Solving Life LLC team."]]},
+{id:"uhq2",ic:"🧭",t:"Your daily HQ screens",mins:4,s:[
+ ["🏠","Main board and Today","Start here every day. You see your open tasks, alerts that need attention right now, and today's calendar events."],
+ ["📥","Inbox","Emails and client text messages appear in one place so you can read and reply without switching apps."],
+ ["👥","Clients and Leads","Leads shows new people asking for help so you can answer quickly. Clients tracks active people and what stage their file is in."],
+ ["✅","Tasks and Calendar","See what is assigned to you, check due dates, and mark items done when finished. Calendar shows the shared Solving Life LLC schedule."],
+ ["📚","Study","Tracks your training courses and daily study progress."],
+ ["📞","Phone button","The green phone button stays available so you can open the keypad, recents, or contacts from any tab."]],
+ q:[["Which HQ screen is the best place to start your workday?",["Main board / Today","Payroll","Settings"],"Main board / Today shows your tasks, urgent alerts, and today's schedule."],
+    ["Where do client texts and emails appear together?",["Inbox","Study","Calendar"],"Inbox combines emails and client texts in one list."],
+    ["Where do new people asking for tax or bookkeeping help appear first?",["Leads","Payroll","Archive"],"New inquiries show up in Leads so the team can answer quickly."]]},
+{id:"uhq3",ic:"📞",t:"Calls, texts, outgoing number & prescreened calls",mins:4,s:[
+ ["☎️","Making a call from HQ","Tap the green phone button, type a number or pick a contact, and tap Call. You can talk right from your browser or phone."],
+ ["🔢","Choosing which number you call from","Above the keypad, use the Call from picker to choose either Regular (720) 640-1644 (default) or Toll-Free (877) 771-1040. HQ remembers your choice on that device."],
+ ["💬","Sending a text","From the keypad or a contact row, tap Text to open a message thread. Never text full Social Security numbers or passwords."],
+ ["🛡️","Prescreened incoming calls","When screen mode is on, HQ asks the caller for their name and why they are calling first. You get a message like: Thomas: question about a tax return — tap to answer."],
+ ["🤖","What happens if you cannot answer","If you ignore or miss a prescreened call, you do not lose the caller. Solving Life LLC's AI intake automatically steps in and finishes taking their information using what they already said."]],
+ q:[["Which two numbers can you choose in the Call from picker?",["Regular (720) 640-1644 or Toll-Free (877) 771-1040","Any random phone number","Only your personal cell number"],"HQ only allows Solving Life LLC's regular line (720) 640-1644 or toll-free line (877) 771-1040."],
+    ["What happens if you do not answer a prescreened call?",["The AI intake finishes taking the caller's details automatically","The call is deleted with no record","You have to call them back to ask why they called"],"If you ignore or miss a prescreened call, the AI intake continues from what the caller already said."],
+    ["What should you never send in a text message?",["A full Social Security number or password","A friendly greeting","Office hours"],"Never text full Social Security numbers, bank numbers, card numbers, or passwords."]]},
+{id:"uhq4",ic:"🧠",t:"Using the Live Call Coach & after-call summaries",mins:4,s:[
+ ["📝","Live transcript on screen","During a live call (when coaching is turned on), HQ shows the caller's words on screen as they speak so you can follow every detail."],
+ ["⚡","Instant coaching suggestions","As the caller speaks, the Call Coach streams a short suggested reply (Say) plus at most two quick tips right below the transcript. Newer speech automatically replaces older drafts."],
+ ["⌨️","Sending your own note to the coach","You can also type what the caller asked in the box and press Enter (or tap Send to coach). Use Shift+Enter if you want a new line. The box clears after sending and keeps the running conversation."],
+ ["💵","Pricing rule on calls","Never invent a price or quote a final total on a complex call. Offer a written quote from Solving Life LLC."],
+ ["📋","After-call Summary","When the call ends, tap Summary for a clean recap and next-step checklist. Recorded calls also save an automatic transcript and summary."]],
+ q:[["How do you send a typed line to the Call Coach?",["Press Enter or tap Send to coach","Press Shift+Enter only","Close the browser tab"],"Press Enter (or tap Send to coach). Shift+Enter inserts a new line."],
+    ["What should you do if a caller with multiple businesses or rentals asks for an exact total on the phone?",["Do not quote a total on the call; offer a written quote","Guess a rough price","Promise a specific refund amount"],"Never quote a total on a complex call; offer a written quote."],
+    ["What does the Summary button give you after a call?",["A clean recap and next-step checklist","A new phone number","A blank screen"],"Summary uses the smart tier to produce a short recap and action items."]]}
+];
+const TP_UNITS={uhq:["Using Solving Life HQ","Install HQ on your iPhone and MacBook, learn every screen, handle calls and texts, and use the live Call Coach.",TP_UNITHQ],u4:["More returns","Three more invented clients: a married couple, a homeowner and a gig worker. The numbers are illustrative.",TP_UNIT4],u5:["Fees and the money side","How an office is paid, what a fair price list looks like, and how bank products work.",TP_UNIT5],u6:["Other tax software","What stays the same in every program, and what changes.",TP_UNIT6],u7:["Running a tax business","How the business works, setting it up, finding clients, adding bookkeeping, and small business basics.",TP_UNIT7],u0:["U.S. taxes from zero","For anyone new to the United States tax system. Six short lessons. Start here if words like W-2, withholding or filing status are new.",TP_UNIT0],u1:["Becoming a paid tax preparer","Six short lessons. About 25 minutes in all. Read or listen.",TP_UNIT1],u2:["Clients and their documents","What they bring, what to ask, and two full appointments you can watch.",TP_UNIT2],u3:["Practice returns, step by step","Three invented clients with the real numbers, then a map of every other return. After each one, do the same kind of return on the practice software.",TP_UNIT3]},TP_ALL=TP_UNIT0.concat(TP_UNITHQ,TP_UNIT1,TP_UNIT2,TP_UNIT3,TP_UNIT4,TP_UNIT5,TP_UNIT6,TP_UNIT7);
 const TP_ROAD=[["u0","🇺🇸","U.S. taxes from zero","New to the system? Start here. The words, the math, the calendar",1],["u1","🚀","Becoming a paid tax preparer","PTIN, EFIN, classes, duties, dates",1],["u2","🗂️","Clients and their documents","Real forms, what to ask, first contact, earning trust",1],["ret","🧾","Your first return","Client intake to e-file on the practice software",1],
   ["forms","📑","Know the forms","Real IRS forms, every box explained",1],["u3","🧮","Practice returns, step by step","Three clients with real numbers, plus the map of the rest",1],["vids","🎬","Training videos","9 real software walk-throughs, each with its handout",1],["u4","👨‍👩‍👧","More returns","Married couple, homeowner, gig worker",1],["u5","💵","Fees and the money side","Price list, getting paid, bank products",1],
-  ["u6","🖥️","Other tax software","What changes and what stays the same",1],["u7","📈","Running a tax business","How it works, setup, clients, adding bookkeeping, small business basics",1]];
+  ["u6","🖥️","Other tax software","What changes and what stays the same",1],["u7","📈","Running a tax business","How it works, setup, clients, adding bookkeeping, small business basics",1],["uhq","📱","Using Solving Life HQ","Install on iPhone & MacBook, daily screens, calls, texts & Call Coach",1]];
 const TP_VIDS=[
  ["0","Client intake","https://www.youtube.com/watch?v=5t4AihQuSE0",""],
  ["1","Single, one W-2","https://www.youtube.com/watch?v=TQQoImtjYgw","episode-01-single-one-w2.pdf"],
@@ -700,7 +757,7 @@ function tpPaper(P){const e=esc,ok=P.k&&(typeof FORMIDX==="undefined"||FORMIDX[P
   return h+`${ok?`<button class="tppo" data-tp="form:${P.k}">See the real blank form ›</button>`:""}</div>`}
 function tpLes(){const l=tpLesson(tpv.id),e=esc;if(!l){tpv={s:"unit",u:tpv.u};return tpUnit()}const n=l.s.length,i=Math.min(tpv.i||0,n);
   const top=`<div class="tprow"><button class="tpbtn alt" data-tp="unit">‹ Lessons</button><button class="tpbtn alt" data-tp="${tpAud.on?"stop":"listen"}" style="margin-left:auto">${tpAud.on?"⏸ Stop":l.play?"▶ Play it":"🎧 Listen"}</button></div><h2 style="margin-top:12px">${l.ic} ${e(l.t)}</h2>`;
-  if(i<n){const s=l.s[i];return top+`<div class="tpslide" id="tpslide"><div class="art" aria-hidden="true">${s[0]}</div><h3>${e(s[1])}</h3>${s[3]&&s[3].only?"":`<p>${e(s[2])}</p>`}${s[3]?tpPaper(s[3]):""}</div><div class="tpdots" aria-hidden="true">${l.s.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><div class="tprow"><button class="tpbtn alt" data-tp="prev" ${i?"":"disabled"}>‹ Back</button><button class="tpbtn" data-tp="next" style="flex:1">${i===n-1?"Check-in ›":"Next ›"}</button></div>`}
+  if(i<n){const s=l.s[i];return top+`<div class="tpslide" id="tpslide"><div class="art" aria-hidden="true">${s[0]}</div><h3>${e(s[1])}</h3>${s[3]&&s[3].only?"":`<p>${e(s[2])}</p>`}${s[3]?tpPaper(s[3]):""}${i===0?tpHqVideoHtml(l.id):""}</div><div class="tpdots" aria-hidden="true">${l.s.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><div class="tprow"><button class="tpbtn alt" data-tp="prev" ${i?"":"disabled"}>‹ Back</button><button class="tpbtn" data-tp="next" style="flex:1">${i===n-1?"Check-in ›":"Next ›"}</button></div>`}
   const qi=tpv.qi||0;if(qi<l.q.length){const q=l.q[qi],ord=tpv.ord||(tpv.ord=[0,1,2].sort(()=>Math.random()-.5)),picked=tpv.q;
     return top+`<div class="tpq"><span style="font-size:13px;opacity:.8">Check-in ${qi+1} of ${l.q.length}</span><b>${e(q[0])}</b>${ord.map(k=>`<button class="tpa ${picked!=null?(k===0?"right":k===picked?"wrong":""):""}" data-tp="ans:${k}" ${picked!=null?"disabled":""}>${e(q[1][k])}</button>`).join("")}${picked==null?`<div class="tprow" style="margin-top:10px"><button class="tpbtn" data-tp="qshow" style="flex:1;background:transparent;border:2px dashed currentColor;opacity:.85">🤔 Not sure? Show me the answer</button></div>`:""}${picked!=null?`<div class="tpwhy"><b style="display:inline;font-size:15px">${picked===0?"Yes. ":picked===-1?"Here is the answer. ":"Not quite. "}</b>${e(q[2])}</div><div class="tprow" style="margin-top:12px"><button class="tpbtn" data-tp="qnext" style="flex:1">${qi===l.q.length-1?"Finish ›":"Next ›"}</button></div>`:""}</div>`}
   return top+`<div class="tpslide" style="background:linear-gradient(160deg,#065f46,#10b981);text-align:center;align-items:center"><div class="art">🎉</div><h3>Lesson done</h3><p>The check-in questions will come back in a few days, so they stay with you.</p></div>
