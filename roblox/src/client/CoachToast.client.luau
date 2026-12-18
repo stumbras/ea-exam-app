@@ -4,6 +4,7 @@
 
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
+local SoundPlayer = require(script.Parent:WaitForChild("SoundPlayer"))
 
 local player = Players.LocalPlayer
 
@@ -61,6 +62,7 @@ local function show(text: string)
 	end
 	lastText = text
 	lastAt = os.clock()
+	SoundPlayer.play("click")
 	showToken += 1
 	local mine = showToken
 	toast.Text = text
