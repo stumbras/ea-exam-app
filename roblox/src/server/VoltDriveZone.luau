@@ -1,17 +1,17 @@
--- TeslaZone.luau
--- Tesla-style EV drive from the app.
+-- VoltDriveZone.luau
+-- Electric car drive from the app (generic "Volt Racer", no brand names).
 -- Charging pads, roads, speed from correct answers.
 
-local TeslaZone = {}
+local VoltDriveZone = {}
 local PhysicsKit = require(script.Parent.PhysicsKit)
 
 local function part(props, parent)
 	return PhysicsKit.makePart(props, parent)
 end
 
-function TeslaZone.build(parent)
+function VoltDriveZone.build(parent)
 	local zone = Instance.new("Folder")
-	zone.Name = "TeslaDrive"
+	zone.Name = "VoltDrive"
 	zone.Parent = parent
 
 	part({
@@ -23,7 +23,7 @@ function TeslaZone.build(parent)
 		Anchored = true,
 	}, zone)
 
-	local car = PhysicsKit.makeVehicle("Tesla", Vector3.new(-160, 3, -20), zone)
+	local car = PhysicsKit.makeVehicle("Volt Racer", Vector3.new(-160, 3, -20), zone)
 	car.PrimaryPart.Color = Color3.fromRGB(200, 200, 210)
 
 	-- Charging pad
@@ -39,4 +39,4 @@ function TeslaZone.build(parent)
 	return zone
 end
 
-return TeslaZone
+return VoltDriveZone

@@ -1,6 +1,6 @@
 name: Roblox CI (Becoming Genius)
 on:
-  push: { paths: ["roblox/**", "src/kids*.js", ".github/workflows/roblox-ci.yml"] }
+  push: { branches: [main], paths: ["roblox/**", "src/kids*.js", ".github/workflows/roblox-ci.yml"] }
   pull_request: { paths: ["roblox/**", "src/kids*.js"] }
   workflow_dispatch: {}
 jobs:
