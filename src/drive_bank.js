@@ -2068,7 +2068,7 @@ Q(12,23,2,"Indiana: When you become an Indiana resident, you have how long to ge
 F(12,23,"Indiana: When you become an Indiana resident, you have how long to get an Indiana driver's license?","60 days. New residents have 60 days.");
 Q(12,23,2,"Indiana: Unless posted otherwise, what is the Indiana speed limit in most urban residential areas?","30 miles per hour",["25 miles per hour", "35 miles per hour", "20 miles per hour"],"Urban residential areas are 30 mph unless posted.");
 F(12,23,"Indiana: Unless posted otherwise, what is the Indiana speed limit in most urban residential areas?","30 miles per hour. Urban residential areas are 30 mph unless posted.");
-Q(12,23,2,"Indiana: Unless posted otherwise, what is the Indiana speed limit in alleys?","15 miles per hour",["10 miles per hour", "20 miles per hour", "25 miles per hour"],"Alleys are 15 mph.");
+Q(12,23,2,"Indiana: Unless posted otherwise, what is the Indiana speed limit in alleys?","15 miles per hour",["10 miles per hour", "20 miles per hour", "25 miles per hour"],"Under Indiana traffic law, the statutory speed limit in an alley is 15 miles per hour unless a different speed limit is posted.");
 F(12,23,"Indiana: Unless posted otherwise, what is the Indiana speed limit in alleys?","15 miles per hour. Alleys are 15 mph.");
 Q(12,23,2,"Indiana: Unless posted otherwise, what is the Indiana speed limit on county roads?","55 miles per hour",["45 miles per hour", "50 miles per hour", "65 miles per hour"],"County roads are 55 mph unless posted.");
 F(12,23,"Indiana: Unless posted otherwise, what is the Indiana speed limit on county roads?","55 miles per hour. County roads are 55 mph unless posted.");
@@ -2168,7 +2168,7 @@ Q(12,24,2,"Minnesota: If you change your name or address in Minnesota, you must 
 F(12,24,"Minnesota: If you change your name or address in Minnesota, you must apply for a duplicate license within","30 days. Apply for a duplicate within 30 days.");
 Q(12,24,2,"Minnesota: Unless signs say otherwise, what is the Minnesota speed limit on urban or town roads?","30 mph",["25 mph", "35 mph", "20 mph"],"The limits are 10 mph in alleys, 30 mph on urban or town roads and 55 mph in other locations not listed.");
 F(12,24,"Minnesota: Unless signs say otherwise, what is the Minnesota speed limit on urban or town roads?","30 mph. The limits are 10 mph in alleys, 30 mph on urban or town roads and 55 mph in other locations not listed.");
-Q(12,24,2,"Minnesota: Unless signs say otherwise, what is the Minnesota speed limit in alleys?","10 mph",["5 mph", "15 mph", "20 mph"],"Alleys are 10 mph.");
+Q(12,24,2,"Minnesota: Unless signs say otherwise, what is the Minnesota speed limit in alleys?","10 mph",["5 mph", "15 mph", "20 mph"],"Under Minnesota traffic law, the default speed limit in an alley is 10 miles per hour unless official signs post a different limit.");
 F(12,24,"Minnesota: Unless signs say otherwise, what is the Minnesota speed limit in alleys?","10 mph. Alleys are 10 mph.");
 Q(12,24,2,"Minnesota: In Minnesota, children under what age must ride in the back seat if one is available?","Under 13",["Under 8", "Under 10", "Under 16"],"Children under 13 must ride in the back if available. Children under 2 ride rear-facing.");
 F(12,24,"Minnesota: In Minnesota, children under what age must ride in the back seat if one is available?","Under 13. Children under 13 must ride in the back if available. Children under 2 ride rear-facing.");
@@ -2542,7 +2542,7 @@ Q(12,30,2,"Alaska: In Alaska, your driving privilege must be suspended or revoke
 F(12,30,"Alaska: In Alaska, your driving privilege must be suspended or revoked when you accumulate","12 points in 12 months or 18 points in 24 months. Twelve points in 12 months or 18 in 24 months requires mandatory suspension or revocation.");
 Q(12,30,2,"Alaska: Where not otherwise posted, what is the Alaska speed limit in a business district?","20 mph",["15 mph", "25 mph", "30 mph"],"Business districts are 20 mph.");
 F(12,30,"Alaska: Where not otherwise posted, what is the Alaska speed limit in a business district?","20 mph. Business districts are 20 mph.");
-Q(12,30,2,"Alaska: Where not otherwise posted, what is the Alaska speed limit in an alley?","15 mph",["10 mph", "20 mph", "25 mph"],"Alleys are 15 mph.");
+Q(12,30,2,"Alaska: Where not otherwise posted, what is the Alaska speed limit in an alley?","15 mph",["10 mph", "20 mph", "25 mph"],"Under Alaska traffic rules, the default speed limit when driving in an alley is 15 miles per hour unless signs indicate otherwise.");
 F(12,30,"Alaska: Where not otherwise posted, what is the Alaska speed limit in an alley?","15 mph. Alleys are 15 mph.");
 Q(12,30,2,"Alaska: Where not otherwise posted, what is the Alaska speed limit in a residential district?","25 mph",["20 mph", "30 mph", "35 mph"],"Residential districts are 25 mph and school zones 20 mph.");
 F(12,30,"Alaska: Where not otherwise posted, what is the Alaska speed limit in a residential district?","25 mph. Residential districts are 25 mph and school zones 20 mph.");
@@ -2578,7 +2578,7 @@ Q(12,31,2,"Montana: A Montana teen with a restricted license may not drive betwe
 F(12,31,"Montana: A Montana teen with a restricted license may not drive between","11:00 p.m. and 5:00 a.m.. There are limited exceptions such as emergencies, farm activities, school, church or work.");
 Q(12,31,2,"Montana: For the first six months of a Montana restricted license, how many unrelated passengers under 18 may a teen carry without adult supervision?","Only one",["None", "Up to three", "No limit"],"Only one unrelated passenger under 18 in the first six months.");
 F(12,31,"Montana: For the first six months of a Montana restricted license, how many unrelated passengers under 18 may a teen carry without adult supervision?","Only one. Only one unrelated passenger under 18 in the first six months.");
-Q(12,31,2,"Montana: In Montana you can be arrested for driving with a BAC of","0.08% or more",["0.10% or more", "0.05% or more", "0.12% or more"],"The limit is 0.08%.");
+Q(12,31,2,"Montana: In Montana you can be arrested for driving with a BAC of","0.08% or more",["0.10% or more", "0.05% or more", "0.12% or more"],"Under Montana DUI law, it is illegal per se for an adult driver to operate a vehicle with a blood alcohol concentration (BAC) of 0.08% or higher.");
 F(12,31,"Montana: In Montana you can be arrested for driving with a BAC of","0.08% or more. The limit is 0.08%.");
 Q(12,31,2,"Montana: In Montana you may not park within how many feet of a fire hydrant?","15 feet",["5 feet", "10 feet", "25 feet"],"Do not park within 15 feet of a fire hydrant.");
 F(12,31,"Montana: In Montana you may not park within how many feet of a fire hydrant?","15 feet. Do not park within 15 feet of a fire hydrant.");
