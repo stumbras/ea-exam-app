@@ -3,17 +3,7 @@
 -- Hospital, Cyber, Circuit, Business.
 -- Each pad starts a short hands-on task.
 
-local Players = game:GetService("Players")
 local CareerSims = {}
-
-local function getTickets(plr)
-	local d = plr:FindFirstChild("AppData")
-	if d then
-		local t = d:FindFirstChild("Tickets")
-		return t
-	end
-	return nil
-end
 
 function CareerSims.hospital(plr)
 	plr:SetAttribute("Sim", "hospital")
@@ -24,7 +14,7 @@ end
 
 function CareerSims.cyber(plr)
 	plr:SetAttribute("Sim", "cyber")
-	plr:SetAttribute("Coach", "Email says 'Free iPhone! Click here'. Is it a scam?")
+	plr:SetAttribute("Coach", "A message says you won a prize. Is it a scam?")
 	plr:SetAttribute("SimChoice", "scam")
 end
 
@@ -46,10 +36,10 @@ function CareerSims.build(parent)
 	zone.Parent = parent
 
 	local sims = {
-		{ id = "hospital", pos = Vector3.new(-40, 1.5, 74), fn = CareerSims.hospital },
-		{ id = "cyber", pos = Vector3.new(-24, 1.5, 74), fn = CareerSims.cyber },
-		{ id = "circuit", pos = Vector3.new(-8, 1.5, 74), fn = CareerSims.circuit },
-		{ id = "business", pos = Vector3.new(8, 1.5, 74), fn = CareerSims.business },
+		{ id = "hospital", pos = Vector3.new(-40, 1.5, 74) },
+		{ id = "cyber", pos = Vector3.new(-24, 1.5, 74) },
+		{ id = "circuit", pos = Vector3.new(-8, 1.5, 74) },
+		{ id = "business", pos = Vector3.new(8, 1.5, 74) },
 	}
 
 	for _, sim in sims do
@@ -62,19 +52,9 @@ function CareerSims.build(parent)
 		pad.Material = Enum.Material.Neon
 		pad.Parent = zone
 
-		local last = {}
-		pad.Touched:Connect(function(hit)
-			local plr = Players:GetPlayerFromCharacter(hit.Parent)
-			-- Touched fires many times per step: one sim (and one ticket) per 10s per player.
-			if plr and not (last[plr] and os.clock() - last[plr] < 10) then
-				last[plr] = os.clock()
-				sim.fn(plr)
-				local tickets = getTickets(plr)
-				if tickets then
-					tickets.Value += 1
-				end
-			end
-		end)
+		local action = if sim.id == "hospital" then "doctor" elseif sim.id == "circuit" then "engineer" else sim.id
+		pad:SetAttribute("ScreenButton", "Start " .. sim.id)
+		pad:SetAttribute("ScreenAction", "career:" .. action)
 	end
 
 	return zone

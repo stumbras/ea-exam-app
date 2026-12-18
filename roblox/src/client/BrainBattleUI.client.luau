@@ -134,21 +134,30 @@ local function showQuestion(q, index, total)
 end
 
 BattleUpdate.OnClientEvent:Connect(function(data)
-	-- Only pop up for players who joined; others (e.g. solo bots being added) are left alone.
-	local involved = player:GetAttribute("InBattleLobby") or player:GetAttribute("InBattle")
-	if data.type ~= "lobby" and data.type ~= "score" and involved then
+	if type(data) ~= "table" then
+		return
+	end
+	if data.type == "busy" then
 		frame.Visible = true
+		clearButtons()
+		info.Text = tostring(data.text or "Battle in progress. You're next!")
+		questionLabel.Text = ""
+		return
+	end
+	if data.type == "start" or data.type == "next" then
+		frame.Visible = true
+		showQuestion(data.question, data.index, data.total)
+		return
 	end
 	if data.type == "lobby" then
 		info.Text = "Lobby: " .. tostring(data.count or 0) .. " players"
-	elseif data.type == "start" or data.type == "next" then
-		showQuestion(data.question, data.index, data.total)
 	elseif data.type == "score" then
-		info.Text = (data.player or "") .. (data.correct and " correct!" or " wrong") .. " +" .. tostring(data.add or 0)
+		info.Text = (data.player or "") .. (if data.correct then " correct!" else " wrong") .. " +" .. tostring(data.add or 0)
 	end
 end)
 
 BattleEnd.OnClientEvent:Connect(function(data)
+	frame.Visible = true
 	clearButtons()
 	info.Text = "Winner: " .. tostring(data.winner or "?")
 	questionLabel.Text = "Battle over!"

@@ -1,25 +1,21 @@
 -- BrainBattle.server.luau
--- Robust multiplayer Brain Battle.
--- 2-8 players, same 7 questions, live scores, speed bonus, XP to winner.
--- Remotes for join, start, answer, and results.
+-- Brain Battle vs friends or bots. One player can start. A stuck match always ends.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local BattleRules = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BattleRules"))
-local BattleMatch = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BattleMatch"))
+local BattleSession = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BattleSession"))
 local QuizEngine = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("QuizEngine"))
 local Bank = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("QuestionBank"))
 
 local BrainBattle = {}
 
--- Bots are plain tables; real players are Player instances (reading p.IsBot on a Player errors).
-local function isBot(p): boolean
-	return typeof(p) ~= "Instance"
-end
+local session = BattleSession.new()
+local humans = {}
+local scores = {}
+local questions = {}
+local askedAt = 0
 
-local lobby = {}
-local active = nil
--- Main.server.luau creates the Remotes folder; wait for it so there is only one.
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 
 local function re(name)
@@ -38,191 +34,266 @@ local BattleAnswer = re("BattleAnswer")
 local BattleUpdate = re("BattleUpdate")
 local BattleEnd = re("BattleEnd")
 
-function BrainBattle.join(plr)
-	if active then return false end
-	if not table.find(lobby, plr) then
-		table.insert(lobby, plr)
-	end
-	plr:SetAttribute("InBattleLobby", true)
-	local names = {}
-	for _, p in lobby do
-		table.insert(names, p.Name)
-	end
-	BattleUpdate:FireAllClients({ type = "lobby", count = #lobby, names = names })
-	return true
+local function pid(plr)
+	return "u" .. tostring(plr.UserId)
 end
 
-function BrainBattle.leave(plr)
-	local i = table.find(lobby, plr)
-	if i then
-		table.remove(lobby, i)
+local function humansOf(match)
+	local list = {}
+	if not match then
+		return list
 	end
-	plr:SetAttribute("InBattleLobby", false)
+	for _, seat in match.players do
+		local plr = humans[seat.id]
+		if plr and plr.Parent then
+			table.insert(list, plr)
+		end
+	end
+	return list
 end
 
-function BrainBattle.start(subject)
-	if #lobby < 2 or active then return nil end
-	local code = BattleMatch.makeCode(math.random)
-	local rows = Bank[subject] or Bank.sci or {}
-	local questions = {}
-	for _ = 1, 7 do
-		local round = QuizEngine.pickRound(rows, subject or "sci", 0, math.random, {})
-		if round[1] then
-			table.insert(questions, round[1])
-		end
+local function tell(match, payload)
+	for _, plr in humansOf(match) do
+		BattleUpdate:FireClient(plr, payload)
 	end
-	local scores = {}
-	local players = table.clone(lobby)
-	for _, p in players do
-		scores[p.Name] = 0
-		if not isBot(p) then
-			p:SetAttribute("InBattle", true)
-		end
+end
+
+local function publicQuestion(q)
+	if not q then
+		return nil
 	end
-	active = {
-		code = code,
-		players = players,
-		scores = scores,
-		questions = questions,
-		index = 1,
-		startTime = os.clock(),
-	}
-	lobby = {}
-	BattleUpdate:FireAllClients({
-		type = "start",
-		code = code,
-		question = questions[1],
-		index = 1,
-		total = #questions,
+	return { q = q.q, choices = q.choices }
+end
+
+local function pickQuestions(subject)
+	local key = subject or "sci"
+	local rows = Bank[key] or Bank.sci or {}
+	return QuizEngine.pickRound(rows, key, 0, math.random, {})
+end
+
+local function finish(match)
+	local winner = BattleRules.winner(scores)
+	for _, plr in humansOf(match) do
+		plr:SetAttribute("InBattle", false)
+		plr:SetAttribute("InBattleLobby", false)
+		BattleEnd:FireClient(plr, { winner = winner, scores = scores })
+	end
+	scores = {}
+	questions = {}
+end
+
+local scheduleBots
+
+local function showQuestion()
+	local match = session.active
+	if not match then
+		return
+	end
+	askedAt = os.clock()
+	tell(match, {
+		type = if match.index == 1 then "start" else "next",
+		question = publicQuestion(questions[match.index]),
+		index = match.index,
+		total = match.questionCount,
 	})
-	BrainBattle.botAnswer()
-	return active
+	scheduleBots(match.index)
 end
 
-function BrainBattle.answer(plr, choice, timeLeft)
-	if not active then return end
-	-- Only players in this match can answer.
-	if not table.find(active.players, plr) then return end
-	local q = active.questions[active.index]
-	if not q then return end
-	local correct = (choice == q.answer)
-	local add = BattleRules.score(correct, timeLeft or 10, 15)
-	active.scores[plr.Name] = (active.scores[plr.Name] or 0) + add
-	BattleUpdate:FireAllClients({
-		type = "score",
-		player = plr.Name,
-		add = add,
-		scores = active.scores,
-		correct = correct,
-	})
-	-- Advance if all answered or timeout (simple: advance on any for now)
-	active.index += 1
-	if active.index > #active.questions then
-		BrainBattle.finish()
-	else
-		BattleUpdate:FireAllClients({
-			type = "next",
-			question = active.questions[active.index],
-			index = active.index,
-		})
-		BrainBattle.botAnswer()
+local function onStep(step, match)
+	if step == "next" then
+		showQuestion()
+	elseif step == "done" then
+		finish(match)
 	end
-	return add
 end
 
-function BrainBattle.finish()
-	if not active then return end
-	local winner = BattleRules.winner(active.scores)
-	local rewards = {}
-	for _, p in active.players do
-		local won = (p.Name == winner)
-		local r = BattleMatch.rewards(math.floor((active.scores[p.Name] or 0) / 10), won)
-		rewards[p.Name] = r
-		if not isBot(p) then
-			p:SetAttribute("InBattle", false)
-		end
-		-- XP would be applied by GameLogic
+function scheduleBots(questionIndex)
+	local match = session.active
+	if not match then
+		return
 	end
-	BattleEnd:FireAllClients({
-		winner = winner,
-		scores = active.scores,
-		rewards = rewards,
-		code = active.code,
-	})
-	active = nil
-end
-
-local BOT_NAMES = { "Nova", "Pixel", "Atlas", "Luna" }
-
-function BrainBattle.addBots(count)
-	count = math.clamp(count or 1, 1, 3)
-	for i = 1, count do
-		local name = BOT_NAMES[i] or ("Bot" .. i)
-		-- Fake player-like entry
-		local exists = false
-		for _, p in lobby do
-			if p.Name == name then
-				exists = true
-			end
-		end
-		if not exists then
-			table.insert(lobby, { Name = name, UserId = -i, IsBot = true })
-		end
-	end
-	BattleUpdate:FireAllClients({ type = "lobby", count = #lobby })
-end
-
-function BrainBattle.botAnswer()
-	if not active then return end
-	for _, p in active.players do
-		if isBot(p) then
-			task.delay(math.random(2, 6), function()
-				if active then
-					local correct = math.random() > 0.35
-					local timeLeft = math.random(4, 12)
-					local add = BattleRules.score(correct, timeLeft, 15)
-					active.scores[p.Name] = (active.scores[p.Name] or 0) + add
-					BattleUpdate:FireAllClients({
-						type = "score",
-						player = p.Name,
-						add = add,
-						scores = active.scores,
-						correct = correct,
-					})
+	for _, seat in match.players do
+		if seat.bot then
+			local botId = seat.id
+			local botName = seat.name
+			task.delay(1.5 + math.random(), function()
+				local live = session.active
+				if not live or live.index ~= questionIndex then
+					return
 				end
+				local step = BattleSession.noteAnswer(session, botId)
+				if step == "ignored" then
+					return
+				end
+				local correct = math.random() > 0.35
+				local timeLeft = math.random(4, 12)
+				local add = BattleRules.score(correct, timeLeft, 15)
+				scores[botName] = (scores[botName] or 0) + add
+				tell(live, {
+					type = "score",
+					player = botName,
+					add = add,
+					scores = scores,
+					correct = correct,
+				})
+				onStep(step, live)
 			end)
 		end
 	end
 end
 
+function BrainBattle.play(plr, subject)
+	if not plr.Parent then
+		return
+	end
+	local seat = { id = pid(plr), name = plr.Name, bot = false }
+	humans[seat.id] = plr
+	local status = BattleSession.join(session, seat)
+	if status == "busy" then
+		BattleUpdate:FireClient(plr, { type = "busy", text = "Battle in progress. You're next!" })
+		return
+	end
+	if status == "playing" then
+		local match = session.active
+		if match then
+			BattleUpdate:FireClient(plr, {
+				type = "start",
+				question = publicQuestion(questions[match.index]),
+				index = match.index,
+				total = match.questionCount,
+			})
+		end
+		return
+	end
+	BattleSession.fillBots(session)
+	if session.active then
+		return
+	end
+	local picked = pickQuestions(subject)
+	if #picked < 1 then
+		BattleUpdate:FireClient(plr, { type = "busy", text = "No questions yet. Try the Science Lab first." })
+		return
+	end
+	local match = BattleSession.begin(session, #picked, os.clock())
+	if not match then
+		BattleUpdate:FireClient(plr, { type = "busy", text = "Need one more player. Tap again." })
+		return
+	end
+	questions = picked
+	scores = {}
+	for _, s in match.players do
+		scores[s.name] = 0
+		local hp = humans[s.id]
+		if hp then
+			hp:SetAttribute("InBattle", true)
+			hp:SetAttribute("InBattleLobby", false)
+		end
+	end
+	showQuestion()
+end
+
+function BrainBattle.answer(plr, choice, timeLeft)
+	local match = session.active
+	if not match then
+		return
+	end
+	local id = pid(plr)
+	if not humans[id] then
+		return
+	end
+	local q = questions[match.index]
+	if not q then
+		return
+	end
+	local correct = choice == q.answer
+	local add = BattleRules.score(correct, timeLeft or 10, 15)
+	local step = BattleSession.noteAnswer(session, id)
+	if step == "ignored" then
+		return
+	end
+	scores[plr.Name] = (scores[plr.Name] or 0) + add
+	tell(match, {
+		type = "score",
+		player = plr.Name,
+		add = add,
+		scores = scores,
+		correct = correct,
+	})
+	onStep(step, match)
+end
+
 JoinBattle.OnServerEvent:Connect(function(plr)
-	BrainBattle.join(plr)
+	BrainBattle.play(plr, "sci")
 end)
 
 StartBattle.OnServerEvent:Connect(function(plr, subject)
-	if table.find(lobby, plr) then
-		BrainBattle.start(subject or "sci")
-	end
+	BrainBattle.play(plr, if type(subject) == "string" then subject else "sci")
 end)
 
 BattleAnswer.OnServerEvent:Connect(function(plr, choice, timeLeft)
-	BrainBattle.answer(plr, choice, timeLeft)
+	if type(choice) == "string" then
+		BrainBattle.answer(plr, choice, timeLeft)
+	end
 end)
 
 Players.PlayerRemoving:Connect(function(plr)
-	BrainBattle.leave(plr)
+	local id = pid(plr)
+	local match = session.active
+	local result = BattleSession.leave(session, id)
+	humans[id] = nil
+	if result == "ended" and match then
+		finish(match)
+	end
+end)
+
+task.spawn(function()
+	local press = remotes:WaitForChild("ScreenPress")
+	press.OnServerEvent:Connect(function(plr, action)
+		if action == "battle" then
+			BrainBattle.play(plr, "sci")
+		end
+	end)
+end)
+
+task.spawn(function()
+	while true do
+		task.wait(5)
+		local match = session.active
+		if match and BattleSession.expired(session, os.clock(), 90) then
+			BattleSession.close(session)
+			finish(match)
+		elseif match and os.clock() - askedAt > 20 then
+			local pending = {}
+			for _, seat in match.players do
+				if not match.answered[seat.id] then
+					table.insert(pending, seat.id)
+				end
+			end
+			local step = "scored"
+			for _, id in pending do
+				step = BattleSession.noteAnswer(session, id)
+				if step == "next" or step == "done" then
+					break
+				end
+			end
+			if step == "next" or step == "done" then
+				onStep(step, match)
+			end
+		end
+	end
 end)
 
 local AddBots = re("AddBots")
-AddBots.OnServerEvent:Connect(function(_plr, count)
-	BrainBattle.addBots(if typeof(count) == "number" then count else 1)
+AddBots.OnServerEvent:Connect(function(plr)
+	if plr.Parent then
+		BrainBattle.play(plr, "sci")
+	end
 end)
 
--- SoloMultiFun (server) adds bots through this; FireServer only works from a client.
 local addBotsServer = Instance.new("BindableEvent")
 addBotsServer.Name = "AddBotsServer"
-addBotsServer.Event:Connect(function(count)
-	BrainBattle.addBots(count)
+addBotsServer.Event:Connect(function()
+	BattleSession.fillBots(session)
 end)
 addBotsServer.Parent = game:GetService("ServerStorage")
 
