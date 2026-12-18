@@ -47,9 +47,10 @@ local function unlock(plr, id)
 	plr:SetAttribute("Unlocked_" .. id, true)
 end
 
+-- The first new reel each day is free.
 local function hasFreeToday(plr)
 	local today = math.floor(os.time() / 86400)
-	return plr:GetAttribute("FreeReelDay") == today
+	return plr:GetAttribute("FreeReelDay") ~= today
 end
 
 function RewardTheater.tryOpen(plr, reel)
@@ -66,7 +67,7 @@ function RewardTheater.tryOpen(plr, reel)
 		unlock(plr, reel.id)
 		plr:SetAttribute("FreeReelDay", math.floor(os.time() / 86400))
 		plr:SetAttribute("Watching", reel.title)
-		plr:SetAttribute("Coach", "Free reel for finishing today's mission!")
+		plr:SetAttribute("Coach", "Free reel of the day!")
 		return true
 	end
 
@@ -78,7 +79,7 @@ function RewardTheater.tryOpen(plr, reel)
 		return true
 	end
 
-	plr:SetAttribute("Coach", "Need " .. COST .. " tickets or finish the daily mission for a free reel.")
+	plr:SetAttribute("Coach", "Need " .. COST .. " tickets. Answer quiz questions to earn them!")
 	return false
 end
 

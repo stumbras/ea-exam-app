@@ -1,6 +1,7 @@
 --!strict
 -- Becoming Genius (Roblox) server: profiles, quiz rounds checked on the server, endless levels, hub island, leaderboard.
 local Players = game:GetService("Players")
+local ServerStorage = game:GetService("ServerStorage")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataStoreService = game:GetService("DataStoreService")
 local RunService = game:GetService("RunService")
@@ -52,6 +53,12 @@ type Profile = {
 	seen: { [string]: { [string]: boolean } },
 	streak: number,
 	lastDay: number,
+	-- Island systems (AppPort, Reward Theater, careers, fights) keep these in plr.AppData / attributes;
+	-- they are copied here so they are saved with the profile.
+	tickets: number?,
+	appLevel: number?,
+	reels: { [string]: boolean }?,
+	freeReelDay: number?,
 }
 local profiles: { [Player]: Profile } = {}
 local rounds: { [Player]: any } = {}
@@ -97,11 +104,55 @@ local function refresh(plr: Player)
 	plr:SetAttribute("Streak", p.streak)
 end
 
+local function appValue(plr: Player, name: string): IntValue
+	local d = plr:FindFirstChild("AppData")
+	if not d then
+		d = Instance.new("Folder")
+		d.Name = "AppData"
+		d.Parent = plr
+	end
+	local v = d:FindFirstChild(name) :: IntValue?
+	if not v then
+		local nv = Instance.new("IntValue")
+		nv.Name = name
+		nv.Parent = d
+		return nv
+	end
+	return v
+end
+
+-- Copy island data (tickets, level, unlocked reels) from the player into the profile.
+local function collectApp(plr: Player, p: Profile)
+	p.tickets = appValue(plr, "Tickets").Value
+	p.appLevel = appValue(plr, "Level").Value
+	local reels = p.reels or {}
+	for k, v in plr:GetAttributes() do
+		if string.sub(k, 1, 9) == "Unlocked_" and v == true then
+			reels[string.sub(k, 10)] = true
+		end
+	end
+	p.reels = reels
+	p.freeReelDay = plr:GetAttribute("FreeReelDay") or p.freeReelDay
+end
+
+-- Put saved island data back on the player when they join.
+local function restoreApp(plr: Player, p: Profile)
+	appValue(plr, "Tickets").Value = p.tickets or 0
+	appValue(plr, "Level").Value = math.max(p.appLevel or 1, 1)
+	for id in p.reels or {} do
+		plr:SetAttribute("Unlocked_" .. id, true)
+	end
+	if p.freeReelDay then
+		plr:SetAttribute("FreeReelDay", p.freeReelDay)
+	end
+end
+
 local function save(plr: Player)
 	local p = profiles[plr]
 	if not p then
 		return
 	end
+	collectApp(plr, p)
 	if store then
 		retry(function()
 			return store:UpdateAsync("u" .. plr.UserId, function()
@@ -138,6 +189,7 @@ Players.PlayerAdded:Connect(function(plr)
 	p.streak = p.streak or 0
 	p.lastDay = p.lastDay or 0
 	profiles[plr] = p
+	restoreApp(plr, p)
 	refresh(plr)
 	plr.CharacterAdded:Connect(function(ch)
 		Hub.title(ch, plr)
@@ -212,6 +264,11 @@ Answer.OnServerInvoke = function(plr, choice)
 		r.right += 1
 		p.xp += Config.XpPerCorrect
 	end
+	-- Let island systems react (AppPort gives a ticket per correct answer and adapts the level).
+	local answered = ServerStorage:FindFirstChild("QuizAnswered") :: BindableEvent?
+	if answered then
+		answered:Fire(plr, ok, r.subject)
+	end
 	if r.subject ~= "math" then
 		p.seen[r.subject][q.q] = true
 	end
@@ -256,6 +313,10 @@ Hub.build(Config, function(plr: Player, subject: string)
 end)
 -- Other server scripts award XP through this, so it lands in the saved profile
 -- (writing leaderstats.XP directly is overwritten by refresh()).
+local quizAnswered = Instance.new("BindableEvent")
+quizAnswered.Name = "QuizAnswered"
+quizAnswered.Parent = ServerStorage
+
 local awardXP = Instance.new("BindableEvent")
 awardXP.Name = "AwardXP"
 awardXP.Event:Connect(function(plr: Player, amount: number)
@@ -265,7 +326,7 @@ awardXP.Event:Connect(function(plr: Player, amount: number)
 		refresh(plr)
 	end
 end)
-awardXP.Parent = game:GetService("ServerStorage")
+awardXP.Parent = ServerStorage
 
 if RunService:IsStudio() then
 	print("[Becoming Genius] server ready; questions loaded for", #Config.Subjects, "subjects")

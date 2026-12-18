@@ -45117,3 +45117,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-01 :
+- 2026-12-17 Roblox playability: correct quiz answers now give tickets (Main fires ServerStorage.QuizAnswered; AppPort awards 1 ticket and adapts level). Tickets, island level, unlocked reels and the free-reel day are saved in Main's profile (restored on join). Reward Theater: the first reel each day is free (the logic was inverted). New CoachToast client UI shows Coach/LastFact/Watching/EdgeLine/BotTaunt/SharedEvent tips and a ticket counter. AppPort creates missing AppData values one by one (crashed when Main created AppData first). Studio: correct answer -> 1 ticket + toast, no errors. (Claude, Mac)

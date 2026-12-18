@@ -1,0 +1,123 @@
+-- CoachToast.client.luau
+-- Shows the coach tips that server systems set as player attributes
+-- (Coach, Watching, LastFact, EdgeLine, BotTaunt, SharedEvent) and a ticket counter.
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "CoachToast"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local toast = Instance.new("TextLabel")
+toast.Name = "Toast"
+toast.AnchorPoint = Vector2.new(0.5, 1)
+toast.Position = UDim2.new(0.5, 0, 1, -100)
+toast.Size = UDim2.fromOffset(460, 54)
+toast.BackgroundColor3 = Color3.fromRGB(30, 27, 75)
+toast.BackgroundTransparency = 0.1
+toast.TextColor3 = Color3.new(1, 1, 1)
+toast.Font = Enum.Font.FredokaOne
+toast.TextScaled = true
+toast.TextWrapped = true
+toast.Visible = false
+toast.Parent = gui
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = toast
+local pad = Instance.new("UIPadding")
+pad.PaddingLeft = UDim.new(0, 12)
+pad.PaddingRight = UDim.new(0, 12)
+pad.PaddingTop = UDim.new(0, 6)
+pad.PaddingBottom = UDim.new(0, 6)
+pad.Parent = toast
+
+local tickets = Instance.new("TextLabel")
+tickets.Name = "Tickets"
+tickets.AnchorPoint = Vector2.new(0, 0)
+tickets.Position = UDim2.new(0, 16, 0, 64) -- top-left under the Roblox menu, clear of the quiz panel
+tickets.Size = UDim2.fromOffset(130, 36)
+tickets.BackgroundColor3 = Color3.fromRGB(250, 204, 21)
+tickets.TextColor3 = Color3.fromRGB(20, 20, 40)
+tickets.Font = Enum.Font.FredokaOne
+tickets.TextScaled = true
+tickets.Text = "🎟 0"
+tickets.Parent = gui
+local tcorner = Instance.new("UICorner")
+tcorner.CornerRadius = UDim.new(0, 10)
+tcorner.Parent = tickets
+
+local showToken = 0
+local lastText = ""
+local lastAt = 0
+
+local function show(text: string)
+	-- Skip repeats (systems re-set the same tip every few seconds).
+	if text == lastText and os.clock() - lastAt < 20 then
+		return
+	end
+	lastText = text
+	lastAt = os.clock()
+	showToken += 1
+	local mine = showToken
+	toast.Text = text
+	toast.TextTransparency = 0
+	toast.BackgroundTransparency = 0.1
+	toast.Visible = true
+	task.delay(4, function()
+		if mine ~= showToken then
+			return
+		end
+		local info = TweenInfo.new(0.5)
+		TweenService:Create(toast, info, { TextTransparency = 1, BackgroundTransparency = 1 }):Play()
+		task.delay(0.5, function()
+			if mine == showToken then
+				toast.Visible = false
+			end
+		end)
+	end)
+end
+
+local WATCH = {
+	Coach = function(v)
+		return v
+	end,
+	Watching = function(v)
+		return "🍿 Now playing: " .. v
+	end,
+	LastFact = function(v)
+		return "💡 " .. v
+	end,
+	EdgeLine = function(v)
+		return v
+	end,
+	BotTaunt = function(v)
+		return "🤖 " .. v
+	end,
+	SharedEvent = function(v)
+		return "🎉 " .. v
+	end,
+}
+
+for attr, fmt in WATCH do
+	player:GetAttributeChangedSignal(attr):Connect(function()
+		local v = player:GetAttribute(attr)
+		if type(v) == "string" and v ~= "" then
+			show(fmt(v))
+		end
+	end)
+end
+
+-- Ticket counter from AppData.Tickets (created by the server).
+task.spawn(function()
+	local data = player:WaitForChild("AppData")
+	local t = data:WaitForChild("Tickets") :: IntValue
+	local function update()
+		tickets.Text = "🎟 " .. t.Value
+	end
+	t.Changed:Connect(update)
+	update()
+end)

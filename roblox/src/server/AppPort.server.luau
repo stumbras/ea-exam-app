@@ -5,25 +5,23 @@
 local Players = game:GetService("Players")
 local AppPort = {}
 
+-- Main may create AppData first (with saved Tickets/Level), so add each missing value separately.
+local DEFAULTS = { Level = 1, CorrectStreak = 0, Misses = 0, Tickets = 0 }
+
 local function getData(plr)
 	local d = plr:FindFirstChild("AppData")
 	if not d then
 		d = Instance.new("Folder")
 		d.Name = "AppData"
 		d.Parent = plr
-		local lv = Instance.new("IntValue")
-		lv.Parent = d
-		lv.Name = "Level"
-		lv.Value = 1
-		local streak = Instance.new("IntValue")
-		streak.Parent = d
-		streak.Name = "CorrectStreak"
-		local misses = Instance.new("IntValue")
-		misses.Parent = d
-		misses.Name = "Misses"
-		local tickets = Instance.new("IntValue")
-		tickets.Parent = d
-		tickets.Name = "Tickets"
+	end
+	for name, default in DEFAULTS do
+		if not d:FindFirstChild(name) then
+			local v = Instance.new("IntValue")
+			v.Name = name
+			v.Value = default
+			v.Parent = d
+		end
 	end
 	return d
 end
@@ -79,6 +77,16 @@ end
 Players.PlayerAdded:Connect(function(plr)
 	getData(plr)
 	AppPort.dailyMission(plr)
+end)
+
+-- Main fires this after every quiz answer, so learning earns tickets.
+task.spawn(function()
+	local answered = game:GetService("ServerStorage"):WaitForChild("QuizAnswered")
+	answered.Event:Connect(function(plr, correct, subject)
+		if plr.Parent then
+			AppPort.onAnswer(plr, correct, subject)
+		end
+	end)
 end)
 
 return AppPort
