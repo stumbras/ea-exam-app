@@ -123,7 +123,10 @@ local function button(text: string, color: Color3?, onClick: () -> ())
 	b.LayoutOrder = order
 	b.Parent = scroll
 	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 12)
-	b.Activated:Connect(onClick)
+	b.Activated:Connect(function()
+		SoundPlayer.play("click")
+		onClick()
+	end)
 end
 
 local menu: () -> ()
@@ -218,9 +221,13 @@ menu = function()
 	end
 end
 
-closeBtn.Activated:Connect(exitRound)
+closeBtn.Activated:Connect(function()
+	SoundPlayer.play("click")
+	exitRound()
+end)
 
 openBtn.Activated:Connect(function()
+	SoundPlayer.play("click")
 	if inRound then
 		-- Safe exit: hide panel, round ends on server timeout / next StartRound
 		exitRound()
@@ -229,6 +236,10 @@ openBtn.Activated:Connect(function()
 	else
 		menu()
 	end
+end)
+
+task.delay(1, function()
+	SoundPlayer.play("click")
 end)
 
 OpenSubject.OnClientEvent:Connect(function(subject: string)
