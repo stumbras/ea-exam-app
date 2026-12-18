@@ -8,18 +8,19 @@ local RunService = game:GetService("RunService")
 local player = Players.LocalPlayer
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local press = remotes:WaitForChild("ScreenPress") :: RemoteEvent
+local Hud = require(script.Parent:WaitForChild("Hud"))
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "ScreenButton"
 gui.ResetOnSpawn = false
-gui.DisplayOrder = 30
+gui.DisplayOrder = 12
 gui.Parent = player:WaitForChild("PlayerGui")
 
 local button = Instance.new("TextButton")
 button.Name = "Action"
 button.AnchorPoint = Vector2.new(0.5, 1)
 button.Position = UDim2.new(0.5, 0, 1, -104)
-button.Size = UDim2.fromOffset(320, 58)
+button.Size = UDim2.new(0.84, 0, 0, 52)
 button.BackgroundColor3 = Color3.fromRGB(250, 204, 21)
 button.TextColor3 = Color3.fromRGB(30, 27, 75)
 button.Font = Enum.Font.FredokaOne
@@ -33,6 +34,12 @@ corner.Parent = button
 
 local action = ""
 local lastFire = 0
+local panelOn = false
+local offSince: number? = nil
+
+Hud.listen(function(blocked)
+	panelOn = blocked
+end)
 
 local function padUnder(): BasePart?
 	local character = player.Character
@@ -64,6 +71,17 @@ RunService.Heartbeat:Connect(function()
 	if not pad then
 		button.Visible = false
 		action = ""
+		if not offSince then
+			offSince = os.clock()
+		elseif os.clock() - offSince > 2 then
+			Hud.close("activity")
+			offSince = math.huge
+		end
+		return
+	end
+	offSince = nil
+	if panelOn then
+		button.Visible = false
 		return
 	end
 	local label = pad:GetAttribute("ScreenButton")

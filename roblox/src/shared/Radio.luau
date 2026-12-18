@@ -1,6 +1,6 @@
 -- Radio.luau
--- Kids radio stations. Music ids are public APM tracks on the Creator Store
--- (any experience may play them). DJ lines are our own jokes. No outside streams.
+-- Fake stations. Tracks are public APM catalog audio (any experience may play them).
+-- Each station has a fallback if the first track does not load.
 
 local Radio = {}
 
@@ -8,47 +8,69 @@ export type Station = {
 	name: string,
 	dj: string,
 	uri: string,
+	fallback: string,
 	lines: { string },
 }
 
 local stations: { Station } = {
 	{
-		name = "Sunny",
+		name = "Upbeat Pop",
 		dj = "DJ Nova",
-		uri = "rbxassetid://1848354536",
+		uri = "rbxassetid://1843404009",
+		fallback = "rbxassetid://9047876673",
 		lines = {
-			"DJ Nova on Sunny. If your brain was a muscle, that last question was a push-up.",
-			"Why did the student bring a ladder? They heard about high scores.",
-			"This song is for anyone who drank water today. I see you. I am proud.",
-			"Caller says they forgot the homework. We do not do miracles. We do practice.",
-			"Nova here. Your brain just asked for a snack. A fact is a snack. You're welcome.",
+			"DJ Nova on Upbeat Pop. Turn it up. Your brain just did a little dance.",
+			"Why was the song so happy? It passed the quiz.",
+			"This one is for fast feet and right answers. Let's go.",
 		},
 	},
 	{
-		name = "Bounce",
+		name = "Game Beats",
 		dj = "DJ Bolt",
-		uri = "rbxassetid://1837879082",
+		uri = "rbxassetid://9047876673",
+		fallback = "rbxassetid://1843404009",
 		lines = {
-			"DJ Bolt on Bounce. I tried to dance and the floor asked me to sit down.",
-			"What do you call a robot who loves music? A boogie-bot. I will be here all day.",
-			"This station is so bouncy the pause button hopped away. We never had one.",
-			"Fun fact from Bolt: an octopus has three hearts. I have one, and this joke tired it.",
-			"Eyes on the road if you are in the Volt Racer. The song can wait. I cannot.",
+			"DJ Bolt, Game Beats. Boss music, but the boss is a math problem.",
+			"If this song were a score, it would be extra points.",
+			"Bolt here. Keep the streak. The beat is on your side.",
 		},
 	},
 	{
-		name = "Elevator",
-		dj = "DJ Mochi",
-		uri = "rbxassetid://1841647093",
+		name = "Retro Arcade",
+		dj = "DJ Pixel",
+		uri = "rbxassetid://1837879082",
+		fallback = "rbxassetid://1843404009",
 		lines = {
-			"Mochi here, between floors on purpose. Smoothest song in the building.",
-			"Why was the elevator good at music? It had its ups and downs.",
-			"Someone pressed every button. That is not a song request, friend.",
-			"This track is calm enough to tuck in a thunderstorm. Good night, thunder.",
-			"DJ Mochi reminder: you are doing great, and the doors are imaginary.",
+			"Pixel on Retro Arcade. Insert curiosity. Press start.",
+			"High score tip: read the question, then tap.",
+			"This track is from the old cabinet in my head. It still works.",
+		},
+	},
+	{
+		name = "Chill Study",
+		dj = "DJ Mochi",
+		uri = "rbxassetid://1848354536",
+		fallback = "rbxassetid://1841647093",
+		lines = {
+			"Mochi on Chill Study. Soft music, sharp thinking.",
+			"Take a breath. The next question can wait one second.",
+			"Study station rule: water, then wonder.",
+		},
+	},
+	{
+		name = "Calm Piano",
+		dj = "DJ Luna",
+		uri = "rbxassetid://9040016084",
+		fallback = "rbxassetid://1837474332",
+		lines = {
+			"Luna at the piano. Quiet keys, loud ideas.",
+			"This song walks. It does not run. You can still win.",
+			"Calm Piano. Even the commas are taking a nap.",
 		},
 	},
 }
+
+local volumes = { 0.15, 0.3, 0.5 }
 
 function Radio.count(): number
 	return #stations
@@ -71,13 +93,25 @@ function Radio.get(index: number): Station
 end
 
 function Radio.line(index: number, n: number): string
-	local station = Radio.get(index)
-	local lines = station.lines
+	local lines = Radio.get(index).lines
 	local i = n % #lines
 	if i < 1 then
 		i += #lines
 	end
 	return lines[i]
+end
+
+function Radio.volumeStep(step: number): number
+	local n = #volumes
+	local i = step % n
+	if i < 1 then
+		i += n
+	end
+	return i
+end
+
+function Radio.volume(step: number): number
+	return volumes[Radio.volumeStep(step)]
 end
 
 return Radio

@@ -61,6 +61,7 @@ type Profile = {
 	freeReelDay: number?,
 	bonusDay: number?,
 	loginStreak: number?,
+	vipTicketDay: number?,
 }
 local profiles: { [Player]: Profile } = {}
 local rounds: { [Player]: any } = {}
@@ -137,6 +138,10 @@ local function collectApp(plr: Player, p: Profile)
 	p.freeReelDay = plr:GetAttribute("FreeReelDay") or p.freeReelDay
 	p.bonusDay = plr:GetAttribute("BonusDay") or p.bonusDay
 	p.loginStreak = plr:GetAttribute("LoginStreak") or p.loginStreak
+	local vipDay = plr:GetAttribute("VipTicketDay")
+	if type(vipDay) == "number" then
+		p.vipTicketDay = vipDay
+	end
 end
 
 -- Put saved island data back on the player when they join.
@@ -151,6 +156,7 @@ local function restoreApp(plr: Player, p: Profile)
 	end
 	plr:SetAttribute("BonusDay", p.bonusDay or 0)
 	plr:SetAttribute("LoginStreak", p.loginStreak or 0)
+	plr:SetAttribute("VipTicketDay", p.vipTicketDay or 0)
 end
 
 local function save(plr: Player)

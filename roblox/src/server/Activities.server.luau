@@ -133,7 +133,8 @@ local function pad(parent, name, pos, color, label, action)
 	tag(p, label, action)
 	local gui = Instance.new("BillboardGui")
 	gui.Size = UDim2.fromOffset(160, 48)
-	gui.StudsOffset = Vector3.new(0, 3, 0)
+	gui.StudsOffset = Vector3.new(0, 6, 0)
+	gui.MaxDistance = 80
 	gui.Parent = p
 	local text = Instance.new("TextLabel")
 	text.Size = UDim2.fromScale(1, 1)
@@ -149,9 +150,9 @@ end
 local plaza = Instance.new("Folder")
 plaza.Name = "PlazaPads"
 plaza.Parent = workspace
-pad(plaza, "BattlePad", Vector3.new(-18, 2.2, -14), Color3.fromRGB(250, 204, 21), "Battle vs bots", "battle")
-pad(plaza, "CareerPad", Vector3.new(18, 2.2, -14), Color3.fromRGB(59, 130, 246), "Career Lab", "career")
-pad(plaza, "ShortsPad", Vector3.new(0, 2.2, -22), Color3.fromRGB(168, 85, 247), "Genius Shorts", "shorts")
+pad(plaza, "BattlePad", Vector3.new(-26, 2.2, 16), Color3.fromRGB(250, 204, 21), "Battle vs bots", "battle")
+pad(plaza, "CareerPad", Vector3.new(26, 2.2, 16), Color3.fromRGB(59, 130, 246), "Career Lab", "career")
+pad(plaza, "ShortsPad", Vector3.new(0, 2.2, 32), Color3.fromRGB(168, 85, 247), "Genius Shorts", "shorts")
 
 press.OnServerEvent:Connect(function(plr, action)
 	if type(action) ~= "string" or not plr.Parent then

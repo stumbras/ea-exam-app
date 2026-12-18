@@ -129,8 +129,8 @@ function HubBuilder.title(character: Model, plr: Player)
 	local g = Instance.new("BillboardGui")
 	g.Name = "GeniusTitle"
 	g.Size = UDim2.fromOffset(200, 40)
-	g.StudsOffset = Vector3.new(0, 2.6, 0)
-	g.MaxDistance = 60
+	g.StudsOffset = Vector3.new(0, 4.4, 0)
+	g.MaxDistance = 45
 	g.Parent = head
 	local t = Instance.new("TextLabel")
 	t.Size = UDim2.fromScale(1, 1)

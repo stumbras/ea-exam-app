@@ -262,7 +262,7 @@ task.spawn(function()
 		if match and BattleSession.expired(session, os.clock(), 90) then
 			BattleSession.close(session)
 			finish(match)
-		elseif match and os.clock() - askedAt > 20 then
+		elseif match and os.clock() - askedAt > 15 then
 			local pending = {}
 			for _, seat in match.players do
 				if not match.answered[seat.id] then
@@ -280,6 +280,18 @@ task.spawn(function()
 				onStep(step, match)
 			end
 		end
+	end
+end)
+
+local LeaveBattle = re("LeaveBattle")
+LeaveBattle.OnServerEvent:Connect(function(plr)
+	local id = pid(plr)
+	local match = session.active
+	local result = BattleSession.leave(session, id)
+	plr:SetAttribute("InBattle", false)
+	plr:SetAttribute("InBattleLobby", false)
+	if result == "ended" and match then
+		finish(match)
 	end
 end)
 
