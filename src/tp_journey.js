@@ -11,6 +11,7 @@ const TJ=[
  {id:"s1",ic:"👋",t:"Welcome: your first win",why:"Ten easy minutes. You will see what a tax preparer does and take your first look at the tax software.",sk:"basics",st:[
    ["intro","hello","How this course works",2],["les","u0a"],["sim","l2","Take a 3-minute tour of the tax software","#lesson=l2",3]]},
  {id:"shq",ic:"📱",t:"Using Solving Life HQ",why:"Install HQ on your iPhone and MacBook, learn the daily screens, handle calls and texts, and use the live Call Coach.",sk:"basics",st:[["les","uhq1"],["les","uhq2"],["les","uhq3"],["les","uhq4"]]},
+ {id:"ssoc",ic:"📣",t:"Social Media in 30 Minutes",why:"Start with Lesson 1, then add one small area at a time: Reply, Video & Share, the rules, and later Leads.",sk:"basics",st:[["les","usoc1"],["les","usoc2"],["les","usoc3"],["les","usoc4"],["les","usoc5"],["les","usoc6"]]},
  {id:"s2",ic:"🇺🇸",t:"U.S. taxes from zero",why:"The words, the math and the calendar. No experience needed.",sk:"basics",st:[["les","u0b"],["les","u0c"],["les","u0d"],["les","u0e"],["les","u0f"]]},
  {id:"s3",ic:"☕",t:"Your first real return",why:"One person, one W-2. First you watch, then the software walks you through it, then you do it yourself.",sk:"w2",st:[
    ["les","u3a"],["sim","l1","Guided: Nina's return, step by step with arrows","#lesson=l1",12],["sim","w2-single","Your turn: Nina's return on your own","#case=w2-single",10],["sim","w2-two-jobs","Two jobs and a 401(k)","#case=w2-two-jobs",10]]},
