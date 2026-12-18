@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bank = require(Shared:WaitForChild("QuestionBank")) :: any
+local Build = require(Shared:WaitForChild("Build")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
 local Quiz = require(Shared:WaitForChild("QuizEngine")) :: any
 local Hub = require(script.Parent:WaitForChild("HubBuilder")) :: any
@@ -202,7 +203,7 @@ Players.PlayerAdded:Connect(function(plr)
 	gl.Parent = ls
 	local ver = Instance.new("IntValue")
 	ver.Name = "Version"
-	ver.Value = game.PlaceVersion
+	ver.Value = Build.number
 	ver.Parent = ls
 	local ok, saved = false, nil :: any
 	if store then

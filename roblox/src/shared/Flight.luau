@@ -244,6 +244,24 @@ Flight.field = {
 	},
 }
 
+-- One tap on a flight button. Throttle stays where the tap left it.
+function Flight.nudge(throttle: number, pitch: number, roll: number, control: string): (number, number, number)
+	if control == "throttle+" then
+		return math.clamp(throttle + 0.25, 0, 1), pitch, roll
+	elseif control == "throttle-" then
+		return math.clamp(throttle - 0.25, 0, 1), pitch, roll
+	elseif control == "nose+" then
+		return throttle, math.clamp(pitch + 6, -20, 22), roll
+	elseif control == "nose-" then
+		return throttle, math.clamp(pitch - 6, -20, 22), roll
+	elseif control == "left" then
+		return throttle, pitch, math.clamp(roll - 10, -35, 35)
+	elseif control == "right" then
+		return throttle, pitch, math.clamp(roll + 10, -35, 35)
+	end
+	return throttle, pitch, roll
+end
+
 function Flight.hardHit(wasAirborne: boolean, altitude: number, sink: number): boolean
 	return wasAirborne and altitude <= 1 and sink > 8
 end

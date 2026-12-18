@@ -2,6 +2,8 @@
 -- The published place version, always visible. Same number as the leaderboard column.
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Build = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Build"))
 
 local player = Players.LocalPlayer
 local gui = Instance.new("ScreenGui")
@@ -20,7 +22,7 @@ label.BackgroundTransparency = 0.25
 label.Font = Enum.Font.GothamBold
 label.TextSize = 14
 label.TextColor3 = Color3.fromRGB(250, 204, 21)
-label.Text = "v" .. tostring(game.PlaceVersion)
+label.Text = "v" .. tostring(Build.number)
 label.Parent = gui
 local corner = Instance.new("UICorner")
 corner.CornerRadius = UDim.new(0, 8)

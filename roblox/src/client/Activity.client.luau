@@ -148,6 +148,9 @@ openEv.OnClientEvent:Connect(function(data)
 		local action = data.action
 		addButton(tostring(data.button or "Next"), function()
 			press:FireServer(action)
+			if string.sub(action, 1, 6) == "skygo:" then
+				hide()
+			end
 		end)
 	end
 	addButton("Close", hide)

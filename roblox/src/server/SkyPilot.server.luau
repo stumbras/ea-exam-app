@@ -120,6 +120,7 @@ local function hangar(plr: Player)
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if humanoid then
 		humanoid.Sit = false
+		humanoid.PlatformStand = false
 	end
 	if root and root:IsA("BasePart") then
 		root.CFrame = CFrame.new(v3(Flight.field.hangar))
@@ -132,6 +133,7 @@ local function clearFlight(plr: Player, poof: boolean)
 	if not flight or not flight.model then
 		return
 	end
+	plr:SetAttribute("Flying", false)
 	local model = flight.model
 	local root = model.PrimaryPart
 	if poof and root then
@@ -163,6 +165,7 @@ local function makePlane(pos: Vector3): Model
 	body.Size = Vector3.new(2.2, 1.1, 7)
 	body.Color = Color3.fromRGB(56, 189, 248)
 	body.Material = Enum.Material.SmoothPlastic
+	body.Anchored = true
 	body.CFrame = CFrame.new(pos) * CFrame.Angles(0, math.rad(-90), 0)
 	body.Parent = model
 
@@ -237,22 +240,37 @@ local function startFlight(plr: Player, id: string)
 	end
 	local character = plr.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not humanoid then
+	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+	if not humanoid or not rootPart or not rootPart:IsA("BasePart") then
 		return
 	end
-	local model = makePlane(v3(Flight.field.start))
+	local spot = v3(Flight.field.start)
+	rootPart.CFrame = CFrame.new(spot + Vector3.new(0, 6, 0))
+	local model = makePlane(spot)
+	model:SetAttribute("Pilot", plr.UserId)
 	local body = model.PrimaryPart
 	if not body then
 		model:Destroy()
 		return
 	end
-	pcall(function()
-		body:SetNetworkOwner(plr)
-	end)
+	rootPart.CFrame = body.CFrame * CFrame.new(0, 4, 0)
 	local seat = model:FindFirstChild("Seat")
 	if seat and seat:IsA("VehicleSeat") then
 		seat:Sit(humanoid)
 	end
+	if not (seat and seat:IsA("VehicleSeat") and seat.Occupant == humanoid) then
+		local hold = Instance.new("WeldConstraint")
+		hold.Name = "PilotHold"
+		hold.Part0 = body
+		hold.Part1 = rootPart
+		hold.Parent = body
+		humanoid.PlatformStand = true
+	end
+	body.Anchored = false
+	pcall(function()
+		body:SetNetworkOwner(plr)
+	end)
+	plr:SetAttribute("Flying", true)
 	flights[plr] = {
 		model = model,
 		id = id,
@@ -393,12 +411,14 @@ press.OnServerEvent:Connect(function(plr, action)
 		sendMenu(plr)
 		return
 	end
+	if string.sub(action, 1, 6) == "skygo:" then
+		startFlight(plr, string.sub(action, 7))
+		return
+	end
 	if tooSoon(plr) then
 		return
 	end
-	if string.sub(action, 1, 6) == "skygo:" then
-		startFlight(plr, string.sub(action, 7))
-	elseif string.sub(action, 1, 4) == "sky:" then
+	if string.sub(action, 1, 4) == "sky:" then
 		sendLesson(plr, string.sub(action, 5))
 	end
 end)

@@ -40,6 +40,7 @@ openBtn.TextColor3 = NAVY
 openBtn.Font = Enum.Font.FredokaOne
 openBtn.TextScaled = true
 openBtn.Text = "📚 Study"
+openBtn.ZIndex = 1
 openBtn.Parent = gui
 Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 14)
 

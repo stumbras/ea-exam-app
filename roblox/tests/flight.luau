@@ -49,6 +49,15 @@ check(not Flight.cleared("free", {
 	altitude = 200, rings = 6, gear = true, flaps = true, sink = 0,
 	onRunway = true, onFar = true, watched = 20, airborne = true, speed = 10,
 }), "free flight has no finish")
+local thr, pitch, roll = Flight.nudge(0, 0, 0, "throttle+")
+check(thr == 0.25, "one throttle tap")
+thr = Flight.nudge(thr, pitch, roll, "throttle+")
+thr = Flight.nudge(thr, pitch, roll, "throttle+")
+thr = Flight.nudge(thr, pitch, roll, "throttle+")
+check(thr == 1, "four taps is full throttle")
+_, pitch = Flight.nudge(thr, 0, 0, "nose+")
+_, pitch = Flight.nudge(thr, pitch, 0, "nose+")
+check(pitch == 12, "two nose taps")
 check(Flight.hardHit(true, 0, 12), "hard hit")
 check(not Flight.hardHit(true, 0, 2), "soft touch is not a crash")
 

@@ -24,8 +24,9 @@ gui.Parent = player:WaitForChild("PlayerGui")
 
 local frame = Instance.new("Frame")
 frame.AnchorPoint = Vector2.new(0.5, 0.5)
-frame.Size = UDim2.new(0.94, 0, 0.52, 0)
-frame.Position = UDim2.fromScale(0.5, 0.46)
+frame.Size = UDim2.new(0.94, 0, 0.46, 0)
+frame.Position = UDim2.fromScale(0.5, 0.55)
+frame.ZIndex = 2
 frame.BackgroundColor3 = Color3.fromRGB(20, 20, 40)
 frame.Visible = false
 frame.Parent = gui
@@ -138,8 +139,9 @@ end
 
 local leaveBtn = Instance.new("TextButton")
 leaveBtn.Parent = frame
-leaveBtn.AnchorPoint = Vector2.new(0, 0)
-leaveBtn.Position = UDim2.fromOffset(8, 8)
+leaveBtn.AnchorPoint = Vector2.new(0, 1)
+leaveBtn.Position = UDim2.new(0, 8, 1, -8)
+leaveBtn.ZIndex = 5
 leaveBtn.Size = UDim2.fromOffset(64, 32)
 leaveBtn.BackgroundColor3 = Color3.fromRGB(148, 163, 184)
 leaveBtn.Text = "Leave"
@@ -165,17 +167,25 @@ local function syncBattleButton()
 	openBtn.Visible = not frame.Visible and not hudBlocked
 end
 
+local showLobby
+
 Hud.listen(function(blocked)
 	hudBlocked = blocked
 	syncBattleButton()
 end)
 
 openBtn.Activated:Connect(function()
-	frame.Visible = not frame.Visible
+	if frame.Visible then
+		hideBattle()
+	else
+		Hud.claim("battle")
+		frame.Visible = true
+		showLobby()
+	end
 	syncBattleButton()
 end)
 
-local function showLobby()
+showLobby = function()
 	clearButtons()
 	info.Text = "Join the lobby, add bots, then start"
 	questionLabel.Text = ""

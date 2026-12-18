@@ -16,7 +16,7 @@ local gui = Instance.new("ScreenGui")
 gui.Name = "SkyPilot"
 gui.ResetOnSpawn = false
 gui.Enabled = false
-gui.DisplayOrder = 40
+gui.DisplayOrder = 80
 gui.Parent = player:WaitForChild("PlayerGui")
 
 local hud = Instance.new("TextLabel")
@@ -35,14 +35,18 @@ local hudCorner = Instance.new("UICorner")
 hudCorner.CornerRadius = UDim.new(0, 10)
 hudCorner.Parent = hud
 
-local hold = { thr = 0, pitch = 0, roll = 0 }
+local stick = { thr = 0, pitch = 0, roll = 0 }
 local gear = true
 local flaps = false
 local keys: { [Enum.KeyCode]: boolean } = {}
 local state: any = nil
 local riding: Model? = nil
 
-local function chip(text: string, x: number, y: number, onDown: (number) -> (), onUp: () -> ())
+local function tap(control: string)
+	stick.thr, stick.pitch, stick.roll = Flight.nudge(stick.thr, stick.pitch, stick.roll, control)
+end
+
+local function chip(text: string, x: number, y: number, control: string)
 	local b = Instance.new("TextButton")
 	b.Size = UDim2.fromScale(0.22, 0.07)
 	b.Position = UDim2.fromScale(x, y)
@@ -51,59 +55,23 @@ local function chip(text: string, x: number, y: number, onDown: (number) -> (), 
 	b.Font = Enum.Font.FredokaOne
 	b.TextScaled = true
 	b.Text = text
+	b.ZIndex = 5
 	b.Parent = gui
 	local c = Instance.new("UICorner")
 	c.CornerRadius = UDim.new(0, 10)
 	c.Parent = b
-	b.MouseButton1Down:Connect(function()
-		onDown(1)
+	b.Activated:Connect(function()
+		SoundPlayer.play("click")
+		tap(control)
 	end)
-	b.MouseButton1Up:Connect(onUp)
-	b.MouseLeave:Connect(onUp)
 end
 
-chip("Throttle +", 0.02, 0.72, function()
-	hold.thr = 1
-end, function()
-	if hold.thr > 0 then
-		hold.thr = 0
-	end
-end)
-chip("Throttle -", 0.26, 0.72, function()
-	hold.thr = -1
-end, function()
-	if hold.thr < 0 then
-		hold.thr = 0
-	end
-end)
-chip("Nose up", 0.52, 0.72, function()
-	hold.pitch = 1
-end, function()
-	if hold.pitch > 0 then
-		hold.pitch = 0
-	end
-end)
-chip("Nose down", 0.76, 0.72, function()
-	hold.pitch = -1
-end, function()
-	if hold.pitch < 0 then
-		hold.pitch = 0
-	end
-end)
-chip("Left", 0.02, 0.81, function()
-	hold.roll = -1
-end, function()
-	if hold.roll < 0 then
-		hold.roll = 0
-	end
-end)
-chip("Right", 0.26, 0.81, function()
-	hold.roll = 1
-end, function()
-	if hold.roll > 0 then
-		hold.roll = 0
-	end
-end)
+chip("Throttle +", 0.02, 0.72, "throttle+")
+chip("Throttle -", 0.26, 0.72, "throttle-")
+chip("Nose up", 0.52, 0.72, "nose+")
+chip("Nose down", 0.76, 0.72, "nose-")
+chip("Left", 0.02, 0.81, "left")
+chip("Right", 0.26, 0.81, "right")
 
 local function toggle(text: string, x: number, apply: () -> ())
 	local b = Instance.new("TextButton")
@@ -164,49 +132,33 @@ UserInputService.InputEnded:Connect(function(input)
 	keys[input.KeyCode] = nil
 end)
 
-local function axis(): (number, number, number)
-	local thr = hold.thr
-	local pitch = hold.pitch
-	local roll = hold.roll
-	if keys[Enum.KeyCode.W] then
-		thr = 1
-	elseif keys[Enum.KeyCode.S] then
-		thr = -1
-	end
-	if keys[Enum.KeyCode.Up] then
-		pitch = 1
-	elseif keys[Enum.KeyCode.Down] then
-		pitch = -1
-	end
-	if keys[Enum.KeyCode.Left] then
-		roll = -1
-	elseif keys[Enum.KeyCode.Right] then
-		roll = 1
-	end
-	return thr, pitch, roll
-end
-
 local function planeOf(): (Model?, BasePart?)
-	local character = player.Character
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	local seat = humanoid and humanoid.SeatPart
-	if not seat then
+	local folder = workspace:FindFirstChild("SkyPlanes")
+	if not folder then
 		return nil, nil
 	end
-	local model = seat:FindFirstAncestorOfClass("Model")
-	if not model or model:GetAttribute("SkyPlane") ~= true then
-		return nil, nil
+	for _, model in folder:GetChildren() do
+		if model:IsA("Model") and model:GetAttribute("Pilot") == player.UserId then
+			local root = model.PrimaryPart
+			if root then
+				return model, root
+			end
+		end
 	end
-	local root = model.PrimaryPart
-	if not root then
-		return nil, nil
-	end
-	return model, root
+	return nil, nil
 end
 
 RunService.Heartbeat:Connect(function(dt)
 	local model, root = planeOf()
 	if not model or not root then
+		if riding then
+			local character = player.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			local cam = workspace.CurrentCamera
+			if cam and humanoid then
+				cam.CameraSubject = humanoid
+			end
+		end
 		gui.Enabled = false
 		riding = nil
 		state = nil
@@ -217,13 +169,39 @@ RunService.Heartbeat:Connect(function(dt)
 		riding = model
 		gear = true
 		flaps = false
+		stick = { thr = 0, pitch = 0, roll = 0 }
 		state = Flight.blank(root.Position.X, root.Position.Y, root.Position.Z)
 		state.altitude = math.max(0, root.Position.Y - Flight.field.ground)
+		local cam = workspace.CurrentCamera
+		if cam then
+			cam.CameraSubject = root
+		end
 	end
+	local stepDt = math.clamp(dt, 0, 0.1)
+	if keys[Enum.KeyCode.W] then
+		stick.thr = math.clamp(stick.thr + stepDt * 0.5, 0, 1)
+	elseif keys[Enum.KeyCode.S] then
+		stick.thr = math.clamp(stick.thr - stepDt * 0.5, 0, 1)
+	end
+	if keys[Enum.KeyCode.Up] then
+		stick.pitch = math.clamp(stick.pitch + stepDt * 18, -20, 22)
+	elseif keys[Enum.KeyCode.Down] then
+		stick.pitch = math.clamp(stick.pitch - stepDt * 18, -20, 22)
+	end
+	if keys[Enum.KeyCode.Left] then
+		stick.roll = math.clamp(stick.roll - stepDt * 24, -35, 35)
+	elseif keys[Enum.KeyCode.Right] then
+		stick.roll = math.clamp(stick.roll + stepDt * 24, -35, 35)
+	end
+	state.throttle = stick.thr
+	state.pitch = stick.pitch
+	state.roll = stick.roll
 	state.gear = gear
 	state.flaps = flaps
-	local thr, pitch, roll = axis()
-	state = Flight.step(state, math.clamp(dt, 0, 0.1), thr, pitch, roll)
+	state = Flight.step(state, stepDt, 0, 0, 0)
+	state.throttle = stick.thr
+	state.pitch = stick.pitch
+	state.roll = stick.roll
 	state.gear = gear
 	state.flaps = flaps
 	local pos = Vector3.new(state.x, Flight.field.ground + state.altitude, state.z)
