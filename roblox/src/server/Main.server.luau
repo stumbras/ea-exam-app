@@ -59,6 +59,8 @@ type Profile = {
 	appLevel: number?,
 	reels: { [string]: boolean }?,
 	freeReelDay: number?,
+	bonusDay: number?,
+	loginStreak: number?,
 }
 local profiles: { [Player]: Profile } = {}
 local rounds: { [Player]: any } = {}
@@ -133,6 +135,8 @@ local function collectApp(plr: Player, p: Profile)
 	end
 	p.reels = reels
 	p.freeReelDay = plr:GetAttribute("FreeReelDay") or p.freeReelDay
+	p.bonusDay = plr:GetAttribute("BonusDay") or p.bonusDay
+	p.loginStreak = plr:GetAttribute("LoginStreak") or p.loginStreak
 end
 
 -- Put saved island data back on the player when they join.
@@ -145,6 +149,8 @@ local function restoreApp(plr: Player, p: Profile)
 	if p.freeReelDay then
 		plr:SetAttribute("FreeReelDay", p.freeReelDay)
 	end
+	plr:SetAttribute("BonusDay", p.bonusDay or 0)
+	plr:SetAttribute("LoginStreak", p.loginStreak or 0)
 end
 
 local function save(plr: Player)
@@ -191,6 +197,7 @@ Players.PlayerAdded:Connect(function(plr)
 	profiles[plr] = p
 	restoreApp(plr, p)
 	refresh(plr)
+	plr:SetAttribute("ProfileLoaded", true)
 	plr.CharacterAdded:Connect(function(ch)
 		Hub.title(ch, plr)
 	end)
