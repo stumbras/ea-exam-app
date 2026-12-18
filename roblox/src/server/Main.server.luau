@@ -62,6 +62,7 @@ type Profile = {
 	bonusDay: number?,
 	loginStreak: number?,
 	vipTicketDay: number?,
+	skyDone: { [string]: boolean }?,
 }
 local profiles: { [Player]: Profile } = {}
 local rounds: { [Player]: any } = {}
@@ -142,6 +143,13 @@ local function collectApp(plr: Player, p: Profile)
 	if type(vipDay) == "number" then
 		p.vipTicketDay = vipDay
 	end
+	local sky = p.skyDone or {}
+	for k, v in plr:GetAttributes() do
+		if string.sub(k, 1, 8) == "SkyDone_" and v == true then
+			sky[string.sub(k, 9)] = true
+		end
+	end
+	p.skyDone = sky
 end
 
 -- Put saved island data back on the player when they join.
@@ -157,6 +165,9 @@ local function restoreApp(plr: Player, p: Profile)
 	plr:SetAttribute("BonusDay", p.bonusDay or 0)
 	plr:SetAttribute("LoginStreak", p.loginStreak or 0)
 	plr:SetAttribute("VipTicketDay", p.vipTicketDay or 0)
+	for id in p.skyDone or {} do
+		plr:SetAttribute("SkyDone_" .. id, true)
+	end
 end
 
 local function save(plr: Player)
@@ -189,6 +200,10 @@ Players.PlayerAdded:Connect(function(plr)
 	local gl = Instance.new("IntValue")
 	gl.Name = "Genius Level"
 	gl.Parent = ls
+	local ver = Instance.new("IntValue")
+	ver.Name = "Version"
+	ver.Value = game.PlaceVersion
+	ver.Parent = ls
 	local ok, saved = false, nil :: any
 	if store then
 		ok, saved = retry(function()

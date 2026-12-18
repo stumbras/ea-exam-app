@@ -10,7 +10,7 @@ local ZONES = {
 	{ name = "Quiz", pos = Vector3.new(0, 2, 0), tip = "Start here. Answer questions to earn tickets and XP." },
 	{ name = "Math Arena", pos = Vector3.new(-60, 2, 0), tip = "Race cars by answering math." },
 	{ name = "Brain Battle", pos = Vector3.new(-26, 2, 16), tip = "Stand on the gold pad and tap Battle vs bots." },
-	{ name = "Sky Pilot", pos = Vector3.new(160, 2, 0), tip = "Fly through rings. Learn lift and thrust." },
+	{ name = "Sky Pilot", pos = Vector3.new(0, 2, -28), tip = "Stand on the blue pad and tap Sky Pilot." },
 	{ name = "Volt Drive", pos = Vector3.new(-160, 2, 0), tip = "Drive the EV and charge it." },
 	{ name = "City", pos = Vector3.new(0, 2, 90), tip = "Explore the city freely." },
 	{ name = "Reward Theater", pos = Vector3.new(0, 2, -30), tip = "Spend tickets on fun reels." },

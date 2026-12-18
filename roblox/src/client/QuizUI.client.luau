@@ -231,6 +231,10 @@ closeBtn.Activated:Connect(function()
 	exitRound()
 end)
 
+Hud.listen(function(blocked)
+	openBtn.Visible = not blocked
+end)
+
 openBtn.Activated:Connect(function()
 	SoundPlayer.play("click")
 	if inRound then

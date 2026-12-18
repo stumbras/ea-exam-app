@@ -93,7 +93,13 @@ local function addButton(text: string, callback: () -> ())
 	local c = Instance.new("UICorner")
 	c.CornerRadius = UDim.new(0, 10)
 	c.Parent = b
-	b.Activated:Connect(callback)
+	local readyAt = os.clock() + 0.45
+	b.Activated:Connect(function()
+		if os.clock() < readyAt then
+			return
+		end
+		callback()
+	end)
 end
 
 local function hide()
@@ -110,6 +116,13 @@ openEv.OnClientEvent:Connect(function(data)
 	clearList()
 	title.Text = tostring(data.title or "Genius Shorts")
 	body.Text = tostring(data.body or "")
+	if data.kind == "read" then
+		body.TextSize = 28
+		body.TextYAlignment = Enum.TextYAlignment.Center
+	else
+		body.TextSize = 18
+		body.TextYAlignment = Enum.TextYAlignment.Top
+	end
 	Hud.claim("activity")
 	frame.Visible = true
 	if data.kind == "menu" and type(data.items) == "table" then

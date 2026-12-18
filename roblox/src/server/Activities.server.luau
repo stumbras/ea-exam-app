@@ -71,42 +71,58 @@ local function sendJob(plr, id)
 	})
 end
 
+local shownAt = {}
+
+local function tooSoon(plr): boolean
+	local at = shownAt[plr]
+	return at ~= nil and os.clock() - at < 0.45
+end
+
+local function markShown(plr)
+	shownAt[plr] = os.clock()
+end
+
 local function sendShortList(plr)
 	local items = {}
 	for _, short in Shorts.all() do
 		table.insert(items, { label = short.emoji .. " " .. short.title, action = "short:" .. short.id })
 	end
+	markShown(plr)
 	openEv:FireClient(plr, {
 		kind = "menu",
 		title = "Genius Shorts",
-		body = "Read the facts, then take the quick check.",
+		body = "Watch each fact. The check comes after the last one.",
 		items = items,
 	})
 end
 
-local function sendShort(plr, id)
-	local short = Shorts.get(id)
-	if not short then
+local sendCheck
+
+local function sendShort(plr, id, step)
+	local page = Shorts.page(id, step or 1)
+	if not page then
 		return
 	end
-	local lines = {}
-	for _, fact in short.facts do
-		table.insert(lines, "• " .. fact)
+	if page.kind == "check" then
+		sendCheck(plr, id)
+		return
 	end
+	markShown(plr)
 	openEv:FireClient(plr, {
 		kind = "read",
-		title = short.emoji .. " " .. short.title,
-		body = table.concat(lines, "\n"),
-		button = "Quick check",
-		action = "shortq:" .. short.id,
+		title = page.title,
+		body = page.body,
+		button = page.button,
+		action = page.action,
 	})
 end
 
-local function sendCheck(plr, id)
+sendCheck = function(plr, id)
 	local short = Shorts.get(id)
 	if not short then
 		return
 	end
+	markShown(plr)
 	openEv:FireClient(plr, {
 		kind = "ask",
 		title = short.title,
@@ -158,16 +174,31 @@ press.OnServerEvent:Connect(function(plr, action)
 	if type(action) ~= "string" or not plr.Parent then
 		return
 	end
+	if tooSoon(plr) and action ~= "career" and action ~= "shorts" and action ~= "battle" then
+		return
+	end
 	if action == "career" then
 		sendCareer(plr)
+		markShown(plr)
 	elseif string.sub(action, 1, 7) == "career:" then
 		sendJob(plr, string.sub(action, 8))
+		markShown(plr)
 	elseif action == "shorts" then
 		sendShortList(plr)
-	elseif string.sub(action, 1, 6) == "short:" then
-		sendShort(plr, string.sub(action, 7))
 	elseif string.sub(action, 1, 7) == "shortq:" then
-		sendCheck(plr, string.sub(action, 8))
+		local id = string.sub(action, 8)
+		local page = Shorts.page(id, 99)
+		if page and page.kind == "check" then
+			sendCheck(plr, id)
+		end
+	elseif string.sub(action, 1, 6) == "short:" then
+		local rest = string.sub(action, 7)
+		local id, stepText = string.match(rest, "^([^:]+):(%d+)$")
+		if id and stepText then
+			sendShort(plr, id, tonumber(stepText))
+		else
+			sendShort(plr, rest, 1)
+		end
 	end
 end)
 
