@@ -1,0 +1,16 @@
+{
+  "note": "Snippet to merge into the sl-board upload metadata. Do not upload this file by itself. Add the class export to hq.js: export { CallCoachDO } from \"./call-coach-do.js\".",
+  "bindings_add": [
+    {
+      "type": "durable_object_namespace",
+      "name": "CALL_COACH",
+      "class_name": "CallCoachDO"
+    }
+  ],
+  "migrations_add": [
+    {
+      "tag": "v1-call-coach",
+      "new_sqlite_classes": ["CallCoachDO"]
+    }
+  ]
+}
