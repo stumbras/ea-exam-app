@@ -1139,8 +1139,7 @@ function kDriveView(v){const D=kDrv,k=KS();k.drive=k.drive||{best:0,rides:0};
    <div class="kpad kdrvbtns"><button class="kbtn big" data-k="dl">◀</button><button class="kbtn big kbrk" id="kbrk">🛑 Regen</button><button class="kbtn big" data-k="dhint">💡</button><button class="kbtn big" data-k="honk">${D.car[0]==="tk"?"💥":kHornIc()}</button><button class="kbtn big" data-k="dr">▶</button></div><div class="ksmall">Tap the left or right side of the road${KS().drive.tilt?" or tilt the phone":""}. Hold 🛑 to brake and recharge. 💡 = hint.</div></div>`;
   D.last=0;requestAnimationFrame(kDriveLoop)}
 function kDriveSteer(dir){if(!kDrv||kDrv.over)return;const nl=Math.max(0,Math.min(2,kDrv.lane+dir));if(nl!==kDrv.lane)kBeep("signal");kDrv.lane=nl}
-document.addEventListener("pointerdown",e=>{try{if(view!=="kids"||KV.scr!=="drive"||!e.target)return;if(e.target.id==="kbrk"||e.target.closest&&e.target.closest("#kbrk")){if(kDrv)kDrv.brake=true;return}if(e.target.id!=="kdrv")return;const r=e.target.getBoundingClientRect();kDriveSteer(e.clientX-r.left<r.width/2?-1:1);kLastAct=Date.now()}catch(_){}});
-["pointerup","pointercancel","pointerleave"].forEach(ev=>document.addEventListener(ev,()=>{if(kDrv)kDrv.brake=false},true));
+document.addEventListener("pointerdown",e=>{try{if(view!=="kids"||KV.scr!=="drive"||!e.target)return;if(e.target.id==="kbrk"||e.target.closest&&e.target.closest("#kbrk"))return;if(e.target.id!=="kdrv")return;const r=e.target.getBoundingClientRect();kDriveSteer(e.clientX-r.left<r.width/2?-1:1);kLastAct=Date.now()}catch(_){}});
 window.addEventListener("deviceorientation",e=>{if(!kDrv||e.gamma==null)return;const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0;let v=ang===90?e.beta:(ang===-90||ang===270)?-e.beta:e.gamma;if(v==null)return;kDrv.gRaw=v});
 document.addEventListener("keydown",e=>{try{if(view!=="kids"||KV.scr!=="drive")return;if(e.key==="ArrowLeft"){e.preventDefault();kDriveSteer(-1)}if(e.key==="ArrowRight"){e.preventDefault();kDriveSteer(1)}if(e.key==="ArrowDown"&&kDrv)kDrv.brake=true;if(e.key===" "){e.preventDefault();if(kDrv&&kDrv.car[0]==="tk")kTankFire();else kHorn()}}catch(_){}});
 document.addEventListener("keyup",e=>{if(e.key==="ArrowDown"&&kDrv)kDrv.brake=false});
@@ -1342,10 +1341,21 @@ const KSPX=[[1,"Which SpaceX rocket's first stage flies back and lands so it can
  [5,"To escape Earth's gravity completely, a spacecraft must reach about…","25,000 mph","2,500 mph","250 mph","250,000 mph","That speed is called escape velocity: about 11 kilometers per second."]];
 function kSpaceXQ(T){if(Math.random()<.3){const v=kPick([2,3,4,5]),s=kPick([10,20,30]);const Q=kMk("sci",`A rocket climbs ${v} km every 10 seconds. How high is it after ${s*3} seconds?`,v*s*3/10,kNear(v*s*3/10),`${s*3} seconds = ${s*3/10} chunks of 10 seconds. ${s*3/10} × ${v} = ${v*s*3/10} km.`);Q.key=Q.q;Q.cat="Rockets";return Q}
   let pool=KSPX.filter(x=>Math.abs(x[0]-T)<=1);if(pool.length<3)pool=KSPX;const it=kFresh(pool,x=>x[1]),Q=kMk("sci",it[1],it[2],it.slice(3,6),it[6]);Q.key=it[1];Q.cat="Rockets";return Q}
+/* Shared hold buttons: multi-touch + mouse/pointer, used by landing, Roadster, Orbit, drive brake, Tower Catch */
+function kHoldMake(sel,map,get,live){const S={p:{},t:{}},keys=[...new Set(Object.values(map))];
+  const btn=el=>el&&el.closest&&el.closest(sel);
+  const sync=()=>{const D=get();if(!D)return;const on={};keys.forEach(k=>on[k]=0);for(const m of Object.values(S.p))if(m)on[m]=1;for(const m of Object.values(S.t))if(m)on[m]=1;keys.forEach(k=>D[k]=!!on[k]);try{document.querySelectorAll(sel).forEach(b=>{const m=map[b.id];if(m)b.classList.toggle("on",!!on[m])})}catch(_){}};
+  const clear=()=>{S.p={};S.t={};const D=get();if(D)keys.forEach(k=>D[k]=false);try{document.querySelectorAll(sel).forEach(b=>b.classList.remove("on"))}catch(_){}};
+  document.addEventListener("pointerdown",e=>{try{if(!live())return;if(e.pointerType==="touch")return;const b=btn(e.target);if(!b)return;e.preventDefault();const m=map[b.id];if(!m)return;S.p[e.pointerId]=m;try{b.setPointerCapture&&b.setPointerCapture(e.pointerId)}catch(_){}sync();kLastAct=Date.now()}catch(_){}});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>document.addEventListener(ev,e=>{if(e.pointerType==="touch")return;if(S.p[e.pointerId]){delete S.p[e.pointerId];sync()}},true));
+  document.addEventListener("touchstart",e=>{try{if(!live())return;let hit=0;for(const t of e.changedTouches){const b=btn(t.target);if(!b)continue;const m=map[b.id];if(!m)continue;S.t[t.identifier]=m;hit=1}if(hit){e.preventDefault();sync();kLastAct=Date.now()}}catch(_){}},{passive:false});
+  ["touchend","touchcancel"].forEach(ev=>document.addEventListener(ev,e=>{try{let hit=0;for(const t of e.changedTouches){if(S.t[t.identifier]){delete S.t[t.identifier];hit=1}}if(hit){e.preventDefault();sync()}}catch(_){}},{passive:false}));
+  return{sync,clear,S}}
 /* Booster Landing: hold thrust to slow down, steer onto the pad */
 /* Booster Landing lives in kids_land.js */
-const kLHold={};document.addEventListener("pointerdown",e=>{try{if(view!=="kids"||KV.scr!=="land"||!kLnd)return;const b=e.target.closest&&e.target.closest(".lhold");if(!b)return;e.preventDefault();const m={lthr:"thr",lleft:"left",lright:"right"}[b.id];if(!m)return;kLnd[m]=true;kLHold[e.pointerId]=m;try{b.releasePointerCapture&&b.releasePointerCapture(e.pointerId)}catch(_){}kLastAct=Date.now()}catch(_){}});
-["pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,e=>{if(!kLnd)return;const m=kLHold[e.pointerId];if(m){kLnd[m]=false;delete kLHold[e.pointerId]}},true));
+const kLHoldApi=kHoldMake(".lhold",{lthr:"thr",lleft:"left",lright:"right"},()=>kLnd,()=>view==="kids"&&KV.scr==="land"&&kLnd&&!kLnd.over);
+function kLHoldClear(){kLHoldApi.clear()}
+kHoldMake("#kbrk,.kbrk",{kbrk:"brake"},()=>kDrv,()=>view==="kids"&&KV.scr==="drive"&&kDrv&&!kDrv.over);
 document.addEventListener("keydown",e=>{if(view!=="kids"||KV.scr!=="land"||!kLnd)return;if(e.key===" "||e.key==="ArrowUp"){e.preventDefault();kLnd.thr=true}if(e.key==="ArrowLeft")kLnd.left=true;if(e.key==="ArrowRight")kLnd.right=true});
 document.addEventListener("keyup",e=>{if(!kLnd)return;if(e.key===" "||e.key==="ArrowUp")kLnd.thr=false;if(e.key==="ArrowLeft")kLnd.left=false;if(e.key==="ArrowRight")kLnd.right=false});
 /* answer by voice: say the answer instead of tapping (Chrome on Android supports speech recognition) */
