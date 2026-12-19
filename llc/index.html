@@ -134,7 +134,7 @@
 <input type="hidden" name="service" value="checklist-2027">
 <input type="hidden" name="page" value="/">
 <label for="clist">Email</label><input id="clist" name="email" type="email" required maxlength="190" autocomplete="email">
-<button class="btn btn-main" type="submit">Email me the checklist</button>
+<div class="cf-ts"></div><button class="btn btn-main" type="submit">Email me the checklist</button>
 </form>
 <p class="note">Please don't send a Social Security number.</p>
 </div>
@@ -157,7 +157,7 @@
 <label for="qphone">Phone (optional)</label><input id="qphone" name="mobile" type="tel" maxlength="40" autocomplete="tel">
 <label for="qservice">Service</label><select id="qservice" name="service" required><option value="">Choose a service</option><option value="individual">Individual or family return — from $124</option><option value="self-employed">Self-employed or gig income — +$98 per business</option><option value="investments">Investments, stocks, or crypto — from +$52</option><option value="rental">Rental property — +$93 each</option><option value="nonresident">Nonresident return (1040-NR) — $175</option><option value="expat">Expat return — from $206</option><option value="business-return">Partnership or S corporation — $510</option><option value="itin">ITIN with a return we prepare — $155 first person</option><option value="gambling">Casino or gambling winnings — price confirmed first</option><option value="irs-letter">IRS notice review — $77</option><option value="bookkeeping">Monthly bookkeeping — from $155/month</option><option value="cleanup">Bookkeeping cleanup — $41/hour</option><option value="other">Something else — price confirmed first</option></select>
 <label for="qmsg">Message</label><textarea id="qmsg" name="message" required maxlength="2000"></textarea>
-<button class="btn btn-main" type="submit">Send</button>
+<div class="cf-ts"></div><button class="btn btn-main" type="submit">Send</button>
 </form>
 </div></section>
 <section class="xperts" aria-label="Our specialties"><div class="wrap"><p class="kicker">Specialists, not generalists</p><h2>The tax experts for the cases others turn away</h2><div class="xg">
@@ -284,5 +284,6 @@ var portal = document.getElementById("client-portal");
 var url = (CLIENT_PORTAL_URL || SECURE_UPLOAD_URL || "");
 // header Client portal now goes to /portal (client + partner sign-in)
 </script>
-<script src="/assist.js" defer></script></body>
+<script src="/assist.js" defer></script><script type="module">import{TURNSTILE_SITE_KEY as K}from"/config.js";if(K){var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=function(){document.querySelectorAll(".cf-ts").forEach(function(el){window.turnstile.render(el,{sitekey:K})})};document.head.appendChild(s)}</script>
+</body>
 </html>

@@ -50,7 +50,7 @@
 <input type="hidden" name="service" value="itin">
 <input type="hidden" name="page" value="/itin-services">
 <label for="itin-email">Email</label><input id="itin-email" name="email" type="email" required maxlength="190" autocomplete="email">
-<button class="btn btn-main" type="submit">Email me about my ITIN</button>
+<div class="cf-ts"></div><button class="btn btn-main" type="submit">Email me about my ITIN</button>
 </form>
 <p class="note">Please don't send a Social Security number or a passport.</p>
 <div class="row"><a class="btn btn-main" href="/get-started">Start your return</a><a class="btn btn-line" href="/contact" style="color:#0F1B2D;border-color:#5B6B82">Text or email us</a></div></div></section>
@@ -168,5 +168,6 @@ var portal = document.getElementById("client-portal");
 var url = (CLIENT_PORTAL_URL || SECURE_UPLOAD_URL || "");
 // header Client portal now goes to /portal (client + partner sign-in)
 </script>
-<script src="/assist.js" defer></script></body>
+<script src="/assist.js" defer></script><script type="module">import{TURNSTILE_SITE_KEY as K}from"/config.js";if(K){var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=function(){document.querySelectorAll(".cf-ts").forEach(function(el){window.turnstile.render(el,{sitekey:K})})};document.head.appendChild(s)}</script>
+</body>
 </html>

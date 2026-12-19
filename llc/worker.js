@@ -174,8 +174,7 @@ async function partnerLead(req, env) {
   if (errors.length) return html("Please check the form", `<ul>${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul><p><a href="/partners#join">Back to the form</a></p>`, 400);
   const siteKey = String(env.TURNSTILE_SITE_KEY || "").trim();
   const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
-  if (siteKey || secret) {
-    if (!siteKey || !secret) return html("Form protection is not finished", `<p><a href="mailto:info@solvinglifellc.com?subject=Founding%20partner">Email info@solvinglifellc.com</a></p>`, 503);
+  if (siteKey && secret) {
     if (!(await verifyTurnstile(secret, String(form.get("cf-turnstile-response") || ""), req.headers.get("cf-connecting-ip") || ""))) {
       return html("Please confirm you are a person", "<p>The check did not pass. Try the form again.</p>", 400);
     }
@@ -398,8 +397,7 @@ async function waitlist(req, env) {
   if (errors.length) return html("Please check the form", `<ul>${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul><p><a href="/">Back</a></p>`, 400);
   const siteKey = String(env.TURNSTILE_SITE_KEY || "").trim();
   const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
-  if (siteKey || secret) {
-    if (!siteKey || !secret) return html("Form protection is not finished", `<p><a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a></p>`, 503);
+  if (siteKey && secret) {
     if (!(await verifyTurnstile(secret, String(form.get("cf-turnstile-response") || ""), req.headers.get("cf-connecting-ip") || ""))) {
       return html("Please confirm you are a person", "<p>The check did not pass. Try the form again.</p>", 400);
     }
@@ -500,8 +498,7 @@ async function intake(req, env) {
 
   const siteKey = String(env.TURNSTILE_SITE_KEY || "").trim();
   const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
-  if (siteKey || secret) {
-    if (!siteKey || !secret) return html("Form protection is not finished", "<p>Text or email us and we will take your request directly.</p>", 503);
+  if (siteKey && secret) {
     const token = String(form.get("cf-turnstile-response") || "");
     const ok = await verifyTurnstile(secret, token, req.headers.get("cf-connecting-ip") || "");
     if (!ok) return html("Please confirm you are a person", `<p>The check did not pass. Try the form again, or text ${esc(TEXT_NUMBER_DISPLAY)}.</p>`, 400);

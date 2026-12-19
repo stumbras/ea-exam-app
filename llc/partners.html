@@ -168,7 +168,7 @@
 <label>Do you have an EFIN? <select name="has_efin" required><option value="">Choose</option><option value="yes">Yes</option><option value="applied">Applied</option><option value="not_yet">Not yet</option></select></label>
 <label>Anything you want us to know (optional) <textarea name="message" rows="3" placeholder="Please don't include SSN, PTIN or EFIN numbers."></textarea></label>
 <label class="check"><input type="checkbox" name="agree" value="yes" required> Email me about the partner program. I can unsubscribe anytime.</label>
-<button class="btn btn-main" type="submit">Join the waitlist, free</button>
+<div class="cf-ts"></div><button class="btn btn-main" type="submit">Join the waitlist, free</button>
 </form><aside class="pj-aside">
 <img src="/img/cristy-esplanada.jpg" alt="Cristy Esplanada, co-owner of Solving Life LLC" width="96" height="96" loading="lazy">
 <h3>What happens next</h3>
@@ -288,5 +288,6 @@ var portal = document.getElementById("client-portal");
 var url = (CLIENT_PORTAL_URL || SECURE_UPLOAD_URL || "");
 // header Client portal now goes to /portal (client + partner sign-in)
 </script>
-<script src="/assist.js" defer></script></body>
+<script src="/assist.js" defer></script><script type="module">import{TURNSTILE_SITE_KEY as K}from"/config.js";if(K){var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=function(){document.querySelectorAll(".cf-ts").forEach(function(el){window.turnstile.render(el,{sitekey:K})})};document.head.appendChild(s)}</script>
+</body>
 </html>

@@ -38,7 +38,7 @@ export const PARTNER_AGREEMENT_URL = "";
 export const PARTNER_LOGIN_URL = "https://sltax-partner-staging-web.linaskerbelis.workers.dev/partner/login";
 
 /** Cloudflare Turnstile site key (public). The secret is the Worker secret TURNSTILE_SECRET_KEY. */
-export const TURNSTILE_SITE_KEY = "";
+export const TURNSTILE_SITE_KEY = "0x4AAAAAAG4Hi7ZDKENq8wRB";
 
 export const TEXT_NUMBER_DISPLAY = "(720) 640-1644";
 export const TEXT_NUMBER_TEL = "+17206401644";
