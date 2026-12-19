@@ -5,7 +5,7 @@
    short sessions add up. Missed day: next day's goal doubles (30 -> 60 -> 120 max); a met day resets it to 30.
    Reports go to sync.solvinglifewith.com /api/kidsgoal; HQ emails the owner at 9 PM Denver time when a day is missed. */
 (function(){
-  const STUDY=new Set(["genius","learn","term","mine","jobs","music","hosp","show","brain","body","cyber","court","biz","desk","gui","powers"]);
+  const STUDY=new Set(["genius","learn","term","mine","jobs","music","hosp","show","brain","body","cyber","court","biz","desk","gui","powers","read","readq"]);
   /* Owner Dec 14: "games count for 50 percent because most games have studying component built in". Menus, rewards, videos and settings count 0. */
   const NONE=new Set(["home","hub","setup","rewards","reward","rwreel","shorts","short","trophies","sounds","badges","grown","res","capres","cert"]);
   const weight=()=>{try{if(typeof KBT!=="undefined"&&KBT)return 1}catch(_){}try{const s=KV.scr;if(!s||NONE.has(s))return 0;return STUDY.has(s)?1:0.5}catch(_){return 0}};
