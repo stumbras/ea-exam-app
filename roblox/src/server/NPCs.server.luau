@@ -40,12 +40,27 @@ local function makeBot(bot, position)
 	weld.Part1 = head
 	weld.Parent = root
 
+	-- Keeps the bot standing up while it still moves freely (only rotation is constrained).
+	local att = Instance.new("Attachment")
+	att.Name = "UprightAttachment"
+	att.Parent = root
+	local upright = Instance.new("AlignOrientation")
+	upright.Name = "Upright"
+	upright.Mode = Enum.OrientationAlignmentMode.OneAttachment
+	upright.Attachment0 = att
+	upright.RigidityEnabled = true
+	upright.CFrame = CFrame.new()
+	upright.Parent = root
+	humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+	humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+
 	model.PrimaryPart = root
 	model.Parent = workspace
 
 	local gui = Instance.new("BillboardGui")
 	gui.Size = UDim2.fromOffset(120, 40)
-	gui.StudsOffset = Vector3.new(0, 3.5, 0)
+	gui.StudsOffset = Vector3.new(0, 4.2, 0)
+	gui.MaxDistance = 28
 	gui.Parent = head
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
@@ -92,6 +107,10 @@ task.spawn(function()
 					local offset = Vector3.new(math.random(-6, 6), 0, math.random(-6, 6))
 					if offset.Magnitude > 0 then
 						root.AssemblyLinearVelocity = offset.Unit * 3
+						local upright = root:FindFirstChild("Upright")
+						if upright and upright:IsA("AlignOrientation") then
+							upright.CFrame = CFrame.lookAt(Vector3.zero, offset.Unit)
+						end
 					end
 				end
 			end

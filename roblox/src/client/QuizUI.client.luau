@@ -17,7 +17,9 @@ local gui = Instance.new("ScreenGui")
 gui.Name = "BecomingGenius"
 gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
+gui.DisplayOrder = 50
 gui.Parent = player:WaitForChild("PlayerGui")
+local Hud = require(script.Parent:WaitForChild("Hud"))
 
 local function setPlayerList(visible: boolean)
 	pcall(function()
@@ -31,13 +33,14 @@ local NAVY = Color3.fromRGB(30, 27, 75)
 local WHITE = Color3.new(1, 1, 1)
 
 local openBtn = Instance.new("TextButton")
-openBtn.Size = UDim2.fromOffset(150, 54)
-openBtn.Position = UDim2.new(0, 12, 1, -70)
+openBtn.Size = UDim2.fromOffset(120, 44)
+openBtn.Position = UDim2.new(0, 12, 0, 12)
 openBtn.BackgroundColor3 = GOLD
 openBtn.TextColor3 = NAVY
 openBtn.Font = Enum.Font.FredokaOne
 openBtn.TextScaled = true
 openBtn.Text = "📚 Study"
+openBtn.ZIndex = 1
 openBtn.Parent = gui
 Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 14)
 
@@ -123,7 +126,10 @@ local function button(text: string, color: Color3?, onClick: () -> ())
 	b.LayoutOrder = order
 	b.Parent = scroll
 	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 12)
-	b.Activated:Connect(onClick)
+	b.Activated:Connect(function()
+		SoundPlayer.play("click")
+		onClick()
+	end)
 end
 
 local menu: () -> ()
@@ -132,6 +138,7 @@ local start: (string, string) -> ()
 local function exitRound()
 	inRound = false
 	frame.Visible = false
+	Hud.set("quiz", false)
 	clear()
 	setPlayerList(true)
 end
@@ -191,6 +198,7 @@ end
 
 start = function(subject: string, subjectName: string)
 	inRound = true
+	Hud.claim("quiz")
 	frame.Visible = true
 	setPlayerList(false)
 	clear()
@@ -207,6 +215,7 @@ end
 
 menu = function()
 	inRound = false
+	Hud.claim("quiz")
 	frame.Visible = true
 	clear()
 	label("🧠 Becoming Genius", 50, GOLD)
@@ -218,17 +227,30 @@ menu = function()
 	end
 end
 
-closeBtn.Activated:Connect(exitRound)
+closeBtn.Activated:Connect(function()
+	SoundPlayer.play("click")
+	exitRound()
+end)
+
+Hud.listen(function(blocked)
+	openBtn.Visible = not blocked
+end)
 
 openBtn.Activated:Connect(function()
+	SoundPlayer.play("click")
 	if inRound then
 		-- Safe exit: hide panel, round ends on server timeout / next StartRound
 		exitRound()
 	elseif frame.Visible then
 		frame.Visible = false
+		Hud.set("quiz", false)
 	else
 		menu()
 	end
+end)
+
+task.delay(1, function()
+	SoundPlayer.play("click")
 end)
 
 OpenSubject.OnClientEvent:Connect(function(subject: string)

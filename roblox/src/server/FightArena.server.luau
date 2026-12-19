@@ -41,8 +41,23 @@ function FightArena.spawnBot(pos)
 	head.Name = "Head"
 	head.Size = Vector3.new(1.5, 1.5, 1.5)
 	head.Position = pos + Vector3.new(0, 2.2, 0)
-	head.Color = Color3.fromRGB(255, 200, 180)
+	head.Color = Color3.fromRGB(170, 175, 185) -- metal robot head
+	head.Material = Enum.Material.Metal
 	head.Parent = bot
+	-- Glowing eye strip so the bots read clearly as robots, not people.
+	local eyes = Instance.new("Part")
+	eyes.Name = "Eyes"
+	eyes.Size = Vector3.new(1.2, 0.3, 0.1)
+	eyes.CFrame = head.CFrame * CFrame.new(0, 0.15, -0.8)
+	eyes.Color = Color3.fromRGB(80, 220, 255)
+	eyes.Material = Enum.Material.Neon
+	eyes.CanCollide = false
+	eyes.Massless = true
+	eyes.Parent = bot
+	local eyeWeld = Instance.new("WeldConstraint")
+	eyeWeld.Part0 = head
+	eyeWeld.Part1 = eyes
+	eyeWeld.Parent = eyes
 	local weld = Instance.new("WeldConstraint")
 	weld.Parent = head
 	weld.Part0 = torso

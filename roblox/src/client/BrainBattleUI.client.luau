@@ -13,15 +13,20 @@ local BattleAnswer = remotes:WaitForChild("BattleAnswer")
 local AddBots = remotes:WaitForChild("AddBots")
 local BattleUpdate = remotes:WaitForChild("BattleUpdate")
 local BattleEnd = remotes:WaitForChild("BattleEnd")
+local LeaveBattle = remotes:WaitForChild("LeaveBattle")
+local Hud = require(script.Parent:WaitForChild("Hud"))
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "BrainBattleUI"
 gui.ResetOnSpawn = false
+gui.DisplayOrder = 50
 gui.Parent = player:WaitForChild("PlayerGui")
 
 local frame = Instance.new("Frame")
-frame.Size = UDim2.fromOffset(420, 520)
-frame.Position = UDim2.new(0.5, -210, 0.5, -260)
+frame.AnchorPoint = Vector2.new(0.5, 0.5)
+frame.Size = UDim2.new(0.94, 0, 0.46, 0)
+frame.Position = UDim2.fromScale(0.5, 0.55)
+frame.ZIndex = 2
 frame.BackgroundColor3 = Color3.fromRGB(20, 20, 40)
 frame.Visible = false
 frame.Parent = gui
@@ -30,9 +35,47 @@ local corner = Instance.new("UICorner")
 corner.Parent = frame
 corner.CornerRadius = UDim.new(0, 12)
 
+local timerFill = Instance.new("Frame")
+timerFill.Name = "TimerFill"
+timerFill.BackgroundColor3 = Color3.fromRGB(250, 204, 21)
+timerFill.BorderSizePixel = 0
+timerFill.Size = UDim2.fromScale(1, 1)
+timerFill.Parent = Instance.new("Frame")
+local timerBack = timerFill.Parent :: Frame
+timerBack.Name = "Timer"
+timerBack.BackgroundColor3 = Color3.fromRGB(60, 60, 90)
+timerBack.BorderSizePixel = 0
+timerBack.Position = UDim2.new(0, 12, 0, 52)
+timerBack.Size = UDim2.new(1, -24, 0, 10)
+timerBack.Parent = frame
+
+local timerToken = 0
+local function startTimer()
+	timerToken += 1
+	local mine = timerToken
+	local t0 = os.clock()
+	task.spawn(function()
+		while mine == timerToken and frame.Visible do
+			local left = math.max(0, 15 - (os.clock() - t0))
+			timerFill.Size = UDim2.fromScale(left / 15, 1)
+			if left <= 0 then
+				break
+			end
+			task.wait(0.1)
+		end
+	end)
+end
+
+local function hideBattle()
+	frame.Visible = false
+	timerToken += 1
+	Hud.set("battle", false)
+end
+
 local title = Instance.new("TextLabel")
 title.Parent = frame
-title.Size = UDim2.new(1, 0, 0, 50)
+title.Position = UDim2.new(0, 78, 0, 0)
+title.Size = UDim2.new(1, -90, 0, 40)
 title.BackgroundTransparency = 1
 title.Text = "🧠 Brain Battle"
 title.TextScaled = true
@@ -41,8 +84,8 @@ title.TextColor3 = Color3.fromRGB(250, 204, 21)
 
 local info = Instance.new("TextLabel")
 info.Parent = frame
-info.Size = UDim2.new(1, -20, 0, 80)
-info.Position = UDim2.new(0, 10, 0, 55)
+info.Size = UDim2.new(1, -20, 0, 28)
+info.Position = UDim2.new(0, 10, 0, 42)
 info.BackgroundTransparency = 1
 info.Text = "Walk to the arena or press Join"
 info.TextScaled = true
@@ -52,8 +95,8 @@ info.TextWrapped = true
 
 local questionLabel = Instance.new("TextLabel")
 questionLabel.Parent = frame
-questionLabel.Size = UDim2.new(1, -20, 0, 100)
-questionLabel.Position = UDim2.new(0, 10, 0, 140)
+questionLabel.Size = UDim2.new(1, -20, 0, 56)
+questionLabel.Position = UDim2.new(0, 10, 0, 72)
 questionLabel.BackgroundTransparency = 1
 questionLabel.Text = ""
 questionLabel.TextScaled = true
@@ -63,29 +106,52 @@ questionLabel.TextWrapped = true
 
 local buttons = Instance.new("Frame")
 buttons.Parent = frame
-buttons.Size = UDim2.new(1, -20, 0, 180)
-buttons.Position = UDim2.new(0, 10, 0, 250)
+buttons.Size = UDim2.new(1, -20, 1, -140)
+buttons.Position = UDim2.new(0, 10, 0, 132)
 buttons.BackgroundTransparency = 1
+local grid = Instance.new("UIGridLayout")
+grid.CellSize = UDim2.new(0.48, 0, 0, 42)
+grid.CellPadding = UDim2.new(0.03, 0, 0, 8)
+grid.FillDirectionMaxCells = 2
+grid.SortOrder = Enum.SortOrder.LayoutOrder
+grid.Parent = buttons
 
 local function clearButtons()
 	for _, c in buttons:GetChildren() do
-		c:Destroy()
+		if c:IsA("TextButton") then
+			c:Destroy()
+		end
 	end
 end
 
-local function makeBtn(text, y, callback)
+local function makeBtn(text, callback)
 	local b = Instance.new("TextButton")
 	b.Parent = buttons
-	b.Size = UDim2.new(1, 0, 0, 40)
-	b.Position = UDim2.new(0, 0, 0, y)
 	b.BackgroundColor3 = Color3.fromRGB(59, 130, 246)
 	b.Text = text
 	b.TextScaled = true
 	b.Font = Enum.Font.GothamBold
 	b.TextColor3 = Color3.new(1, 1, 1)
+	b.TextWrapped = true
 	b.Activated:Connect(callback)
 	return b
 end
+
+local leaveBtn = Instance.new("TextButton")
+leaveBtn.Parent = frame
+leaveBtn.AnchorPoint = Vector2.new(0, 1)
+leaveBtn.Position = UDim2.new(0, 8, 1, -8)
+leaveBtn.ZIndex = 5
+leaveBtn.Size = UDim2.fromOffset(64, 32)
+leaveBtn.BackgroundColor3 = Color3.fromRGB(148, 163, 184)
+leaveBtn.Text = "Leave"
+leaveBtn.TextSize = 16
+leaveBtn.Font = Enum.Font.FredokaOne
+leaveBtn.TextColor3 = Color3.fromRGB(20, 20, 40)
+leaveBtn.Activated:Connect(function()
+	LeaveBattle:FireServer()
+	hideBattle()
+end)
 
 local openBtn = Instance.new("TextButton")
 openBtn.Parent = gui
@@ -96,21 +162,40 @@ openBtn.Text = "Battle"
 openBtn.TextScaled = true
 openBtn.Font = Enum.Font.FredokaOne
 openBtn.TextColor3 = Color3.fromRGB(20, 20, 40)
-openBtn.Activated:Connect(function()
-	frame.Visible = not frame.Visible
+local hudBlocked = false
+local function syncBattleButton()
+	openBtn.Visible = not frame.Visible and not hudBlocked
+end
+
+local showLobby
+
+Hud.listen(function(blocked)
+	hudBlocked = blocked
+	syncBattleButton()
 end)
 
-local function showLobby()
+openBtn.Activated:Connect(function()
+	if frame.Visible then
+		hideBattle()
+	else
+		Hud.claim("battle")
+		frame.Visible = true
+		showLobby()
+	end
+	syncBattleButton()
+end)
+
+showLobby = function()
 	clearButtons()
 	info.Text = "Join the lobby, add bots, then start"
 	questionLabel.Text = ""
-	makeBtn("Join Lobby", 0, function()
+	makeBtn("Join Lobby", function()
 		JoinBattle:FireServer()
 	end)
-	makeBtn("Add 2 Bots", 50, function()
+	makeBtn("Add 2 Bots", function()
 		AddBots:FireServer(2)
 	end)
-	makeBtn("Start Battle", 100, function()
+	makeBtn("Start Battle", function()
 		StartBattle:FireServer("sci")
 	end)
 end
@@ -123,8 +208,8 @@ local function showQuestion(q, index, total)
 	info.Text = string.format("Question %d of %d", index or 1, total or 7)
 	questionLabel.Text = q and (q.q or q.question or "...") or "..."
 	if q and q.choices then
-		for i, opt in ipairs(q.choices) do
-			makeBtn(tostring(opt), (i - 1) * 45, function()
+		for _, opt in q.choices do
+			makeBtn(tostring(opt), function()
 				local timeLeft = math.max(0, 15 - (os.clock() - startTime))
 				BattleAnswer:FireServer(opt, timeLeft)
 				clearButtons()
@@ -134,26 +219,39 @@ local function showQuestion(q, index, total)
 end
 
 BattleUpdate.OnClientEvent:Connect(function(data)
-	-- Only pop up for players who joined; others (e.g. solo bots being added) are left alone.
-	local involved = player:GetAttribute("InBattleLobby") or player:GetAttribute("InBattle")
-	if data.type ~= "lobby" and data.type ~= "score" and involved then
+	if type(data) ~= "table" then
+		return
+	end
+	if data.type == "busy" then
 		frame.Visible = true
+		clearButtons()
+		info.Text = tostring(data.text or "Battle in progress. You're next!")
+		questionLabel.Text = ""
+		return
+	end
+	if data.type == "start" or data.type == "next" then
+		Hud.claim("battle")
+		frame.Visible = true
+		startTimer()
+		showQuestion(data.question, data.index, data.total)
+		return
 	end
 	if data.type == "lobby" then
 		info.Text = "Lobby: " .. tostring(data.count or 0) .. " players"
-	elseif data.type == "start" or data.type == "next" then
-		showQuestion(data.question, data.index, data.total)
 	elseif data.type == "score" then
-		info.Text = (data.player or "") .. (data.correct and " correct!" or " wrong") .. " +" .. tostring(data.add or 0)
+		info.Text = (data.player or "") .. (if data.correct then " correct!" else " wrong") .. " +" .. tostring(data.add or 0)
 	end
 end)
 
 BattleEnd.OnClientEvent:Connect(function(data)
+	Hud.claim("battle")
+	frame.Visible = true
+	timerToken += 1
 	clearButtons()
 	info.Text = "Winner: " .. tostring(data.winner or "?")
 	questionLabel.Text = "Battle over!"
-	makeBtn("Close", 0, function()
-		frame.Visible = false
+	makeBtn("Close", function()
+		hideBattle()
 		showLobby()
 	end)
 end)

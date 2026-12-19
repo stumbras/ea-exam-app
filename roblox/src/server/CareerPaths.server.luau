@@ -3,7 +3,6 @@
 -- All parts must be used. Progression requires visiting each path.
 -- Ties into the main learning loop.
 
-local Players = game:GetService("Players")
 local CareerPaths = {}
 
 local CAREERS = {
@@ -75,13 +74,8 @@ function CareerPaths.build(parent)
 		label.TextColor3 = Color3.new(1, 1, 1)
 		label.Parent = gui
 
-		pad.Touched:Connect(function(hit)
-			local plr = Players:GetPlayerFromCharacter(hit.Parent)
-			if plr then
-				CareerPaths.markVisited(plr, career.id)
-				plr:SetAttribute("Coach", career.tip)
-			end
-		end)
+		pad:SetAttribute("ScreenButton", career.name)
+		pad:SetAttribute("ScreenAction", "career:" .. career.id)
 	end
 
 	-- Progress board

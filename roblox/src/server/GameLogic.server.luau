@@ -68,6 +68,9 @@ end
 -- Smart ticket: refund 1 ticket if player scores high in a premium activity
 function GameLogic.tryActivity(plr, activityKey)
 	local p = getProfile(plr)
+	if plr:GetAttribute("Vip") == true then
+		return true, p.tickets or 0
+	end
 	local ok, left = TicketGate.tryEnter(p.tickets or 0, activityKey)
 	if ok then
 		p.tickets = left
