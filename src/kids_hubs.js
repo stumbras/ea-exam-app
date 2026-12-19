@@ -2,7 +2,7 @@
 const KHUBS=[
  {k:"city",ic:"🌴",n:"Brick Bay City",sub:"Walk into buildings: chess, mahjong, arcade, game show, hacker HQ, airport, bank vault",g:"linear-gradient(135deg,#f97316,#db2777 55%,#7c3aed)",keys:["city"]},
  {k:"pschool",ic:"✈️",n:"Pilot School",sub:"Planes, jets, helicopters, rockets",g:"linear-gradient(135deg,#0ea5e9,#1d4ed8 60%,#1e1b4b)",keys:["pschool"]},
- {k:"learnhub",ic:"🎓",n:"Learning Center",sub:"Career Labs, Genius Hospital, Computer Academy, Quiz Show",g:"linear-gradient(135deg,#22c55e,#0f766e)",keys:["music","learn","term","mine","jobs"]},
+ {k:"learnhub",ic:"🎓",n:"Learning Center",sub:"5-Min Stories, Career Labs, Computer Academy, Quiz Show",g:"linear-gradient(135deg,#22c55e,#0f766e)",keys:["music","learn","term","mine","jobs","read"]},
  {k:"gameroom",ic:"🎮",n:"Game Room",sub:"Chess, Robot Chess, mahjong, Mars Colony",g:"linear-gradient(135deg,#a855f7,#4338ca)",keys:["chess","poker","mj","col"]},
  {k:"prog",ic:"📈",n:"My Progress",sub:"Prize goal, quests, skills, badges",g:"linear-gradient(135deg,#334155,#0f172a)",keys:[]}];
 function kHubNeg(H){try{return H.keys.some(id=>kNeglected(id))}catch(_){return false}}
