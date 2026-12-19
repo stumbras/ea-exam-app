@@ -96,14 +96,13 @@ function kMzView(v){const k=KS();if(!MZ)kMzNew();const e=esc,best=(k.mz||{}).bes
   const end=MZ.phase!=="fly";
   v.innerHTML=top+`<div class="kcard" style="padding:8px"><canvas id="mzc" width="340" height="440" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:14px;touch-action:none"></canvas>
     ${end?`<div style="text-align:center;margin-top:8px"><div class="kh">${e(MZ.msg)}</div><div class="ksmall" style="margin:4px 0 8px">${e(MZ.tip||"")}</div><button class="kbtn green" data-kmz="next" style="width:100%">${MZ.phase==="caught"?"⛽ Next level":"⛽ Try again"}</button></div>`
-     :`<div class="kmzpad"><button id="mzL" class="kbtn">◀</button><button id="mzB" class="kbtn red">🔥 BURN</button><button id="mzR" class="kbtn">▶</button></div>`}</div></div>`;
+     :`<div class="kmzpad"><button id="mzL" class="kbtn khold">◀</button><button id="mzB" class="kbtn khold red">🔥 BURN</button><button id="mzR" class="kbtn khold">▶</button></div>`}</div></div>`;
   const c=document.getElementById("mzc");if(!c)return;kMzDraw(c);if(end)return;
-  const hold=(id,key)=>{const b=document.getElementById(id);if(!b)return;const on=ev=>{ev.preventDefault();MZ[key]=1},off=ev=>{ev.preventDefault();MZ[key]=0};b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off)};
-  hold("mzL","L");hold("mzR","R");hold("mzB","burn");
   document.onkeydown=ev=>{if(!MZ||MZ.phase!=="fly")return;if(ev.key==="ArrowLeft")MZ.L=1;if(ev.key==="ArrowRight")MZ.R=1;if(ev.key===" "||ev.key==="ArrowUp"){MZ.burn=1;ev.preventDefault()}};
   document.onkeyup=ev=>{if(!MZ)return;if(ev.key==="ArrowLeft")MZ.L=0;if(ev.key==="ArrowRight")MZ.R=0;if(ev.key===" "||ev.key==="ArrowUp")MZ.burn=0};
   const id=++kMzLoopId;const loop=()=>{if(id!==kMzLoopId||!MZ||MZ.phase!=="fly"||KV.scr!=="tworld"||KV.co!=="mz"){document.onkeydown=null;document.onkeyup=null;return}const cv=document.getElementById("mzc");if(!cv)return;kMzStep();kMzDraw(cv);if(MZ.phase!=="fly"){kMzEnd();return}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 let kMzLoopId=0;
+if(typeof kHoldMake==="function")kHoldMake(".kmzpad .khold",{mzL:"L",mzR:"R",mzB:"burn"},()=>MZ,()=>MZ&&MZ.phase==="fly");
 const MZG={W:340,H:440,ground:420,armY:150,tx:250};
 function kMzStep(){const g=0.055;MZ.t++;let ay=g,ax=MZ.wind;
   if(MZ.burn&&MZ.fuel>0){ay-=0.15;MZ.fuel=Math.max(0,MZ.fuel-0.34)}

@@ -15,6 +15,10 @@
   const hourMT=()=>{try{return +new Date().toLocaleString("en-US",{timeZone:"America/Denver",hour:"numeric",hour12:false})%24}catch(_){return new Date().getHours()}};
   function isTomas(){try{if(typeof cs!=="undefined"&&cs&&String(cs.email||"").toLowerCase()===ME)return true}catch(_){}try{const k=S.kids;if(k&&/^tomas\b/i.test(String(k.name||"").trim()))return true}catch(_){}return /[?&]kgtest\b/.test(location.search)}
   function G(){const k=S.kids||(S.kids={});const g=k.goal=k.goal||{d:{}};g.d=g.d||{};const t=day();
+    if(isTomas()){const EX="2026-12-18";if(g.d[EX]||t===EX||t==="2026-12-19"){const r=g.d[EX]||(g.d[EX]={goal:BASE,ms:0,ch:0,why:""});const before=JSON.stringify([r.goal,r.ms,r.why,g.last,g.d[t]&&g.d[t].goal,g.d[t]&&g.d[t].why]);
+      r.goal=BASE;r.ms=Math.max(r.ms||0,BASE*60000);r.why="";g.last=BASE;
+      if(t==="2026-12-19"&&g.d[t]){g.d[t].goal=BASE;g.d[t].why="";g.last=BASE}
+      if(JSON.stringify([r.goal,r.ms,r.why,g.last,g.d[t]&&g.d[t].goal,g.d[t]&&g.d[t].why])!==before)try{persist()}catch(_){}}}
     if(!g.d[t]){const y=g.d[day(-1)],any=Object.keys(g.d).length;let goal=BASE,why="";
       if(any){const prevGoal=y?y.goal:(g.last||BASE);const met=y&&y.ms>=y.goal*60000;if(!met){goal=Math.min(MAX,prevGoal*2);why=y?"Yesterday's goal was missed, so today's goal is doubled.":"No study yesterday, so today's goal is doubled."}}
       g.d[t]={goal,ms:0,ch:0,why};g.last=goal;const ks=Object.keys(g.d).sort();while(ks.length>60)delete g.d[ks.shift()]}
