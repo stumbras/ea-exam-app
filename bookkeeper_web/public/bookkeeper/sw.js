@@ -1,7 +1,7 @@
 // Solving Life Books offline support (scope /bookkeeper/). App page: network first, saved copy offline. Icons/manifest: cache first.
 // Only same-origin /bookkeeper/ files are cached. The data API (books.solvinglifewith.com), Google sign-in and sync.solvinglifewith.com
 // are other origins and are never touched or cached here, so no tax IDs or account data are ever in this cache.
-const CACHE = "sl-books-v4"; // bump on any release that changes caching; old caches are deleted on activate
+const CACHE = "sl-books-v5"; // bump on any release that changes caching; old caches are deleted on activate
 const BASE = self.registration.scope;
 const PAGES = ["bk.js", "app-core.js", "app-views.js", "app-move.js", "app-ops.js", "app-mod.js", "app-main.js"];
 const CORE = [BASE, BASE + "manifest.webmanifest", BASE + "icon-192.png", BASE + "icon-512.png", BASE + "icon-maskable-512.png", BASE + "apple-touch-icon.png", BASE + "favicon-32.png", BASE + "install/", BASE + "sign/"].concat(PAGES.map(function (p) { return BASE + p; }));
