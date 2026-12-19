@@ -44568,3 +44568,620 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-01 :
 - 2026-12-01 :
 - 2026-12-17: car audio drill gc1 (Casualty gaps: umbrella, boats, farm, liquor, EPLI, pollution, cyber, E&O, claims-made, CGL).
+
+- 2026-12-17 1217-audio3: CO Casualty car audio: gc1
+- 2026-12-17 1217-audio2: CO P&C car audio: dw2, gp3, gp4
+- 2026-12-17 merge: keep both HISTORY entries
+- 2026-12-17 Merge pull request #21 from stumbras/grok/co-ho-audio-1217
+- 2026-12-17 Build 2026-12-17 19:16:10: publish CO Property HO audio
+- 2026-12-17 grok/co-ho-audio-1217: CO Property exam audio for HO-2, HO-3, HO-4, HO-5, HO-6, HO-8
+- 2026-12-17 Merge pull request #20 from stumbras/grok/co-insurance-1217
+- 2026-12-17 Build 2026-12-17 19:06:17: publish CO insurance question bank
+- 2026-12-17 grok/co-insurance-1217: CO Property/Casualty homeowners scenario pack, 27 questions
+- 2026-12-17 grok/co-insurance-1217: CO Property/Casualty hard scenario pack, 50 questions
+- 2026-12-17 grok/co-insurance-1217: CO Life +27 questions; 109 short explanations rewritten (Property, Casualty, Life)
+- 2026-12-17 Merge pull request #19 from stumbras/docs/developer-guide
+- 2026-12-17 Docs: add DEVELOPER.md guide for Linas
+- 2026-12-17 Docs: Grok handoff for all exam study apps (not served publicly)
+- 2026-12-17 Prices: 1099 filing included in bookkeeping; fix leftover old prices in meta, llms.txt, config.js
+- 2026-12-17 1217-dwell2: CO P&C: dwelling set 2 (14) + audio drills dw1, gp1, gp2
+- 2026-12-17 1217-gaps2: CO Casualty: gap pack 2, 33 questions
+- 2026-12-17 1217-gaps1: CO Property/Casualty: gap pack 1, 94 questions on thin outline topics
+- 2026-12-17 1217-dwelling: CO Property/Casualty: dwelling policies DP-1/2/3, 28 questions
+- 2026-12-17 llc: add Colorado insurance prep apps to /apps
+- 2026-12-16 Roblox: make careers, fight arena, theater and guidance playable; fix overlaps and farming
+- 2026-12-17 Roblox: super fun Fight Arena (Grok)
+- 2026-12-17 Roblox: career simulation mechanics (Grok)
+- 2026-12-17 Roblox super: career paths and computer lab tied in (Grok)
+- 2026-12-17 Roblox: guidance that unifies the island (Grok)
+- 2026-12-17 Roblox: smarter Reward Theater with real reels (Grok)
+- 2026-12-17 Roblox: Reward Theater from the app (Grok)
+- 2026-12-17 Roblox: flying, Tesla, and city zones from the app (Grok)
+- 2026-12-17 Roblox: port best systems from Becoming Genius app (Grok)
+- 2026-12-16 Roblox: make Battle UI, Quest Board, solo bots and XP bonuses actually work
+- 2026-12-17 Roblox: solo and multiplayer both feel fun (Grok)
+- 2026-12-17 Roblox: learning + fun + edge balance (Grok)
+- 2026-12-17 Roblox: retention systems learned from top games (Grok)
+- 2026-12-17 Roblox: Brain Battle UI and smart Quest Board (Grok)
+- 2026-12-16 Roblox: fix BrainBattle bots (syntax + Player crash), server-side chest pad, guard missing modules
+- 2026-12-17 Roblox super polish: portal glow, daily chest, live leaderboard (Grok)
+- 2026-12-17 Roblox: bot opponents for Brain Battle (Grok)
+- 2026-12-17 Roblox: NPCs chat learning tips and point at zones (Grok)
+- 2026-12-17 Roblox: friendly NPC bots so the island feels alive (Grok)
+- 2026-12-16 Roblox: fix CrashSystem module, single Remotes in BrainBattle, debris cleanup, lint
+- 2026-12-17 Roblox: robust multiplayer Brain Battle with live scores (Grok)
+- 2026-12-17 Roblox: visual polish, confetti, signs, and learning feedback (Grok)
+- 2026-12-17 Roblox: physics kit, crash system, and drivable EV with debris (Grok)
+- 2026-12-16 Roblox: make GameLogic work (Rewards module, single Remotes), lint fixes, CI runs all tests
+- 2026-12-17 Roblox: smart GameLogic with adaptive rewards and path (Grok)
+- 2026-12-17 Roblox big patch: rocket launch, EV city, Word Tower, daily chest (Grok)
+- 2026-12-16 Roblox: fix bit32.imul and selene warnings in Grok patches
+- 2026-12-17 Roblox: realistic Space Explorer from app rocket system (Grok)
+- 2026-12-17 Roblox: ZoneBuilder so activity zones appear and look better (Grok)
+- 2026-12-17 Roblox: Word Tower and EV Drive rules (Grok)
+- 2026-12-17 Roblox: TicketGate for premium activities (Grok)
+- 2026-12-17 Roblox: DailyGoal and Badges port (Grok)
+- 2026-12-17 Roblox: BattleMatch closer port of web Brain Battle (Grok)
+- 2026-12-17 Roblox: CircuitGen closer port of web rules (Grok)
+- 2026-12-17 Roblox: World Explorer map zone (Grok)
+- 2026-12-16 Roblox: selene fix after Grok Brain Battle patch
+- 2026-12-17 Roblox: Circuit Lab 3D workbench zone (Grok)
+- 2026-12-17 Roblox: Brain Battle arena zone and match logic (Grok)
+- 2026-12-17 Roblox: Math Arena zone and racer rules (Grok)
+- 2026-12-17 Roblox: CircuitGen + WeeklyBoard foundation (Grok)
+- 2026-12-16 Roblox: make Grok sound patch work (SoundPlayer as ModuleScript, selene fixes)
+- 2026-12-17 Roblox: wire sounds into quiz + BrainBattle server stub (Grok)
+- 2026-12-17 Roblox: sound system foundation + Brain Battle pure rules (Grok)
+- 2026-12-17 Roblox quiz UI: Loading indicator + hide player list while open (Grok)
+- 2026-12-17 Roblox quiz UI: fix overflow, header overlap, and Study mid-round exit (Grok)
+- 2026-12-16 Roblox: directions for Grok (full port, sound and music, bugs from Studio test)
+- 2026-12-16 Roblox: don't crash when DataStores are unavailable (unpublished place in Studio)
+- 2026-12-16 Roblox: fix selene warnings (one statement per line, no deprecated Instance.new parent)
+- 2026-12-16 Roblox milestone 1: full content export, quiz engine, hub island with portals, CI
+- 2026-12-16 Brand: Roblox group emblem
+- 2026-12-16 Roblox port map: full app, supercharged
+- 2026-12-16 Game Factory: accounts plan + kid mode
+- 2026-12-16 Roblox Game Factory prompt
+- 2026-12-16 Grok handoff for kids app + Roblox starter
+- 2026-12-16 1216-circinf: Kids Circuit Lab endless harder levels
+- 2026-12-16 HISTORY: social image
+- 2026-12-16 Social post image: behind on taxes (Dec 16)
+- 2026-12-16 1216-kids: Kids weekly review: gate card no longer covered by the wrong-answer bubble, clear +1 ticket bonus badge, 18 geography + 8 English questions, 10-in-a-row ticket
+- 2026-12-16 Movers: manager road check sign-off (1216-movers14)
+- 2026-12-16 Guard stale site_llc/build_site.py from rolling back llc/; log live price check
+- 2026-12-16 Prices: card prices +3%, cash/check/ACH discount notice, estimator and AI intake prices current
+- 2026-12-15 Movers: lesson 16 truck inspection and defect report (1215-movers13)
+- 2026-12-15 Movers: demo ends when the course link is opened again (1215-movers12)
+- 2026-12-15 1215-stuck2: show-me and skip in Tax Preparer, Cases, Journal Entry Lab, Bootcamp
+- 2026-12-15 1215-stuck: simulator Stuck helper (explain, show me, skip); course counts skipped steps
+- 2026-12-15 Movers: simple manager tiles, managers can take the course (1215-movers11)
+- 2026-12-15 Movers: resume mid-lesson and mid-exam (1215-movers10)
+- 2026-12-15 Movers: managers can edit, remove, restore and delete records (1215-movers9)
+- 2026-12-15 Movers: fix lost save during sync (1215-movers8)
+- 2026-12-15 Movers: rules first, Moving Brothers branding, Excel/Sheets roster, install help (1215-movers7)
+- 2026-12-15 Movers: hide other-apps bar (1215-movers6)
+- 2026-12-15 Movers: records server, managers page, Mover & Driver role (1215-movers5)
+- 2026-12-15 1215-movers4: Crew Safety Course: winter, rain and night lesson with clip, Mover/Driver/Both, demo code
+- 2026-12-15 1215-movers3: Crew Safety Course: all 14 lessons, final exam, signed rules, certificate; study sw skips /movers/
+- 2026-12-15 1215-movers2: Crew Safety Course clip plays on iPhone
+- 2026-12-15 1215-movers1: Moving Brothers Crew Safety Course at /movers/ (lesson 5)
+- 2026-12-15 1215-pcreview2: Colorado Property and Casualty: 32 underwriting review questions, one duplicate reworded
+- 2026-12-15 1215-pcreview: Colorado Property and Casualty: 66 exam-style review questions on terms and provisions
+- 2026-12-15 1215-tpprivacy: Tax Preparer Path: lesson on client data privacy and security (u1g)
+- 2026-12-15 [llc] E&O insured on home, about, FAQ, llms.txt, AI intake (owner yes Dec 15)
+- 2026-12-15 [llc] NATP membership on home, about, FAQ, llms.txt, AI intake; toll-free in llms.txt and intake (owner yes Dec 15)
+- 2026-12-15 1215-kidsai: kids Message Board: texts for AI screening (server v6.3)
+- 2026-12-15 1215-kidsinvite: kids app: Comments for the developers page and Invite a friend to battle button
+- 2026-12-15 1215-kidssocial: kids store app: battles and leaderboard on, Message Board behind parent consent, report and hide
+- 2026-12-15 1215-kidsbar: kids store app hides the website bar (links out of a children's app)
+- 2026-12-15 [llc] Certifying Acceptance Agent: coming soon until IRS approval (owner yes Dec 15)
+- 2026-12-15 [llc] new pages: late-tax-returns and referral-partners (owner yes Dec 15)
+- 2026-12-15 [llc] referral rewards: $40 business return, $75 late-year catch-up client (owner yes Dec 15)
+- 2026-12-15 [llc] add toll-free (877) 771-1040 to the contact strip on every page
+- 2026-12-15 [llc] stronger Arvada, Denver and bookkeeping pages for the local searches we lost
+- 2026-12-15 [llc] fix leftover $60 prices (now $120) and rewrite home description for the searches Google shows us for
+- 2026-12-15 [llc] visitor counter on solvinglifellc.com pages: main site was missing from the SEO report since Dec 7
+- 2026-12-14 1214-insgloss: Insurance abbreviations in the tap-to-explain glossary (83 terms, parts 22-25)
+- 2026-12-14 site_llc generator: same new tax price list as llc
+- 2026-12-14 llc: new tax price list (approved Dec 14): single 120, MFJ 140, kids 160, self-employed +95 per business, late year +75, entity 495; negotiation and referral discount lines
+- 2026-12-14 llc: self-employed auto-reply price is per business; late and multi-business returns quoted in writing
+- 2026-12-14 1214-guideq: Study guide questions: Health +556, Life +466, Property +89, Casualty +123; unique stems fix
+- 2026-12-14 1214-kidsgoal4: Kids goal: clear time-left display
+- 2026-12-14 1214-healthdrills: Health answer-only quick drills (16 parts)
+- 2026-12-14 1214-guides: Study guide audio: P&C part 3 + corrected part 2, Health parts 1-3, Life parts 1-3
+- 2026-12-14 llc-intake: AI intake prices, no unapproved CAA/IRIS claims, insurance waitlist, fixes
+- 2026-12-14 1214-kidsgoal3: Kids goal: games count 50% toward Tomas's daily study minutes
+- 2026-12-14 1214-kidsgoal2: Kids goal: report only on change
+- 2026-12-14 1214-kidsgoal: Kids daily study goal for Tomas; Casualty/Property drills 17-20
+- 2026-12-14 1214-guideaud: Casualty/Property audio: your study guide parts 1-2 (corrected)
+- 2026-12-14 1214-pcguide: CO Property/Casualty: 562 questions from Linas's own study guide, verified and deduplicated
+- 2026-12-14 1214-insoffice: Academy: Running an insurance office staff course (13 practical lessons)
+- 2026-12-13 1213-lifeaud: CO Life car audio: 4 lessons + 8 quick drills, answer only, no choices
+- 2026-12-13 1213-noMC: Audio: no multiple choice. Casualty/Property exam-style parts removed, drills only; audio rule test
+- 2026-12-13 1213-colife: Colorado Life course: 296 questions, flashcards, adaptive drill, mocks, readiness; Colorado life law verified
+- 2026-12-13 1213-insaudio: CO Casualty and Property audio: long exam-style parts back (5-16), quick drills kept (17-28)
+- 2026-12-13 [bookkeeper] Navy Moving Systems app as its own Worker for /bookkeeper/ (route-based, instant rollback)
+- 2026-12-13 [social] Public home page so Meta accepts the app Site URL
+- 2026-12-13 [llc] Data deletion page for the Meta app publish
+- 2026-12-13 1213-kids: Kids app: Play next card, streak row, answer pops, prize screens fixed, step tile opens step, offline-safe saves
+- 2026-12-13 1213-qbank: Question bank audit: no length giveaways, +30 Colorado law questions, duplicates removed
+- 2026-12-12 1212-copdf: Colorado practice exam questions added to Casualty, Property and Health
+- 2026-12-12 1212-propdrill: Property audio parts 5-16: quick drills, even volume
+- 2026-12-12 1212-casdrill: Casualty audio parts 5-16: quick drills, even volume
+- 2026-12-12 1212-coah3: Colorado Health set 3: Colorado law common to all lines
+- 2026-12-12 1212-prop3: Colorado Property set 3: Colorado law and homeowners reform act
+- 2026-12-12 llc-claude: website AI intake uses Claude via HQ, Llama backup
+- 2026-12-12 llc-voice: Whisper voice answers in AI intake, better phone speech recognition
+- 2026-12-12 1212-cas3: 1212-cas3: +122 CO Casualty questions
+- 2026-12-12 1212-coai2: 1212-coai2: Casualty first, correct audio lengths
+- 2026-12-12 1212-coai: 1212-coai: scroll fix, per-exam study time, CO insurance adaptive readiness + coach
+- 2026-12-12 1212-cocas16: CO Casualty exam-style audio parts 5-16
+- 2026-12-12 1212-cop16: CO Property exam-style audio parts 5-16
+- 2026-12-12 v1212-copc2: More Colorado Property and Casualty questions
+- 2026-12-12 v1212-copcaudio: Colorado P&C audio courses, start page order, Academy insurance section
+- 2026-12-12 v1212-copc: Colorado Property and Casualty exam prep
+- 2026-12-12 HISTORY: EA Part 3 audio course public on YouTube
+- 2026-12-12 v1212-ea3yt: Host EA Part 3 audio videos for YouTube upload
+- 2026-12-12 v1212-tpmerge: Sync merge keeps every Tax Preparer Path step from all devices
+- 2026-12-12 sync: daily and shrink backups of study progress (live d61f1635)
+- 2026-12-11 v1211-audiofix: Audio plays on iPhone tap
+- 2026-12-11 HISTORY: audiofix
+- 2026-12-11 v1211-iphonefit: Tax Preparer Path iPhone fit
+- 2026-12-11 HISTORY: iphonefit
+- 2026-12-11 v1211-academy2: Tax Academy training order card
+- 2026-12-11 HISTORY: academy2
+- 2026-12-11 v1211-academylink: Course links override kids lock; academy hub simulators block
+- 2026-12-11 HISTORY: academylink
+- 2026-12-11 v1211-coachfix: AI coach shows exact error and re-opens sign-in
+- 2026-12-11 HISTORY: coachfix
+- 2026-12-11 v1211-eaaudio: EA Part 3 2-hour audio course + audio buttons on top
+- 2026-12-11 HISTORY: tpaudio + eaaudio
+- 2026-12-11 v1211-tpaudio: Audio only buttons at the top of the Tax Preparer Path home
+- 2026-12-11 v1211-voice: Phone voice recordings, natural browser voice, beat-bill offer in AI intake
+- 2026-12-11 HISTORY: v1211-voice
+- 2026-12-11 llc: phone voice recordings, natural browser voice, beat-bill offer in AI intake
+- 2026-12-11 v1211-icons: Icon contact strip and prominent AI intake button
+- 2026-12-11 v1211-welcome: Clear partner fees in welcome email
+- 2026-12-11 v1211-fee: Partner fee wording on partners page and AI intake
+- 2026-12-11 v1211-hol: Host holiday video
+- 2026-12-11 v1211-pd2: Partner demo fee wording
+- 2026-12-11 v1211-pd: Partner demo and example office pages
+- 2026-12-11 v1211-wa: WhatsApp contact links on solvinglifellc.com
+- 2026-12-11 v1211-yt: Host lesson videos for YouTube upload
+- 2026-12-11 v1211-la: Audio only lessons: tax + bookkeeping dialog courses
+- 2026-12-11 coah-law2: CO Health: +48 Colorado law questions
+- 2026-12-11 llc: shorten 3 meta descriptions
+- 2026-12-11 llc: lead source from referrer (reddit, nextdoor, craigslist, social, AI, search) + HQ source-labelled alerts
+- 2026-12-11 HISTORY: HQ Nextdoor lead alert
+- 2026-12-11 coah-course-audio: CO Health: add 2-hour Full course audio (parts 11-19)
+- 2026-12-11 Dec 11 2026 · CO Health exam-style batch: 54 exam-style CO Health questions
+- 2026-12-11 Dec 11 2026 · CO Health hear my misses: CO Health: adaptive audio of your misses
+- 2026-12-11 Dec 11 2026 · CO Health audio button on top: CO Health: audio button on first screen, no try-it box
+- 2026-12-11 Dec 11 2026 · CO Health pro narrator audio: CO Health: professional narrator car audio, content fixes
+- 2026-12-11 Dec 11 2026 · CO Health car audio cram: CO Health: 2-hour car audio cram, works offline
+- 2026-12-11 Dec 11 2026 · CO Health law numbers and fairer answer choices: CO Health: Colorado numbers, grace period fix, no more longest-answer giveaways
+- 2026-12-11 Dec 11 2026 · CO Health disability, group and Medigap: 44 more CO Health questions: disability, group, COBRA, ACA, Medigap
+- 2026-12-11 Dec 11 2026 · CO Health drill panel and 80 new questions: CO Health provisions batch, proper version label
+- 2026-12-11 Dec 11 2026 · CO Health drill panel: CO Health opens with a plain drill panel
+- 2026-12-11 Dec 11 2026 · CO Health outline gaps: 40 new Colorado health exam questions for uncovered outline items
+- 2026-12-11 Dec 11 2026 · Both programs + tax offer: partners and referral pages sell both programs and the beat-by-20 tax offer
+- 2026-12-11 Dec 11 2026 · Partner + referral cross-links: partners and referral pages each present both programs
+- 2026-12-11 HISTORY: partner welcome email test
+- 2026-12-11 Dec 11 2026 · Partner welcome email: partner form auto-reply with full partner details
+- 2026-12-11 HISTORY: HQ ad-source on leads, Nextdoor
+- 2026-12-11 Dec 11 2026 · Ad tracking: forms carry ad source (utm) for Nextdoor test
+- 2026-12-11 Dec 11 2026 · Partner ad media: partner + referral ad banner and video for social posts
+- 2026-12-11 Dec 11 2026 · Referral update: referral page: $30 per business return, last-name codes
+- 2026-12-11 HISTORY: Dec 11 HQ referral + intake wording, Craigslist, Telnyx
+- 2026-12-11 Dec 11 2026 · Tax school plus 2 (easier to read): referral program page, referral codes on forms
+- 2026-12-11 Dec 11 2026 · Tax school plus 2 (easier to read): natural voices for all 297 Tax Preparer Path cards
+- 2026-12-11 Dec 11 2026 · Tax school plus 2 (easier to read): simulator guided tour bundle and narration
+- 2026-12-11 Dec 11 2026 · Tax school plus 2 (easier to read): readable colors and bigger small text in the Tax Preparer Path
+- 2026-12-11 Dec 11 2026 · Tax school plus: natural voices, simulator link, coach, next step, achievements, leaderboard, install, auto update
+- 2026-12-10 Dec 11 2026 · Podcast page: Busted by the Taxman podcast page on solvinglifellc.com, nav link on all pages
+- 2026-12-10 Dec 10 2026 · Owner and team sign-in on locked courses, QuickBooks trainer and simulator: Google sign-in right on the QuickBooks trainer and Tax Pro simulator pages; Sign in button on the Tax Preparer Path preview wall
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: estimated tax lesson: Tax Preparer Path: estimated tax lesson
+- 2026-12-10 qb trainer v20261210q5: year-end lesson (owner money, sales receipts, 1099-NEC list)
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: retirement, 1099-R codes, state and military: Tax Preparer Path: retirement, Form 1099-R codes, state and military lesson
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: Intuit Tax Preparation speed run: Tax Preparer Path: Intuit Tax Preparation badge speed-run lesson
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: filing status video: Tax Preparer Path: animated filing-status flowchart video
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: 1-minute animated videos: Tax Preparer Path: 1-minute animated video on every lesson
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: Intuit Tax Level 1 speed run: Tax Preparer Path: Intuit Tax Level 1 badge speed-run lesson
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: less common papers lesson: Tax Preparer Path: lesson on 1099-SA, Social Security, senior deduction and odd income
+- 2026-12-10 qb trainer v20261210q4: client chat with document vault, speed round, 30-question Level 1 mock
+- 2026-12-10 qb trainer v20261210q3: Colorado payroll setup lesson, paid add-ons advice lesson
+- 2026-12-10 qb trainer v20261210q2: connect-bank + bank rules lesson, month-end close, XP and streaks, FAMLI 0.44%
+- 2026-12-10 Dec 10 2026 · Colorado A&H: Colorado law drills: Colorado A&H: 31 Colorado-law questions (insulin cap, small employer, appeals, continuation)
+- 2026-12-10 Dec 10 2026 · Colorado A&H: 78 more drill questions: Colorado A&H: 78 new practice questions weighted to the exam outline
+- 2026-12-10 Dec 10 2026 · QuickBooks trainer in the Bookkeeping course: Bookkeeping course tile opens the private QuickBooks trainer
+- 2026-12-10 Dec 10 2026 · Simulator pages load on their own: service worker template: /sim/ and /qb/ open their own pages
+- 2026-12-10 Dec 10 2026 · Course link opens straight: ?tp=me opens My tax school without flashing other apps
+- 2026-12-10 qb: QuickBooks trainer behind the simulator access list; sw: restore /sim/ rule, add /qb/
+- 2026-12-10 partners: remove $25/month (not in Stripe), offer Klarna 4 x $75
+- 2026-12-10 llc: SEO fixes (thin pages content, titles, alt text)
+- 2026-12-10 Log solvinglifewith.com phone fix attempt and rollback
+- 2026-12-10 Log solvinglifewith.com deploy check
+- 2026-12-10 connector: STOP line in SMS signing-code text
+- 2026-12-10 Always Use HTTPS on for solvinglifellc.com
+- 2026-12-10 CAA documents uploaded
+- 2026-12-10 IRIS TCC submitted
+- 2026-12-10 Log IRIS TCC application status
+- 2026-12-10 Partners page: add Tax Academy video
+- 2026-12-10 Log ad posts and Telnyx check
+- 2026-12-10 Tax Academy partner ad v2 (fixed audio, partner perks)
+- 2026-12-10 Dec 10 2026 · Colorado health license prep: New course: Colorado Accident & Health producer exam (149 cards and questions, 7 exam areas, Colorado rules verified Dec 10)
+- 2026-12-10 llc forms: reply choice defaults to Email (10DLC)
+- 2026-12-10 sim: 20261210f lessons 3-5
+- 2026-12-10 HISTORY: HQ learner details
+- 2026-12-10 Dec 10 2026 · Tax school path: Tax Preparer Path: guided 'My tax school' path with simulator steps, streak, readiness, coach, HQ report; phone layout
+- 2026-12-10 sim: 20261210e help, modes, guided task, e-file center, My Office, phone
+- 2026-12-10 sim: tax year 2026 season (20261210d)
+- 2026-12-10 llc/portal: fix EA app link
+- 2026-12-10 sim 20261210c: real forms in every individual client folder
+- 2026-12-10 sync/tutor: taxsim and taxpro coach modes (live)
+- 2026-12-10 sim 20261210b: Learn and Assist
+- 2026-12-10 llc/ai-intake: explain blocked microphone
+- 2026-12-10 llc: full fee wording on partner and school pages; allow microphone for voice intake
+- 2026-12-10 sw: let /sim/ load its own page
+- 2026-12-10 sim: private Pro simulator gate, encrypted bundles, access list, course/admin/HQ links
+- 2026-12-09 Dec 9 2026 · Kids weekly review: Kids app: keyboard-shortcut Hint works, safe link copy, goal reset message, 2x2 Genius Brain grid, 12 English + 12 coding questions
+- 2026-12-09 HISTORY: restricted states
+- 2026-12-09 llc partners: $300 in every state; six restricted states get a custom per-return deal by invoice (FAQ + AI prompt)
+- 2026-12-09 HISTORY: stripe link
+- 2026-12-09 llc partners: Stripe payment link for the $300 season fee (two places)
+- 2026-12-09 HISTORY: partners sales copy
+- 2026-12-09 llc partners: bold sales copy - best deal in the USA, show us a better one; two keep-more examples
+- 2026-12-09 HISTORY: expert posts
+- 2026-12-09 llc: 3 expert blog posts (ITIN renewal, expat FEIE 2026, 1099 changes 2026) on blog + sitemap
+- 2026-12-09 Dec 9 2026 · Partner terms: partner pitch: our flat $15 per return; bank products are the partner's own
+- 2026-12-09 HISTORY: partner terms v2
+- 2026-12-09 llc: partner terms - our flat $15 per return; bank products fully the partner's (bank, fees, rebates)
+- 2026-12-09 HISTORY: partner terms
+- 2026-12-09 llc: partner terms corrected - flat $15 per return on every return, no link to bank products (partner picks bank and sets fees)
+- 2026-12-09 HISTORY: SEO fixes
+- 2026-12-09 llc SEO: BlogPosting schema + related links on 29 posts, fix gambling post title/og image, fix broken tag link
+- 2026-12-09 llc: grey tank prints
+- 2026-12-09 llc: apparel prints v2 (no white text, back designs)
+- 2026-12-09 llc: captain refund tee print
+- 2026-12-09 llc: contractor and small business expert tiles; card/magnet v3 files
+- 2026-12-09 llc: pink tee print file
+- 2026-12-09 llc: jersey v2 and hero print files
+- 2026-12-09 llc: kids tee print file
+- 2026-12-09 llc: jersey/tank prints with bigger phone and website
+- 2026-12-09 llc: jersey print files
+- 2026-12-09 llc: print files for cards, car magnet, tank tops
+- 2026-12-09 llc: card images v2 (partner line)
+- 2026-12-09 llc: card print images (temp, for Vistaprint upload)
+- 2026-12-09 llc: fix new post card summary
+- 2026-12-09 history
+- 2026-12-09 llc: new post on 2026 gambling taxes (90% loss limit, $2,000 W-2G)
+- 2026-12-09 llc: expert badges and specialists grid; AI intake answers company questions first
+- 2026-12-09 llc: form emails via HQ, lead notify emails, AI follow-up review after form submit
+- 2026-12-09 llc: send site emails via HQ service binding; estimate follow-up email
+- 2026-12-09 llc: estimator lead gate (total free, breakdown needs email or mobile), saves estimate_leads + ntfy alert
+- 2026-12-09 llc: floating AI estimator + intake on every page
+- 2026-12-09 llc: QuickBooks accountant-invite steps on bookkeeping pages and portal
+- 2026-12-09 llc: AI intake contact guard, AI/regular choice, portal for clients+partners, old logo back, no hidden fees
+- 2026-12-09 llc: partner program ad videos
+- 2026-12-09 Dec 9 2026: Motorcycle: 33 answer-length fixes
+- 2026-12-09 history: moto fixes
+- 2026-12-09 Dec 9 2026: MLO and Series 65/EDPNA: 97 answer-length fixes
+- 2026-12-09 history: MLO and x_import answer-length fixes
+- 2026-12-09 Dec 9 2026: CDL: 167 answer-length fixes
+- 2026-12-09 history: CDL answer-length fixes
+- 2026-12-09 history: Telnyx appeal
+- 2026-12-09 llc: blog post call-to-action box
+- 2026-12-09 llc: trust strip and hero buttons on local and core pages
+- 2026-12-09 history: Telnyx 10DLC check
+- 2026-12-09 llc: CAA wording, service-page hero buttons and credentials strip
+- 2026-12-09 Dec 9 2026: EA banks: 32 answer-length fixes
+- 2026-12-09 history: EA answer-length fixes
+- 2026-12-09 llc: Solving Life Tax logo on partner and tax school pages
+- 2026-12-09 llc: colorful Solving Life Tax logo
+- 2026-12-09 llc: Solving Life Tax logo JPG for co-brand order
+- 2026-12-09 llc: partners page polish (no year, join panel, 3-col steps) and contact layout fix
+- 2026-12-09 llc: EA app free until January 15, free for partners after
+- 2026-12-09 Dec 9 2026: Tax Preparer Path: 2-day free preview, then join to keep learning
+- 2026-12-09 llc: no office limit on tax school page
+- 2026-12-09 llc: tax school funnels into partner program; school free when you join
+- 2026-12-09 llc: home redesign step (stats, three paths, quick answers) + fax in contact blocks
+- 2026-12-09 llc: AFSP in about credentials list
+- 2026-12-09 llc: add AFSP to credentials lists
+- 2026-12-09 llc: add IRIS and CAA to credentials lists
+- 2026-12-09 llc: calculator phone photo as small side piece in contact sections
+- 2026-12-09 llc: all contacts on every page (call or text, Messenger, email, fax)
+- 2026-12-09 Dec 9 2026: EA Parts 1 and 3: more answer-length giveaways removed
+- 2026-12-09 llc/courses: tax school landing redesign
+- 2026-12-09 llc/partners: redesign blocks (stats, paths, worked example, FAQ)
+- 2026-12-09 HISTORY: Dec 9 8:20 cold email and vendor check
+- 2026-12-09 Dec 9 2026: EA: answer-length giveaways removed in Part 3 ethics, collection and representation banks
+- 2026-12-09 Dec 9 2026: CompTIA: remaining answer-length giveaways removed
+- 2026-12-09 Dec 9 2026: Network+ and Security+: answer-length giveaways removed
+- 2026-12-09 Dec 9 2026: A+ Core 1 and 2: answer-length giveaways removed
+- 2026-12-09 Dec 9 2026: A+ Core 1: answer-length giveaways removed
+- 2026-12-09 llc: add llms.txt for AI search; organizer post meta description
+- 2026-12-09 llc: shorter blog post titles (<=60 chars) for search results
+- 2026-12-09 signing fix: test and history
+- 2026-12-09 signing: follow-up work no longer dies with the signer's connection; repair for unfinished signatures
+- 2026-12-09 history: HQ auto-update check for the installed app
+- 2026-12-09 history: mailbox resume fix in code, Telnyx and Facebook notes
+- 2026-12-09 history: partner mailbox re-pause fixed, Main board cold email section
+- 2026-12-09 history: Telnyx new campaign failed, reply sent
+- 2026-12-09 connector: tell HQ about signing events (Main board Signatures, phone alert)
+- 2026-12-09 history: post series drafts
+- 2026-12-09 history: referral reward draft
+- 2026-12-09 sync/README warning: folder older than live; history
+- 2026-12-09 history: HQ tax intake worker role, Super History 6b
+- 2026-12-09 history: alerts second channel, study report live
+- 2026-12-08 Dec 8 2026 · Study report to HQ for the team: study time and Tax Preparer Path progress reported to HQ for team accounts
+- 2026-12-08 Restore social/ (connector) rolled back by the last ship; ship.sh now refreshes social and hq-src from the repo
+- 2026-12-08 Dec 8 2026 · AI coach button on the EA home: AI coach button visible on the EA home; old inside-Claude note replaced
+- 2026-12-08 history: outreach refocused on taxes
+- 2026-12-08 llc: Open now section on the home page
+- 2026-12-08 history: tool docs in Drive, main board seen live
+- 2026-12-08 history: campaigns page fixed, lists loaded, autopilot on
+- 2026-12-08 social: outreach list import through the one-time upload route
+- 2026-12-08 history: first series video on X and in TikTok inbox
+- 2026-12-08 history: price promise live, first X post, templates loaded
+- 2026-12-08 llc: price promise on the pricing page
+- 2026-12-08 history: new Telnyx campaign submitted by owner, lists in Drive, drafts ready
+- 2026-12-08 social: one-time private upload route into the business Drive
+- 2026-12-08 history: all three outreach mailboxes proven
+- 2026-12-08 history: cold email block cause proven, one mailbox fixed
+- 2026-12-08 llc: SMS consent checkbox names the 10DLC use case types (Telnyx guidance)
+- 2026-12-08 llc: SMS consent wording per Telnyx 10DLC guides, opt-in form screenshot
+- 2026-12-08 history: Telnyx campaign resubmitted
+- 2026-12-08 social: signing - SMS consent wording by the text-code button
+- 2026-12-08 hq: main board 1.0 source; signing: US-only phone hint
+- 2026-12-08 social: signing - one-time code by text through the HQ line, signer-supplied contact
+- 2026-12-08 social: signing - date of birth identity option
+- 2026-12-08 social: signing - multi-document packets, text to PDF, completed copies to all parties
+- 2026-12-08 social: signing - in-page document reader with Back to signing button
+- 2026-12-08 history: tool documentation folder in Drive
+- 2026-12-08 social: signing - finished signed PDF with signature certificate page (pdf-lib)
+- 2026-12-08 history: quote sites lead grading, sales tax license, signing upgrades
+- 2026-12-08 social: signing - Cloudflare Turnstile human check
+- 2026-12-08 social: signing - handwriting stroke data, device model, optional GPS, provider
+- 2026-12-08 social: signing - sealed PDF with SHA-256 fingerprint and emailed one-time code
+- 2026-12-08 social: signed record file name uses the Denver date
+- 2026-12-08 social: signing record stamps (location, device, open history, drawn signature, fingerprint)
+- 2026-12-08 social: reach signing tools through hq_api alias paths
+- 2026-12-08 social: signing by link (public /sign page, sign_request and sign_status tools, record filed to Drive via HQ)
+- 2026-12-08 HISTORY: HQ bridge proven
+- 2026-12-08 social connector: reach the HQ bridge through youtube_api with resource hq:/api/... (for chats with a cached tool list)
+- 2026-12-08 social connector: HQ bridge tools (hq_ask, business_mail, hq_api) via service binding to sl-board
+- 2026-12-08 llc faq: W-2, 1099-NEC and estimated payments line; HISTORY catch-up
+- 2026-12-08 HISTORY: social post result
+- 2026-12-08 llc: exact IRS e-file Provider phrase, AFSP Record of Completion 2027, FAQ on IRS programs
+- 2026-12-08 HISTORY: re-trigger llc build for fax fix
+- 2026-12-08 llc: correct fax number to (720) 640-1105
+- 2026-12-08 HISTORY: fax revert note
+- 2026-12-08 llc: add fax number (same as phone/text) to business data and footer
+- 2026-12-08 llc: e-file provider back on home and About, ITIN and prior-year available now, FAQ updated
+- 2026-12-08 History: HQ Moving Brothers tab and client Drive folder
+- 2026-12-08 History: tax season tools in HQ, W-9 pack, contractor apps check
+- 2026-12-08 History: tax season priority and plan
+- 2026-12-08 Dec 8 2026 · Start screen cards in brand colours: Start screen cards in brand colours; Tax Preparer Path card spacing; LinkedIn kit logged
+- 2026-12-08 Fix: study app copies of podcast feeds use the main domain
+- 2026-12-08 Dec 8 2026 · Owner name out of public links: Owner out of public view: feeds and app media on the main domain, name out of comments, Tax Preparer Path brand colours
+- 2026-12-08 Process: proof before done in CLAUDE.md; ship.sh takes site folders from the repo
+- 2026-12-08 HISTORY: solvinglifewith.com deploy incident and rollback
+- 2026-12-08 Dec 8 2026 · Brand colours 2027: Study app uses the 2027 brand colours (cream and navy), tokens only
+- 2026-12-08 HISTORY: study app brand colours
+- 2026-12-08 HISTORY: correct times; solvinglifewith.com phone is in the source but not live
+- 2026-12-08 llc: navy title band on inner pages (brand system 2027, step 2)
+- 2026-12-08 company: business phone (720) 640-1644 (number only, owner's instruction)
+- 2026-12-08 Old phone number out of three site videos (new brand end card), podcast feeds and episode data
+- 2026-12-08 Dec 8 2026 · Partner offer in the Academy: Course partner pitch shows the published partner terms, brand colours
+- 2026-12-08 llc: phone alert and waitlist page for partner sign-ups; HISTORY for course pitch
+- 2026-12-08 Dec 8 2026 · EA AI coach: EA AI coach: study plan, readiness by topic and daily plan on the EA home
+- 2026-12-08 llc: AI intake states the published partner terms; HISTORY for partner emails and EA coach
+- 2026-12-08 llc/partners: why we are different, comparison and pay/keep/get with published numbers
+- 2026-12-08 Brand system 2027: DESIGN.md, new home and partners heroes, tokens; drop e-file provider line until EFIN is active
+- 2026-12-08 llc: restore phone and SMS consent lost in merge 6f987f4; fix blog tag links and VITA link; SEO pass (og images, partners indexable)
+- 2026-12-08 llc: host partner 2027 ad images under /img for social posting
+- 2026-12-08 social: partner program 2027 ad images (square and story)
+- 2026-12-08 llc: partner waitlist wording in AI intake; partners page contact email info@solvinglifellc.com
+- 2026-12-08 Dec 8 2026: Partners: free onboarding waitlist (training, PTIN and EFIN guidance now; branded software after bureau approval); Academy and Tax Preparer Path CTAs point to the waitlist, no charging
+- 2026-12-07 Dec 7 2026 AI tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA; sync worker calls HQ over a private service binding (no secret); SEO binding kept in sync/wrangler.jsonc
+- 2026-12-07 tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA
+- 2026-12-07 [site] New phone (720) 640-1644 everywhere; SMS consent on forms; SMS sections in privacy and terms (10DLC)
+- 2026-12-07 llc: ITIN-for-spouse landing page, ITIN service open
+- 2026-12-07 llc: site-wide design polish (tinted buttons, phone header, cards, inner-page bands)
+- 2026-12-06 llc: softly hide partners page until bureau approval; courses stay open
+- 2026-12-06 llc: bold partners page redesign with office app showcase
+- 2026-12-06 HISTORY: guard read-back fix
+- 2026-12-06 llc: bare read-back question now leads to the full summary
+- 2026-12-06 llc/moving-systems: show truck-on-the-map GPS on the CRM page
+- 2026-12-06 llc: smarter AI tax intake with steps, guardrails, partner track and alerts
+- 2026-12-06 moving-systems: customer movers site, CRM showcase, moving tips pages
+- 2026-12-06 llc: restore site files reverted by 29bfb41; new blog covers; AI tax intake page
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs
+- 2026-12-06 Dec 6 2026 · Solving Life Tax Academy, partner package front and center: Academy: bold partner funnel, free badge hidden in the course
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs (sync_src copies only t*.js)
+- 2026-12-06 Dec 6 2026 · Tax Preparer Path, training videos: Training videos: all 9 episodes with handouts in the Tax Preparer Path
+- 2026-12-06 HISTORY: partners subdomain, estimator talk mode, VPS lead alerts
+- 2026-12-06 llc: demo hub - smart estimator links, no tech-stack details
+- 2026-12-06 llc: Moving Systems demo hub - real-day guided tour and all-or-part section
+- 2026-12-06 llc: Moving Systems demo hub page and screenshots for getmovingbrothers.com
+- 2026-12-06 llc: fix dead IRS link in refund-statute post
+- 2026-12-06 About: all business lines and websites in Meet Cristy section
+- 2026-12-06 Main site: Meet Cristy section with photo, all businesses and socials
+- 2026-12-06 Main site: Filipino-American, family-owned wording on all pages
+- 2026-12-06 About page: Cristy's TikTok and Facebook links
+- 2026-12-06 Main site: Cristy Esplanada as public face, remove founder name and unverified years claim
+- 2026-12-06 Stripe groundwork: partner fee checkout and signed webhook in the site worker (off until secrets are set)
+- 2026-12-06 Solving Life Tax Academy entrance; Tax Preparer Path units 4-7 (more returns, fees, other software, running a tax business)
+- 2026-12-06 Admin hub: Threads inbox and Mentions from a Google Sheet
+- 2026-12-06 Tax Preparer Path: partner launch checklist (PTIN, EFIN, office setup)
+- 2026-12-06 solvinglifellc.com preview: /courses page for the Tax Preparer Path and Enrolled Agent exam practice
+- 2026-12-06 Tax Preparer Path: unit 0, U.S. taxes from zero, for learners new to the system
+- 2026-12-06 Tax Preparer Path: lesson on earning client trust with allowed IRS wording
+- 2026-12-06 Tax Preparer Path: first-contact lesson, Intuit Academy pointer, partner sign-up form and ads
+- 2026-12-06 Tax Preparer Path: real engagement letter, on-screen signing, animated software steps, plain-word notes
+- 2026-12-06 Tax Preparer Path: unit 3, practice returns from the Drive training handouts
+- 2026-12-06 Tax Preparer Path: unit 2, clients and their documents
+- 2026-12-06 Tax Preparer Path: a separate course, stage 1
+- 2026-12-05 Kids app: Chat button on the top banner; shorter banner so the Message Board stays on the first screen
+- 2026-12-05 Kids app: pick the game (or a random one) when challenging a player
+- 2026-12-05 Kids app: open on the main page, one-tap sound switch
+- 2026-12-05 Kids app: the online list shows each player's own nickname
+- 2026-12-05 Kids app: battle on top, battle record with badges, who is online and challenge
+- 2026-12-05 Keep the solvinglifellc.com preview out of search engines (#17)
+- 2026-12-05 Update the partners page copy and add Partner login. (#16)
+- 2026-12-05 Swap the partners hero headline. (#15)
+- 2026-12-05 Use the partner email on the partners page only. (#14)
+- 2026-12-05 Rename the tax software to Solving Life Tax (#13)
+- 2026-12-05 Rename the product to Solving Life Tax (#12)
+- 2026-12-05 Update the founding-partner page for the December 5 copy (#11)
+- 2026-12-05 Replace WhatsApp with Facebook Messenger on the LLC site. (#8)
+- 2026-12-05 Remove the tax-software vendor name from user-facing copy. (#9)
+- 2026-12-05 Redirect the old Denver ITIN URL to tax preparation. (#6)
+- 2026-12-05 Merge study progress across devices instead of replacing it. (#7)
+- 2026-12-05 Redesign the LLC site and publish the founding-partner page (#5)
+- 2026-12-05 Bring solvinglifellc.com preview to the live Wix page list (#3)
+- 2026-12-04 Add the LLC preview pages for /apps and /partners.
+- 2026-12-04 Restore the hub title to Solving Life Academy.
+- 2026-12-04 Fix EA Part 3 items and rename the exam-prep app.
+- 2026-12-04 Stop accidental deploys of company/: rename its Wrangler config.
+- 2026-12-04 Add Part 3 scenario questions for the December 21 exam.
+- 2026-12-04 Add short scenario questions and label answer, why, and source.
+- 2026-12-04 Add Dec 4 EA, Series 65, and CompTIA questions and rebuild the app.
+- 2026-12-02 HISTORY: OLT Episode 7 on YouTube
+- 2026-12-02 HISTORY: OLT Episode 8 on YouTube
+- 2026-12-02 OLT Episodes 7 and 8 files for YouTube
+- 2026-12-02 HISTORY: Wix expat and trader prices shown as from-prices
+- 2026-12-02 HISTORY: OLT Episode 8
+- 2026-12-02 push_site.sh: portable grep, refuse empty tree
+- 2026-12-02 HISTORY: OLT Episode 6 on YouTube
+- 2026-12-02 EA 3,600+ and Series 65 750+ question counts match the bank
+- 2026-12-02 HISTORY: Mac Wix wording pass and city pages
+- 2026-12-02 HISTORY: OLT playlist on YouTube
+- 2026-12-02 OLT packets Dec 2al: OLT training PDFs for YouTube descriptions
+- 2026-12-02 HISTORY: first Google post, office photos, Drive check
+- 2026-12-02 GBP post image Dec 2ak: W-2 post image for Google profile
+- 2026-12-02 HISTORY: Google profile products, Facebook link, manager invite
+- 2026-12-02 HISTORY: OLT Episode 6, Google profile and Bing notes
+- 2026-12-02 Remove ITIN local page until CAA approval
+- 2026-12-02 Local Dec 2aj: Local pages: remove ITIN page until CAA approval, no in-person wording, all 50 states
+- 2026-12-02 Local Dec 2ai: Local pages: organic search phrases and more FAQs
+- 2026-12-02 Local Dec 2ah: Six local service pages: tax preparation Denver/Arvada/Aurora/Lakewood, ITIN Denver, bookkeeping Denver
+- 2026-12-02 Sync Dec 2ag: Kids progress counts in cloud sync decisions; fresh device can no longer replace a richer saved copy
+- 2026-12-02 Home Dec 2af: Driver card count 2,000+
+- 2026-12-02 Permit Dec 2ae: NM and ID state law banks grown from official manuals
+- 2026-12-02 Permit Dec 2ad: KS and NE state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2ac: SC and CT state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2ab: KY and LA state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2aa: UT and OK state law banks doubled from official manuals
+- 2026-12-02 Permit Dec 2z: MN, IN, NV state law banks roughly doubled from official manuals
+- 2026-12-02 Upload Dec 2y: Secure upload page (closed until endpoint is set) and Apps Script source
+- 2026-12-02 Home Dec 2x: Home page course cards with photos, fresh counts, tax tools card
+- 2026-12-02 Permit Dec 2w: Oregon +18, Wisconsin +11 handbook questions
+- 2026-12-02 Permit Dec 2v: Pennsylvania +18, New Jersey +20 handbook questions
+- 2026-12-02 Permit Dec 2u: Virginia +20, North Carolina +24 handbook questions
+- 2026-12-02 Permit Dec 2t: Michigan +19, Washington +26 handbook questions
+- 2026-12-02 Permit Dec 2s: California +39, Illinois +32 handbook questions
+- 2026-12-02 CDL Dec 2r: Hazmat, air brake and combination questions
+- 2026-12-02 CDL Dec 2q: More manual-checked CDL questions
+- 2026-12-02 Graphics Dec 2p: Course cards with exam photos in the app
+- 2026-12-02 CDL Dec 2o: CDL bank grown with manual-checked questions; solvinglifellc.com/tax-tools redirect
+- 2026-12-02 Tax tools Dec 2n: New /tax-tools hub: 6 calculators, deadlines, checklist
+- 2026-12-02 Graphics Dec 2m: Exam photos on all practice/product pages and app headers
+- 2026-12-02 Permit Dec 2l: Driver hub vehicle cards + state picker; motorcycle test cards
+- 2026-12-02 Permit Dec 2k: Photos on state page test cards
+- 2026-12-02 Permit Dec 2j: State pages: SVG icons, cleaner layout, topic test fix
+- 2026-12-02 Permit Dec 2i: State pages: test cards, Exam Simulator, topic tests, Mistakes Bank
+- 2026-12-02 Permit Dec 2h: Florida +34 handbook questions
+- 2026-12-02 Permit Dec 2g: Texas +22, New York +12 handbook questions
+- 2026-12-02 Permit Dec 2f: Colorado: 28 new handbook questions
+- 2026-12-02 Permit Dec 2e: 122 new all-state driving questions; titles show full totals (about 250 per state)
+- 2026-12-02 SEO Dec 2d: Schema on /apps and /giveaway
+- 2026-12-02 Quality Dec 2c: CompTIA Tech+: 38 answer-length giveaways removed
+- 2026-12-02 SEO Dec 2b: Permit pages: DMV keyword in titles
+- 2026-12-02 SEO Dec 2: Shorter titles and meta descriptions: home page and all 54 permit pages
+- 2026-12-01 Site review: one free offer (through Dec 31) everywhere, one email, better /apps title
+- 2026-12-01 Security+ batch C: Security+ SY0-801: +41 scenario questions toward official domain weights; no long-answer giveaways
+- 2026-12-01 TEMPORARY: business address in solvinglifewith.com footers for Apple enrollment (remove ~Dec 15)
+- 2026-12-01 Kids app: full width on iPad and other tablets
+- 2026-12-01 CompTIA in the quick picker, Tech+ on the home list, fix course cards showing the EDPNA description
+- 2026-12-01 push_site.sh: keep CLAUDE.md (internal notes) off the public site branch
+- 2026-12-01 iOS apps: support iOS 15+ (Capacitor 8), fix iOS 15 script crash, notch padding, hide install card in apps
+- 2026-12-01 AI search: llms.txt, About page with FAQ schema, robots.txt for AI bots
+- 2026-12-01 mac-setup: one local model (UI-TARS-1.5-7B via LM Studio) for screen control + document reading
+- 2026-12-01 tools/mac-setup.sh: one-command MacBook setup (dev tools, local AI, tax workflow scripts)
+- 2026-12-01 CLAUDE.md: every Claude session coordinates via the Claude Team Hub
+- 2026-12-01 Apps page: kids card, tax card, CompTIA/citizenship/permit links for ad landing
+- 2026-12-01 Handoff: work board, ship guard, native projects
+- 2026-12-01 Add Capacitor native projects (Android + iOS) for Mac handoff; no keys
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-17 Roblox playability: correct quiz answers now give tickets (Main fires ServerStorage.QuizAnswered; AppPort awards 1 ticket and adapts level). Tickets, island level, unlocked reels and the free-reel day are saved in Main's profile (restored on join). Reward Theater: the first reel each day is free (the logic was inverted). New CoachToast client UI shows Coach/LastFact/Watching/EdgeLine/BotTaunt/SharedEvent tips and a ticket counter. AppPort creates missing AppData values one by one (crashed when Main created AppData first). Studio: correct answer -> 1 ticket + toast, no errors. (Claude, Mac)
+- 2026-12-17 Roblox: removed the Tesla brand from player-visible names (zone 'Volt Drive', car 'Volt Racer', TeslaZone.luau -> VoltDriveZone.luau); Roblox CI now runs only on main (site-branch pushes were failing it). (Claude)
+- 2026-12-17 Becoming Genius released publicly on Roblox (place 125028195410450). Fight Arena bots now have a metal head and glowing eye strip so they clearly read as robots (matches the content-rating answers: violence only against non-human robots, no blood). Store icon/thumbnail source images in roblox/store/. Content rating submitted: Roblox "Mild". (Claude, Mac)
+- 2026-12-17 Paid the refundable 1,000 Robux Kids and Select fee (refund Mar 18, 2027), finished the content-rating questionnaire (Roblox "Mild"), re-published the place, added roblox/GROK_JOIN.md with join and build directions for Grok. (Claude, Mac)
+- 2026-12-17 Roblox: the daily login bonus is now given at most once per UTC calendar day. The bonus day and login streak are saved in Main's profile (BonusDay/LoginStreak), and Retention waits for the profile (new ProfileLoaded attribute) before claiming. New shared/DailyBonus.luau with tests/daily_bonus.luau. (Grok)
+- 2026-12-17 Roblox: the game was silent because every sound id was 0. Answers, buttons, and coach tips now play short sounds that ship with the Roblox client (a jump for correct, an oof for wrong, a get-up for level up, a soft tick for clicks and tips). Studio: join and hear a tick after a second, answer a question and hear a jump or an oof, and a new coach tip ticks once. (Grok)
+- 2026-12-17 NPC bots stay upright (AlignOrientation on the root, FallingDown/Ragdoll states off) and face where they walk. selene 0, lune tests pass. (Grok)
+- 2026-12-17 Roblox: a kids radio (Sunny, Bounce, Elevator) with DJ jokes, plus pads you stand on to get a screen button. Battle vs bots can start alone and always ends. Career Lab and Genius Shorts open a real question screen (shorts are facts in-game, no outside video). Plaza pads sit near spawn. Studio: stand on Battle vs bots and finish a round against a bot; stand on Career Lab and Genius Shorts and answer; radio arrows change the station and the joke. (Grok)
+- 2026-12-17 Roblox: the gold pad button and the radio no longer cover answers. Panels sit above the HUD, the radio shrinks to a corner while a panel is open, only one panel is open at a time, and walking off a pad closes that panel. Brain Battle shows a 15 second bar and a Leave button. Radio stations are Upbeat Pop, Game Beats, Retro Arcade, Chill Study, and Calm Piano, with volume, mute, and a backup track if one fails. Tomas and the owner get VIP: reels unlocked and 50 tickets once per UTC day, saved on the profile. (Grok)
+- 2026-12-17 Roblox: Genius Shorts now plays one fact at a time (Next fact, then the quick check). The tap that opens a short can no longer land on the new button and skip straight to the question. The place version shows at the top of the screen and on the player list. Battle Leave is on the left, Study and Battle hide while a panel is open, and answers sit in two columns. Sky Pilot is a flyable plane from the blue pad (throttle, pitch, roll, gear, flaps, six missions, tickets saved on the profile). A hard hit poofs back to the hangar. Gravity is unchanged. (Grok)
+- 2026-12-17 Roblox: Sky Pilot now puts the player on a plane at the runway, and each throttle or nose tap sticks (four taps is full throttle). The lesson panel closes so it cannot cover the buttons. The on-screen version is build 17, including in Studio where the place version is still 0. Battle Leave sits at the bottom-left of a shorter panel. (Grok)
+- 2026-12-18 HQ phone (Claude, live settings only, no Worker deploy): Telnyx WebRTC credential connection "Solving Life HQ browser calling" now sends call webhooks to sl-phone /v/cc (API v2, key from PHONE_HOOK pasted by Linas). Before: webhook URL empty, failover empty, API v2, park outbound off; to undo, clear the Webhook URL and save. KV ph:tf corrected from "pending" to "active": toll-free +18777711040 is active on the HQ voice app; texting still waits on toll-free verification (use case Mixed). Live versions unchanged: sl-board 8c2f68ab (rollback 59fb88d2), sl-phone 1f0b3176 (rollback c91f6098). HQ Intro Course (TP_UNITHQ) is not on GitHub yet; Grok must push it.
+- 2026-12-18 Cold email (Claude, live HQ patch of mail.js only): sl-board 8c2f68ab -> bba54bd4 (rollback 8c2f68ab). 64 modules, 21 bindings (13 secret), 3 crons unchanged. Changes: (1) bounce auto-pause now needs 25+ sends, 3+ bounces and over 5% in 14 days (was 10 sends, 2 bounces, 3%, which paused a box after 2 bounces); 3 bounces in one day still pauses. (2) Before every send, any address that ever bounced (any box, any case) is skipped, so a re-imported list can't hit it again. (3) A send that fails on 2 different mailboxes is marked failed and its contact bad, instead of retrying every 15 minutes and blocking the box (the maribelbair@gmail.com loop on Dec 14). (4) That bad status now survives the contacts merge. Resumed cristy@localquoteshq.com and cristy@trylocalquotes.com (their bounced contacts were already blocked). linas@ boxes stay paused until Zoho shows Cristy's name.
+- 2026-12-18 HQ Intro Course: added Solving Life LLC lessons TP_UNITHQ (uhq1 install on iPhone and MacBook, uhq2 daily screens, uhq3 calls, texts, outgoing number and prescreened calls, uhq4 Live Call Coach and after-call summaries) and Tax Preparer Path step shq. TP_HQ_VIDEOS slots stay hidden until each one has a real https url. Tested: python3 src/build.py, node --check on src/tp_path.js and src/tp_journey.js, t_audio_rule ok, t_bias_guard pass (every part under 5%). Built pwa/index.html contains TP_UNITHQ and uhq1. Phone and desktop: path step 2 Using Solving Life HQ lists the four lessons, uhq1 check-in marks the right answer, no video player while the slots are empty, no page errors. company/, sync/, llc/, and solvinglife-seo were not changed. (Grok)
+- 2026-12-18 (Grok): CO Property/Casualty apps. Added src/copc_cp1.js: 20 new original level-3 Commercial Property scenarios (CO Property +18, CO Casualty +2) covering Civil Authority (1 mile), Business Income + Extra Expense (CP 00 30), Debris Removal (25% + $25k additional), Extended Business Income (60 days), tenant improvements vs 100-foot BPP limit, sold-but-undelivered stock valuation, Builders Risk completed-value payout, 100% coinsurance, and mobile equipment exclusions, 60-day Vacancy, Legal Liability (CP 00 40), Agreed Value, Blanket limit & $2,500 outdoor sign limit, and Extra Expense 40%/80%/100% tiers (verified against ISO CP 00 10 10 12). Fixed PAP non-owned trailer limit bug in src/copc_linas.js ($500 -> $1,500 per ISO PP 00 01 09 18, stem unchanged). Added Kokoro listening drill audio/coprop/cp_drill.mp3 (8.3 min, 20 Q&A pairs, track 36 in src/coprop_audio_list.js), Whisper-verified. (Grok)
+- 2026-12-18 (Grok): Published the rebuilt study app onto the repo root so Cloudflare serves both the HQ Intro Course and the Commercial Property batch. Copied index.html, cit-app.html, drive-app.html, moto-app.html, cdl-app.html, and version.json (Build 2026-12-18 14:06:09). sw.js and the manifests matched the build and were left as they were. Icons, images, audio/ (other than the new cp_drill.mp3), company/, sync/, llc/, site_llc/, social/, hq-src/, and solvinglife-seo/ were not overwritten. (Grok)
+- 2026-12-18 Cold email: Reoon Email Verifier account (info@solvinglifellc.com, free: 20 checks/day + 100 bonus). Linas added secret VERIFIER_KEY on sl-board via the dashboard: new version ea7941c2 (rollback bba54bd4), 22 bindings (14 secrets incl. VERIFIER_KEY), 1 Durable Object, 3 crons unchanged. HQ answers normally. Code does not use the key yet; Grok builds the verify step.
+- 2026-12-18 Assets: added to HQ Inventory Reoon Email Verifier (dded28408d), (877) 771-1040 toll-free (542d46649c) and HQ Call Coach (139b536814). Project doc "Assets and Tools Register" updated with the same plus live versions.
+- 2026-12-18 Reoon: Linas bought 25,000 lifetime credits ($29.66, order 45648322, auto top-up off). HQ Inventory item dded28408d and the Assets register updated.
+- 2026-12-18 (Grok): CO Casualty app. Added src/copc_ca1.js (wired in src/build.py): 17 new original level-3 CGL and Commercial Auto scenarios (CO Casualty part 24, 1363 -> 1380) covering CGL insureds (officer hired during the policy period, named insured in the declarations, former employees who are not insureds), Coverage A customer injury away from the premises vs employee injury, Coverage B false arrest and malicious prosecution, Business Auto Section II liability vs Section III physical damage, owned vs hired vs non-owned autos, farm plow (mobile equipment) vs dump truck on a CPP, Drive Other Car vs Employees as Insureds, Type III trucker $1,000,000 minimum, auto pollution exception for the auto's own fuel, uninsured motorists, and deadheading vs bobtailing. Added Kokoro listening drill audio/cocas/ca_drill.mp3 (6.8 min, 17 Q&A pairs, track 28 in src/cocas_audio_list.js), Whisper-verified. (Grok)
+- 2026-12-18 (Grok): Rebuilt the study app after merging the Reoon credits note. Copied index.html, cit-app.html, drive-app.html, moto-app.html, cdl-app.html, and version.json (Build 2026-12-18 14:40:36). sw.js, manifests, icons, images, audio/, company/, sync/, llc/, site_llc/, social/, hq-src/, and solvinglife-seo/ were not overwritten. (Grok)
+- 2026-12-18 (Grok): Solving Life LLC Colorado Property & Casualty apps (?coprop part 23, ?cocas part 24). Deduped 27 verified Colorado P&C prep questions from Linas's PDF against existing banks (12 already covered, 15 genuinely new). Added src/copc_statutes_ethics.js (wired in src/build.py): +12 new questions in CO Property (1297 -> 1309) and +13 in CO Casualty (1380 -> 1393) covering unfair claims settlement below advertising expectations, insurance ethics beyond minimum law, conflict of interest, ethical decision-making, producer ethical standards, client confidentiality, duty of competence, Colorado file-and-use rate filing, credit adverse action notices, homeowners summary & policy disclosure exceptions, good-faith fraud reporting immunity (Casualty), 30-day auto nonrenewal notice, and TNC Period 2/3 liability limits. Added car/gym listening audio drills audio/coprop/co_ethics_statutes_drill.mp3 (4 min, 12 Q&A pairs, track 37 in src/coprop_audio_list.js) and audio/cocas/co_ethics_auto_drill.mp3 (4 min, 13 Q&A pairs, track 29 in src/cocas_audio_list.js). Tested with t_audio_rule.js (pass), t_bias_guard.js (pass: part 23 3.7%, part 24 3.6%), and Playwright 390x844 phone checks on ?coprop and ?cocas (0 page errors). (Grok)
+
+- **Dec 18, 2026 (LBPA-87 — Colorado P&C 16 Complete Dump Sheets + PDF + Full Audio + 139 New Question Entries):** Added combined printable 28-page PDF (Colorado_PC_Complete_Dump_Sheets.pdf), full 64-min car/gym audio study guide (audio/coprop/copc_complete_dump_sheets.mp3, Track 38 on ?coprop / Track 30 on ?cocas), 68 new deduplicated Property questions (Part 23: 1,309 -> 1,377) + 24-min car/gym drill (copc_dumpsheets_prop_drill.mp3, Track 39), 71 new deduplicated Casualty questions (Part 24: 1,393 -> 1,464) + 25-min car/gym drill (copc_dumpsheets_cas_drill.mp3, Track 31), and 1-click Dump Sheets PDF + Dump Sheets Audio buttons on both ?coprop and ?cocas home screens.
+- 2026-12-18 All learning apps audit & update: audited all 25 exam parts (21,927 items: 16,113 Q + 5,814 F), all audio playlists, and all 23 app URLs on 390x844 iPhone viewport after PR #27 went live. Removed 4 exact duplicate question IDs/stems (2 in Part 23 CO Property src/copc_gaps1.js, 2 in Part 21 Tech+ src/comptia_tech_d.js -> 0 duplicates across all 25 parts). Generated missing car/gym listening audio Track 16 for Colorado Life (?colife, audio/colife/colife_gaps1_drill.mp3, 7.27 min, 3.33 MiB, 64 kbps mono) covering all 27 Dec 17 colife_gaps1.js questions (question -> pause -> full memorable answer sentence, no choices). Expanded 71 bare-citation (<20-char) explanations into full why sentences in src/colife_linas.js (63), src/colife_law.js (1), src/copc_linas.js (3), and src/drive_bank.js (4) with zero stem changes. Rebuilt index.html, cit-app.html, drive-app.html, moto-app.html, cdl-app.html, and version.json (Build 2026-12-18 17:45:00). Tested: node src/tmp/t_audio_rule.js ok, all 25 parts <5% bias (max 4.88% Part 5), 0 dupIds/dupStems/malformed/emptyEx, 23/23 apps pass 390x844 iPhone viewport smoke test with 0 JS errors and 0 horizontal overflow, Track 16 MP3 HTTP 200. company/, sync/, llc/, site_llc/, sw.js, and manifests untouched. (Grok)
+
+- 2026-12-18 Cold email (Grok, live HQ deploy): sl-board 6cfb0e49 -> b1eaee1b (rollback 6cfb0e49). 64 modules, 23 bindings (incl. VERIFIER_KEY, INSTANTLY_KEY, CALL_COACH DO), 3 crons unchanged; 19/19 unit & regression tests pass. Edited outreach.js, mail.js, leadai.js (21 exact replacements, count==1): Reoon bulk+single verification (in_sequence before new, ce:cfg 1500/500 auto-dropping to 400/100 once cleared, 90d recheck, 2,000-credit ntfy alert, any non-safe/non-bad incl. role_account/inbox_full treated as risky capped at 2/day/box), 72h half-limit 3-day auto-resume (2nd pause in 14d permanent), cross-offer dedupe, 10-25 min random weekday 8AM-5PM MT spacing, 20-box Instantly warm-up health (<90% cuts cap), 8 AM MT daily ntfy report, hot-reply high-priority HQ lead + urgent ntfy + leadai contacted sync, 50-send A/B auto-promotion, auto-filled first_name/hook, Cristy-only + solvinglifetax.com + forbidden-phrase guards. Live proof at 8:30 AM MT: cristyVerified:true persisted >60s on both linas@ boxes, Instantly read all 20 boxes (all 100% warm-up), Reoon bulk task 8817351 submitted (500 contacts, credits now 24,620), 8 AM daily report sent, /hq 200 OK.
+- 2026-12-18 HQ Auto-Cleanup (Grok, live HQ deploy): sl-board b1eaee1b -> fbdf248c (rollback b1eaee1b, v183 -> v184). 64 modules, 23 bindings (incl. AI, VERIFIER_KEY, INSTANTLY_KEY, CALL_COACH DO), 3 crons unchanged; 274/274 tests pass (12 Item #2 incl. live KV-copy dry-run + 19 Cold Email Superstar + 243 Main Board/Playwright). Edited dismiss.js, gw.js, hq.js, hubui.js, main-board.js, mail.js, mail-ui.js (exact count==1 replaces): AI + deterministic auto-cleanup on */15 cron (reply sent via Gmail in:sent/gw:log/SMS/calls, trashed/spammed/archived threads, passed event dates, duplicates/superseded items) moving cleared items to "Done (auto)" with 1-line reasons and 1-click Undo (never deletes), Claude Haiku sorting with Workers AI + deterministic fallback (--.25/day cap, 15-min KV cache), Cold email card cleaned to show only hot replies / paused boxes / low credits <=2000, 8 AM MT daily ntfy summary ("Auto-cleared N: ..."). Live 8:45 AM MT tick verified: 4 real HQ items moved to Done (auto) (1 answered lead + 3 expired Dec 14-16 post tasks), Reoon bulk task #8817351 completed (177 verified, 23 bad, 312 risky; batch #2 #8817863 submitted; credits 24,620 -> 24,159), and 6 verified sends went out across all 6 boxes (15 today).
+- **2026-12-18 (Item #3 — Cold Email Replies, AI-Drafted, Grok)**: Deployed `sl-board` version `0a158d50-f823-4002-8c92-72e4aa524814` (rollback `fbdf248c-1b9b-4fce-a125-c0207fec809c`, 64 modules, 23 bindings incl. `AI`/`VERIFIER_KEY`/`INSTANTLY_KEY`, 1 DO, 3 crons). Added Cristy-voice AI reply drafting for `mb:replies` (`draftReply`, `draftRepliesTick` capped at 3/tick on cron, `sanitizeReplyDraft` enforcing approved prices, call link, and zero forbidden/Linas/EA claims), auto-stop (`STOP_RE` -> `oc:stop`, `draft: null`, `handled: true`, no ntfy), deduped hot-reply `ntfy` with draft preview (`hotNotifiedAt`), `POST /api/mb/reply-action` (`send`/`edit`/`skip`/`redraft`, owner-only, zero auto-send), and phone-first Approve & Send / Edit / Skip UI in `mail-ui.js`. Verified 64/64 syntax + 41/41 tests (10 Item #3 + 19 Cold Email Superstar + 12 Item #2 Auto-Cleanup) + live `/hq` 200 OK.
+- **2026-12-18 (Item #4 — Deliverability Panel on HQ, Grok)**: Deployed `sl-board` version `5f039ca8-a105-499e-b69e-b08f646b91d6` (rollback `0a158d50-f823-4002-8c92-72e4aa524814`, 64 modules, 23 bindings incl. `AI`/`VERIFIER_KEY`/`INSTANTLY_KEY`, 1 DO, 3 crons). Added `GET /api/mb/deliverability` and `deliverability` in `/api/mb` state (`mail.js`: `deliverability`, `dlvCompute`): red flags (box/domain bounce >3% over 14 days with sent >0, warm-up <90% from `mb:boxes`/`ce:instHealth`, Reoon credits <2,000, box paused twice in 14 days via `pauseHistory`/`permanentPause`); Reoon card (credits total/instant/daily, verified/bad/risky/unverified from `oc:contacts`, current bulk `ce:bulk`, last completed bulk now saved to `ce:bulkLast` when a bulk task completes); per-box stats (warm-up, SPF/DKIM/DMARC/MX, 14-day sent/bounce/reply/bounce%, daily limit, paused + reason, pause count) incl. Instantly-only accounts; per-domain rollup (min/avg warm-up, DNS, 14-day totals, daily limit, active/paused, flags). Phone-first card/pill panel in `mail-ui.js` inside `#outreach` under "Cold email · Needs you", no tables. 7 exact replacements (count==1). Tests: 64/64 `node --check`, `new Function(mailUi)` OK, 11/11 Item #4 + 19 Item #1 + 12 Item #2 + 10 Item #3 = 52/52. Live code hash-matches the tested build. Live HQ is behind Cloudflare Access (302 to login from outside), so endpoint checks ran the deployed modules locally against a read-only live KV snapshot: `/hq` 200, `/mail-ui.js` serves the panel, `/api/mb/deliverability` 200, 0 KV writes. Live snapshot: 7 red flags (bounce >3%: cristy@localquoteshq 4.7%, cristy@trylocalquotes 7.3%, linas@solvinglifeinsurance 66.7% on 2/3, linas@getsolvinglifetax 25% on 1/4; domains localquoteshq 4.7%, trylocalquotes 7.3%, solvinglifeinsurance 11.8%); Reoon 23,865 credits, 571 verified / 33 bad / 408 risky / 326 unverified of 1,338; bulk #8818415 (310) running.
+
+- **2026-12-18 (Add-on A — One "Today" Screen + HQ Settings Feature-Flag Switchboard, Grok)**: Deployed `sl-board` version `18a861fd-6c0f-4102-ae4c-a39c15780c27` (rollback `5f039ca8-a105-499e-b69e-b08f646b91d6`, 64 modules, 23 bindings incl. `AI`/`VERIFIER_KEY`/`INSTANTLY_KEY`, 1 DO, 3 crons). Added reusable HQ feature-flag switchboard (`hq:flags` KV + `GET/POST /api/hq/flags`, owner-only writes, Add-ons A–H toggles with `todayScreen` default ON, clean classic fallback when OFF, phone-first "HQ Features (On/Off)" card in `#accounts`) and One "Today" Screen (`GET /api/today`, `POST /api/today/action`, `dismiss.js` + `hq.js` + `hubui.js`, 7 exact count==1 replaces): top max-5 cards ranked across Broken systems > Money > Deadlines > Hot leads with 5-min warm KV cache (<10ms CPU), 1-tap Approve / Reply (AI draft in Cristy's voice, zero auto-send) / Snooze to tomorrow / Done (-> "Done (auto)" with 1-click Undo, never deletes), plus collapsed "FYI (N)" and "Done (auto) (N)" lists, zero HTML `<table>`. Verified 64/64 `node --check`, `new Function(hubui)` OK, 61/61 tests pass (9 Add-on A + 19 Item #1 + 12 Item #2 + 10 Item #3 + 11 Item #4), live SHA-256 hash match on all 3 edited modules, and read-only live KV check (5 top cards: 3 money + 2 deadlines, 25 FYI, 5 Done auto). Also confirmed 9:15 AM MT Reoon batch #3 (`#8818415`, 310 contacts: 170 safe / 133 risky / 7 bad) completed, credits at 23,876, and `ce:cfg` auto-dropped `1500/500 -> 400/100`.
+
+- **2026-12-18 (Item #11 Auto-Close Answered Replies & Leads + Public Email Open-Tracking Pixel `/o/<token>.gif`, Grok)**: Deployed `sl-board` version `d113e34c-130a-47c7-b1b5-37736ff8dd3b` (rollback `18a861fd-6c0f-4102-ae4c-a39c15780c27`, 64 modules, 23 bindings incl. `AI`/`VERIFIER_KEY`/`INSTANTLY_KEY`, 1 DO, 3 crons). Edited `gw.js`, `mail.js`, `dismiss.js`, `hq.js` (11 exact count==1 replaces): (1) Item #11 — every 15-min cron tick checks `info@solvinglifellc.com` Sent mail (`gw.js` latest SENT message + `From` header), Zoho outreach Sent folders (`mail.js` `zohoSentSignals` + `mb:log`), and outbound SMS/WhatsApp (`ph:texts`/`wa:msgs` + `oc:contacts` phone lookup); any pending `mb:replies` entry or open hot lead answered after its inbound timestamp is auto-closed with `"answered from <box-or-channel> at <time MT>"`, `hot: false`, Approve & Send draft canceled (`draft: null`), logged in "Done (auto)" with 1-click Undo and included in 8 AM MT `"Auto-cleared N: …"` ntfy summary (zero sends). (2) Open-tracking pixel — public `GET /o/<token>.gif` route before owner auth validates `/^[a-zA-Z0-9._-]{4,120}$/` (400 if invalid), returns 43-byte 1x1 transparent GIF with `no-store` headers, writes `em:open:<token>` in KV `sl-hq` (plus `em:open:latest:cristy` / `em:open:latest:linas` for prefixed tokens). Created Cloudflare Access bypass app `3b70dac0-516b-4cf5-a0e0-092006efebe9` strictly for `sl-board.linaskerbelis.workers.dev/o/*` (Everyone bypass), keeping `/` protected by Owners Access. Verified 64/64 `node --check`, `new Function(hubui)` OK, 78/78 tests pass (17 Item #11+Pixel + 9 Add-on A + 19 Item #1 + 12 Item #2 + 10 Item #3 + 11 Item #4), live SHA-256 hash match 4/4, live Melanie verification against `info@solvinglifellc.com` Dec 18 9:12 AM MT (`1a289ecc77a70df2`), and live public `curl` proof (`/o/test-verify-dec18.gif` -> 200 `image/gif` 43B + KV written & cleaned up; `/o/bad!tok.gif` -> 400; `/` -> 302 Access redirect).
+
+- **2026-12-18 (Add-on B — Smart Inbox Triage, Grok)**: Deployed `sl-board` version `ce85ec15-976f-4b25-913a-5a4a5ec9678b` (#189, rollback `d113e34c-130a-47c7-b1b5-37736ff8dd3b` #188; 64 modules, 23 bindings incl. `AI`/`VERIFIER_KEY`/`INSTANTLY_KEY`, 1 DO `CallCoachDO`, 3 crons). Edited `dismiss.js`, `inbox.js`, `hq.js`, `inbox-ui.js` (15 exact count==1 replaces): flipped `hq:flags.smartInbox` default ON (classic fallback when OFF); added 6-bucket Smart Inbox Triage (`Lead`/`Client`/`Vendor`/`Bill`/`Spam`/`FYI`) with fast deterministic pre-rules + capped AI classification (max 6 AI calls/tick, cached in KV `ibx:triage`) wired to the 15-min cron; Cristy Ann Esplanada-voice AI draft replies for Leads/Clients (max 3/tick, strict compliance guard, zero auto-send); high-confidence Spam/FYI auto-moved to "Done (auto)" with 1-click Undo (never deletes); `GET /api/inbox/triage` + owner-only `POST /api/inbox/triage-action` (`reclassify`/`draft`/`approve_send` with explicit confirm/`archive`/`undo`/`run_tick`); phone-first category filter pills, inline expandable Cristy draft boxes, and collapsed Done (auto) section in `inbox-ui.js` (zero `<table>`). Verified 64/64 `node --check`, `new Function(inbox-ui)` OK, 8/8 Add-on B tests + full regression suites pass, live SHA-256 hash match 4/4, and read-only live KV dry-run on 40 real HQ items (11 Lead, 2 Client, 6 Vendor, 1 Bill, 20 FYI, 0 Spam).
+- 2026-12-18 10:04 AM MT: Merged ea-exam-app PR #26 (commit 1adbde57): added 15 new CO P&C Ethics/Statutes/Auto questions (CO Property 1,297 -> 1,309 + Track 37 co_ethics_statutes_drill.mp3; CO Casualty 1,380 -> 1,393 + Track 29 co_ethics_auto_drill.mp3).
+
+- **2026-12-18 (Add-on F — Health & Safety Net, Grok)**: Deployed `sl-board` version `c1ce694a-b652-49c7-bd90-886ee97a0a8f` (#190, rollback `ce85ec15-976f-4b25-913a-5a4a5ec9678b` #189; exact counts preserved: 64 modules, 23 bindings incl. `AI`/`VERIFIER_KEY`/`INSTANTLY_KEY`, 1 DO `CallCoachDO`, 3 crons). Edited `dismiss.js`, `hq.js`, `hubui.js` (19 exact count==1 replaces): flipped `hq:flags.healthSafety` default ON (skips ntfy alerts + shows disabled notice when OFF); added 15-min `healthSelfCheck` wired to `*/15 * * * *` checking KV read/write freshness (`health:last`), AI budget/cap (`ai:cfg` + `ai:use:YYYY-MM` >85%), cold email health (Reoon credits <2,000, paused boxes, warm-up <90%), site health (`snap:sites`), and Gmail/Inbox sync freshness (`gw:signals` with fallback), writing `health:status`, feeding non-duplicate broken-system issues into Today, and sending 6h-deduped ntfy alerts (`health:alert:<hash>`) ONLY on real issues; added 14-day `nightlyKvBackup` (`bk:kv:YYYY-MM-DD`, 14d TTL, `bk:kv:index` pruning >14 backups, wired to daily `41 13 * * *` + post-2AM MT `*/15` cron + manual Backup Now) and 1-click `restoreKvBackup` requiring `confirmed: true` with automatic reversible pre-restore safety snapshot (`bk:kv:pre-restore-<ts>`); added 100-entry rolling `hq:audit` log hooked into flags, Today actions, undo, inbox triage, cold-email replies, and backup/restore; added owner-only `GET /api/health`, `POST /api/health/backup`, `POST /api/health/restore` and phone-first Health & Safety Net card in `#accounts` (zero `<table>`). Verified 64/64 `node --check`, `new Function(hubui)` OK, 8/8 Add-on F tests + full regression suites pass, live SHA-256 hash match 3/3, and live KV proof: `bk:kv:2026-12-18` stored (8 critical keys, 747,089 bytes) and `health:status` all 5 subsystems green (KV OK, AI $0.04/$3 today & $2.46/$90 month, Reoon 23,876 credits & 6 boxes active, 6/6 sites up, inbox synced 4m ago).
+
+- **2026-12-18 (Add-on C — Client Pipeline Board, Grok)**: Deployed `sl-board` version `453e1e9c-5d08-4321-9898-f6d44bb155bd` (#191, rollback `c1ce694a-b652-49c7-bd90-886ee97a0a8f` #190; exact counts preserved: 64 modules, 23 bindings incl. `AI`/`VERIFIER_KEY`/`INSTANTLY_KEY`, 1 DO `CallCoachDO`, 3 crons). Edited `dismiss.js`, `team.js`, `hq.js`, `hubui.js` (16 exact count==1 replaces): flipped `hq:flags.pipeline` (with `clientPipeline` alias) default ON, toggleable in HQ Settings; added lightweight KV `pipe:leads` store (max 300 items, auto-pruned) with 6 stages (`new` New Lead, `replied` Replied, `call` Booked / Call, `client` Client, `done` Done, `lost` Archived) and non-destructive auto-seed/sync from `ibx:triage` (`Lead`/`Client`) + `mb:replies` (deduped by email/threadId/phone, preserves manual moves); added owner-only `GET /api/pipeline` and `POST /api/pipeline` (`create`/`move`/`update`/`archive`/`delete`/`sync`) logging every change to `hq:audit`; added owner-only `#pipeline` tab and phone-first Client Pipeline Board UI for Solving Life LLC in `hubui.js` (zero `<table>`, horizontal stage filter pills with counts, inline `+ Add Lead` form, 1-tap Next-Stage / Move / Edit / Archive / Delete controls, clean disabled notice when OFF). Verified 64/64 `node --check`, `new Function(hubui)` OK, 6/6 Add-on C tests + full regression suites pass, live SHA-256 hash match 4/4, and read-only live KV dry-run on real HQ data (20 seeded active cards: 14 New Lead, 1 Replied, 0 Booked / Call, 5 Client, 0 Done, 0 Archived).
+- 2026-12-18 10:31 AM MT: Merged ea-exam-app PR #27 (commit 02cc733e): added 16 Colorado P&C dump sheets combined printable PDF (Colorado_PC_Complete_Dump_Sheets.pdf, 28 pp, 98.1 KB), full 16-sheet audio MP3 (63m57s, 21.96 MiB, Track 38 ?coprop / Track 30 ?cocas), 1-click PDF & Audio home screen buttons on ?coprop and ?cocas, +68 CO Property Qs (1,309->1,377 + Track 39 drill) and +71 CO Casualty Qs (1,393->1,464 + Track 31 drill).
+- 2026-12-18 (MT) — Solving Life LLC HQ (`sl-board` v192 `0b635743-e4f8-48a5-a97e-1ac52b71f8dc`, rollback v191 `453e1e9c-5d08-4321-9898-f6d44bb155bd`): Deployed **Add-on D: Deadlines & Reminders Engine** across `dismiss.js`, `hq.js`, `team.js`, and `hubui.js` (exact 64 modules / 23 bindings incl. `AI`, `VERIFIER_KEY`, `INSTANTLY_KEY` / 1 DO `CallCoachDO` / 3 crons preserved; 0 SHA-256 byte diffs). Flipped `hq:flags.deadlines` default ON (toggleable in Settings), pre-seeded 14 verified 2026–2027 IRS & Colorado (`irs.gov`, `tax.colorado.gov`, `sos.state.co.us`, `doi.colorado.gov`) + Solving Life LLC milestone deadlines in `dl:items` with exact `.gov` citation URLs, added owner-only `GET/POST /api/deadlines` (create/done/reopen/snooze/delete/reset_defaults, audit-logged in `hq:audit`), wired daily 7/3/1-day + due-today + overdue deduped `ntfy` reminders into `41 13 * * *` and `*/15 * * * *` (after 8 AM MT) crons, surfaced overdue/`<=7d` items into Today priority cards, and added owner-only phone-first `#deadlines` tab (zero HTML `<table>`). Verified 64/64 `node --check`, `new Function(hubui)`, Add-on D 6/6, C 6/6, F 8/8, B 8/8, Item #11+Pixel, Item #1/#3/#4, and live read-only KV dry-run (14 open, 2 due `<=7d`: Dec 22 Gleim CE check 4d, Dec 24 PTIN/AFSP verify 6d).
+- 2026-12-18 (MT) — Solving Life LLC HQ (`sl-board` v193 `ba658ccc-f07f-41df-8c22-9bb8e92b9639`, rollback v192 `0b635743-e4f8-48a5-a97e-1ac52b71f8dc`): Deployed **Add-on H: Ask HQ Anything** across `dismiss.js`, `team.js`, `hq.js`, and `hubui.js` (exact 64 modules / 23 bindings incl. `AI`, `VERIFIER_KEY`, `INSTANTLY_KEY` / 1 DO `CallCoachDO` / 3 crons preserved; 0 SHA-256 byte diffs). Flipped `hq:flags.askHq` default ON (toggleable in Settings), added `buildAskHqContext` + `answerAskHq` grounded strictly in live KV snapshots (`health:status`, `pipe:leads`, `dl:items`, `ibx:triage`, `ce:cfg`, `ce:credits`, `mb:boxes`, `mb:replies`, `em:open:latest:cristy`, `em:open:latest:linas`, `hq:audit`, `ai:cfg`/`ai:use`) with instant deterministic answers + Workers AI (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`) respecting `ai:cfg` budget caps and graceful fallback, owner-only `GET/POST /api/askhq` with 20-item `askhq:history` and `hq:audit` logging, and phone-first `#ask` tab + 1-tap Today button + 5 quick-question chips (zero HTML `<table>`). Verified 64/64 `node --check`, `new Function(hubui)`, Add-on H 6/6, D 6/6, C 6/6, F 8/8, B 8/8, Item #11+Pixel 17/17, Item #1/#3/#4, and read-only live KV dry-run across 4 real questions.
+- 2026-12-18 (MT) — Solving Life LLC HQ (`sl-board` v194 `c0f2f7a7-8f0d-49c9-8161-01dbda6ca5ad`, rollback v193 `ba658ccc-f07f-41df-8c22-9bb8e92b9639`): Deployed **Add-on E: Money Glance (read-only)** across `dismiss.js`, `hq.js`, and `hubui.js` (exact 64 modules / 23 bindings incl. `AI`, `VERIFIER_KEY`, `INSTANTLY_KEY` / 1 DO `CallCoachDO` / 3 crons preserved; 0 SHA-256 byte diffs). Flipped `hq:flags.moneyGlance` default ON (toggleable in Settings, audit-logged in `hq:audit`, clean disabled notice when OFF), added read-only `getMoneyGlance` grounded strictly in live KV (`ai:cfg`/`ai:use:YYYY-MM`, `ce:credits`/`ce:cfg`/`ce:vday`, `pipe:leads`, `books:clients`, `snap:money`, `snap:qbo`, `oauth:qbo` status with zero secret leaks, explicit "Not wired into HQ yet (read-only)" for Stripe & study-app revenue — zero fabricated numbers), added owner-only `GET /api/money` (403 non-owner, no mutations), upgraded phone-first `#money` tab + compact Today Money Glance summary card (zero HTML `<table>`, progress bars for AI daily/monthly caps & Reoon reserve, Refresh button), and wired Money Glance into Ask HQ (`buildAskHqContext` + deterministic Q&A). Verified 64/64 `node --check`, `new Function(hubui)`, Add-on E 5/5, H 6/6, D 6/6, C 6/6, F 8/8, B 8/8, Item #11+Pixel 17/17, Item #1/#3/#4, and read-only live KV dry-run (AI $0.07/$3 today & $2.49/$90 month, Reoon 23,876 credits ~59d at 400/d cap, Relay $942.49 cash, QBO -$9,582.31 YTD with reconnect note, Moving Brothers LLC bookkeeping client, Stripe/study-app explicitly not wired).
+- 2026-12-18 (MT) — Solving Life LLC HQ (`sl-board` v195 `63725c84-0343-445e-9bdf-72b48fac1c45`, rollback v194 `c0f2f7a7-8f0d-49c9-8161-01dbda6ca5ad`): Deployed **Add-on G: Speed & Phone UX Polish** across `dismiss.js`, `hq.js`, and `hubui.js` (exact 64 modules / 23 bindings incl. `AI`, `VERIFIER_KEY`, `INSTANTLY_KEY` / 1 DO `CallCoachDO` / 3 crons preserved; 64/64 SHA-256 byte-for-byte match, 0 diffs). Flipped `hq:flags.phoneUx` default ON (live-toggleable in Settings `#accounts`, clean standard fallback when OFF), added phone-first sticky bottom nav bar (`#hqPhoneNav`, `<=768px`, safe-area aware, `top:auto`, 62×48px tap targets, strictly role-aware via `H.me.tabs` for Today/Inbox/Pipeline/Deadlines/Ask HQ/Money, smooth scroll-to-top on tab switch, bottom padding on `main`, 16px mobile input no-zoom guard, `overflow-x:hidden`, zero HTML `<table>`), and added 20s in-memory stale-while-revalidate client cache for read-only tab fetches (`/api/today`, `/api/triage`, `/api/inbox`, `/api/pipeline`, `/api/deadlines`, `/api/askhq`, `/api/money`) with instant forced bypass on Refresh buttons, automatic `POST` write invalidation, and loading skeletons. Verified 64/64 `node --check`, `new Function(hubui)`, Add-on G unit tests 5/5, Playwright 390×844 iPhone checks 6/6 (0px horizontal overflow, 62×48px tap targets, Manager role restricted to Today+Inbox, flag OFF fallback, 0 JS errors), and all regression suites (Add-on E 5/5, H 6/6, D 6/6, C 6/6, F 8/8, B 8/8, Item #11+Pixel 17/17, Item #1/#3/#4).
+
+- 2026-12-18 (MT) — Solving Life LLC Cold Email Items #5 & #7: Audited live DNS (MX, SPF, DMARC, DKIM `zmail._domainkey`) across all 12 cold-email domains (12/12 PASS, 0 missing records) and live `sl-board` KV (`mb:boxes`, `ce:cfg`, `ce:instHealth` 20/20 at 100% warmup); backed up `mb:boxes` locally and staged all 14 new Zoho boxes as paused/disconnected (`paused:true, connected:false, autoPaused:false, offers:[], cristyVerified:false` on `linas@` logins; 6 active boxes preserved verbatim, total 20 boxes); drafted 14 compliant A/B subject + opener variants (2 per each of the 7 approved `oc:templates`, Cristy Ann Esplanada signature only, zero sends); published Google Docs in Claude Handoff: Checklist (https://docs.google.com/document/d/1pyB9R0AcqemM4iR9GJfD-BU7F74HxJYpevgIx_VPAeE/edit?usp=drivesdk) and A/B Drafts (https://docs.google.com/document/d/1qIY1l9BaGZy_WM7rZAKPrvx2WiBpO8Fu_enzVvdut5c/edit?usp=drivesdk).
+
+- 2026-12-18 (MT) — Solving Life LLC Call Coach Pre-Flight (Item #8): Audited live sl-board Call Coach modules (call-coach-worker.js, call-coach-do.js, ai-stream.js, texml.js, hq.js, call-ui.js) and ran 18/18 passing simulated webhook pre-flight tests (/workspace/item8-callcoach/test_call_coach_preflight.mjs; zero live calls, zero prod mutations), uncovering 6 concrete gaps/bugs (isolate-local sseListeners Map at call-coach-worker.js:89/895-917, toll-free coachLines fallback omission at :136, un-cleared store.utterances on call.hangup at :420-423/:1020-1036, unguarded Telnyx fetch at :433-453, unguarded askAi before MP3/D1 save at :573-586, and unguarded askFn in CallCoachDO at call-coach-do.js:121-132); published 10-Step Saturday Live-Test Script in Claude Handoff: https://docs.google.com/document/d/1WXJEYzPW4b36RIWrnC9U5XbCQYAsYWm79zSICkpSHZQ/edit?usp=drivesdk.
+
+- **2026-12-18 (Item #6 — List Growth & Hygiene, Grok)**: Audited Solving Life LLC's live `sl-board` KV (`oc:contacts`, `oc:stop`, `mb:log`, `ce:credits`, `ce:cfg`, `ce:vday`, `ce:bulkLast`) and Google Sheets B2B targets; saved full pre-change JSON backups of all 1,338 contacts and KV metadata under `/workspace/item6-hygiene/`. Confirmed 0 duplicate emails, 0 syntax-invalid emails, 0 disposable domains, 0 active system/hard-role addresses, 9/9 bounced/stopped addresses synced in `oc:stop`, and 100% of active/queued leads already Reoon-verified (0 unverified active leads). Caught and excluded 5 CPA firms in the `partner` `new` queue whose email/domain contained "cpa" (`karen@karenmendozacpa.com`, `lori@cahill-cpa.com`, `admin@beckercpa.us`, `info@5280cpa.com`, `info@cpahelp.net`) by marking them `status: "bad"` (preserved in KV to block re-import): sendable `new` queue `1,098 -> 1,093` (656 safe, 437 risky; `in_sequence` 183; `bad` `40 -> 45`; `bounced` 7; `stopped` 2; `replied` 6; `done` 2). **Reoon credits used: 0**; live balance remains **23,876** instant credits (>= 15,000 hard reserve preserved with 8,876 headroom). Zero emails sent; zero `sl-board` code changes deployed.
+
+- 2026-12-18 (MT) Social Media in 30 Minutes course: added Solving Life LLC unit usoc (lessons usoc1-usoc6, from Marketing course_social_media_30min.json, 3-option q) to TP_UNITS, TP_ALL and the road map, plus Tax Preparer Path step ssoc. Lesson 1 embeds Video bot video /video/cristy/cristy_start_here_lesson1.mp4 and 1-page PDF handout /video/cristy/cristy_start_here_lesson1.pdf through the existing TP_HQ_VIDEOS slots; lessons usoc2-usoc6 slots stay hidden until their videos exist. Lesson 1 now points to the live "Want more tasks today?" button at the bottom of "Cristy's tasks" (and Help / Ask Linas). Quiz renderer, engine, paywall and pricing untouched. Tested: node --check, t_audio_rule ok, t_bias_guard pass, phone 390x844 and desktop: unit lists 6 lessons, Lesson 1 shows video + Handout, all 6 finish screens render, no page errors. (Grok)
+
+- **2026-12-18 1:14 PM MT — Solving Life LLC HQ `sl-board` v205 (VPS worker monitoring, ntfy alerts, daily Owner report line & red/green HQ VPS card):** Deployed `sl-board` **v205** (`a396c6c9-602a-4b29-bea8-c064560f3434`); rollback **v203** (`5a64a808-0359-4bc1-9b85-44b87340769f`). 64/64 modules SHA-256 matched (0 diffs), 24 bindings (incl. AI, VERIFIER_KEY, INSTANTLY_KEY, VPS_WORKER_KEY), 1 DO (CallCoachDO), 3 crons (`*/15 * * * *`, `*/2 * * * *`, `41 13 * * *`). Modules updated (4 of 64): alertguard.js, dismiss.js, hq.js, hubui.js (owner renderVpsCard only; Cristy's screen untouched). (1) Offline/recovery alerts, strictly ONE each, nothing in between: the `*/2 * * * *` cron runs vpsMonitorTick; if /api/vps/next has no poll for 15 min, it sends ONE ntfy to Linas ("VPS worker offline since HH:MM", America/Denver MT, category service_down, quiet-hours exempt) and persists `vps:monitor:state`; when polling resumes it sends ONE "VPS worker back online" alert and clears the offline flag. (2) Job failure (2x in a row) and stale queued job (>60 min): vpsPostResult sends ONE ntfy with job id & error on 2x consecutive failures (resets on success); vpsMonitorTick sends ONE ntfy with job id & error for any queued job waiting >60 min; deduplicated per incident/job in KV. No other VPS alerts; never sent to Cristy's topic. (3) Daily Owner report + red/green HQ VPS card: one-line VPS summary ("VPS: Online | 24h jobs: X done, Y failed | RAM X% · Disk Y%") added to the daily morning Owner report (G() in hq.js, `41 13 * * *` cron), exposed in GET /api/vps/status (reportLine, last24h, healthy), and shown red/green on the owner HQ VPS card (hubui.js renderVpsCard, zero <table> tags). (4) Non-disruptive live proof (nothing stopped): one-shot KV test flag `vps:monitor:test_flag` + protected POST /api/vps/monitor/test; the live cron at 1:18:13 PM MT delivered the real ntfy alert "[TEST] VPS worker offline since 13:02" to Linas (HTTP 200, ntfy message ID 1ukv8UxPdc56) while srv713484 kept polling (RAM 25%, Disk 6%) and production VPS KV state stayed untouched. Tests: 64/64 node --check, 6/6 VPS monitoring unit tests, 17/17 Cristy tests passed. (Logged late in the repo; entry folded in with LBPA-110.)
+
+- 2026-12-18 (MT) Social Media in 30 Minutes, Lessons 2-6 media (LBPA-110): embedded the Video bot walkthrough videos and 1-page PDF handouts for Solving Life LLC lessons usoc2-usoc6. Copied cristy_lesson_2..6.mp4 and .pdf byte-identical into video/cristy/, and filled the existing TP_SOC_VIDEOS slots (pushed into TP_HQ_VIDEOS) for usoc2-usoc6 with https://study.solvinglifewith.com/video/cristy/cristy_lesson_<N>.mp4 and .pdf, following the usoc1 pattern. Edited src/tp_path.js and the built pages index.html, cdl-app.html, cit-app.html, drive-app.html and moto-app.html directly (no build.py). Lesson text, quiz engine, paywall and pricing untouched. Tests: node --check on tp_path.js, tp_journey.js and inline scripts of all 5 built pages OK; t_audio_rule ok; t_bias_guard pass; Playwright 390x844 and 1280x800: all 6 lessons usoc1-usoc6 show a loaded video player (readyState 4, correct duration) and the Handout PDF link, zero console/page errors. (Grok)
+
+- 2026-12-19 (Grok): Per-app study time is the large headline on each exam home. Shared card in src/study_time.js (every exam app, including Colorado Casualty, Property, Health, and Life). On an exam home the current exam shows Today, 7 days, and Total in big type at the top of the study-time card. All-study days and hours, today, 7 days, streak, and Time by exam stay underneath. The all-apps start screen and the kids Learning time card are unchanged. App-link keys such as cocas and part keys such as p24 are added together so one exam is not listed twice. Tracking, paywall, and audio are unchanged. Built as Build 2026-12-19 00:50:00 with audio REC left empty, matching the published index. Tests: node --check on the inline scripts, t_audio_rule ok, t_bias_guard pass, t_time 0 page errors, Playwright 390x844 and 1280x800 on ?cocas ?coprop ?coah ?colife and ?s65 (card first, drill button still on the first phone screen, Time by exam opens, no horizontal overflow). t651, t170, t130, and t195 already fail on main the same way. Not shipped: layout change, review pull request only. (Grok)
+- 2026-12-19 (Grok): Replaced the Colorado P&C Complete Dump Sheets Audio with the slower recording. audio/coprop/copc_complete_dump_sheets.mp3 is now 82:14 (was 63:57), 19,736,781 bytes / 18.82 MiB (was 21.96 MiB), 32 kbps 24 kHz mono, SHA-256 d6eb691f9342a23fb76b4934222a0102d601f8aec21563550f3a087614c3ec3d. Slower pace at -14% with breathing pauses between facts, headings, and sheets. Track 38 on ?coprop and Track 30 on ?cocas now say 82 min (was 64), and the file query is v=1219a (was v=1218c) so a phone that saved the old file offline loads this one. Home course-length labels now match the playlist sums: Property 6 hours · 39 parts (was 5¾) and Casualty 6.1 hours · 31 parts (was 6½; that 6½ label was already above the old 5.8-hour sum). Layout, paywall, pricing, and engine untouched. Tests: hash and size match, ffprobe 4934.112s, node --check on the audio lists and coah_simple.js, inline script check of index.html plus cit/drive/moto/cdl apps, t_audio_rule.js audio rule ok, all 70 playlist files exist, local MP3 HTTP 200 audio/mpeg 19,736,781 bytes and the dump sheets PDF HTTP 200. Phone 390x844 on ?coprop and ?cocas: Dump Sheets Audio plays, the row reads 82 min, the player shows 1:22:14, playback advances past 2 seconds, 0 page errors. (Grok)
+- 2026-12-19 (Grok): Swapped Social Media in 30 Minutes Lesson 1 for the approved real-click screen-recording video (2m 58s) and 1-page printable PDF. Replaced video/cristy/cristy_start_here_lesson1.mp4 (SHA-256 879a126f54f5ef09fe339f4b6d196b939114312d07e3cade150e4be823ef9d7f) and video/cristy/cristy_start_here_lesson1.pdf (SHA-256 e7cda4b522db2cd4569ff6bec1a99a9d7626abcf2b173d5ac3e0916a30bc4f65). Lesson 1 video and PDF links in src/tp_path.js, index.html, cdl-app.html, cit-app.html, drive-app.html and moto-app.html now use cache-buster ?v=1218n. Lessons 2-6 media and links unchanged.
+- 2026-12-19 (Grok): Desktop Lab Cut+Paste and Task 3 fixes, plus kids mobile hold buttons and thruster visuals. Same-folder Cut then Paste no longer deletes the file. Task 3 accepts Documents/rockets in any capitalization. Pasting moon.png into Documents on Task 3 shows a hint. kids_nozoom.js no longer preventDefault()s touchend on buttons, so a fast second tap opens a folder, and two-finger pinch zoom is still blocked unless the fingers are on game controls. Shared hold handling (touchstart/touchend/touchcancel plus pointer) now covers Booster Landing, Space Mission, Roadster LIFT/BOOST, Orbit Lab, Drive Regen brake, and Tower Catch, with touch-action none so holds are not stolen by scroll or pointercancel. Booster and Roadster thrusters draw multi-layer fire, glow, sparks, and smoke. Built with audio REC left empty to match the published index. Review pull request only, not merged to main. One-time excuse for Tomas on 2026-12-18: that day counts as a 30-minute goal met, and 2026-12-19 starts at 30 minutes instead of doubling, with progress, coins, XP, levels, badges, and trophies left unchanged.
+- 2026-12-19 (Grok): Swapped Social Media in 30 Minutes Lessons 2-6 for the rebuilt real-click screen-recording videos and 1-page printable PDFs. Replaced video/cristy/cristy_lesson_2.mp4 (SHA-256 6132faa208fc6bb2a78b4db4fde9552b47e381a3188cc3b16604b3df647a0deb, 59.8s), cristy_lesson_2.pdf (fa1156d9f56b7a1c49ea78e1fc2fa5b2984147d35cc53c111d95c02bbbb346a2), cristy_lesson_3.mp4 (a33e9e6c4e977ec68aa230d69a63253fefce2c21cbfa1301b1d440a407bb6b4e, 57.1s), cristy_lesson_3.pdf (0486061833c904a0c45fb32ae201cd23a54e42d4c2c810dc09a99eb13db14fea), cristy_lesson_4.mp4 (fcf3044427052fa9d1c82d35c24e7df0159c9b268ee1311c1b90f94c153d9a36, 49.7s), cristy_lesson_4.pdf (5d1ac87eb5d52fedd32f4524bc142c3bdaaea4f50ecda2a2f98faa75957bdd81), cristy_lesson_5.mp4 (481a6591bce5206060249cc45cd535c88b82d129c82825e7a41618ffb4ff811d, 61.8s), cristy_lesson_5.pdf (4c9cfa8082fe80226e49899d66073b7c0169c0d2e4f699e9e0e797d9c76b10a4), cristy_lesson_6.mp4 (bf71e5b70a746078025d883dcdf317c387a0ed798a92c32c74f65aea51b3f18d, 60.3s) and cristy_lesson_6.pdf (392144a51e394fc78d646c83f17b93d14007b1914fec4cbac04ef3b08954f213). Lessons 2-6 video and PDF links in src/tp_path.js, index.html, cdl-app.html, cit-app.html, drive-app.html and moto-app.html now use cache-buster ?v=1218n2. Lesson 1 media and ?v=1218n links unchanged. Video titles for Lessons 2-6 have no duration labels; lesson mins stay 5/5/5/5/6 for the full lesson.
+- 2026-12-19 (Grok): Added 9 original Colorado-law practice questions from the Dec 19 gap report, with full explanations and statutory citations, plus car/gym listening audio (question, pause, correct answer as a short full sentence; no answer choices read). New src/co_law_gaps_dec19.js, wired in src/build.py. CO Life (?colife, part 25) 935 -> 938: attorney-in-fact replacement consent only if total coverage stays the same or drops (C.R.S. 10-7-707(1)(e)); suicide statute does not apply to an accidental death rider (10-7-109); creditor proceeds above the remaining debt go to the insured's estate (10-7-704(1)(i)). CO Health (?coah, part 22) 1,145 -> 1,147: Medicare supplement outline of coverage delivered at application (10-18-106(1)); LTC 90-day reinstatement after lapse with cognitive impairment (10-19-107(2)(b)). CO Casualty (?cocas, part 24) 1,464 -> 1,468: temporary partial disability 66 2/3% of the wage difference (8-42-106); auto liability-limit disclosure $100/day from day 31 (10-3-1117(2)-(3)); UMPD pays the lesser of ACV or repair/replace (10-4-610(1)); UM/UIM not reduced by MedPay or health insurance (10-4-609(1)(c)). Kokoro af_heart drills: audio/colife/co_law_gaps_dec19_drill.mp3 (49s, Track 17), audio/coah/co_law_gaps_dec19_drill.mp3 (31s, Track 39), audio/cocas/co_law_gaps_dec19_drill.mp3 (63s, Track 32), 64 kbps 24 kHz mono. Home audio labels: Life 2.2 hours · 17 parts, Health 6¾ hours · 39 parts, Casualty 6.1 hours · 32 parts. Facts checked Dec 19, 2026 against the Colorado Revised Statutes. Tests: node --check on new sources and inline scripts of index.html plus cit/drive/moto/cdl apps; t_audio_rule.js audio rule ok; t_bias_guard.js exit 0 (parts 22/24/25 longest-answer 3.4% / 3.4% / 1.9%); t_qbank.js parts 22 pass, parts 23/24 same pre-existing short-explanation and dup-stem issues as main; Playwright 390x844 on ?colife ?coah ?cocas: drill opens, new audio tracks play past 2 seconds, 0 page errors. Not shipped: review pull request only. (Grok)
+- 2026-12-19 (Grok): Merged origin/main (PR #37 kids Desktop Lab, hold-to-thrust, and Tomas goal excuse) into cursor/co-law-gap-questions-4652. Kept main's kids source files byte-identical and kept all 9 Colorado-law questions and 3 car/gym audio tracks. Rebuilt index.html, cit-app.html, drive-app.html, moto-app.html, cdl-app.html, and version.json as Build 2026-12-19 19:50:00. Tests: t_audio_rule.js audio rule ok; t_bias_guard.js exit 0 (CO Life 938, CO Health 1,147, CO Casualty 1,468); node --check on rebuilt pages; Playwright 390x844: new audio tracks play past 2 seconds, kids home loads, 0 page errors. Not shipped: review pull request only. (Grok)
+- 2026-12-19 (Grok): Merged origin/main (PR #35 Lessons 2-6 real-click videos and PDFs) into cursor/co-law-gap-questions-4652. Kept main's Lesson 2-6 media and ?v=1218n2 links, and kept all 9 Colorado-law questions and 3 car/gym audio tracks. Rebuilt index.html, cit-app.html, drive-app.html, moto-app.html, cdl-app.html, and version.json as Build 2026-12-19 19:55:00. Tests: t_audio_rule.js audio rule ok; t_bias_guard.js exit 0 (CO Life 938, CO Health 1,147, CO Casualty 1,468); node --check on rebuilt pages; Playwright 390x844: new audio tracks play past 2 seconds, kids home loads, 0 page errors. Lesson 2 video HTTP 200. Not shipped: review pull request only. (Grok)
+- **Course Finish loops fixed (Dec 19 2026):** the four Using Solving Life HQ lessons had no sources or forms list, so the Lesson done screen crashed after Finish and Cristy stayed on the last question; all lessons now get safe defaults (a lesson with no check-ins is marked done on its last card). Practice-return and exam steps on the guided path needed a 90% score with no way past, so there is now a Skip for now button. Wrong answers and the path home show a Stuck? help line with the AI coach and (720) 640-1644. Checked: all 52 lessons finish and the path advances start to end. Test t_tp.js (start card) and t130, t170, t195 (timeouts) already failed before this change.
