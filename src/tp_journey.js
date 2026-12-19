@@ -45,7 +45,7 @@ function tjSim(){let o=null;try{o=JSON.parse(localStorage.getItem(TJ_SIMKEY)||"n
   if(o&&o.examPass&&!j.sim.exam){j.sim.exam={b:o.examPass.score||100,t:o.examPass.t,ex:o.examPass.ms};ch=1}
   if(ch)try{persist()}catch(_){}return j.sim}
 function tjSkipped(id){try{return !!(JSON.parse(localStorage.getItem("tjSkip")||"{}")[id])}catch(_){return false}}
-function tjDone(s){const t=TPS(),j=tjS();if(s[0]==="les")return !!t.done[s[1]];if(s[0]==="intro")return !!j.wins[s[1]];const r=j.sim[s[1]];return !!(r&&r.b>=90)||(s[0]==="sim"&&tjSkipped(s[1]))}
+function tjDone(s){const t=TPS(),j=tjS();if(s[0]==="les")return !!t.done[s[1]];if(s[0]==="intro")return !!j.wins[s[1]];const r=j.sim[s[1]];return !!(r&&r.b>=90)||((s[0]==="sim"||s[0]==="exam")&&tjSkipped(s[1]))}
 function tjAll(){const out=[];TJ.forEach((g,gi)=>g.st.forEach((s,si)=>out.push({g,gi,s,si,key:g.id+"."+si})));return out}
 function tjTitle(s){if(s[0]==="les"){const l=tpLesson(s[1]);return l?l.t:s[1]}return s[2]}
 function tjMins(s){if(s[0]==="les"){const l=tpLesson(s[1]);return l?l.mins:5}return s[3]&&typeof s[3]==="number"?s[3]:s[4]||10}
@@ -108,7 +108,8 @@ function tjHome(){tjSim();const j=tjS(),nx=tjNext(),x=tjXP(),lv=tjLevel(x),T=tjT
   <div class="hi"><div style="font-size:40px">🎓</div><div><b>${hello}${nm?", "+e(nm):""}!</b><span>${done?`${done} of ${A.length} steps done. You are a ${e(lv.name)}.`:"Your tax school starts here. Ten easy minutes today."}</span></div></div>
   ${nx?`<div class="today"><small>${done?"Your next step":"Start here"} · about ${tjMins(nx.s)} min</small><h2>${tjIcon(nx.s)} ${e(tjTitle(nx.s))}</h2><p>${e(nx.g.t)}${nx.s[0]==="sim"||nx.s[0]==="exam"?" · in the practice tax software":""}</p>
     <button class="go" data-tp="tj:go:${nx.gi}.${nx.si}">${done?"Continue ›":"Let's start ›"}</button>
-    ${tpDue().length?`<button class="go ghost" data-tp="review">🔁 ${tpDue().length} quick review question${tpDue().length===1?"":"s"} (2 min)</button>`:""}</div>`:`<div class="today"><h2>🏆 You finished the whole path</h2><p>Keep your skills sharp with reviews and new practice returns.</p><a class="go" href="/sim/#from=tp">Open the tax software ›</a></div>`}
+    ${nx.s[0]==="sim"||nx.s[0]==="exam"?`<button class="go ghost" data-tp="tj:skip:${nx.gi}.${nx.si}">Skip for now, next step ›</button>`:""}
+    <div style="font-size:13px;opacity:.8;margin-top:8px">Stuck on anything? Ask the AI coach below, or call or text <a href="tel:+17206401644">(720) 640-1644</a>. You can always skip a practice return and come back.</div>${tpDue().length?`<button class="go ghost" data-tp="review">🔁 ${tpDue().length} quick review question${tpDue().length===1?"":"s"} (2 min)</button>`:""}</div>`:`<div class="today"><h2>🏆 You finished the whole path</h2><p>Keep your skills sharp with reviews and new practice returns.</p><a class="go" href="/sim/#from=tp">Open the tax software ›</a></div>`}
   <div class="stats"><div class="stat"><b>🔥 ${tjStreak()}</b><span>day streak</span></div><div class="stat"><b>⭐ ${x}</b><span>points</span></div><div class="stat"><b>${tjFmt(T.today)}</b><span>today · ${tjFmt(T.week)} this week</span></div></div>
   <div class="card"><div class="ready"><div class="ring" style="background:conic-gradient(${ringC} ${R*3.6}deg,#e2e8f0 0)"><span>${R}%</span></div><div style="flex:1"><h3>Ready for real returns</h3><div style="font-size:14px;opacity:.8">${R<20?"Just getting started. Every step counts.":R<50?"Good progress. The practice returns grow this fastest.":R<80?"You can already do the common returns. Keep going.":"Almost season ready. Take the practice exam."}</div>
     <div style="font-size:13px;margin-top:6px">Level: <b>${e(lv.name)}</b>${lv.next?` · ${lv.to-x} points to ${e(lv.next)}`:""}</div></div></div>
@@ -143,6 +144,7 @@ const OCL=tpClick;tpClick=function(a){
     if(p==="home"){tpStop();window.TPJ=1;tpv={s:"me"}}
     else if(p==="all"){window.TPJ=0;tpv={s:"home"}}
     else if(p.slice(0,3)==="go:"){const[gi,si]=p.slice(3).split(".").map(Number);return tjGo(gi,si)}
+    else if(p.slice(0,5)==="skip:"){const[gi,si]=p.slice(5).split(".").map(Number),st=TJ[gi]&&TJ[gi].st[si];if(st){let m={};try{m=JSON.parse(localStorage.getItem("tjSkip")||"{}")}catch(_){}m[st[1]]=Date.now();try{localStorage.setItem("tjSkip",JSON.stringify(m))}catch(_){}}}
     else if(p.slice(0,5)==="open:"){const g=+p.slice(5);tjv.open=tjv.open===g?-1:g}
     else if(p==="in"){tjv.intro=(tjv.intro||0)+1}else if(p==="ib"){tjv.intro=Math.max(0,(tjv.intro||0)-1)}
     else if(p==="idone"){const j=tjS();j.wins.hello=Date.now();try{persist()}catch(_){}tpv={s:"me",win:{t:"First step done!",xp:5,msg:"That was easy. Now your first short lesson."}}}
