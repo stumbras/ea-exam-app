@@ -1,6 +1,6 @@
 // Offline support for EA Exam APP: the whole app is cached on first open, then served from the device.
 // When there is a connection, a newer copy is fetched in the background and used on the next open.
-const CACHE="ea-app-v4",FONTS="ea-fonts-v1",AUDIO="ea-audio-v1",FORMS="ea-forms-v1",SHORTS="kids-shorts-v1"; // SHORTS: kids Genius Shorts and Reward reels, saved when watched or by "Save all", kept across updates
+const CACHE="ea-app-v5",FONTS="ea-fonts-v1",AUDIO="ea-audio-v1",FORMS="ea-forms-v1",SHORTS="kids-shorts-v1"; // SHORTS: kids Genius Shorts and Reward reels, saved when watched or by "Save all", kept across updates
  // FORMS: IRS/SSA form pages, saved by the app for offline use, kept across updates // AUDIO is filled and read by the app itself
 const BASE=self.registration.scope,INDEX=BASE; // the folder address, not index.html: Cloudflare redirects /index.html to /, and a saved redirected copy cannot open a page ("This site can't be reached")
 // light single-app pages (/cit-app /drive-app /moto-app /cdl-app): kept under their own address, not as the full app
@@ -27,6 +27,7 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;c
   if(u.origin===self.location.origin&&/^\/movers(\/|$)/.test(u.pathname))return; // Moving Brothers crew course: its own app with its own service worker (Dec 15 2026). Never answer it with the study app.
   if(MEDIA.test(r.url.split(/[?#]/)[0])){const key=r.url.split(/[?#]/)[0];e.respondWith(mediaResp(e,r,key));return}
   if(u.origin===self.location.origin&&(u.pathname.indexOf("/audio/")>=0||u.pathname.indexOf("/video/")>=0))return; // recorded audio: the app keeps its own saved copies
+  if(u.origin===self.location.origin&&/\.pdf$/i.test(u.pathname))return;
   if(u.origin===self.location.origin&&u.href.startsWith(BASE+"forms/")){ // forms: saved copy first, then the network with a time limit, never a forever spinner
     e.respondWith((async()=>{const key=u.origin+u.pathname,fc=await caches.open(FORMS),hit=await fc.match(key);if(hit)return hit;
       const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
