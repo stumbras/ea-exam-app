@@ -19,7 +19,7 @@ function kShortView(v){const S=KSHORTS.find(x=>x[0]===KV.id);if(!S){KV={scr:"sho
   let body;
   if(g.stage==="q"||g.stage==="a"){const o=kShOpts(S);body=`<div class="kcard"><div class="kh">❓ Quick check</div><div class="kshq">${esc(S[4])}</div>
      ${o.map((x,i)=>{const right=x===S[5],picked=g.pick===i;const cls=g.stage==="a"?(right?" ok":picked?" bad":""):"";return `<button class="kshopt${cls}" data-kshq="${i}">${"ABC"[i]}. ${esc(x)}</button>`}).join("")}
-     ${g.stage==="a"?`<div class="ksmall" style="margin-top:8px">${g.pred!=null?(kShOpts(S)[g.pred]===S[5]?"🔮 Your guess during the video was right too! +5 ⚡<br>":"🔮 Your guess during the video was "+esc(kShOpts(S)[g.pred])+". Now you know!<br>"):""}${g.right?"✅ Right! "+(g.tix?"+1 🎟️ ":"")+"+10 ⚡":"Not quite. The answer is: <b>"+esc(S[5])+"</b>."}<br>${S[8].map(f=>"• "+esc(f)).join("<br>")}</div>
+     ${g.stage==="a"?`<div class="ksmall" style="margin-top:8px">${g.pred!=null?(kShOpts(S)[g.pred]===S[5]?(g.paid?"🔮 Your guess during the video was right too! +5 ⚡<br>":"🔮 Your guess during the video was right too!<br>"):"🔮 Your guess during the video was "+esc(kShOpts(S)[g.pred])+". Now you know!<br>"):""}${g.right?(g.paid?"✅ Right! "+(g.tix?"+1 🎟️ ":"")+"+10 ⚡":"✅ Right! Already mastered, so no extra points."):"Not quite. The answer is: <b>"+esc(S[5])+"</b>."}<br>${S[8].map(f=>"• "+esc(f)).join("<br>")}</div>
        ${g.ret&&g.right?`<button class="kbtn green" data-k="shret" style="width:100%;margin-top:10px">◀ Back to what I was doing</button>`:""}<button class="kbtn${g.ret&&g.right?"":" green"}" data-k="shnext" style="width:100%;margin-top:10px">▶ Next short</button>${g.right?"":`<button class="kbtn" data-ksh="${S[0]}" style="width:100%;margin-top:8px">🔁 Watch again</button>`}`:""}</div>`}
   else body=`<button class="kbtn green" data-k="shquiz" style="width:100%;margin-top:10px">❓ I watched it: quick check</button>`;
   v.innerHTML=`<div class="kids">${kToastHtml()}${kTop(S[2]+" "+S[3],g.ret?"shret":"shorts")}
@@ -33,17 +33,17 @@ function kShPzShow(S,v){document.querySelectorAll(".kshpz").forEach(x=>x.remove(
   draw();el.addEventListener("click",e=>{const b=e.target.closest("[data-pz]");if(!b)return;e.stopPropagation();e.preventDefault();
     if(b.dataset.pz==="go"){el.remove();v.play().catch(()=>{});return}KV.pred=+b.dataset.pz;kBeep("click");draw()});
   const pl=document.querySelector(".kshplay");(pl||v).after(el);el.scrollIntoView({block:"nearest",behavior:"smooth"})}
-function kShEnded(){const K=kShK(),S=KSHORTS.find(x=>x[0]===KV.id);if(!S||KV.scr!=="short")return;K[S[0]]=Object.assign(K[S[0]]||{},{w:1,d:kToday()});persist();if(!KV.stage){KV.stage="q";render()}}
-function kShAnswer(i){const g=KV,S=KSHORTS.find(x=>x[0]===g.id);if(!S||g.stage!=="q")return;const o=kShOpts(S),ok=o[i]===S[5],K=kShK(),k=KS(),s=K[S[0]]=Object.assign(K[S[0]]||{},{w:1,d:kToday()});
-  g.stage="a";g.pick=i;g.right=ok;g.tix=false;
+function kShEnded(){const K=kShK(),S=KSHORTS.find(x=>x[0]===KV.id);if(!S||KV.scr!=="short")return;K[S[0]]=Object.assign(K[S[0]]||{},{w:1,d:kToday()});persist();if(!KV.stage){KV.stage="q";KV.ansLock=0;render()}}
+function kShAnswer(i){const g=KV,S=KSHORTS.find(x=>x[0]===g.id);if(!S||g.stage!=="q"||g.ansLock)return;g.ansLock=1;const o=kShOpts(S),ok=o[i]===S[5],K=kShK(),k=KS(),s=K[S[0]]=Object.assign(K[S[0]]||{},{w:1,d:kToday()});
+  g.stage="a";g.pick=i;g.right=ok;g.tix=false;g.paid=false;
   try{k.covr=k.covr||{};const c=k.covr[S[1]]=k.covr[S[1]]||{n:0,c:0};c.n++;if(ok)c.c++}catch(_){}
-  if(ok){k.coins+=10+(g.pred!=null&&o[g.pred]===S[5]?5:0);k.xp+=15;if(!s.ok){s.ok=1;kTix(1,"Genius Short");g.tix=true}kBeep("ok");kLine("Right! Genius!",1)}else{kBeep("no");kLine("Almost! Watch it again and you'll get it.",1)}
+  if(ok){if(!s.ok){k.coins+=10+(g.pred!=null&&o[g.pred]===S[5]?5:0);k.xp+=15;s.ok=1;kTix(1,"Genius Short");g.tix=true;g.paid=true}kBeep("ok");kLine(g.paid?"Right! Genius!":"Right! You already mastered this short.",1)}else{kBeep("no");kLine("Almost! Watch it again and you'll get it.",1)}
   if(KSHORTS.every(x=>(K[x[0]]||{}).ok)){try{kTrophy("shorts21","🎬","Shorts Master!","Answered every Genius Short right.")}catch(_){}}persist()}
 (function(){
   const RK=renderKids;renderKids=function(){if(KV&&(KV.scr==="shorts"||KV.scr==="short")&&KS().setup){const v=$("#view");if(KV.scr==="shorts")kShortsView(v);else{kShortView(v);try{kShPzHook()}catch(_){}}try{const root=v.querySelector(".kids");if(root)root.classList.add("th-"+(KS().theme||"galaxy"))}catch(_){}try{kAfterRender()}catch(_){}return}return RK()};
   const G=kGate;kGate=function(d){if(d&&d.k==="shorts"){KV={scr:"shorts"};kBeep("click");return true}
     if(d&&d.ksh){KV={scr:"short",id:d.ksh,stage:null};kBeep("click");return true}
-    if(d&&d.k==="shquiz"){KV.stage="q";const K=kShK();K[KV.id]=Object.assign(K[KV.id]||{},{w:1,d:kToday()});persist();return true}
+    if(d&&d.k==="shquiz"){KV.stage="q";KV.ansLock=0;const K=kShK();K[KV.id]=Object.assign(K[KV.id]||{},{w:1,d:kToday()});persist();return true}
     if(d&&d.kshq!==undefined){kShAnswer(+d.kshq);return true}
     if(d&&d.k==="shnext"){const K=kShK(),cur=KV.id,nx=KSHORTS.find(x=>x[0]!==cur&&!(K[x[0]]||{}).ok)||KSHORTS[(KSHORTS.findIndex(x=>x[0]===cur)+1)%KSHORTS.length];KV={scr:"short",id:nx[0],stage:null,ret:KV.ret};return true}
     return G(d)};

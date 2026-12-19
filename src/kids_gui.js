@@ -24,12 +24,17 @@ function kGuiNew(os){const N=KGN[os];const G={os,win:null,cwd:"Desktop",sel:null
   const L=kGuiLv(os);if(L>1){G.fs.Documents.push({n:"Rockets",t:"d"});G.fs["Documents/Rockets"]=[]}if(L>2){G.fs.Downloads=G.fs.Downloads.filter(x=>x.n!=="moon.png");G.fs["Documents/Rockets"].push({n:"moon.png",t:"f",ic:"🌕"})}
   if(L>3)G.fs.Desktop[0].n="homework.txt";if(L>6){G.set.wifi=1;G.set.net="Home-WiFi"}if(L>7)G.set.dark=1;if(L>8)G.inst.Scratch=1;if(L>9)G.procs=G.procs.filter(p=>!p.fz);if(L>11)G.set.upd=2;return G}
 function kGuiStart(os){KV={scr:"gui",G:kGuiNew(os||KV.gos||"win"),msg:""};KV.gos=KV.G.os}
-function kGuiCheck(){const G=KV.G,os=G.os,L=kGuiLv(os),M=KGM[L];if(!M||!M[2](G))return;const k=KS();k.term=k.term||{};k.term.gui=k.term.gui||{};k.term.gui[os]=L+1;k.coins+=8;k.xp+=20;
+function kGuiCheck(){const G=KV.G;if(!G)return;const os=G.os,L=kGuiLv(os),M=KGM[L];if(!M||!M[2](G))return;const k=KS();k.term=k.term||{};k.term.gui=k.term.gui||{};k.term.guiGot=k.term.guiGot||{};
+  const got=k.term.guiGot[os]=k.term.guiGot[os]||{};
+  if(got[L]||(k.term.gui[os]||0)>L){if((k.term.gui[os]||0)<=L)k.term.gui[os]=L+1;return}
+  got[L]=1;k.term.gui[os]=L+1;k.coins+=8;k.xp+=20;
   KV.msg=`✅ ${M[0]}! Real ${KGN[os].nm} skill learned. +8 ⚡`;kBeep("ok");kLine(`${M[0]}. Nice work!`,2);try{kRotDone("term")}catch(_){}
   if(L+1>=KGM.length)kTrophy("gui"+os,KGN[os].ic,`${KGN[os].nm} Power User!`,`Did all ${KGM.length} real tasks on ${KGN[os].nm}: files, trash, Wi-Fi, apps, updates.`);try{kDay(k);kBadges()}catch(_){}persist()}
 function kGuiItems(G,p){return G.fs[p]||[]}
 function kGuiClick(d){const G=KV.G;if(!G)return;const N=KGN[G.os],a=d.kg,x=d.x;KV.msg="";
   if(a==="os"){kGuiStart(x);return}if(a==="reset"){KV.G=kGuiNew(G.os);return}
+  if(KV.guiBusy)return;KV.guiBusy=1;try{kGuiClickDo(d,G,N,a,x)}finally{KV.guiBusy=0}}
+function kGuiClickDo(d,G,N,a,x){
   if(a==="open"){G.win=x;G.mode=null;G.sel=null;G.search=false;if(x==="files"&&!G.cwd)G.cwd="Desktop";kBeep("click")}
   if(a==="close"){G.win=null;G.sel=null;G.mode=null}
   if(a==="cd"){G.cwd=x;G.sel=null;G.mode=null}

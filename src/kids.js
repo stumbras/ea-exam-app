@@ -556,9 +556,9 @@ const KCATS=[["mix","🎲","Mix it up","Every subject, picked for you",""],["fla
  ["math","🔢","Math","Numbers, pictures, puzzles","math"],["science","🔬","Science","Animals, matter, energy","sci"],["bee","🐝","Spelling Bee","Hear it, spell it","eng"],["words","📖","Words","Spelling, meanings, grammar","eng"],["code","💻","Code & logic","Patterns, binary, Linux","code"],["brain","🧠","Brain Scan","Find your grade level","*"]];
 const KSCAN=["math","eng","sci","code","geo"];
 function kShowQ(){const g=KV,c=g.cat;let sub;if(c==="brain")sub=KSCAN[g.i%5];else if(c==="mix")sub=kSubPick();else sub=KCATS.find(x=>x[0]===c)[4];
-  const cat=["flags","maps","space","bee","tesla","spacex"].includes(c)?c:c==="brain"?"scan":c==="mix"?"mix":"";g.Q=kQ(sub,cat);g.ans=null;KV.lock=null;g.Q.t0=0}
-function kShowStart(cat){KV={scr:"show",stage:"play",cat,i:0,n:cat==="warm"?10:5,right:0,score:0,res:[],before:cat==="brain"?Object.assign({},KS().lv):null};kShowQ();kLine(cat==="brain"?"Brain scan starting! Five questions.":"Let's play! Question one!",2)}
-function kShowAnswer(ok){const g=KV,k=KS(),Q=g.Q,el=(Date.now()-(Q.t0||Date.now()))/1000;if(typeof kCovMark==="function")kCovMark(ok);g.res[g.i]=ok;if(g.cat==="tesla"&&!Q.rm){k.tesLv=Math.max(1,Math.min(20,(k.tesLv||k.lv.sci)+(ok?1:-1)))}
+  const cat=["flags","maps","space","bee","tesla","spacex"].includes(c)?c:c==="brain"?"scan":c==="mix"?"mix":"";g.Q=kQ(sub,cat);g.ans=null;g.scored=0;g.ansBusy=0;KV.lock=null;g.Q.t0=0}
+function kShowStart(cat){KV={scr:"show",stage:"play",cat,i:0,n:cat==="warm"?10:5,right:0,score:0,res:[],scored:0,before:cat==="brain"?Object.assign({},KS().lv):null};kShowQ();kLine(cat==="brain"?"Brain scan starting! Five questions.":"Let's play! Question one!",2)}
+function kShowAnswer(ok){const g=KV,k=KS(),Q=g.Q;if(!Q||g.scored)return;g.scored=1;const el=(Date.now()-(Q.t0||Date.now()))/1000;if(typeof kCovMark==="function")kCovMark(ok);g.res[g.i]=ok;if(g.cat==="tesla"&&!Q.rm){k.tesLv=Math.max(1,Math.min(20,(k.tesLv||k.lv.sci)+(ok?1:-1)))}
   if(ok&&!Q.rm){g.right++;Q.speed=el<8?30:el<14?15:0;g.score+=100+Q.speed;Q.cheer=kPick(KCHEER)}
   const lv0=k.lv[Q.s];kAnswer(Q.s,ok,Q);if(Q.hero&&!Q.rm)kHeroTrack(Q.hero,ok);
   if(g.cat==="brain"&&!Q.rm){const mx=KMAXLV[Q.s]||20;k.lv[Q.s]=Math.max(1,Math.min(mx,ok?Math.max(k.lv[Q.s],lv0+2):lv0-1));k.st[Q.s].run=0}persist()}
@@ -627,7 +627,7 @@ function kMineView(v){const P=KV.P,k=KS(),bio=KBIO[kLocIdx(k)];
     <div class="kpad"><button class="kbtn big green" data-k="run" ${!P.prog.length||P.state==="run"?"disabled":""}>▶ Run</button><button class="kbtn ghost" data-k="undo" ${P.state==="run"?"disabled":""}>⌫ Undo</button><button class="kbtn ghost" data-k="clear" ${P.state==="run"?"disabled":""}>Clear</button><button class="kbtn ghost" data-k="newmap" ${P.state==="run"?"disabled":""}>New map</button></div></div></div>`}
 /* ---------- game 3: chess quest (5 steps: puzzle, question, puzzle, question, puzzle) ---------- */
 function kChessStart(){KV={scr:"chess",step:0,pawn:0,need:5};kChessNext()}
-function kChessNext(){const g=KV,k=KS();if(g.step%4!==3){g.P=kPuzzle(k.chess.lv);g.Q=null;const key="chess:"+g.P.type;if(!k.seen[key])k.lessonQ=key}else{g.Q=kQ(kSubPick());g.ans=null;g.P=null}}
+function kChessNext(){const g=KV,k=KS();g.ansBusy=0;if(g.step%4!==3){g.P=kPuzzle(k.chess.lv);g.Q=null;const key="chess:"+g.P.type;if(!k.seen[key])k.lessonQ=key}else{g.Q=kQ(kSubPick());g.ans=null;g.P=null}}
 const KGL={K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟"};
 function kBoard(P){const b=P.state==="play"?P.b:P.b2,last=P.last||[],hint=(P.tries>=2||P.hinted)&&P.state==="play"?P.ok[0][0]:-1;
   return `<div class="kboard">${b.map((p,i)=>{const r=i>>3,c=i&7,cls=["ksq",(r+c)%2?"d":"l"];if(i===P.sel)cls.push("sel");if(last.includes(i))cls.push("last");if(i===hint)cls.push("hint");if(P.state==="play"&&P.dots.includes(i))cls.push(p?"dot cap":"dot");
@@ -768,10 +768,11 @@ function tRun(line){const k=KS(),T=KV.T,H="/home/"+tUser();line=line.trim();if(!
   kSaveSoon();return{out,err,ctx,nav}}
 function tPrompt(){const k=KS(),H="/home/"+tUser(),c=k.term.cwd,o=tOS();if(KV.T&&KV.T.remote)return `<span class="tp">${esc(KV.T.remote.who)}@home-pc</span>:<span class="tdir">~</span>$`;if(o==="termux")return `<span class="tdir">${esc(c===H?"~":c.replace(H,"~"))}</span> <span class="tp">$</span>`;if(o==="win")return `<span class="tp">PS</span> <span class="tdir">${esc(tDisp(c))}</span>&gt;`;if(o==="mac")return `<span class="tp">${esc(tUser())}@MacBook</span> <span class="tdir">${esc(c===H?"~":c.split("/").pop())}</span> %`;return `<span class="tp">${esc(tUser())}@${o==="tesla"?"tesla":"station"}</span>:<span class="tdir">${esc(c===H?"~":c.startsWith(H+"/")?"~"+c.slice(H.length):c)}</span>$`}
 function tColor(s){return esc(s).replace(/(^|\s)([^\s/][^\s]*\/)(?=\s|$)/g,'$1<span class="tdir">$2</span>')}
-function tExec(){const inp=$("#tin");if(!inp)return;const line=inp.value,T=KV.T,k=KS(),box=$("#tout");const before=tPrompt();const r=tRun(line);inp.value="";
+function tExec(){const inp=$("#tin");if(!inp)return;const T=KV.T;if(!T||T.runLock)return;T.runLock=1;try{tExecDo()}finally{if(KV.T)KV.T.runLock=0}}
+function tExecDo(){const inp=$("#tin");if(!inp)return;const line=inp.value,T=KV.T,k=KS(),box=$("#tout");const before=tPrompt();const r=tRun(line);inp.value="";
   T.lines.push({h:`${before} ${tHi(line)}`});if(r.err)T.lines.push({h:`<span class="terr">${esc(r.err)}</span>`});else for(const l of r.out||[])T.lines.push({h:tColor(l)});
   if(T.lines.length>150)T.lines.splice(0,T.lines.length-150);kBeep(r.err?"no":"key");
-  const m=tMis()[tLv()];if(m&&!r.err&&r.ctx&&m[5](r.ctx)){T.done=true;const hint=T.hinted;k.term[tLvKey()]=tLv()+1;k.today.term++;const HR=kHackGive(),tg=tTarget(tLv()-1);T.lines.push({h:`<span class="tok">🔓 ACCESS GRANTED: ${esc(tg)}</span>`},{h:`<span class="tok">🎁 ${HR[1]} ${esc(HR[2])} unlocked for EV Drive!</span>`});setTimeout(()=>tGranted(HR,tg),350);T.nudge="";T.byte=null;T.autoStep=0;
+  const m=tMis()[tLv()];if(m&&!r.err&&r.ctx&&m[5](r.ctx)){T.done=true;const hint=T.hinted;k.term[tLvKey()]=tLv()+1;k.today.term++;const HR=kHackGive(hint?{noCoins:1}:null),tg=tTarget(tLv()-1);T.lines.push({h:`<span class="tok">🔓 ACCESS GRANTED: ${esc(tg)}</span>`});if(HR&&!(hint&&HR[0]==="loot"))T.lines.push({h:`<span class="tok">🎁 ${HR[1]} ${esc(HR[2])} unlocked for EV Drive!</span>`});setTimeout(()=>tGranted(hint&&HR&&HR[0]==="loot"?null:HR,tg),350);T.nudge="";T.byte=null;T.autoStep=0;
     if(hint){T.lines.push({h:`<span class="tok">✔ MISSION COMPLETE</span> (hint used, so no points this time)`});kLine("Mission complete! Try the next one without a hint.",3)}
     else{k.coins+=10;k.xp+=25;k.extraC=(k.extraC||0)+1;kRotDone("term");if(tLv()%3===0)kTix(1,"3 missions");kDay(k);kGoalCheck();T.lines.push({h:`<span class="tok">✔ MISSION COMPLETE! +10 ⚡ +25 XP</span>`});kFx=true;kBeep("chest");kLine(`Mission complete! ${m[0]}!`,4)}
     kCompCheck();kBadges();kUnlocks();kTrophyCheck();kSaveSoon();T.hinted=false;const by0=$("#tbyte");if(by0)by0.innerHTML=tByteHtml();const g0=$("#tgo");if(g0)g0.classList.remove("pulse");const ms=$("#tmstrip"),ch=$("#tchips"),tab=document.querySelector(".kostab.on i");if(tab)tab.textContent=`${tLv()}/${tMis().length}`;if(ms){ms.innerHTML=tMisHtml();ms.classList.remove("flash");void ms.offsetWidth;ms.classList.add("flash")}if(ch)ch.innerHTML=tChipsHtml();if(kToast){const tt=document.createElement("div");tt.className="ktoast tfloat";tt.textContent=kToast;kToast="";document.body.appendChild(tt);setTimeout(()=>tt.remove(),2600)}if(r.nav)setTimeout(()=>{if(KV.scr!=="term")return;if(r.nav==="quiz")KV={scr:"show",stage:"pick"};else if(r.nav==="drive"){if(!kDriveStart())KV={scr:"home"}}else if(r.nav==="chess")kChessStart();else if(r.nav==="miner")kMineStart();else KV={scr:"brain"};render()},1600);if(box){box.innerHTML=T.lines.map(l=>`<div>${l.h}</div>`).join("");box.scrollTop=box.scrollHeight}const pr2=$("#tprompt");if(pr2)pr2.innerHTML=tPrompt();if(document.activeElement===inp)inp.focus();if((k.trophyQ||[]).length)setTimeout(()=>{if(KV.scr==="term"){KV={scr:"home"};render()}},2200);return}
@@ -902,8 +903,8 @@ function kidsClick(b){const d=b.dataset;try{if(kGate(d)){render();return true}kP
   if(d.k==="say"){const Q=g.scr==="chess"&&g.P?{q:g.P.prompt,o:[]}:kCurQ();if(Q)kSay((Q.say||Q.q)+(Q.o&&Q.o.length&&!Q.big&&!Q.oh?". "+Q.o.join(". "):""));return true}
   if(d.k==="hint"){const Q=kCurQ();if(Q&&(g.scr!=="show"||g.ans==null)&&!(g.scr==="mine"&&g.P.labAns!=null)){kUseHint(Q);render()}return true}
   if(d.k==="beeSay"||d.k==="beeDef"||d.k==="beeSent"){const Q=kCurQ();if(Q&&Q.kind==="bee")kSay(d.k==="beeSay"?`${Q.word}. ${Q.word}.`:d.k==="beeDef"?`${Q.word} means ${Q.def}.`:Q.sent);return true}
-  if(d.k==="beeGo"){const ok=kBeeCheck();if(ok==null)return true;const Q=kCurQ();
-    if(g.scr==="show"&&g.ans==null){g.ans=ok;kShowAnswer(ok)}else if(g.scr==="chess"&&g.ans==null){g.ans=ok;if(ok&&!Q.rm)g.pawn++;kAnswer(Q.s,ok,Q)}else if(g.scr==="mine"&&g.P.labAns==null){g.P.labAns=ok;if(ok&&!Q.rm)k.coins+=3;kAnswer(Q.s,ok,Q)}else if(g.scr==="col"&&g.mode==="mc"&&g.ans==null){g.ans=ok;g.res[g.i]=ok&&!Q.rm;if(ok&&!Q.rm){g.right++;kCol().cr+=25}kAnswer(Q.s,ok,Q)}else if(g.scr==="col"&&g.mode==="emp"&&g.E.stage==="q"&&g.E.ans==null){g.E.ans=ok;meAnswer(ok,Q)}render();return true}
+  if(d.k==="beeGo"){if(g.ansBusy)return true;const ok=kBeeCheck();if(ok==null)return true;const Q=kCurQ();g.ansBusy=1;
+    if(g.scr==="show"&&g.ans==null){g.ans=ok;kShowAnswer(ok)}else if(g.scr==="chess"&&g.ans==null){g.ans=ok;if(ok&&!Q.rm)g.pawn++;kAnswer(Q.s,ok,Q)}else if(g.scr==="mine"&&g.P.labAns==null){g.P.labAns=ok;if(ok&&!Q.rm)k.coins+=3;kAnswer(Q.s,ok,Q)}else if(g.scr==="col"&&g.mode==="mc"&&g.ans==null){g.ans=ok;g.res[g.i]=ok&&!Q.rm;if(ok&&!Q.rm){g.right++;kCol().cr+=25}kAnswer(Q.s,ok,Q)}else if(g.scr==="col"&&g.mode==="emp"&&g.E.stage==="q"&&g.E.ans==null){g.E.ans=ok;meAnswer(ok,Q)}g.ansBusy=0;render();return true}
   if(d.k==="show")return go({scr:"show",stage:"pick"});if(d.k==="skipLaunch"&&g.scr==="show"){g.stage="done";return top()}
   if(kLearnClick(d))return true;if(kMusicClick(d))return true;
   if(d.k==="learn"){KV={scr:"learn"};kBeep("click");return top()}
@@ -951,15 +952,15 @@ function kidsClick(b){const d=b.dataset;try{if(kGate(d)){render();return true}kP
   if(d.k==="drive"){if(kDriveStart())return top();kT("You need a 🎟️ ticket. Score 4+ in a Quiz Show round to earn one!");render();return true}
   if(d.k==="dl"||d.k==="dr"){kDriveSteer(d.k==="dl"?-1:1);return true}
   if(d.kcat){kShowStart(d.kcat);return top()}
-  if(d.ka!==undefined){const i=+d.ka;
-    if(g.scr==="show"&&g.ans==null&&KV.lock==null){KV.lock=i;kBeep("drum");render();setTimeout(()=>{if(KV.scr!=="show"||KV.lock!==i)return;const ok=i===g.Q.a;g.ans=i;KV.lock=null;kShowAnswer(ok);render()},650);return true}
+  if(d.ka!==undefined){const i=+d.ka;if(g.ansBusy)return true;g.ansBusy=1;
+    if(g.scr==="show"&&g.ans==null&&KV.lock==null){KV.lock=i;kBeep("drum");g.ansBusy=0;render();setTimeout(()=>{if(KV.scr!=="show"||KV.lock!==i||g.ans!=null)return;const ok=i===g.Q.a;g.ans=i;KV.lock=null;kShowAnswer(ok);render()},650);return true}
     if(g.scr==="mine"&&g.P.lab&&g.P.labAns==null){g.P.labAns=i;const Q=g.P.lab,ok=i===Q.a;if(ok&&!Q.rm)k.coins+=3;kAnswer(Q.s,ok,Q)}
     else if(g.scr==="chess"&&g.Q&&g.ans==null){g.ans=i;const ok=i===g.Q.a;if(ok&&!g.Q.rm)g.pawn++;kAnswer(g.Q.s,ok,g.Q)}
     else if(g.scr==="col"&&g.mode==="emp"&&g.E.stage==="q"&&g.E.ans==null){g.E.ans=i;const ok=i===g.E.Q.a;g.E.Q.cheer=kPick(KCHEER);meAnswer(ok,g.E.Q)}
     else if(g.scr==="col"&&g.mode==="mc"&&g.ans==null){g.ans=i;const ok=i===g.Q.a;g.res[g.i]=ok&&!g.Q.rm;if(ok&&!g.Q.rm){g.right++;kCol().cr+=25}g.Q.cheer=kPick(KCHEER);kAnswer(g.Q.s,ok,g.Q)}
     else if(g.scr==="poker"&&g.mode==="pz"&&g.ans==null){g.ans=i;const ok=i===g.Q.a;g.res[g.i]=ok&&!g.Q.rm;if(ok&&!g.Q.rm)g.right++;g.Q.cheer=kPick(KCHEER);pkAns(ok,!!g.Q.rm)}
-    render();return true}
-  if(d.k==="next"&&g.scr==="show"){g.i++;if(g.i>=g.n){kShowEnd();if(g.launch){g.stage="launch";setTimeout(()=>{if(KV===g&&g.stage==="launch"){g.stage="done";render()}},5200)}}else{kShowQ();if(g.i===4)kLine("Final question!",1)}return top()}
+    g.ansBusy=0;render();return true}
+  if(d.k==="next"&&g.scr==="show"){if(g.ans==null)return true;g.i++;g.ansBusy=0;if(g.i>=g.n){kShowEnd();if(g.launch){g.stage="launch";setTimeout(()=>{if(KV===g&&g.stage==="launch"){g.stage="done";render()}},5200)}}else{kShowQ();if(g.i===4)kLine("Final question!",1)}return top()}
   if(d.k==="cnext"&&g.scr==="chess"){kChessAdvance();return top()}
   if(d.ksq!==undefined&&g.scr==="chess"){kChessTap(+d.ksq);render();return true}
   if(d.k==="chint"&&g.scr==="chess"&&g.P&&g.P.state==="play"){g.P.hinted=true;k.hints++;kSay(g.P.tip+" The red square shows which piece to move.");render();return true}
@@ -971,7 +972,7 @@ function kidsClick(b){const d=b.dataset;try{if(kGate(d)){render();return true}kP
   if(d.korb!==undefined&&typeof kOrbClick==="function"){kOrbClick(d);return true}
   if(d.k==="col"){kColIdle();persist();return go({scr:"col",mode:"home"})}
   if(d.k==="mc"){kMcStart();return top()}
-  if(d.k==="mcnext"&&g.scr==="col"){g.i++;if(g.i>=5){g.mode="mcdone";if(g.right>=4)kRotDone("mc");kColLvlCheck();persist()}else{g.Q=kQ(kSubPick({sci:2,math:2,geo:1,code:1,eng:1}));g.ans=null}return top()}
+  if(d.k==="mcnext"&&g.scr==="col"){g.i++;g.ansBusy=0;if(g.i>=5){g.mode="mcdone";if(g.right>=4)kRotDone("mc");kColLvlCheck();persist()}else{g.Q=kQ(kSubPick({sci:2,math:2,geo:1,code:1,eng:1}));g.ans=null}return top()}
   if(d.k==="ast"){kAstStart();return top()}
   if(d.k==="emp"){meNew();return top()}
   if(d.me&&g.scr==="col"&&g.mode==="emp"){if(d.me==="roll")meRoll();else meAct(d.me);render();return true}
@@ -992,7 +993,7 @@ function kidsClick(b){const d=b.dataset;try{if(kGate(d)){render();return true}kP
   if(d.kth){k.theme=d.kth;persist();render();return true}
   if(d.k==="poker"||d.k==="club")return go({scr:"poker",mode:"home"});
   if(d.k==="pkpz"){const P=k.poker;KV={scr:"poker",mode:"pz",i:0,n:5,right:0,res:[],Q:pkPuzzle(P.lv),ans:null};if(!k.seen["poker:ranks"])k.lessonQ="poker:ranks";return top()}
-  if(d.k==="pnext"&&g.scr==="poker"){g.i++;if(g.i>=5){g.mode="done";if(g.right>=4)kTix(1,"poker 4 of 5");persist()}else{g.Q=pkPuzzle(k.poker.lv);g.ans=null}return top()}
+  if(d.k==="pnext"&&g.scr==="poker"){g.i++;g.ansBusy=0;if(g.i>=5){g.mode="done";if(g.right>=4)kTix(1,"poker 4 of 5");persist()}else{g.Q=pkPuzzle(k.poker.lv);g.ans=null}return top()}
   if(d.k==="pkplay"){pkNew();return top()}
   if(d.pk&&g.scr==="poker"&&g.mode==="play"){pkAct(d.pk);render();return true}
   if(d.k==="mine"||d.k==="newmap"||d.k==="mineNext"){kMineStart();return top()}
@@ -1242,11 +1243,13 @@ function kDeskScene(os,eff){const notes=`<div class="dwin ${eff==="close"||eff==
     terminal:`<div class="dwin2 dterm">$ <span class="tok">ready</span>_</div>`,clear:`<div class="dwin2 dterm">$ _</div>`,workspace:`<div class="dws">Workspace 2 →</div>`}[eff]||"";
   const bar=os==="win"?`<div class="dtask">⊞ 🔍 📂 🌐 📝</div>`:os==="mac"?`<div class="dmenubar">🍎 Notes File Edit View</div><div class="ddock">📂 🌐 📝 🎮 ⚙️</div>`:`<div class="dpanel">❖ Menu 📂 🌐 💻</div>`;
   return `${bar}${eff==="desktop"?'<div class="dicons">📁 Rockets<br>📁 Minecraft<br>🗑️ Trash</div>':""}${notes}${big}${ov?`<div class="dtoast">${ov}</div>`:""}${eff==="shot"||eff==="snip"?'<div class="dflash"></div>':""}`}
-function kDeskKey(key){const k=KS(),os=KV.dos||"win",D=KV.D,M=KDESK[os][kDeskLv(os)];if(!M)return;if(KMODS[os].includes(key)){D.sel=D.sel.includes(key)?D.sel.filter(x=>x!==key):D.sel.concat([key]);kBeep("key");if(M[2].every(x=>KMODS[os].includes(x))&&M[2].length===D.sel.length&&M[2].every(x=>D.sel.includes(x)))kDeskFire();return}
+function kDeskKey(key){const k=KS(),os=KV.dos||"win",D=KV.D||(KV.D={sel:[],eff:"",tries:0,hint:false});if(D.eff||D.lock)return;const M=KDESK[os][kDeskLv(os)];if(!M)return;if(KMODS[os].includes(key)){D.sel=D.sel.includes(key)?D.sel.filter(x=>x!==key):D.sel.concat([key]);kBeep("key");if(M[2].every(x=>KMODS[os].includes(x))&&M[2].length===D.sel.length&&M[2].every(x=>D.sel.includes(x)))kDeskFire();return}
   D.sel.push(key);kDeskFire()}
-function kDeskFire(){const k=KS(),os=KV.dos||"win",D=KV.D,M=KDESK[os][kDeskLv(os)],pressed=D.sel.slice(),ok=pressed.length===M[2].length&&M[2].every(x=>pressed.includes(x));D.sel=[];
+function kDeskFire(){const k=KS(),os=KV.dos||"win",D=KV.D;if(!D||D.eff||D.lock)return;const lv=kDeskLv(os),M=KDESK[os][lv];if(!M)return;const pressed=D.sel.slice(),ok=pressed.length===M[2].length&&M[2].every(x=>pressed.includes(x));D.sel=[];
   if(!ok){D.tries++;const other=KDESK[os].find(m=>m[2].length===pressed.length&&m[2].every(x=>pressed.includes(x)));D.msg=other?`That's ${pressed.map(x=>KKEY[x]).join(" + ")} = ${other[0]}. Try again!`:"Not that combo. Try again!";kBeep("no");if(D.tries>=3)D.hint=true;return}
-  D.eff=M[3];D.msg="";k.term.desk=k.term.desk||{};k.term.desk[os]=kDeskLv(os)+1;kBeep(M[3]==="shot"||M[3]==="snip"?"click":"ok");
+  D.lock=1;D.eff=M[3];D.msg="";k.term.desk=k.term.desk||{};k.term.deskGot=k.term.deskGot||{};const got=k.term.deskGot[os]=k.term.deskGot[os]||{};
+  if(got[lv]||kDeskLv(os)>lv){if(kDeskLv(os)<=lv)k.term.desk[os]=lv+1;persist();const lvNow=kDeskLv(os);setTimeout(()=>{if(KV.scr==="desk"&&kDeskLv(os)===lvNow){KV.D={sel:[],eff:"",tries:0,hint:false};render()}},1600);return}
+  got[lv]=1;k.term.desk[os]=lv+1;kBeep(M[3]==="shot"||M[3]==="snip"?"click":"ok");
   if(!D.hint){k.coins+=5;k.xp+=15;k.extraC=(k.extraC||0)+1;kLine(`${M[0]}! ${pressed.map(x=>KKEY[x].replace(/[^A-Za-z0-9 ]/g,"").trim()).join(" plus ")}.`,2);kT(`✅ ${M[0]}: +5 ⚡`)}else{kT("✅ Done (hint used, so no points)")}
   kDay(k);kGoalCheck();kCompCheck();kBadges();persist();const lvNow=kDeskLv(os);setTimeout(()=>{if(KV.scr==="desk"&&kDeskLv(os)===lvNow){KV.D={sel:[],eff:"",tries:0,hint:false};render()}},1600)}
 function kCompCheck(){const k=KS(),p=kCompPower();if(p.got>=Math.round(p.max/2))kTrophy("comp50","💻","Cyber Expert: half of Computer Academy!",`Learned ${p.got} real computer skills across Linux, Windows and Mac.`);if(p.got>=p.max)kTrophy("comp100","🦾","SUPER HACKER: Computer Academy complete!","Mastered every terminal mission and shortcut on Linux, Windows and Mac. A real computer power user!");
