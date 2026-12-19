@@ -209,7 +209,7 @@ const KHACK=[["paint_cherry","🎨","Midnight Cherry paint","A deep red paint fo
 const KPAINTX={paint_cherry:["Midnight Cherry","#5c0a1e"],paint_blue:["Ultra Blue","#1a4fff"],paint_gold:["Cyber Gold","#d4a017"],paint_green:["Matrix Green","#00c853"],paint_purple:["Galaxy Purple","#6d28d9"],paint_pink:["Glow Pink","#ff3ea5"],paint_chrome:["Liquid Chrome","#e5e7eb"]};
 const KHORNS=[["horn","📯","Horn"],["goat","🐐","Goat","bb_goat"],["fart","💨","Emissions","bb_fart"],["clap","👏","Applause","bb_clap"],["robot","🤖","Robot","bb_robot"],["moo","🐄","Cow","bb_moo"]];
 const KEGGS=["rainbow","santa","track","glow","bio","warp","ramp"];
-function kHackGive(){const k=KS();k.hack=k.hack||{};const n=Object.keys(k.hack).length;if(n<KHACK.length){const H=KHACK[n];k.hack[H[0]]=Date.now();return H}k.coins+=20;return ["loot","💰","Bonus hack loot: +20 ⚡","All 20 car mods unlocked!"]}
+function kHackGive(opt){const k=KS();k.hack=k.hack||{};const n=Object.keys(k.hack).length;if(n<KHACK.length){const H=KHACK[n];k.hack[H[0]]=Date.now();return H}if(opt&&opt.noCoins)return["loot","🎁","Hint used: no bonus loot",""];k.coins+=20;return ["loot","💰","Bonus hack loot: +20 ⚡","All 20 car mods unlocked!"]}
 function kEggsOn(){const k=KS(),u=k.hack||{},e=(k.drive&&k.drive.eggs)||{},o={};for(const id of KEGGS.concat(["armor"]))o[id]=!!u[id]&&e[id]!==false;return o}
 let kNoiseB=null;
 function kHorn(kind){const k=KS();kind=kind||(k.drive&&k.drive.horn)||"horn";if(kind==="horn"||!kAudio()||k.sound===false){if(kind==="horn")kHonk();return}const t=kAC.currentTime,g=kAC.createGain();g.connect(kMaster);g.gain.value=0;
