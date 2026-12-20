@@ -136,6 +136,9 @@ env = {
 	tostring = tostring, tonumber = tonumber, pairs = pairs, ipairs = ipairs, next = next, select = select, unpack = table.unpack,
 	setmetatable = setmetatable, getmetatable = getmetatable, rawget = rawget, rawset = rawset, rawequal = rawequal,
 	tick = os.clock, time = os.clock, utf8 = utf8, bit32 = bit32, coroutine = coroutine, buffer = buffer,
+	-- build 90: plain stand-ins for engine types Lune does not have
+	RaycastParams = { new = function() return { FilterType = nil, FilterDescendantsInstances = {} } end },
+	PhysicalProperties = { new = function(...) return { ... } end },
 }
 
 -- Run every server Script the way Roblox would (top to bottom), Main first.

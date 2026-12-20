@@ -8,20 +8,21 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local arena = workspace:WaitForChild("LaserTagArena", 30)
-if not arena then
-	warn("LaserBattle: no arena")
-	return
-end
+-- Build 90: the battle moved to a big arena of its own in Florida (owner: the arena looked crowded).
+-- The old Laser Tag arena behind the Bank keeps the quiz game and gets a pad that sends you here.
+local oldArena = workspace:WaitForChild("LaserTagArena", 30)
+local arena = Instance.new("Folder")
+arena.Name = "LaserBattleArena"
+arena.Parent = workspace
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local fireEv = Instance.new("RemoteEvent")
 fireEv.Name = "LaserFire"
 fireEv.Parent = remotes
 
 local GROUND = 2
-local C = Vector3.new(70, GROUND, 140) -- arena centre (same as LaserTag.server.luau)
-local HALF_Z = 18
-local ROUND = 90
+local C = Vector3.new(120, GROUND, -597) -- big arena centre, Florida east block (free grass)
+local HALF_X, HALF_Z = 50, 35
+local ROUND = 120
 local ORANGE = Color3.fromRGB(249, 115, 22)
 local RED = Color3.fromRGB(239, 68, 68)
 local CYAN = Color3.fromRGB(34, 211, 238)
@@ -44,9 +45,83 @@ local function block(parent: Instance?, name: string, size: Vector3, cf: CFrame,
 	return p
 end
 
+-- ---------- The big arena ----------
+do
+	local FLOOR = Color3.fromRGB(30, 27, 75)
+	local WALL = Color3.fromRGB(51, 65, 85)
+	block(arena, "ArenaFloor", Vector3.new(HALF_X * 2, 0.4, HALF_Z * 2), CFrame.new(C + Vector3.new(0, 0.2, 0)), FLOOR, Enum.Material.Rubber, true)
+	-- walls with a gap (the gate) in the middle of the north wall
+	local function wall(at: Vector3, size: Vector3)
+		block(arena, "ArenaWall", size, CFrame.new(C + at + Vector3.new(0, size.Y / 2, 0)), WALL, Enum.Material.Concrete, true)
+		block(arena, "WallGlow", Vector3.new(size.X + 0.1, 0.4, size.Z + 0.1), CFrame.new(C + at + Vector3.new(0, size.Y + 0.2, 0)), ORANGE, Enum.Material.Neon, false)
+	end
+	wall(Vector3.new(0, 0, -HALF_Z), Vector3.new(HALF_X * 2, 6, 1))
+	wall(Vector3.new(-HALF_X, 0, 0), Vector3.new(1, 6, HALF_Z * 2))
+	wall(Vector3.new(HALF_X, 0, 0), Vector3.new(1, 6, HALF_Z * 2))
+	wall(Vector3.new(-(HALF_X + 7) / 2, 0, HALF_Z), Vector3.new(HALF_X - 7, 6, 1))
+	wall(Vector3.new((HALF_X + 7) / 2, 0, HALF_Z), Vector3.new(HALF_X - 7, 6, 1))
+	-- cover blocks: { x, z, width, depth, height }
+	local COVER = {
+		{ -30, 10, 8, 2, 4 }, { 30, 10, 8, 2, 4 }, { 0, 14, 10, 2, 3 },
+		{ -18, -2, 2, 8, 5 }, { 18, -2, 2, 8, 5 }, { -38, -6, 6, 6, 4 }, { 38, -6, 6, 6, 4 },
+		{ -8, -16, 6, 2, 4 }, { 8, -16, 6, 2, 4 }, { -26, -20, 2, 6, 5 }, { 26, -20, 2, 6, 5 },
+	}
+	for i, c in COVER do
+		local glow = Color3.fromHSV((i % 5) / 5, 0.7, 1)
+		block(arena, "Cover", Vector3.new(c[3], c[5], c[4]), CFrame.new(C + Vector3.new(c[1], c[5] / 2, c[2])), Color3.fromRGB(71, 85, 105), Enum.Material.Metal, true)
+		block(arena, "CoverGlow", Vector3.new(c[3] + 0.1, 0.3, c[4] + 0.1), CFrame.new(C + Vector3.new(c[1], c[5] + 0.15, c[2])), glow, Enum.Material.Neon, false)
+	end
+	-- two raised platforms with ramps, for high ground
+	for _, side in { -1, 1 } do
+		local at = C + Vector3.new(side * 34, 0, 22)
+		block(arena, "Platform", Vector3.new(14, 5, 10), CFrame.new(at + Vector3.new(0, 2.5, 0)), Color3.fromRGB(100, 116, 139), Enum.Material.DiamondPlate, true)
+		block(arena, "PlatformRail", Vector3.new(14, 1.2, 0.4), CFrame.new(at + Vector3.new(0, 5.6, -4.8)), CYAN, Enum.Material.Neon, true)
+		local ramp = Instance.new("WedgePart")
+		ramp.Name = "PlatformRamp"
+		ramp.Anchored = true
+		ramp.Size = Vector3.new(6, 5, 10)
+		-- tall end (+Z) against the platform's inner side
+		ramp.CFrame = CFrame.new(at + Vector3.new(-side * 12, 2.5, 0)) * CFrame.Angles(0, math.rad(side * 90), 0)
+		ramp.Color = Color3.fromRGB(100, 116, 139)
+		ramp.Material = Enum.Material.DiamondPlate
+		ramp.Parent = arena
+	end
+	-- centre tower
+	block(arena, "CentreTower", Vector3.new(6, 9, 6), CFrame.new(C + Vector3.new(0, 4.5, 0)), Color3.fromRGB(30, 41, 59), Enum.Material.Metal, true)
+	block(arena, "TowerGlow", Vector3.new(6.2, 0.6, 6.2), CFrame.new(C + Vector3.new(0, 9.3, 0)), Color3.fromRGB(236, 72, 153), Enum.Material.Neon, false)
+	-- lights on poles so night games are easy to see
+	for _, l in { { -45, -30 }, { 45, -30 }, { -45, 30 }, { 45, 30 }, { 0, -30 }, { -16, 32 }, { 16, 32 } } do
+		block(arena, "LightPole", Vector3.new(0.6, 14, 0.6), CFrame.new(C + Vector3.new(l[1], 7, l[2])), WALL, Enum.Material.Metal, true)
+		local lamp = block(arena, "Lamp", Vector3.new(2, 1, 2), CFrame.new(C + Vector3.new(l[1], 14.5, l[2])), Color3.fromRGB(254, 249, 195), Enum.Material.Neon, false)
+		local light = Instance.new("PointLight")
+		light.Range = 40
+		light.Brightness = 2
+		light.Parent = lamp
+	end
+	-- big sign over the gate
+	local sign = block(arena, "ArenaSign", Vector3.new(20, 4, 0.6), CFrame.new(C + Vector3.new(0, 10, HALF_Z + 0.5)), Color3.fromRGB(15, 23, 42), smooth, true)
+	for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
+		local g = Instance.new("SurfaceGui")
+		g.Face = face
+		g.CanvasSize = Vector2.new(600, 120)
+		g.Parent = sign
+		local t = Instance.new("TextLabel")
+		t.Size = UDim2.fromScale(1, 1)
+		t.BackgroundTransparency = 1
+		t.Font = Enum.Font.FredokaOne
+		t.TextScaled = true
+		t.TextColor3 = ORANGE
+		t.Text = "⚡ LASER ARENA"
+		t.Parent = g
+	end
+	for _, x in { -8, 8 } do
+		block(arena, "GatePost", Vector3.new(1, 12, 1), CFrame.new(C + Vector3.new(x + (x > 0 and -0.5 or 0.5), 6, HALF_Z + 0.5)), WALL, Enum.Material.Metal, true)
+	end
+end
+
 -- ---------- Start pad ----------
 local padLabel: TextLabel? = nil
-local padPos = C + Vector3.new(-9, 0.45, -HALF_Z + 7)
+local padPos = C + Vector3.new(0, 0.45, HALF_Z - 6) -- just inside the gate
 local pad = block(arena, "BattlePad", Vector3.new(6, 0.3, 6), CFrame.new(padPos), ORANGE, Enum.Material.Neon, false)
 do
 	local gui = Instance.new("BillboardGui")
@@ -66,13 +141,52 @@ do
 	padLabel = label
 end
 
+-- Old arena behind the Bank: an orange pad with a prompt that takes you to the big arena.
+if oldArena then
+	local OLD = Vector3.new(70, GROUND, 140)
+	local go = block(oldArena, "BigArenaPad", Vector3.new(6, 0.3, 6), CFrame.new(OLD + Vector3.new(-9, 0.45, -11)), ORANGE, Enum.Material.Neon, false)
+	local g = Instance.new("BillboardGui")
+	g.Size = UDim2.fromOffset(240, 56)
+	g.StudsOffset = Vector3.new(0, 4, 0)
+	g.MaxDistance = 60
+	g.Parent = go
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundTransparency = 1
+	t.Font = Enum.Font.FredokaOne
+	t.TextScaled = true
+	t.TextColor3 = ORANGE
+	t.TextStrokeTransparency = 0
+	t.Text = "⚡ BATTLE vs BOTS: big arena →"
+	t.Parent = g
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText = "Go to the Laser Arena"
+	prompt.ObjectText = "Battle vs bots"
+	prompt.HoldDuration = 0
+	prompt.MaxActivationDistance = 10
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = go
+	prompt.Triggered:Connect(function(plr)
+		local char = plr.Character
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") and not plr:GetAttribute("OnJob") then
+			root.CFrame = CFrame.new(C + Vector3.new(0, 4, HALF_Z + 8))
+			plr:SetAttribute("Coach", "⚡ Welcome to the big Laser Arena in Florida! Walk through the gate onto the orange pad to start.")
+		end
+	end)
+end
+
 -- ---------- Bots ----------
 type Bot = { model: Model, root: Part, visor: Part, parts: { Part }, at: Vector3, goal: Vector3, out: number, nextShot: number }
 local bots: { Bot } = {}
-local SPAWNS = { Vector3.new(-15, 0, 13), Vector3.new(0, 0, 15), Vector3.new(15, 0, 13), Vector3.new(-6, 0, 8) }
+-- bots start in the south half, away from the gate
+local SPAWNS = {
+	Vector3.new(-30, 0, -28), Vector3.new(-12, 0, -30), Vector3.new(12, 0, -30),
+	Vector3.new(30, 0, -28), Vector3.new(-44, 0, -16), Vector3.new(44, 0, -16),
+}
 
 local function randomGoal(): Vector3
-	return C + Vector3.new(math.random(-18, 18), 0, math.random(0, 15))
+	return C + Vector3.new(math.random(-44, 44), 0, math.random(-30, 6))
 end
 
 local function makeBot(i: number): Bot
@@ -225,7 +339,7 @@ local function startGame(plr: Player)
 		b.model.Parent = arena
 	end
 	plr:SetAttribute("OnJob", true)
-	plr:SetAttribute("Coach", "⚡ LASER BATTLE! Aim at the red bots and click or tap to fire. Hide behind the glowing blocks. 90 seconds!")
+	plr:SetAttribute("Coach", "⚡ LASER BATTLE! Aim at the red bots and click or tap to fire. Hide behind the blocks, climb the platforms. 2 minutes!")
 end
 
 local function endGame()
@@ -333,7 +447,7 @@ task.spawn(function()
 		local g = game_
 		if g then
 			local hum, root = humanoidOf(g.plr)
-			local away = root ~= nil and (math.abs(root.Position.X - C.X) > 24 or math.abs(root.Position.Z - C.Z) > 20)
+			local away = root ~= nil and (math.abs(root.Position.X - C.X) > HALF_X + 3 or math.abs(root.Position.Z - C.Z) > HALF_Z + 3)
 			if not g.plr.Parent or not hum or now >= g.ends or away then
 				endGame()
 			else
@@ -395,7 +509,7 @@ task.spawn(function()
 		else
 			for _, plr in Players:GetPlayers() do
 				local _, root = humanoidOf(plr)
-				if root and (again[plr] or 0) < now and not arena:GetAttribute("QuizOn") and not plr:GetAttribute("OnJob") then
+				if root and (again[plr] or 0) < now and not plr:GetAttribute("OnJob") then
 					local d = root.Position - padPos
 					local onPad = math.abs(d.X) < 3.5 and math.abs(d.Z) < 3.5
 					if not onPad then
