@@ -14,7 +14,7 @@ local ZONES = {
 	{ name = "Volt Drive", pos = Vector3.new(-160, 2, 0), tip = "Drive the EV and charge it." },
 	{ name = "City", pos = Vector3.new(-85, 2, 80), tip = "Explore the city freely." },
 	{ name = "Reward Theater", pos = Vector3.new(0, 2, -30), tip = "Spend tickets on fun reels." },
-	{ name = "Space Explorer", pos = Vector3.new(120, 2, 40), tip = "Launch a rocket and feel different gravity." },
+	{ name = "Space Explorer", pos = Vector3.new(120, 2, 80), tip = "Launch a rocket and feel different gravity." },
 	{ name = "Career Paths", pos = Vector3.new(0, 2, 96), tip = "Try every job: doctor, cyber, lawyer, business, engineer, computer." },
 }
 

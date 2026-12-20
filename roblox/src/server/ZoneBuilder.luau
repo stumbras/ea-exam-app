@@ -63,7 +63,7 @@ function ZoneBuilder.buildAll()
 	Polish.sign("Math Arena →", Vector3.new(40, 5, 0), folder, Color3.fromRGB(239, 68, 68))
 	Polish.sign("Brain Battle ←", Vector3.new(-40, 5, 0), folder, Color3.fromRGB(59, 130, 246))
 	Polish.sign("Circuit Lab ↑", Vector3.new(0, 5, 40), folder, Color3.fromRGB(34, 197, 94))
-	Polish.sign("Space Explorer →", Vector3.new(60, 5, 20), folder)
+	Polish.sign("Space Explorer →", Vector3.new(60, 5, 40), folder)
 
 	return folder
 end
