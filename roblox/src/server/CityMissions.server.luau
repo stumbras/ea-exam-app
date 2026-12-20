@@ -252,6 +252,7 @@ local function finish(plr: Player)
 		end
 		runs[plr] = nil
 		rest[plr] = os.clock() + 4
+		plr:SetAttribute("OnJob", false)
 	end
 end
 
@@ -288,6 +289,7 @@ local function start(plr: Player, kind: string, from: Vector3)
 		plr:SetAttribute("Coach", "TAXI! Your passenger says: take me to " .. drop.clue .. ". You have " .. run.allowed .. " seconds.")
 	end
 	runs[plr] = run
+	plr:SetAttribute("OnJob", true) -- Guidance stays quiet during a job
 end
 
 local function stepRun(plr: Player, run: Run, pos: Vector3, now: number)
@@ -366,6 +368,7 @@ local function endChase(plr: Player)
 		chase.car:Destroy()
 		chases[plr] = nil
 		rest[plr] = os.clock() + 4
+		plr:SetAttribute("OnJob", false)
 	end
 end
 
@@ -373,6 +376,7 @@ local function startChase(plr: Player)
 	served += 1
 	local now = os.clock()
 	chases[plr] = { car = banditCar(), leg = 1, along = 30, bumps = 0, deadline = now + 90, nextBump = now + 2, speed = 24 }
+	plr:SetAttribute("OnJob", true)
 	plr:SetAttribute("Coach", "POLICE CHASE! The Cake Bandit stole a cake. Bump his purple car 3 times to catch him. 90 seconds.")
 end
 
