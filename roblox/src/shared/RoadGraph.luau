@@ -32,6 +32,12 @@ RoadGraph.STREETS = {
 	{ -260, 560, 90, 560 }, -- California coast road
 	{ -700, 60, -141, 60 }, -- west highway to Colorado
 	{ -450, -100, -450, 220 }, -- Colorado valley road
+	-- build 85: New York (NewYork.server.luau)
+	{ -450, 220, -450, 740 }, -- main avenue (continues the Colorado valley road)
+	{ -620, 330, -620, 740 }, -- west avenue
+	{ -700, 400, -400, 400 },
+	{ -700, 560, -260, 560 }, -- across the channel bridge to the California coast road
+	{ -700, 700, -400, 700 },
 }
 
 local TOL = 1.5

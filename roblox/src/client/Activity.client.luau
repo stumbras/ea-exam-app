@@ -131,6 +131,9 @@ openEv.OnClientEvent:Connect(function(data)
 				local action = item.action
 				addButton(tostring(item.label or "Open"), function()
 					press:FireServer(action)
+					if string.sub(action, 1, 3) == "go:" then
+						hide() -- build 85: travel choices (subway) close the panel
+					end
 				end)
 			end
 		end
