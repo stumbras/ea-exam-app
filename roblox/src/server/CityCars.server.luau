@@ -236,3 +236,36 @@ RunService.Heartbeat:Connect(function(dt)
 		end
 	end
 end)
+
+-- Build 56: cars drive through the helper robots instead of jamming against them (in the Studio
+-- drive test a car stopped dead on Luna, twice). Players still bump and punch the robots.
+task.spawn(function()
+	local ok = pcall(function()
+		local physics = game:GetService("PhysicsService")
+		physics:RegisterCollisionGroup("CityCars")
+		physics:RegisterCollisionGroup("Helpers")
+		physics:CollisionGroupSetCollidable("CityCars", "Helpers", false)
+	end)
+	if not ok then
+		return
+	end
+	local function group(model: Instance, name: string)
+		for _, d in model:GetDescendants() do
+			if d:IsA("BasePart") then
+				d.CollisionGroup = name
+			end
+		end
+	end
+	for _, car in cars do
+		group(car.model, "CityCars")
+	end
+	local players = game:GetService("Players")
+	for _ = 1, 6 do
+		for _, child in ws:GetChildren() do
+			if child:IsA("Model") and child:FindFirstChildOfClass("Humanoid") and not players:GetPlayerFromCharacter(child) then
+				group(child, "Helpers")
+			end
+		end
+		task.wait(5)
+	end
+end)
