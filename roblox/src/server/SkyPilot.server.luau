@@ -193,6 +193,45 @@ local function makePlane(pos: Vector3): Model
 	tailWeld.Part1 = tail
 	tailWeld.Parent = body
 
+	-- Build 37: make it look like a plane. Extra pieces are welded on, weightless and
+	-- non-colliding, so the flight physics stay exactly as they were.
+	local function extra(name, size, offset, color, material, shape, alpha)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Size = size
+		p.Color = color
+		p.Material = material
+		p.CanCollide = false
+		p.Massless = true
+		p.Transparency = alpha or 0
+		if shape then
+			p.Shape = shape
+		end
+		p.CFrame = body.CFrame * offset
+		p.Parent = model
+		local w = Instance.new("WeldConstraint")
+		w.Part0 = body
+		w.Part1 = p
+		w.Parent = body
+		return p
+	end
+	local white = Color3.fromRGB(224, 242, 254)
+	local red = Color3.fromRGB(239, 68, 68)
+	local dark = Color3.fromRGB(30, 41, 59)
+	local smooth = Enum.Material.SmoothPlastic
+	extra("Nose", Vector3.new(2.2, 2.2, 2.2), CFrame.new(0, 0, -3.5), Color3.fromRGB(250, 204, 21), smooth, Enum.PartType.Ball)
+	extra("PropHub", Vector3.new(0.7, 0.7, 0.7), CFrame.new(0, 0, -4.7), dark, Enum.Material.Metal, Enum.PartType.Ball)
+	extra("PropBlur", Vector3.new(0.15, 4, 4), CFrame.new(0, 0, -4.6) * CFrame.Angles(0, math.rad(90), 0), white, smooth, Enum.PartType.Cylinder, 0.6)
+	extra("Canopy", Vector3.new(1.7, 1.3, 2.6), CFrame.new(0, 0.9, -0.7), Color3.fromRGB(125, 211, 252), Enum.Material.Glass, Enum.PartType.Ball, 0.45)
+	extra("Stabilizer", Vector3.new(4.2, 0.2, 1.2), CFrame.new(0, 0.25, 2.9), white, smooth)
+	extra("WingTipL", Vector3.new(1, 0.3, 1.85), CFrame.new(-4.05, 0, 0), red, smooth)
+	extra("WingTipR", Vector3.new(1, 0.3, 1.85), CFrame.new(4.05, 0, 0), red, smooth)
+	extra("TailStripe", Vector3.new(0.35, 0.5, 1.25), CFrame.new(0, 1.45, 2.6), red, smooth)
+	extra("BodyStripe", Vector3.new(2.25, 0.3, 7.02), CFrame.new(0, 0.1, 0), white, smooth)
+	for _, at in { Vector3.new(-1.1, -0.85, -1), Vector3.new(1.1, -0.85, -1), Vector3.new(0, -0.8, 2.7) } do
+		extra("Wheel", Vector3.new(0.35, 0.9, 0.9), CFrame.new(at), dark, smooth, Enum.PartType.Cylinder)
+	end
+
 	local seat = Instance.new("VehicleSeat")
 	seat.Name = "Seat"
 	seat.Size = Vector3.new(1.4, 0.5, 1.4)
