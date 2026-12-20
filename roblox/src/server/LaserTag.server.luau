@@ -163,6 +163,7 @@ local roundEnds = 0
 local answer = 0
 local scores: { [Player]: number } = {}
 local misses: { [Player]: number } = {}
+local again: { [Player]: number } = {} -- build 76: a pause before the same player can start another round
 
 local function ask()
 	local a, b = math.random(2, 12), math.random(2, 12)
@@ -249,6 +250,7 @@ local function finishRound()
 			local accuracy = if shots > 0 then math.floor(hits / shots * 100) else 0
 			plr:SetAttribute("Coach", "LASER TAG over: " .. hits .. " right out of " .. shots .. " shots. " .. hits .. " / " .. shots .. " = " .. accuracy .. " percent accuracy. +" .. won .. " tickets.")
 			plr:SetAttribute("OnJob", false)
+			again[plr] = os.clock() + 10 -- time to read the result; standing on the pad restarted at once
 		end
 	end
 	scores = {}
@@ -258,6 +260,7 @@ end
 Players.PlayerRemoving:Connect(function(plr)
 	scores[plr] = nil
 	misses[plr] = nil
+	again[plr] = nil
 end)
 
 task.spawn(function()
@@ -278,7 +281,7 @@ task.spawn(function()
 		for _, plr in Players:GetPlayers() do
 			local char = plr.Character
 			local root = char and char:FindFirstChild("HumanoidRootPart")
-			if root and root:IsA("BasePart") and scores[plr] == nil then
+			if root and root:IsA("BasePart") and scores[plr] == nil and (again[plr] or 0) < now then
 				local d = root.Position - startPad.Position
 				if math.abs(d.X) < 3.5 and math.abs(d.Z) < 3.5 then
 					if not running then
