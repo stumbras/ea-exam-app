@@ -64,6 +64,11 @@ type Profile = {
 	loginStreak: number?,
 	vipTicketDay: number?,
 	skyDone: { [string]: boolean }?,
+	-- Build 71: city progress (CityGems, Guidance) is saved too
+	gems: number?,
+	gemsSpent: number?,
+	planStep: number?,
+	planDay: number?,
 }
 local profiles: { [Player]: Profile } = {}
 local rounds: { [Player]: any } = {}
@@ -138,6 +143,10 @@ local function collectApp(plr: Player, p: Profile)
 	end
 	p.reels = reels
 	p.freeReelDay = plr:GetAttribute("FreeReelDay") or p.freeReelDay
+	p.gems = plr:GetAttribute("Gems") or p.gems
+	p.gemsSpent = plr:GetAttribute("GemsSpent") or p.gemsSpent
+	p.planStep = plr:GetAttribute("PlanStep") or p.planStep
+	p.planDay = today()
 	p.bonusDay = plr:GetAttribute("BonusDay") or p.bonusDay
 	p.loginStreak = plr:GetAttribute("LoginStreak") or p.loginStreak
 	local vipDay = plr:GetAttribute("VipTicketDay")
@@ -164,6 +173,10 @@ local function restoreApp(plr: Player, p: Profile)
 		plr:SetAttribute("FreeReelDay", p.freeReelDay)
 	end
 	plr:SetAttribute("BonusDay", p.bonusDay or 0)
+	plr:SetAttribute("Gems", p.gems or 0)
+	plr:SetAttribute("GemsSpent", p.gemsSpent or 0)
+	-- Today's Plan starts again each day
+	plr:SetAttribute("PlanStep", if p.planDay == today() then (p.planStep or 1) else 1)
 	plr:SetAttribute("LoginStreak", p.loginStreak or 0)
 	plr:SetAttribute("VipTicketDay", p.vipTicketDay or 0)
 	for id in p.skyDone or {} do
