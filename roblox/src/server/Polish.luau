@@ -45,9 +45,20 @@ end
 
 function Polish.sign(text, position, parent, color)
 	local p = Instance.new("Part")
+	p.Name = "Sign"
 	p.Size = Vector3.new(8, 4, 0.5)
-	p.Position = position
+	-- Build 23: signs hang above head height on a post and never block the way or the camera.
+	p.Position = position + Vector3.new(0, 7, 0)
 	p.Anchored = true
+	p.CanCollide = false
+	local post = Instance.new("Part")
+	post.Name = "SignPost"
+	post.Size = Vector3.new(0.6, position.Y + 5, 0.6)
+	post.Position = Vector3.new(position.X, (position.Y + 5) / 2, position.Z)
+	post.Anchored = true
+	post.Color = Color3.fromRGB(90, 70, 50)
+	post.Material = Enum.Material.Wood
+	post.Parent = parent
 	p.Color = color or Color3.fromRGB(30, 27, 75)
 	p.Material = Enum.Material.SmoothPlastic
 	p.Parent = parent
@@ -77,6 +88,133 @@ function Polish.learningPath(parent)
 	path.Transparency = 0.3
 	path.Parent = parent
 	return path
+end
+
+-- Walkable stone path between two points on the ground (build 21).
+function Polish.path(a: Vector3, b: Vector3, parent: Instance, width: number?)
+	-- Build 53: paths are proper streets now: asphalt above the grass with a dashed centre line.
+	-- Streets are paint only (no collisions), so cars and feet never trip on an edge.
+	local from = Vector3.new(a.X, 2.0, a.Z)
+	local to = Vector3.new(b.X, 2.0, b.Z)
+	local length = (to - from).Magnitude
+	if width and width <= 3 then
+		-- Build 54: a narrow route is a footpath (paving, no lane paint), so it fits between pads.
+		local walk = Instance.new("Part")
+		walk.Name = "Footpath"
+		walk.Anchored = true
+		walk.CanCollide = false
+		walk.Size = Vector3.new(width + 1, 0.3, length)
+		walk.CFrame = CFrame.lookAt((from + to) / 2, to)
+		walk.Color = Color3.fromRGB(203, 213, 225)
+		walk.Material = Enum.Material.Pavement
+		walk.TopSurface = Enum.SurfaceType.Smooth
+		walk.Parent = parent
+		return walk
+	end
+	local p = Instance.new("Part")
+	p.Name = "Path"
+	p.Anchored = true
+	p.CanCollide = false
+	p.Size = Vector3.new((width or 11) + 5, 0.3, length) -- build 60: every street is 16 wide unless a route says otherwise
+	p.CFrame = CFrame.lookAt((from + to) / 2, to)
+	p.Color = Color3.fromRGB(63, 63, 70)
+	p.Material = Enum.Material.Asphalt
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	local dashes = math.max(1, math.floor(length / 6))
+	for i = 1, dashes do
+		local d = Instance.new("Part")
+		d.Name = "LaneDash"
+		d.Anchored = true
+		d.CanCollide = false
+		d.Size = Vector3.new(0.45, 0.06, 2.6)
+		d.CFrame = p.CFrame * CFrame.new(0, 0.17, -length / 2 + (i - 0.5) * (length / dashes))
+		d.Color = Color3.fromRGB(250, 250, 250)
+		d.Material = Enum.Material.SmoothPlastic
+		d.Parent = parent
+	end
+	for _, side in { -1, 1 } do
+		local edge = Instance.new("Part")
+		edge.Name = "RoadEdge"
+		edge.Anchored = true
+		edge.CanCollide = false
+		edge.Size = Vector3.new(0.35, 0.06, length)
+		edge.CFrame = p.CFrame * CFrame.new(side * (p.Size.X / 2 - 0.5), 0.17, 0)
+		edge.Color = Color3.fromRGB(250, 204, 21)
+		edge.Material = Enum.Material.SmoothPlastic
+		edge.Parent = parent
+	end
+	return p
+end
+
+-- Simple low-poly tree made of Roblox primitives (build 22).
+function Polish.tree(pos: Vector3, parent: Instance, scale: number?)
+	local k = scale or 1
+	local m = Instance.new("Model")
+	m.Name = "Tree"
+	local trunk = Instance.new("Part")
+	trunk.Name = "Trunk"
+	trunk.Anchored = true
+	trunk.Size = Vector3.new(2 * k, 9 * k, 2 * k)
+	trunk.Position = Vector3.new(pos.X, 4.5 * k, pos.Z)
+	trunk.Color = Color3.fromRGB(120, 82, 50)
+	trunk.Material = Enum.Material.Wood
+	trunk.Parent = m
+	local greens = { Color3.fromRGB(46, 139, 87), Color3.fromRGB(60, 160, 80), Color3.fromRGB(34, 120, 70) }
+	for i = 1, 3 do
+		local leaf = Instance.new("Part")
+		leaf.Name = "Leaves"
+		leaf.Shape = Enum.PartType.Ball
+		leaf.Anchored = true
+		leaf.CanCollide = false
+		local d = (11 - i * 2) * k
+		leaf.Size = Vector3.new(d, d, d)
+		leaf.Position = Vector3.new(pos.X + (i - 2) * 1.5 * k, (8 + i * 2.6) * k, pos.Z + ((i % 2) * 2 - 1) * 1.2 * k)
+		leaf.Color = greens[i]
+		leaf.Material = Enum.Material.Grass
+		leaf.Parent = m
+	end
+	m.Parent = parent
+	return m
+end
+
+-- Sky, sun and air: makes the same parts look far better with no extra geometry (build 22).
+function Polish.atmosphere()
+	local lighting = game:GetService("Lighting")
+	lighting.ClockTime = 15.2
+	lighting.GeographicLatitude = 28
+	lighting.Brightness = 2.4
+	lighting.GlobalShadows = true
+	lighting.ShadowSoftness = 0.25
+	lighting.EnvironmentDiffuseScale = 1
+	lighting.EnvironmentSpecularScale = 1
+	lighting.Ambient = Color3.fromRGB(90, 96, 120)
+	lighting.OutdoorAmbient = Color3.fromRGB(140, 150, 170)
+	lighting.ColorShift_Top = Color3.fromRGB(255, 236, 200)
+	local function fx(class: string, props: { [string]: any })
+		local old = lighting:FindFirstChildOfClass(class)
+		if old then
+			old:Destroy()
+		end
+		local e = Instance.new(class)
+		for k, val in props do
+			(e :: any)[k] = val
+		end
+		e.Parent = lighting
+	end
+	fx("Atmosphere", { Density = 0.28, Offset = 0.2, Color = Color3.fromRGB(199, 220, 255), Decay = Color3.fromRGB(120, 150, 200), Glare = 0.2, Haze = 1.2 })
+	fx("BloomEffect", { Intensity = 0.55, Size = 24, Threshold = 1.1 })
+	fx("SunRaysEffect", { Intensity = 0.06, Spread = 0.8 })
+	fx("ColorCorrectionEffect", { Saturation = 0.18, Contrast = 0.06, Brightness = 0.02 })
+	local terrain = workspace:FindFirstChildOfClass("Terrain")
+	if terrain then
+		pcall(function()
+			(terrain :: any).WaterColor = Color3.fromRGB(38, 150, 210);
+			(terrain :: any).WaterTransparency = 0.35;
+			(terrain :: any).WaterWaveSize = 0.12;
+			(terrain :: any).WaterReflectance = 0.6
+		end)
+	end
 end
 
 return Polish

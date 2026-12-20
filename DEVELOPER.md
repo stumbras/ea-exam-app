@@ -94,7 +94,7 @@ Do NOT:
 ## 6. Cache, version and name checks
 
 - `version.json` gets a new build id on every build. Never use a fixed "dev" id, or installed apps will not notice updates.
-- The service worker cache name is `const CACHE="ea-app-v4"` in `src/sw.src.js` (copied to `sw.js`). It has not changed in recent builds because pages are refreshed by version check. If users keep seeing an old version after an update, bump it (v4 to v5) in `src/sw.src.js` and rebuild.
+- The service worker cache name is `const CACHE="ea-app-v5"` in `src/sw.src.js` (copied to `sw.js`). Pages are also refreshed by version check. If users keep seeing an old version after an update, bump the cache name in `src/sw.src.js` and rebuild.
 - `sh scripts/check_vendor_name.sh` must pass: it blocks the tax software vendor's name and the retired plural product name. The software name is "Solving Life Tax".
 
 ## 7. Sync worker

@@ -12850,6 +12850,188 @@ Cas(2,"In Colorado, may an insurer reduce UM/UIM benefits by amounts already pai
 ],"C.R.S. 10-4-609(1)(c): UM/UIM coverage is in addition to other coverage and shall not be reduced by a setoff from any other coverage, including legal liability insurance, medical payments coverage, health insurance, or other uninsured or underinsured motorist insurance.");
 })();
 
+/* ===== Colorado Property (part 23) and Casualty (part 24): plain-English meanings next to abbreviations.
+   Solving Life LLC. Runs after every P&C bank file, so question ids (hash of the original stem) and flashcard ids
+   (hash of the original front) stay the same. Answer choices are left unchanged so length balance stays intact.
+   First mention in each stem, explanation, flashcard front/back, or study-note fact gets a short meaning in parentheses.
+   Skips a stem when the question is asking what the abbreviation itself means. Skips a term that is already expanded. ===== */
+(function(){
+const M={
+"P&C":"Property and Casualty",
+"DICE":"Declarations, Insuring Agreement, Conditions, Exclusions",
+"ACV":"Actual Cash Value",
+"RCV":"Replacement Cost Value",
+"RC":"Replacement Cost",
+"ISO":"Insurance Services Office",
+"NAIC":"National Association of Insurance Commissioners",
+"FCRA":"Fair Credit Reporting Act",
+"DP-1":"Dwelling Basic Form",
+"DP-2":"Dwelling Broad Form",
+"DP-3":"Dwelling Special Form",
+"DP":"Dwelling Policy",
+"HO-2":"Homeowners Broad Form",
+"HO-3":"Homeowners Special Form",
+"HO-4":"Homeowners Contents Broad Form",
+"HO-5":"Homeowners Comprehensive Form",
+"HO-6":"Homeowners Unit-Owners Form",
+"HO-7":"Homeowners Mobile Home Form",
+"HO-8":"Homeowners Modified Coverage Form",
+"HO":"Homeowners",
+"MH":"Mobile Home",
+"HUD":"Department of Housing and Urban Development",
+"WHARVVES":"Windstorm, Hail, Aircraft, Riot, Vehicles, Volcanic Eruption, Explosion, Smoke",
+"BIG AFFECT":"Burglary damage, Ice and snow, Glass, Accidental water discharge, Falling objects, Freezing, Electrical damage, Collapse, Tearing apart",
+"V&MM":"Vandalism and Malicious Mischief",
+"VMM":"Vandalism and Malicious Mischief",
+"EC":"Extended Coverage",
+"CPL":"Comprehensive Personal Liability",
+"SIR":"Self-Insured Retention",
+"PAP":"Personal Auto Policy",
+"BI":"Bodily Injury",
+"PD":"Property Damage",
+"UM/UIM":"Uninsured and Underinsured Motorist",
+"UIM":"Underinsured Motorist",
+"UM":"Uninsured Motorist",
+"UMPD":"Uninsured Motorist Property Damage",
+"CSL":"Combined Single Limit",
+"PIP":"Personal Injury Protection",
+"CPP":"Commercial Package Policy",
+"BOP":"Businessowners Policy",
+"CGL":"Commercial General Liability",
+"DIC":"Difference in Conditions",
+"MCS-90":"Motor Carrier Act endorsement",
+"E&O":"Errors and Omissions",
+"D&O":"Directors and Officers liability",
+"EL":"Employers Liability",
+"NFIP":"National Flood Insurance Program",
+"FEMA":"Federal Emergency Management Agency",
+"FAIR":"Fair Access to Insurance Requirements",
+"TRIA":"Terrorism Risk Insurance Act",
+"ALE":"Additional Living Expense",
+"BPP":"Business Personal Property",
+"WC":"Workers' Compensation",
+"EPLI":"Employment Practices Liability Insurance",
+"JUA":"Joint Underwriting Association",
+"DOI":"Division of Insurance",
+"CE":"Continuing Education",
+"NIPR":"National Insurance Producer Registry",
+"DORA":"Department of Regulatory Agencies",
+"GLBA":"Gramm-Leach-Bliley Act",
+"TNC":"Transportation Network Company",
+"NCCI":"National Council on Compensation Insurance",
+"TTD":"Temporary Total Disability",
+"ERP":"Extended Reporting Period",
+"CLUE":"Comprehensive Loss Underwriting Exchange",
+"FELA":"Federal Employers Liability Act",
+"WYO":"Write Your Own",
+"CIGA":"Colorado Insurance Guaranty Association",
+"P&I":"Protection and Indemnity",
+"MVR":"Motor Vehicle Report",
+"RRG":"Risk Retention Group",
+"ICC":"Increased Cost of Compliance",
+"SAWW":"State Average Weekly Wage",
+"FTC":"Federal Trade Commission",
+"CP":"Commercial Property",
+"C.R.S.":"Colorado Revised Statutes",
+"CAN-SPAM":"Controlling the Assault of Non-Solicited Pornography and Marketing Act",
+"A&H":"Accident and Health",
+"MedPay":"Medical Payments",
+"HOA":"Homeowners Association"
+};
+const KEYS=Object.keys(M).sort((a,b)=>b.length-a.length);
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+const RX=new RegExp("(?<![A-Za-z0-9])(?:"+KEYS.map(escRe).join("|")+")(?![A-Za-z0-9])","g");
+function boundOk(text,idx,abbr){
+  if(abbr==="UM" && text.slice(idx,idx+6)==="UM/UIM")return false;
+  if(abbr==="UIM" && text.slice(Math.max(0,idx-3),idx)==="UM/")return false;
+  if((abbr==="HO"||abbr==="DP") && text.charAt(idx+abbr.length)==="-")return false;
+  return true;
+}
+function parenSpan(text,idx){
+  const before=text.slice(0,idx);
+  const open=before.lastIndexOf("("), close=before.lastIndexOf(")");
+  if(open<=close)return null;
+  const end=text.indexOf(")",idx);
+  if(end<0)return null;
+  return {open, end, inner:text.slice(open+1,end)};
+}
+function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"")}
+function already(text,idx,abbr,meaning){
+  const after=text.slice(idx+abbr.length);
+  if(/^\s*\(/.test(after))return true;
+  const before=text.slice(Math.max(0,idx-meaning.length-24),idx);
+  const ml=norm(meaning), bl=norm(before);
+  if(ml && bl.includes(ml))return true;
+  const span=parenSpan(text,idx);
+  if(span && span.inner.trim()===abbr){
+    const pre=norm(text.slice(Math.max(0,span.open-meaning.length-12),span.open));
+    if(ml && pre.includes(ml))return true;
+  }
+  const win=text.slice(Math.max(0,idx-meaning.length-abbr.length-16), Math.min(text.length, idx+abbr.length+meaning.length+16));
+  const nw=norm(win), na=norm(abbr);
+  if(ml && nw.includes(ml) && (nw.includes(na) ))return true;
+  return false;
+}
+function expand(text){
+  text=String(text||"");
+  if(!text)return text;
+  const seen=new Set();
+  let out="", last=0, m;
+  RX.lastIndex=0;
+  while((m=RX.exec(text))){
+    const abbr=m[0], meaning=M[abbr];
+    if(!meaning)continue;
+    if(!boundOk(text,m.index,abbr))continue;
+    if(seen.has(abbr))continue;
+    if(already(text,m.index,abbr,meaning)){seen.add(abbr);continue}
+    const span=parenSpan(text,m.index);
+    if(span){
+      out+=text.slice(last,m.index)+abbr+": "+meaning;
+      last=m.index+abbr.length;
+    }else{
+      out+=text.slice(last,m.index)+abbr+" ("+meaning+")";
+      last=m.index+abbr.length;
+    }
+    seen.add(abbr);
+  }
+  return last?out+text.slice(last):text;
+}
+function hasAbbr(text){RX.lastIndex=0;return RX.test(String(text||""))}
+function spoilerStem(it){
+  const s=String(it.s||"");
+  if(/\b(stands? for|which abbreviation|which acronym)\b/i.test(s))return true;
+  if(/\bwhat does\b/i.test(s) && /\bmean\b/i.test(s) && hasAbbr(s))return true;
+  const ans=String((it.opts&&it.opts[it.ans])||"");
+  if(!ans)return false;
+  RX.lastIndex=0;let m;
+  while((m=RX.exec(s))){
+    const meaning=M[m[0]];
+    if(meaning && ans.toLowerCase().indexOf(meaning.toLowerCase())>=0 && ans.length<=meaning.length+24)return true;
+  }
+  return false;
+}
+function isPureAcronymFront(f){return /^[A-Z][A-Z0-9&\/ -]{1,12}$/.test(String(f||""))}
+try{
+  BANK.forEach(it=>{
+    if(it.p!==23 && it.p!==24)return;
+    if(it.t==="q"){
+      it._s0=it.s;
+      if(!spoilerStem(it))it.s=expand(it.s);
+      if(it.ex)it.ex=expand(it.ex);
+    }else if(it.t==="f"){
+      if(it.f && !isPureAcronymFront(it.f))it.f=expand(it.f);
+      if(it.b)it.b=expand(it.b);
+    }
+  });
+  if(typeof EXPL==="object"){
+    Object.keys(EXPL).forEach(id=>{
+      if(/^p2[34]f/.test(id) && EXPL[id])EXPL[id]=expand(EXPL[id]);
+    });
+  }
+}catch(e){}
+if(typeof window!=="undefined")window.pcAbbrevExpand=expand;
+})();
+
 /* ================= CompTIA BETA bank 1 (Solving Life LLC, original wording) =================
    Parts: 17 A+ Core 1 (220-1201), 18 A+ Core 2 (220-1202), 19 Network+ (N10-009), 20 Security+ (SY0-801).
    Domains follow the official exam outlines (weights in app.html PARTS). Facts here are long-standing standards
@@ -22357,7 +22539,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-coaudio],[
   const i=+t.dataset.ap;if(i===cur&&!au.paused){au.pause()}else if(i===cur&&au.src){au.play()}else play(i)});
 })();
 
-window.COPROP_AUDIO=[{"n": 1, "f": "e1.mp3?v=1212d", "min": 14, "t": "Types of property policies"}, {"n": 2, "f": "e2.mp3?v=1212d", "min": 14, "t": "Types of property policies, insurance terms and concepts, policy provisions and contract law"}, {"n": 3, "f": "e3.mp3?v=1212d", "min": 14, "t": "Policy provisions and contract law, Colorado laws common to all lines"}, {"n": 4, "f": "e4.mp3?v=1212d", "min": 13, "t": "Colorado laws common to all lines, Colorado laws for property and casualty, Colorado laws for property only"}, {"n": 5, "f": "e17.mp3?v=1213L", "min": 5, "t": "Quick drill: Types of property policies"}, {"n": 6, "f": "e18.mp3?v=1213L", "min": 4, "t": "Quick drill: Types of property policies"}, {"n": 7, "f": "e19.mp3?v=1213L", "min": 5, "t": "Quick drill: Types of property policies"}, {"n": 8, "f": "e20.mp3?v=1213L", "min": 5, "t": "Quick drill: Types of property policies, Insurance terms and concepts"}, {"n": 9, "f": "e21.mp3?v=1213L", "min": 4, "t": "Quick drill: Insurance terms and concepts"}, {"n": 10, "f": "e22.mp3?v=1213L", "min": 5, "t": "Quick drill: Insurance terms and concepts, Policy provisions and contract law"}, {"n": 11, "f": "e23.mp3?v=1213L", "min": 5, "t": "Quick drill: Policy provisions and contract law"}, {"n": 12, "f": "e24.mp3?v=1213L", "min": 5, "t": "Quick drill: Policy provisions and contract law"}, {"n": 13, "f": "e25.mp3?v=1213L", "min": 4, "t": "Quick drill: Policy provisions and contract law, Colorado laws common to all lines"}, {"n": 14, "f": "e26.mp3?v=1213L", "min": 5, "t": "Quick drill: Colorado laws common to all lines"}, {"n": 15, "f": "e27.mp3?v=1213L", "min": 5, "t": "Quick drill: Colorado laws common to all lines, Colorado laws for property and casualty"}, {"n": 16, "f": "e28.mp3?v=1213L", "min": 5, "t": "Quick drill: Colorado laws for property and casualty, Colorado laws for property only"}, {"n": 17, "f": "e29.mp3?v=1214a", "min": 7, "t": "Quick drill: Types of property policies, Insurance terms and concepts"}, {"n": 18, "f": "e30.mp3?v=1214a", "min": 6, "t": "Quick drill: Insurance terms and concepts, Policy provisions and contract law"}, {"n": 19, "f": "e31.mp3?v=1214a", "min": 8, "t": "Quick drill: Policy provisions and contract law, Colorado laws common to all lines"}, {"n": 20, "f": "e32.mp3?v=1214a", "min": 8, "t": "Quick drill: Colorado laws common to all lines, Colorado laws common to property and casualty, Colorado laws for property only"}, {"n": 21, "f": "../cocas/g1.mp3?v=1214g", "min": 16, "t": "Your study guide, part 1: Property and casualty concepts"}, {"n": 22, "f": "../cocas/g2.mp3?v=1214h", "min": 10, "t": "Your study guide, part 2: Colorado and federal law and ethics"}, {"n": 23, "f": "../cocas/g3.mp3?v=1214h", "min": 19, "t": "Your study guide, part 3: new exam outline material and corrections"}, {"n": 24, "f": "dw1.mp3?v=1217a", "min": 9, "t": "Quick drill: dwelling policies DP-1, DP-2 and DP-3"}, {"n": 25, "f": "gp1.mp3?v=1217a", "min": 8, "t": "Quick drill: homeowners forms HO-2 to HO-8, additional coverages and conditions"}, {"n": 26, "f": "gp2.mp3?v=1217a", "min": 3, "t": "Quick drill: earthquake, endorsements and flood (NFIP)"}, {"n": 27, "f": "ho2.mp3?v=1217h", "min": 3, "t": "Exam audio: HO-2 Broad Form, who it is for, perils, loss settlement and exam traps"}, {"n": 28, "f": "ho3.mp3?v=1217h", "min": 3, "t": "Exam audio: HO-3 Special Form, who it is for, perils, loss settlement and exam traps"}, {"n": 29, "f": "ho4.mp3?v=1217h", "min": 2, "t": "Exam audio: HO-4 Contents Broad Form for renters and tenants, coverages and exam traps"}, {"n": 30, "f": "ho5.mp3?v=1217h", "min": 2, "t": "Exam audio: HO-5 Comprehensive Form, open perils on house and belongings, exam traps"}, {"n": 31, "f": "ho6.mp3?v=1217h", "min": 3, "t": "Exam audio: HO-6 Unit-Owners Form for condo owners, Coverage A, loss assessment, exam traps"}, {"n": 32, "f": "ho8.mp3?v=1217h", "min": 2, "t": "Exam audio: HO-8 Modified Coverage Form for older homes, basic perils, functional replacement, exam traps"}, {"n": 33, "f": "dw2.mp3?v=1217a", "min": 4, "t": "Quick drill: dwelling conditions, property removed, repairs, pair or set, lawsuits"}, {"n": 34, "f": "gp3.mp3?v=1217a", "min": 8, "t": "Quick drill: commercial package, BPP form, causes of loss, business income"}, {"n": 35, "f": "gp4.mp3?v=1217a", "min": 9, "t": "Quick drill: BOP, equipment breakdown, inland and ocean marine, crime, farm, builders risk"}, {"n": 36, "f": "cp_drill.mp3?v=1218a", "min": 8, "t": "Quick drill: Commercial Property scenarios (Civil Authority, Debris Removal, Builders Risk, Extra Expense, Legal Liability)"}, {"n": 37, "f": "co_ethics_statutes_drill.mp3?v=1218b", "min": 4, "t": "Quick drill: CO Ethics, Unfair Trade Practices, File-and-Use Rating, and Homeowners Disclosures"}, {"n": 38, "f": "copc_complete_dump_sheets.mp3?v=1219a", "min": 82, "t": "Complete 16 P&C Dump Sheets \u2014 Full Audio Study Guide"}, {"n": 39, "f": "copc_dumpsheets_prop_drill.mp3?v=1218c", "min": 24, "t": "Quick drill: 16 P&C Dump Sheets \u2014 68 Property & Shared Facts"}];
+window.COPROP_AUDIO=[{"n": 1, "f": "e1.mp3?v=1212d", "min": 14, "t": "Types of property policies"}, {"n": 2, "f": "e2.mp3?v=1212d", "min": 14, "t": "Types of property policies, insurance terms and concepts, policy provisions and contract law"}, {"n": 3, "f": "e3.mp3?v=1212d", "min": 14, "t": "Policy provisions and contract law, Colorado laws common to all lines"}, {"n": 4, "f": "e4.mp3?v=1212d", "min": 13, "t": "Colorado laws common to all lines, Colorado laws for property and casualty, Colorado laws for property only"}, {"n": 5, "f": "e17.mp3?v=1213L", "min": 5, "t": "Quick drill: Types of property policies"}, {"n": 6, "f": "e18.mp3?v=1213L", "min": 4, "t": "Quick drill: Types of property policies"}, {"n": 7, "f": "e19.mp3?v=1213L", "min": 5, "t": "Quick drill: Types of property policies"}, {"n": 8, "f": "e20.mp3?v=1213L", "min": 5, "t": "Quick drill: Types of property policies, Insurance terms and concepts"}, {"n": 9, "f": "e21.mp3?v=1213L", "min": 4, "t": "Quick drill: Insurance terms and concepts"}, {"n": 10, "f": "e22.mp3?v=1213L", "min": 5, "t": "Quick drill: Insurance terms and concepts, Policy provisions and contract law"}, {"n": 11, "f": "e23.mp3?v=1213L", "min": 5, "t": "Quick drill: Policy provisions and contract law"}, {"n": 12, "f": "e24.mp3?v=1213L", "min": 5, "t": "Quick drill: Policy provisions and contract law"}, {"n": 13, "f": "e25.mp3?v=1213L", "min": 4, "t": "Quick drill: Policy provisions and contract law, Colorado laws common to all lines"}, {"n": 14, "f": "e26.mp3?v=1213L", "min": 5, "t": "Quick drill: Colorado laws common to all lines"}, {"n": 15, "f": "e27.mp3?v=1213L", "min": 5, "t": "Quick drill: Colorado laws common to all lines, Colorado laws for property and casualty"}, {"n": 16, "f": "e28.mp3?v=1213L", "min": 5, "t": "Quick drill: Colorado laws for property and casualty, Colorado laws for property only"}, {"n": 17, "f": "e29.mp3?v=1214a", "min": 7, "t": "Quick drill: Types of property policies, Insurance terms and concepts"}, {"n": 18, "f": "e30.mp3?v=1214a", "min": 6, "t": "Quick drill: Insurance terms and concepts, Policy provisions and contract law"}, {"n": 19, "f": "e31.mp3?v=1214a", "min": 8, "t": "Quick drill: Policy provisions and contract law, Colorado laws common to all lines"}, {"n": 20, "f": "e32.mp3?v=1214a", "min": 8, "t": "Quick drill: Colorado laws common to all lines, Colorado laws common to property and casualty, Colorado laws for property only"}, {"n": 21, "f": "../cocas/g1.mp3?v=1214g", "min": 16, "t": "Your study guide, part 1: Property and casualty concepts"}, {"n": 22, "f": "../cocas/g2.mp3?v=1214h", "min": 10, "t": "Your study guide, part 2: Colorado and federal law and ethics"}, {"n": 23, "f": "../cocas/g3.mp3?v=1214h", "min": 19, "t": "Your study guide, part 3: new exam outline material and corrections"}, {"n": 24, "f": "dw1.mp3?v=1217a", "min": 9, "t": "Quick drill: dwelling policies DP-1, DP-2 and DP-3"}, {"n": 25, "f": "gp1.mp3?v=1217a", "min": 8, "t": "Quick drill: homeowners forms HO-2 to HO-8, additional coverages and conditions"}, {"n": 26, "f": "gp2.mp3?v=1217a", "min": 3, "t": "Quick drill: earthquake, endorsements and flood (NFIP)"}, {"n": 27, "f": "ho2.mp3?v=1217h", "min": 3, "t": "Exam audio: HO-2 Broad Form, who it is for, perils, loss settlement and exam traps"}, {"n": 28, "f": "ho3.mp3?v=1217h", "min": 3, "t": "Exam audio: HO-3 Special Form, who it is for, perils, loss settlement and exam traps"}, {"n": 29, "f": "ho4.mp3?v=1217h", "min": 2, "t": "Exam audio: HO-4 Contents Broad Form for renters and tenants, coverages and exam traps"}, {"n": 30, "f": "ho5.mp3?v=1217h", "min": 2, "t": "Exam audio: HO-5 Comprehensive Form, open perils on house and belongings, exam traps"}, {"n": 31, "f": "ho6.mp3?v=1217h", "min": 3, "t": "Exam audio: HO-6 Unit-Owners Form for condo owners, Coverage A, loss assessment, exam traps"}, {"n": 32, "f": "ho8.mp3?v=1217h", "min": 2, "t": "Exam audio: HO-8 Modified Coverage Form for older homes, basic perils, functional replacement, exam traps"}, {"n": 33, "f": "dw2.mp3?v=1217a", "min": 4, "t": "Quick drill: dwelling conditions, property removed, repairs, pair or set, lawsuits"}, {"n": 34, "f": "gp3.mp3?v=1217a", "min": 8, "t": "Quick drill: commercial package, BPP form, causes of loss, business income"}, {"n": 35, "f": "gp4.mp3?v=1217a", "min": 9, "t": "Quick drill: BOP, equipment breakdown, inland and ocean marine, crime, farm, builders risk"}, {"n": 36, "f": "cp_drill.mp3?v=1218a", "min": 8, "t": "Quick drill: Commercial Property scenarios (Civil Authority, Debris Removal, Builders Risk, Extra Expense, Legal Liability)"}, {"n": 37, "f": "co_ethics_statutes_drill.mp3?v=1218b", "min": 4, "t": "Quick drill: CO Ethics, Unfair Trade Practices, File-and-Use Rating, and Homeowners Disclosures"}, {"n": 38, "f": "copc_complete_dump_sheets.mp3?v=1219a", "min": 82, "t": "Complete 16 P&C Dump Sheets \u2014 Full Audio Study Guide"}, {"n": 39, "f": "copc_dumpsheets_prop_drill.mp3?v=1218c", "min": 24, "t": "Quick drill: 16 P&C Dump Sheets \u2014 68 Property & Shared Facts"}, {"n": 40, "f": "Colorado_PC_Forms_Schedules_Numbers_Audio.mp3?v=1220a", "min": 62, "t": "Forms, Schedules & Numbers Audio (62 min)"}];
 
 /* ================= Colorado Property audio course (Dec 12, 2026; copy of the CO Health player, Solving Life LLC) =================
    Every CO Health fact and question read aloud: question, pause to answer in your head, then the answer.
@@ -22398,6 +22580,7 @@ function open(){if(el){el.remove();el=null}
   <h2 style="margin:10px 0 4px">🎧 Colorado Property audio course</h2>
   <div class="small muted">Parts 1-4 teach every Property exam area. Parts 5-20 are quick drills: the question, then only the correct answer. No answer choices are read. Your study guide parts (21 to 23) are your own notes read aloud, with outdated numbers corrected. ${COPROP_AUDIO.length} parts, about ${Math.round(total/60*10)/10} hours. Keeps playing with the screen locked. Picks up where you stopped.</div>
   <a class="btn" href="Colorado_PC_Complete_Dump_Sheets.pdf" target="_blank" rel="noopener" style="display:block;width:100%;margin:8px 0 4px;padding:12px;text-align:center;text-decoration:none;font-weight:700;border:2px solid #0e7c66;box-sizing:border-box">📄 Open Printable 16 P&amp;C Dump Sheets PDF</a>
+  <a class="btn" href="Colorado_PC_Forms_Schedules_Numbers_Guide.pdf" target="_blank" rel="noopener" style="display:block;width:100%;margin:4px 0;padding:12px;text-align:center;text-decoration:none;font-weight:700;border:2px solid #0e7c66;box-sizing:border-box">📄 Forms, Schedules &amp; Numbers PDF</a>
   <button class="btn pri" data-apsave style="margin:10px 0;width:100%;padding:14px">⬇ Save all for offline (do this on Wi-Fi)</button>
   <audio controls preload="none" style="width:100%"></audio>
   <div class="row" style="gap:6px;margin:6px 0"><span class="small">Speed:</span><button class="btn" data-rate="1">1×</button><button class="btn" data-rate="1.15">1.15×</button><button class="btn" data-rate="1.3">1.3×</button><button class="btn" data-rate="1.5">1.5×</button><button class="btn" data-skip="-15">↺ 15s</button><button class="btn" data-skip="30">30s ↻</button></div>
@@ -22409,9 +22592,10 @@ function open(){if(el){el.remove();el=null}
   const v=ls.get();draw();
   if(v.i!=null&&COPROP_AUDIO[v.i]){const b=document.createElement("button");b.className="btn";b.style.cssText="width:100%;margin:4px 0";
     b.textContent="▶ Continue part "+COPROP_AUDIO[v.i].n+" at "+fmt(v.t);b.onclick=()=>{b.remove();play(v.i,v.t)};el.querySelector("audio").before(b)}}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-propaudio],[data-propdumpsheet],[data-ap],[data-apx],[data-apsave],[data-rate],[data-skip]");if(!t)return;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-propaudio],[data-propdumpsheet],[data-propforms],[data-ap],[data-apx],[data-apsave],[data-rate],[data-skip]");if(!t)return;
   if(t.hasAttribute("data-propaudio")){e.preventDefault();open();return}
   if(t.hasAttribute("data-propdumpsheet")){e.preventDefault();open();const di=COPROP_AUDIO.findIndex(p=>p.f.includes("copc_complete_dump_sheets"));if(di>=0)play(di);return}
+  if(t.hasAttribute("data-propforms")){e.preventDefault();open();const fi=COPROP_AUDIO.findIndex(p=>p.f.includes("Colorado_PC_Forms_Schedules_Numbers_Audio"));if(fi>=0)play(fi);return}
   if(!el||!el.contains(t))return;e.preventDefault();
   if(t.hasAttribute("data-apx")){const v=ls.get();if(cur>=0){v.i=cur;v.t=au.currentTime;ls.set(v)}au.pause();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=null;el.remove();el=null;cur=-1;return}
   if(t.hasAttribute("data-apsave")){saveAll(t);return}
@@ -22420,7 +22604,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-propaudio]
   const i=+t.dataset.ap;if(i===cur&&!au.paused){au.pause()}else if(i===cur&&au.src){au.play()}else play(i)});
 })();
 
-window.COCAS_AUDIO=[{"n": 1, "f": "e1.mp3?v=1212d", "min": 16, "t": "Types of casualty policies and bonds"}, {"n": 2, "f": "e2.mp3?v=1212d", "min": 16, "t": "Types of casualty policies and bonds, insurance terms and concepts, policy provisions"}, {"n": 3, "f": "e3.mp3?v=1212d", "min": 15, "t": "Policy provisions, Colorado laws common to all lines, Colorado laws for property and casualty"}, {"n": 4, "f": "e4.mp3?v=1212d", "min": 16, "t": "Colorado laws for property and casualty, Colorado laws for casualty only"}, {"n": 5, "f": "e17.mp3?v=1213L", "min": 6, "t": "Quick drill: Types of casualty policies and bonds"}, {"n": 6, "f": "e18.mp3?v=1213L", "min": 6, "t": "Quick drill: Types of casualty policies and bonds"}, {"n": 7, "f": "e19.mp3?v=1213L", "min": 6, "t": "Quick drill: Types of casualty policies and bonds"}, {"n": 8, "f": "e20.mp3?v=1213L", "min": 7, "t": "Quick drill: Types of casualty policies and bonds"}, {"n": 9, "f": "e21.mp3?v=1213L", "min": 6, "t": "Quick drill: Types of casualty policies and bonds, Insurance terms and concepts"}, {"n": 10, "f": "e22.mp3?v=1213L", "min": 6, "t": "Quick drill: Insurance terms and concepts"}, {"n": 11, "f": "e23.mp3?v=1213L", "min": 6, "t": "Quick drill: Insurance terms and concepts, Policy provisions"}, {"n": 12, "f": "e24.mp3?v=1213L", "min": 6, "t": "Quick drill: Policy provisions"}, {"n": 13, "f": "e25.mp3?v=1213L", "min": 6, "t": "Quick drill: Policy provisions, Colorado laws common to all lines"}, {"n": 14, "f": "e26.mp3?v=1213L", "min": 5, "t": "Quick drill: Colorado laws common to all lines"}, {"n": 15, "f": "e27.mp3?v=1213L", "min": 7, "t": "Quick drill: Colorado laws common to all lines, Colorado laws for property and casualty"}, {"n": 16, "f": "e28.mp3?v=1213L", "min": 7, "t": "Quick drill: Colorado laws for property and casualty, Colorado laws for casualty only"}, {"n": 17, "f": "e29.mp3?v=1214a", "min": 9, "t": "Quick drill: Types of casualty policies and bonds, Insurance terms and concepts"}, {"n": 18, "f": "e30.mp3?v=1214a", "min": 7, "t": "Quick drill: Insurance terms and concepts, Policy provisions, Colorado laws common to all lines"}, {"n": 19, "f": "e31.mp3?v=1214a", "min": 9, "t": "Quick drill: Colorado laws common to all lines"}, {"n": 20, "f": "e32.mp3?v=1214a", "min": 9, "t": "Quick drill: Colorado laws common to all lines, Colorado laws common to property and casualty, Colorado laws for casualty only"}, {"n": 21, "f": "g1.mp3?v=1214g", "min": 16, "t": "Your study guide, part 1: Property and casualty concepts"}, {"n": 22, "f": "g2.mp3?v=1214h", "min": 10, "t": "Your study guide, part 2: Colorado and federal law and ethics"}, {"n": 23, "f": "g3.mp3?v=1214h", "min": 19, "t": "Your study guide, part 3: new exam outline material and corrections"}, {"n": 24, "f": "../coprop/dw1.mp3?v=1217a", "min": 9, "t": "Quick drill: dwelling policies DP-1, DP-2 and DP-3"}, {"n": 25, "f": "../coprop/dw2.mp3?v=1217a", "min": 4, "t": "Quick drill: dwelling conditions, property removed, repairs, pair or set, lawsuits"}, {"n": 26, "f": "../coprop/gp4.mp3?v=1217a", "min": 9, "t": "Quick drill: BOP, equipment breakdown, inland and ocean marine, crime, farm, builders risk"}, {"n": 27, "f": "gc1.mp3?v=1217a", "min": 11, "t": "Quick drill: umbrella, boats, farm, liquor, EPLI, pollution, cyber, E&O, claims-made, CGL"}, {"n": 28, "f": "ca_drill.mp3?v=1218a", "min": 7, "t": "Quick drill: CGL and Commercial Auto scenarios (who is an insured, Coverage B, Sections II and III, non-owned autos, mobile equipment, Drive Other Car, uninsured motorists, deadheading)"}, {"n": 29, "f": "co_ethics_auto_drill.mp3?v=1218b", "min": 4, "t": "Quick drill: CO Ethics, Unfair Trade Practices, File-and-Use Rating, Fraud Immunity, and Auto Statutes"}, {"n": 30, "f": "../coprop/copc_complete_dump_sheets.mp3?v=1219a", "min": 82, "t": "Complete 16 P&C Dump Sheets \u2014 Full Audio Study Guide"}, {"n": 31, "f": "copc_dumpsheets_cas_drill.mp3?v=1218c", "min": 25, "t": "Quick drill: 16 P&C Dump Sheets \u2014 71 Casualty & Shared Facts"}, {"n": 32, "f": "co_law_gaps_dec19_drill.mp3?v=1219b", "min": 1, "t": "Quick drill: temporary partial disability, auto limit disclosure penalty, UMPD payment, UM/UIM no setoff"}];
+window.COCAS_AUDIO=[{"n": 1, "f": "e1.mp3?v=1212d", "min": 16, "t": "Types of casualty policies and bonds"}, {"n": 2, "f": "e2.mp3?v=1212d", "min": 16, "t": "Types of casualty policies and bonds, insurance terms and concepts, policy provisions"}, {"n": 3, "f": "e3.mp3?v=1212d", "min": 15, "t": "Policy provisions, Colorado laws common to all lines, Colorado laws for property and casualty"}, {"n": 4, "f": "e4.mp3?v=1212d", "min": 16, "t": "Colorado laws for property and casualty, Colorado laws for casualty only"}, {"n": 5, "f": "e17.mp3?v=1213L", "min": 6, "t": "Quick drill: Types of casualty policies and bonds"}, {"n": 6, "f": "e18.mp3?v=1213L", "min": 6, "t": "Quick drill: Types of casualty policies and bonds"}, {"n": 7, "f": "e19.mp3?v=1213L", "min": 6, "t": "Quick drill: Types of casualty policies and bonds"}, {"n": 8, "f": "e20.mp3?v=1213L", "min": 7, "t": "Quick drill: Types of casualty policies and bonds"}, {"n": 9, "f": "e21.mp3?v=1213L", "min": 6, "t": "Quick drill: Types of casualty policies and bonds, Insurance terms and concepts"}, {"n": 10, "f": "e22.mp3?v=1213L", "min": 6, "t": "Quick drill: Insurance terms and concepts"}, {"n": 11, "f": "e23.mp3?v=1213L", "min": 6, "t": "Quick drill: Insurance terms and concepts, Policy provisions"}, {"n": 12, "f": "e24.mp3?v=1213L", "min": 6, "t": "Quick drill: Policy provisions"}, {"n": 13, "f": "e25.mp3?v=1213L", "min": 6, "t": "Quick drill: Policy provisions, Colorado laws common to all lines"}, {"n": 14, "f": "e26.mp3?v=1213L", "min": 5, "t": "Quick drill: Colorado laws common to all lines"}, {"n": 15, "f": "e27.mp3?v=1213L", "min": 7, "t": "Quick drill: Colorado laws common to all lines, Colorado laws for property and casualty"}, {"n": 16, "f": "e28.mp3?v=1213L", "min": 7, "t": "Quick drill: Colorado laws for property and casualty, Colorado laws for casualty only"}, {"n": 17, "f": "e29.mp3?v=1214a", "min": 9, "t": "Quick drill: Types of casualty policies and bonds, Insurance terms and concepts"}, {"n": 18, "f": "e30.mp3?v=1214a", "min": 7, "t": "Quick drill: Insurance terms and concepts, Policy provisions, Colorado laws common to all lines"}, {"n": 19, "f": "e31.mp3?v=1214a", "min": 9, "t": "Quick drill: Colorado laws common to all lines"}, {"n": 20, "f": "e32.mp3?v=1214a", "min": 9, "t": "Quick drill: Colorado laws common to all lines, Colorado laws common to property and casualty, Colorado laws for casualty only"}, {"n": 21, "f": "g1.mp3?v=1214g", "min": 16, "t": "Your study guide, part 1: Property and casualty concepts"}, {"n": 22, "f": "g2.mp3?v=1214h", "min": 10, "t": "Your study guide, part 2: Colorado and federal law and ethics"}, {"n": 23, "f": "g3.mp3?v=1214h", "min": 19, "t": "Your study guide, part 3: new exam outline material and corrections"}, {"n": 24, "f": "../coprop/dw1.mp3?v=1217a", "min": 9, "t": "Quick drill: dwelling policies DP-1, DP-2 and DP-3"}, {"n": 25, "f": "../coprop/dw2.mp3?v=1217a", "min": 4, "t": "Quick drill: dwelling conditions, property removed, repairs, pair or set, lawsuits"}, {"n": 26, "f": "../coprop/gp4.mp3?v=1217a", "min": 9, "t": "Quick drill: BOP, equipment breakdown, inland and ocean marine, crime, farm, builders risk"}, {"n": 27, "f": "gc1.mp3?v=1217a", "min": 11, "t": "Quick drill: umbrella, boats, farm, liquor, EPLI, pollution, cyber, E&O, claims-made, CGL"}, {"n": 28, "f": "ca_drill.mp3?v=1218a", "min": 7, "t": "Quick drill: CGL and Commercial Auto scenarios (who is an insured, Coverage B, Sections II and III, non-owned autos, mobile equipment, Drive Other Car, uninsured motorists, deadheading)"}, {"n": 29, "f": "co_ethics_auto_drill.mp3?v=1218b", "min": 4, "t": "Quick drill: CO Ethics, Unfair Trade Practices, File-and-Use Rating, Fraud Immunity, and Auto Statutes"}, {"n": 30, "f": "../coprop/copc_complete_dump_sheets.mp3?v=1219a", "min": 82, "t": "Complete 16 P&C Dump Sheets \u2014 Full Audio Study Guide"}, {"n": 31, "f": "copc_dumpsheets_cas_drill.mp3?v=1218c", "min": 25, "t": "Quick drill: 16 P&C Dump Sheets \u2014 71 Casualty & Shared Facts"}, {"n": 32, "f": "co_law_gaps_dec19_drill.mp3?v=1219b", "min": 1, "t": "Quick drill: temporary partial disability, auto limit disclosure penalty, UMPD payment, UM/UIM no setoff"}, {"n": 33, "f": "../coprop/Colorado_PC_Forms_Schedules_Numbers_Audio.mp3?v=1220a", "min": 62, "t": "Forms, Schedules & Numbers Audio (62 min)"}];
 
 /* ================= Colorado Casualty audio course (Dec 12, 2026; copy of the CO Health player, Solving Life LLC) =================
    Every CO Health fact and question read aloud: question, pause to answer in your head, then the answer.
@@ -22461,6 +22645,7 @@ function open(){if(el){el.remove();el=null}
   <h2 style="margin:10px 0 4px">🎧 Colorado Casualty audio course</h2>
   <div class="small muted">Parts 1-4 teach every Casualty exam area: auto, commercial auto, liability, workers' comp and Colorado law. Parts 5-20 are quick drills: the question, then only the correct answer. No answer choices are read. Your study guide parts (21 to 23) are your own notes read aloud, with outdated numbers corrected. ${COCAS_AUDIO.length} parts, about ${Math.round(total/60*10)/10} hours. Keeps playing with the screen locked. Picks up where you stopped.</div>
   <a class="btn" href="Colorado_PC_Complete_Dump_Sheets.pdf" target="_blank" rel="noopener" style="display:block;width:100%;margin:8px 0 4px;padding:12px;text-align:center;text-decoration:none;font-weight:700;border:2px solid #0e7c66;box-sizing:border-box">📄 Open Printable 16 P&amp;C Dump Sheets PDF</a>
+  <a class="btn" href="Colorado_PC_Forms_Schedules_Numbers_Guide.pdf" target="_blank" rel="noopener" style="display:block;width:100%;margin:4px 0;padding:12px;text-align:center;text-decoration:none;font-weight:700;border:2px solid #0e7c66;box-sizing:border-box">📄 Forms, Schedules &amp; Numbers PDF</a>
   <button class="btn pri" data-apsave style="margin:10px 0;width:100%;padding:14px">⬇ Save all for offline (do this on Wi-Fi)</button>
   <audio controls preload="none" style="width:100%"></audio>
   <div class="row" style="gap:6px;margin:6px 0"><span class="small">Speed:</span><button class="btn" data-rate="1">1×</button><button class="btn" data-rate="1.15">1.15×</button><button class="btn" data-rate="1.3">1.3×</button><button class="btn" data-rate="1.5">1.5×</button><button class="btn" data-skip="-15">↺ 15s</button><button class="btn" data-skip="30">30s ↻</button></div>
@@ -22472,9 +22657,10 @@ function open(){if(el){el.remove();el=null}
   const v=ls.get();draw();
   if(v.i!=null&&COCAS_AUDIO[v.i]){const b=document.createElement("button");b.className="btn";b.style.cssText="width:100%;margin:4px 0";
     b.textContent="▶ Continue part "+COCAS_AUDIO[v.i].n+" at "+fmt(v.t);b.onclick=()=>{b.remove();play(v.i,v.t)};el.querySelector("audio").before(b)}}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-casaudio],[data-casdumpsheet],[data-ap],[data-apx],[data-apsave],[data-rate],[data-skip]");if(!t)return;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-casaudio],[data-casdumpsheet],[data-casforms],[data-ap],[data-apx],[data-apsave],[data-rate],[data-skip]");if(!t)return;
   if(t.hasAttribute("data-casaudio")){e.preventDefault();open();return}
   if(t.hasAttribute("data-casdumpsheet")){e.preventDefault();open();const di=COCAS_AUDIO.findIndex(p=>p.f.includes("copc_complete_dump_sheets"));if(di>=0)play(di);return}
+  if(t.hasAttribute("data-casforms")){e.preventDefault();open();const fi=COCAS_AUDIO.findIndex(p=>p.f.includes("Colorado_PC_Forms_Schedules_Numbers_Audio"));if(fi>=0)play(fi);return}
   if(!el||!el.contains(t))return;e.preventDefault();
   if(t.hasAttribute("data-apx")){const v=ls.get();if(cur>=0){v.i=cur;v.t=au.currentTime;ls.set(v)}au.pause();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=null;el.remove();el=null;cur=-1;return}
   if(t.hasAttribute("data-apsave")){saveAll(t);return}
@@ -22588,9 +22774,9 @@ try{ss&&ss.getVoices();if(ss)ss.onvoiceschanged=()=>{}}catch(_){}
    Linas: "drill, give info, test me, nothing else". One tap starts an adaptive smart drill (misses come back,
    weakest areas first, a short fact after every miss). Misses and a full timed 80-question mock sit right under it. */
 (function(){const prev=typeof doNextHtml==="function"?doNextHtml:null;
-doNextHtml=function(){try{const X=PARTS[part].x;if(!["coah","coprop","cocas","colife"].includes(X))return prev?prev():"";const AU=X==="coah"?["data-coaudio","6¾ hours · 39 parts"]:X==="coprop"?["data-propaudio","6 hours · 39 parts"]:X==="colife"?["data-lifeaudio","2.2 hours · 17 parts"]:["data-casaudio","6.1 hours · 32 parts"],MK=X==="coah"?80:X==="coprop"?75:X==="colife"?80:81;
+doNextHtml=function(){try{const X=PARTS[part].x;if(!["coah","coprop","cocas","colife"].includes(X))return prev?prev():"";const AU=X==="coah"?["data-coaudio","6¾ hours · 39 parts"]:X==="coprop"?["data-propaudio","7 hours · 40 parts"]:X==="colife"?["data-lifeaudio","2.2 hours · 17 parts"]:["data-casaudio","7.2 hours · 33 parts"],MK=X==="coah"?80:X==="coprop"?75:X==="colife"?80:81;
   const miss=missedPool(part,"all").length,n=S.set.qd||10;let tot=0,seen=0;BANK.forEach(i=>{if(i.p==part&&i.t==="q"){tot++;if(S.it[i.id])seen++}});
-  const dsRow=(X==="coprop"||X==="cocas")?('<div class="row" style="gap:8px;margin-top:8px"><a class="btn" href="Colorado_PC_Complete_Dump_Sheets.pdf" target="_blank" rel="noopener" style="flex:1;padding:13px 8px;font-size:1em;text-align:center;text-decoration:none;font-weight:700;border:2px solid #0e7c66;box-sizing:border-box">📄 Dump Sheets PDF</a><button class="btn" '+(X==="coprop"?"data-propdumpsheet":"data-casdumpsheet")+' style="flex:1;padding:13px 8px;font-size:1em;font-weight:700;border:2px solid #0A1B33;background:#0A1B33;color:#fff">🎧 Dump Sheets Audio</button></div>'):"";
+  const dsRow=(X==="coprop"||X==="cocas")?('<div class="row" style="gap:8px;margin-top:8px"><a class="btn" href="Colorado_PC_Complete_Dump_Sheets.pdf" target="_blank" rel="noopener" style="flex:1;padding:13px 8px;font-size:1em;text-align:center;text-decoration:none;font-weight:700;border:2px solid #0e7c66;box-sizing:border-box">📄 Dump Sheets PDF</a><button class="btn" '+(X==="coprop"?"data-propdumpsheet":"data-casdumpsheet")+' style="flex:1;padding:13px 8px;font-size:1em;font-weight:700;border:2px solid #0A1B33;background:#0A1B33;color:#fff">🎧 Dump Sheets Audio</button></div><div class="row" style="gap:8px;margin-top:8px"><a class="btn" href="Colorado_PC_Forms_Schedules_Numbers_Guide.pdf" target="_blank" rel="noopener" style="flex:1;padding:13px 8px;font-size:1em;text-align:center;text-decoration:none;font-weight:700;border:2px solid #0e7c66;box-sizing:border-box">📄 Forms, Schedules &amp; Numbers PDF</a><button class="btn" '+(X==="coprop"?"data-propforms":"data-casforms")+' style="flex:1;padding:13px 8px;font-size:1em;font-weight:700;border:2px solid #0A1B33;background:#0A1B33;color:#fff">🎧 Forms, Schedules &amp; Numbers Audio (62 min)</button></div>'):"";
   return `<section class="section"><div class="ledger qd" style="border:2px solid #0e7c66">
   <h3 style="margin:0 0 4px">Drill</h3><div class="small muted">Answer. Miss one and you get the fact in one line, then it comes back until you know it. Weakest areas first. ${seen} of ${tot} questions seen.</div>
   <button class="btn pri qdgo" data-qd="smart" style="font-size:1.15em;padding:16px">▶ Start drilling · ${n} questions</button>
@@ -23498,7 +23684,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Build 2026-12-19 13:20";
+const BUILD="Build 2026-12-20 12:59:52";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
@@ -24721,7 +24907,7 @@ function stepsHtml(t){t=String(t||"");
   if(!L){if(!/[=×÷]/.test(t))return esc(t);L=splitSteps(t);if(L.length<2)return esc(t)}
   const note=L.filter(x=>x.startsWith("Watch out:")),st=L.filter(x=>!x.startsWith("Watch out:"));
   return `<ol class="steps">${st.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${note.map(x=>`<div class="trap"><b>Watch out:</b>${esc(x.slice(10))}</div>`).join("")}`}
-function view4(cur,it){if(cur.calc&&typeof calcMC==="function"){calcMC(cur.calc);if(!cur.order||cur.order.length!==cur.calc.opts.length)cur.order=shuffle([...cur.calc.opts.keys()]);return{kind:"mcq",opts:cur.calc.opts,ans:0,order:cur.order,stem:cur.calc.stem,ex:cur.calc.steps}}if(cur.calc)return{kind:"typed",stem:cur.calc.stem,key:cur.calc.key,ex:cur.calc.steps,tol:cur.calc.tol,ansNum:cur.calc.ans,label:"Type your answer (numbers only)"};const m=cur.fx;return m?{cmp:m.cmp,label:m.label,kind:m.kind,step:m.step,opts:m.opts,ans:m.ans,order:m.order,stem:m.stem,cloze:m.cloze,key:m.key,rev:m.rev,ex:m.ex}:{kind:"mcq",opts:it.opts,ans:it.ans,order:cur.order,stem:it.s,ex:it.ex}}
+function view4(cur,it){if(cur.calc&&typeof calcMC==="function"){calcMC(cur.calc);if(!cur.order||cur.order.length!==cur.calc.opts.length)cur.order=shuffle([...cur.calc.opts.keys()]);return{kind:"mcq",opts:cur.calc.opts,ans:0,order:cur.order,stem:cur.calc.stem,ex:cur.calc.steps}}if(cur.calc)return{kind:"typed",stem:cur.calc.stem,key:cur.calc.key,ex:cur.calc.steps,tol:cur.calc.tol,ansNum:cur.calc.ans,label:"Type your answer (numbers only)"};const m=cur.fx;return m?{cmp:m.cmp,label:m.label,kind:m.kind,step:m.step,opts:m.opts,ans:m.ans,order:m.order,stem:m.stem,cloze:m.cloze,key:m.key,rev:m.rev,ex:m.ex}:{kind:"mcq",opts:it.opts,ans:it.ans,order:cur.order,stem:(typeof sess!=="undefined"&&sess&&sess.mode==="mock"&&it._s0)?it._s0:it.s,ex:it.ex}}
 function clozeHtml(c){return esc(c).replace("____",'<span class="blank">______</span>')}
 function howHtml(it,ok){const t=EXPL[it.id]||(S.ex&&S.ex[it.id]);
   if(t)return `<div class="related"><b>How it works${EXPL[it.id]?"":" (AI)"}</b><div style="font-size:14px">${esc(t)}</div></div>`;

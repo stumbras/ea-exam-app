@@ -14,16 +14,32 @@ gui.Parent = player:WaitForChild("PlayerGui")
 
 local label = Instance.new("TextLabel")
 label.Name = "Version"
-label.AnchorPoint = Vector2.new(0.5, 0)
-label.Position = UDim2.new(0.5, 0, 0, 2)
-label.Size = UDim2.fromOffset(88, 22)
+-- Build 42: small, bottom right corner, out of the way of every panel title
+label.AnchorPoint = Vector2.new(1, 1)
+label.Position = UDim2.new(1, -4, 1, -2)
+label.Size = UDim2.fromOffset(46, 16)
 label.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
 label.BackgroundTransparency = 0.25
 label.Font = Enum.Font.GothamBold
-label.TextSize = 14
+label.TextSize = 11
 label.TextColor3 = Color3.fromRGB(250, 204, 21)
 label.Text = "v" .. tostring(Build.number)
 label.Parent = gui
 local corner = Instance.new("UICorner")
 corner.CornerRadius = UDim.new(0, 8)
 corner.Parent = label
+
+-- Build 41: turn off Roblox's own "self view" window (the avatar face box in the top left).
+-- It is a Roblox feature for camera chat, not part of this game, and it covers the screen on phones.
+task.spawn(function()
+	local StarterGui = game:GetService("StarterGui")
+	for _ = 1, 6 do
+		local ok = pcall(function()
+			StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.SelfView, false)
+		end)
+		if ok then
+			break
+		end
+		task.wait(1)
+	end
+end)

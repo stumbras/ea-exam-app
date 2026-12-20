@@ -55,7 +55,7 @@ function CareerPaths.build(parent)
 		local pad = Instance.new("Part")
 		pad.Name = "Career_" .. career.id
 		pad.Size = Vector3.new(8, 1, 8)
-		pad.Position = Vector3.new(-40 + (i - 1) * 16, 1.5, 60)
+		pad.Position = Vector3.new(-40 + (i - 1) * 16, 1.5, 96)
 		pad.Anchored = true
 		pad.Color = Color3.fromRGB(60, 100, 180)
 		pad.Material = Enum.Material.Neon
@@ -82,7 +82,7 @@ function CareerPaths.build(parent)
 	local board = Instance.new("Part")
 	board.Name = "CareerBoard"
 	board.Size = Vector3.new(12, 6, 1)
-	board.Position = Vector3.new(0, 4, 50)
+	board.Position = Vector3.new(0, 4, 88)
 	board.Anchored = true
 	board.Color = Color3.fromRGB(20, 30, 60)
 	board.Parent = zone

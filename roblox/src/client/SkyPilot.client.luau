@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Flight = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Flight"))
+local Hud = require(script.Parent:WaitForChild("Hud"))
 local SoundPlayer = require(script.Parent:WaitForChild("SoundPlayer"))
 
 local player = Players.LocalPlayer
@@ -156,8 +157,10 @@ RunService.Heartbeat:Connect(function(dt)
 			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 			local cam = workspace.CurrentCamera
 			if cam and humanoid then
+				cam.CameraType = Enum.CameraType.Custom
 				cam.CameraSubject = humanoid
 			end
+			Hud.set("sky", false)
 		end
 		gui.Enabled = false
 		riding = nil
@@ -175,9 +178,20 @@ RunService.Heartbeat:Connect(function(dt)
 		local cam = workspace.CurrentCamera
 		if cam then
 			cam.CameraSubject = root
+			cam.CameraType = Enum.CameraType.Scriptable
+			cam.CFrame = CFrame.new((root.CFrame * CFrame.new(0, 7, 20)).Position, root.Position)
 		end
+		Hud.set("sky", true) -- hides the radio bar and the Battle button while flying
 	end
 	local stepDt = math.clamp(dt, 0, 0.1)
+	-- Build 38: chase camera. Sits behind and above the tail, looks a little ahead of the nose,
+	-- and eases into place so turns feel smooth.
+	local chaseCam = workspace.CurrentCamera
+	if chaseCam and chaseCam.CameraType == Enum.CameraType.Scriptable then
+		local eye = (root.CFrame * CFrame.new(0, 7, 20)).Position
+		local look = (root.CFrame * CFrame.new(0, 2, -14)).Position
+		chaseCam.CFrame = chaseCam.CFrame:Lerp(CFrame.new(eye, look), math.clamp(stepDt * 6, 0, 1))
+	end
 	if keys[Enum.KeyCode.W] then
 		stick.thr = math.clamp(stick.thr + stepDt * 0.5, 0, 1)
 	elseif keys[Enum.KeyCode.S] then

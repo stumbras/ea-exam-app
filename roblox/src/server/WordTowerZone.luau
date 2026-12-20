@@ -23,7 +23,7 @@ function WordTowerZone.build(parent: Instance, floors: number?)
 		part({
 			Name = "Floor" .. i,
 			Size = Vector3.new(10, 1, 10),
-			Position = Vector3.new(0, i * 4, 100),
+			Position = Vector3.new(60, i * 4, 100),
 			Color = Color3.fromRGB(236, 72, 153),
 			Material = Enum.Material.Neon,
 		}, zone)

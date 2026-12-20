@@ -36,16 +36,17 @@ function CareerSims.build(parent)
 	zone.Parent = parent
 
 	local sims = {
-		{ id = "hospital", pos = Vector3.new(-40, 1.5, 74) },
-		{ id = "cyber", pos = Vector3.new(-24, 1.5, 74) },
-		{ id = "circuit", pos = Vector3.new(-8, 1.5, 74) },
-		{ id = "business", pos = Vector3.new(8, 1.5, 74) },
+		-- Build 60: each pad is on the floor inside its building in Genius Town (GeniusTown.server.luau).
+		{ id = "hospital", pos = Vector3.new(-100, 1.75, -96) },
+		{ id = "cyber", pos = Vector3.new(-68, 1.75, -96) },
+		{ id = "circuit", pos = Vector3.new(-82, 1.75, -40) },
+		{ id = "business", pos = Vector3.new(70, 1.75, -96) },
 	}
 
 	for _, sim in sims do
 		local pad = Instance.new("Part")
 		pad.Name = "Sim_" .. sim.id
-		pad.Size = Vector3.new(6, 1, 6)
+		pad.Size = Vector3.new(7, 1, 7)
 		pad.Position = sim.pos
 		pad.Anchored = true
 		pad.Color = Color3.fromRGB(80, 140, 220)

@@ -1,0 +1,347 @@
+-- CityCars.server.luau (build 50)
+-- Cars to drive around the island. Four electric cars wait in a car park by the plaza: walk up,
+-- sit in the driver's seat and drive anywhere (W/S or the thumbstick, A/D to steer, jump to get
+-- out). There is a passenger seat too. A car left empty away from the car park drives itself
+-- home after a while. No brand names or logos.
+
+local RunService = game:GetService("RunService")
+
+local MAX_SPEED = 46 -- studs per second forward
+local REVERSE = 16
+local TURN = 1.6 -- radians per second at speed (build 58: 1.9 was twitchy on a phone)
+local LOT = Vector3.new(-36, 2.1, -36) -- centre of the car park
+local GROUND = 2.1
+
+local folder = Instance.new("Folder")
+folder.Name = "CityCars"
+folder.Parent = workspace
+
+local function block(parent, name, size, cf, color, material)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
+-- Car park: asphalt, painted bays and a sign
+do
+	local lot = block(folder, "CarPark", Vector3.new(30, 0.3, 18), CFrame.new(LOT.X, GROUND - 0.1, LOT.Z), Color3.fromRGB(71, 85, 105), Enum.Material.Asphalt)
+	lot.Anchored = true
+	lot.CanCollide = false
+	for i = 0, 4 do
+		local line = block(folder, "BayLine", Vector3.new(0.4, 0.1, 10), CFrame.new(LOT.X - 14 + i * 7, GROUND + 0.1, LOT.Z), Color3.fromRGB(248, 250, 252), Enum.Material.SmoothPlastic)
+		line.Anchored = true
+		line.CanCollide = false
+	end
+	local post = block(folder, "CarParkPost", Vector3.new(0.6, 7, 0.6), CFrame.new(LOT.X + 16.5, GROUND + 3.5, LOT.Z + 7), Color3.fromRGB(100, 116, 139), Enum.Material.Metal)
+	post.Anchored = true
+	local sign = block(folder, "CarParkSign", Vector3.new(9, 3, 0.5), CFrame.new(LOT.X + 16.5, GROUND + 8, LOT.Z + 7), Color3.fromRGB(29, 78, 216), Enum.Material.SmoothPlastic)
+	sign.Anchored = true
+	sign.CanCollide = false
+	for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
+		local gui = Instance.new("SurfaceGui")
+		gui.Face = face
+		gui.CanvasSize = Vector2.new(450, 150)
+		gui.Parent = sign
+		local text = Instance.new("TextLabel")
+		text.Size = UDim2.fromScale(1, 1)
+		text.BackgroundTransparency = 1
+		text.Font = Enum.Font.FredokaOne
+		text.TextScaled = true
+		text.TextColor3 = Color3.new(1, 1, 1)
+		text.Text = "CAR PARK\nSit in a car and drive!"
+		text.Parent = gui
+	end
+end
+
+type Car = { model: Model, chassis: BasePart, seat: VehicleSeat, home: CFrame, speed: number, idle: number, lastOccupant: Humanoid?, stun: number, cool: number }
+local cars: { Car } = {}
+
+local function makeCar(home: CFrame, color: Color3): Car
+	local model = Instance.new("Model")
+	model.Name = "CityCar"
+
+	local chassis = block(model, "Chassis", Vector3.new(6, 1.4, 12), home, color, Enum.Material.SmoothPlastic)
+	pcall(function()
+		chassis.CustomPhysicalProperties = PhysicalProperties.new(1.2, 0.15, 0.1)
+	end)
+
+	local function trim(name, size, offset, tint, material, shape, alpha)
+		local p = block(model, name, size, home * offset, tint, material)
+		p.CanCollide = false
+		p.Massless = true
+		p.Transparency = alpha or 0
+		if shape then
+			p.Shape = shape
+		end
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = chassis
+		weld.Part1 = p
+		weld.Parent = chassis
+		return p
+	end
+	local dark = Color3.fromRGB(15, 23, 42)
+	local smooth = Enum.Material.SmoothPlastic
+	trim("Hood", Vector3.new(5.6, 0.5, 3.4), CFrame.new(0, 0.85, -4.1), color, smooth)
+	trim("Trunk", Vector3.new(5.6, 0.5, 2.4), CFrame.new(0, 0.85, 4.6), color, smooth)
+	trim("Cabin", Vector3.new(5.2, 1.5, 5.6), CFrame.new(0, 1.9, 0.6), dark, Enum.Material.Glass, nil, 0.45)
+	trim("RoofPanel", Vector3.new(5.3, 0.25, 4.4), CFrame.new(0, 2.75, 0.8), color, smooth)
+	trim("LightBar", Vector3.new(5.4, 0.25, 0.2), CFrame.new(0, 0.75, -5.95), Color3.fromRGB(248, 250, 252), Enum.Material.Neon)
+	trim("TailBar", Vector3.new(5.4, 0.25, 0.2), CFrame.new(0, 0.75, 5.95), Color3.fromRGB(239, 68, 68), Enum.Material.Neon)
+	for _, x in { -3, 3 } do
+		for _, z in { -3.7, 3.9 } do
+			trim("Wheel", Vector3.new(0.9, 2.2, 2.2), CFrame.new(x, -0.45, z), dark, smooth, Enum.PartType.Cylinder)
+			trim("Hub", Vector3.new(0.95, 1, 1), CFrame.new(x, -0.45, z), Color3.fromRGB(203, 213, 225), Enum.Material.Metal, Enum.PartType.Cylinder)
+		end
+	end
+
+	local seat = Instance.new("VehicleSeat")
+	seat.Name = "DriverSeat"
+	seat.Size = Vector3.new(2, 0.5, 2)
+	seat.CFrame = home * CFrame.new(-1.3, 0.95, 0.2)
+	seat.MaxSpeed = 0
+	seat.Torque = 0
+	seat.TurnSpeed = 0
+	seat.HeadsUpDisplay = false
+	seat.Color = dark
+	seat.Massless = true
+	seat.Parent = model
+	local seatWeld = Instance.new("WeldConstraint")
+	seatWeld.Part0 = chassis
+	seatWeld.Part1 = seat
+	seatWeld.Parent = chassis
+
+	local passenger = Instance.new("Seat")
+	passenger.Name = "PassengerSeat"
+	passenger.Size = Vector3.new(2, 0.5, 2)
+	passenger.CFrame = home * CFrame.new(1.3, 0.95, 0.2)
+	passenger.Color = dark
+	passenger.Massless = true
+	passenger.Parent = model
+	local passengerWeld = Instance.new("WeldConstraint")
+	passengerWeld.Part0 = chassis
+	passengerWeld.Part1 = passenger
+	passengerWeld.Parent = chassis
+
+	-- Keeps the car the right way up but lets it turn freely
+	pcall(function()
+		local att = Instance.new("Attachment")
+		att.Name = "UprightAtt"
+		att.Axis = Vector3.new(0, 1, 0)
+		att.Parent = chassis
+		local upright = Instance.new("AlignOrientation")
+		upright.Name = "Upright"
+		upright.Mode = Enum.OrientationAlignmentMode.OneAttachment
+		upright.AlignType = Enum.AlignType.PrimaryAxisParallel
+		upright.Attachment0 = att
+		upright.PrimaryAxis = Vector3.new(0, 1, 0)
+		upright.MaxTorque = 1e6
+		upright.Responsiveness = 30
+		upright.Parent = chassis
+	end)
+
+	-- Build 51: a "Drive" prompt, so nobody has to climb onto the car to reach the seat.
+	-- The first player gets the driver's seat, the next one the passenger seat.
+	pcall(function()
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "DrivePrompt"
+		prompt.ActionText = "Drive"
+		prompt.ObjectText = "Car"
+		prompt.HoldDuration = 0
+		prompt.MaxActivationDistance = 12
+		prompt.RequiresLineOfSight = false
+		prompt.Parent = chassis
+		prompt.Triggered:Connect(function(plr)
+			local char = plr.Character
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
+			if not hum or hum.Sit or hum.Health <= 0 then
+				return
+			end
+			if not seat.Occupant then
+				seat:Sit(hum)
+			elseif not passenger.Occupant then
+				passenger:Sit(hum)
+			end
+		end)
+	end)
+
+	model.PrimaryPart = chassis
+	model.Parent = folder
+	return { model = model, chassis = chassis, seat = seat, home = home, speed = 0, idle = 0, lastOccupant = nil, stun = 0, cool = 0 }
+end
+
+local COLORS = {
+	Color3.fromRGB(220, 38, 38),
+	Color3.fromRGB(248, 250, 252),
+	Color3.fromRGB(37, 99, 235),
+	Color3.fromRGB(30, 41, 59),
+}
+for i, color in COLORS do
+	-- Nose pointing out of the bay, towards the plaza side (+Z)
+	local home = CFrame.new(LOT.X - 10.5 + (i - 1) * 7, GROUND + 1.2, LOT.Z) * CFrame.Angles(0, math.rad(180), 0)
+	table.insert(cars, makeCar(home, color))
+end
+
+local function sendHome(car: Car)
+	car.speed = 0
+	car.idle = 0
+	car.chassis.AssemblyLinearVelocity = Vector3.zero
+	car.chassis.AssemblyAngularVelocity = Vector3.zero
+	car.model:PivotTo(car.home)
+end
+
+-- Build 58: crash physics. The server sets each car's speed every frame, so a wall used to just
+-- stop it silently. Now a hit at speed is a crash: the car bounces back and spins, sparks and
+-- smoke fly from the nose, CRASH! pops up, and the driver loses control for a moment. Parked cars
+-- get shoved. Street poles get knocked flat (Streets.server.luau). Nobody is hurt: kid-safe.
+local function crash(car: Car, hitSpeed: number)
+	car.stun = 0.7
+	car.cool = 1.2
+	-- Build 65: missions count the driver's crashes (Bank Run spills money on each one)
+	local driver = car.seat.Occupant
+	local who = driver and game:GetService("Players"):GetPlayerFromCharacter(driver.Parent)
+	if who then
+		who:SetAttribute("CarCrashes", (who:GetAttribute("CarCrashes") or 0) + 1)
+	end
+	car.speed = -math.min(16, hitSpeed * 0.45)
+	local side = if math.random() < 0.5 then -1 else 1
+	car.chassis.AssemblyAngularVelocity = Vector3.new(0, side * math.clamp(hitSpeed / 8, 1.5, 4.5), 0)
+	pcall(function()
+		local nose = Instance.new("Attachment")
+		nose.Position = Vector3.new(0, 0.2, -6)
+		nose.Parent = car.chassis
+		local sparks = Instance.new("ParticleEmitter")
+		sparks.Color = ColorSequence.new(Color3.fromRGB(253, 224, 71), Color3.fromRGB(249, 115, 22))
+		sparks.LightEmission = 1
+		sparks.Size = NumberSequence.new(0.5, 0)
+		sparks.Lifetime = NumberRange.new(0.3, 0.7)
+		sparks.Speed = NumberRange.new(18, 34)
+		sparks.SpreadAngle = Vector2.new(70, 70)
+		sparks.Acceleration = Vector3.new(0, -60, 0)
+		sparks.Rate = 0
+		sparks.Parent = nose
+		sparks:Emit(math.clamp(math.floor(hitSpeed), 12, 45))
+		local smoke = Instance.new("ParticleEmitter")
+		smoke.Color = ColorSequence.new(Color3.fromRGB(203, 213, 225))
+		smoke.Transparency = NumberSequence.new(0.4, 1)
+		smoke.Size = NumberSequence.new(1.5, 5)
+		smoke.Lifetime = NumberRange.new(0.8, 1.6)
+		smoke.Speed = NumberRange.new(2, 6)
+		smoke.SpreadAngle = Vector2.new(180, 180)
+		smoke.Rate = 0
+		smoke.Parent = nose
+		smoke:Emit(10)
+		local gui = Instance.new("BillboardGui")
+		gui.Size = UDim2.fromOffset(170, 50)
+		gui.StudsOffset = Vector3.new(0, 6, 0)
+		gui.AlwaysOnTop = true
+		gui.Parent = nose
+		local label = Instance.new("TextLabel")
+		label.Size = UDim2.fromScale(1, 1)
+		label.BackgroundTransparency = 1
+		label.Font = Enum.Font.LuckiestGuy
+		label.TextScaled = true
+		label.TextColor3 = Color3.fromRGB(250, 204, 21)
+		label.TextStrokeTransparency = 0
+		label.Text = if hitSpeed > 34 then "BIG CRASH!" else "CRASH!"
+		label.Parent = gui
+		local bang = Instance.new("Sound")
+		bang.SoundId = "rbxasset://sounds/collide.wav"
+		bang.Volume = 1
+		bang.RollOffMaxDistance = 120
+		bang.Parent = nose
+		bang:Play()
+		task.delay(1.8, function()
+			nose:Destroy()
+		end)
+	end)
+end
+
+RunService.Heartbeat:Connect(function(dt)
+	for _, car in cars do
+		car.cool = math.max(0, car.cool - dt)
+		car.stun = math.max(0, car.stun - dt)
+		local chassis, seat = car.chassis, car.seat
+		local occupant = seat.Occupant
+		if occupant ~= car.lastOccupant then
+			car.lastOccupant = occupant
+			car.idle = 0
+			-- The server drives the car, so it must own the physics even with a player sitting in it.
+			pcall(function()
+				chassis:SetNetworkOwner(nil)
+			end)
+		end
+		if occupant then
+			local throttle = if car.stun > 0 then 0 else seat.ThrottleFloat
+			local target = if throttle >= 0 then throttle * MAX_SPEED else throttle * REVERSE
+			local look = chassis.CFrame.LookVector
+			local flat = Vector3.new(look.X, 0, look.Z)
+			if flat.Magnitude > 0.01 then
+				flat = flat.Unit
+			end
+			-- What the car really did since last frame: far slower than asked means it hit something.
+			local moved = chassis.AssemblyLinearVelocity:Dot(flat)
+			if car.cool <= 0 and car.speed > 14 and moved < car.speed * 0.4 then
+				crash(car, car.speed)
+			end
+			car.speed += (target - car.speed) * math.min(1, dt * 2.5)
+			chassis.AssemblyLinearVelocity = flat * car.speed + Vector3.new(0, chassis.AssemblyLinearVelocity.Y, 0)
+			if car.stun <= 0 then
+				local grip = math.clamp(car.speed / 12, -1, 1)
+				chassis.AssemblyAngularVelocity = Vector3.new(0, -seat.SteerFloat * TURN * grip, 0)
+			end
+		elseif math.abs(car.speed) > 0.5 then
+			car.speed *= math.max(0, 1 - dt * 3)
+		else
+			car.speed = 0
+			local away = (chassis.Position - car.home.Position).Magnitude
+			if chassis.Position.Y < -30 then
+				sendHome(car)
+			elseif away > 8 then
+				car.idle += dt
+				if car.idle > 45 then
+					sendHome(car)
+				end
+			end
+		end
+	end
+end)
+
+-- Build 56: cars drive through the helper robots instead of jamming against them (in the Studio
+-- drive test a car stopped dead on Luna, twice). Players still bump and punch the robots.
+task.spawn(function()
+	local ok = pcall(function()
+		local physics = game:GetService("PhysicsService")
+		physics:RegisterCollisionGroup("CityCars")
+		physics:RegisterCollisionGroup("Helpers")
+		physics:CollisionGroupSetCollidable("CityCars", "Helpers", false)
+	end)
+	if not ok then
+		return
+	end
+	local function group(model: Instance, name: string)
+		for _, d in model:GetDescendants() do
+			if d:IsA("BasePart") then
+				d.CollisionGroup = name
+			end
+		end
+	end
+	for _, car in cars do
+		group(car.model, "CityCars")
+	end
+	local players = game:GetService("Players")
+	for _ = 1, 6 do
+		for _, child in workspace:GetChildren() do
+			if child:IsA("Model") and child:FindFirstChildOfClass("Humanoid") and not players:GetPlayerFromCharacter(child) then
+				group(child, "Helpers")
+			end
+		end
+		task.wait(5)
+	end
+end)

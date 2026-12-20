@@ -38,3 +38,11 @@ check(BattleSession.join(again, me) == "joined", "can join after it ends")
 check(BattleSession.expired({ lobby = {}, active = { players = {}, index = 1, questionCount = 1, startedAt = 0, answered = {} } }, 90, 90), "timeout")
 
 print("battle_session tests passed")
+
+-- build 32: a full arena, one human plus three robots
+local full = BattleSession.new()
+BattleSession.join(full, { id = "u9", name = "Kid", bot = false })
+check(BattleSession.fillBots(full, 4) == 3, "three bots fill a four-seat arena")
+check(#full.lobby == 4, "four fighters")
+check(BattleSession.fillBots(full, 4) == 0, "no extra bots")
+

@@ -39,8 +39,8 @@ function HubBuilder.build(config: any, onEnter: (Player, string) -> ())
 	local hub = Instance.new("Folder")
 	hub.Name = "GeniusAcademy"
 	hub.Parent = workspace
-	workspace.Terrain:FillCylinder(CFrame.new(0, -8, 0), 16, 150, Enum.Material.Grass)
-	workspace.Terrain:FillCylinder(CFrame.new(0, -22, 0), 20, 175, Enum.Material.Sand)
+	workspace.Terrain:FillCylinder(CFrame.new(0, -8, 0), 16, 190, Enum.Material.Grass)
+	workspace.Terrain:FillCylinder(CFrame.new(0, -22, 0), 20, 215, Enum.Material.Sand)
 	workspace.Terrain:FillBlock(CFrame.new(0, -40, 0), Vector3.new(2000, 20, 2000), Enum.Material.Water)
 	local plaza = part({
 		Name = "Plaza",

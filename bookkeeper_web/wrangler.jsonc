@@ -1,7 +1,7 @@
 // Serves the Moving Systems bookkeeper app at https://solvinglifewith.com/bookkeeper/ through a Worker ROUTE.
 // The route takes precedence over the solvinglife-site custom domain for /bookkeeper* only; solvinglife-site is not changed.
 // Rollback: delete the zone route "solvinglifewith.com/bookkeeper*" in Cloudflare and the old app is served again at once.
-// Files in public/bookkeeper/ are a copy of stumbras/sl-books-moving web/ (master 2aceb44). Deployed by Workers Builds from main.
+// Files in public/bookkeeper/ are a copy of stumbras/sl-books-moving web/ (master cf517e7, Dec 19 2026 go-live). Deployed by Workers Builds from main.
 {
   "name": "solvinglife-bookkeeper-web",
   "main": "worker.js",

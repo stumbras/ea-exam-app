@@ -26,6 +26,7 @@
   ],
   "vars": {
     "MAIL_FROM": "Solving Life LLC <info@solvinglifewith.com>",
-    "NOTIFY_EMAIL": "info@solvinglifellc.com"
+    "NOTIFY_EMAIL": "info@solvinglifellc.com",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAG4Hi7ZDKENq8wRB"
   }
 }
