@@ -45185,4 +45185,676 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-19 (Grok): Merged origin/main (PR #37 kids Desktop Lab, hold-to-thrust, and Tomas goal excuse) into cursor/co-law-gap-questions-4652. Kept main's kids source files byte-identical and kept all 9 Colorado-law questions and 3 car/gym audio tracks. Rebuilt index.html, cit-app.html, drive-app.html, moto-app.html, cdl-app.html, and version.json as Build 2026-12-19 19:50:00. Tests: t_audio_rule.js audio rule ok; t_bias_guard.js exit 0 (CO Life 938, CO Health 1,147, CO Casualty 1,468); node --check on rebuilt pages; Playwright 390x844: new audio tracks play past 2 seconds, kids home loads, 0 page errors. Not shipped: review pull request only. (Grok)
 - 2026-12-19 (Grok): Merged origin/main (PR #35 Lessons 2-6 real-click videos and PDFs) into cursor/co-law-gap-questions-4652. Kept main's Lesson 2-6 media and ?v=1218n2 links, and kept all 9 Colorado-law questions and 3 car/gym audio tracks. Rebuilt index.html, cit-app.html, drive-app.html, moto-app.html, cdl-app.html, and version.json as Build 2026-12-19 19:55:00. Tests: t_audio_rule.js audio rule ok; t_bias_guard.js exit 0 (CO Life 938, CO Health 1,147, CO Casualty 1,468); node --check on rebuilt pages; Playwright 390x844: new audio tracks play past 2 seconds, kids home loads, 0 page errors. Lesson 2 video HTTP 200. Not shipped: review pull request only. (Grok)
 - **Course Finish loops fixed (Dec 19 2026):** the four Using Solving Life HQ lessons had no sources or forms list, so the Lesson done screen crashed after Finish and Cristy stayed on the last question; all lessons now get safe defaults (a lesson with no check-ins is marked done on its last card). Practice-return and exam steps on the guided path needed a 90% score with no way past, so there is now a Skip for now button. Wrong answers and the path home show a Stuck? help line with the AI coach and (720) 640-1644. Checked: all 52 lessons finish and the path advances start to end. Test t_tp.js (start card) and t130, t170, t195 (timeouts) already failed before this change.
+
+- 2026-12-19 Build 2026-12-19 13:25: Fix course Finish loops, add skip and stuck help
+- 2026-12-19 Merge pull request #36 from stumbras/cursor/co-law-gap-questions-4652
+- 2026-12-19 Merge origin/main into the Colorado-law questions branch.
+- 2026-12-19 Merge pull request #35 from stumbras/cursor/lessons-2-6-real-click-9171
+- 2026-12-19 Merge origin/main into the Lessons 2-6 real-click branch.
+- 2026-12-19 Merge origin/main into the Colorado-law questions branch.
+- 2026-12-18 Merge pull request #37 from stumbras/cursor/desktop-lab-cut-paste-98f5
+- 2026-12-19 Excuse Tomas's Dec 18 study goal after the broken kids controls.
+- 2026-12-19 Fix kids Desktop Lab, double-tap, and mobile hold-to-thrust.
+- 2026-12-19 Add 9 Colorado-law exam questions and car/gym audio drills.
+- 2026-12-19 Swap Lessons 2-6 for the rebuilt real-click screen recordings and PDFs.
+- 2026-12-18 Merge pull request #34 from stumbras/cursor/lesson1-real-click-video-4bd8
+- 2026-12-19 Swap Lesson 1 for the approved real-click screen recording and PDF.
+- 2026-12-18 Merge pull request #33 from stumbras/cursor/copc-dump-sheets-audio-62e7
+- 2026-12-19 Merge origin/main into the dump sheets audio branch.
+- 2026-12-18 Merge pull request #32 from stumbras/cursor/per-app-study-time-33ca
+- 2026-12-19 Replace Colorado P&C dump sheets audio with the slower 82:14 recording.
+- 2026-12-19 Show this exam's study time at the top of the home card
+- 2026-12-18 Embed Social Media in 30 Minutes Lessons 2-6 videos and PDF handouts (LBPA-110)
+- 2026-12-18 Add Social Media in 30 Minutes course (usoc1-usoc6) with Lesson 1 video and PDF (Grok)
+- 2026-12-18 docs: batch-log Dec 18 2026 Solving Life LLC work order changes in HISTORY.md (#29)
+- 2026-12-18 Merge pull request #28 from stumbras/cursor/all-learning-apps-audit-c722 Co-authored-by: stumbras <stumbras@users.noreply.github.com>
+- 2026-12-18 All learning apps audit: dedupe 4 Qs, expand 71 explanations, add CO Life Track 16 audio
+- 2026-12-18 CO Property & Casualty: 16 dump sheets PDF, full audio, 1-click buttons, +139 new Qs & drills (#27)
+- 2026-12-18 CO Property & Casualty: 15 new Ethics/Statutes/Auto questions + car/gym drills (#26)
+- 2026-12-18 Merge pull request #25 from stumbras/cursor/co-casualty-cgl-auto-d509
+- 2026-12-18 Rebuild study pages after merging the Reoon credits note
+- 2026-12-18 Merge remote-tracking branch 'origin/main' into cursor/co-casualty-cgl-auto-d509
+- 2026-12-18 HISTORY: Reoon credits
+- 2026-12-18 CO Casualty: 17 CGL and Commercial Auto scenarios, ca_drill listening audio (track 28)
+- 2026-12-18 HISTORY: assets register
+- 2026-12-18 HISTORY: VERIFIER_KEY added
+- 2026-12-18 Merge pull request #24 from stumbras/cursor/co-commercial-property-scenarios-2e71
+- 2026-12-18 Publish the rebuilt study app with the HQ Intro Course and Commercial Property
+- 2026-12-18 Merge remote-tracking branch 'origin/main' into cursor/co-commercial-property-scenarios-2e71
+- 2026-12-18 Merge pull request #23 from stumbras/cursor/hq-intro-course-bd2f
+- 2026-12-18 Add CO Commercial Property scenarios, the PAP trailer limit fix, and drill audio
+- 2026-12-18 Add the Solving Life HQ intro course to the tax path
+- 2026-12-18 HISTORY: cold email bounce and fail fixes
+- 2026-12-18 HISTORY: HQ browser-call webhook to /v/cc, toll-free status fixed
+- 2026-12-17 Roblox: seat the Sky Pilot plane and keep throttle taps
+- 2026-12-17 Roblox: Sky Pilot airplanes
+- 2026-12-17 Roblox: playtest fixes, radio stations, VIP
+- 2026-12-17 Roblox: radio, pad buttons, battles, careers, and shorts
+- 2026-12-17 Roblox: NPCs stay upright
+- 2026-12-17 Roblox: play built-in sounds for answers, clicks, and tips
+- 2026-12-17 Roblox: daily bonus once per UTC day, saved in profile
+- 2026-12-17 Roblox: GROK_JOIN.md directions, release notes
+- 2026-12-17 Roblox: robot-looking fight bots, store images, public release notes
+- 2026-12-17 Roblox: no brand names (Volt Drive), CI on main only
+- 2026-12-17 Roblox: tickets from quiz answers, save island progress, coach toast UI, free daily reel
+- 2026-12-17 1217-audio3: CO Casualty car audio: gc1
+- 2026-12-17 1217-audio2: CO P&C car audio: dw2, gp3, gp4
+- 2026-12-17 merge: keep both HISTORY entries
+- 2026-12-17 Merge pull request #21 from stumbras/grok/co-ho-audio-1217
+- 2026-12-17 Build 2026-12-17 19:16:10: publish CO Property HO audio
+- 2026-12-17 grok/co-ho-audio-1217: CO Property exam audio for HO-2, HO-3, HO-4, HO-5, HO-6, HO-8
+- 2026-12-17 Merge pull request #20 from stumbras/grok/co-insurance-1217
+- 2026-12-17 Build 2026-12-17 19:06:17: publish CO insurance question bank
+- 2026-12-17 grok/co-insurance-1217: CO Property/Casualty homeowners scenario pack, 27 questions
+- 2026-12-17 grok/co-insurance-1217: CO Property/Casualty hard scenario pack, 50 questions
+- 2026-12-17 grok/co-insurance-1217: CO Life +27 questions; 109 short explanations rewritten (Property, Casualty, Life)
+- 2026-12-17 Merge pull request #19 from stumbras/docs/developer-guide
+- 2026-12-17 Docs: add DEVELOPER.md guide for Linas
+- 2026-12-17 Docs: Grok handoff for all exam study apps (not served publicly)
+- 2026-12-17 Prices: 1099 filing included in bookkeeping; fix leftover old prices in meta, llms.txt, config.js
+- 2026-12-17 1217-dwell2: CO P&C: dwelling set 2 (14) + audio drills dw1, gp1, gp2
+- 2026-12-17 1217-gaps2: CO Casualty: gap pack 2, 33 questions
+- 2026-12-17 1217-gaps1: CO Property/Casualty: gap pack 1, 94 questions on thin outline topics
+- 2026-12-17 1217-dwelling: CO Property/Casualty: dwelling policies DP-1/2/3, 28 questions
+- 2026-12-17 llc: add Colorado insurance prep apps to /apps
+- 2026-12-16 Roblox: make careers, fight arena, theater and guidance playable; fix overlaps and farming
+- 2026-12-17 Roblox: super fun Fight Arena (Grok)
+- 2026-12-17 Roblox: career simulation mechanics (Grok)
+- 2026-12-17 Roblox super: career paths and computer lab tied in (Grok)
+- 2026-12-17 Roblox: guidance that unifies the island (Grok)
+- 2026-12-17 Roblox: smarter Reward Theater with real reels (Grok)
+- 2026-12-17 Roblox: Reward Theater from the app (Grok)
+- 2026-12-17 Roblox: flying, Tesla, and city zones from the app (Grok)
+- 2026-12-17 Roblox: port best systems from Becoming Genius app (Grok)
+- 2026-12-16 Roblox: make Battle UI, Quest Board, solo bots and XP bonuses actually work
+- 2026-12-17 Roblox: solo and multiplayer both feel fun (Grok)
+- 2026-12-17 Roblox: learning + fun + edge balance (Grok)
+- 2026-12-17 Roblox: retention systems learned from top games (Grok)
+- 2026-12-17 Roblox: Brain Battle UI and smart Quest Board (Grok)
+- 2026-12-16 Roblox: fix BrainBattle bots (syntax + Player crash), server-side chest pad, guard missing modules
+- 2026-12-17 Roblox super polish: portal glow, daily chest, live leaderboard (Grok)
+- 2026-12-17 Roblox: bot opponents for Brain Battle (Grok)
+- 2026-12-17 Roblox: NPCs chat learning tips and point at zones (Grok)
+- 2026-12-17 Roblox: friendly NPC bots so the island feels alive (Grok)
+- 2026-12-16 Roblox: fix CrashSystem module, single Remotes in BrainBattle, debris cleanup, lint
+- 2026-12-17 Roblox: robust multiplayer Brain Battle with live scores (Grok)
+- 2026-12-17 Roblox: visual polish, confetti, signs, and learning feedback (Grok)
+- 2026-12-17 Roblox: physics kit, crash system, and drivable EV with debris (Grok)
+- 2026-12-16 Roblox: make GameLogic work (Rewards module, single Remotes), lint fixes, CI runs all tests
+- 2026-12-17 Roblox: smart GameLogic with adaptive rewards and path (Grok)
+- 2026-12-17 Roblox big patch: rocket launch, EV city, Word Tower, daily chest (Grok)
+- 2026-12-16 Roblox: fix bit32.imul and selene warnings in Grok patches
+- 2026-12-17 Roblox: realistic Space Explorer from app rocket system (Grok)
+- 2026-12-17 Roblox: ZoneBuilder so activity zones appear and look better (Grok)
+- 2026-12-17 Roblox: Word Tower and EV Drive rules (Grok)
+- 2026-12-17 Roblox: TicketGate for premium activities (Grok)
+- 2026-12-17 Roblox: DailyGoal and Badges port (Grok)
+- 2026-12-17 Roblox: BattleMatch closer port of web Brain Battle (Grok)
+- 2026-12-17 Roblox: CircuitGen closer port of web rules (Grok)
+- 2026-12-17 Roblox: World Explorer map zone (Grok)
+- 2026-12-16 Roblox: selene fix after Grok Brain Battle patch
+- 2026-12-17 Roblox: Circuit Lab 3D workbench zone (Grok)
+- 2026-12-17 Roblox: Brain Battle arena zone and match logic (Grok)
+- 2026-12-17 Roblox: Math Arena zone and racer rules (Grok)
+- 2026-12-17 Roblox: CircuitGen + WeeklyBoard foundation (Grok)
+- 2026-12-16 Roblox: make Grok sound patch work (SoundPlayer as ModuleScript, selene fixes)
+- 2026-12-17 Roblox: wire sounds into quiz + BrainBattle server stub (Grok)
+- 2026-12-17 Roblox: sound system foundation + Brain Battle pure rules (Grok)
+- 2026-12-17 Roblox quiz UI: Loading indicator + hide player list while open (Grok)
+- 2026-12-17 Roblox quiz UI: fix overflow, header overlap, and Study mid-round exit (Grok)
+- 2026-12-16 Roblox: directions for Grok (full port, sound and music, bugs from Studio test)
+- 2026-12-16 Roblox: don't crash when DataStores are unavailable (unpublished place in Studio)
+- 2026-12-16 Roblox: fix selene warnings (one statement per line, no deprecated Instance.new parent)
+- 2026-12-16 Roblox milestone 1: full content export, quiz engine, hub island with portals, CI
+- 2026-12-16 Brand: Roblox group emblem
+- 2026-12-16 Roblox port map: full app, supercharged
+- 2026-12-16 Game Factory: accounts plan + kid mode
+- 2026-12-16 Roblox Game Factory prompt
+- 2026-12-16 Grok handoff for kids app + Roblox starter
+- 2026-12-16 1216-circinf: Kids Circuit Lab endless harder levels
+- 2026-12-16 HISTORY: social image
+- 2026-12-16 Social post image: behind on taxes (Dec 16)
+- 2026-12-16 1216-kids: Kids weekly review: gate card no longer covered by the wrong-answer bubble, clear +1 ticket bonus badge, 18 geography + 8 English questions, 10-in-a-row ticket
+- 2026-12-16 Movers: manager road check sign-off (1216-movers14)
+- 2026-12-16 Guard stale site_llc/build_site.py from rolling back llc/; log live price check
+- 2026-12-16 Prices: card prices +3%, cash/check/ACH discount notice, estimator and AI intake prices current
+- 2026-12-15 Movers: lesson 16 truck inspection and defect report (1215-movers13)
+- 2026-12-15 Movers: demo ends when the course link is opened again (1215-movers12)
+- 2026-12-15 1215-stuck2: show-me and skip in Tax Preparer, Cases, Journal Entry Lab, Bootcamp
+- 2026-12-15 1215-stuck: simulator Stuck helper (explain, show me, skip); course counts skipped steps
+- 2026-12-15 Movers: simple manager tiles, managers can take the course (1215-movers11)
+- 2026-12-15 Movers: resume mid-lesson and mid-exam (1215-movers10)
+- 2026-12-15 Movers: managers can edit, remove, restore and delete records (1215-movers9)
+- 2026-12-15 Movers: fix lost save during sync (1215-movers8)
+- 2026-12-15 Movers: rules first, Moving Brothers branding, Excel/Sheets roster, install help (1215-movers7)
+- 2026-12-15 Movers: hide other-apps bar (1215-movers6)
+- 2026-12-15 Movers: records server, managers page, Mover & Driver role (1215-movers5)
+- 2026-12-15 1215-movers4: Crew Safety Course: winter, rain and night lesson with clip, Mover/Driver/Both, demo code
+- 2026-12-15 1215-movers3: Crew Safety Course: all 14 lessons, final exam, signed rules, certificate; study sw skips /movers/
+- 2026-12-15 1215-movers2: Crew Safety Course clip plays on iPhone
+- 2026-12-15 1215-movers1: Moving Brothers Crew Safety Course at /movers/ (lesson 5)
+- 2026-12-15 1215-pcreview2: Colorado Property and Casualty: 32 underwriting review questions, one duplicate reworded
+- 2026-12-15 1215-pcreview: Colorado Property and Casualty: 66 exam-style review questions on terms and provisions
+- 2026-12-15 1215-tpprivacy: Tax Preparer Path: lesson on client data privacy and security (u1g)
+- 2026-12-15 [llc] E&O insured on home, about, FAQ, llms.txt, AI intake (owner yes Dec 15)
+- 2026-12-15 [llc] NATP membership on home, about, FAQ, llms.txt, AI intake; toll-free in llms.txt and intake (owner yes Dec 15)
+- 2026-12-15 1215-kidsai: kids Message Board: texts for AI screening (server v6.3)
+- 2026-12-15 1215-kidsinvite: kids app: Comments for the developers page and Invite a friend to battle button
+- 2026-12-15 1215-kidssocial: kids store app: battles and leaderboard on, Message Board behind parent consent, report and hide
+- 2026-12-15 1215-kidsbar: kids store app hides the website bar (links out of a children's app)
+- 2026-12-15 [llc] Certifying Acceptance Agent: coming soon until IRS approval (owner yes Dec 15)
+- 2026-12-15 [llc] new pages: late-tax-returns and referral-partners (owner yes Dec 15)
+- 2026-12-15 [llc] referral rewards: $40 business return, $75 late-year catch-up client (owner yes Dec 15)
+- 2026-12-15 [llc] add toll-free (877) 771-1040 to the contact strip on every page
+- 2026-12-15 [llc] stronger Arvada, Denver and bookkeeping pages for the local searches we lost
+- 2026-12-15 [llc] fix leftover $60 prices (now $120) and rewrite home description for the searches Google shows us for
+- 2026-12-15 [llc] visitor counter on solvinglifellc.com pages: main site was missing from the SEO report since Dec 7
+- 2026-12-14 1214-insgloss: Insurance abbreviations in the tap-to-explain glossary (83 terms, parts 22-25)
+- 2026-12-14 site_llc generator: same new tax price list as llc
+- 2026-12-14 llc: new tax price list (approved Dec 14): single 120, MFJ 140, kids 160, self-employed +95 per business, late year +75, entity 495; negotiation and referral discount lines
+- 2026-12-14 llc: self-employed auto-reply price is per business; late and multi-business returns quoted in writing
+- 2026-12-14 1214-guideq: Study guide questions: Health +556, Life +466, Property +89, Casualty +123; unique stems fix
+- 2026-12-14 1214-kidsgoal4: Kids goal: clear time-left display
+- 2026-12-14 1214-healthdrills: Health answer-only quick drills (16 parts)
+- 2026-12-14 1214-guides: Study guide audio: P&C part 3 + corrected part 2, Health parts 1-3, Life parts 1-3
+- 2026-12-14 llc-intake: AI intake prices, no unapproved CAA/IRIS claims, insurance waitlist, fixes
+- 2026-12-14 1214-kidsgoal3: Kids goal: games count 50% toward Tomas's daily study minutes
+- 2026-12-14 1214-kidsgoal2: Kids goal: report only on change
+- 2026-12-14 1214-kidsgoal: Kids daily study goal for Tomas; Casualty/Property drills 17-20
+- 2026-12-14 1214-guideaud: Casualty/Property audio: your study guide parts 1-2 (corrected)
+- 2026-12-14 1214-pcguide: CO Property/Casualty: 562 questions from Linas's own study guide, verified and deduplicated
+- 2026-12-14 1214-insoffice: Academy: Running an insurance office staff course (13 practical lessons)
+- 2026-12-13 1213-lifeaud: CO Life car audio: 4 lessons + 8 quick drills, answer only, no choices
+- 2026-12-13 1213-noMC: Audio: no multiple choice. Casualty/Property exam-style parts removed, drills only; audio rule test
+- 2026-12-13 1213-colife: Colorado Life course: 296 questions, flashcards, adaptive drill, mocks, readiness; Colorado life law verified
+- 2026-12-13 1213-insaudio: CO Casualty and Property audio: long exam-style parts back (5-16), quick drills kept (17-28)
+- 2026-12-13 [bookkeeper] Navy Moving Systems app as its own Worker for /bookkeeper/ (route-based, instant rollback)
+- 2026-12-13 [social] Public home page so Meta accepts the app Site URL
+- 2026-12-13 [llc] Data deletion page for the Meta app publish
+- 2026-12-13 1213-kids: Kids app: Play next card, streak row, answer pops, prize screens fixed, step tile opens step, offline-safe saves
+- 2026-12-13 1213-qbank: Question bank audit: no length giveaways, +30 Colorado law questions, duplicates removed
+- 2026-12-12 1212-copdf: Colorado practice exam questions added to Casualty, Property and Health
+- 2026-12-12 1212-propdrill: Property audio parts 5-16: quick drills, even volume
+- 2026-12-12 1212-casdrill: Casualty audio parts 5-16: quick drills, even volume
+- 2026-12-12 1212-coah3: Colorado Health set 3: Colorado law common to all lines
+- 2026-12-12 1212-prop3: Colorado Property set 3: Colorado law and homeowners reform act
+- 2026-12-12 llc-claude: website AI intake uses Claude via HQ, Llama backup
+- 2026-12-12 llc-voice: Whisper voice answers in AI intake, better phone speech recognition
+- 2026-12-12 1212-cas3: 1212-cas3: +122 CO Casualty questions
+- 2026-12-12 1212-coai2: 1212-coai2: Casualty first, correct audio lengths
+- 2026-12-12 1212-coai: 1212-coai: scroll fix, per-exam study time, CO insurance adaptive readiness + coach
+- 2026-12-12 1212-cocas16: CO Casualty exam-style audio parts 5-16
+- 2026-12-12 1212-cop16: CO Property exam-style audio parts 5-16
+- 2026-12-12 v1212-copc2: More Colorado Property and Casualty questions
+- 2026-12-12 v1212-copcaudio: Colorado P&C audio courses, start page order, Academy insurance section
+- 2026-12-12 v1212-copc: Colorado Property and Casualty exam prep
+- 2026-12-12 HISTORY: EA Part 3 audio course public on YouTube
+- 2026-12-12 v1212-ea3yt: Host EA Part 3 audio videos for YouTube upload
+- 2026-12-12 v1212-tpmerge: Sync merge keeps every Tax Preparer Path step from all devices
+- 2026-12-12 sync: daily and shrink backups of study progress (live d61f1635)
+- 2026-12-11 v1211-audiofix: Audio plays on iPhone tap
+- 2026-12-11 HISTORY: audiofix
+- 2026-12-11 v1211-iphonefit: Tax Preparer Path iPhone fit
+- 2026-12-11 HISTORY: iphonefit
+- 2026-12-11 v1211-academy2: Tax Academy training order card
+- 2026-12-11 HISTORY: academy2
+- 2026-12-11 v1211-academylink: Course links override kids lock; academy hub simulators block
+- 2026-12-11 HISTORY: academylink
+- 2026-12-11 v1211-coachfix: AI coach shows exact error and re-opens sign-in
+- 2026-12-11 HISTORY: coachfix
+- 2026-12-11 v1211-eaaudio: EA Part 3 2-hour audio course + audio buttons on top
+- 2026-12-11 HISTORY: tpaudio + eaaudio
+- 2026-12-11 v1211-tpaudio: Audio only buttons at the top of the Tax Preparer Path home
+- 2026-12-11 v1211-voice: Phone voice recordings, natural browser voice, beat-bill offer in AI intake
+- 2026-12-11 HISTORY: v1211-voice
+- 2026-12-11 llc: phone voice recordings, natural browser voice, beat-bill offer in AI intake
+- 2026-12-11 v1211-icons: Icon contact strip and prominent AI intake button
+- 2026-12-11 v1211-welcome: Clear partner fees in welcome email
+- 2026-12-11 v1211-fee: Partner fee wording on partners page and AI intake
+- 2026-12-11 v1211-hol: Host holiday video
+- 2026-12-11 v1211-pd2: Partner demo fee wording
+- 2026-12-11 v1211-pd: Partner demo and example office pages
+- 2026-12-11 v1211-wa: WhatsApp contact links on solvinglifellc.com
+- 2026-12-11 v1211-yt: Host lesson videos for YouTube upload
+- 2026-12-11 v1211-la: Audio only lessons: tax + bookkeeping dialog courses
+- 2026-12-11 coah-law2: CO Health: +48 Colorado law questions
+- 2026-12-11 llc: shorten 3 meta descriptions
+- 2026-12-11 llc: lead source from referrer (reddit, nextdoor, craigslist, social, AI, search) + HQ source-labelled alerts
+- 2026-12-11 HISTORY: HQ Nextdoor lead alert
+- 2026-12-11 coah-course-audio: CO Health: add 2-hour Full course audio (parts 11-19)
+- 2026-12-11 Dec 11 2026 · CO Health exam-style batch: 54 exam-style CO Health questions
+- 2026-12-11 Dec 11 2026 · CO Health hear my misses: CO Health: adaptive audio of your misses
+- 2026-12-11 Dec 11 2026 · CO Health audio button on top: CO Health: audio button on first screen, no try-it box
+- 2026-12-11 Dec 11 2026 · CO Health pro narrator audio: CO Health: professional narrator car audio, content fixes
+- 2026-12-11 Dec 11 2026 · CO Health car audio cram: CO Health: 2-hour car audio cram, works offline
+- 2026-12-11 Dec 11 2026 · CO Health law numbers and fairer answer choices: CO Health: Colorado numbers, grace period fix, no more longest-answer giveaways
+- 2026-12-11 Dec 11 2026 · CO Health disability, group and Medigap: 44 more CO Health questions: disability, group, COBRA, ACA, Medigap
+- 2026-12-11 Dec 11 2026 · CO Health drill panel and 80 new questions: CO Health provisions batch, proper version label
+- 2026-12-11 Dec 11 2026 · CO Health drill panel: CO Health opens with a plain drill panel
+- 2026-12-11 Dec 11 2026 · CO Health outline gaps: 40 new Colorado health exam questions for uncovered outline items
+- 2026-12-11 Dec 11 2026 · Both programs + tax offer: partners and referral pages sell both programs and the beat-by-20 tax offer
+- 2026-12-11 Dec 11 2026 · Partner + referral cross-links: partners and referral pages each present both programs
+- 2026-12-11 HISTORY: partner welcome email test
+- 2026-12-11 Dec 11 2026 · Partner welcome email: partner form auto-reply with full partner details
+- 2026-12-11 HISTORY: HQ ad-source on leads, Nextdoor
+- 2026-12-11 Dec 11 2026 · Ad tracking: forms carry ad source (utm) for Nextdoor test
+- 2026-12-11 Dec 11 2026 · Partner ad media: partner + referral ad banner and video for social posts
+- 2026-12-11 Dec 11 2026 · Referral update: referral page: $30 per business return, last-name codes
+- 2026-12-11 HISTORY: Dec 11 HQ referral + intake wording, Craigslist, Telnyx
+- 2026-12-11 Dec 11 2026 · Tax school plus 2 (easier to read): referral program page, referral codes on forms
+- 2026-12-11 Dec 11 2026 · Tax school plus 2 (easier to read): natural voices for all 297 Tax Preparer Path cards
+- 2026-12-11 Dec 11 2026 · Tax school plus 2 (easier to read): simulator guided tour bundle and narration
+- 2026-12-11 Dec 11 2026 · Tax school plus 2 (easier to read): readable colors and bigger small text in the Tax Preparer Path
+- 2026-12-11 Dec 11 2026 · Tax school plus: natural voices, simulator link, coach, next step, achievements, leaderboard, install, auto update
+- 2026-12-10 Dec 11 2026 · Podcast page: Busted by the Taxman podcast page on solvinglifellc.com, nav link on all pages
+- 2026-12-10 Dec 10 2026 · Owner and team sign-in on locked courses, QuickBooks trainer and simulator: Google sign-in right on the QuickBooks trainer and Tax Pro simulator pages; Sign in button on the Tax Preparer Path preview wall
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: estimated tax lesson: Tax Preparer Path: estimated tax lesson
+- 2026-12-10 qb trainer v20261210q5: year-end lesson (owner money, sales receipts, 1099-NEC list)
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: retirement, 1099-R codes, state and military: Tax Preparer Path: retirement, Form 1099-R codes, state and military lesson
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: Intuit Tax Preparation speed run: Tax Preparer Path: Intuit Tax Preparation badge speed-run lesson
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: filing status video: Tax Preparer Path: animated filing-status flowchart video
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: 1-minute animated videos: Tax Preparer Path: 1-minute animated video on every lesson
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: Intuit Tax Level 1 speed run: Tax Preparer Path: Intuit Tax Level 1 badge speed-run lesson
+- 2026-12-10 Dec 10 2026 · Tax Preparer Path: less common papers lesson: Tax Preparer Path: lesson on 1099-SA, Social Security, senior deduction and odd income
+- 2026-12-10 qb trainer v20261210q4: client chat with document vault, speed round, 30-question Level 1 mock
+- 2026-12-10 qb trainer v20261210q3: Colorado payroll setup lesson, paid add-ons advice lesson
+- 2026-12-10 qb trainer v20261210q2: connect-bank + bank rules lesson, month-end close, XP and streaks, FAMLI 0.44%
+- 2026-12-10 Dec 10 2026 · Colorado A&H: Colorado law drills: Colorado A&H: 31 Colorado-law questions (insulin cap, small employer, appeals, continuation)
+- 2026-12-10 Dec 10 2026 · Colorado A&H: 78 more drill questions: Colorado A&H: 78 new practice questions weighted to the exam outline
+- 2026-12-10 Dec 10 2026 · QuickBooks trainer in the Bookkeeping course: Bookkeeping course tile opens the private QuickBooks trainer
+- 2026-12-10 Dec 10 2026 · Simulator pages load on their own: service worker template: /sim/ and /qb/ open their own pages
+- 2026-12-10 Dec 10 2026 · Course link opens straight: ?tp=me opens My tax school without flashing other apps
+- 2026-12-10 qb: QuickBooks trainer behind the simulator access list; sw: restore /sim/ rule, add /qb/
+- 2026-12-10 partners: remove $25/month (not in Stripe), offer Klarna 4 x $75
+- 2026-12-10 llc: SEO fixes (thin pages content, titles, alt text)
+- 2026-12-10 Log solvinglifewith.com phone fix attempt and rollback
+- 2026-12-10 Log solvinglifewith.com deploy check
+- 2026-12-10 connector: STOP line in SMS signing-code text
+- 2026-12-10 Always Use HTTPS on for solvinglifellc.com
+- 2026-12-10 CAA documents uploaded
+- 2026-12-10 IRIS TCC submitted
+- 2026-12-10 Log IRIS TCC application status
+- 2026-12-10 Partners page: add Tax Academy video
+- 2026-12-10 Log ad posts and Telnyx check
+- 2026-12-10 Tax Academy partner ad v2 (fixed audio, partner perks)
+- 2026-12-10 Dec 10 2026 · Colorado health license prep: New course: Colorado Accident & Health producer exam (149 cards and questions, 7 exam areas, Colorado rules verified Dec 10)
+- 2026-12-10 llc forms: reply choice defaults to Email (10DLC)
+- 2026-12-10 sim: 20261210f lessons 3-5
+- 2026-12-10 HISTORY: HQ learner details
+- 2026-12-10 Dec 10 2026 · Tax school path: Tax Preparer Path: guided 'My tax school' path with simulator steps, streak, readiness, coach, HQ report; phone layout
+- 2026-12-10 sim: 20261210e help, modes, guided task, e-file center, My Office, phone
+- 2026-12-10 sim: tax year 2026 season (20261210d)
+- 2026-12-10 llc/portal: fix EA app link
+- 2026-12-10 sim 20261210c: real forms in every individual client folder
+- 2026-12-10 sync/tutor: taxsim and taxpro coach modes (live)
+- 2026-12-10 sim 20261210b: Learn and Assist
+- 2026-12-10 llc/ai-intake: explain blocked microphone
+- 2026-12-10 llc: full fee wording on partner and school pages; allow microphone for voice intake
+- 2026-12-10 sw: let /sim/ load its own page
+- 2026-12-10 sim: private Pro simulator gate, encrypted bundles, access list, course/admin/HQ links
+- 2026-12-09 Dec 9 2026 · Kids weekly review: Kids app: keyboard-shortcut Hint works, safe link copy, goal reset message, 2x2 Genius Brain grid, 12 English + 12 coding questions
+- 2026-12-09 HISTORY: restricted states
+- 2026-12-09 llc partners: $300 in every state; six restricted states get a custom per-return deal by invoice (FAQ + AI prompt)
+- 2026-12-09 HISTORY: stripe link
+- 2026-12-09 llc partners: Stripe payment link for the $300 season fee (two places)
+- 2026-12-09 HISTORY: partners sales copy
+- 2026-12-09 llc partners: bold sales copy - best deal in the USA, show us a better one; two keep-more examples
+- 2026-12-09 HISTORY: expert posts
+- 2026-12-09 llc: 3 expert blog posts (ITIN renewal, expat FEIE 2026, 1099 changes 2026) on blog + sitemap
+- 2026-12-09 Dec 9 2026 · Partner terms: partner pitch: our flat $15 per return; bank products are the partner's own
+- 2026-12-09 HISTORY: partner terms v2
+- 2026-12-09 llc: partner terms - our flat $15 per return; bank products fully the partner's (bank, fees, rebates)
+- 2026-12-09 HISTORY: partner terms
+- 2026-12-09 llc: partner terms corrected - flat $15 per return on every return, no link to bank products (partner picks bank and sets fees)
+- 2026-12-09 HISTORY: SEO fixes
+- 2026-12-09 llc SEO: BlogPosting schema + related links on 29 posts, fix gambling post title/og image, fix broken tag link
+- 2026-12-09 llc: grey tank prints
+- 2026-12-09 llc: apparel prints v2 (no white text, back designs)
+- 2026-12-09 llc: captain refund tee print
+- 2026-12-09 llc: contractor and small business expert tiles; card/magnet v3 files
+- 2026-12-09 llc: pink tee print file
+- 2026-12-09 llc: jersey v2 and hero print files
+- 2026-12-09 llc: kids tee print file
+- 2026-12-09 llc: jersey/tank prints with bigger phone and website
+- 2026-12-09 llc: jersey print files
+- 2026-12-09 llc: print files for cards, car magnet, tank tops
+- 2026-12-09 llc: card images v2 (partner line)
+- 2026-12-09 llc: card print images (temp, for Vistaprint upload)
+- 2026-12-09 llc: fix new post card summary
+- 2026-12-09 history
+- 2026-12-09 llc: new post on 2026 gambling taxes (90% loss limit, $2,000 W-2G)
+- 2026-12-09 llc: expert badges and specialists grid; AI intake answers company questions first
+- 2026-12-09 llc: form emails via HQ, lead notify emails, AI follow-up review after form submit
+- 2026-12-09 llc: send site emails via HQ service binding; estimate follow-up email
+- 2026-12-09 llc: estimator lead gate (total free, breakdown needs email or mobile), saves estimate_leads + ntfy alert
+- 2026-12-09 llc: floating AI estimator + intake on every page
+- 2026-12-09 llc: QuickBooks accountant-invite steps on bookkeeping pages and portal
+- 2026-12-09 llc: AI intake contact guard, AI/regular choice, portal for clients+partners, old logo back, no hidden fees
+- 2026-12-09 llc: partner program ad videos
+- 2026-12-09 Dec 9 2026: Motorcycle: 33 answer-length fixes
+- 2026-12-09 history: moto fixes
+- 2026-12-09 Dec 9 2026: MLO and Series 65/EDPNA: 97 answer-length fixes
+- 2026-12-09 history: MLO and x_import answer-length fixes
+- 2026-12-09 Dec 9 2026: CDL: 167 answer-length fixes
+- 2026-12-09 history: CDL answer-length fixes
+- 2026-12-09 history: Telnyx appeal
+- 2026-12-09 llc: blog post call-to-action box
+- 2026-12-09 llc: trust strip and hero buttons on local and core pages
+- 2026-12-09 history: Telnyx 10DLC check
+- 2026-12-09 llc: CAA wording, service-page hero buttons and credentials strip
+- 2026-12-09 Dec 9 2026: EA banks: 32 answer-length fixes
+- 2026-12-09 history: EA answer-length fixes
+- 2026-12-09 llc: Solving Life Tax logo on partner and tax school pages
+- 2026-12-09 llc: colorful Solving Life Tax logo
+- 2026-12-09 llc: Solving Life Tax logo JPG for co-brand order
+- 2026-12-09 llc: partners page polish (no year, join panel, 3-col steps) and contact layout fix
+- 2026-12-09 llc: EA app free until January 15, free for partners after
+- 2026-12-09 Dec 9 2026: Tax Preparer Path: 2-day free preview, then join to keep learning
+- 2026-12-09 llc: no office limit on tax school page
+- 2026-12-09 llc: tax school funnels into partner program; school free when you join
+- 2026-12-09 llc: home redesign step (stats, three paths, quick answers) + fax in contact blocks
+- 2026-12-09 llc: AFSP in about credentials list
+- 2026-12-09 llc: add AFSP to credentials lists
+- 2026-12-09 llc: add IRIS and CAA to credentials lists
+- 2026-12-09 llc: calculator phone photo as small side piece in contact sections
+- 2026-12-09 llc: all contacts on every page (call or text, Messenger, email, fax)
+- 2026-12-09 Dec 9 2026: EA Parts 1 and 3: more answer-length giveaways removed
+- 2026-12-09 llc/courses: tax school landing redesign
+- 2026-12-09 llc/partners: redesign blocks (stats, paths, worked example, FAQ)
+- 2026-12-09 HISTORY: Dec 9 8:20 cold email and vendor check
+- 2026-12-09 Dec 9 2026: EA: answer-length giveaways removed in Part 3 ethics, collection and representation banks
+- 2026-12-09 Dec 9 2026: CompTIA: remaining answer-length giveaways removed
+- 2026-12-09 Dec 9 2026: Network+ and Security+: answer-length giveaways removed
+- 2026-12-09 Dec 9 2026: A+ Core 1 and 2: answer-length giveaways removed
+- 2026-12-09 Dec 9 2026: A+ Core 1: answer-length giveaways removed
+- 2026-12-09 llc: add llms.txt for AI search; organizer post meta description
+- 2026-12-09 llc: shorter blog post titles (<=60 chars) for search results
+- 2026-12-09 signing fix: test and history
+- 2026-12-09 signing: follow-up work no longer dies with the signer's connection; repair for unfinished signatures
+- 2026-12-09 history: HQ auto-update check for the installed app
+- 2026-12-09 history: mailbox resume fix in code, Telnyx and Facebook notes
+- 2026-12-09 history: partner mailbox re-pause fixed, Main board cold email section
+- 2026-12-09 history: Telnyx new campaign failed, reply sent
+- 2026-12-09 connector: tell HQ about signing events (Main board Signatures, phone alert)
+- 2026-12-09 history: post series drafts
+- 2026-12-09 history: referral reward draft
+- 2026-12-09 sync/README warning: folder older than live; history
+- 2026-12-09 history: HQ tax intake worker role, Super History 6b
+- 2026-12-09 history: alerts second channel, study report live
+- 2026-12-08 Dec 8 2026 · Study report to HQ for the team: study time and Tax Preparer Path progress reported to HQ for team accounts
+- 2026-12-08 Restore social/ (connector) rolled back by the last ship; ship.sh now refreshes social and hq-src from the repo
+- 2026-12-08 Dec 8 2026 · AI coach button on the EA home: AI coach button visible on the EA home; old inside-Claude note replaced
+- 2026-12-08 history: outreach refocused on taxes
+- 2026-12-08 llc: Open now section on the home page
+- 2026-12-08 history: tool docs in Drive, main board seen live
+- 2026-12-08 history: campaigns page fixed, lists loaded, autopilot on
+- 2026-12-08 social: outreach list import through the one-time upload route
+- 2026-12-08 history: first series video on X and in TikTok inbox
+- 2026-12-08 history: price promise live, first X post, templates loaded
+- 2026-12-08 llc: price promise on the pricing page
+- 2026-12-08 history: new Telnyx campaign submitted by owner, lists in Drive, drafts ready
+- 2026-12-08 social: one-time private upload route into the business Drive
+- 2026-12-08 history: all three outreach mailboxes proven
+- 2026-12-08 history: cold email block cause proven, one mailbox fixed
+- 2026-12-08 llc: SMS consent checkbox names the 10DLC use case types (Telnyx guidance)
+- 2026-12-08 llc: SMS consent wording per Telnyx 10DLC guides, opt-in form screenshot
+- 2026-12-08 history: Telnyx campaign resubmitted
+- 2026-12-08 social: signing - SMS consent wording by the text-code button
+- 2026-12-08 hq: main board 1.0 source; signing: US-only phone hint
+- 2026-12-08 social: signing - one-time code by text through the HQ line, signer-supplied contact
+- 2026-12-08 social: signing - date of birth identity option
+- 2026-12-08 social: signing - multi-document packets, text to PDF, completed copies to all parties
+- 2026-12-08 social: signing - in-page document reader with Back to signing button
+- 2026-12-08 history: tool documentation folder in Drive
+- 2026-12-08 social: signing - finished signed PDF with signature certificate page (pdf-lib)
+- 2026-12-08 history: quote sites lead grading, sales tax license, signing upgrades
+- 2026-12-08 social: signing - Cloudflare Turnstile human check
+- 2026-12-08 social: signing - handwriting stroke data, device model, optional GPS, provider
+- 2026-12-08 social: signing - sealed PDF with SHA-256 fingerprint and emailed one-time code
+- 2026-12-08 social: signed record file name uses the Denver date
+- 2026-12-08 social: signing record stamps (location, device, open history, drawn signature, fingerprint)
+- 2026-12-08 social: reach signing tools through hq_api alias paths
+- 2026-12-08 social: signing by link (public /sign page, sign_request and sign_status tools, record filed to Drive via HQ)
+- 2026-12-08 HISTORY: HQ bridge proven
+- 2026-12-08 social connector: reach the HQ bridge through youtube_api with resource hq:/api/... (for chats with a cached tool list)
+- 2026-12-08 social connector: HQ bridge tools (hq_ask, business_mail, hq_api) via service binding to sl-board
+- 2026-12-08 llc faq: W-2, 1099-NEC and estimated payments line; HISTORY catch-up
+- 2026-12-08 HISTORY: social post result
+- 2026-12-08 llc: exact IRS e-file Provider phrase, AFSP Record of Completion 2027, FAQ on IRS programs
+- 2026-12-08 HISTORY: re-trigger llc build for fax fix
+- 2026-12-08 llc: correct fax number to (720) 640-1105
+- 2026-12-08 HISTORY: fax revert note
+- 2026-12-08 llc: add fax number (same as phone/text) to business data and footer
+- 2026-12-08 llc: e-file provider back on home and About, ITIN and prior-year available now, FAQ updated
+- 2026-12-08 History: HQ Moving Brothers tab and client Drive folder
+- 2026-12-08 History: tax season tools in HQ, W-9 pack, contractor apps check
+- 2026-12-08 History: tax season priority and plan
+- 2026-12-08 Dec 8 2026 · Start screen cards in brand colours: Start screen cards in brand colours; Tax Preparer Path card spacing; LinkedIn kit logged
+- 2026-12-08 Fix: study app copies of podcast feeds use the main domain
+- 2026-12-08 Dec 8 2026 · Owner name out of public links: Owner out of public view: feeds and app media on the main domain, name out of comments, Tax Preparer Path brand colours
+- 2026-12-08 Process: proof before done in CLAUDE.md; ship.sh takes site folders from the repo
+- 2026-12-08 HISTORY: solvinglifewith.com deploy incident and rollback
+- 2026-12-08 Dec 8 2026 · Brand colours 2027: Study app uses the 2027 brand colours (cream and navy), tokens only
+- 2026-12-08 HISTORY: study app brand colours
+- 2026-12-08 HISTORY: correct times; solvinglifewith.com phone is in the source but not live
+- 2026-12-08 llc: navy title band on inner pages (brand system 2027, step 2)
+- 2026-12-08 company: business phone (720) 640-1644 (number only, owner's instruction)
+- 2026-12-08 Old phone number out of three site videos (new brand end card), podcast feeds and episode data
+- 2026-12-08 Dec 8 2026 · Partner offer in the Academy: Course partner pitch shows the published partner terms, brand colours
+- 2026-12-08 llc: phone alert and waitlist page for partner sign-ups; HISTORY for course pitch
+- 2026-12-08 Dec 8 2026 · EA AI coach: EA AI coach: study plan, readiness by topic and daily plan on the EA home
+- 2026-12-08 llc: AI intake states the published partner terms; HISTORY for partner emails and EA coach
+- 2026-12-08 llc/partners: why we are different, comparison and pay/keep/get with published numbers
+- 2026-12-08 Brand system 2027: DESIGN.md, new home and partners heroes, tokens; drop e-file provider line until EFIN is active
+- 2026-12-08 llc: restore phone and SMS consent lost in merge 6f987f4; fix blog tag links and VITA link; SEO pass (og images, partners indexable)
+- 2026-12-08 llc: host partner 2027 ad images under /img for social posting
+- 2026-12-08 social: partner program 2027 ad images (square and story)
+- 2026-12-08 llc: partner waitlist wording in AI intake; partners page contact email info@solvinglifellc.com
+- 2026-12-08 Dec 8 2026: Partners: free onboarding waitlist (training, PTIN and EFIN guidance now; branded software after bureau approval); Academy and Tax Preparer Path CTAs point to the waitlist, no charging
+- 2026-12-07 Dec 7 2026 AI tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA; sync worker calls HQ over a private service binding (no secret); SEO binding kept in sync/wrangler.jsonc
+- 2026-12-07 tutor: Explain my mistake and Ask the tutor for EA, Series 65 and EDPNA
+- 2026-12-07 [site] New phone (720) 640-1644 everywhere; SMS consent on forms; SMS sections in privacy and terms (10DLC)
+- 2026-12-07 llc: ITIN-for-spouse landing page, ITIN service open
+- 2026-12-07 llc: site-wide design polish (tinted buttons, phone header, cards, inner-page bands)
+- 2026-12-06 llc: softly hide partners page until bureau approval; courses stay open
+- 2026-12-06 llc: bold partners page redesign with office app showcase
+- 2026-12-06 HISTORY: guard read-back fix
+- 2026-12-06 llc: bare read-back question now leads to the full summary
+- 2026-12-06 llc/moving-systems: show truck-on-the-map GPS on the CRM page
+- 2026-12-06 llc: smarter AI tax intake with steps, guardrails, partner track and alerts
+- 2026-12-06 moving-systems: customer movers site, CRM showcase, moving tips pages
+- 2026-12-06 llc: restore site files reverted by 29bfb41; new blog covers; AI tax intake page
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs
+- 2026-12-06 Dec 6 2026 · Solving Life Tax Academy, partner package front and center: Academy: bold partner funnel, free badge hidden in the course
+- 2026-12-06 restore src/tmp/t_stripe_worker.mjs (sync_src copies only t*.js)
+- 2026-12-06 Dec 6 2026 · Tax Preparer Path, training videos: Training videos: all 9 episodes with handouts in the Tax Preparer Path
+- 2026-12-06 HISTORY: partners subdomain, estimator talk mode, VPS lead alerts
+- 2026-12-06 llc: demo hub - smart estimator links, no tech-stack details
+- 2026-12-06 llc: Moving Systems demo hub - real-day guided tour and all-or-part section
+- 2026-12-06 llc: Moving Systems demo hub page and screenshots for getmovingbrothers.com
+- 2026-12-06 llc: fix dead IRS link in refund-statute post
+- 2026-12-06 About: all business lines and websites in Meet Cristy section
+- 2026-12-06 Main site: Meet Cristy section with photo, all businesses and socials
+- 2026-12-06 Main site: Filipino-American, family-owned wording on all pages
+- 2026-12-06 About page: Cristy's TikTok and Facebook links
+- 2026-12-06 Main site: Cristy Esplanada as public face, remove founder name and unverified years claim
+- 2026-12-06 Stripe groundwork: partner fee checkout and signed webhook in the site worker (off until secrets are set)
+- 2026-12-06 Solving Life Tax Academy entrance; Tax Preparer Path units 4-7 (more returns, fees, other software, running a tax business)
+- 2026-12-06 Admin hub: Threads inbox and Mentions from a Google Sheet
+- 2026-12-06 Tax Preparer Path: partner launch checklist (PTIN, EFIN, office setup)
+- 2026-12-06 solvinglifellc.com preview: /courses page for the Tax Preparer Path and Enrolled Agent exam practice
+- 2026-12-06 Tax Preparer Path: unit 0, U.S. taxes from zero, for learners new to the system
+- 2026-12-06 Tax Preparer Path: lesson on earning client trust with allowed IRS wording
+- 2026-12-06 Tax Preparer Path: first-contact lesson, Intuit Academy pointer, partner sign-up form and ads
+- 2026-12-06 Tax Preparer Path: real engagement letter, on-screen signing, animated software steps, plain-word notes
+- 2026-12-06 Tax Preparer Path: unit 3, practice returns from the Drive training handouts
+- 2026-12-06 Tax Preparer Path: unit 2, clients and their documents
+- 2026-12-06 Tax Preparer Path: a separate course, stage 1
+- 2026-12-05 Kids app: Chat button on the top banner; shorter banner so the Message Board stays on the first screen
+- 2026-12-05 Kids app: pick the game (or a random one) when challenging a player
+- 2026-12-05 Kids app: open on the main page, one-tap sound switch
+- 2026-12-05 Kids app: the online list shows each player's own nickname
+- 2026-12-05 Kids app: battle on top, battle record with badges, who is online and challenge
+- 2026-12-05 Keep the solvinglifellc.com preview out of search engines (#17)
+- 2026-12-05 Update the partners page copy and add Partner login. (#16)
+- 2026-12-05 Swap the partners hero headline. (#15)
+- 2026-12-05 Use the partner email on the partners page only. (#14)
+- 2026-12-05 Rename the tax software to Solving Life Tax (#13)
+- 2026-12-05 Rename the product to Solving Life Tax (#12)
+- 2026-12-05 Update the founding-partner page for the December 5 copy (#11)
+- 2026-12-05 Replace WhatsApp with Facebook Messenger on the LLC site. (#8)
+- 2026-12-05 Remove the tax-software vendor name from user-facing copy. (#9)
+- 2026-12-05 Redirect the old Denver ITIN URL to tax preparation. (#6)
+- 2026-12-05 Merge study progress across devices instead of replacing it. (#7)
+- 2026-12-05 Redesign the LLC site and publish the founding-partner page (#5)
+- 2026-12-05 Bring solvinglifellc.com preview to the live Wix page list (#3)
+- 2026-12-04 Add the LLC preview pages for /apps and /partners.
+- 2026-12-04 Restore the hub title to Solving Life Academy.
+- 2026-12-04 Fix EA Part 3 items and rename the exam-prep app.
+- 2026-12-04 Stop accidental deploys of company/: rename its Wrangler config.
+- 2026-12-04 Add Part 3 scenario questions for the December 21 exam.
+- 2026-12-04 Add short scenario questions and label answer, why, and source.
+- 2026-12-04 Add Dec 4 EA, Series 65, and CompTIA questions and rebuild the app.
+- 2026-12-02 HISTORY: OLT Episode 7 on YouTube
+- 2026-12-02 HISTORY: OLT Episode 8 on YouTube
+- 2026-12-02 OLT Episodes 7 and 8 files for YouTube
+- 2026-12-02 HISTORY: Wix expat and trader prices shown as from-prices
+- 2026-12-02 HISTORY: OLT Episode 8
+- 2026-12-02 push_site.sh: portable grep, refuse empty tree
+- 2026-12-02 HISTORY: OLT Episode 6 on YouTube
+- 2026-12-02 EA 3,600+ and Series 65 750+ question counts match the bank
+- 2026-12-02 HISTORY: Mac Wix wording pass and city pages
+- 2026-12-02 HISTORY: OLT playlist on YouTube
+- 2026-12-02 OLT packets Dec 2al: OLT training PDFs for YouTube descriptions
+- 2026-12-02 HISTORY: first Google post, office photos, Drive check
+- 2026-12-02 GBP post image Dec 2ak: W-2 post image for Google profile
+- 2026-12-02 HISTORY: Google profile products, Facebook link, manager invite
+- 2026-12-02 HISTORY: OLT Episode 6, Google profile and Bing notes
+- 2026-12-02 Remove ITIN local page until CAA approval
+- 2026-12-02 Local Dec 2aj: Local pages: remove ITIN page until CAA approval, no in-person wording, all 50 states
+- 2026-12-02 Local Dec 2ai: Local pages: organic search phrases and more FAQs
+- 2026-12-02 Local Dec 2ah: Six local service pages: tax preparation Denver/Arvada/Aurora/Lakewood, ITIN Denver, bookkeeping Denver
+- 2026-12-02 Sync Dec 2ag: Kids progress counts in cloud sync decisions; fresh device can no longer replace a richer saved copy
+- 2026-12-02 Home Dec 2af: Driver card count 2,000+
+- 2026-12-02 Permit Dec 2ae: NM and ID state law banks grown from official manuals
+- 2026-12-02 Permit Dec 2ad: KS and NE state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2ac: SC and CT state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2ab: KY and LA state law banks roughly doubled from official manuals
+- 2026-12-02 Permit Dec 2aa: UT and OK state law banks doubled from official manuals
+- 2026-12-02 Permit Dec 2z: MN, IN, NV state law banks roughly doubled from official manuals
+- 2026-12-02 Upload Dec 2y: Secure upload page (closed until endpoint is set) and Apps Script source
+- 2026-12-02 Home Dec 2x: Home page course cards with photos, fresh counts, tax tools card
+- 2026-12-02 Permit Dec 2w: Oregon +18, Wisconsin +11 handbook questions
+- 2026-12-02 Permit Dec 2v: Pennsylvania +18, New Jersey +20 handbook questions
+- 2026-12-02 Permit Dec 2u: Virginia +20, North Carolina +24 handbook questions
+- 2026-12-02 Permit Dec 2t: Michigan +19, Washington +26 handbook questions
+- 2026-12-02 Permit Dec 2s: California +39, Illinois +32 handbook questions
+- 2026-12-02 CDL Dec 2r: Hazmat, air brake and combination questions
+- 2026-12-02 CDL Dec 2q: More manual-checked CDL questions
+- 2026-12-02 Graphics Dec 2p: Course cards with exam photos in the app
+- 2026-12-02 CDL Dec 2o: CDL bank grown with manual-checked questions; solvinglifellc.com/tax-tools redirect
+- 2026-12-02 Tax tools Dec 2n: New /tax-tools hub: 6 calculators, deadlines, checklist
+- 2026-12-02 Graphics Dec 2m: Exam photos on all practice/product pages and app headers
+- 2026-12-02 Permit Dec 2l: Driver hub vehicle cards + state picker; motorcycle test cards
+- 2026-12-02 Permit Dec 2k: Photos on state page test cards
+- 2026-12-02 Permit Dec 2j: State pages: SVG icons, cleaner layout, topic test fix
+- 2026-12-02 Permit Dec 2i: State pages: test cards, Exam Simulator, topic tests, Mistakes Bank
+- 2026-12-02 Permit Dec 2h: Florida +34 handbook questions
+- 2026-12-02 Permit Dec 2g: Texas +22, New York +12 handbook questions
+- 2026-12-02 Permit Dec 2f: Colorado: 28 new handbook questions
+- 2026-12-02 Permit Dec 2e: 122 new all-state driving questions; titles show full totals (about 250 per state)
+- 2026-12-02 SEO Dec 2d: Schema on /apps and /giveaway
+- 2026-12-02 Quality Dec 2c: CompTIA Tech+: 38 answer-length giveaways removed
+- 2026-12-02 SEO Dec 2b: Permit pages: DMV keyword in titles
+- 2026-12-02 SEO Dec 2: Shorter titles and meta descriptions: home page and all 54 permit pages
+- 2026-12-01 Site review: one free offer (through Dec 31) everywhere, one email, better /apps title
+- 2026-12-01 Security+ batch C: Security+ SY0-801: +41 scenario questions toward official domain weights; no long-answer giveaways
+- 2026-12-01 TEMPORARY: business address in solvinglifewith.com footers for Apple enrollment (remove ~Dec 15)
+- 2026-12-01 Kids app: full width on iPad and other tablets
+- 2026-12-01 CompTIA in the quick picker, Tech+ on the home list, fix course cards showing the EDPNA description
+- 2026-12-01 push_site.sh: keep CLAUDE.md (internal notes) off the public site branch
+- 2026-12-01 iOS apps: support iOS 15+ (Capacitor 8), fix iOS 15 script crash, notch padding, hide install card in apps
+- 2026-12-01 AI search: llms.txt, About page with FAQ schema, robots.txt for AI bots
+- 2026-12-01 mac-setup: one local model (UI-TARS-1.5-7B via LM Studio) for screen control + document reading
+- 2026-12-01 tools/mac-setup.sh: one-command MacBook setup (dev tools, local AI, tax workflow scripts)
+- 2026-12-01 CLAUDE.md: every Claude session coordinates via the Claude Team Hub
+- 2026-12-01 Apps page: kids card, tax card, CompTIA/citizenship/permit links for ad landing
+- 2026-12-01 Handoff: work board, ship guard, native projects
+- 2026-12-01 Add Capacitor native projects (Android + iOS) for Mac handoff; no keys
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-01 :
+- 2026-12-19 (Grok): Closed repeat-point farms in Becoming Genius (?kids), especially Desktop Linux. Desktop Lab missions 0-11 on Windows, Mac, and Linux Mint now award +8 coins and +20 XP only once, including after reset, tab switch, or extra clicks. Desktop Skills ignores key taps during the 1600ms success animation and cannot re-award a finished shortcut. Computer Academy hint or Type-it completions no longer pay the +20 bonus loot coins. Quiz Show answers, including the Linux Desktop quiz, score each question once even if kShowAnswer is called twice. Genius Shorts award +10 coins and +15 XP only on the first right answer. Existing progress, coins, XP, and features stay intact. Merged origin/main through c60f9f42 so Lessons 2-6, the Colorado-law questions and audio, and the course Finish-loop fix stay intact. Rebuilt as Build 2026-12-19 20:05:00 with audio REC left empty. Tests: node --check on edited kids sources and built pages, t_audio_rule ok, t_bias_guard pass, Playwright 1280x800 ?kids on Desktop Lab Linux Mint, Desktop Skills Linux Mint, Computer Academy Linux, Linux Desktop quiz, and Genius Shorts with zero repeat awards and zero page errors. Review pull request only, not merged to main.
 - 2026-12-19 (Grok): Added 5-Minute Reading & Stories + Comprehension to Becoming Genius (?kids). New src/kids_read.js has 12 original grade 2–4 stories (about 408–481 words) on rockets and Mars, EV battery rescue, Linux robot workshop, chess comeback, Colorado mountain wildlife, deep-sea explorer, solar power, coding-bug detective, Giza pyramids, airplane flight, backyard weather, and a time-traveling library. Home and Learning Center show a 5-Min Stories card. The reading screen has comfortable type, a ~5 min read badge, a progress bar, a reading timer, optional Read Aloud, three tap-to-define words, and a 4–5 question quiz with an explanation on every answer. First finish awards coins and XP once (+15 and +35 at 75% or higher, otherwise a smaller one-time share); replays award 0. Bookworm and Story Explorer badges, story trophies, English daily-quest credit, and full daily-goal time for reading are hooked in without resetting saved progress. Review polish: quiz answers are one column with dark text, the reward note is readable on the cream page, and Computer Academy re-inits if the terminal state is missing. Rebuilt index.html, cit-app.html, drive-app.html, moto-app.html, cdl-app.html, and version.json as Build 2026-12-19 21:10:00. Tests: node --check on edited JS and built pages, t_audio_rule ok, t_bias_guard pass, Playwright 1280x800 and 390x844 on Home, Learning Center, 5-Min Stories, Desktop Lab, Desktop Skills, Computer Academy, and Games with 0 console/page errors and 0 horizontal overflow; first Mars story completion awarded +15 coins and +35 XP, replay added 0. Review pull request only, not merged to main.
+- 2026-12-19 (Grok): Study app service worker no longer rewrites PDF navigations to the cached INDEX page. src/sw.src.js (copied to sw.js) now returns immediately for same-origin `.pdf` paths, next to the existing `/audio/` and `/video/` bypass, and CACHE is bumped from ea-app-v4 to ea-app-v5 so phones pick up the new worker. movers/sw.js and bookkeeper_web/public/bookkeeper/sw.js are separate apps and were left unchanged. Dump Sheets PDF on ?coprop and ?cocas links to Colorado_PC_Complete_Dump_Sheets.pdf at the site root; that file is present (100,405 bytes, PDF 1.7). course-book.pdf, access-bundle.pdf, and access-cdl.pdf are also at the linked root paths. No full HTML rebuild: this change is service-worker only. Tests: node --check sw.js and src/sw.src.js, t_audio_rule ok, t_bias_guard pass. Playwright with the service worker registered and activated: tapping Dump Sheets PDF on ?coprop and ?cocas loads application/pdf (%PDF-1.7), not text/html; course-book.pdf, access-bundle.pdf, and access-cdl.pdf navigations also return application/pdf; 0 page errors. Console still logs a pre-existing 404 for https://solvinglifewith.com/img/exam/coprop.webp and cocas.webp, which also 404 on the live sites. Review pull request only, not merged to main.
+- 2026-12-19 (Claude): Referral rewards changed on Linas's word (3:38 PM MT): $20 per personal return (1040), $30 per business return or ITIN application (was $40 business). $75 late-years and $100 partner-office rewards unchanged. Pages: llc/refer.html, llc/partners.html, llc/partner-demo.html, llc/worker.js (partner reply text).
+- 2026-12-19 (Claude): Turnstile step A on solvinglifellc.com (Linas said yes 3:39 PM MT): widget added to the home, ITIN and partners forms (contact, get-started and book-online already had it), site key in llc/config.js and wrangler var, worker now enforces only when BOTH site key and secret exist (was: either one, which would have returned 503). Secret not set yet, so nothing is enforced. AI intake endpoints untouched.
+- 2026-12-19 (Claude): Moving Systems GO-LIVE (Linas said yes 3:48 PM MT). sl-books-moving PR #82 merged to master cf517e7. Production API solvinglife-books deployed via Workers Builds trigger 76266503 (branch production-release): version a0d89311 (rollback e0f08da8), 12 additive D1 migrations (restore bookmark 0000001d-00000000-00005146-7c12406ad0d9fcea64834433ae2327e6), data unchanged (1 business, 3 members, 10 records). Web: bookkeeper_web/public/bookkeeper replaced with web/ from master cf517e7 (rollback web version 46938150).
+- Dec 19 2026 4:35 PM MT (phone session, Linas: "yes all", "supercharge cold email"): added 13 Google Business Profile product images with the current card prices and (720) 640-1644 at llc/img/gbp/*.jpg (the profile still shows 14 old products with $60/$80/$100 prices). HQ outreach: mover referral autopilot back ON at 15/day (template b2c3d4e5f6071829), "Late tax years and ITIN" cut 25 to 10/day (0 replies in 50 sends); mover subject "1,000+ five-star moves in Denver" replaced with "1,000+ Google reviews, 4.9 stars" in KV oc:templates (backup oc:templates:bak-20261219-1635). Email sent from info@ to Mindaugas with the Moving Systems office invite link (id 1a290a7156b843ca). Test lead L-1001 removed from the real Moving Brothers account (soft delete).
+- Dec 19 2026 6:25 PM MT (phone session, Linas said yes at 6:09 PM): Google Business Profile products updated in Chrome. Deleted "IRS notice and letter review". The other 13 now carry current card prices, new images (llc/img/gbp/*.jpg, with (720) 640-1644), new descriptions and the get-started link: Single $124, Married filing jointly $144, Family with kids $165, Self-employed add-on $98, Itemized add-on $41, Investments add-on $52, Rental add-on $93, Extra state $52, Past-year or late $77, Partnership or S corporation $510, ITIN with a return $155, Monthly bookkeeping (free quote), Refer a friend ($20 / $30, links to /refer). The old Quarterly estimates, Amended, Expat, Nonresident, Gambling and Advanced entries were reused for the add-ons. Google marks new images "Pending" until reviewed. Left: an older Google post on the profile still says "Tax returns from $60".
+- 2026-12-20 (Grok): Added the Colorado P&C Forms, Schedules & Numbers Guide to ?coprop and ?cocas. One 19-page PDF sits at the site root (Colorado_PC_Forms_Schedules_Numbers_Guide.pdf, 121,956 bytes, PDF 1.7). One 62:32 mono MP3 sits at audio/coprop/Colorado_PC_Forms_Schedules_Numbers_Audio.mp3 (18,761,003 bytes); Casualty plays that same file through ../coprop/. Home screens and both audio players now have a Forms, Schedules & Numbers PDF link and a 62 min audio track (Property part 40, Casualty part 33). Course-length labels now match the playlist sums: Property 7 hours · 40 parts and Casualty 7.2 hours · 33 parts. Dump Sheets PDF and audio are unchanged. Rebuilt as Build 2026-12-20 01:22:48. sw.js still bypasses .pdf and /audio/. Tests: node --check on sources and built pages, t_audio_rule ok, t_bias_guard pass. scripts/check_vendor_name.sh still fails on the existing solvinglifewith.com/olt/ handout URLs already on main. Playwright 390x844 with the service worker activated: tapping the new PDF on both courses returns application/pdf (%PDF-1.7); the new audio returns HTTP 200 audio/mpeg with duration 3752.136 s; Dump Sheets PDF, dump-sheets audio, and part 1 still work; 0 page errors. Review pull request only, not merged to main.
+- 2026-12-19 20:15 MT (phone session): movers course, fixed buttons that stayed on screen after being hidden. `.btn{display:flex}` beat the plain `[hidden]` rule, so on the warm-up step (lesson 11) the gold "Start 20 seconds" button stayed after the routine finished and tapping it did nothing. Added a global `[hidden]{display:none!important}` in movers/index.html and bumped the offline cache to movers-1219a. Proven with a Playwright walk: all 16 lessons, the final exam (25 questions, result, retry, back) with no page errors.
+- 2026-12-19 Roblox build 18: (1) anti-cheat, the MathAnswer remote no longer trusts the client (it took "correct" from the client and gave XP and tickets; no screen calls it, so it now gives nothing); (2) RocketLaunch gravity is per player (a lift force on that player's character) and each player has their own destination, Workspace.Gravity is never changed; (3) SuperPolish glows only parts named Portal or Pad, once each, instead of stacking a new endless tween on every Neon part every 30 seconds. All 19 lune rule tests pass. NOT yet synced to Studio or published: the Mac session must pull, Rojo sync, play-test and publish. (Claude phone)
+- 2026-12-19 Roblox build 19, island untangled: five things sat on the same line north of the plaza (Career Paths pads, Circuit Lab, Career Sims pads, the City road and buildings, Word Tower) and the Sky Pilot pad sat on the Reward Theater board. Moved: City to the north-west (road x -85, two buildings each side, park behind), Word Tower to (60, 100), Career Paths pads to z 96 with the board at z 88, Career Sims pads to z 112, Sky Pilot pad to (26, -16), World Explorer 15 studs south, Reward Theater pads 8 studs west (off the geography portal). Island grass radius 150 -> 190 and sand 175 -> 215 so Volt Drive and the Fight Arena are on land. Guide arrows now point at the real Math Arena, Sky Pilot, City and Career Paths spots. Removed the unused TeslaZone file (brand name). A footprint check of 27 zones shows no overlaps. NOT play-tested: needs Studio sync, a walk around the island and publish. (Claude phone)
+- 2026-12-19 Roblox CI: added a publish step. After lint, tests and the place build pass on main, it publishes the place to the live game through Roblox Open Cloud, but only when the owner has added the ROBLOX_API_KEY repository secret; without it the step skips. Not proven until the first run with the key. (Claude phone)
+- 2026-12-19 Roblox island simulator (owner's idea): roblox/tools/sim/run.luau runs all 23 real server scripts in a fake Roblox world under lune (fake signals, terrain, services) and writes every part to JSON; roblox/tools/sim/render.py draws a top-down map (JPG). First map of build 19 showed Space Explorer sitting on the corner of the Sky Pilot airfield, so build 20 moves it to (120, 80); map of build 20 is roblox/tools/sim/map-build20.jpg and shows no stacked zones. The simulator shows layout only, not gameplay, screens or physics. (Claude phone)
+- 2026-12-19 Roblox build 21: 14 stone paths join the plaza to every zone (Math Arena, Sky Pilot airfield, Brain Battle, EV road, Volt Drive, Circuit Lab, Career Paths, Career Sims, Fight Arena, Word Tower, City, Space Explorer, World Explorer). Checked on the simulator map (roblox/tools/sim/map-build21.jpg): 23 scripts run, 0 failed. Auto-publish is on since 10:48 PM (owner added ROBLOX_API_KEY; first publish was build 20, place version 21). (Claude phone)
+- 2026-12-19 Roblox build 22: Roblox-native look. Sky and air (Atmosphere, bloom, sun rays, color correction, soft shadows, afternoon sun, bluer water) and about 100 low-poly trees on the open grass, placed by a fixed formula and never inside a zone, path or the plaza (checked on the simulator map roblox/tools/sim/map-build22.jpg; 23 scripts run, 0 failed). (Claude phone)
+- 2026-12-19 Roblox build 23, from the first real play test in Studio (Claude drove Studio on the owner's Mac; builds 21 and 22 confirmed live, version label v22): floating labels showed from any distance and covered the plaza in overlapping text, so Declutter.server.luau now shows small labels within 55 studs and zone names within 95; direction signs moved above head height on posts and no longer block the way or the camera. (Claude phone)
+- 2026-12-19 Roblox build 24: the radio now sounds like radio. Between DJ lines every station plays shared breaks: silly commercials for places on the island, fun facts, lame jokes, island weather and traffic, inside jokes about the game's characters, and harder genius facts (44 breaks, all facts true, each short enough for the radio bar; owner's idea). Build 23 confirmed published (place version 25) after one "server busy" refusal while the place was open in Studio; the publish step now retries. (Claude phone)
+- 2026-12-19 Roblox build 25: radio secret announcements (owner's idea). Every 4 minutes the DJ announces a secret spot on every radio; players who reach it within 90 seconds get 3 to 4 tickets and a cosmetic for the visit (gold, lightning or rainbow trail, star sparkles, neon glow, speedy shoes, high jump). Seven secrets, decided on the server (RadioSecrets.server.luau, rules in shared/RadioSecrets.luau, 1 new test file). Unlocks are not saved between visits yet. (Claude phone)
+- Dec 19 2026 late (cloud): Roblox build 26, Brain Battle part 1 of the rebuild. New round arena (glowing floor, 4 podiums, pylons, power core, big scoreboard; same 40 x 40 footprint, join pad moved to the east edge). A match now puts the player on a podium, builds robot rivals on the others, and every right answer fires a brain beam at the rival with the most points; shields (60) drop by the points scored, a knockout gives +5 and the shield recharges. New shared/BattleDuel.luau (pure rules) with tests/battle_duel.luau, server/BattleArena.luau (visuals). Battle answer no longer trusts a non-number time from the client. Checks: all lune tests pass, simulator 474 parts, 25 scripts, 0 failed. Not seen in Studio: the Mac was at its lock screen.
+- Dec 19 2026 late (cloud): Roblox build 27, Brain Battle screen fix found by playing build 26 in Studio. The question text and title were hidden behind the battle panel on every device (panel ZIndex 2 over children at 1 in Global order): the ScreenGui now uses Sibling order. The panel is now a bottom sheet (44% of the screen, scale-based layout, rounded 2 x 2 answers) so the arena, robots and beams stay in view; Leave sits above its top right corner. One tap on Battle starts a fight (no lobby step); the end screen has Play again and Close. Seen in Studio on build 26: teleport to the podium, shield bar, scoreboard and question flow work. Checks: all lune tests pass, simulator 0 failed.
+- Dec 19 2026 late (cloud): Roblox build 28, Brain Battle camera and feedback (found by playing build 27 in Studio: the camera kept its old direction, so the rivals and beams were behind the player). The battle now uses a fixed arena camera behind the player's podium looking at the centre (Scriptable while the battle panel is open, back to normal on Leave, Close or respawn). Your own answer now shows 'Correct! +N' in green or 'Not quite' in red with the zap line; the end screen says 'You win the battle!' for the winner. Build 27 seen working in Studio (version label v27, question and four answers visible, hit message). Checks: all lune tests pass, simulator 0 failed, client file compiles.
+- Dec 19 2026 late (cloud): Roblox build 29, Brain Battle pacing (found by playing build 28 in Studio: the arena camera works and the beam shows, but the next question arrived instantly and wiped the 'Correct!' line and the hit). 1.6 second beat between questions and before the end screen; arena camera raised and tilted down so the arena sits above the question sheet. Checks: all lune tests pass, simulator 0 failed.
+- Dec 20 2026 12:20 AM MT (cloud): Roblox build 30, Brain Battle arena made visible (found by playing build 29 in Studio with the new overhead camera: the grass terrain covered the arena floor, a pylon stood between the camera and the fight, and the scoreboard sat beside the camera). Arena floor, ring, podiums, core and join pad raised 1.4 studs; pylons moved to the north and south sides; scoreboard moved high on the north-east side, turned to face the centre (the first fighter's camera looks at it); camera pulled in to 25 studs. Checks: all lune tests pass, simulator 0 failed.
+- Dec 20 2026 12:30 AM MT (cloud): Roblox build 31, Brain Battle camera tune after playing build 30 in Studio (arena floor, rim, ring and podiums now show; the view was too steep and the far rival sat under the name tags). Camera lower and further back (29 studs out, 18 up), pylon lamps smaller so they stop washing out the view, robot chest light now shows front and back. Checks: all lune tests pass, simulator 0 failed. Not yet seen in Studio.
+- Dec 20 2026 12:45 AM MT (cloud): Roblox build 32, Brain Battle full arena. A solo player now fights three robots (Nova, Pixel, Atlas), one on every podium (BattleSession.fillBots takes a seat count; default stays 2). Three right answers in a row fire a MEGA BEAM: double damage and the big flash. Build 31 seen in Studio: arena, rival shield bar and scoreboard are in view. Checks: all lune tests pass (battle_session extended), simulator 0 failed.
+- Dec 20 2026 1:10 AM MT (cloud): Roblox build 33, Brain Battle rewards. Every player who finishes a battle gets tickets (5 for first place, 3 for second, 1 otherwise), the end screen shows the place and the tickets, and wins are counted for the visit (attribute BattleWins, not saved yet). BattleRules.places and BattleRules.reward are pure and tested. Not seen in Studio: the Mac was at its lock screen again at 1:04 AM, so build 32 (three robots, mega beam) is also unseen. Checks: all lune tests pass, simulator 0 failed, client file compiles.
+- Dec 20 2026 1:40 AM MT (cloud): Roblox build 34, radio content. Each of the 5 stations has 7 DJ lines (was 3), with arena reports, shout-outs and silly time checks; 16 more radio breaks (60 in all) with new kinds ARENA, TIME and NEWS plus more facts, genius facts, jokes and a fake ad. No new audio tracks (ids can't be verified from here). Facts used: Venus day longer than its year, bananas are berries, honey keeps for thousands of years, sound about 4 times faster in water, brain uses about a fifth of the body's energy. Mac still locked, not seen in Studio. Checks: all lune tests pass (every break 140 characters or less), simulator 0 failed.
+- Dec 20 2026 2:15 AM MT (cloud): Roblox build 35, Brain Battle with friends (code review: since build 27 every tap started a match at once with robots, so a second player could never join the same fight). When other players are on the island the first tap opens a 6 second lobby, the others get a Coach message to tap Battle, and everyone who taps fights together; robots fill the empty podiums. Alone, it still starts at once. Start code moved into one launch() function. Mac still locked: not seen in Studio, and two-player play cannot be tested by one person anyway. Checks: all lune tests pass, simulator 0 failed.
+- Dec 20 2026 4:25 AM MT (cloud): Roblox build 36. Build 35 played to the end in Studio: three robots on their podiums with shield bars, 'Correct! +11 TKstumbras zapped Nova!', five questions, 'You win the battle! +5 tickets' (tickets 50 to 55), Play again and Close. Build 36: each robot has its own style (Nova right 80 percent and quick, Pixel 62 percent, Atlas 45 percent and slow), robots are darker steel with glowing eyes on both sides so they stop looking like white blobs. Checks: all lune tests pass, simulator 0 failed.
+- Dec 20 2026 4:40 AM MT (cloud): Roblox build 37, Sky Pilot plane model. Played Sky Pilot in Studio on build 36: pad button, flight menu, lesson, take-off and throttle all work (54 m/s at full throttle), but the plane was a few small white blocks. The plane now has a yellow nose, propeller blur, glass canopy, tail stabilizer, red wing tips and stripes, and three wheels; all extra pieces are welded, weightless and non-colliding so the flight physics are unchanged. Build 36 confirmed published (version 44). Checks: all lune tests pass, simulator 0 failed.
+- Dec 20 2026 4:50 AM MT (cloud): Roblox build 38, Sky Pilot chase camera. Flew build 37 in Studio: the new plane shows (yellow nose, propeller, red tips) but the camera sat far off to the side and the flight buttons overlapped the radio bar and Battle button. The camera now follows behind and above the tail and looks ahead of the nose (Scriptable while flying, back to normal on exit); the radio bar and Battle button hide while flying (Hud 'sky'). Build 37 confirmed published (version 46). Checks: all lune tests pass, simulator 0 failed.
+- Dec 20 2026 5:00 AM MT (cloud): Roblox build 39, Sky Pilot plane size. Flew build 38 in Studio: the chase camera works on the runway and in the air (103 m, 208 km/h) and the radio bar and Battle button hide while flying, but the plane was smaller than the pilot standing on it. The whole plane model is now scaled 1.8 times (Model:ScaleTo) and the camera sits further back. Build 38 confirmed in Studio (v38). Checks: all lune tests pass, simulator 0 failed.
+- Dec 20 2026 5:15 AM MT (cloud): Roblox build 40, Sky Pilot camera distance. Flew build 39 in Studio: the bigger plane takes off, climbs and banks with the chase camera following (v39, 208 km/h, banked right with the red wing tips showing); with the camera 28 studs back the plane looked small again, so it now sits 20 back and 7 up. Build 39 confirmed published (version 50). Checks: all lune tests pass, simulator 0 failed.
+- Dec 20 2026 5:20 AM MT (cloud): Roblox build 41, from Linas's phone screenshot of v40. (1) The avatar face box in the top left is Roblox's own Self View (camera chat), not ours: the client now turns it off with SetCoreGuiEnabled(SelfView, false). (2) The quiz panel covered 92 by 78 percent of the screen: now a centred card 60 by 70 percent with smaller text and buttons. (3) The Study button sat under the Roblox top bar buttons: moved down to y 140. Checks: all lune tests pass, simulator 0 failed. Not yet seen on a phone.
+- Dec 20 2026 5:30 AM MT (cloud): Roblox build 42, from Linas's second phone screenshot (Word Tower quiz on v40: answer text filled the whole button, the fourth answer was hidden behind Close, the version pill sat on top of the title). Quiz card 60 by 80 percent, answer buttons 34 high with text capped at size 20 so all four answers fit above Close, version label moved to a small tag in the bottom right corner. Checks: all lune tests pass, simulator 0 failed.
+- Dec 20 2026 5:40 AM MT (cloud): Roblox build 43, from Linas's phone screenshots of v40/v41 (plaza too busy, radio bar too big, Study button on top of the ticket counter). Radio is now a compact bar in the bottom left (half the screen wide, 46 tall, was 94 percent by 78) with all four buttons on one row; helper characters only talk when a player stands within 16 studs and less often; floating labels show from 32 and 70 studs (were 55 and 95); Study button smaller and moved below the ticket counter. Checks: all lune tests pass, simulator 0 failed. Not yet seen on a phone.
+- Dec 20 2026 5:55 AM MT (cloud): Roblox build 44, Sky Pilot airport (Linas: every game needs realistic scenery, not a name and coloured blocks). The airfield now has runway centre dashes, threshold bars and edge lights, a concrete apron, a steel hangar with a red roof, a parked plane inside and a 'SKY PILOT AIRPORT' sign, a control tower with a glass cab and red beacon, a windsock, and the rocket is a real rocket (nose, fins, window, band, launch tower) whose parts are welded so they lift off together in the rocket mission. Checks: all lune tests pass, simulator 542 parts, 0 failed. Not yet seen in Studio or on a phone.
+- Dec 20 2026 6:05 AM MT (cloud): Roblox build 45, DJ voices (Linas: funny real radio DJ voices, not just text). The radio client now reads every new DJ line and radio break out loud with Roblox's built-in text-to-speech (AudioTextToSpeech wired to AudioDeviceOutput), a different preset voice, pitch and pace per station (Nova bright, Bolt deep and fast, Pixel retro voice 9, Mochi soft, Luna calm). Voice follows the radio's On/Off and volume. Everything is inside pcall: if the service is unavailable the radio stays text only. NOT heard yet: Studio play-test has no way for me to hear audio, so this needs Linas's ears. Checks: all lune tests pass, simulator 0 failed.
+- Dec 20 2026 6:15 AM MT (cloud): Roblox build 46, real-looking robots (Linas: the helper bots were two blocks; he wants sleek humanoid robots). New server/RobotLook.luau dresses a robot as a humanoid: white shell, dark joints, black glass visor with glowing eyes, chest light and ear discs in the robot's own colour, arms with shoulders, elbows and hands, legs with knees and feet. Used by the plaza helpers (welded, weightless; the root now floats at hip height, RigType R15 with HipHeight 3.3) and by the Brain Battle rivals (anchored, facing the arena centre). No brand names or logos. Checks: all lune tests pass, simulator 650 parts, 0 failed. Not yet seen in Studio or on a phone; risk to check: helpers may stand with legs in the ground if HipHeight is ignored.
+- Dec 20 2026 6:35 AM MT (cloud): Roblox build 47, from Linas's phone feedback on v43-v45. (1) Plaza spread out ('still all too crammed'): Battle pad to (-36,26), Career pad (36,26), Sky Pilot pad (36,-26), Daily Chest (16,36), Genius Shorts pad (-16,38), quest board (-34,6), guide board (26,6), the four helper robots further apart; guide arrows updated to match. Reward Theater pads 9 studs apart instead of 5 so their labels stop piling up. (2) Helper robots talk as often as before again (8 to 15 seconds; Linas did not ask for them to be quieter), within 45 studs of a player. (3) World Explorer is now an approximate real world map: 29 land plates placed by longitude and latitude (Americas green, Europe yellow, Africa orange, Asia red, Australia purple, Greenland and Antarctica white) on a blue ocean raised above the grass, north away from the plaza; the four continent pads stand on their continents (Africa used to sit north of Europe). Checks: all lune tests pass, simulator 679 parts, 0 failed, map drawing checked. Not yet seen in Studio or on a phone.
+- Dec 20 2026 6:50 AM MT (cloud): Roblox build 48, moves (Linas: make the figure do more: jump, punch, kick). New Punch, Kick and Wave buttons in a column left of Roblox's jump button (keys F, G, H on a keyboard). The server swings the arm or leg joint (Motor6D C0 tween, R15 and R6) so every player sees it; 0.35 s cooldown; off while flying or in a battle. A punch or kick right in front of a helper robot makes it hop and say a line; moves never affect other players. The Battle button is smaller and moved to the top right: it was sitting on top of the jump button. Checks: all lune tests pass, simulator 26 scripts, 0 failed. Not yet seen in Studio or on a phone.
+- Dec 20 2026 7:05 AM MT (cloud): Roblox build 49, first real places (Linas: the kid is guided to become a genius in a town with a real hospital, court, laboratory, space city, electric-car factory, cyber lab, aerodrome, race track, laser tag arena). New server/Building.luau makes low-poly buildings (walls, roof, door, lit windows, sign). GeniusTown.server.luau puts four behind the career pads: HOSPITAL (white, red cross, helipad H), CYBER LAB (dark, green lights, dish and mast), SCIENCE LAB (teal glass, chimneys), BUSINESS TOWER (tall blue glass); the path to the Fight Arena stays open between the two labs. Trees kept clear. Checks: all lune tests pass, simulator 731 parts, 27 scripts, 0 failed. Not yet seen in Studio or on a phone.
+- Dec 20 2026 7:25 AM MT (cloud): Roblox build 50, cars to drive around the island (Linas: ability to drive around in this city, add cars). New CityCars.server.luau: a car park by the plaza at (-36,-36) with painted bays and a sign, and four electric cars (red, white, blue, dark) with a driver seat and a passenger seat. Sit to drive: the server moves the car from the seat's throttle and steer (46 studs/s forward, 16 reverse), keeps it upright, and owns the physics; an empty car left away from its bay goes home after 45 seconds. A seated player now stands up before a Brain Battle or Sky Pilot teleport so the car does not come along. No brand names. Build 48 seen in Studio (robots stand on legs, move buttons show). Checks: all lune tests pass, simulator 807 parts, 28 scripts, 0 failed. Driving itself NOT tested yet.
+- Dec 20 2026 7:40 AM MT (cloud): Roblox build 51, 'Drive' prompt on the city cars. Seen in Studio on build 50: the car park, its sign and the cars are there, but the seats sit on top of the chassis, so a player would have to climb onto the car to sit. Each car now shows a Drive prompt within 12 studs (tap it, or press E): first player gets the driver's seat, the next the passenger seat. Checks: all lune tests pass, simulator 0 failed. Driving still not tested.
+- Dec 20 2026 7:55 AM MT (cloud): Roblox build 52. Drove a city car in Studio on build 51: the Drive prompt seats the player, the car drove from the car park across the island to the career buildings in about 3 seconds of throttle, and the HOSPITAL, CYBER LAB, SCIENCE LAB and BUSINESS TOWER buildings and signs from build 49 are standing. Steering not checked (the test tool sends one key at a time). Build 52: while seated, the Drive prompts and the Punch/Kick/Wave buttons hide. Checks: all lune tests pass, simulator 0 failed.
+- Dec 20 2026 8:15 AM MT (cloud): Roblox build 53, proper streets (Linas: get proper streets with traffic lights, signs). Polish.path now lays asphalt streets above the grass (11 wide, dashed white centre line, yellow edge lines, paint only so nothing trips on them); the old cobble paths sat at y 0.3, mostly under the grass. New Streets.server.luau adds six working traffic lights (green 6 s, amber 2 s, red 6 s, two groups taking turns), five STOP signs, seven street name signs (Math Street, Battle Avenue, Lab Lane, Career Road, Pilot Way, Volt Road, City Road), a speed limit sign and eight lit lamp posts. Checks: all lune tests pass, simulator 972 parts, 29 scripts, 0 failed. Not yet seen in Studio or on a phone; the streets still follow the old path routes, so they are separate stretches, not one joined grid.
+- Dec 20 2026: Colorado Property (?coprop) and Colorado Casualty (?cocas) now show a short plain-English meaning next to the first use of each insurance abbreviation in question stems, explanations, flashcards and study-note facts, for example HO-3 (Homeowners Special Form) and CGL (Commercial General Liability). Question ids stay the same because the meaning is added after the stem is hashed. Answer choices are unchanged. Stems that ask what an abbreviation means are left unexpanded, and mock exams still show the original stem. Terms that already sit beside their full name are left alone. Tested locally: audio rule ok, bias guard pass (parts 23 and 24 under 5%), Playwright on ?coprop and ?cocas at 390x844 and 1280x800 with 0 page errors. (Grok)
+- Dec 20 2026 6:29 AM MT (cloud): Roblox build 54, streets joined into one grid (Linas: fix make it joined grid). New in ZoneBuilder routes: Ring Road west (x -105.5, 9 wide, between the arena and the EV road wall) and east (x 100), North Street (z 54, ring to Lab Lane across the City), City Street laid over the sunken city road (x -85), a corner joining Lab Lane to Career Road, Space Street (z 70), South Street (z -58, two halves), Park Street (car park, x -40) and Pilot Street (x 40) down to Ocean Drive (z -116) behind the World Explorer map. Streets.server.luau: 15 junction patches so lane paint never crosses, 9 zebra crossings, 13 traffic lights, 7 stop signs, 17 street names, 17 lamp posts; fixed build 53 mistakes found by a new check (a lamp post stood in the EV road, one light stood on City Road, four poles were inside zones). Polish.path: routes 3 wide or less are footpaths again (build 53 had turned the walkways between the reel pads and career pads into 8 to 11 wide asphalt). Checks: every street tested on the simulator map against all parts (round shapes included), no pole on a road, street network is one piece apart from the stubs that end at the Math track and EV road; all lune tests pass; simulator 1247 parts, 29 scripts, 0 failed. Not yet seen in Studio or on a phone. Note: the build 53 bullet above says 8:15 AM, real time was about 6:20 AM.
+- Dec 20 2026 6:34 AM MT (cloud): Roblox build 55, fixes from driving build 54 in Studio. Seen in build 54: asphalt sits on the grass, lane paint, crossings, junctions, signs and changing lights all show, car steering works, the grid is drivable. Two faults found: the diagonal City Road ran along North Street so their yellow lines crossed for 50 studs, and the car stuck on a sign pole at the kerb. Fixed: both diagonal streets replaced with square links (plaza to North Street at x -26; Math Arena finish to the Ring Road at z 42), so every street is now north-south or east-west; all street poles are no-collision. Checks: lune tests pass, simulator 0 failed, no pole on a road, no diagonal streets, streets form one network (35 pieces) plus the two stubs that end at the Math track and EV road. Build 55 not yet seen in Studio.
+- Dec 20 2026 6:48 AM MT (cloud): Roblox build 56, cars no longer jam on helper robots. Seen driving build 55 in Studio (v55 on screen, square streets and junction at Lab Lane showing): the car stopped dead against the helper robot Luna twice and would not push past. CityCars.server.luau now puts cars and helper robots in collision groups that do not collide with each other; players still bump and punch robots. Checks: lune tests pass, simulator 0 failed (the simulator has no PhysicsService, so the group code is not exercised there). Not yet seen in Studio; build 55 pole fix and x -26 link also still unseen because the car never reached North Street.
+- Dec 20 2026 7:03 AM MT (cloud): Roblox build 57, helper robots can no longer be picked up by car seats. Seen driving build 56 in Studio (v56 on screen): the car now drives freely, from the car park past the SOUTH STREET sign, but the helper robot Luna was riding in the passenger seat, which is also why Luna appeared in front of the car in builds 54 and 55. NPCs.server.luau turns off the Seated state for helper robots. Checks: lune tests pass, simulator 0 failed. Not yet seen in Studio.
+- Dec 20 2026 7:26 AM MT (cloud): Roblox build 58, wider streets and crash physics (Linas on phone v57: streets too narrow, hard to drive, add crash physics). Streets: the ring and through streets are 16 wide instead of 11 (Ring Road, South Street, Ocean Drive, Park Street, Pilot Street, Space Street; North Street 14); the west side of the ring moved out past the EV road to x -141 because it was squeezed to 9 beside the arena; steering rate 1.9 to 1.6. Crash physics in CityCars.server.luau: a hit at speed (car moving under 40 percent of its set speed) bounces the car back, spins it, takes control away for 0.7 s, throws sparks and smoke from the nose, shows CRASH! or BIG CRASH! and plays a bang; parked cars get shoved. Streets.server.luau rewritten: every pole is a knock-down prop (a car over 10 studs a second knocks the pole and its sign or lamp flat, it stands back up after 7 s). Checks: lune tests pass, simulator 0 failed, no pole on a road, wide streets clear of zones, streets one network (36 pieces) plus two stubs. Not yet seen in Studio or on a phone; crash and knock-down code cannot run in the simulator.
+- Dec 20 2026 7:36 AM MT (cloud): Roblox build 59, buildings you walk into with the game inside (Linas: add actual buildings to enter, part of games). Seen first in Studio on build 58 (v58): crash physics works, CRASH! at the car park sign and BIG CRASH! with a spin at the arena. Build 59: Building.make has an enter option (four thin walls, open doorway 5 wide with a glowing frame, floor level with the street, ceiling, ceiling lamp). The Hospital, Cyber Lab, Science Lab and Business Tower in Genius Town are now rooms: hospital bed, heart monitor and medicine cabinet; cyber desk with three screens and a server rack; science bench with flasks and element tiles; boss desk, chair and sales chart. The four career game pads (CareerSims) moved from the grass at z 112 to the floor inside their buildings, so you walk in to play doctor, cyber, engineer and business. Checks: lune tests pass, simulator 1300 parts, 29 scripts, 0 failed. Not yet seen in Studio: rooms are about 12 by 12 studs, so the camera indoors needs a look.
+- Dec 20 2026 7:43 AM MT (cloud): Roblox build 60 (Linas: move game pads then; bigger rooms). Streets: every street is now 16 wide, including Battle Avenue, Math Street, Lab Lane, Career Road (moved to x 20), Pilot Way and Volt Road; the three direction signs that stood on posts in the middle of those streets and the quest board moved to the kerb. Ocean Drive now runs the whole south side (x -125 to 98), the east Ring Road continues down to it, and new Harbor Street joins it to South Street. Genius Town rebuilt as big rooms on those streets: Hospital and Cyber Lab on Ocean Drive west, Business Tower on Ocean Drive east, Science Lab on South Street; each room is 26 wide by 22 deep (Science Lab 18 deep) instead of 12 by 13, doorway 7 wide, with more furniture (two hospital beds with monitors and a front desk; five screens, a big wall screen and two server racks; a long bench with seven flasks, a 27-tile element wall and a telescope; boss desk, meeting table and a six-bar sales chart). The four career pads sit inside their buildings. The old small buildings at z 127 are gone. Checks: lune tests pass, simulator 1395 parts, 29 scripts, 0 failed; no pole on a road, no building on a road, streets one network (40 pieces) plus two stubs. Not yet seen in Studio or on a phone.
+- Dec 20 2026 7:51 AM MT (cloud): Roblox build 61, fixes from walking into the Science Lab in Studio on build 60 (v60 on screen). Seen working: South Street 16 wide with crossing and stop sign, the Science Lab with open doorway, element wall, bench and flasks inside, and standing on the pad inside brings up the Career Lab: Bridges button. Two faults: I walked into the wall beside the 7-wide doorway and stuck there until I stepped sideways, and the room was washed out to white (bright ceiling light on white walls with bloom). Fixed in Building.luau: doorway 10 wide, ceiling light 0.35 instead of 1.4 and no longer neon, grey floor, dark ceiling and grey inside wall liners. Checks: lune tests pass, simulator 0 failed. Build 61 not yet seen in Studio; Hospital, Cyber Lab and Business Tower interiors not yet visited.
+- Dec 20 2026 8:06 AM MT (cloud): Roblox build 62, first open-city mission from the app's city driving game (Linas: use the app's city game as the base, big world with games and learning built in). Seen first in Studio on build 61 (v61): walked straight through the wider Science Lab doorway, room is no longer washed out. Read src/kids_city.js (Brick Bay: named streets, Bakery, Pizza Palace, Police, Taxi Stand, parks, gems, ramps, speed cameras; missions Cookie Caper, Balloon Grab, Undercover Cop, Pizza Rush, Taxi Driver). New CityMissions.server.luau: PIZZA RUSH. A Pizza Palace stall stands on South Street next to the Science Lab; driving or running through the orange ring in front starts a delivery to one of eight places (Hospital, Cyber Lab, Business Tower, Airport, Space Explorer, City Street, World Map on Ocean Drive, Volt Road), marked by a tall orange column with a countdown; time allowed scales with distance; 3 tickets for a delivery, 5 for a fast one, and a pizza maths fact (fractions, area, division) each time; a cold pizza can be retried. Checks: lune tests pass, simulator 1426 parts, 30 scripts, 0 failed. Not yet played in Studio: the simulator has no players, so the delivery loop itself is untested.
+- Dec 20 2026 8:20 AM MT (cloud): Roblox build 63, Pizza Rush timer loosened after playing build 62 in Studio (v62 on screen). Seen working: the Pizza Palace stall and its banner, walking into the ring starts the mission (PIZZA RUSH! Get the pizza to CITY STREET in 35 seconds), the orange column stands on City Street, and when time ran out the message The pizza went cold appeared and the column went away. Not seen: a successful delivery (I ran out of time on foot, slowed by my own control delay). Time allowed is now distance / 9 + 30 seconds instead of / 14 + 25. Checks: simulator 0 failed.
+- Dec 20 2026 8:36 AM MT (cloud): Roblox build 64, Taxi Driver mission. Seen first in Studio on build 63 (v63): a full Pizza Rush delivery to City Street, message Delivered, and FAST! +5 tickets with a pizza maths fact, ticket counter 50 to 55. Build 64: second mission from the app's city game. A yellow Taxi Stand on Space Street with a pickup ring; the passenger gives only a clue (take me to the place where doctors and nurses help sick people), so the player has to work out the place; after 15 seconds a yellow column and the name appear as a hint; 7 tickets with no hint, 4 with it, plus a taxi maths or map fact; time out names the place and invites a retry. Missions never send you to the place you are standing at. Science Lab replaces Space Explorer in the destination list. Checks: lune tests pass, simulator 1443 parts, 30 scripts, 0 failed. Taxi mission not yet played in Studio.
+- Dec 20 2026 8:52 AM MT (cloud): Roblox build 65, Bank Run and Police Chase (Linas: police chase mission too, bank delivery mission; learn from the LEGO open-city game; do not forget the learning mission). Seen first in Studio on build 64 (v64): walking into the yellow ring on Space Street starts Taxi Driver with the clue the street between the tall city buildings and 60 seconds; the camera sat inside the taxi shelter, so the shelter moved back and the ring forward. The 15-second hint and a finished taxi ride were not seen. Build 65: a Bank with columns on Space Street; BANK RUN carries $1,000 of pay to a place, every crash drops a $100 bag (CityCars now counts the driver's crashes), payout 2 to 6 tickets by money left and the result is stated as a percent, plus a money fact. A Police station on South Street; POLICE CHASE (the app's Undercover Cop) needs a car: the Cake Bandit's purple car with a cake on the roof laps the Hospital block, bump it 3 times in 90 seconds, he speeds up after each bump, a detective or law fact on every bump, 8 tickets for the catch. Checks: lune tests pass, simulator 1461 parts, 30 scripts, 0 failed. Neither new mission has been played in Studio.
+- Dec 20 2026 9:06 AM MT (cloud): Roblox build 66, mission rings moved to the kerb. Seen in Studio on build 65 (v65): the POLICE CHASE and PIZZA RUSH banners both show on South Street, but walking along the street to the police ring took me through the pizza ring first, which started a pizza delivery (46 seconds to City Street, so the build 63 timer change is confirmed) and blocked the police mission. Rings in the driving lane would start a mission every time anyone drives past. Fixed: all four rings sit at the kerb in front of their building, are smaller, need you within 4.5 studs instead of 7, and their banners say pull up here. Checks: lune tests pass, simulator 0 failed. Police Chase and Bank Run still not played in Studio; a taxi ride is still not finished.
+- Dec 20 2026 9:20 AM MT (cloud): Roblox build 67, Genius Gems (first idea taken from the LEGO open-city game Linas named: collectibles scattered along every street). Seen first in Studio on build 66 (v66): walking along the South Street kerb past the Pizza Palace no longer starts a pizza delivery; the blue Police station stands beside the Science Lab with its ring at the kerb and the banner POLICE CHASE: pull up here in a car. The needs-a-car message was not seen (another coach message was on screen). Build 67: new CityGems.server.luau puts 74 glowing gems along the twelve main streets, alternating lanes, 13 studs apart; driving or running through one collects it with a sparkle, it returns after 60 seconds; every 10 gems pays 1 ticket and the message does the division (30 gems! 30 / 10 = 3 tickets earned from gems so far). Checks: lune tests pass, simulator 1535 parts, 31 scripts, 0 failed. Not yet seen in Studio.
+- Dec 20 2026 9:36 AM MT (cloud): Roblox build 68, Super Builds (second idea from the LEGO open-city game). Seen first in Studio on build 67 (v67): a glowing gem on South Street, and standing on the police ring on foot gives Police chase needs a car. Get one from the car park and pull up on the blue ring. Collecting a gem was not confirmed. Build 68: three build sites in a row on the north side of North Street, each with a gold pad: GENIUS FOUNTAIN 20 gems, CLOCK TOWER 40, GIANT BRAIN 60. Standing on a pad with enough gems spends them, pays 3 tickets and the landmark appears brick by brick with sparkles for everyone on the server, labelled built by the player; with too few gems the message does the subtraction (costs 20, you have 14, 20 - 14 = 6 more to collect). Gems spent are tracked apart from gems collected, so the 1-ticket-per-10 reward is unchanged. Checks: lune tests pass, simulator 1572 parts, 31 scripts, 0 failed. Not yet seen in Studio.
+- Dec 20 2026 9:51 AM MT (cloud): Roblox build 69, career uniforms with abilities (third idea from the LEGO open-city game: disguises). Seen first in Studio on build 68 (v68): gems glow along North Street, two were collected by walking the lane, the three Super Build banners show, and standing on the fountain pad gave GENIUS FOUNTAIN costs 20 gems. You have 2. 20 - 2 = 18 more to collect on the streets. A finished Super Build was not seen. Build 69: new Disguises.server.luau puts a uniform pad with a hat stand inside the Hospital, Cyber Lab, Science Lab and Business Tower and outside the Police station. Stepping on one puts a hat and badge on the player, says what the real job does, and gives one ability: doctor 20 percent more delivery time, cyber taxi hint after 5 seconds, scientist gem magnet (reach 10 instead of 5), boss +1 ticket per delivery, police wider bump range in the chase. One uniform at a time; it is lost on respawn. CityMissions and CityGems read the Disguise attribute. Checks: lune tests pass, simulator 1587 parts, 32 scripts, 0 failed. Not yet seen in Studio.
+- Dec 20 2026 10:05 AM MT (cloud): Roblox build 70, Today's Plan guidance (Linas: guided to become genius, incentives but freedom too). Seen first in Studio on build 69 (v69): stepping on the pad outside the Police station gave Police uniform on! Police officers keep people safe and enforce the law. Ability: wider bump range in the police chase, and a blue cap appeared on the player. Found while reading Guidance.server.luau: it re-sent Next: Quiz. Start here to every player every 8 seconds, which wiped mission instructions off the screen and only ever pointed at three zones. Replaced with a 12-stop plan (Car Park, gems on Park Street, Pizza Palace, Science Lab, Police station, Hospital, Super Builds, Taxi Stand, Bank, Brain Battle, Sky Pilot, Math Arena): a gold arrow floats over the next stop, reaching it pays 1 ticket and moves on, finishing pays 5 more; the coach speaks only when the stop changes or as a reminder every 90 seconds, and never during a city job (CityMissions sets an OnJob flag). The plaza board now reads TODAY'S PLAN, follow the gold arrow, or explore freely. Checks: lune tests pass, simulator 0 failed. Not yet seen in Studio; plan progress is not saved between visits.
+- Dec 20 2026 10:20 AM MT (cloud): Roblox build 71, city progress is saved. Seen first in Studio on build 70 (v70): walking into the car park ticked stop 1, the ticket counter went 50 to 51, the coach said Today's plan 2 of 12: go to Park Street. Collect Genius Gems on the streets. Every 10 gems is 1 ticket, and the gold arrow stood over the next stop. Build 71: Main.server.luau now saves gems collected, gems spent and the plan stop in the player's profile with tickets and level, and restores them on join; the plan starts again from stop 1 each new day. Checks: lune tests pass, simulator 0 failed. Saving cannot be tested in Studio (data stores are off there), so this is unproven until a real phone session leaves and rejoins.
+- Dec 20 2026 10:35 AM MT (cloud): Roblox build 72, Genius Raceway (Linas asked for a race track). Seen first in Studio on build 71 (v71): the game starts normally after the save change, only the usual Studio data-store notices in the output. Build 72: a red START / FINISH arch with a checkered line over the east Ring Road and a red ring at the kerb; pulling up in a car starts one timed lap of the whole ring road (832 studs: Ring Road, Ocean Drive, Harbor Street, west Ring Road, North Street, Space Street and back), driven checkpoint by checkpoint through red columns that show the running time; 3 minute limit; 8 tickets for 45 seconds or less, 6 to 60, 4 to 80, otherwise 2; the result teaches speed = distance / time with the player's own numbers (LAP 52.4 s. 832 / 52.4 = 15.9 studs a second) and keeps a best lap for the session. Checks: lune tests pass, simulator 1602 parts, 32 scripts, 0 failed. Not played in Studio (needs steering while driving).
+- Dec 20 2026 10:51 AM MT (cloud): Roblox build 73, Courthouse (from Linas's list of real places: court). Seen first in Studio on build 72 (v72): the Bank with its columns and the Taxi Stand stand on Space Street with their rings at the kerb, and stepping on the bank ring on foot gave BANK RUN! You are carrying $1,000 of pay to CITY STREET. Every crash drops a $100 bag. 47 seconds. The delivery itself was not finished (I walked the wrong way after turning the camera). Build 73: Ocean Drive now runs on east to x 136; a stone Courthouse with four columns and gold scales on the roof stands at its end; inside is one 26 by 22 room with the judge's bench and gavel, witness stand, two tables, jury box and a flag; the lawyer career game (look at the evidence, make a verdict) starts from the pad on the floor; a lawyer uniform pad inside gives +2 tickets for catching the Cake Bandit; the Courthouse is also a delivery and taxi destination (clue: the place where a judge and jury decide what is fair). Gems continue along the new stretch. Checks: lune tests pass, simulator 1664 parts, 32 scripts, 0 failed. Not yet seen in Studio.
+- Dec 20 2026 11:07 AM MT (cloud): Roblox build 74, Laser Tag arena (Linas: actual laser tag arena). Seen first in Studio on build 73 (v73): a full Bank Run on foot, started at the bank ring ($1,000 of pay to VOLT ROAD, 54 seconds) and delivered: Payroll delivered: $1000 of $1,000. That is 100 percent. +6 tickets, with a money fact; ticket counter 50 to 56. The crash-loses-money path was not seen. Build 74: new LaserTag.server.luau builds a walled neon arena north of Space Street behind the Bank, reached by a footpath between the Taxi Stand and the Bank: gate, six cover blocks, a question board and four floating target drones that bob about. Kid-safe: you tag drones, not people. Stepping on the green pad starts a 60 second round; the board shows a sum (times, add or take away) and each drone carries a number; tap or click the drone with the right answer, a green beam fires and a new sum comes up, a wrong tap fires red; the result gives accuracy as a percent (7 right out of 9 shots. 7 / 9 = 77 percent) and pays 1 to 7 tickets. Also: the bank ring moved in front of the bank steps so the new footpath does not start a Bank Run, and $1000 now prints as $1,000. Checks: lune tests pass, simulator 1685 parts, 33 scripts, 0 failed. Not yet played in Studio.
+- Dec 20 2026 11:20 AM MT (cloud): Roblox build 75, Laser Tag made readable and tappable after playing build 74 in Studio (v74 on screen). Seen working: the footpath leads into the arena, the green pad starts the round (LASER TAG! Read the sum on the board. Tap the drone with the right answer. 60 seconds), the four drones float with their numbers (21, 26, 22, 30) and the cover blocks and glowing walls show. Three faults: the neon gate bar washed the screen white when the camera sat at the gate; the sum on the board was hidden behind the player's own name tag, so I could not read the question; and my two clicks on the small moving drones missed. Fixed: gate is no longer neon and sits higher, start pad is deeper inside, drones are 5.5 studs instead of 3.4 and drift about half as far and slower, each number is sized to its drone so a tap on the number lands on it, the sum also floats high over the arena always on top and is sent to the coach line on every new question. Checks: lune tests pass, simulator 0 failed. A successful tag (green beam, new sum, score) has still not been seen.
+- Dec 20 2026 11:36 AM MT (cloud): Roblox build 76, laser tag result stays on screen. Played build 75 in Studio (v75): the sum now shows over the arena and in the coach line (144 - 12 = ?), I tagged the right drone (132) and a new sum came up (7 x 4), tagged 28 and got 8 + 9; when the 60 seconds ended the ticket counter went 50 to 51 (2 hits pays 1). Laser tag is proven end to end. One fault: I was still standing on the green pad, so a new round started the same moment and its message replaced the result. Fixed: a 10 second pause before the same player can start again. Checks: simulator 0 failed.
+- Dec 20 2026 11:45 AM MT (cloud): Roblox build 77, How To Play page (Linas: add instructions because Tomas is confused how to play it now). New client script HowToPlay.client.luau: a white Help button under the Study button, and a full page with eight short lines (follow the gold arrow; get a car; rings are jobs with their colours; gems and Super Builds; go inside and use the floor pad; hat pads give powers; laser tag; Battle and Study buttons) and a GOT IT, LET'S PLAY button. The page opens by itself 4 seconds after joining. Checks: lune tests pass, simulator 0 failed; the simulator does not run client scripts, so the page is unseen until the Studio check.
+- 2026-12-20 Kids daily goal (Linas: "Reset Tomas app limits to 30 minutes again, make it easier qualify"): Tomas's goal reset to 30 min today (one-time, RESET_ON 2026-12-20); game screens now count full time (were 50%); a missed day adds 15 min instead of doubling, max 60 (was 120). Tested at 390x844: profile with a 120-min goal comes back at 30. Pre-existing page error 'reading 100' on load also on live, not from this change. (Claude)

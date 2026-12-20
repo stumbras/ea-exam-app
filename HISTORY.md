@@ -45857,3 +45857,182 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - Dec 20 2026 11:20 AM MT (cloud): Roblox build 75, Laser Tag made readable and tappable after playing build 74 in Studio (v74 on screen). Seen working: the footpath leads into the arena, the green pad starts the round (LASER TAG! Read the sum on the board. Tap the drone with the right answer. 60 seconds), the four drones float with their numbers (21, 26, 22, 30) and the cover blocks and glowing walls show. Three faults: the neon gate bar washed the screen white when the camera sat at the gate; the sum on the board was hidden behind the player's own name tag, so I could not read the question; and my two clicks on the small moving drones missed. Fixed: gate is no longer neon and sits higher, start pad is deeper inside, drones are 5.5 studs instead of 3.4 and drift about half as far and slower, each number is sized to its drone so a tap on the number lands on it, the sum also floats high over the arena always on top and is sent to the coach line on every new question. Checks: lune tests pass, simulator 0 failed. A successful tag (green beam, new sum, score) has still not been seen.
 - Dec 20 2026 11:36 AM MT (cloud): Roblox build 76, laser tag result stays on screen. Played build 75 in Studio (v75): the sum now shows over the arena and in the coach line (144 - 12 = ?), I tagged the right drone (132) and a new sum came up (7 x 4), tagged 28 and got 8 + 9; when the 60 seconds ended the ticket counter went 50 to 51 (2 hits pays 1). Laser tag is proven end to end. One fault: I was still standing on the green pad, so a new round started the same moment and its message replaced the result. Fixed: a 10 second pause before the same player can start again. Checks: simulator 0 failed.
 - Dec 20 2026 11:45 AM MT (cloud): Roblox build 77, How To Play page (Linas: add instructions because Tomas is confused how to play it now). New client script HowToPlay.client.luau: a white Help button under the Study button, and a full page with eight short lines (follow the gold arrow; get a car; rings are jobs with their colours; gems and Super Builds; go inside and use the floor pad; hat pads give powers; laser tag; Battle and Study buttons) and a GOT IT, LET'S PLAY button. The page opens by itself 4 seconds after joining. Checks: lune tests pass, simulator 0 failed; the simulator does not run client scripts, so the page is unseen until the Studio check.
+- 2026-12-20 Kids daily goal (Linas: "Reset Tomas app limits to 30 minutes again, make it easier qualify"): Tomas's goal reset to 30 min today (one-time, RESET_ON 2026-12-20); game screens now count full time (were 50%); a missed day adds 15 min instead of doubling, max 60 (was 120). Tested at 390x844: profile with a 120-min goal comes back at 30. Pre-existing page error 'reading 100' on load also on live, not from this change. (Claude)
+
+- 2026-12-20 1220-goal30: Kids: Tomas goal back to 30 min, easier to qualify
+- 2026-12-20 Roblox build 77: How To Play page and Help button
+- 2026-12-20 Roblox build 76: pause between laser tag rounds so the result shows
+- 2026-12-20 Roblox build 75: Laser Tag sum readable, drones easier to tap
+- 2026-12-20 Roblox build 74: Laser Tag arena with maths target drones
+- 2026-12-20 Roblox build 73: Courthouse with courtroom, lawyer game and uniform
+- 2026-12-20 Roblox build 72: Genius Raceway timed lap
+- 2026-12-20 Roblox build 71: save gems and Today's Plan progress
+- 2026-12-20 Roblox build 70: Today's Plan guidance, quiet during missions
+- 2026-12-20 Roblox build 69: career uniforms with abilities
+- 2026-12-20 Roblox build 68: Super Builds paid for with gems
+- 2026-12-20 Roblox build 67: Genius Gems collectibles along the streets
+- 2026-12-20 Roblox build 66: mission rings at the kerb, not in the driving lane
+- 2026-12-20 Roblox build 65: Bank Run and Police Chase missions
+- 2026-12-20 Roblox build 64: Taxi Driver clue mission
+- 2026-12-20 Roblox build 63: more time for Pizza Rush deliveries
+- 2026-12-20 Roblox build 62: Pizza Rush delivery mission in the open city
+- 2026-12-20 Roblox build 61: wider doorways, no indoor glare
+- 2026-12-20 Roblox build 60: all streets 16 wide, Ocean Drive block, big enterable buildings
+- 2026-12-20 Roblox build 59: enterable town buildings with the career games inside
+- 2026-12-20 Roblox build 58: remove unused argument caught by CI lint
+- 2026-12-20 Roblox build 58: 16-wide ring streets, crash physics, knock-down street poles
+- 2026-12-20 Roblox build 57: helper robots never sit in cars
+- 2026-12-20 Roblox build 56: fix undefined variable caught by CI lint
+- 2026-12-20 Roblox build 56: cars pass through helper robots
+- 2026-12-20 Roblox build 55: square street links instead of diagonals, poles no longer snag cars
+- 2026-12-20 Roblox build 54: streets joined into one grid (ring road, cross streets, junctions, crossings)
+- 2026-12-20 Add plain-English meanings next to Colorado P&C abbreviations (#42)
+- 2026-12-20 Roblox build 53: asphalt streets, traffic lights, stop signs, street names, lamp posts
+- 2026-12-20 Roblox build 52: hide prompts and move buttons while seated
+- 2026-12-20 Roblox build 51: Drive prompt on city cars
+- 2026-12-20 Roblox build 50: drivable city cars and a car park
+- 2026-12-20 Roblox build 49: hospital, cyber lab, science lab and business tower
+- 2026-12-20 Roblox build 48: punch, kick and wave moves; Battle button off the jump button
+- 2026-12-20 Roblox build 47: plaza spread out, theater pads apart, helpers chatty again, real world map
+- 2026-12-20 Roblox build 46: sleek humanoid robots for helpers and battle rivals
+- 2026-12-20 Roblox build 45: DJ voices with Roblox text-to-speech
+- 2026-12-20 Roblox build 44: Sky Pilot airport scenery
+- 2026-12-20 Roblox build 43: compact radio, quieter plaza, Study button clear of tickets
+- 2026-12-20 Roblox build 42: quiz card fits four answers, version tag out of the way
+- 2026-12-20 Roblox build 41: hide Roblox self view, smaller quiz card, Study button clear of the top bar
+- 2026-12-20 Roblox build 40: Sky Pilot camera closer
+- 2026-12-20 Roblox build 39: bigger Sky Pilot plane
+- 2026-12-20 Roblox build 38: Sky Pilot chase camera, clear screen while flying
+- 2026-12-20 Roblox build 37: Sky Pilot plane model
+- 2026-12-20 Roblox build 36: robot rival styles and faces
+- 2026-12-20 Roblox build 35: Brain Battle friends lobby
+- 2026-12-20 Roblox build 34: more DJ lines and radio breaks (arena reports, time checks, news)
+- 2026-12-20 Roblox build 33: Brain Battle places and ticket rewards
+- 2026-12-20 Roblox build 32: Brain Battle with three robot rivals and the mega beam
+- 2026-12-20 Roblox build 31: Brain Battle camera tune, smaller lamps
+- 2026-12-20 Roblox build 30: Brain Battle arena raised above the grass, clear camera line, scoreboard faces the fighter
+- 2026-12-19 Roblox build 29: Brain Battle beat between questions, higher arena camera
+- 2026-12-19 Roblox build 28: Brain Battle arena camera and answer feedback
+- 2026-12-19 Roblox build 27: Brain Battle question text visible, bottom-sheet panel, one-tap start
+- 2026-12-19 Roblox build 26: Brain Battle arena, robot rivals, brain beams, shields and knockouts
+- 2026-12-19 Roblox build 25: radio secret announcements that unlock trails and powers
+- 2026-12-19 Roblox build 24: radio breaks (ads, facts, jokes, inside jokes, genius facts)
+- 2026-12-19 Roblox CI: retry publish when Roblox says the server is busy
+- 2026-12-19 Roblox build 23: declutter floating labels, raise signs (from a real Studio play test)
+- 2026-12-19 Roblox build 22: atmosphere and lighting effects, trees on open grass
+- 2026-12-19 Roblox build 21: stone paths from the plaza to every zone
+- 2026-12-19 Roblox: island simulator + map renderer; build 20 moves Space Explorer off the airfield
+- 2026-12-19 Roblox CI: publish to the live game when ROBLOX_API_KEY is set
+- 2026-12-19 Roblox build 19: untangle the island layout (no stacked zones), bigger island, correct guide arrows
+- 2026-12-19 Roblox build 18: MathAnswer anti-cheat, per-player rocket gravity, portal glow without tween leak
+- 2026-12-19 movers: hidden buttons really hide (warm-up Start button stayed on screen); cache movers-1219a
+- 2026-12-19 Add Colorado P&C Forms, Schedules & Numbers PDF and 62-min audio to Property and Casualty. (#41)
+- 2026-12-19 HISTORY: Google Business Profile products updated
+- 2026-12-19 llc: Google Business Profile product images with current prices; HISTORY
+- 2026-12-19 Moving Systems go-live: office app web from sl-books-moving master cf517e7 (Linas approved Dec 19)
+- 2026-12-19 Turnstile step A: widget on all website forms, enforce only when site key and secret both exist (not enforced yet)
+- 2026-12-19 Referral rewards: $20 personal return, $30 business return or ITIN (Linas, Dec 19)
+- 2026-12-19 Let the study app service worker open PDF files instead of the cached app page (#40)
+- 2026-12-19 Merge pull request #39 from stumbras/cursor/kids-5min-stories-3a3b
+- 2026-12-19 Add 5-minute kids stories with one-time comprehension rewards
+- 2026-12-19 Merge pull request #38 from stumbras/cursor/kids-repeat-points-568f
+- 2026-12-19 Merge latest origin/main into kids repeat-points branch
+- 2026-12-19 Build 2026-12-19 13:25: Fix course Finish loops, add skip and stuck help
+- 2026-12-19 Merge origin/main into kids repeat-points branch
+- 2026-12-19 Merge pull request #36 from stumbras/cursor/co-law-gap-questions-4652
+- 2026-12-19 Fix kids repeat-point farms on Desktop Linux and quizzes
+- 2026-12-19 Merge origin/main into the Colorado-law questions branch.
+- 2026-12-19 Merge pull request #35 from stumbras/cursor/lessons-2-6-real-click-9171
+- 2026-12-19 Merge origin/main into the Lessons 2-6 real-click branch.
+- 2026-12-19 Merge origin/main into the Colorado-law questions branch.
+- 2026-12-18 Merge pull request #37 from stumbras/cursor/desktop-lab-cut-paste-98f5
+- 2026-12-19 Excuse Tomas's Dec 18 study goal after the broken kids controls.
+- 2026-12-19 Fix kids Desktop Lab, double-tap, and mobile hold-to-thrust.
+- 2026-12-19 Add 9 Colorado-law exam questions and car/gym audio drills.
+- 2026-12-19 Swap Lessons 2-6 for the rebuilt real-click screen recordings and PDFs.
+- 2026-12-18 Merge pull request #34 from stumbras/cursor/lesson1-real-click-video-4bd8
+- 2026-12-19 Swap Lesson 1 for the approved real-click screen recording and PDF.
+- 2026-12-18 Merge pull request #33 from stumbras/cursor/copc-dump-sheets-audio-62e7
+- 2026-12-19 Merge origin/main into the dump sheets audio branch.
+- 2026-12-18 Merge pull request #32 from stumbras/cursor/per-app-study-time-33ca
+- 2026-12-19 Replace Colorado P&C dump sheets audio with the slower 82:14 recording.
+- 2026-12-19 Show this exam's study time at the top of the home card
+- 2026-12-18 Embed Social Media in 30 Minutes Lessons 2-6 videos and PDF handouts (LBPA-110)
+- 2026-12-18 Add Social Media in 30 Minutes course (usoc1-usoc6) with Lesson 1 video and PDF (Grok)
+- 2026-12-18 docs: batch-log Dec 18 2026 Solving Life LLC work order changes in HISTORY.md (#29)
+- 2026-12-18 Merge pull request #28 from stumbras/cursor/all-learning-apps-audit-c722 Co-authored-by: stumbras <stumbras@users.noreply.github.com>
+- 2026-12-18 All learning apps audit: dedupe 4 Qs, expand 71 explanations, add CO Life Track 16 audio
+- 2026-12-18 CO Property & Casualty: 16 dump sheets PDF, full audio, 1-click buttons, +139 new Qs & drills (#27)
+- 2026-12-18 CO Property & Casualty: 15 new Ethics/Statutes/Auto questions + car/gym drills (#26)
+- 2026-12-18 Merge pull request #25 from stumbras/cursor/co-casualty-cgl-auto-d509
+- 2026-12-18 Rebuild study pages after merging the Reoon credits note
+- 2026-12-18 Merge remote-tracking branch 'origin/main' into cursor/co-casualty-cgl-auto-d509
+- 2026-12-18 HISTORY: Reoon credits
+- 2026-12-18 CO Casualty: 17 CGL and Commercial Auto scenarios, ca_drill listening audio (track 28)
+- 2026-12-18 HISTORY: assets register
+- 2026-12-18 HISTORY: VERIFIER_KEY added
+- 2026-12-18 Merge pull request #24 from stumbras/cursor/co-commercial-property-scenarios-2e71
+- 2026-12-18 Publish the rebuilt study app with the HQ Intro Course and Commercial Property
+- 2026-12-18 Merge remote-tracking branch 'origin/main' into cursor/co-commercial-property-scenarios-2e71
+- 2026-12-18 Merge pull request #23 from stumbras/cursor/hq-intro-course-bd2f
+- 2026-12-18 Add CO Commercial Property scenarios, the PAP trailer limit fix, and drill audio
+- 2026-12-18 Add the Solving Life HQ intro course to the tax path
+- 2026-12-18 HISTORY: cold email bounce and fail fixes
+- 2026-12-18 HISTORY: HQ browser-call webhook to /v/cc, toll-free status fixed
+- 2026-12-17 Roblox: seat the Sky Pilot plane and keep throttle taps
+- 2026-12-17 Roblox: Sky Pilot airplanes
+- 2026-12-17 Roblox: playtest fixes, radio stations, VIP
+- 2026-12-17 Roblox: radio, pad buttons, battles, careers, and shorts
+- 2026-12-17 Roblox: NPCs stay upright
+- 2026-12-17 Roblox: play built-in sounds for answers, clicks, and tips
+- 2026-12-17 Roblox: daily bonus once per UTC day, saved in profile
+- 2026-12-17 Roblox: GROK_JOIN.md directions, release notes
+- 2026-12-17 Roblox: robot-looking fight bots, store images, public release notes
+- 2026-12-17 Roblox: no brand names (Volt Drive), CI on main only
+- 2026-12-17 Roblox: tickets from quiz answers, save island progress, coach toast UI, free daily reel
+- 2026-12-17 1217-audio3: CO Casualty car audio: gc1
+- 2026-12-17 1217-audio2: CO P&C car audio: dw2, gp3, gp4
+- 2026-12-17 merge: keep both HISTORY entries
+- 2026-12-17 Merge pull request #21 from stumbras/grok/co-ho-audio-1217
+- 2026-12-17 Build 2026-12-17 19:16:10: publish CO Property HO audio
+- 2026-12-17 grok/co-ho-audio-1217: CO Property exam audio for HO-2, HO-3, HO-4, HO-5, HO-6, HO-8
+- 2026-12-17 Merge pull request #20 from stumbras/grok/co-insurance-1217
+- 2026-12-17 Build 2026-12-17 19:06:17: publish CO insurance question bank
+- 2026-12-17 grok/co-insurance-1217: CO Property/Casualty homeowners scenario pack, 27 questions
+- 2026-12-17 grok/co-insurance-1217: CO Property/Casualty hard scenario pack, 50 questions
+- 2026-12-17 grok/co-insurance-1217: CO Life +27 questions; 109 short explanations rewritten (Property, Casualty, Life)
+- 2026-12-17 Merge pull request #19 from stumbras/docs/developer-guide
+- 2026-12-17 Docs: add DEVELOPER.md guide for Linas
+- 2026-12-17 Docs: Grok handoff for all exam study apps (not served publicly)
+- 2026-12-17 Prices: 1099 filing included in bookkeeping; fix leftover old prices in meta, llms.txt, config.js
+- 2026-12-17 1217-dwell2: CO P&C: dwelling set 2 (14) + audio drills dw1, gp1, gp2
+- 2026-12-17 1217-gaps2: CO Casualty: gap pack 2, 33 questions
+- 2026-12-17 1217-gaps1: CO Property/Casualty: gap pack 1, 94 questions on thin outline topics
+- 2026-12-17 1217-dwelling: CO Property/Casualty: dwelling policies DP-1/2/3, 28 questions
+- 2026-12-17 llc: add Colorado insurance prep apps to /apps
+- 2026-12-16 Roblox: make careers, fight arena, theater and guidance playable; fix overlaps and farming
+- 2026-12-17 Roblox: super fun Fight Arena (Grok)
+- 2026-12-17 Roblox: career simulation mechanics (Grok)
+- 2026-12-17 Roblox super: career paths and computer lab tied in (Grok)
+- 2026-12-17 Roblox: guidance that unifies the island (Grok)
+- 2026-12-17 Roblox: smarter Reward Theater with real reels (Grok)
+- 2026-12-17 Roblox: Reward Theater from the app (Grok)
+- 2026-12-17 Roblox: flying, Tesla, and city zones from the app (Grok)
+- 2026-12-17 Roblox: port best systems from Becoming Genius app (Grok)
+- 2026-12-16 Roblox: make Battle UI, Quest Board, solo bots and XP bonuses actually work
+- 2026-12-17 Roblox: solo and multiplayer both feel fun (Grok)
+- 2026-12-17 Roblox: learning + fun + edge balance (Grok)
+- 2026-12-17 Roblox: retention systems learned from top games (Grok)
+- 2026-12-17 Roblox: Brain Battle UI and smart Quest Board (Grok)
+- 2026-12-16 Roblox: fix BrainBattle bots (syntax + Player crash), server-side chest pad, guard missing modules
+- 2026-12-17 Roblox super polish: portal glow, daily chest, live leaderboard (Grok)
+- 2026-12-17 Roblox: bot opponents for Brain Battle (Grok)
+- 2026-12-17 Roblox: NPCs chat learning tips and point at zones (Grok)
+- 2026-12-17 Roblox: friendly NPC bots so the island feels alive (Grok)
+- 2026-12-16 Roblox: fix CrashSystem module, single Remotes in BrainBattle, debris cleanup, lint
+- 2026-12-17 Roblox: robust multiplayer Brain Battle with live scores (Grok)
+- 2026-12-17 Roblox: visual polish, confetti, signs, and learning feedback (Grok)
+- 2026-12-17 Roblox: physics kit, crash system, and drivable EV with debris (Grok)
+- 2026-12-16 Roblox: make GameLogic work (Rewards module, single Remotes), lint fixes, CI runs all tests
+- 2026-12-17 Roblox: smart GameLogic with adaptive rewards and path (Grok)
+- 2026-12-17 Roblox big patch: rocket launch, EV city, Word Tower, daily chest (Grok)
