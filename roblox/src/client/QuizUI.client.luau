@@ -46,8 +46,8 @@ Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 14)
 
 local frame = Instance.new("Frame")
 -- Build 41: a centred card instead of nearly the whole screen, so the world stays visible.
-frame.Size = UDim2.fromScale(0.6, 0.7)
-frame.Position = UDim2.fromScale(0.2, 0.16)
+frame.Size = UDim2.fromScale(0.6, 0.8)
+frame.Position = UDim2.fromScale(0.2, 0.12)
 frame.BackgroundColor3 = NAVY
 frame.Visible = false
 frame.Parent = gui
@@ -67,7 +67,7 @@ scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 scroll.Parent = frame
 
 local list = Instance.new("UIListLayout")
-list.Padding = UDim.new(0, 8)
+list.Padding = UDim.new(0, 6)
 list.HorizontalAlignment = Enum.HorizontalAlignment.Center
 list.SortOrder = Enum.SortOrder.LayoutOrder
 list.Parent = scroll
@@ -118,11 +118,16 @@ end
 local function button(text: string, color: Color3?, onClick: () -> ())
 	order += 1
 	local b = Instance.new("TextButton")
-	b.Size = UDim2.new(0.94, 0, 0, 42)
+	b.Size = UDim2.new(0.94, 0, 0, 34)
 	b.BackgroundColor3 = color or GOLD
 	b.TextColor3 = NAVY
 	b.Font = Enum.Font.FredokaOne
 	b.TextScaled = true
+	-- Build 42: cap the answer text so short words do not fill the whole button
+	local cap = Instance.new("UITextSizeConstraint")
+	cap.MaxTextSize = 20
+	cap.MinTextSize = 10
+	cap.Parent = b
 	b.Text = text
 	b.LayoutOrder = order
 	b.Parent = scroll
