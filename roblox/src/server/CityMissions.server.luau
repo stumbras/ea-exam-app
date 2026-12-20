@@ -16,7 +16,7 @@ local smooth = Enum.Material.SmoothPlastic
 local RED = Color3.fromRGB(220, 38, 38)
 local CREAM = Color3.fromRGB(254, 243, 199)
 local STALL = Vector3.new(-61, GROUND, -43)
-local PICKUP = Vector3.new(-61, GROUND, -56) -- on South Street, in front of the stall
+local PICKUP = Vector3.new(-61, GROUND, -49.5) -- build 66: at the kerb in front of the stall, not in the driving lane
 
 -- The stall: counter, striped awning on four posts, a big pizza on the roof and a sign
 do
@@ -55,7 +55,7 @@ end
 
 -- Taxi stand (build 64): a yellow shelter with a checker stripe on Space Street
 local TAXI = Vector3.new(60, GROUND, 87) -- build 65: further back, the camera sat inside the shelter
-local TAXI_PICKUP = Vector3.new(60, GROUND, 66)
+local TAXI_PICKUP = Vector3.new(56, GROUND, 80.5) -- at the kerb in front of the shelter
 local YELLOW = Color3.fromRGB(250, 204, 21)
 do
 	Building.block(folder, "TaxiBack", Vector3.new(10, 6, 0.5), TAXI + Vector3.new(0, 3, 2), YELLOW, smooth, true)
@@ -84,7 +84,7 @@ end
 
 -- Bank (build 65): stone front with columns on Space Street. You are the bank's delivery driver.
 local BANK = Vector3.new(82, GROUND - 0.8, 87)
-local BANK_PICKUP = Vector3.new(82, GROUND, 66)
+local BANK_PICKUP = Vector3.new(69.5, GROUND, 80.5) -- at the kerb beside the bank steps
 do
 	local stone = Color3.fromRGB(226, 232, 240)
 	local bank = Building.make(folder, {
@@ -102,7 +102,7 @@ end
 
 -- Police station (build 65): small blue station on South Street with a flashing light
 local POLICE = Vector3.new(-104, GROUND - 0.8, -42)
-local POLICE_PICKUP = Vector3.new(-104, GROUND, -58)
+local POLICE_PICKUP = Vector3.new(-104, GROUND, -52) -- at the kerb in front of the station
 local BLUE = Color3.fromRGB(37, 99, 235)
 local beacon
 do
@@ -146,16 +146,16 @@ local ORANGE = Color3.fromRGB(251, 146, 60)
 local GREEN = Color3.fromRGB(74, 222, 128)
 
 local function ringAt(name, at, color, words)
-	local ring = Building.block(folder, name, Vector3.new(0.4, 9, 9), at + Vector3.new(0, 0.3, 0), color, Enum.Material.Neon, false)
+	local ring = Building.block(folder, name, Vector3.new(0.4, 7, 7), at + Vector3.new(0, 0.3, 0), color, Enum.Material.Neon, false)
 	ring.Shape = Enum.PartType.Cylinder
 	ring.CFrame = CFrame.new(ring.Position) * CFrame.Angles(0, 0, math.rad(90))
 	ring.Transparency = 0.35
 	banner(ring, words, color)
 end
-ringAt("PizzaPickup", PICKUP, ORANGE, "PIZZA RUSH: drive through to start")
-ringAt("TaxiPickup", TAXI_PICKUP, YELLOW, "TAXI DRIVER: drive through to start")
-ringAt("BankPickup", BANK_PICKUP, GREEN, "BANK RUN: drive through to start")
-ringAt("PolicePickup", POLICE_PICKUP, BLUE, "POLICE CHASE: drive through in a car")
+ringAt("PizzaPickup", PICKUP, ORANGE, "PIZZA RUSH: pull up here")
+ringAt("TaxiPickup", TAXI_PICKUP, YELLOW, "TAXI DRIVER: pull up here")
+ringAt("BankPickup", BANK_PICKUP, GREEN, "BANK RUN: pull up here")
+ringAt("PolicePickup", POLICE_PICKUP, BLUE, "POLICE CHASE: pull up here in a car")
 
 -- Where a job can go: the street in front of each place. The clue is what a taxi passenger says:
 -- you have to work out the place (learning built in). The column shows up later as a hint.
@@ -317,7 +317,7 @@ local function stepRun(plr: Player, run: Run, pos: Vector3, now: number)
 		plr:SetAttribute("Coach", praise .. " +" .. won .. " tickets. " .. fact(run.kind, run.drop))
 		finish(plr)
 	elseif left <= 0 then
-		local sorry = if run.kind == "pizza" then "The pizza went cold. Drive back through the ring at Pizza Palace to try again."
+		local sorry = if run.kind == "pizza" then "The pizza went cold. Pull up at Pizza Palace to try again."
 			elseif run.kind == "bank" then "Too late, the workers went home. Try again at the Bank."
 			else "The passenger gave up waiting. It was " .. drop.name .. ". Try again at the Taxi Stand."
 		plr:SetAttribute("Coach", sorry)
@@ -423,16 +423,16 @@ task.spawn(function()
 				elseif chase then
 					stepChase(plr, chase, pos, hum ~= nil and hum.SeatPart ~= nil, now, dt)
 				elseif (rest[plr] or 0) < now then
-					if flat(pos, POLICE_PICKUP) < 7 then
+					if flat(pos, POLICE_PICKUP) < 4.5 then
 						if hum and hum.SeatPart then
 							startChase(plr)
 						else
-							plr:SetAttribute("Coach", "Police chase needs a car. Get one from the car park and drive through the blue ring.")
+							plr:SetAttribute("Coach", "Police chase needs a car. Get one from the car park and pull up on the blue ring.")
 							rest[plr] = now + 6
 						end
 					else
 						for _, s in STARTS do
-							if flat(pos, s[1]) < 7 then
+							if flat(pos, s[1]) < 4.5 then
 								start(plr, s[2], pos)
 								break
 							end
