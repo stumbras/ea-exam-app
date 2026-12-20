@@ -99,7 +99,7 @@ function ZoneBuilder.buildAll()
 		{ v(42, -58), v(98, -58), 11 }, -- South Street, east half
 		{ v(-42, -116), v(-42, -48), 11 }, -- Park Street: car park down to Ocean Drive
 		{ v(42, -116), v(42, -34), 11 }, -- Pilot Street: Sky Pilot pad down to Ocean Drive
-		{ v(-125, -116), v(98, -116), 11 }, -- Ocean Drive: the long south street, Genius Town buildings along it (build 60)
+		{ v(-125, -116), v(136, -116), 11 }, -- Ocean Drive: the long south street, Genius Town buildings along it (build 60)
 		{ v(-125, -116), v(-125, -58), 11 }, -- Harbor Street: Ocean Drive up to South Street
 	}
 	for _, r in routes do
@@ -121,6 +121,7 @@ function ZoneBuilder.buildAll()
 		{ -137, 110, -128, -104 }, { -137, -113, -128, -46 }, { -116, -50, -106, -78 }, { 54, 86, -106, -78 }, { -97, -67, -50, -26 }, { 8, 32, 56, 92 },
 		{ -68, -54, -50, -36 }, -- Pizza Palace stall (build 62)
 		{ 52, 68, 78, 94 }, -- Taxi Stand (build 64)
+		{ 106, 140, -128, -78 }, -- Courthouse and the east end of Ocean Drive (build 73)
 		{ -72, -18, 60, 82 }, -- Super Build sites (build 68)
 		{ 72, 92, 78, 94 }, { -110, -98, -50, -34 }, -- Bank and Police station (build 65)
 		-- build 58 streets

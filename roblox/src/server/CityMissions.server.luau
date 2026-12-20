@@ -197,6 +197,7 @@ local DROPS = {
 	{ name = "CITY STREET", clue = "the street between the tall city buildings", at = Vector3.new(-85, GROUND, 92) },
 	{ name = "the WORLD MAP on Ocean Drive", clue = "the place where you can see every continent", at = Vector3.new(0, GROUND, -116) },
 	{ name = "VOLT ROAD", clue = "the road where electric cars race and charge", at = Vector3.new(-141, GROUND, 0) },
+	{ name = "the COURTHOUSE", clue = "the place where a judge and jury decide what is fair", at = Vector3.new(122, GROUND, -109) },
 }
 
 local FACTS = {
@@ -427,8 +428,9 @@ local function stepChase(plr: Player, chase: Chase, pos: Vector3, seated: boolea
 		chase.nextBump = now + 2.5
 		chase.speed = 24 + chase.bumps * 5 -- he panics and speeds up
 		if chase.bumps >= 3 then
-			tickets(plr).Value += 8
-			plr:SetAttribute("Coach", "CAUGHT! The cake is safe. +8 tickets. " .. fact("police", chase.leg))
+			local won = if plr:GetAttribute("Disguise") == "lawyer" then 10 else 8 -- the lawyer wins the case too
+			tickets(plr).Value += won
+			plr:SetAttribute("Coach", "CAUGHT! The cake is safe. +" .. won .. " tickets. " .. fact("police", chase.leg))
 			endChase(plr)
 			return
 		end

@@ -7,6 +7,7 @@
 --   scientist (Science Lab)     gem magnet: collects gems from further away
 --   boss      (Business Tower)  +1 ticket on every delivery
 --   police    (Police station)  wider bump range in the police chase
+--   lawyer    (Courthouse)      +2 tickets for catching the Cake Bandit (build 73)
 -- Other scripts read the player's "Disguise" attribute (CityMissions, CityGems).
 
 local Players = game:GetService("Players")
@@ -25,6 +26,8 @@ local UNIFORMS = {
 		say = "Scientist uniform on! Scientists test ideas with experiments. Ability: gem magnet, gems come to you from further away." },
 	{ id = "boss", at = Vector3.new(62, FLOOR, -99), color = Color3.fromRGB(30, 41, 59), badge = Color3.fromRGB(250, 204, 21), label = "BOSS UNIFORM",
 		say = "Boss uniform on! A boss plans the work and pays the team. Ability: +1 ticket on every delivery." },
+	{ id = "lawyer", at = Vector3.new(114, FLOOR, -99), color = Color3.fromRGB(30, 41, 59), badge = Color3.fromRGB(248, 250, 252), label = "LAWYER UNIFORM",
+		say = "Lawyer uniform on! Lawyers use evidence and the law to argue a case in court. Ability: +2 tickets when you catch the Cake Bandit." },
 	{ id = "police", at = Vector3.new(-98.5, FLOOR, -49), color = Color3.fromRGB(30, 58, 138), badge = Color3.fromRGB(250, 204, 21), label = "POLICE UNIFORM",
 		say = "Police uniform on! Police officers keep people safe and enforce the law. Ability: wider bump range in the police chase." },
 }

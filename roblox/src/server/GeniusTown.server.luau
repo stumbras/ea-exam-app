@@ -2,7 +2,8 @@
 -- Real places you drive to and walk into. Each is one big room (26 wide) with the career game
 -- pad on the floor and furniture that makes it read as the real place:
 --   Hospital and Cyber Lab on Ocean Drive (west), Business Tower on Ocean Drive (east),
---   Science Lab on South Street. Fronts face the street (-Z).
+--   Science Lab on South Street, Courthouse at the east end of Ocean Drive (build 73).
+--   Fronts face the street (-Z).
 
 local Building = require(script.Parent.Building)
 
@@ -140,4 +141,57 @@ do
 	end
 	put("MeetingTable", Vector3.new(4, 0.5, 8), -8.5, 2.4, 2, wood, Enum.Material.Wood)
 	put("MeetingTableBase", Vector3.new(1.2, 2.2, 5), -8.5, 1.1, 2, Color3.fromRGB(69, 26, 3), Enum.Material.Wood)
+end
+
+-- Courthouse (build 73): stone, columns, the scales of justice; on the east end of Ocean Drive.
+-- Inside: the judge's bench with a gavel, a witness stand, two tables and the jury box. The
+-- lawyer career game (look at the evidence, make a verdict) starts from the pad on the floor.
+do
+	local at = Vector3.new(122, GROUND, -92)
+	local h = 14
+	local stone = Color3.fromRGB(226, 232, 240)
+	local wood = Color3.fromRGB(120, 53, 15)
+	local dark = Color3.fromRGB(69, 26, 3)
+	local gold = Color3.fromRGB(250, 204, 21)
+	local folder = Building.make(town, {
+		name = "Courthouse", at = at, size = Vector3.new(W, h, D),
+		wall = stone, roof = STEEL, sign = "COURTHOUSE", signColor = Color3.fromRGB(30, 41, 59),
+		glass = Color3.fromRGB(253, 224, 71), enter = true,
+	})
+	local front = at.Z - D / 2
+	for _, x in { -11, -7, 7, 11 } do
+		local column = Building.block(folder, "Column", Vector3.new(11, 1.6, 1.6), Vector3.new(at.X + x, at.Y + 5.5, front - 1.4), stone, Enum.Material.Marble, false)
+		column.Shape = Enum.PartType.Cylinder
+		column.CFrame = CFrame.new(column.Position) * CFrame.Angles(0, 0, math.rad(90))
+	end
+	Building.block(folder, "Porch", Vector3.new(W, 1, 3.4), Vector3.new(at.X, at.Y + 11.5, front - 1.4), stone, Enum.Material.Marble, false)
+	-- scales of justice on the roof
+	Building.block(folder, "ScalePost", Vector3.new(0.4, 4, 0.4), Vector3.new(at.X, at.Y + h + 2.8, at.Z), gold, Enum.Material.Metal, false)
+	Building.block(folder, "ScaleBeam", Vector3.new(5, 0.3, 0.3), Vector3.new(at.X, at.Y + h + 4.6, at.Z), gold, Enum.Material.Metal, false)
+	for _, x in { -2.4, 2.4 } do
+		Building.block(folder, "ScalePan", Vector3.new(1.6, 0.3, 1.6), Vector3.new(at.X + x, at.Y + h + 3.4, at.Z), gold, Enum.Material.Metal, false)
+	end
+	local put = room(folder, at)
+	put("JudgeBench", Vector3.new(10, 4, 2.4), 0, 2, 8.4, wood, Enum.Material.Wood)
+	put("JudgeBenchTop", Vector3.new(10.6, 0.4, 3), 0, 4.2, 8.4, dark, Enum.Material.Wood)
+	put("JudgeChair", Vector3.new(2.4, 6, 0.6), 0, 3, 10, Color3.fromRGB(30, 41, 59))
+	put("GavelBlock", Vector3.new(1, 0.3, 1), 2.2, 4.55, 8, dark, Enum.Material.Wood)
+	put("GavelHead", Vector3.new(1.2, 0.6, 0.6), 2.2, 5, 8, wood, Enum.Material.Wood)
+	put("GavelHandle", Vector3.new(0.25, 0.25, 1.6), 2.2, 5, 8.9, wood, Enum.Material.Wood)
+	put("WitnessStand", Vector3.new(3, 3, 3), -8, 1.5, 7.6, wood, Enum.Material.Wood)
+	put("TableLeft", Vector3.new(6, 0.4, 2.4), -5, 2.4, 0, wood, Enum.Material.Wood)
+	put("TableLeftBase", Vector3.new(5.4, 2.2, 1.6), -5, 1.1, 0, dark, Enum.Material.Wood)
+	put("TableRight", Vector3.new(6, 0.4, 2.4), 5, 2.4, 0, wood, Enum.Material.Wood)
+	put("TableRightBase", Vector3.new(5.4, 2.2, 1.6), 5, 1.1, 0, dark, Enum.Material.Wood)
+	put("JuryBox", Vector3.new(2, 2.6, 10), 11.4, 1.3, 2, wood, Enum.Material.Wood)
+	for i = 0, 3 do
+		put("JurySeat", Vector3.new(1.4, 1.4, 1.4), 9.8, 1.6, -1.5 + i * 2.4, Color3.fromRGB(30, 41, 59))
+	end
+	put("FlagPole", Vector3.new(0.3, 8, 0.3), -11, 4, 9.6, STEEL, Enum.Material.Metal)
+	put("Flag", Vector3.new(2.6, 1.6, 0.15), -9.6, 7, 9.6, Color3.fromRGB(37, 99, 235))
+
+	-- The lawyer game pad (same button system as the other career pads)
+	local pad = Building.block(folder, "Sim_lawyer", Vector3.new(7, 1, 7), Vector3.new(at.X, 1.75, at.Z - 5), Color3.fromRGB(80, 140, 220), Enum.Material.Neon, true)
+	pad:SetAttribute("ScreenButton", "Courtroom: make the verdict")
+	pad:SetAttribute("ScreenAction", "career:lawyer")
 end
