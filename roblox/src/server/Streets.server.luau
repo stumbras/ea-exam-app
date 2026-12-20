@@ -1,7 +1,7 @@
--- Streets.server.luau (build 53, joined grid in build 54)
+-- Streets.server.luau (build 53; joined grid in build 54; wider streets and knock-down poles in 58)
 -- Street furniture for the island's roads: working traffic lights, stop signs, street name
--- signs, a speed sign and lamp posts. Everything is scenery with no collisions (build 55: a car
--- got stuck on a sign pole at the kerb in the Studio drive test).
+-- signs, a speed sign, lamp posts, junction patches and zebra crossings. Poles do not block a
+-- car: a car that hits one at speed knocks it flat, and it stands back up a few seconds later.
 
 local folder = Instance.new("Folder")
 folder.Name = "Streets"
@@ -14,19 +14,21 @@ local OFF = Color3.fromRGB(51, 65, 85)
 local RED = Color3.fromRGB(239, 68, 68)
 local AMBER = Color3.fromRGB(250, 204, 21)
 local GREEN = Color3.fromRGB(34, 197, 94)
+local WHITE = Color3.fromRGB(250, 250, 250)
+local ASPHALT = Color3.fromRGB(63, 63, 70)
 
-local function block(name, size, pos, color, material, solid)
+local function block(parent, name, size, pos, color, material)
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
-	p.CanCollide = solid
+	p.CanCollide = false
 	p.Size = size
 	p.Position = pos
 	p.Color = color
 	p.Material = material
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.BottomSurface = Enum.SurfaceType.Smooth
-	p.Parent = folder
+	p.Parent = parent
 	return p
 end
 
@@ -47,16 +49,76 @@ local function words(part, text, color)
 	end
 end
 
+-- One piece of street furniture: a pole plus whatever hangs on it. A car at speed knocks it over.
+local function furniture(name, pole)
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = folder
+	pole.Parent = model
+	local down = false
+	pole.Touched:Connect(function(hit)
+		if down then
+			return
+		end
+		local car = hit:FindFirstAncestor("CityCar")
+		local chassis = car and car:FindFirstChild("Chassis")
+		if not chassis or not chassis:IsA("BasePart") then
+			return
+		end
+		local v = chassis.AssemblyLinearVelocity
+		if v.Magnitude < 10 then
+			return
+		end
+		down = true
+		local home = {}
+		local welds = {}
+		for _, part in model:GetChildren() do
+			if part:IsA("BasePart") then
+				home[part] = part.CFrame
+				if part ~= pole then
+					local weld = Instance.new("WeldConstraint")
+					weld.Part0 = pole
+					weld.Part1 = part
+					weld.Parent = pole
+					table.insert(welds, weld)
+				end
+			end
+		end
+		pcall(function()
+			pole.CollisionGroup = "Helpers" -- the group cars pass through (CityCars.server.luau)
+		end)
+		pole.CanCollide = true
+		for part in home do
+			part.Anchored = false
+		end
+		pole.AssemblyLinearVelocity = v * 0.7 + Vector3.new(0, 16, 0)
+		pole.AssemblyAngularVelocity = Vector3.new(v.Z, 0, -v.X) * 0.12
+		task.delay(7, function()
+			for _, weld in welds do
+				weld:Destroy()
+			end
+			pole.CanCollide = false
+			for part, cf in home do
+				part.Anchored = true
+				part.CFrame = cf
+			end
+			down = false
+		end)
+	end)
+	return model
+end
+
 -- Traffic lights: three lamps on a pole, visible from both sides
 local lights = {}
 local function trafficLight(x, z, phase)
-	block("LightPole", Vector3.new(0.5, 9, 0.5), Vector3.new(x, GROUND + 4.5, z), STEEL, Enum.Material.Metal, false)
-	block("LightBox", Vector3.new(1.3, 4, 1.3), Vector3.new(x, GROUND + 9, z), BLACK, Enum.Material.SmoothPlastic, false)
+	local pole = block(nil, "LightPole", Vector3.new(0.5, 9, 0.5), Vector3.new(x, GROUND + 4.5, z), STEEL, Enum.Material.Metal)
+	local model = furniture("TrafficLight", pole)
+	block(model, "LightBox", Vector3.new(1.3, 4, 1.3), Vector3.new(x, GROUND + 9, z), BLACK, Enum.Material.SmoothPlastic)
 	local lamps = {}
 	for i, y in { 10.25, 9, 7.75 } do
-		local lamp = block("Lamp", Vector3.new(1.5, 0.95, 0.95), Vector3.new(x, GROUND + y, z), OFF, Enum.Material.Neon, false)
+		local lamp = block(model, "Lamp", Vector3.new(1.5, 0.95, 0.95), Vector3.new(x, GROUND + y, z), OFF, Enum.Material.Neon)
 		lamp.Shape = Enum.PartType.Cylinder
-		local cross = block("Lamp", Vector3.new(0.95, 0.95, 1.5), Vector3.new(x, GROUND + y, z), OFF, Enum.Material.Neon, false)
+		local cross = block(model, "Lamp", Vector3.new(0.95, 0.95, 1.5), Vector3.new(x, GROUND + y, z), OFF, Enum.Material.Neon)
 		lamps[i] = { lamp, cross }
 	end
 	table.insert(lights, { lamps = lamps, phase = phase })
@@ -71,17 +133,18 @@ local function show(light, which)
 	end
 end
 
--- Stop sign: red board on a pole
 local function stopSign(x, z)
-	block("SignPole", Vector3.new(0.35, 6, 0.35), Vector3.new(x, GROUND + 3, z), STEEL, Enum.Material.Metal, false)
-	local board = block("StopSign", Vector3.new(2.6, 2.6, 0.3), Vector3.new(x, GROUND + 6.6, z), RED, Enum.Material.SmoothPlastic, false)
+	local pole = block(nil, "SignPole", Vector3.new(0.35, 6, 0.35), Vector3.new(x, GROUND + 3, z), STEEL, Enum.Material.Metal)
+	local model = furniture("StopSignPost", pole)
+	local board = block(model, "StopSign", Vector3.new(2.6, 2.6, 0.3), Vector3.new(x, GROUND + 6.6, z), RED, Enum.Material.SmoothPlastic)
 	words(board, "STOP", Color3.new(1, 1, 1))
 end
 
 -- Street name: green board on a pole. turned = true makes it face east and west.
 local function streetName(x, z, text, turned)
-	block("SignPole", Vector3.new(0.35, 7, 0.35), Vector3.new(x, GROUND + 3.5, z), STEEL, Enum.Material.Metal, false)
-	local board = block("StreetName", Vector3.new(7, 1.5, 0.3), Vector3.new(x, GROUND + 7.4, z), Color3.fromRGB(21, 128, 61), Enum.Material.SmoothPlastic, false)
+	local pole = block(nil, "SignPole", Vector3.new(0.35, 7, 0.35), Vector3.new(x, GROUND + 3.5, z), STEEL, Enum.Material.Metal)
+	local model = furniture("StreetNamePost", pole)
+	local board = block(model, "StreetName", Vector3.new(7, 1.5, 0.3), Vector3.new(x, GROUND + 7.4, z), Color3.fromRGB(21, 128, 61), Enum.Material.SmoothPlastic)
 	if turned then
 		board.CFrame = CFrame.new(board.Position) * CFrame.Angles(0, math.rad(90), 0)
 	end
@@ -89,8 +152,9 @@ local function streetName(x, z, text, turned)
 end
 
 local function lampPost(x, z)
-	block("LampPost", Vector3.new(0.4, 10, 0.4), Vector3.new(x, GROUND + 5, z), STEEL, Enum.Material.Metal, false)
-	local head = block("LampHead", Vector3.new(1.4, 0.5, 1.4), Vector3.new(x, GROUND + 10.2, z), Color3.fromRGB(254, 249, 195), Enum.Material.Neon, false)
+	local pole = block(nil, "LampPost", Vector3.new(0.4, 10, 0.4), Vector3.new(x, GROUND + 5, z), STEEL, Enum.Material.Metal)
+	local model = furniture("StreetLamp", pole)
+	local head = block(model, "LampHead", Vector3.new(1.4, 0.5, 1.4), Vector3.new(x, GROUND + 10.2, z), Color3.fromRGB(254, 249, 195), Enum.Material.Neon)
 	local glow = Instance.new("PointLight")
 	glow.Color = head.Color
 	glow.Range = 22
@@ -101,95 +165,93 @@ end
 -- Junction patch: plain asphalt over a corner or crossing, so lane paint from two streets never
 -- crosses and square corners are filled in.
 local function junction(x, z, sx, sz)
-	block("Junction", Vector3.new(sx or 11.4, 0.2, sz or 11.4), Vector3.new(x, GROUND + 0.14, z), Color3.fromRGB(63, 63, 70), Enum.Material.Asphalt, false)
+	block(folder, "Junction", Vector3.new(sx or 16.4, 0.2, sz or 16.4), Vector3.new(x, GROUND + 0.14, z), ASPHALT, Enum.Material.Asphalt)
 end
 
--- Zebra crossing. northSouth = true when the street it crosses runs north to south.
-local function crosswalk(x, z, northSouth)
-	for i = -3, 3 do
+-- Zebra crossing. northSouth = true when the street it crosses runs north to south. n stripes each side.
+local function crosswalk(x, z, northSouth, n)
+	for i = -n, n do
 		local size = if northSouth then Vector3.new(0.9, 0.06, 4) else Vector3.new(4, 0.06, 0.9)
 		local at = if northSouth then Vector3.new(x + i * 1.5, GROUND + 0.18, z) else Vector3.new(x, GROUND + 0.18, z + i * 1.5)
-		block("Crossing", size, at, Color3.fromRGB(250, 250, 250), Enum.Material.SmoothPlastic, false)
+		block(folder, "Crossing", size, at, WHITE, Enum.Material.SmoothPlastic)
 	end
 end
 
--- Build 54: corners and crossings of the joined grid
-junction(-105.5, -58, 9.4, 11.4)
-junction(-105.5, 0, 9.4, 11.4)
-junction(-105.5, 54, 9.4, 11.4)
-junction(-85, 54, 12.4, 11.4)
-junction(-26, 54, 9.4, 11.4)
-junction(0, 54)
-junction(16, 70)
-junction(100, 70)
-junction(100, 42)
-junction(100, 0)
-junction(100, -58)
-junction(40, -58)
-junction(-40, -58)
-junction(-40, -116)
-junction(40, -116)
+junction(-141, -58)
+junction(-141, 0, 16.4, 11.4)
+junction(-141, 60)
+junction(-85, 57, 12.4, 22.4)
+junction(-26, 54, 9.4, 14.4)
+junction(0, 54, 11.4, 14.4)
+junction(16, 70, 11.4, 16.4)
+junction(98, 70)
+junction(98, 42, 16.4, 11.4)
+junction(98, 0, 16.4, 11.4)
+junction(98, -58)
+junction(42, -58)
+junction(-42, -58)
+junction(-42, -116)
+junction(42, -116)
 
-crosswalk(-105.5, 9, true)
-crosswalk(-105.5, -9, true)
-crosswalk(100, 9, true)
-crosswalk(100, -9, true)
-crosswalk(0, 45, true)
-crosswalk(-49, -58, false)
-crosswalk(49, -58, false)
-crosswalk(-40, -67, true)
-crosswalk(40, -67, true)
+crosswalk(-141, 9, true, 4)
+crosswalk(-141, -9, true, 4)
+crosswalk(98, 9, true, 4)
+crosswalk(98, -9, true, 4)
+crosswalk(0, 43, true, 3)
+crosswalk(-54, -58, false, 4)
+crosswalk(54, -58, false, 4)
+crosswalk(-42, -70, true, 4)
+crosswalk(42, -70, true, 4)
 
--- Where the streets leave the plaza and where they cross
 trafficLight(38, 8, 0)
 trafficLight(-38, -8, 0)
 trafficLight(8, 39, 1)
 trafficLight(-34, 44, 1)
-trafficLight(108, 8, 0)
-trafficLight(-99.5, -10, 1)
-trafficLight(-108, -65, 0)
-trafficLight(107, -65, 1)
-trafficLight(93, 77, 0)
-trafficLight(-108, 61, 1)
-trafficLight(-47, -65, 1)
-trafficLight(47, -65, 0)
-trafficLight(23, 63, 1)
+trafficLight(108.5, 8, 0)
+trafficLight(-151, 8, 1)
+trafficLight(-152, -68, 0)
+trafficLight(108.5, -68, 1)
+trafficLight(87, 80.5, 0)
+trafficLight(-152, 70.5, 1)
+trafficLight(-52.5, -68, 1)
+trafficLight(52.5, -68, 0)
+trafficLight(26, 60, 1)
 
 stopSign(66, 8)
 stopSign(-58, 8)
 stopSign(24, 90)
-stopSign(-150, 8)
-stopSign(-47, -51)
-stopSign(33, -38)
-stopSign(-93, 34)
+stopSign(-52, -47)
+stopSign(31, -38)
 
 streetName(41, -9, "MATH STREET", false)
 streetName(-48, 8, "BATTLE AVENUE", false)
-streetName(-8, 44, "LAB LANE", true)
-streetName(24, 80, "CAREER ROAD", true)
-streetName(92.5, -8, "PILOT WAY", false)
-streetName(-140, -8, "VOLT ROAD", false)
-streetName(-98, -30, "RING ROAD", true)
-streetName(107, -30, "RING ROAD", true)
-streetName(-70, -66, "SOUTH STREET", false)
-streetName(70, -66, "SOUTH STREET", false)
-streetName(0, -124, "OCEAN DRIVE", false)
-streetName(-50, 63, "NORTH STREET", false)
-streetName(60, 78, "SPACE STREET", false)
+streetName(-8, 43, "LAB LANE", true)
+streetName(24, 82, "CAREER ROAD", true)
+streetName(108.5, -9, "PILOT WAY", false)
+streetName(-151, -9, "VOLT ROAD", false)
+streetName(-151.5, -30, "RING ROAD", true)
+streetName(108.5, -30, "RING ROAD", true)
+streetName(-80, -68.5, "SOUTH STREET", false)
+streetName(72, -68.5, "SOUTH STREET", false)
+streetName(0, -126.5, "OCEAN DRIVE", false)
+streetName(-50, 63.5, "NORTH STREET", false)
+streetName(-115, 70.5, "NORTH STREET", false)
+streetName(60, 80.5, "SPACE STREET", false)
 streetName(-76, 104, "CITY STREET", true)
-streetName(-48, -90, "PARK STREET", true)
-streetName(48, -90, "PILOT STREET", true)
+streetName(-52.5, -90, "PARK STREET", true)
+streetName(52.5, -90, "PILOT STREET", true)
 
 do
-	block("SignPole", Vector3.new(0.35, 6, 0.35), Vector3.new(-45, GROUND + 3, -8), STEEL, Enum.Material.Metal, false)
-	local limit = block("SpeedSign", Vector3.new(2.4, 3, 0.3), Vector3.new(-45, GROUND + 6.8, -8), Color3.fromRGB(248, 250, 252), Enum.Material.SmoothPlastic, false)
+	local pole = block(nil, "SignPole", Vector3.new(0.35, 6, 0.35), Vector3.new(-45, GROUND + 3, -8), STEEL, Enum.Material.Metal)
+	local model = furniture("SpeedSignPost", pole)
+	local limit = block(model, "SpeedSign", Vector3.new(2.4, 3, 0.3), Vector3.new(-45, GROUND + 6.8, -8), Color3.fromRGB(248, 250, 252), Enum.Material.SmoothPlastic)
 	words(limit, "SPEED\nLIMIT\n25", BLACK)
 end
 
 for _, spot in {
-	{ -140, 8 }, { 24, 84 }, { -36, 64 }, { -66, 64 },
-	{ -98, -40 }, { -98, 26 }, { 107, -40 }, { 107, 30 }, { -70, -51 }, { 70, -51 },
-	{ -20, -124 }, { 20, -124 }, { -47, -90 }, { 47, -90 }, { 50, 78 }, { 80, 78 }, { -77, 72 },
+	{ -36, 64 }, { -66, 72 }, { -151.5, -40 }, { -151.5, 30 }, { 108.5, -40 }, { 108.5, 30 },
+	{ -100, -47.5 }, { 72, -47.5 }, { -20, -126.5 }, { 20, -126.5 }, { -52.5, -100 }, { 52.5, -100 },
+	{ 50, 80.5 }, { -77, 76 }, { -110, 71 },
 } do
 	lampPost(spot[1], spot[2])
 end

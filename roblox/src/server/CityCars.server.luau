@@ -8,7 +8,7 @@ local RunService = game:GetService("RunService")
 
 local MAX_SPEED = 46 -- studs per second forward
 local REVERSE = 16
-local TURN = 1.9 -- radians per second at speed
+local TURN = 1.6 -- radians per second at speed (build 58: 1.9 was twitchy on a phone)
 local LOT = Vector3.new(-36, 2.1, -36) -- centre of the car park
 local GROUND = 2.1
 
@@ -60,7 +60,7 @@ do
 	end
 end
 
-type Car = { model: Model, chassis: BasePart, seat: VehicleSeat, home: CFrame, speed: number, idle: number, lastOccupant: Humanoid? }
+type Car = { model: Model, chassis: BasePart, seat: VehicleSeat, home: CFrame, speed: number, idle: number, lastOccupant: Humanoid?, stun: number, cool: number }
 local cars: { Car } = {}
 
 local function makeCar(home: CFrame, color: Color3): Car
@@ -173,7 +173,7 @@ local function makeCar(home: CFrame, color: Color3): Car
 
 	model.PrimaryPart = chassis
 	model.Parent = folder
-	return { model = model, chassis = chassis, seat = seat, home = home, speed = 0, idle = 0, lastOccupant = nil }
+	return { model = model, chassis = chassis, seat = seat, home = home, speed = 0, idle = 0, lastOccupant = nil, stun = 0, cool = 0 }
 end
 
 local COLORS = {
@@ -196,8 +196,71 @@ local function sendHome(car: Car)
 	car.model:PivotTo(car.home)
 end
 
+-- Build 58: crash physics. The server sets each car's speed every frame, so a wall used to just
+-- stop it silently. Now a hit at speed is a crash: the car bounces back and spins, sparks and
+-- smoke fly from the nose, CRASH! pops up, and the driver loses control for a moment. Parked cars
+-- get shoved. Street poles get knocked flat (Streets.server.luau). Nobody is hurt: kid-safe.
+local function crash(car: Car, flat: Vector3, hitSpeed: number)
+	car.stun = 0.7
+	car.cool = 1.2
+	car.speed = -math.min(16, hitSpeed * 0.45)
+	local side = if math.random() < 0.5 then -1 else 1
+	car.chassis.AssemblyAngularVelocity = Vector3.new(0, side * math.clamp(hitSpeed / 8, 1.5, 4.5), 0)
+	pcall(function()
+		local nose = Instance.new("Attachment")
+		nose.Position = Vector3.new(0, 0.2, -6)
+		nose.Parent = car.chassis
+		local sparks = Instance.new("ParticleEmitter")
+		sparks.Color = ColorSequence.new(Color3.fromRGB(253, 224, 71), Color3.fromRGB(249, 115, 22))
+		sparks.LightEmission = 1
+		sparks.Size = NumberSequence.new(0.5, 0)
+		sparks.Lifetime = NumberRange.new(0.3, 0.7)
+		sparks.Speed = NumberRange.new(18, 34)
+		sparks.SpreadAngle = Vector2.new(70, 70)
+		sparks.Acceleration = Vector3.new(0, -60, 0)
+		sparks.Rate = 0
+		sparks.Parent = nose
+		sparks:Emit(math.clamp(math.floor(hitSpeed), 12, 45))
+		local smoke = Instance.new("ParticleEmitter")
+		smoke.Color = ColorSequence.new(Color3.fromRGB(203, 213, 225))
+		smoke.Transparency = NumberSequence.new(0.4, 1)
+		smoke.Size = NumberSequence.new(1.5, 5)
+		smoke.Lifetime = NumberRange.new(0.8, 1.6)
+		smoke.Speed = NumberRange.new(2, 6)
+		smoke.SpreadAngle = Vector2.new(180, 180)
+		smoke.Rate = 0
+		smoke.Parent = nose
+		smoke:Emit(10)
+		local gui = Instance.new("BillboardGui")
+		gui.Size = UDim2.fromOffset(170, 50)
+		gui.StudsOffset = Vector3.new(0, 6, 0)
+		gui.AlwaysOnTop = true
+		gui.Parent = nose
+		local label = Instance.new("TextLabel")
+		label.Size = UDim2.fromScale(1, 1)
+		label.BackgroundTransparency = 1
+		label.Font = Enum.Font.LuckiestGuy
+		label.TextScaled = true
+		label.TextColor3 = Color3.fromRGB(250, 204, 21)
+		label.TextStrokeTransparency = 0
+		label.Text = if hitSpeed > 34 then "BIG CRASH!" else "CRASH!"
+		label.Parent = gui
+		local bang = Instance.new("Sound")
+		bang.SoundId = "rbxasset://sounds/collide.wav"
+		bang.Volume = 1
+		bang.RollOffMaxDistance = 120
+		bang.Parent = nose
+		bang:Play()
+		task.delay(1.8, function()
+			nose:Destroy()
+		end)
+	end)
+end
+
 RunService.Heartbeat:Connect(function(dt)
 	for _, car in cars do
+		car.cool = math.max(0, car.cool - dt)
+		car.stun = math.max(0, car.stun - dt)
 		local chassis, seat = car.chassis, car.seat
 		local occupant = seat.Occupant
 		if occupant ~= car.lastOccupant then
@@ -209,17 +272,24 @@ RunService.Heartbeat:Connect(function(dt)
 			end)
 		end
 		if occupant then
-			local throttle = seat.ThrottleFloat
+			local throttle = if car.stun > 0 then 0 else seat.ThrottleFloat
 			local target = if throttle >= 0 then throttle * MAX_SPEED else throttle * REVERSE
-			car.speed += (target - car.speed) * math.min(1, dt * 2.5)
 			local look = chassis.CFrame.LookVector
 			local flat = Vector3.new(look.X, 0, look.Z)
 			if flat.Magnitude > 0.01 then
 				flat = flat.Unit
 			end
+			-- What the car really did since last frame: far slower than asked means it hit something.
+			local moved = chassis.AssemblyLinearVelocity:Dot(flat)
+			if car.cool <= 0 and car.speed > 14 and moved < car.speed * 0.4 then
+				crash(car, flat, car.speed)
+			end
+			car.speed += (target - car.speed) * math.min(1, dt * 2.5)
 			chassis.AssemblyLinearVelocity = flat * car.speed + Vector3.new(0, chassis.AssemblyLinearVelocity.Y, 0)
-			local grip = math.clamp(car.speed / 12, -1, 1)
-			chassis.AssemblyAngularVelocity = Vector3.new(0, -seat.SteerFloat * TURN * grip, 0)
+			if car.stun <= 0 then
+				local grip = math.clamp(car.speed / 12, -1, 1)
+				chassis.AssemblyAngularVelocity = Vector3.new(0, -seat.SteerFloat * TURN * grip, 0)
+			end
 		elseif math.abs(car.speed) > 0.5 then
 			car.speed *= math.max(0, 1 - dt * 3)
 		else

@@ -80,23 +80,26 @@ function ZoneBuilder.buildAll()
 		{ v(0, 115), v(0, 130), 3 }, -- Career Sims to the Fight Arena
 		{ v(44, 98), v(55, 99), 3 }, -- Career Paths to Word Tower
 		{ v(-26, 38), v(-26, 54), 4 }, -- plaza up to North Street (build 55: was a diagonal that ran along North Street)
-		{ v(90, 42), v(100, 42) }, -- Math Arena finish to the Ring Road (build 55: was a diagonal across it)
+		{ v(90, 42), v(98, 42) }, -- Math Arena finish to the Ring Road (build 55: was a diagonal across it)
 		{ v(6.25, -34), v(6.25, -65), 3 }, -- between the reel pads and the geography portal to World Explorer
 		-- Build 54: the streets join into one grid. A ring road runs round the town, with cross
 		-- streets to the plaza, the car park, the City and Space Explorer. Corners and crossings
 		-- get a junction patch in Streets.server.luau. Every stretch was checked on the simulator
 		-- map to miss every zone, pad and building.
-		{ v(-105.5, -58), v(-105.5, 54), 4 }, -- Ring Road, west side (9 wide: between the arena and the EV road wall)
-		{ v(-105.5, 54), v(0, 54) }, -- North Street: ring to Lab Lane, across the City street
+		-- Build 58: ring and through streets are 16 wide (two easy lanes). The west side moved out
+		-- past the EV road, where there is room (it was squeezed to 9 beside the arena).
+		{ v(-141, -58), v(-141, 60), 11 }, -- Ring Road, west side
+		{ v(-141, 60), v(-85, 60), 11 }, -- North Street, west half: ring to City Street
+		{ v(-91, 54), v(0, 54), 9 }, -- North Street: City Street to Lab Lane
 		{ v(-85, 40), v(-85, 120), 7 }, -- City Street, laid over the old sunken city road
 		{ v(0, 59), v(21.5, 59), 4 }, -- Lab Lane round the corner into Career Road
-		{ v(16, 70), v(100, 70) }, -- Space Street: Career Road to the ring
-		{ v(100, -58), v(100, 70) }, -- Ring Road, east side
-		{ v(-105.5, -58), v(-40, -58) }, -- South Street, west half
-		{ v(40, -58), v(100, -58) }, -- South Street, east half
-		{ v(-40, -116), v(-40, -48) }, -- Park Street: car park down to Ocean Drive
-		{ v(40, -116), v(40, -34) }, -- Pilot Street: Sky Pilot pad down to Ocean Drive
-		{ v(-40, -116), v(40, -116) }, -- Ocean Drive, round the back of the World Explorer map
+		{ v(16, 70), v(98, 70), 11 }, -- Space Street: Career Road to the ring
+		{ v(98, -58), v(98, 70), 11 }, -- Ring Road, east side
+		{ v(-141, -58), v(-42, -58), 11 }, -- South Street, west half
+		{ v(42, -58), v(98, -58), 11 }, -- South Street, east half
+		{ v(-42, -116), v(-42, -48), 11 }, -- Park Street: car park down to Ocean Drive
+		{ v(42, -116), v(42, -34), 11 }, -- Pilot Street: Sky Pilot pad down to Ocean Drive
+		{ v(-42, -116), v(42, -116), 11 }, -- Ocean Drive, round the back of the World Explorer map
 	}
 	for _, r in routes do
 		Polish.path(r[1], r[2], paths, r[3])
@@ -113,9 +116,9 @@ function ZoneBuilder.buildAll()
 		{ 64, 96, -46, 46 }, { -106, -54, -26, 26 }, { -36, 36, -111, -59 }, { -26, 26, -62, -24 }, { -18, 18, 56, 84 },
 		{ -50, 50, 84, 120 }, { -34, 34, 118, 176 }, { 49, 71, 89, 111 }, { -120, -48, 34, 126 }, { -135, -105, -56, 56 },
 		{ -173, -147, -36, 36 }, { 100, 140, 60, 100 }, { 104, 236, -46, 62 }, { -160, -100, -6, 6 }, { -85, -16, 34, 66 }, { 84, 114, 34, 74 }, { 8, 24, 56, 98 },
-		-- build 54 streets
-		{ -114, -96, -66, 62 }, { -114, 8, 46, 62 }, { 8, 108, 62, 78 }, { 92, 108, -66, 78 }, { -114, -32, -66, -50 },
-		{ 32, 108, -66, -50 }, { -48, -32, -124, -40 }, { 32, 48, -124, -26 }, { -48, 48, -124, -108 },
+		-- build 58 streets
+		{ -153, -129, -70, 72 }, { -153, -75, 48, 72 }, { -95, 8, 44, 64 }, { 8, 110, 58, 82 }, { 86, 110, -70, 82 },
+		{ -153, -30, -70, -46 }, { 30, 110, -70, -46 }, { -54, -30, -128, -40 }, { 30, 54, -128, -26 }, { -54, 54, -128, -104 },
 	}
 	local function blocked(x, z)
 		for _, b in keepOut do
