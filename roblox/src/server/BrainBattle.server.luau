@@ -18,6 +18,7 @@ local scores = {}
 local questions = {}
 local askedAt = 0
 local duel = BattleDuel.new({})
+local streaks = {} -- name -> right answers in a row; three in a row fires a mega beam
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 
@@ -77,21 +78,30 @@ end
 -- A correct answer fires a brain beam at a rival. Returns the text for the battle screen.
 local function attack(name, add)
 	if add <= 0 then
+		streaks[name] = 0
 		return nil
 	end
+	streaks[name] = (streaks[name] or 0) + 1
+	local mega = streaks[name] >= 3
+	if mega then
+		streaks[name] = 0
+	end
 	local target = BattleDuel.target(duel, name, scores)
-	local hit = target and BattleDuel.hit(duel, name, target, add)
+	local hit = target and BattleDuel.hit(duel, name, target, if mega then add * 2 else add)
 	if not (target and hit) then
 		return nil
 	end
 	if hit.bonus > 0 then
 		scores[name] = (scores[name] or 0) + hit.bonus
 	end
-	Arena.strike(name, target, hit.ko)
+	Arena.strike(name, target, hit.ko or mega)
 	Arena.shield(target, if hit.ko then BattleDuel.MAX_HP else hit.hp, BattleDuel.MAX_HP)
 	Arena.board(scores, duel)
 	if hit.ko then
 		return name .. " knocked out " .. target .. "! +" .. tostring(hit.bonus) .. " bonus"
+	end
+	if mega then
+		return "MEGA BEAM! " .. name .. " blasted " .. target .. "!"
 	end
 	return name .. " zapped " .. target .. "!"
 end
@@ -208,7 +218,7 @@ function BrainBattle.play(plr, subject)
 		end
 		return
 	end
-	BattleSession.fillBots(session)
+	BattleSession.fillBots(session, 4)
 	if session.active then
 		return
 	end
@@ -229,6 +239,7 @@ function BrainBattle.play(plr, subject)
 		table.insert(names, s.name)
 	end
 	duel = BattleDuel.new(names)
+	streaks = {}
 	Arena.stage(match.players, humans)
 	for _, s in match.players do
 		scores[s.name] = 0

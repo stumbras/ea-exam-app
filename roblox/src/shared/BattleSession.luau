@@ -46,7 +46,8 @@ function BattleSession.join(state: State, seat: Seat): string
 	return "joined"
 end
 
-function BattleSession.fillBots(state: State): number
+-- seats: how many fighters the match should have (default 2, at most 1 + the bot list).
+function BattleSession.fillBots(state: State, seats: number?): number
 	if state.active then
 		return 0
 	end
@@ -61,7 +62,8 @@ function BattleSession.fillBots(state: State): number
 	end
 	local added = 0
 	local i = 1
-	while #state.lobby < 2 and i <= #BOTS do
+	local want = math.max(2, seats or 2)
+	while #state.lobby < want and i <= #BOTS do
 		local bot = BOTS[i]
 		if not find(state.lobby, bot.id) then
 			table.insert(state.lobby, { id = bot.id, name = bot.name, bot = true })
