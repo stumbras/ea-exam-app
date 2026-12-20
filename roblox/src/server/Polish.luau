@@ -79,4 +79,20 @@ function Polish.learningPath(parent)
 	return path
 end
 
+-- Walkable stone path between two points on the ground (build 21).
+function Polish.path(a: Vector3, b: Vector3, parent: Instance, width: number?)
+	local from = Vector3.new(a.X, 0.3, a.Z)
+	local to = Vector3.new(b.X, 0.3, b.Z)
+	local p = Instance.new("Part")
+	p.Name = "Path"
+	p.Anchored = true
+	p.Size = Vector3.new(width or 6, 0.4, (to - from).Magnitude)
+	p.CFrame = CFrame.lookAt((from + to) / 2, to)
+	p.Color = Color3.fromRGB(214, 196, 160)
+	p.Material = Enum.Material.Cobblestone
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
 return Polish
