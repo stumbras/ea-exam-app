@@ -26,4 +26,17 @@ for i = 1, Radio.count() do
 	check(string.sub(station.uri, 1, 13) == "rbxassetid://", "catalog track")
 end
 
+check(Radio.breakCount() >= 30, "at least thirty radio breaks")
+local kinds = {}
+for i = 1, Radio.breakCount() do
+	local b = Radio.breakLine(i)
+	kinds[string.match(b, "^(%u+):") or "?"] = true
+	check(#b <= 140, "break fits the radio bar: " .. b)
+end
+check(kinds.AD and kinds.FACT and kinds.JOKE, "ads, facts and jokes all present")
+check(Radio.line(1, 1) == Radio.get(1).lines[1], "odd turns are the DJ")
+check(Radio.line(1, 2) == Radio.breakLine(1 + 7), "even turns are a break")
+check(Radio.line(1, 3) == Radio.get(1).lines[2], "DJ lines keep cycling")
+check(Radio.breakLine(Radio.breakCount() + 1) == Radio.breakLine(1), "breaks wrap")
+
 print("radio tests passed")

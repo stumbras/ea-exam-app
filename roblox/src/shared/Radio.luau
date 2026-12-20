@@ -92,9 +92,77 @@ function Radio.get(index: number): Station
 	return stations[Radio.wrap(index)]
 end
 
+-- Radio breaks shared by every station (build 24): silly commercials for things on the island,
+-- true fun facts, and lame jokes. Like real radio, but nothing is for sale.
+local breaks: { string } = {
+	"AD: Tired of walking? Try the Volt Drive. Zero gas. Zero noise. One hundred percent vroom. Quietly.",
+	"FACT: An octopus has three hearts. Two pump blood to the gills and one to the rest of the body.",
+	"JOKE: Why did the math book look sad? It had too many problems.",
+	"AD: Genius Academy plaza. Now with paths! Walk on stone like a fancy person.",
+	"FACT: Light from the Sun takes about 8 minutes to reach Earth.",
+	"JOKE: What do you call a sleeping dinosaur? A dino-snore.",
+	"AD: Sky Pilot Airlines. We board in groups. Group one is you. There are no other groups.",
+	"FACT: Bananas are berries. Strawberries are not. Science is wild.",
+	"JOKE: Why can you never trust an atom? They make up everything.",
+	"AD: Brain Battle Arena. Bring your brain. Helmets not needed. Answers are.",
+	"FACT: A bolt of lightning is hotter than the surface of the Sun.",
+	"JOKE: What did zero say to eight? Nice belt.",
+	"AD: Daily Chest. It is a chest. It is daily. Open it. That is the whole ad.",
+	"FACT: Sound travels faster in water than in air.",
+	"JOKE: Why did the robot go on vacation? To recharge its batteries.",
+	"AD: Word Tower. Every right answer is a new floor. Elevators sold never.",
+	"FACT: Sharks have been around longer than trees.",
+	"JOKE: What is a computer's favorite snack? Microchips.",
+	"AD: Space Explorer rockets. Now leaving for the Moon. Please keep your arms inside the gravity.",
+	"FACT: Your heart beats about 100,000 times every day.",
+	"JOKE: Why was six afraid of seven? Because seven eight nine.",
+	"AD: Circuit Lab. Connect the wires. Light the bulb. Feel like a genius. Results typical.",
+	"FACT: Saturn is less dense than water. In a big enough bathtub, it would float.",
+	"JOKE: How does the Moon cut its hair? Eclipse it.",
+	"AD: Reward Theater. Two tickets. Ten reels. Popcorn not included because it does not exist here.",
+	"FACT: A group of flamingos is called a flamboyance.",
+	"JOKE: What do you call a fish with no eyes? A fsh.",
+	"WEATHER: Genius Island today. Sunny, with a one hundred percent chance of learning.",
+	"TRAFFIC: Heavy brain traffic near the Math Arena. Expect delays of zero seconds if you know your times tables.",
+	"FACT: Honey never spoils. Jars found in ancient tombs were still good to eat.",
+	-- Inside jokes: only people who play here get them.
+	"INSIDE: Bolt is still learning to dance. Please stop asking. He is trying his best.",
+	"INSIDE: Mochi has been banned from the cooking show. Again. The vacuum knows why.",
+	"INSIDE: Lost and found has one cookie. Zuri says it was not her. The court will decide.",
+	"INSIDE: To the player who drove a car into the Fight Arena: the bots were impressed.",
+	"INSIDE: DJ Pixel has never missed a beat. DJ Bolt has missed several. We love them both.",
+	"INSIDE: Reminder. The gold arrow is not lost. It is thinking.",
+	"INSIDE: Whoever keeps landing the plane on the Math Arena track, the runway is the grey one.",
+	-- Genius facts: harder ones, all true.
+	"GENIUS: There are more ways to shuffle a deck of 52 cards than there are atoms on Earth.",
+	"GENIUS: Chess has more possible games than there are atoms in the universe we can see.",
+	"GENIUS: A teaspoon of a neutron star would weigh billions of tons on Earth.",
+	"GENIUS: Zero was written as a number in India more than 1,500 years ago. Math was never the same.",
+	"GENIUS: Computers count in binary. Just ones and zeros. This whole island is made of them.",
+	"GENIUS: The Moon moves away from Earth about 3.8 centimeters every year.",
+	"GENIUS: Electric motors are over 85 percent efficient. Gas engines waste most of their fuel as heat.",
+}
+
+function Radio.breakCount(): number
+	return #breaks
+end
+
+function Radio.breakLine(n: number): string
+	local i = n % #breaks
+	if i < 1 then
+		i += #breaks
+	end
+	return breaks[i]
+end
+
+-- Odd turns: the station's own DJ line. Even turns: a shared break (ad, fact, joke, weather).
 function Radio.line(index: number, n: number): string
+	if n % 2 == 0 then
+		return Radio.breakLine((n // 2) + index * 7)
+	end
 	local lines = Radio.get(index).lines
-	local i = n % #lines
+	local k = (n + 1) // 2
+	local i = k % #lines
 	if i < 1 then
 		i += #lines
 	end
