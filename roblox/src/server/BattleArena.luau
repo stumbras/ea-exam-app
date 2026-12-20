@@ -5,6 +5,7 @@
 local Debris = game:GetService("Debris")
 local TweenService = game:GetService("TweenService")
 local Zone = require(script.Parent.BrainBattleZone)
+local RobotLook = require(script.Parent.RobotLook)
 
 local BattleArena = {}
 
@@ -49,39 +50,26 @@ local function shieldGui(adornee, name, color)
 end
 
 local function robot(name, seat, color, parent)
-	local at = Zone.SEATS[seat]
+	-- Build 46: the rivals are the same sleek humanoid robots as the plaza helpers.
+	local feet = Zone.SEATS[seat]
+	local facing = CFrame.lookAt(feet + Vector3.new(0, RobotLook.LEG + 1, 0), Vector3.new(Zone.CENTER.X, feet.Y + RobotLook.LEG + 1, Zone.CENTER.Z))
 	local model = Instance.new("Model")
 	model.Name = "Bot_" .. name
-	local function piece(pname, size, offset, pcolor, material, shape)
-		local p = Instance.new("Part")
-		p.Name = pname
-		p.Anchored = true
-		p.CanCollide = false
-		p.Size = size
-		p.Position = at + offset
-		p.Color = pcolor
-		p.Material = material
-		if shape then
-			p.Shape = shape
-		end
-		p.Parent = model
-		return p
-	end
-	local steel = Color3.fromRGB(100, 116, 139)
-	local body = piece("Body", Vector3.new(3, 3.2, 2), Vector3.new(0, 2.6, 0), color, Enum.Material.SmoothPlastic)
-	piece("Chest", Vector3.new(1.6, 1, 2.3), Vector3.new(0, 2.9, 0), Color3.fromRGB(125, 211, 252), Enum.Material.Neon)
-	local head = piece("Head", Vector3.new(2.4, 2.4, 2.4), Vector3.new(0, 5.4, 0), steel, Enum.Material.Metal, Enum.PartType.Ball)
-	-- Eyes on both sides so the robot has a face from any camera
-	for _, z in { -1.05, 1.05 } do
-		piece("EyeL", Vector3.new(0.45, 0.45, 0.3), Vector3.new(-0.5, 5.6, z), Color3.fromRGB(34, 211, 238), Enum.Material.Neon)
-		piece("EyeR", Vector3.new(0.45, 0.45, 0.3), Vector3.new(0.5, 5.6, z), Color3.fromRGB(34, 211, 238), Enum.Material.Neon)
-	end
-	piece("Antenna", Vector3.new(0.3, 1.4, 0.3), Vector3.new(0, 7.2, 0), steel, Enum.Material.Metal)
-	piece("AntennaTip", Vector3.new(0.7, 0.7, 0.7), Vector3.new(0, 8.1, 0), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, Enum.PartType.Ball)
-	piece("LegL", Vector3.new(0.9, 1.2, 0.9), Vector3.new(-0.8, 0.6, 0), steel, Enum.Material.Metal)
-	piece("LegR", Vector3.new(0.9, 1.2, 0.9), Vector3.new(0.8, 0.6, 0), steel, Enum.Material.Metal)
-	piece("ArmL", Vector3.new(0.8, 2.4, 0.8), Vector3.new(-2, 2.8, 0), steel, Enum.Material.Metal)
-	piece("ArmR", Vector3.new(0.8, 2.4, 0.8), Vector3.new(2, 2.8, 0), steel, Enum.Material.Metal)
+	local body = Instance.new("Part")
+	body.Name = "Body"
+	body.Size = Vector3.new(2, 2, 1)
+	body.Anchored = true
+	body.CanCollide = false
+	body.CFrame = facing
+	body.Parent = model
+	local head = Instance.new("Part")
+	head.Name = "Head"
+	head.Size = RobotLook.HEAD_SIZE
+	head.Anchored = true
+	head.CanCollide = false
+	head.CFrame = facing * CFrame.new(0, RobotLook.HEAD_UP, 0)
+	head.Parent = model
+	RobotLook.dress(model, body, head, color, true)
 	model.PrimaryPart = body
 	model.Parent = parent
 	return model, head

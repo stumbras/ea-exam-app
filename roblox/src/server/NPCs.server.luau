@@ -12,6 +12,8 @@ local BOTS = {
 	{ name = "Luna", color = Color3.fromRGB(236, 72, 153), lines = { "Word Tower grows when you answer right!", "Daily chest gives tickets!", "You got this!" } },
 }
 
+local RobotLook = require(script.Parent.RobotLook)
+
 local function makeBot(bot, position)
 	local model = Instance.new("Model")
 	model.Name = bot.name
@@ -30,9 +32,11 @@ local function makeBot(bot, position)
 
 	local head = Instance.new("Part")
 	head.Name = "Head"
-	head.Size = Vector3.new(2, 1, 1)
-	head.Position = position + Vector3.new(0, 1.5, 0)
+	head.Size = RobotLook.HEAD_SIZE
+	head.Position = position + Vector3.new(0, RobotLook.HEAD_UP, 0)
 	head.Color = bot.color
+	head.CanCollide = false
+	head.Massless = true
 	head.Parent = model
 
 	local weld = Instance.new("WeldConstraint")
@@ -53,6 +57,14 @@ local function makeBot(bot, position)
 	upright.Parent = root
 	humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
 	humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+
+	-- Build 46: a sleek humanoid robot instead of two blocks. The root floats at hip height
+	-- on legs that are decoration only.
+	pcall(function()
+		humanoid.RigType = Enum.HumanoidRigType.R15
+		humanoid.HipHeight = RobotLook.LEG
+	end)
+	RobotLook.dress(model, root, head, bot.color, false)
 
 	model.PrimaryPart = root
 	model.Parent = workspace
