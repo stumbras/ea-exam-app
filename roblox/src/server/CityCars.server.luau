@@ -323,14 +323,14 @@ RunService.Heartbeat:Connect(function(dt)
 		local boosting = car.boost > 0
 		if boosting then
 			car.boost = math.max(0, car.boost - dt)
-			if car.boost <= 0 or not seat.Occupant then
+			if car.boost <= 0 or not car.seat.Occupant then
 				car.boost = 0
 				for _, f in car.flames do
 					f.Enabled = false
 				end
 			end
 		end
-		local driverPlr = seat.Occupant and game:GetService("Players"):GetPlayerFromCharacter(seat.Occupant.Parent)
+		local driverPlr = car.seat.Occupant and game:GetService("Players"):GetPlayerFromCharacter(car.seat.Occupant.Parent)
 		if driverPlr and driverPlr:GetAttribute("BoostCharges") ~= car.charges then
 			driverPlr:SetAttribute("BoostCharges", car.charges)
 		end
