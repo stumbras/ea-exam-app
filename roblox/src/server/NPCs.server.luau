@@ -74,11 +74,24 @@ local function makeBot(bot, position)
 	-- Chat lines
 	task.spawn(function()
 		while model.Parent do
-			task.wait(math.random(8, 15))
-			local line = bot.lines[math.random(#bot.lines)]
-			pcall(function()
-				Chat:Chat(head, line, Enum.ChatColor.White)
-			end)
+			task.wait(math.random(20, 35))
+			-- Build 43: only talk when someone is standing close, so the plaza is not
+			-- covered in speech bubbles.
+			local near = false
+			for _, plr in game:GetService("Players"):GetPlayers() do
+				local char = plr.Character
+				local root = char and char:FindFirstChild("HumanoidRootPart")
+				if root and root:IsA("BasePart") and (root.Position - head.Position).Magnitude < 16 then
+					near = true
+					break
+				end
+			end
+			if near then
+				local line = bot.lines[math.random(#bot.lines)]
+				pcall(function()
+					Chat:Chat(head, line, Enum.ChatColor.White)
+				end)
+			end
 		end
 	end)
 

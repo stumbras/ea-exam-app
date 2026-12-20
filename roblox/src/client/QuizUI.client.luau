@@ -33,8 +33,8 @@ local NAVY = Color3.fromRGB(30, 27, 75)
 local WHITE = Color3.new(1, 1, 1)
 
 local openBtn = Instance.new("TextButton")
-openBtn.Size = UDim2.fromOffset(120, 44)
-openBtn.Position = UDim2.new(0, 12, 0, 140) -- build 41: was under the Roblox top bar buttons
+openBtn.Size = UDim2.fromOffset(92, 32)
+openBtn.Position = UDim2.new(0, 12, 0, 158) -- build 41: was under the Roblox top bar buttons
 openBtn.BackgroundColor3 = GOLD
 openBtn.TextColor3 = NAVY
 openBtn.Font = Enum.Font.FredokaOne

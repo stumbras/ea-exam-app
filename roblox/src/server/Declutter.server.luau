@@ -3,8 +3,8 @@
 -- plaza was a wall of overlapping text. Labels now show only when you are near what they name.
 local Workspace = game:GetService("Workspace")
 
-local NEAR = 55 -- pads, NPC tips, small labels
-local FAR = 95 -- zone and portal names
+local NEAR = 32 -- pads, NPC tips, small labels
+local FAR = 70 -- zone and portal names
 
 local function tune(gui: Instance)
 	if not gui:IsA("BillboardGui") then
