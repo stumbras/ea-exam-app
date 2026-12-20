@@ -203,6 +203,12 @@ end
 local function crash(car: Car, hitSpeed: number)
 	car.stun = 0.7
 	car.cool = 1.2
+	-- Build 65: missions count the driver's crashes (Bank Run spills money on each one)
+	local driver = car.seat.Occupant
+	local who = driver and game:GetService("Players"):GetPlayerFromCharacter(driver.Parent)
+	if who then
+		who:SetAttribute("CarCrashes", (who:GetAttribute("CarCrashes") or 0) + 1)
+	end
 	car.speed = -math.min(16, hitSpeed * 0.45)
 	local side = if math.random() < 0.5 then -1 else 1
 	car.chassis.AssemblyAngularVelocity = Vector3.new(0, side * math.clamp(hitSpeed / 8, 1.5, 4.5), 0)

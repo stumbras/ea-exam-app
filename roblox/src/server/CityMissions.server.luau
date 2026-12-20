@@ -1,4 +1,4 @@
--- CityMissions.server.luau (build 62; Taxi Driver added in build 64)
+-- CityMissions.server.luau (build 62; Taxi Driver in 64; Bank Run and Police Chase in 65)
 -- Missions out in the open city, taken from the app's city driving game (Brick Bay). First one:
 -- PIZZA RUSH. Drive (or run) through the pizza ring by the Pizza Palace stall on South Street,
 -- then get the pizza to the glowing column before the timer runs out. Tickets for a delivery,
@@ -54,8 +54,8 @@ do
 end
 
 -- Taxi stand (build 64): a yellow shelter with a checker stripe on Space Street
-local TAXI = Vector3.new(60, GROUND, 85)
-local TAXI_PICKUP = Vector3.new(60, GROUND, 70)
+local TAXI = Vector3.new(60, GROUND, 87) -- build 65: further back, the camera sat inside the shelter
+local TAXI_PICKUP = Vector3.new(60, GROUND, 66)
 local YELLOW = Color3.fromRGB(250, 204, 21)
 do
 	Building.block(folder, "TaxiBack", Vector3.new(10, 6, 0.5), TAXI + Vector3.new(0, 3, 2), YELLOW, smooth, true)
@@ -82,6 +82,47 @@ do
 	text.Parent = face
 end
 
+-- Bank (build 65): stone front with columns on Space Street. You are the bank's delivery driver.
+local BANK = Vector3.new(82, GROUND - 0.8, 87)
+local BANK_PICKUP = Vector3.new(82, GROUND, 66)
+do
+	local stone = Color3.fromRGB(226, 232, 240)
+	local bank = Building.make(folder, {
+		name = "Bank", at = BANK, size = Vector3.new(16, 11, 10),
+		wall = stone, roof = Color3.fromRGB(100, 116, 139), sign = "BANK", signColor = Color3.fromRGB(21, 128, 61),
+		glass = Color3.fromRGB(253, 224, 71),
+	})
+	for _, x in { -6.5, -2.2, 2.2, 6.5 } do
+		local column = Building.block(bank, "Column", Vector3.new(9, 1.4, 1.4), Vector3.new(BANK.X + x, BANK.Y + 4.5, BANK.Z - 6.2), stone, Enum.Material.Marble, false)
+		column.Shape = Enum.PartType.Cylinder
+		column.CFrame = CFrame.new(column.Position) * CFrame.Angles(0, 0, math.rad(90))
+	end
+	Building.block(bank, "Porch", Vector3.new(16, 0.8, 3), Vector3.new(BANK.X, BANK.Y + 9.4, BANK.Z - 6.2), stone, Enum.Material.Marble, false)
+end
+
+-- Police station (build 65): small blue station on South Street with a flashing light
+local POLICE = Vector3.new(-104, GROUND - 0.8, -42)
+local POLICE_PICKUP = Vector3.new(-104, GROUND, -58)
+local BLUE = Color3.fromRGB(37, 99, 235)
+local beacon
+do
+	local station = Building.make(folder, {
+		name = "PoliceStation", at = POLICE, size = Vector3.new(9, 9, 9),
+		wall = Color3.fromRGB(30, 58, 138), roof = Color3.fromRGB(15, 23, 42), sign = "POLICE", signColor = BLUE,
+	})
+	beacon = Building.block(station, "Beacon", Vector3.new(1.4, 1.4, 1.4), Vector3.new(POLICE.X, POLICE.Y + 10.4, POLICE.Z), BLUE, Enum.Material.Neon, false)
+	beacon.Shape = Enum.PartType.Ball
+end
+task.spawn(function()
+	local red = Color3.fromRGB(239, 68, 68)
+	while true do
+		beacon.Color = BLUE
+		task.wait(0.5)
+		beacon.Color = red
+		task.wait(0.5)
+	end
+end)
+
 local function banner(part, textValue, color)
 	local gui = Instance.new("BillboardGui")
 	gui.Size = UDim2.fromOffset(260, 60)
@@ -101,6 +142,9 @@ local function banner(part, textValue, color)
 	return label
 end
 
+local ORANGE = Color3.fromRGB(251, 146, 60)
+local GREEN = Color3.fromRGB(74, 222, 128)
+
 local function ringAt(name, at, color, words)
 	local ring = Building.block(folder, name, Vector3.new(0.4, 9, 9), at + Vector3.new(0, 0.3, 0), color, Enum.Material.Neon, false)
 	ring.Shape = Enum.PartType.Cylinder
@@ -108,8 +152,10 @@ local function ringAt(name, at, color, words)
 	ring.Transparency = 0.35
 	banner(ring, words, color)
 end
-ringAt("PizzaPickup", PICKUP, Color3.fromRGB(251, 146, 60), "PIZZA RUSH: drive through to start")
+ringAt("PizzaPickup", PICKUP, ORANGE, "PIZZA RUSH: drive through to start")
 ringAt("TaxiPickup", TAXI_PICKUP, YELLOW, "TAXI DRIVER: drive through to start")
+ringAt("BankPickup", BANK_PICKUP, GREEN, "BANK RUN: drive through to start")
+ringAt("PolicePickup", POLICE_PICKUP, BLUE, "POLICE CHASE: drive through in a car")
 
 -- Where a job can go: the street in front of each place. The clue is what a taxi passenger says:
 -- you have to work out the place (learning built in). The column shows up later as a hint.
@@ -125,22 +171,38 @@ local DROPS = {
 }
 
 local FACTS = {
-	"Pizza maths: 8 slices, you eat 2. That is 2/8, which is 1/4 of the pizza.",
-	"Pizza maths: half of a 12-slice pizza is 6 slices. 6/12 = 1/2.",
-	"Pizza maths: 3 pizzas with 8 slices each is 3 x 8 = 24 slices.",
-	"Pizza maths: a pizza is a circle. All the way round is 360 degrees, so 4 equal slices are 90 degrees each.",
-	"Pizza maths: 4 friends share 2 pizzas equally. Each gets 2/4 = 1/2 a pizza.",
-	"Pizza maths: a 16 inch pizza is 4 times as big as an 8 inch one, not 2 times. Area grows with the square.",
-	"Pizza maths: $12 pizza split by 3 friends is 12 / 3 = $4 each.",
-	"Pizza maths: 10 slices, 3 left. 3/10 is 30 percent of the pizza.",
-}
-local TAXI_FACTS = {
-	"Taxi maths: speed = distance / time. 60 miles in 2 hours is 30 miles an hour.",
-	"Taxi maths: a $2 start fee plus $3 a mile for 4 miles is 2 + 3 x 4 = $14.",
-	"Taxi maths: a 15 percent tip on a $20 ride is $3.",
-	"Map fact: north, east, south, west go clockwise. Never Eat Soggy Waffles.",
-	"Taxi maths: 3 rides of 12 minutes each take 36 minutes.",
-	"Map fact: a map scale of 1 inch to 1 mile means 5 inches on the map is 5 miles.",
+	pizza = {
+		"Pizza maths: 8 slices, you eat 2. That is 2/8, which is 1/4 of the pizza.",
+		"Pizza maths: half of a 12-slice pizza is 6 slices. 6/12 = 1/2.",
+		"Pizza maths: 3 pizzas with 8 slices each is 3 x 8 = 24 slices.",
+		"Pizza maths: a pizza is a circle. All the way round is 360 degrees, so 4 equal slices are 90 degrees each.",
+		"Pizza maths: 4 friends share 2 pizzas equally. Each gets 2/4 = 1/2 a pizza.",
+		"Pizza maths: a 16 inch pizza is 4 times as big as an 8 inch one, not 2 times. Area grows with the square.",
+		"Pizza maths: $12 pizza split by 3 friends is 12 / 3 = $4 each.",
+		"Pizza maths: 10 slices, 3 left. 3/10 is 30 percent of the pizza.",
+	},
+	taxi = {
+		"Taxi maths: speed = distance / time. 60 miles in 2 hours is 30 miles an hour.",
+		"Taxi maths: a $2 start fee plus $3 a mile for 4 miles is 2 + 3 x 4 = $14.",
+		"Taxi maths: a 15 percent tip on a $20 ride is $3.",
+		"Map fact: north, east, south, west go clockwise. Never Eat Soggy Waffles.",
+		"Taxi maths: 3 rides of 12 minutes each take 36 minutes.",
+		"Map fact: a map scale of 1 inch to 1 mile means 5 inches on the map is 5 miles.",
+	},
+	bank = {
+		"Money fact: a bank keeps your money safe and pays you a little extra called interest.",
+		"Money fact: $100 at 5 percent interest earns $5 in a year.",
+		"Money fact: saving $5 a week for a year is 5 x 52 = $260.",
+		"Money fact: a budget is a plan for your money: some to spend, some to save, some to share.",
+		"Money fact: 4 quarters, 10 dimes, 20 nickels or 100 pennies all make $1.",
+	},
+	police = {
+		"Detective fact: every fingerprint is different, even on identical twins.",
+		"Law fact: police officers enforce laws, courts decide if a law was broken, and lawmakers write the laws.",
+		"Detective fact: an alibi is proof you were somewhere else when it happened.",
+		"Safety fact: in an emergency in the USA you call 911 and say where you are first.",
+		"Detective fact: evidence is anything that helps prove what really happened.",
+	},
 }
 
 local function tickets(plr)
@@ -159,14 +221,20 @@ local function tickets(plr)
 	return t
 end
 
-type Run = { kind: string, drop: number, marker: BasePart?, label: TextLabel?, deadline: number, allowed: number, hintAt: number, hinted: boolean }
-local runs: { [Player]: Run } = {}
-local rest: { [Player]: number } = {} -- no instant restart while still sitting in the ring
-local served = 0
-
 local function flat(a: Vector3, b: Vector3)
 	return (Vector3.new(a.X, 0, a.Z) - Vector3.new(b.X, 0, b.Z)).Magnitude
 end
+
+local served = 0
+local function fact(kind: string, n: number)
+	local list = FACTS[kind]
+	return list[(served + n) % #list + 1]
+end
+
+-- ---------- Delivery jobs: pizza, taxi, bank ----------
+type Run = { kind: string, drop: number, marker: BasePart?, label: TextLabel?, deadline: number, allowed: number, hintAt: number, hinted: boolean, crashes: number }
+local runs: { [Player]: Run } = {}
+local rest: { [Player]: number } = {} -- no instant restart while still sitting in a ring
 
 local function column(at: Vector3, color: Color3, words: string)
 	local marker = Building.block(folder, "JobDrop", Vector3.new(60, 10, 10), at + Vector3.new(0, 30, 0), color, Enum.Material.Neon, false)
@@ -187,6 +255,10 @@ local function finish(plr: Player)
 	end
 end
 
+local function crashCount(plr: Player): number
+	return plr:GetAttribute("CarCrashes") or 0
+end
+
 local function start(plr: Player, kind: string, from: Vector3)
 	served += 1
 	local pick = (served * 3 + plr.UserId) % #DROPS + 1
@@ -194,68 +266,177 @@ local function start(plr: Player, kind: string, from: Vector3)
 		pick = pick % #DROPS + 1 -- never a job to the place you are standing at
 	end
 	local drop = DROPS[pick]
-	local allowed = math.floor(flat(from, drop.at) / 9 + 30) -- build 63: was /14 + 25, too tight on foot
+	local allowed = math.floor(flat(from, drop.at) / 9 + 30)
 	local now = os.clock()
-	local run: Run = { kind = kind, drop = pick, marker = nil, label = nil, deadline = now + allowed, allowed = allowed, hintAt = now, hinted = false }
+	local run: Run = { kind = kind, drop = pick, marker = nil, label = nil, deadline = now + allowed, allowed = allowed, hintAt = now, hinted = true, crashes = crashCount(plr) }
 	if kind == "pizza" then
-		run.marker, run.label = column(drop.at, Color3.fromRGB(251, 146, 60), "PIZZA HERE")
-		run.hinted = true
+		run.marker, run.label = column(drop.at, ORANGE, "PIZZA HERE")
 		plr:SetAttribute("Coach", "PIZZA RUSH! Get the pizza to " .. drop.name .. " in " .. allowed .. " seconds. Follow the orange column.")
+	elseif kind == "bank" then
+		run.marker, run.label = column(drop.at, GREEN, "PAYROLL HERE")
+		plr:SetAttribute("Coach", "BANK RUN! You are carrying $1,000 of pay to " .. drop.name .. ". Every crash drops a $100 bag. " .. allowed .. " seconds.")
 	else
 		-- Taxi: only a clue at first. Work out the place. The yellow column appears after 15 s.
 		run.allowed = allowed + 15
 		run.deadline = now + run.allowed
 		run.hintAt = now + 15
+		run.hinted = false
 		plr:SetAttribute("Coach", "TAXI! Your passenger says: take me to " .. drop.clue .. ". You have " .. run.allowed .. " seconds.")
 	end
 	runs[plr] = run
 end
 
+local function stepRun(plr: Player, run: Run, pos: Vector3, now: number)
+	local drop = DROPS[run.drop]
+	local left = math.ceil(run.deadline - now)
+	if not run.hinted and now >= run.hintAt then
+		run.hinted = true
+		run.marker, run.label = column(drop.at, YELLOW, "TAXI DROP")
+		plr:SetAttribute("Coach", "Hint: it is " .. drop.name .. ". Follow the yellow column.")
+	end
+	local cash = math.max(0, 1000 - (crashCount(plr) - run.crashes) * 100)
+	if run.label then
+		local word = if run.kind == "pizza" then "PIZZA HERE  " elseif run.kind == "bank" then "PAYROLL $" .. cash .. "  " else "TAXI DROP  "
+		run.label.Text = word .. math.max(0, left) .. " s"
+	end
+	if flat(pos, drop.at) < 11 then
+		local won, praise
+		if run.kind == "taxi" then
+			local noHint = run.marker == nil
+			won = if noHint then 7 else 4
+			praise = (if noHint then "You worked it out with no hint!" else "Passenger delivered!") .. " It was " .. drop.name .. "."
+		elseif run.kind == "bank" then
+			won = 2 + math.floor(cash / 250)
+			praise = "Payroll delivered: $" .. cash .. " of $1,000. That is " .. math.floor(cash / 10) .. " percent."
+		else
+			local quick = (run.deadline - now) > run.allowed * 0.4
+			won = if quick then 5 else 3
+			praise = "Delivered" .. (if quick then ", and FAST!" else "!")
+		end
+		tickets(plr).Value += won
+		plr:SetAttribute("Coach", praise .. " +" .. won .. " tickets. " .. fact(run.kind, run.drop))
+		finish(plr)
+	elseif left <= 0 then
+		local sorry = if run.kind == "pizza" then "The pizza went cold. Drive back through the ring at Pizza Palace to try again."
+			elseif run.kind == "bank" then "Too late, the workers went home. Try again at the Bank."
+			else "The passenger gave up waiting. It was " .. drop.name .. ". Try again at the Taxi Stand."
+		plr:SetAttribute("Coach", sorry)
+		finish(plr)
+	end
+end
+
+-- ---------- Police chase: catch the Cake Bandit (from the app's Undercover Cop) ----------
+-- The bandit's car laps the block round the Hospital and Cyber Lab. Bump it 3 times in your car.
+local LOOP = { Vector3.new(-125, GROUND, -116), Vector3.new(-42, GROUND, -116), Vector3.new(-42, GROUND, -58), Vector3.new(-125, GROUND, -58) }
+type Chase = { car: Model, leg: number, along: number, bumps: number, deadline: number, nextBump: number, speed: number }
+local chases: { [Player]: Chase } = {}
+
+local function banditCar()
+	local model = Instance.new("Model")
+	model.Name = "CakeBandit"
+	local body = Building.block(model, "Body", Vector3.new(6, 1.6, 11), Vector3.new(0, 1.4, 0), Color3.fromRGB(124, 58, 237), smooth, false)
+	Building.block(model, "Cabin", Vector3.new(5, 1.6, 5), Vector3.new(0, 3, 0.5), Color3.fromRGB(30, 27, 75), smooth, false)
+	local cake = Building.block(model, "Cake", Vector3.new(1.6, 3, 3), Vector3.new(0, 4.6, 0.5), Color3.fromRGB(253, 164, 175), smooth, false)
+	cake.Shape = Enum.PartType.Cylinder
+	cake.CFrame = CFrame.new(cake.Position) * CFrame.Angles(0, 0, math.rad(90))
+	Building.block(model, "Cherry", Vector3.new(0.8, 0.8, 0.8), Vector3.new(0, 5.8, 0.5), Color3.fromRGB(220, 38, 38), Enum.Material.Neon, false).Shape = Enum.PartType.Ball
+	for _, x in { -3, 3 } do
+		for _, z in { -3.6, 3.6 } do
+			local wheel = Building.block(model, "Wheel", Vector3.new(0.8, 2.2, 2.2), Vector3.new(x, 1.1, z), Color3.fromRGB(15, 23, 42), smooth, false)
+			wheel.Shape = Enum.PartType.Cylinder
+		end
+	end
+	banner(body, "CAKE BANDIT", Color3.fromRGB(253, 164, 175))
+	model.PrimaryPart = body
+	model.Parent = folder
+	return model
+end
+
+local function endChase(plr: Player)
+	local chase = chases[plr]
+	if chase then
+		chase.car:Destroy()
+		chases[plr] = nil
+		rest[plr] = os.clock() + 4
+	end
+end
+
+local function startChase(plr: Player)
+	served += 1
+	local now = os.clock()
+	chases[plr] = { car = banditCar(), leg = 1, along = 30, bumps = 0, deadline = now + 90, nextBump = now + 2, speed = 24 }
+	plr:SetAttribute("Coach", "POLICE CHASE! The Cake Bandit stole a cake. Bump his purple car 3 times to catch him. 90 seconds.")
+end
+
+local function stepChase(plr: Player, chase: Chase, pos: Vector3, seated: boolean, now: number, dt: number)
+	-- Move the bandit along the loop
+	chase.along += chase.speed * dt
+	local a, b = LOOP[chase.leg], LOOP[chase.leg % #LOOP + 1]
+	local length = (b - a).Magnitude
+	if chase.along >= length then
+		chase.along -= length
+		chase.leg = chase.leg % #LOOP + 1
+		a, b = LOOP[chase.leg], LOOP[chase.leg % #LOOP + 1]
+	end
+	local at = a + (b - a).Unit * chase.along
+	chase.car:PivotTo(CFrame.lookAt(at, at + (b - a)))
+	if now >= chase.nextBump and seated and flat(pos, at) < 10 then
+		chase.bumps += 1
+		chase.nextBump = now + 2.5
+		chase.speed = 24 + chase.bumps * 5 -- he panics and speeds up
+		if chase.bumps >= 3 then
+			tickets(plr).Value += 8
+			plr:SetAttribute("Coach", "CAUGHT! The cake is safe. +8 tickets. " .. fact("police", chase.leg))
+			endChase(plr)
+			return
+		end
+		plr:SetAttribute("Coach", "Bump " .. chase.bumps .. " of 3! He is speeding up. " .. fact("police", chase.bumps))
+	elseif now >= chase.deadline then
+		plr:SetAttribute("Coach", "The Cake Bandit got away with " .. chase.bumps .. " bumps. Try again at the Police station.")
+		endChase(plr)
+	end
+end
+
 Players.PlayerRemoving:Connect(function(plr)
 	finish(plr)
+	endChase(plr)
 	rest[plr] = nil
 end)
 
+local STARTS = { { PICKUP, "pizza" }, { TAXI_PICKUP, "taxi" }, { BANK_PICKUP, "bank" } }
+local last = os.clock()
 task.spawn(function()
 	while true do
-		task.wait(0.25)
+		task.wait(0.1)
 		local now = os.clock()
+		local dt = now - last
+		last = now
 		for _, plr in Players:GetPlayers() do
 			local char = plr.Character
 			local root = char and char:FindFirstChild("HumanoidRootPart")
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
 			if root and root:IsA("BasePart") then
-				local run = runs[plr]
-				if not run then
-					if (rest[plr] or 0) < now then
-						if flat(root.Position, PICKUP) < 7 then
-							start(plr, "pizza", root.Position)
-						elseif flat(root.Position, TAXI_PICKUP) < 7 then
-							start(plr, "taxi", root.Position)
+				local pos = root.Position
+				local run, chase = runs[plr], chases[plr]
+				if run then
+					stepRun(plr, run, pos, now)
+				elseif chase then
+					stepChase(plr, chase, pos, hum ~= nil and hum.SeatPart ~= nil, now, dt)
+				elseif (rest[plr] or 0) < now then
+					if flat(pos, POLICE_PICKUP) < 7 then
+						if hum and hum.SeatPart then
+							startChase(plr)
+						else
+							plr:SetAttribute("Coach", "Police chase needs a car. Get one from the car park and drive through the blue ring.")
+							rest[plr] = now + 6
 						end
-					end
-				else
-					local drop = DROPS[run.drop]
-					local left = math.ceil(run.deadline - now)
-					if not run.hinted and now >= run.hintAt then
-						run.hinted = true
-						run.marker, run.label = column(drop.at, YELLOW, "TAXI DROP")
-						plr:SetAttribute("Coach", "Hint: it is " .. drop.name .. ". Follow the yellow column.")
-					end
-					if run.label then
-						run.label.Text = (if run.kind == "pizza" then "PIZZA HERE  " else "TAXI DROP  ") .. math.max(0, left) .. " s"
-					end
-					if flat(root.Position, drop.at) < 11 then
-						local taxi = run.kind == "taxi"
-						local quick = if taxi then not run.marker else (run.deadline - now) > run.allowed * 0.4
-						local won = if taxi then (if quick then 7 else 4) else (if quick then 5 else 3)
-						tickets(plr).Value += won
-						local facts = if taxi then TAXI_FACTS else FACTS
-						local praise = if taxi then (if quick then "You worked it out with no hint!" else "Passenger delivered!") else ("Delivered" .. (if quick then ", and FAST!" else "!"))
-						plr:SetAttribute("Coach", praise .. " It was " .. drop.name .. ". +" .. won .. " tickets. " .. facts[(served + run.drop) % #facts + 1])
-						finish(plr)
-					elseif left <= 0 then
-						plr:SetAttribute("Coach", if run.kind == "pizza" then "The pizza went cold. Drive back through the ring at Pizza Palace to try again." else "The passenger gave up waiting. It was " .. drop.name .. ". Try again at the Taxi Stand.")
-						finish(plr)
+					else
+						for _, s in STARTS do
+							if flat(pos, s[1]) < 7 then
+								start(plr, s[2], pos)
+								break
+							end
+						end
 					end
 				end
 			end
