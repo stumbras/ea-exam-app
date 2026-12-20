@@ -45,6 +45,7 @@ local function block(parent: Instance?, name: string, size: Vector3, cf: CFrame,
 end
 
 -- ---------- Start pad ----------
+local padLabel: TextLabel? = nil
 local padPos = C + Vector3.new(-9, 0.45, -HALF_Z + 7)
 local pad = block(arena, "BattlePad", Vector3.new(6, 0.3, 6), CFrame.new(padPos), ORANGE, Enum.Material.Neon, false)
 do
@@ -155,7 +156,6 @@ type Game = { plr: Player, tool: Tool, ends: number, hits: number, shots: number
 local game_: Game? = nil
 local again: { [Player]: number } = {}
 local mustLeavePad: { [Player]: boolean } = {} -- build 89: a game restarted at once (play test)
-local padLabel: TextLabel? = nil
 
 local function tickets(plr: Player): IntValue
 	local d = plr:FindFirstChild("AppData")
