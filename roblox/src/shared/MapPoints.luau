@@ -27,6 +27,7 @@ MapPoints.list = {
 	{ name = "Colorado", icon = "⛰️", x = -230, z = 60, color = rgb(22, 101, 52), mission = true, tip = "Snowy mountains, pine forest, lake" },
 	{ name = "New York", icon = "🗽", x = -450, z = 330, color = rgb(250, 204, 21), mission = true, tip = "Skyscrapers, Big Square facts, City Park" },
 	{ name = "Sky Tower", icon = "🛗", x = -535, z = 456, color = rgb(59, 130, 246), mission = true, tip = "Quiz elevator to the top" },
+	{ name = "Ticket Shop", icon = "🛍️", x = 22, z = -22, color = rgb(236, 72, 153), mission = true, tip = "Spend tickets: car paint, pets, trail" },
 	{ name = "Subway", icon = "🚇", x = -20, z = -22, color = rgb(74, 222, 128), mission = true, tip = "Fast travel to every region" },
 	{ name = "Seashell Hunt", icon = "🐚", x = -20, z = -660, color = rgb(251, 207, 232), mission = true, tip = "Florida beach: find 10 shells" },
 	{ name = "Tree Ring Lab", icon = "🌲", x = 0, z = 600, color = rgb(222, 184, 135), mission = true, tip = "California: how old is the tree?" },

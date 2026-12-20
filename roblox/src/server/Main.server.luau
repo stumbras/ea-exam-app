@@ -69,6 +69,9 @@ type Profile = {
 	gemsSpent: number?,
 	planStep: number?,
 	planDay: number?,
+	-- Build 87: Ticket Shop (Shop.server.luau)
+	owned: { [string]: boolean }?,
+	equip: { [string]: any }?,
 }
 local profiles: { [Player]: Profile } = {}
 local rounds: { [Player]: any } = {}
@@ -160,6 +163,19 @@ local function collectApp(plr: Player, p: Profile)
 		end
 	end
 	p.skyDone = sky
+	local owned = p.owned or {}
+	for k, v in plr:GetAttributes() do
+		if string.sub(k, 1, 6) == "Owned_" and v == true then
+			owned[string.sub(k, 7)] = true
+		end
+	end
+	p.owned = owned
+	p.equip = {
+		paint = plr:GetAttribute("Equip_Paint"),
+		pet = plr:GetAttribute("Equip_Pet"),
+		glow = plr:GetAttribute("Equip_Glow") == true,
+		trail = plr:GetAttribute("Equip_Trail") == true,
+	}
 end
 
 -- Put saved island data back on the player when they join.
@@ -182,6 +198,18 @@ local function restoreApp(plr: Player, p: Profile)
 	for id in p.skyDone or {} do
 		plr:SetAttribute("SkyDone_" .. id, true)
 	end
+	for id in p.owned or {} do
+		plr:SetAttribute("Owned_" .. id, true)
+	end
+	local equip = p.equip or {}
+	if type(equip.paint) == "string" then
+		plr:SetAttribute("Equip_Paint", equip.paint)
+	end
+	if type(equip.pet) == "string" then
+		plr:SetAttribute("Equip_Pet", equip.pet)
+	end
+	plr:SetAttribute("Equip_Glow", equip.glow == true)
+	plr:SetAttribute("Equip_Trail", equip.trail == true)
 end
 
 local function save(plr: Player)
