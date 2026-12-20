@@ -43,3 +43,20 @@ jobs:
         run: rojo build default.project.json -o BecomingGenius.rbxl && ls -la BecomingGenius.rbxl
       - uses: actions/upload-artifact@v4
         with: { name: BecomingGenius-place, path: roblox/BecomingGenius.rbxl }
+      # Publishes the tested place to the live game. Runs only on main, only when the owner has
+      # added the ROBLOX_API_KEY secret (Open Cloud key with place publish access). The key is never printed.
+      # Place 125028195410450, universe 10789623423 (public ids, not secrets).
+      # Roll back: Creator Dashboard > the game > Places > Version History > restore the previous version.
+      - name: Publish to Roblox (live game)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        working-directory: roblox
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: |
+          if [ -z "$ROBLOX_API_KEY" ]; then echo "No ROBLOX_API_KEY secret yet: skipping publish."; exit 0; fi
+          code=$(curl -sS -o publish.json -w '%{http_code}' -X POST \
+            -H "x-api-key: $ROBLOX_API_KEY" -H "Content-Type: application/octet-stream" \
+            --data-binary @BecomingGenius.rbxl \
+            "https://apis.roblox.com/universes/v1/10789623423/places/125028195410450/versions?versionType=Published")
+          echo "HTTP $code"; cat publish.json; echo
+          [ "$code" = "200" ] || { echo "Publish failed."; exit 1; }
