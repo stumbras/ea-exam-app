@@ -179,7 +179,7 @@ RunService.Heartbeat:Connect(function(dt)
 		if cam then
 			cam.CameraSubject = root
 			cam.CameraType = Enum.CameraType.Scriptable
-			cam.CFrame = CFrame.new((root.CFrame * CFrame.new(0, 9, 28)).Position, root.Position)
+			cam.CFrame = CFrame.new((root.CFrame * CFrame.new(0, 7, 20)).Position, root.Position)
 		end
 		Hud.set("sky", true) -- hides the radio bar and the Battle button while flying
 	end
@@ -188,7 +188,7 @@ RunService.Heartbeat:Connect(function(dt)
 	-- and eases into place so turns feel smooth.
 	local chaseCam = workspace.CurrentCamera
 	if chaseCam and chaseCam.CameraType == Enum.CameraType.Scriptable then
-		local eye = (root.CFrame * CFrame.new(0, 9, 28)).Position
+		local eye = (root.CFrame * CFrame.new(0, 7, 20)).Position
 		local look = (root.CFrame * CFrame.new(0, 2, -14)).Position
 		chaseCam.CFrame = chaseCam.CFrame:Lerp(CFrame.new(eye, look), math.clamp(stepDt * 6, 0, 1))
 	end
