@@ -20,7 +20,7 @@ fireEv.Parent = remotes
 
 local GROUND = 2
 local C = Vector3.new(70, GROUND, 140) -- arena centre (same as LaserTag.server.luau)
-local HALF_X, HALF_Z = 22, 18
+local HALF_Z = 18
 local ROUND = 90
 local ORANGE = Color3.fromRGB(249, 115, 22)
 local RED = Color3.fromRGB(239, 68, 68)
