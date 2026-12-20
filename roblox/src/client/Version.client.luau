@@ -27,3 +27,18 @@ label.Parent = gui
 local corner = Instance.new("UICorner")
 corner.CornerRadius = UDim.new(0, 8)
 corner.Parent = label
+
+-- Build 41: turn off Roblox's own "self view" window (the avatar face box in the top left).
+-- It is a Roblox feature for camera chat, not part of this game, and it covers the screen on phones.
+task.spawn(function()
+	local StarterGui = game:GetService("StarterGui")
+	for _ = 1, 6 do
+		local ok = pcall(function()
+			StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.SelfView, false)
+		end)
+		if ok then
+			break
+		end
+		task.wait(1)
+	end
+end)
