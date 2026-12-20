@@ -204,8 +204,9 @@ end)
 
 local openBtn = Instance.new("TextButton")
 openBtn.Parent = gui
-openBtn.Size = UDim2.fromOffset(140, 50)
-openBtn.Position = UDim2.new(1, -160, 1, -70)
+-- Build 48: smaller and up in the top right. It used to sit on top of the jump button.
+openBtn.Size = UDim2.fromOffset(104, 38)
+openBtn.Position = UDim2.new(1, -116, 0, 58)
 openBtn.BackgroundColor3 = Color3.fromRGB(250, 204, 21)
 openBtn.Text = "Battle"
 openBtn.TextScaled = true
