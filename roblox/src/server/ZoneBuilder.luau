@@ -55,9 +55,9 @@ function ZoneBuilder.buildAll()
 		Polish.atmosphere()
 	end)
 	Polish.learningPath(folder)
-	Polish.sign("Math Arena →", Vector3.new(40, 5, 0), folder, Color3.fromRGB(239, 68, 68))
-	Polish.sign("Brain Battle ←", Vector3.new(-40, 5, 0), folder, Color3.fromRGB(59, 130, 246))
-	Polish.sign("Circuit Lab ↑", Vector3.new(0, 5, 40), folder, Color3.fromRGB(34, 197, 94))
+	Polish.sign("Math Arena →", Vector3.new(42, 5, 12.5), folder, Color3.fromRGB(239, 68, 68))
+	Polish.sign("Brain Battle ←", Vector3.new(-44, 5, -13), folder, Color3.fromRGB(59, 130, 246))
+	Polish.sign("Circuit Lab ↑", Vector3.new(11, 5, 45), folder, Color3.fromRGB(34, 197, 94))
 	Polish.sign("Space Explorer →", Vector3.new(60, 5, 40), folder)
 
 	-- Paths so every zone can be reached by following stone, not by guessing (build 21).
@@ -75,7 +75,7 @@ function ZoneBuilder.buildAll()
 		{ v(-100, 0), v(-111, 0) }, -- Brain Battle to the EV road
 		{ v(-129, 0), v(-153, 0) }, -- EV road to Volt Drive
 		{ v(0, 36), v(0, 62) }, -- Shorts pad to Circuit Lab
-		{ v(16, 62), v(16, 92) }, -- past Circuit Lab to Career Paths
+		{ v(20, 59), v(20, 88) }, -- past Circuit Lab to Career Paths
 		{ v(0, 100), v(0, 109), 3 }, -- Career Paths to Career Sims
 		{ v(0, 115), v(0, 130), 3 }, -- Career Sims to the Fight Arena
 		{ v(44, 98), v(55, 99), 3 }, -- Career Paths to Word Tower
@@ -92,14 +92,15 @@ function ZoneBuilder.buildAll()
 		{ v(-141, 60), v(-85, 60), 11 }, -- North Street, west half: ring to City Street
 		{ v(-91, 54), v(0, 54), 9 }, -- North Street: City Street to Lab Lane
 		{ v(-85, 40), v(-85, 120), 7 }, -- City Street, laid over the old sunken city road
-		{ v(0, 59), v(21.5, 59), 4 }, -- Lab Lane round the corner into Career Road
-		{ v(16, 70), v(98, 70), 11 }, -- Space Street: Career Road to the ring
-		{ v(98, -58), v(98, 70), 11 }, -- Ring Road, east side
+		{ v(0, 59), v(28, 59), 4 }, -- Lab Lane round the corner into Career Road
+		{ v(20, 70), v(98, 70), 11 }, -- Space Street: Career Road to the ring
+		{ v(98, -116), v(98, 70), 11 }, -- Ring Road, east side
 		{ v(-141, -58), v(-42, -58), 11 }, -- South Street, west half
 		{ v(42, -58), v(98, -58), 11 }, -- South Street, east half
 		{ v(-42, -116), v(-42, -48), 11 }, -- Park Street: car park down to Ocean Drive
 		{ v(42, -116), v(42, -34), 11 }, -- Pilot Street: Sky Pilot pad down to Ocean Drive
-		{ v(-42, -116), v(42, -116), 11 }, -- Ocean Drive, round the back of the World Explorer map
+		{ v(-125, -116), v(98, -116), 11 }, -- Ocean Drive: the long south street, Genius Town buildings along it (build 60)
+		{ v(-125, -116), v(-125, -58), 11 }, -- Harbor Street: Ocean Drive up to South Street
 	}
 	for _, r in routes do
 		Polish.path(r[1], r[2], paths, r[3])
@@ -116,6 +117,8 @@ function ZoneBuilder.buildAll()
 		{ 64, 96, -46, 46 }, { -106, -54, -26, 26 }, { -36, 36, -111, -59 }, { -26, 26, -62, -24 }, { -18, 18, 56, 84 },
 		{ -50, 50, 84, 120 }, { -34, 34, 118, 176 }, { 49, 71, 89, 111 }, { -120, -48, 34, 126 }, { -135, -105, -56, 56 },
 		{ -173, -147, -36, 36 }, { 100, 140, 60, 100 }, { 104, 236, -46, 62 }, { -160, -100, -6, 6 }, { -85, -16, 34, 66 }, { 84, 114, 34, 74 }, { 8, 24, 56, 98 },
+		-- build 60: Ocean Drive ends, Harbor Street and the Genius Town buildings
+		{ -137, 110, -128, -104 }, { -137, -113, -128, -46 }, { -116, -50, -106, -78 }, { 54, 86, -106, -78 }, { -97, -67, -50, -26 }, { 8, 32, 56, 92 },
 		-- build 58 streets
 		{ -153, -129, -70, 72 }, { -153, -75, 48, 72 }, { -95, 8, 44, 64 }, { 8, 110, 58, 82 }, { 86, 110, -70, 82 },
 		{ -153, -30, -70, -46 }, { 30, 110, -70, -46 }, { -54, -30, -128, -40 }, { 30, 54, -128, -26 }, { -54, 54, -128, -104 },

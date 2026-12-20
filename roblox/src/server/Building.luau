@@ -50,7 +50,7 @@ function Building.make(parent: Instance, o: Options)
 		-- A real room: four thin walls with a doorway you walk through, a floor level with the
 		-- street, a ceiling and a lamp. Callers put furniture and the game pad inside.
 		local t = 0.6
-		local doorW, doorH = 5, 7.5
+		local doorW, doorH = 7, 8 -- build 60: wide enough to walk in without lining up
 		local floorTop = 0.85 -- above base: level with the streets
 		local concrete = Enum.Material.Concrete
 		walls = block(folder, "WallBack", Vector3.new(w, h, t), base + Vector3.new(0, h / 2, d / 2 - t / 2), o.wall, concrete, true)
@@ -68,7 +68,7 @@ function Building.make(parent: Instance, o: Options)
 		block(folder, "DoorFrameTop", Vector3.new(doorW + 0.4, 0.4, 0.8), Vector3.new(base.X, base.Y + floorTop + doorH, front), glass, Enum.Material.Neon, false)
 		local lamp = block(folder, "CeilingLamp", Vector3.new(3, 0.3, 3), base + Vector3.new(0, math.min(h - 0.7, 11), 0), Color3.fromRGB(254, 249, 195), Enum.Material.Neon, false)
 		local glow = Instance.new("PointLight")
-		glow.Range = 26
+		glow.Range = 40
 		glow.Brightness = 1.4
 		glow.Parent = lamp
 	else
@@ -77,7 +77,7 @@ function Building.make(parent: Instance, o: Options)
 		block(folder, "DoorGlass", Vector3.new(2.2, 2.2, 0.32), Vector3.new(base.X, base.Y + 3.4, front - 0.12), glass, Enum.Material.Neon, false)
 	end
 	block(folder, "Roof", Vector3.new(w + 1.6, 0.8, d + 1.6), base + Vector3.new(0, h + 0.4, 0), o.roof, smooth, false)
-	block(folder, "Step", Vector3.new(5, 0.5, 2), Vector3.new(base.X, base.Y + 0.25, front - 1), Color3.fromRGB(148, 163, 184), Enum.Material.Concrete, false)
+	block(folder, "Step", Vector3.new(if o.enter then 8 else 5, 0.5, 2), Vector3.new(base.X, base.Y + 0.25, front - 1), Color3.fromRGB(148, 163, 184), Enum.Material.Concrete, false)
 
 	-- Windows: one row per floor, skipping the door on the ground floor
 	local floors = o.floors or math.max(1, math.floor((h - 2) / 5))
@@ -88,7 +88,7 @@ function Building.make(parent: Instance, o: Options)
 		if y < base.Y + h - 1.4 then
 			for c = 1, cols do
 				local x = base.X - (w - 2) / 2 + gap * (c - 0.5)
-				if not (floor == 1 and math.abs(x - base.X) < (if o.enter then 3.6 else 2.6)) and not (o.enter and floor == 2 and math.abs(x - base.X) < 6) then
+				if not (floor == 1 and math.abs(x - base.X) < (if o.enter then 4.8 else 2.6)) and not (o.enter and floor == 2 and math.abs(x - base.X) < 7) then
 					block(folder, "Window", Vector3.new(1.8, 2, 0.3), Vector3.new(x, y, front - 0.1), glass, Enum.Material.Neon, false)
 				end
 			end

@@ -115,7 +115,7 @@ function Polish.path(a: Vector3, b: Vector3, parent: Instance, width: number?)
 	p.Name = "Path"
 	p.Anchored = true
 	p.CanCollide = false
-	p.Size = Vector3.new((width or 6) + 5, 0.3, length)
+	p.Size = Vector3.new((width or 11) + 5, 0.3, length) -- build 60: every street is 16 wide unless a route says otherwise
 	p.CFrame = CFrame.lookAt((from + to) / 2, to)
 	p.Color = Color3.fromRGB(63, 63, 70)
 	p.Material = Enum.Material.Asphalt

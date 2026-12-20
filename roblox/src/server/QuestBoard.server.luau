@@ -8,7 +8,7 @@ local function build()
 	local board = Instance.new("Part")
 	board.Name = "QuestBoard"
 	board.Size = Vector3.new(10, 6, 1)
-	board.Position = Vector3.new(-34, 4, 6)
+	board.Position = Vector3.new(-34, 4, 13) -- build 60: off the widened Battle Avenue
 	board.Anchored = true
 	board.Color = Color3.fromRGB(30, 27, 75)
 	board.Material = Enum.Material.SmoothPlastic
