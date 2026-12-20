@@ -56,7 +56,7 @@ function ZoneBuilder.buildAll()
 	end)
 	Polish.learningPath(folder)
 	Polish.sign("Math Arena →", Vector3.new(42, 5, 12.5), folder, Color3.fromRGB(239, 68, 68))
-	Polish.sign("Brain Battle ←", Vector3.new(-44, 5, -13), folder, Color3.fromRGB(59, 130, 246))
+	Polish.sign("Brain Battle ←", Vector3.new(-57, 5, -11), folder, Color3.fromRGB(59, 130, 246))
 	Polish.sign("Circuit Lab ↑", Vector3.new(11, 5, 45), folder, Color3.fromRGB(34, 197, 94))
 	Polish.sign("Space Explorer →", Vector3.new(60, 5, 40), folder)
 

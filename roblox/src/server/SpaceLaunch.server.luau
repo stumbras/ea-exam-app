@@ -140,7 +140,7 @@ local function ride(plr: Player)
 	-- Back to Earth: unstrap and land softly beside the pad, then the rocket resets.
 	weld:Destroy()
 	if root.Parent then
-		root.CFrame = CFrame.new(bodyHome.Position + Vector3.new(0, 4, -18))
+		root.CFrame = CFrame.new(bodyHome.Position.X, 5, bodyHome.Position.Z - 18) -- build 89: on the ground, not in the air
 		root.AssemblyLinearVelocity = Vector3.zero
 	end
 	if hum.Parent then
@@ -148,6 +148,7 @@ local function ride(plr: Player)
 	end
 	plr:SetAttribute("OnJob", false)
 	plr:SetAttribute("GoText", nil)
+	task.wait(0.8)
 	say(plr, "Welcome back to Earth! Tap the rocket to fly again.")
 	place(0)
 	task.wait(2)

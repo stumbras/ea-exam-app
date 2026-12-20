@@ -62,6 +62,7 @@ do
 	label.TextStrokeTransparency = 0
 	label.Text = "⚡ BATTLE vs BOTS"
 	label.Parent = gui
+	padLabel = label
 end
 
 -- ---------- Bots ----------
@@ -77,7 +78,12 @@ local function makeBot(i: number): Bot
 	local model = Instance.new("Model")
 	model.Name = "LaserBot"
 	local at = C + SPAWNS[i]
-	local root = block(model, "Body", Vector3.new(2.6, 3, 1.6), CFrame.new(at + Vector3.new(0, 2.2, 0)), RED, smooth, true)
+	local root = block(model, "Body", Vector3.new(2.6, 3, 1.6), CFrame.new(at + Vector3.new(0, 2.2, 0)), RED, Enum.Material.Neon, true)
+	local light = Instance.new("PointLight") -- build 89: bots could not be seen at dusk (play test)
+	light.Color = RED
+	light.Range = 12
+	light.Brightness = 2
+	light.Parent = root
 	local head = block(model, "Head", Vector3.new(2, 1.6, 1.6), CFrame.new(at + Vector3.new(0, 4.6, 0)), Color3.fromRGB(226, 232, 240), smooth, true)
 	local visor = block(model, "Visor", Vector3.new(1.6, 0.5, 0.2), CFrame.new(at + Vector3.new(0, 4.7, -0.85)), CYAN, Enum.Material.Neon, false)
 	local antenna = block(model, "Antenna", Vector3.new(0.2, 1.2, 0.2), CFrame.new(at + Vector3.new(0, 6, 0)), DARK, smooth, false)
@@ -135,6 +141,7 @@ end
 
 local function setBotLook(b: Bot, tagged: boolean)
 	b.root.Color = if tagged then GREY else RED
+	b.root.Material = if tagged then smooth else Enum.Material.Neon
 	b.visor.Color = if tagged then DARK else CYAN
 	local gui = b.root:FindFirstChild("Tag")
 	local label = gui and gui:FindFirstChildWhichIsA("TextLabel")
@@ -147,6 +154,8 @@ end
 type Game = { plr: Player, tool: Tool, ends: number, hits: number, shots: number, tagged: number, lastFire: number, slowUntil: number }
 local game_: Game? = nil
 local again: { [Player]: number } = {}
+local mustLeavePad: { [Player]: boolean } = {} -- build 89: a game restarted at once (play test)
+local padLabel: TextLabel? = nil
 
 local function tickets(plr: Player): IntValue
 	local d = plr:FindFirstChild("AppData")
@@ -204,6 +213,10 @@ local function startGame(plr: Player)
 	local now = os.clock()
 	game_ = { plr = plr, tool = tool, ends = now + ROUND, hits = 0, shots = 0, tagged = 0, lastFire = 0, slowUntil = 0 }
 	arena:SetAttribute("Battle", true)
+	mustLeavePad[plr] = true
+	if padLabel then
+		padLabel.Visible = false
+	end
 	for i, b in bots do
 		b.at = C + SPAWNS[i]
 		b.out = 0
@@ -222,6 +235,9 @@ local function endGame()
 	end
 	game_ = nil
 	arena:SetAttribute("Battle", false)
+	if padLabel then
+		padLabel.Visible = true
+	end
 	for _, b in bots do
 		b.model.Parent = nil
 	end
@@ -233,13 +249,14 @@ local function endGame()
 	if hum then
 		hum.WalkSpeed = 16
 	end
-	again[plr] = os.clock() + 8
+	again[plr] = os.clock() + 12
 	if plr.Parent then
 		local pct = if g.shots > 0 then math.floor(g.hits / g.shots * 100) else 0
 		local won = math.min(6, g.hits // 2)
 		tickets(plr).Value += won
 		plr:SetAttribute("OnJob", false)
 		plr:SetAttribute("GoText", nil)
+		plr:SetAttribute("FlashText", "⚡ BATTLE OVER: " .. g.hits .. " bots tagged, " .. pct .. "% of shots hit. +" .. won .. " tickets")
 		plr:SetAttribute("Coach", "⚡ BATTLE OVER! You tagged " .. g.hits .. " bots, they tagged you " .. g.tagged .. " times. You hit " .. g.hits .. " of " .. g.shots .. " shots: " .. g.hits .. " / " .. g.shots .. " = " .. pct .. " percent. +" .. won .. " tickets.")
 	end
 end
@@ -280,6 +297,24 @@ fireEv.OnServerEvent:Connect(function(plr, target)
 	beam(if handle and handle:IsA("BasePart") then handle.Position else from, to, CYAN)
 	g.shots += 1
 	local bot = hit and botOf(hit.Instance)
+	if not bot then
+		-- build 89: aiming at a bot's name label or its edge still counts (play test: 0 of 8 hit).
+		-- A bot counts when the shot passes within 3.5 studs of it and nothing solid is in between.
+		local best = math.huge
+		local unit = dir.Unit
+		for _, b in bots do
+			if b.out <= 0 then
+				local centre = b.at + Vector3.new(0, 3, 0)
+				local along = (centre - from):Dot(unit)
+				local miss = ((from + unit * along) - centre).Magnitude
+				local blocked = hit ~= nil and (hit.Position - from).Magnitude < along - 3
+				if along > 0 and along < 150 and miss < 3.5 and not blocked and miss < best then
+					best = miss
+					bot = b
+				end
+			end
+		end
+	end
 	if bot and bot.out <= 0 then
 		g.hits += 1
 		bot.out = 3
@@ -298,9 +333,17 @@ task.spawn(function()
 		local g = game_
 		if g then
 			local hum, root = humanoidOf(g.plr)
-			if not g.plr.Parent or not hum or now >= g.ends then
+			local away = root ~= nil and (math.abs(root.Position.X - C.X) > 24 or math.abs(root.Position.Z - C.Z) > 20)
+			if not g.plr.Parent or not hum or now >= g.ends or away then
 				endGame()
 			else
+				-- the hotbar is hidden, so keep the blaster in hand
+				local char = g.plr.Character
+				if char and g.tool.Parent ~= char then
+					pcall(function()
+						(hum :: Humanoid):EquipTool(g.tool)
+					end)
+				end
 				hum.WalkSpeed = if now < g.slowUntil then 6 else 16
 				g.plr:SetAttribute("GoText", "⚡ Tag the red bots!  Tagged: " .. g.hits .. "  ·  " .. math.ceil(g.ends - now) .. " s")
 				for _, b in bots do
@@ -354,7 +397,10 @@ task.spawn(function()
 				local _, root = humanoidOf(plr)
 				if root and (again[plr] or 0) < now and not arena:GetAttribute("QuizOn") and not plr:GetAttribute("OnJob") then
 					local d = root.Position - padPos
-					if math.abs(d.X) < 3.5 and math.abs(d.Z) < 3.5 then
+					local onPad = math.abs(d.X) < 3.5 and math.abs(d.Z) < 3.5
+					if not onPad then
+						mustLeavePad[plr] = nil
+					elseif not mustLeavePad[plr] then
 						startGame(plr)
 						break
 					end
@@ -366,6 +412,7 @@ end)
 
 Players.PlayerRemoving:Connect(function(plr)
 	again[plr] = nil
+	mustLeavePad[plr] = nil
 	if game_ and game_.plr == plr then
 		endGame()
 	end

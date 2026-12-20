@@ -150,7 +150,10 @@ local function ringAt(name, at, color, words)
 	ring.Shape = Enum.PartType.Cylinder
 	ring.CFrame = CFrame.new(ring.Position) * CFrame.Angles(0, 0, math.rad(90))
 	ring.Transparency = 0.35
-	banner(ring, words, color)
+	local label = banner(ring, words, color)
+	local gui = label.Parent :: BillboardGui
+	gui.MaxDistance = 110 -- build 89: ring labels piled into one strip at spawn (play test)
+	gui.AlwaysOnTop = false
 end
 ringAt("PizzaPickup", PICKUP, ORANGE, "PIZZA RUSH: pull up here")
 ringAt("TaxiPickup", TAXI_PICKUP, YELLOW, "TAXI DRIVER: pull up here")
@@ -527,12 +530,14 @@ local function stepChase(plr: Player, chase: Chase, pos: Vector3, seated: boolea
 			local won = if plr:GetAttribute("Disguise") == "lawyer" then 10 else 8 -- the lawyer wins the case too
 			tickets(plr).Value += won
 			plr:SetAttribute("Coach", "CAUGHT! The cake is safe. +" .. won .. " tickets. " .. fact("police", chase.leg))
+			plr:SetAttribute("FlashText", "🚓 CAUGHT! +" .. won .. " tickets")
 			endChase(plr)
 			return
 		end
 		plr:SetAttribute("Coach", "Bump " .. chase.bumps .. " of 3! He is speeding up. " .. fact("police", chase.bumps))
 	elseif now >= chase.deadline then
 		plr:SetAttribute("Coach", "The Cake Bandit got away with " .. chase.bumps .. " bumps. Try again at the Police station.")
+		plr:SetAttribute("FlashText", "🚓 The Cake Bandit got away! " .. chase.bumps .. " of 3 bumps.")
 		endChase(plr)
 	end
 end
@@ -636,11 +641,14 @@ task.spawn(function()
 					stepChase(plr, chase, pos, hum ~= nil and hum.SeatPart ~= nil, now, dt)
 				elseif (rest[plr] or 0) < now then
 					if bandit and flat(pos, bandit) < 24 and (banditRest[plr] or 0) < now then
-						if hum and hum.SeatPart then
+						-- build 89: only the police car starts a chase here (any car started it by accident)
+						local seat = hum and hum.SeatPart
+						local inPolice = seat ~= nil and seat.Parent ~= nil and seat.Parent.Name == "PoliceCar"
+						if inPolice then
 							startChase(plr)
 						else
-							plr:SetAttribute("Coach", "That's the Cake Bandit! Get a car to chase him. The police car is across from the station.")
-							rest[plr] = now + 8
+							plr:SetAttribute("Coach", "That's the Cake Bandit! Chase him in the POLICE CAR across from the station, or pull up on the blue ring.")
+							banditRest[plr] = now + 20
 						end
 					elseif flat(pos, RACE_PICKUP) < 4.5 then
 						if hum and hum.SeatPart then

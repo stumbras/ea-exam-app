@@ -18,6 +18,13 @@ local Hud = require(script.Parent:WaitForChild("Hud"))
 local press = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("ScreenPress") :: RemoteEvent
 
 local player = Players.LocalPlayer
+-- Build 89: the Roblox player list covered the objective line, and the hotbar covered the radio
+-- (play test). The game has no other tools, so the Laser Blaster is equipped by the server.
+pcall(function()
+	local StarterGui = game:GetService("StarterGui")
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
+end)
 local GROUND = 2
 local GOLD = Color3.fromRGB(250, 204, 21)
 local INK = Color3.fromRGB(15, 23, 42)
@@ -348,8 +355,45 @@ local function clearLine()
 	routeLayer:ClearAllChildren()
 end
 
+-- A flat arrow (two bars in a V) lying on the road, pointing the way to go.
+local function chevron(at: Vector3, dir: Vector3, color: Color3)
+	for _, side in { -1, 1 } do
+		local bar = Instance.new("Part")
+		bar.Anchored = true
+		bar.CanCollide = false
+		bar.CanQuery = false
+		bar.CanTouch = false
+		bar.CastShadow = false
+		bar.Material = Enum.Material.Neon
+		bar.Color = color
+		bar.Size = Vector3.new(0.7, 0.14, 3)
+		bar.CFrame = CFrame.lookAt(at, at + dir) * CFrame.Angles(0, math.rad(35 * side), 0) * CFrame.new(0, 0, 1.2)
+		bar.Parent = lineFolder
+	end
+end
+
 local function drawLine(path, color: Color3)
 	clearLine()
+	-- build 89: arrows on the first stretch of the route show which way to go (play test)
+	local arrowLeft = 160
+	local step = 10
+	local carry = 6
+	for k = 2, #path do
+		local a, b = path[k - 1], path[k]
+		local from = Vector3.new(a.x, GROUND + 0.55, a.z)
+		local to = Vector3.new(b.x, GROUND + 0.55, b.z)
+		local len = (to - from).Magnitude
+		if len > 0.5 and arrowLeft > 0 then
+			local dir = (to - from).Unit
+			local d = carry
+			while d < len and arrowLeft > 0 do
+				chevron(from + dir * d, dir, color)
+				d += step
+				arrowLeft -= step
+			end
+			carry = d - len
+		end
+	end
 	for k = 2, #path do
 		local a, b = path[k - 1], path[k]
 		local from = Vector3.new(a.x, GROUND + 0.45, a.z)
@@ -390,6 +434,16 @@ local function target(): (Vector3?, string?, Color3)
 	end
 	return nil, nil, GOLD
 end
+
+local flashText = ""
+local flashUntil = 0
+player:GetAttributeChangedSignal("FlashText"):Connect(function()
+	local t = player:GetAttribute("FlashText")
+	if type(t) == "string" and t ~= "" then
+		flashText = t
+		flashUntil = os.clock() + 6
+	end
+end)
 
 local lastTarget: Vector3? = nil
 local lastFrom: Vector3? = nil
@@ -435,6 +489,9 @@ RunService.RenderStepped:Connect(function()
 
 	local at, text, color = target()
 	local now = os.clock()
+	if now < flashUntil then
+		text = flashText -- build 89: show how a job ended (chase lost, battle score) for a few seconds
+	end
 	if pick and (Vector3.new(pos.X, 0, pos.Z) - Vector3.new(pick.at.X, 0, pick.at.Z)).Magnitude < 12 then
 		pick = nil
 		arrived = now + 3

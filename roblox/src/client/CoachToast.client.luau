@@ -15,8 +15,8 @@ gui.Parent = player:WaitForChild("PlayerGui")
 
 local toast = Instance.new("TextLabel")
 toast.Name = "Toast"
-toast.AnchorPoint = Vector2.new(0.5, 1)
-toast.Position = UDim2.new(0.5, 0, 1, -100)
+toast.AnchorPoint = Vector2.new(0.5, 0)
+toast.Position = UDim2.new(0.5, 0, 0, 48) -- build 89: was hidden under the radio bar at the bottom (play test)
 toast.Size = UDim2.fromOffset(460, 54)
 toast.BackgroundColor3 = Color3.fromRGB(30, 27, 75)
 toast.BackgroundTransparency = 0.1

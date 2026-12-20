@@ -249,9 +249,9 @@ streetName(122, -126.5, "OCEAN DRIVE", false)
 streetName(52.5, -75, "PILOT STREET", true)
 
 do
-	local pole = block(nil, "SignPole", Vector3.new(0.35, 6, 0.35), Vector3.new(-45, GROUND + 3, -10.5), STEEL, Enum.Material.Metal)
+	local pole = block(nil, "SignPole", Vector3.new(0.35, 6, 0.35), Vector3.new(-62, GROUND + 3, -18), STEEL, Enum.Material.Metal) -- build 89: off the car park exit
 	local model = furniture("SpeedSignPost", pole)
-	local limit = block(model, "SpeedSign", Vector3.new(2.4, 3, 0.3), Vector3.new(-45, GROUND + 6.8, -10.5), Color3.fromRGB(248, 250, 252), Enum.Material.SmoothPlastic)
+	local limit = block(model, "SpeedSign", Vector3.new(2.4, 3, 0.3), Vector3.new(-62, GROUND + 6.8, -18), Color3.fromRGB(248, 250, 252), Enum.Material.SmoothPlastic)
 	words(limit, "SPEED\nLIMIT\n25", BLACK)
 end
 

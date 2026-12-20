@@ -8,7 +8,7 @@ local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 
 local DAY_MINUTES = 10 -- real minutes for 6:00 to 19:00
-local NIGHT_SPEEDUP = 2 -- the night (19:00 to 6:00) runs this much faster than the day
+local NIGHT_SPEEDUP = 3 -- build 89: nights were too long and too dark (play test) -- the night (19:00 to 6:00) runs this much faster than the day
 local HOURS_PER_SECOND = 13 / (DAY_MINUTES * 60)
 
 local function isNight(clock: number): boolean
@@ -17,9 +17,9 @@ end
 
 -- Night must still be playable: lift the ambient light so roads and cars stay easy to see.
 local DAY_OUT = Color3.fromRGB(140, 150, 170)
-local NIGHT_OUT = Color3.fromRGB(70, 82, 125)
+local NIGHT_OUT = Color3.fromRGB(120, 130, 175)
 local DAY_AMB = Color3.fromRGB(90, 96, 120)
-local NIGHT_AMB = Color3.fromRGB(60, 66, 100)
+local NIGHT_AMB = Color3.fromRGB(105, 110, 150)
 
 local function darkness(clock: number): number
 	-- 0 in full day, 1 in full night, smooth through dusk (18-20) and dawn (5-7)
@@ -77,7 +77,7 @@ local function apply(clock: number)
 	local k = darkness(clock)
 	Lighting.OutdoorAmbient = DAY_OUT:Lerp(NIGHT_OUT, k)
 	Lighting.Ambient = DAY_AMB:Lerp(NIGHT_AMB, k)
-	Lighting.Brightness = 2.4 - k * 0.8
+	Lighting.Brightness = 2.4 - k * 0.4
 	local night = k > 0.5
 	for _, glow in lamps do
 		glow.Brightness = 0.8 + k * 2.6

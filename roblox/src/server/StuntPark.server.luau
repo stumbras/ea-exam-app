@@ -119,7 +119,7 @@ for row = 0, 3 do
 		loose(pins, pin)
 	end
 end
-sign(PIN_AT + Vector3.new(-6, 0, 0), "🎳 Knock down all 10 pins!", Color3.fromRGB(248, 250, 252))
+sign(PIN_AT + Vector3.new(-6, 0, 0), "🎳 DRIVE a car into the pins: knock all 10 down!", Color3.fromRGB(248, 250, 252))
 
 local FACTS = {
 	"Physics fact: a moving car has momentum (mass x speed). More momentum knocks down more pins.",

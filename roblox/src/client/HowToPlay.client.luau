@@ -64,13 +64,13 @@ title.Text = "HOW TO PLAY"
 title.Parent = page
 
 local LINES = {
-	{ "⬆️", "FOLLOW THE GOLD ARROW. It floats over the next place in Today's Plan. Each place = 1 ticket." },
-	{ "🚗", "GET A CAR. Walk to the Car Park and tap Drive. Stick to steer. Jump to get out." },
-	{ "⭕", "RINGS ARE JOBS. Stop on a glowing ring: orange Pizza, yellow Taxi, green Bank, blue Police, red Race." },
-	{ "💎", "GRAB GEMS on the streets. 10 gems = 1 ticket. Spend gems at the gold Super Build pads." },
-	{ "🏥", "GO INSIDE. Walk in the door, stand on the glowing floor pad, tap the button to play that job." },
-	{ "🧢", "HAT PADS give a power: doctor, cyber, scientist, boss, police, lawyer." },
-	{ "🎯", "LASER TAG (behind the Bank): read the sum, tap the drone with the right answer." },
+	{ "📱", "TAP 📱 MISSIONS (top right) and pick a place. Follow the glowing GPS line and its arrows. The minimap shows everything." },
+	{ "🚗", "GET A CAR at the Car Park and tap Drive. 🚀 BOOST button = rocket thrusters. Jump to get out." },
+	{ "⭕", "RINGS ARE JOBS: Pizza, Taxi, Bank, Balloons, Police (police car!), Race. The top line says what to do." },
+	{ "🗺️", "BIG MAP: drive over the bridges to Florida, California, Colorado and New York, or take the 🚇 subway." },
+	{ "🎯", "LASER TAG: orange pad = battle the bots with a blaster. Green pad = tag the right answer." },
+	{ "🚀", "RIDE the rocket, fly a plane at the airport, take the ferry, climb the Sky Tower quiz elevator." },
+	{ "🛍️", "SPEND TICKETS at the Ticket Shop (by the plaza): car paint, pets, trail. 🛂 Passport = stamps." },
 	{ "🧠", "BATTLE button = quiz fight. STUDY button = quiz. Right answers = tickets and XP." },
 }
 

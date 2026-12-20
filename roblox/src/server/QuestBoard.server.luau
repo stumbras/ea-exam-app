@@ -10,6 +10,7 @@ local function build()
 	board.Size = Vector3.new(10, 6, 1)
 	board.Position = Vector3.new(-34, 4, 13) -- build 60: off the widened Battle Avenue
 	board.Anchored = true
+	board.CanCollide = false -- build 89: cars leaving the car park hit it (play test)
 	board.Color = Color3.fromRGB(30, 27, 75)
 	board.Material = Enum.Material.SmoothPlastic
 	board.Parent = Workspace
