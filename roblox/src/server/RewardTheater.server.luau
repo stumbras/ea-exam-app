@@ -124,7 +124,7 @@ function RewardTheater.build(parent)
 		local pad = Instance.new("Part")
 		pad.Name = "Reel_" .. reel.id
 		pad.Size = Vector3.new(5, 1, 5)
-		pad.Position = Vector3.new(-10 + col * 5, 1.5, -42 - row * 6)
+		pad.Position = Vector3.new(-18 + col * 5, 1.5, -42 - row * 6)
 		pad.Anchored = true
 		pad.Color = Color3.fromRGB(120, 60, 180)
 		pad.Material = Enum.Material.Neon

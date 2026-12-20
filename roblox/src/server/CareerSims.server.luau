@@ -36,10 +36,10 @@ function CareerSims.build(parent)
 	zone.Parent = parent
 
 	local sims = {
-		{ id = "hospital", pos = Vector3.new(-40, 1.5, 74) },
-		{ id = "cyber", pos = Vector3.new(-24, 1.5, 74) },
-		{ id = "circuit", pos = Vector3.new(-8, 1.5, 74) },
-		{ id = "business", pos = Vector3.new(8, 1.5, 74) },
+		{ id = "hospital", pos = Vector3.new(-24, 1.5, 112) },
+		{ id = "cyber", pos = Vector3.new(-8, 1.5, 112) },
+		{ id = "circuit", pos = Vector3.new(8, 1.5, 112) },
+		{ id = "business", pos = Vector3.new(24, 1.5, 112) },
 	}
 
 	for _, sim in sims do

@@ -453,7 +453,7 @@ end)
 local pad = Instance.new("Part")
 pad.Name = "SkyPad"
 pad.Size = Vector3.new(8, 1, 8)
-pad.Position = Vector3.new(0, 2.2, -28)
+pad.Position = Vector3.new(26, 2.2, -16)
 pad.Anchored = true
 pad.Material = Enum.Material.Neon
 pad.Color = Color3.fromRGB(14, 165, 233)

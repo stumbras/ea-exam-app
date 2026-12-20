@@ -25,17 +25,17 @@ function WorldExplorerZone.build(parent: Instance)
 	part({
 		Name = "WorldMap",
 		Size = Vector3.new(60, 1, 40),
-		Position = Vector3.new(0, 1, -70),
+		Position = Vector3.new(0, 1, -85),
 		Color = Color3.fromRGB(30, 100, 180),
 		Material = Enum.Material.SmoothPlastic,
 	}, zone)
 
 	-- Continent / country markers
 	local markers = {
-		{ name = "Americas", pos = Vector3.new(-15, 2, -70), color = Color3.fromRGB(34, 197, 94) },
-		{ name = "Europe", pos = Vector3.new(5, 2, -65), color = Color3.fromRGB(250, 204, 21) },
-		{ name = "Africa", pos = Vector3.new(8, 2, -75), color = Color3.fromRGB(245, 158, 11) },
-		{ name = "Asia", pos = Vector3.new(20, 2, -68), color = Color3.fromRGB(239, 68, 68) },
+		{ name = "Americas", pos = Vector3.new(-15, 2, -85), color = Color3.fromRGB(34, 197, 94) },
+		{ name = "Europe", pos = Vector3.new(5, 2, -80), color = Color3.fromRGB(250, 204, 21) },
+		{ name = "Africa", pos = Vector3.new(8, 2, -90), color = Color3.fromRGB(245, 158, 11) },
+		{ name = "Asia", pos = Vector3.new(20, 2, -83), color = Color3.fromRGB(239, 68, 68) },
 	}
 	for _, m in markers do
 		local marker = part({

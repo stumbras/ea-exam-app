@@ -8,14 +8,14 @@ local Guidance = {}
 
 local ZONES = {
 	{ name = "Quiz", pos = Vector3.new(0, 2, 0), tip = "Start here. Answer questions to earn tickets and XP." },
-	{ name = "Math Arena", pos = Vector3.new(-60, 2, 0), tip = "Race cars by answering math." },
+	{ name = "Math Arena", pos = Vector3.new(80, 2, 0), tip = "Race cars by answering math." },
 	{ name = "Brain Battle", pos = Vector3.new(-26, 2, 16), tip = "Stand on the gold pad and tap Battle vs bots." },
-	{ name = "Sky Pilot", pos = Vector3.new(0, 2, -28), tip = "Stand on the blue pad and tap Sky Pilot." },
+	{ name = "Sky Pilot", pos = Vector3.new(26, 2, -16), tip = "Stand on the blue pad and tap Sky Pilot." },
 	{ name = "Volt Drive", pos = Vector3.new(-160, 2, 0), tip = "Drive the EV and charge it." },
-	{ name = "City", pos = Vector3.new(0, 2, 90), tip = "Explore the city freely." },
+	{ name = "City", pos = Vector3.new(-85, 2, 80), tip = "Explore the city freely." },
 	{ name = "Reward Theater", pos = Vector3.new(0, 2, -30), tip = "Spend tickets on fun reels." },
 	{ name = "Space Explorer", pos = Vector3.new(120, 2, 40), tip = "Launch a rocket and feel different gravity." },
-	{ name = "Career Paths", pos = Vector3.new(0, 2, 60), tip = "Try every job: doctor, cyber, lawyer, business, engineer, computer." },
+	{ name = "Career Paths", pos = Vector3.new(0, 2, 96), tip = "Try every job: doctor, cyber, lawyer, business, engineer, computer." },
 }
 
 function Guidance.nextZone(plr)
