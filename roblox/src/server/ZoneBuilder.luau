@@ -79,8 +79,8 @@ function ZoneBuilder.buildAll()
 		{ v(0, 100), v(0, 109), 3 }, -- Career Paths to Career Sims
 		{ v(0, 115), v(0, 130), 3 }, -- Career Sims to the Fight Arena
 		{ v(44, 98), v(55, 99), 3 }, -- Career Paths to Word Tower
-		{ v(-22, 40), v(-79, 60) }, -- plaza to the City road
-		{ v(90, 40), v(108, 68) }, -- Math Arena finish to Space Explorer
+		{ v(-26, 38), v(-26, 54), 4 }, -- plaza up to North Street (build 55: was a diagonal that ran along North Street)
+		{ v(90, 42), v(100, 42) }, -- Math Arena finish to the Ring Road (build 55: was a diagonal across it)
 		{ v(6.25, -34), v(6.25, -65), 3 }, -- between the reel pads and the geography portal to World Explorer
 		-- Build 54: the streets join into one grid. A ring road runs round the town, with cross
 		-- streets to the plaza, the car park, the City and Space Explorer. Corners and crossings

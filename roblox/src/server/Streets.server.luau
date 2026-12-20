@@ -1,6 +1,7 @@
 -- Streets.server.luau (build 53, joined grid in build 54)
 -- Street furniture for the island's roads: working traffic lights, stop signs, street name
--- signs, a speed sign and lamp posts. Everything is scenery (no collisions except the poles).
+-- signs, a speed sign and lamp posts. Everything is scenery with no collisions (build 55: a car
+-- got stuck on a sign pole at the kerb in the Studio drive test).
 
 local folder = Instance.new("Folder")
 folder.Name = "Streets"
@@ -49,7 +50,7 @@ end
 -- Traffic lights: three lamps on a pole, visible from both sides
 local lights = {}
 local function trafficLight(x, z, phase)
-	block("LightPole", Vector3.new(0.5, 9, 0.5), Vector3.new(x, GROUND + 4.5, z), STEEL, Enum.Material.Metal, true)
+	block("LightPole", Vector3.new(0.5, 9, 0.5), Vector3.new(x, GROUND + 4.5, z), STEEL, Enum.Material.Metal, false)
 	block("LightBox", Vector3.new(1.3, 4, 1.3), Vector3.new(x, GROUND + 9, z), BLACK, Enum.Material.SmoothPlastic, false)
 	local lamps = {}
 	for i, y in { 10.25, 9, 7.75 } do
@@ -72,14 +73,14 @@ end
 
 -- Stop sign: red board on a pole
 local function stopSign(x, z)
-	block("SignPole", Vector3.new(0.35, 6, 0.35), Vector3.new(x, GROUND + 3, z), STEEL, Enum.Material.Metal, true)
+	block("SignPole", Vector3.new(0.35, 6, 0.35), Vector3.new(x, GROUND + 3, z), STEEL, Enum.Material.Metal, false)
 	local board = block("StopSign", Vector3.new(2.6, 2.6, 0.3), Vector3.new(x, GROUND + 6.6, z), RED, Enum.Material.SmoothPlastic, false)
 	words(board, "STOP", Color3.new(1, 1, 1))
 end
 
 -- Street name: green board on a pole. turned = true makes it face east and west.
 local function streetName(x, z, text, turned)
-	block("SignPole", Vector3.new(0.35, 7, 0.35), Vector3.new(x, GROUND + 3.5, z), STEEL, Enum.Material.Metal, true)
+	block("SignPole", Vector3.new(0.35, 7, 0.35), Vector3.new(x, GROUND + 3.5, z), STEEL, Enum.Material.Metal, false)
 	local board = block("StreetName", Vector3.new(7, 1.5, 0.3), Vector3.new(x, GROUND + 7.4, z), Color3.fromRGB(21, 128, 61), Enum.Material.SmoothPlastic, false)
 	if turned then
 		board.CFrame = CFrame.new(board.Position) * CFrame.Angles(0, math.rad(90), 0)
@@ -88,7 +89,7 @@ local function streetName(x, z, text, turned)
 end
 
 local function lampPost(x, z)
-	block("LampPost", Vector3.new(0.4, 10, 0.4), Vector3.new(x, GROUND + 5, z), STEEL, Enum.Material.Metal, true)
+	block("LampPost", Vector3.new(0.4, 10, 0.4), Vector3.new(x, GROUND + 5, z), STEEL, Enum.Material.Metal, false)
 	local head = block("LampHead", Vector3.new(1.4, 0.5, 1.4), Vector3.new(x, GROUND + 10.2, z), Color3.fromRGB(254, 249, 195), Enum.Material.Neon, false)
 	local glow = Instance.new("PointLight")
 	glow.Color = head.Color
@@ -117,11 +118,11 @@ junction(-105.5, -58, 9.4, 11.4)
 junction(-105.5, 0, 9.4, 11.4)
 junction(-105.5, 54, 9.4, 11.4)
 junction(-85, 54, 12.4, 11.4)
-junction(-62, 54, 20, 12)
+junction(-26, 54, 9.4, 11.4)
 junction(0, 54)
 junction(16, 70)
 junction(100, 70)
-junction(100, 55.5, 12, 18)
+junction(100, 42)
 junction(100, 0)
 junction(100, -58)
 junction(40, -58)
@@ -143,7 +144,7 @@ crosswalk(40, -67, true)
 trafficLight(38, 8, 0)
 trafficLight(-38, -8, 0)
 trafficLight(8, 39, 1)
-trafficLight(-26, 33, 1)
+trafficLight(-34, 44, 1)
 trafficLight(108, 8, 0)
 trafficLight(-99.5, -10, 1)
 trafficLight(-108, -65, 0)
@@ -168,26 +169,25 @@ streetName(-8, 44, "LAB LANE", true)
 streetName(24, 80, "CAREER ROAD", true)
 streetName(92.5, -8, "PILOT WAY", false)
 streetName(-140, -8, "VOLT ROAD", false)
-streetName(-70, 67, "CITY ROAD", false)
 streetName(-98, -30, "RING ROAD", true)
 streetName(107, -30, "RING ROAD", true)
 streetName(-70, -66, "SOUTH STREET", false)
 streetName(70, -66, "SOUTH STREET", false)
 streetName(0, -124, "OCEAN DRIVE", false)
-streetName(-30, 62, "NORTH STREET", false)
+streetName(-50, 63, "NORTH STREET", false)
 streetName(60, 78, "SPACE STREET", false)
 streetName(-76, 104, "CITY STREET", true)
 streetName(-48, -90, "PARK STREET", true)
 streetName(48, -90, "PILOT STREET", true)
 
 do
-	block("SignPole", Vector3.new(0.35, 6, 0.35), Vector3.new(-45, GROUND + 3, -8), STEEL, Enum.Material.Metal, true)
+	block("SignPole", Vector3.new(0.35, 6, 0.35), Vector3.new(-45, GROUND + 3, -8), STEEL, Enum.Material.Metal, false)
 	local limit = block("SpeedSign", Vector3.new(2.4, 3, 0.3), Vector3.new(-45, GROUND + 6.8, -8), Color3.fromRGB(248, 250, 252), Enum.Material.SmoothPlastic, false)
 	words(limit, "SPEED\nLIMIT\n25", BLACK)
 end
 
 for _, spot in {
-	{ -140, 8 }, { 24, 84 }, { -42, 63 }, { -62, 63 },
+	{ -140, 8 }, { 24, 84 }, { -36, 64 }, { -66, 64 },
 	{ -98, -40 }, { -98, 26 }, { 107, -40 }, { 107, 30 }, { -70, -51 }, { 70, -51 },
 	{ -20, -124 }, { 20, -124 }, { -47, -90 }, { 47, -90 }, { 50, 78 }, { 80, 78 }, { -77, 72 },
 } do
