@@ -54,9 +54,14 @@ jobs:
           ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
         run: |
           if [ -z "$ROBLOX_API_KEY" ]; then echo "No ROBLOX_API_KEY secret yet: skipping publish."; exit 0; fi
-          code=$(curl -sS -o publish.json -w '%{http_code}' -X POST \
-            -H "x-api-key: $ROBLOX_API_KEY" -H "Content-Type: application/octet-stream" \
-            --data-binary @BecomingGenius.rbxl \
-            "https://apis.roblox.com/universes/v1/10789623423/places/125028195410450/versions?versionType=Published")
-          echo "HTTP $code"; cat publish.json; echo
+          # Roblox sometimes answers "Server is busy" (for example while the place is open in Studio): try up to 4 times.
+          for try in 1 2 3 4; do
+            code=$(curl -sS -o publish.json -w '%{http_code}' -X POST \
+              -H "x-api-key: $ROBLOX_API_KEY" -H "Content-Type: application/octet-stream" \
+              --data-binary @BecomingGenius.rbxl \
+              "https://apis.roblox.com/universes/v1/10789623423/places/125028195410450/versions?versionType=Published")
+            echo "try $try: HTTP $code"; cat publish.json; echo
+            [ "$code" = "200" ] && break
+            sleep 75
+          done
           [ "$code" = "200" ] || { echo "Publish failed."; exit 1; }
