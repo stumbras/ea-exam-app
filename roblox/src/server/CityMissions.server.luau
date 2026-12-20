@@ -157,6 +157,35 @@ ringAt("TaxiPickup", TAXI_PICKUP, YELLOW, "TAXI DRIVER: pull up here")
 ringAt("BankPickup", BANK_PICKUP, GREEN, "BANK RUN: pull up here")
 ringAt("PolicePickup", POLICE_PICKUP, BLUE, "POLICE CHASE: pull up here in a car")
 
+-- Genius Raceway (build 72): a timed lap of the whole ring road, checkpoint by checkpoint.
+local RACE_PICKUP = Vector3.new(108, GROUND, -50)
+local RACE_START = Vector3.new(98, GROUND, -50)
+local RACE_RED = Color3.fromRGB(239, 68, 68)
+ringAt("RacePickup", RACE_PICKUP, RACE_RED, "GENIUS RACEWAY: pull up here in a car")
+do
+	for _, x in { -9, 9 } do
+		Building.block(folder, "RaceArchPost", Vector3.new(0.8, 12, 0.8), RACE_START + Vector3.new(x, 6, 0), Color3.fromRGB(15, 23, 42), Enum.Material.Metal, false)
+	end
+	local span = Building.block(folder, "RaceArch", Vector3.new(19, 2.4, 0.6), RACE_START + Vector3.new(0, 11.5, 0), RACE_RED, smooth, false)
+	for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
+		local gui = Instance.new("SurfaceGui")
+		gui.Face = face
+		gui.CanvasSize = Vector2.new(800, 100)
+		gui.Parent = span
+		local text = Instance.new("TextLabel")
+		text.Size = UDim2.fromScale(1, 1)
+		text.BackgroundTransparency = 1
+		text.Font = Enum.Font.FredokaOne
+		text.TextScaled = true
+		text.TextColor3 = Color3.new(1, 1, 1)
+		text.Text = "GENIUS RACEWAY  START / FINISH"
+		text.Parent = gui
+	end
+	for i = -5, 5 do
+		Building.block(folder, "RaceChecker", Vector3.new(1.5, 0.06, 1.5), RACE_START + Vector3.new(i * 1.5, 0.2, if i % 2 == 0 then -0.75 else 0.75), Color3.new(1, 1, 1), smooth, false)
+	end
+end
+
 -- Where a job can go: the street in front of each place. The clue is what a taxi passenger says:
 -- you have to work out the place (learning built in). The column shows up later as a hint.
 local DROPS = {
@@ -410,9 +439,74 @@ local function stepChase(plr: Player, chase: Chase, pos: Vector3, seated: boolea
 	end
 end
 
+-- ---------- Genius Raceway: one timed lap of the ring road ----------
+-- Checkpoints in order (clockwise from the arch on the east Ring Road). The last one is the arch.
+local LAP = {
+	Vector3.new(98, GROUND, -116), Vector3.new(-125, GROUND, -116), Vector3.new(-141, GROUND, -58), Vector3.new(-141, GROUND, 60),
+	Vector3.new(-85, GROUND, 57), Vector3.new(0, GROUND, 54), Vector3.new(20, GROUND, 70), Vector3.new(98, GROUND, 70), RACE_START,
+}
+local LAP_LENGTH = 0
+do
+	local from = RACE_START
+	for _, cp in LAP do
+		LAP_LENGTH += (cp - from).Magnitude
+		from = cp
+	end
+	LAP_LENGTH = math.floor(LAP_LENGTH)
+end
+type Race = { cp: number, marker: BasePart, label: TextLabel, began: number, deadline: number }
+local races: { [Player]: Race } = {}
+
+local function endRace(plr: Player)
+	local race = races[plr]
+	if race then
+		race.marker:Destroy()
+		races[plr] = nil
+		rest[plr] = os.clock() + 4
+		plr:SetAttribute("OnJob", false)
+	end
+end
+
+local function startRace(plr: Player)
+	served += 1
+	local now = os.clock()
+	local marker, label = column(LAP[1], RACE_RED, "CHECKPOINT 1")
+	races[plr] = { cp = 1, marker = marker, label = label, began = now, deadline = now + 180 }
+	plr:SetAttribute("OnJob", true)
+	plr:SetAttribute("Coach", "GENIUS RACEWAY! One lap of the ring road, " .. LAP_LENGTH .. " studs. Drive through each red column. GO!")
+end
+
+local function stepRace(plr: Player, race: Race, pos: Vector3, now: number)
+	local took = now - race.began
+	race.label.Text = (if race.cp == #LAP then "FINISH  " else "CHECKPOINT " .. race.cp .. "  ") .. math.floor(took) .. " s"
+	if flat(pos, LAP[race.cp]) < 14 then
+		if race.cp == #LAP then
+			local secs = math.floor(took * 10) / 10
+			local speed = math.floor(LAP_LENGTH / took * 10) / 10
+			local won = if took <= 45 then 8 elseif took <= 60 then 6 elseif took <= 80 then 4 else 2
+			local best = plr:GetAttribute("BestLap")
+			local record = best == nil or secs < best
+			if record then
+				plr:SetAttribute("BestLap", secs)
+			end
+			tickets(plr).Value += won
+			plr:SetAttribute("Coach", "LAP " .. secs .. " s" .. (if record then ", your best!" else ".") .. " Speed = distance / time: " .. LAP_LENGTH .. " / " .. secs .. " = " .. speed .. " studs a second. +" .. won .. " tickets.")
+			endRace(plr)
+			return
+		end
+		race.cp += 1
+		race.marker:Destroy()
+		race.marker, race.label = column(LAP[race.cp], RACE_RED, "CHECKPOINT")
+	elseif now >= race.deadline then
+		plr:SetAttribute("Coach", "Race over, 3 minutes are up. You reached checkpoint " .. (race.cp - 1) .. " of " .. #LAP .. ". Try again at the arch.")
+		endRace(plr)
+	end
+end
+
 Players.PlayerRemoving:Connect(function(plr)
 	finish(plr)
 	endChase(plr)
+	endRace(plr)
 	rest[plr] = nil
 end)
 
@@ -430,13 +524,22 @@ task.spawn(function()
 			local hum = char and char:FindFirstChildOfClass("Humanoid")
 			if root and root:IsA("BasePart") then
 				local pos = root.Position
-				local run, chase = runs[plr], chases[plr]
+				local run, chase, race = runs[plr], chases[plr], races[plr]
 				if run then
 					stepRun(plr, run, pos, now)
+				elseif race then
+					stepRace(plr, race, pos, now)
 				elseif chase then
 					stepChase(plr, chase, pos, hum ~= nil and hum.SeatPart ~= nil, now, dt)
 				elseif (rest[plr] or 0) < now then
-					if flat(pos, POLICE_PICKUP) < 4.5 then
+					if flat(pos, RACE_PICKUP) < 4.5 then
+						if hum and hum.SeatPart then
+							startRace(plr)
+						else
+							plr:SetAttribute("Coach", "The raceway needs a car. Get one from the car park and pull up on the red ring.")
+							rest[plr] = now + 6
+						end
+					elseif flat(pos, POLICE_PICKUP) < 4.5 then
 						if hum and hum.SeatPart then
 							startChase(plr)
 						else
