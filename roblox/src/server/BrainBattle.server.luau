@@ -7,6 +7,8 @@ local BattleRules = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChil
 local BattleSession = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BattleSession"))
 local QuizEngine = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("QuizEngine"))
 local Bank = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("QuestionBank"))
+local BattleDuel = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BattleDuel"))
+local Arena = require(script.Parent.BattleArena)
 
 local BrainBattle = {}
 
@@ -15,6 +17,7 @@ local humans = {}
 local scores = {}
 local questions = {}
 local askedAt = 0
+local duel = BattleDuel.new({})
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 
@@ -71,8 +74,36 @@ local function pickQuestions(subject)
 	return QuizEngine.pickRound(rows, key, 0, math.random, {})
 end
 
+-- A correct answer fires a brain beam at a rival. Returns the text for the battle screen.
+local function attack(name, add)
+	if add <= 0 then
+		return nil
+	end
+	local target = BattleDuel.target(duel, name, scores)
+	local hit = target and BattleDuel.hit(duel, name, target, add)
+	if not (target and hit) then
+		return nil
+	end
+	if hit.bonus > 0 then
+		scores[name] = (scores[name] or 0) + hit.bonus
+	end
+	Arena.strike(name, target, hit.ko)
+	Arena.shield(target, if hit.ko then BattleDuel.MAX_HP else hit.hp, BattleDuel.MAX_HP)
+	Arena.board(scores, duel)
+	if hit.ko then
+		return name .. " knocked out " .. target .. "! +" .. tostring(hit.bonus) .. " bonus"
+	end
+	return name .. " zapped " .. target .. "!"
+end
+
 local function finish(match)
 	local winner = BattleRules.winner(scores)
+	Arena.board(scores, duel, "Winner: " .. tostring(winner or "nobody"))
+	task.delay(8, function()
+		if not session.active then
+			Arena.clear()
+		end
+	end)
 	for _, plr in humansOf(match) do
 		plr:SetAttribute("InBattle", false)
 		plr:SetAttribute("InBattleLobby", false)
@@ -129,12 +160,14 @@ function scheduleBots(questionIndex)
 				local timeLeft = math.random(4, 12)
 				local add = BattleRules.score(correct, timeLeft, 15)
 				scores[botName] = (scores[botName] or 0) + add
+				local note = attack(botName, add)
 				tell(live, {
 					type = "score",
 					player = botName,
 					add = add,
 					scores = scores,
 					correct = correct,
+					note = note,
 				})
 				onStep(step, live)
 			end)
@@ -181,6 +214,12 @@ function BrainBattle.play(plr, subject)
 	end
 	questions = picked
 	scores = {}
+	local names = {}
+	for _, s in match.players do
+		table.insert(names, s.name)
+	end
+	duel = BattleDuel.new(names)
+	Arena.stage(match.players, humans)
 	for _, s in match.players do
 		scores[s.name] = 0
 		local hp = humans[s.id]
@@ -189,6 +228,7 @@ function BrainBattle.play(plr, subject)
 			hp:SetAttribute("InBattleLobby", false)
 		end
 	end
+	Arena.board(scores, duel)
 	showQuestion()
 end
 
@@ -206,18 +246,21 @@ function BrainBattle.answer(plr, choice, timeLeft)
 		return
 	end
 	local correct = choice == q.answer
-	local add = BattleRules.score(correct, timeLeft or 10, 15)
+	local left = if type(timeLeft) == "number" then timeLeft else 10
+	local add = BattleRules.score(correct, left, 15)
 	local step = BattleSession.noteAnswer(session, id)
 	if step == "ignored" then
 		return
 	end
 	scores[plr.Name] = (scores[plr.Name] or 0) + add
+	local note = attack(plr.Name, add)
 	tell(match, {
 		type = "score",
 		player = plr.Name,
 		add = add,
 		scores = scores,
 		correct = correct,
+		note = note,
 	})
 	onStep(step, match)
 end

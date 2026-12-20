@@ -239,7 +239,11 @@ BattleUpdate.OnClientEvent:Connect(function(data)
 	if data.type == "lobby" then
 		info.Text = "Lobby: " .. tostring(data.count or 0) .. " players"
 	elseif data.type == "score" then
-		info.Text = (data.player or "") .. (if data.correct then " correct!" else " wrong") .. " +" .. tostring(data.add or 0)
+		if type(data.note) == "string" then
+			info.Text = data.note
+		else
+			info.Text = (data.player or "") .. (if data.correct then " correct!" else " wrong") .. " +" .. tostring(data.add or 0)
+		end
 	end
 end)
 
