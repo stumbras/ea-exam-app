@@ -1,4 +1,4 @@
--- LaserTag.server.luau (build 74)
+-- LaserTag.server.luau (build 74; easier to see and tap in build 75)
 -- A real laser tag arena (owner's list), north of Space Street behind the Bank. Kid-safe: you tag
 -- floating target drones, never people. Learning built in: the board shows a sum and each of the
 -- four drones carries a number. Tag the drone with the RIGHT answer. 60 second rounds.
@@ -66,16 +66,36 @@ end
 for i, spot in { { -12, -6 }, { 10, -8 }, { -4, 4 }, { 13, 6 }, { -14, 10 }, { 3, 12 } } do
 	block("Cover", Vector3.new(5, 3.4, 1.6), C + Vector3.new(spot[1], 1.9, spot[2]), if i % 2 == 0 then PINK else CYAN, Enum.Material.Neon, true).Transparency = 0.25
 end
-local arch = block("Gate", Vector3.new(11, 1.6, 0.8), C + Vector3.new(0, 7, -HALF_Z), PINK, Enum.Material.Neon, false)
+local arch = block("Gate", Vector3.new(11, 1.6, 0.8), C + Vector3.new(0, 9, -HALF_Z), PINK, smooth, false) -- build 75: not neon, it blinded the camera at the gate
 sign(arch, "LASER TAG", Color3.new(1, 1, 1), Enum.NormalId.Front)
 for _, x in { -5.4, 5.4 } do
-	block("GatePost", Vector3.new(0.8, 7, 0.8), C + Vector3.new(x, 3.5, -HALF_Z), PINK, Enum.Material.Neon, false)
+	block("GatePost", Vector3.new(0.8, 9, 0.8), C + Vector3.new(x, 4.5, -HALF_Z), PINK, smooth, false)
 end
 
 -- Question board on the north wall and the start pad inside the gate
 local board = block("QuestionBoard", Vector3.new(22, 6, 0.6), C + Vector3.new(0, 9, HALF_Z), DARK, smooth, false)
 local boardText = sign(board, "Step on the green pad to play", GREEN, Enum.NormalId.Front)
-local startPad = block("LaserStartPad", Vector3.new(6, 0.3, 6), C + Vector3.new(0, 0.45, -HALF_Z + 5), GREEN, Enum.Material.Neon, false)
+-- The sum again, floating high over the arena and always on top (build 75)
+local skyText
+do
+	local holder = block("SumHolder", Vector3.new(1, 1, 1), C + Vector3.new(0, 17, 4), DARK, smooth, false)
+	holder.Transparency = 1
+	local gui = Instance.new("BillboardGui")
+	gui.Size = UDim2.fromOffset(420, 90)
+	gui.AlwaysOnTop = true
+	gui.MaxDistance = 160
+	gui.Parent = holder
+	skyText = Instance.new("TextLabel")
+	skyText.Size = UDim2.fromScale(1, 1)
+	skyText.BackgroundTransparency = 0.25
+	skyText.BackgroundColor3 = DARK
+	skyText.Font = Enum.Font.FredokaOne
+	skyText.TextScaled = true
+	skyText.TextColor3 = GREEN
+	skyText.Text = "LASER TAG"
+	skyText.Parent = gui
+end
+local startPad = block("LaserStartPad", Vector3.new(6, 0.3, 6), C + Vector3.new(0, 0.45, -HALF_Z + 9), GREEN, Enum.Material.Neon, false)
 do
 	local gui = Instance.new("BillboardGui")
 	gui.Size = UDim2.fromOffset(220, 50)
@@ -98,10 +118,11 @@ type Drone = { part: BasePart, label: TextLabel, value: number, home: Vector3 }
 local drones: { Drone } = {}
 for i, spot in { { -14, 2 }, { -5, 11 }, { 6, 4 }, { 15, 12 } } do
 	local home = C + Vector3.new(spot[1], 7, spot[2])
-	local p = block("Drone", Vector3.new(3.4, 3.4, 3.4), home, if i % 2 == 0 then PINK else CYAN, Enum.Material.Neon, false)
+	local p = block("Drone", Vector3.new(5.5, 5.5, 5.5), home, -- build 75: bigger and slower, 3.4 was too hard to tap
+		 if i % 2 == 0 then PINK else CYAN, Enum.Material.Neon, false)
 	p.Shape = Enum.PartType.Ball
 	local gui = Instance.new("BillboardGui")
-	gui.Size = UDim2.fromOffset(110, 70)
+	gui.Size = UDim2.fromScale(5, 3.4) -- sized in studs so a tap on the number lands on the drone
 	gui.AlwaysOnTop = true
 	gui.MaxDistance = 140
 	gui.Parent = p
@@ -158,6 +179,10 @@ local function ask()
 		text = answer + a .. " - " .. a
 	end
 	boardText.Text = text .. " = ?   Tag the right drone!"
+	skyText.Text = text .. " = ?"
+	for plr in scores do
+		plr:SetAttribute("Coach", text .. " = ?  Tap the drone with the answer.") -- the sum on screen too: the board can hide behind a name tag
+	end
 	local right = math.random(1, #drones)
 	local used = { [answer] = true }
 	for i, drone in drones do
@@ -211,6 +236,7 @@ end
 
 local function finishRound()
 	boardText.Text = "Step on the green pad to play"
+	skyText.Text = "LASER TAG"
 	for _, drone in drones do
 		drone.label.Text = "?"
 	end
@@ -243,7 +269,7 @@ task.spawn(function()
 		local now = os.clock()
 		-- drones bob up and down so they are moving targets
 		for i, drone in drones do
-			drone.part.Position = drone.home + Vector3.new(math.sin(t * 0.8 + i) * 3, math.sin(t * 1.3 + i * 2) * 1.6, 0)
+			drone.part.Position = drone.home + Vector3.new(math.sin(t * 0.5 + i) * 1.5, math.sin(t * 0.9 + i * 2) * 0.8, 0)
 		end
 		if running and now >= roundEnds then
 			running = false
@@ -262,7 +288,7 @@ task.spawn(function()
 					end
 					scores[plr] = 0
 					plr:SetAttribute("OnJob", true)
-					plr:SetAttribute("Coach", "LASER TAG! Read the sum on the board. Tap the drone with the right answer. " .. math.ceil(roundEnds - now) .. " seconds.")
+					plr:SetAttribute("Coach", "LASER TAG! " .. skyText.Text .. "  Tap the drone with the right answer. " .. math.ceil(roundEnds - now) .. " seconds.")
 				end
 			end
 		end
