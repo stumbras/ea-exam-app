@@ -146,6 +146,31 @@ local function makeCar(home: CFrame, color: Color3): Car
 		upright.Parent = chassis
 	end)
 
+	-- Build 51: a "Drive" prompt, so nobody has to climb onto the car to reach the seat.
+	-- The first player gets the driver's seat, the next one the passenger seat.
+	pcall(function()
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "DrivePrompt"
+		prompt.ActionText = "Drive"
+		prompt.ObjectText = "Car"
+		prompt.HoldDuration = 0
+		prompt.MaxActivationDistance = 12
+		prompt.RequiresLineOfSight = false
+		prompt.Parent = chassis
+		prompt.Triggered:Connect(function(plr)
+			local char = plr.Character
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
+			if not hum or hum.Sit or hum.Health <= 0 then
+				return
+			end
+			if not seat.Occupant then
+				seat:Sit(hum)
+			elseif not passenger.Occupant then
+				passenger:Sit(hum)
+			end
+		end)
+	end)
+
 	model.PrimaryPart = chassis
 	model.Parent = folder
 	return { model = model, chassis = chassis, seat = seat, home = home, speed = 0, idle = 0, lastOccupant = nil }
