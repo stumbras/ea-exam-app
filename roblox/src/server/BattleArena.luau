@@ -116,6 +116,11 @@ function BattleArena.stage(seats, humans)
 			f.player = plr
 			local char = plr.Character
 			local root = char and char:FindFirstChild("HumanoidRootPart")
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
+			if hum and hum.Sit then
+				hum.Sit = false -- step out of a city car first, or the car comes along
+				task.wait(0.1)
+			end
 			if root and root:IsA("BasePart") then
 				root.CFrame = CFrame.new(Zone.SEATS[spot] + Vector3.new(0, 3, 0), Zone.CENTER + Vector3.new(0, Zone.SEATS[spot].Y + 3, 0))
 			end

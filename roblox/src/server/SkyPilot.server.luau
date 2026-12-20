@@ -288,6 +288,10 @@ local function startFlight(plr: Player, id: string)
 	if not humanoid or not rootPart or not rootPart:IsA("BasePart") then
 		return
 	end
+	if humanoid.Sit then
+		humanoid.Sit = false -- step out of a city car first
+		task.wait(0.1)
+	end
 	local spot = v3(Flight.field.start)
 	rootPart.CFrame = CFrame.new(spot + Vector3.new(0, 6, 0))
 	local model = makePlane(spot)
