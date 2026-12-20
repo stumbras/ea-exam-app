@@ -140,7 +140,7 @@ local function start(plr: Player, from: Vector3)
 	served += 1
 	local pick = (served * 3 + plr.UserId) % #DROPS + 1
 	local drop = DROPS[pick]
-	local allowed = math.floor(flat(from, drop.at) / 14 + 25)
+	local allowed = math.floor(flat(from, drop.at) / 9 + 30) -- build 63: was /14 + 25, too tight on foot
 	local marker = Building.block(folder, "PizzaDrop", Vector3.new(60, 10, 10), drop.at + Vector3.new(0, 30, 0), Color3.fromRGB(251, 146, 60), Enum.Material.Neon, false)
 	marker.Shape = Enum.PartType.Cylinder
 	marker.CFrame = CFrame.new(marker.Position) * CFrame.Angles(0, 0, math.rad(90))
