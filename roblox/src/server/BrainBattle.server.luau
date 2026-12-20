@@ -213,6 +213,64 @@ function scheduleBots(questionIndex)
 	end
 end
 
+-- Build 35: friends can join. With other players on the island the first tap opens a
+-- short lobby; anyone who taps Battle in that window fights in the same match. Alone, it starts at once.
+local GATHER = 6
+local gathering = false
+
+local function lobbyHumans()
+	local list = {}
+	for _, seat in session.lobby do
+		local plr = humans[seat.id]
+		if plr and plr.Parent then
+			table.insert(list, plr)
+		end
+	end
+	return list
+end
+
+local function launch(subject)
+	gathering = false
+	if session.active or #lobbyHumans() < 1 then
+		return
+	end
+	local waiting = lobbyHumans()
+	local picked = pickQuestions(subject)
+	if #picked < 1 then
+		for _, plr in waiting do
+			BattleUpdate:FireClient(plr, { type = "busy", text = "No questions yet. Try the Science Lab first." })
+		end
+		return
+	end
+	BattleSession.fillBots(session, 4)
+	local match = BattleSession.begin(session, #picked, os.clock())
+	if not match then
+		for _, plr in waiting do
+			BattleUpdate:FireClient(plr, { type = "busy", text = "Could not start. Tap Battle again." })
+		end
+		return
+	end
+	questions = picked
+	scores = {}
+	local names = {}
+	for _, s in match.players do
+		table.insert(names, s.name)
+	end
+	duel = BattleDuel.new(names)
+	streaks = {}
+	Arena.stage(match.players, humans)
+	for _, s in match.players do
+		scores[s.name] = 0
+		local hp = humans[s.id]
+		if hp then
+			hp:SetAttribute("InBattle", true)
+			hp:SetAttribute("InBattleLobby", false)
+		end
+	end
+	Arena.board(scores, duel)
+	showQuestion()
+end
+
 function BrainBattle.play(plr, subject)
 	if not plr.Parent then
 		return
@@ -236,39 +294,25 @@ function BrainBattle.play(plr, subject)
 		end
 		return
 	end
-	BattleSession.fillBots(session, 4)
-	if session.active then
+	if gathering then
+		BattleUpdate:FireClient(plr, { type = "busy", text = "You're in! The battle starts in a moment." })
 		return
 	end
-	local picked = pickQuestions(subject)
-	if #picked < 1 then
-		BattleUpdate:FireClient(plr, { type = "busy", text = "No questions yet. Try the Science Lab first." })
-		return
-	end
-	local match = BattleSession.begin(session, #picked, os.clock())
-	if not match then
-		BattleUpdate:FireClient(plr, { type = "busy", text = "Need one more player. Tap again." })
-		return
-	end
-	questions = picked
-	scores = {}
-	local names = {}
-	for _, s in match.players do
-		table.insert(names, s.name)
-	end
-	duel = BattleDuel.new(names)
-	streaks = {}
-	Arena.stage(match.players, humans)
-	for _, s in match.players do
-		scores[s.name] = 0
-		local hp = humans[s.id]
-		if hp then
-			hp:SetAttribute("InBattle", true)
-			hp:SetAttribute("InBattleLobby", false)
+	if #Players:GetPlayers() > 1 then
+		gathering = true
+		plr:SetAttribute("InBattleLobby", true)
+		BattleUpdate:FireClient(plr, { type = "busy", text = "Waiting " .. GATHER .. " seconds for friends to tap Battle..." })
+		for _, other in Players:GetPlayers() do
+			if other ~= plr then
+				other:SetAttribute("Coach", plr.Name .. " is starting a Brain Battle. Tap Battle now to join!")
+			end
 		end
+		task.delay(GATHER, function()
+			launch(subject)
+		end)
+		return
 	end
-	Arena.board(scores, duel)
-	showQuestion()
+	launch(subject)
 end
 
 function BrainBattle.answer(plr, choice, timeLeft)
