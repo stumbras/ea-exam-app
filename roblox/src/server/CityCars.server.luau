@@ -261,7 +261,7 @@ task.spawn(function()
 	end
 	local players = game:GetService("Players")
 	for _ = 1, 6 do
-		for _, child in ws:GetChildren() do
+		for _, child in workspace:GetChildren() do
 			if child:IsA("Model") and child:FindFirstChildOfClass("Humanoid") and not players:GetPlayerFromCharacter(child) then
 				group(child, "Helpers")
 			end
