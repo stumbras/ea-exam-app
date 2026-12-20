@@ -1,10 +1,12 @@
-/* ===== Colorado Property (part 23) and Casualty (part 24): plain-English meanings next to abbreviations.
-   Solving Life LLC. Runs after every P&C bank file, so question ids (hash of the original stem) and flashcard ids
+/* ===== Colorado insurance apps: plain-English meanings next to abbreviations.
+   Parts 23 and 24: Property and Casualty. Parts 22 and 25: Accident and Health, and Life.
+   Solving Life LLC. Runs after every bank file, so question ids (hash of the original stem) and flashcard ids
    (hash of the original front) stay the same. Answer choices are left unchanged so length balance stays intact.
    First mention in each stem, explanation, flashcard front/back, or study-note fact gets a short meaning in parentheses.
-   Skips a stem when the question is asking what the abbreviation itself means. Skips a term that is already expanded. ===== */
+   Skips a stem when the question is asking what the abbreviation itself means. Skips a term that is already expanded.
+   Mock exams keep the original stem in _s0. ===== */
 (function(){
-const M={
+const PC={
 "P&C":"Property and Casualty",
 "DICE":"Declarations, Insuring Agreement, Conditions, Exclusions",
 "ACV":"Actual Cash Value",
@@ -86,13 +88,99 @@ const M={
 "MedPay":"Medical Payments",
 "HOA":"Homeowners Association"
 };
-const KEYS=Object.keys(M).sort((a,b)=>b.length-a.length);
+const LH={
+"A&H":"Accident and Health",
+"ACA":"Affordable Care Act",
+"AD&D":"Accidental Death and Dismemberment",
+"ADL":"Activities of Daily Living",
+"AIME":"Average Indexed Monthly Earnings",
+"AML":"Anti-Money Laundering",
+"APS":"Attending Physician Statement",
+"ASO":"Administrative Services Only",
+"BOE":"Business Overhead Expense",
+"C.R.S.":"Colorado Revised Statutes",
+"CHP+":"Child Health Plan Plus",
+"CHIP":"Children's Health Insurance Program",
+"CLHIPA":"Colorado Life and Health Insurance Protection Association",
+"COB":"Coordination of Benefits",
+"COBRA":"Consolidated Omnibus Budget Reconciliation Act",
+"COLA":"Cost of Living Adjustment",
+"CSR":"Cost-Sharing Reduction",
+"CSV":"Cash Surrender Value",
+"DB":"Death Benefit",
+"DOI":"Division of Insurance",
+"DORA":"Department of Regulatory Agencies",
+"DRG":"Diagnosis-Related Group",
+"EAP":"Employee Assistance Program",
+"EIA":"Equity-Indexed Annuity",
+"EOB":"Explanation of Benefits",
+"EPO":"Exclusive Provider Organization",
+"ERISA":"Employee Retirement Income Security Act",
+"ETI":"Extended Term Insurance",
+"FCRA":"Fair Credit Reporting Act",
+"FIA":"Fixed Indexed Annuity",
+"FINRA":"Financial Industry Regulatory Authority",
+"FPDA":"Flexible Premium Deferred Annuity",
+"FSA":"Flexible Spending Account",
+"GIR":"Guaranteed Insurability Rider",
+"GPO":"Guaranteed Purchase Option",
+"HDHP":"High Deductible Health Plan",
+"HIPAA":"Health Insurance Portability and Accountability Act",
+"HMO":"Health Maintenance Organization",
+"HRA":"Health Reimbursement Arrangement",
+"HSA":"Health Savings Account",
+"IADL":"Instrumental Activities of Daily Living",
+"IEP":"Initial Enrollment Period",
+"IRA":"Individual Retirement Account",
+"IRC":"Internal Revenue Code",
+"IUL":"Indexed Universal Life",
+"LIFO":"Last In, First Out",
+"LTC":"Long-Term Care",
+"LTCI":"Long-Term Care Insurance",
+"LTDI":"Long-Term Disability Income",
+"MCO":"Managed Care Organization",
+"MEC":"Modified Endowment Contract",
+"MIB":"Medical Information Bureau",
+"MOOP":"Maximum Out of Pocket",
+"MVA":"Market Value Adjustment",
+"MYGA":"Multi-Year Guaranteed Annuity",
+"NAIC":"National Association of Insurance Commissioners",
+"NFO":"Nonforfeiture Option",
+"NIPR":"National Insurance Producer Registry",
+"OASDI":"Old-Age, Survivors, and Disability Insurance",
+"OEP":"Open Enrollment Period",
+"OOP":"Out of Pocket",
+"PCP":"Primary Care Physician",
+"PIA":"Primary Insurance Amount",
+"POS":"Point of Service",
+"PPACA":"Patient Protection and Affordable Care Act",
+"PPO":"Preferred Provider Organization",
+"RMD":"Required Minimum Distribution",
+"RPU":"Reduced Paid-Up",
+"SEP":"Special Enrollment Period",
+"SNF":"Skilled Nursing Facility",
+"SPDA":"Single Premium Deferred Annuity",
+"SPIA":"Single Premium Immediate Annuity",
+"SSDI":"Social Security Disability Insurance",
+"STDI":"Short-Term Disability Income",
+"STOLI":"Stranger-Owned Life Insurance",
+"TPA":"Third-Party Administrator",
+"UCR":"Usual, Customary, and Reasonable",
+"UL":"Universal Life",
+"VUL":"Variable Universal Life",
+"WOP":"Waiver of Premium",
+"CE":"Continuing Education"
+};
+const LIFE=Object.assign({},LH,{"SEP":"Simplified Employee Pension"});
+delete LIFE.POS;
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
-const RX=new RegExp("(?<![A-Za-z0-9])(?:"+KEYS.map(escRe).join("|")+")(?![A-Za-z0-9])","g");
+function makeRx(M){const KEYS=Object.keys(M).sort((a,b)=>b.length-a.length);return new RegExp("(?<![A-Za-z0-9])(?:"+KEYS.map(escRe).join("|")+")(?![A-Za-z0-9])","g")}
 function boundOk(text,idx,abbr){
   if(abbr==="UM" && text.slice(idx,idx+6)==="UM/UIM")return false;
   if(abbr==="UIM" && text.slice(Math.max(0,idx-3),idx)==="UM/")return false;
   if((abbr==="HO"||abbr==="DP") && text.charAt(idx+abbr.length)==="-")return false;
+  if(abbr==="UL" && /universal life/i.test(text.slice(Math.max(0,idx-16),idx)))return false;
+  if(abbr==="IRA" && /retirement account/i.test(text.slice(Math.max(0,idx-28),idx)))return false;
   return true;
 }
 function parenSpan(text,idx){
@@ -120,7 +208,7 @@ function already(text,idx,abbr,meaning){
   if(ml && nw.includes(ml) && (nw.includes(na) ))return true;
   return false;
 }
-function expand(text){
+function expandWith(M,RX,text){
   text=String(text||"");
   if(!text)return text;
   const seen=new Set();
@@ -144,11 +232,11 @@ function expand(text){
   }
   return last?out+text.slice(last):text;
 }
-function hasAbbr(text){RX.lastIndex=0;return RX.test(String(text||""))}
-function spoilerStem(it){
+function hasAbbr(RX,text){RX.lastIndex=0;return RX.test(String(text||""))}
+function spoilerStem(M,RX,it){
   const s=String(it.s||"");
   if(/\b(stands? for|which abbreviation|which acronym)\b/i.test(s))return true;
-  if(/\bwhat does\b/i.test(s) && /\bmean\b/i.test(s) && hasAbbr(s))return true;
+  if(/\bwhat does\b/i.test(s) && /\bmean\b/i.test(s) && hasAbbr(RX,s))return true;
   const ans=String((it.opts&&it.opts[it.ans])||"");
   if(!ans)return false;
   RX.lastIndex=0;let m;
@@ -158,13 +246,22 @@ function spoilerStem(it){
   }
   return false;
 }
-function isPureAcronymFront(f){return /^[A-Z][A-Z0-9&\/ -]{1,12}$/.test(String(f||""))}
+function isPureAcronymFront(f){return /^[A-Z][A-Z0-9&\/+ -]{1,12}$/.test(String(f||""))}
+const PCRX=makeRx(PC), LHRX=makeRx(LH), LIFERX=makeRx(LIFE);
+function pack(p){
+  if(p===23||p===24)return [PC,PCRX];
+  if(p===22)return [LH,LHRX];
+  if(p===25)return [LIFE,LIFERX];
+  return null;
+}
 try{
   BANK.forEach(it=>{
-    if(it.p!==23 && it.p!==24)return;
+    const pk=pack(it.p); if(!pk)return;
+    const M=pk[0], RX=pk[1];
+    const expand=t=>expandWith(M,RX,t);
     if(it.t==="q"){
       it._s0=it.s;
-      if(!spoilerStem(it))it.s=expand(it.s);
+      if(!spoilerStem(M,RX,it))it.s=expand(it.s);
       if(it.ex)it.ex=expand(it.ex);
     }else if(it.t==="f"){
       if(it.f && !isPureAcronymFront(it.f))it.f=expand(it.f);
@@ -173,9 +270,16 @@ try{
   });
   if(typeof EXPL==="object"){
     Object.keys(EXPL).forEach(id=>{
-      if(/^p2[34]f/.test(id) && EXPL[id])EXPL[id]=expand(EXPL[id]);
+      const m=/^p(2[2-5])f/.exec(id);
+      if(!m)return;
+      const pk=pack(+m[1]); if(!pk||!EXPL[id])return;
+      EXPL[id]=expandWith(pk[0],pk[1],EXPL[id]);
     });
   }
 }catch(e){}
-if(typeof window!=="undefined")window.pcAbbrevExpand=expand;
+if(typeof window!=="undefined"){
+  window.pcAbbrevExpand=t=>expandWith(PC,PCRX,t);
+  window.lhAbbrevExpand=t=>expandWith(LH,LHRX,t);
+  window.lifeAbbrevExpand=t=>expandWith(LIFE,LIFERX,t);
+}
 })();
