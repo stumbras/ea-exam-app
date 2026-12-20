@@ -46036,3 +46036,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-16 Roblox: make GameLogic work (Rewards module, single Remotes), lint fixes, CI runs all tests
 - 2026-12-17 Roblox: smart GameLogic with adaptive rewards and path (Grok)
 - 2026-12-17 Roblox big patch: rocket launch, EV city, Word Tower, daily chest (Grok)
+- Dec 20 2026 11:54 AM MT (cloud): Seen in Studio on build 77 (v77): the How To Play page opens by itself after joining with all eight lines readable and the GOT IT, LET'S PLAY button; the white Help button sits under Study. Added roblox/HANDOFF_CITY.md: state of the Roblox city world, what is proven and unproven, and how to work, for the Roblox chat that takes over (Linas: move this chat to the roblox chat).
