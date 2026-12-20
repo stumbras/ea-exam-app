@@ -266,6 +266,11 @@ local function makePlane(pos: Vector3): Model
 	body:SetAttribute("Flaps", false)
 	model.PrimaryPart = body
 	model.Parent = folder
+	-- Build 39: the plane was smaller than its pilot. Scale the whole model so the pilot
+	-- sits inside the fuselage under the canopy.
+	pcall(function()
+		model:ScaleTo(1.8)
+	end)
 	return model
 end
 
