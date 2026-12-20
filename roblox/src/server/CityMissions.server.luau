@@ -295,6 +295,18 @@ local function column(at: Vector3, color: Color3, words: string)
 	return marker, banner(marker, words, color)
 end
 
+-- Build 79: GTA-style objective. GoTo/GoText/GoColor tell GPS.client.luau where to draw the road line.
+local function goTo(plr: Player, at: Vector3?, text: string, color: Color3)
+	plr:SetAttribute("GoTo", at)
+	plr:SetAttribute("GoText", text)
+	plr:SetAttribute("GoColor", color)
+end
+
+local function goClear(plr: Player)
+	plr:SetAttribute("GoTo", nil)
+	plr:SetAttribute("GoText", nil)
+end
+
 local function finish(plr: Player)
 	local run = runs[plr]
 	if run then
@@ -303,6 +315,7 @@ local function finish(plr: Player)
 		end
 		runs[plr] = nil
 		rest[plr] = os.clock() + 4
+		goClear(plr)
 		plr:SetAttribute("OnJob", false)
 	end
 end
@@ -327,12 +340,15 @@ local function start(plr: Player, kind: string, from: Vector3)
 	local run: Run = { kind = kind, drop = pick, marker = nil, label = nil, deadline = now + allowed, allowed = allowed, hintAt = now, hinted = true, crashes = crashCount(plr) }
 	if kind == "pizza" then
 		run.marker, run.label = column(drop.at, ORANGE, "PIZZA HERE")
+		goTo(plr, drop.at, "🍕 Deliver the pizza to " .. drop.name, ORANGE)
 		plr:SetAttribute("Coach", "PIZZA RUSH! Get the pizza to " .. drop.name .. " in " .. allowed .. " seconds. Follow the orange column.")
 	elseif kind == "balloon" then
 		run.marker, run.label = column(drop.at, PINK, "PARTY HERE")
+		goTo(plr, drop.at, "🎈 Take the balloons to the party at " .. drop.name, PINK)
 		plr:SetAttribute("Coach", "BALLOON GRAB! Take 5 balloons to the party at " .. drop.name .. ". Every crash pops one! " .. allowed .. " seconds.")
 	elseif kind == "bank" then
 		run.marker, run.label = column(drop.at, GREEN, "PAYROLL HERE")
+		goTo(plr, drop.at, "💰 Take the pay to " .. drop.name .. ". Don't crash!", GREEN)
 		plr:SetAttribute("Coach", "BANK RUN! You are carrying $1,000 of pay to " .. drop.name .. ". Every crash drops a $100 bag. " .. allowed .. " seconds.")
 	else
 		-- Taxi: only a clue at first. Work out the place. The yellow column appears after 15 s.
@@ -340,6 +356,7 @@ local function start(plr: Player, kind: string, from: Vector3)
 		run.deadline = now + run.allowed
 		run.hintAt = now + (if uniform == "cyber" then 5 else 15)
 		run.hinted = false
+		goTo(plr, nil, "🚕 Where does the passenger want to go? Think! A hint comes soon.", YELLOW)
 		plr:SetAttribute("Coach", "TAXI! Your passenger says: take me to " .. drop.clue .. ". You have " .. run.allowed .. " seconds.")
 	end
 	runs[plr] = run
@@ -353,6 +370,7 @@ local function stepRun(plr: Player, run: Run, pos: Vector3, now: number)
 		run.hinted = true
 		run.marker, run.label = column(drop.at, YELLOW, "TAXI DROP")
 		plr:SetAttribute("Coach", "Hint: it is " .. drop.name .. ". Follow the yellow column.")
+		goTo(plr, drop.at, "🚕 Drive your passenger to " .. drop.name, YELLOW)
 	end
 	local cash = math.max(0, 1000 - (crashCount(plr) - run.crashes) * 100)
 	if run.label then
@@ -429,6 +447,7 @@ local function endChase(plr: Player)
 		chase.car:Destroy()
 		chases[plr] = nil
 		rest[plr] = os.clock() + 4
+		goClear(plr)
 		plr:SetAttribute("OnJob", false)
 	end
 end
@@ -453,6 +472,7 @@ local function stepChase(plr: Player, chase: Chase, pos: Vector3, seated: boolea
 	end
 	local at = a + (b - a).Unit * chase.along
 	chase.car:PivotTo(CFrame.lookAt(at, at + (b - a)))
+	goTo(plr, at, "🚓 Bump the Cake Bandit's purple car! " .. chase.bumps .. " of 3", BLUE)
 	local range = if plr:GetAttribute("Disguise") == "police" then 15 else 10
 	if now >= chase.nextBump and seated and flat(pos, at) < range then
 		chase.bumps += 1
@@ -496,6 +516,7 @@ local function endRace(plr: Player)
 		race.marker:Destroy()
 		races[plr] = nil
 		rest[plr] = os.clock() + 4
+		goClear(plr)
 		plr:SetAttribute("OnJob", false)
 	end
 end
@@ -505,6 +526,7 @@ local function startRace(plr: Player)
 	local now = os.clock()
 	local marker, label = column(LAP[1], RACE_RED, "CHECKPOINT 1")
 	races[plr] = { cp = 1, marker = marker, label = label, began = now, deadline = now + 180 }
+	goTo(plr, LAP[1], "🏁 Checkpoint 1 of " .. #LAP .. ". GO!", RACE_RED)
 	plr:SetAttribute("OnJob", true)
 	plr:SetAttribute("Coach", "GENIUS RACEWAY! One lap of the ring road, " .. LAP_LENGTH .. " studs. Drive through each red column. GO!")
 end
@@ -530,6 +552,7 @@ local function stepRace(plr: Player, race: Race, pos: Vector3, now: number)
 		race.cp += 1
 		race.marker:Destroy()
 		race.marker, race.label = column(LAP[race.cp], RACE_RED, "CHECKPOINT")
+		goTo(plr, LAP[race.cp], if race.cp == #LAP then "🏁 FINISH at the arch!" else "🏁 Checkpoint " .. race.cp .. " of " .. #LAP, RACE_RED)
 	elseif now >= race.deadline then
 		plr:SetAttribute("Coach", "Race over, 3 minutes are up. You reached checkpoint " .. (race.cp - 1) .. " of " .. #LAP .. ". Try again at the arch.")
 		endRace(plr)

@@ -10,6 +10,15 @@ local MAX_SPEED = 46 -- studs per second forward
 local REVERSE = 16
 local TURN = 1.6 -- radians per second at speed (build 58: 1.9 was twitchy on a phone)
 local LOT = Vector3.new(-36, 2.1, -36) -- centre of the car park
+-- Build 79: Rocket Boost. A short burst of thrust: much faster, and the thrusters lift the car
+-- off the road for a hop (gravity is mostly cancelled while they fire). 3 charges, 1 back every 4 s.
+local BOOST_SPEED = 85
+local BOOST_TIME = 1.6
+local BOOST_LIFT = 38 -- upward speed at the start
+local BOOST_ANTIGRAV = 0.7 -- share of gravity the thrusters cancel
+local BOOST_CHARGES = 3
+local BOOST_REFILL = 4
+local BOOST_CEILING = 28 -- studs above the road: no flying away
 local GROUND = 2.1
 
 local folder = Instance.new("Folder")
@@ -60,7 +69,7 @@ do
 	end
 end
 
-type Car = { model: Model, chassis: BasePart, seat: VehicleSeat, home: CFrame, speed: number, idle: number, lastOccupant: Humanoid?, stun: number, cool: number }
+type Car = { model: Model, chassis: BasePart, seat: VehicleSeat, home: CFrame, speed: number, idle: number, lastOccupant: Humanoid?, stun: number, cool: number, boost: number, charges: number, recharge: number, flames: { ParticleEmitter } }
 local cars: { Car } = {}
 
 local function makeCar(home: CFrame, color: Color3): Car
@@ -171,9 +180,46 @@ local function makeCar(home: CFrame, color: Color3): Car
 		end)
 	end)
 
+	-- Build 79: Rocket Boost thrusters at the back (owner: Tomas wants rocket thrusters on his car).
+	local flames: { ParticleEmitter } = {}
+	pcall(function()
+		for _, x in { -1.6, 1.6 } do
+			local nozzle = Instance.new("Part")
+			nozzle.Name = "Thruster"
+			nozzle.Shape = Enum.PartType.Cylinder
+			nozzle.Size = Vector3.new(1.2, 1, 1)
+			nozzle.CFrame = home * CFrame.new(x, 0.3, 6.3) * CFrame.Angles(0, math.rad(90), 0)
+			nozzle.Color = Color3.fromRGB(71, 85, 105)
+			nozzle.Material = Enum.Material.Metal
+			nozzle.CanCollide = false
+			nozzle.Massless = true
+			nozzle.Parent = model
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = chassis
+			weld.Part1 = nozzle
+			weld.Parent = nozzle
+			local att = Instance.new("Attachment")
+			att.Position = Vector3.new(x, 0.3, 6.9)
+			att.Axis = Vector3.new(0, 0, 1)
+			att.Parent = chassis
+			local fire = Instance.new("ParticleEmitter")
+			fire.EmissionDirection = Enum.NormalId.Back
+			fire.Color = ColorSequence.new(Color3.fromRGB(125, 211, 252), Color3.fromRGB(249, 115, 22))
+			fire.LightEmission = 1
+			fire.Size = NumberSequence.new(1.2, 0)
+			fire.Lifetime = NumberRange.new(0.15, 0.35)
+			fire.Speed = NumberRange.new(20, 30)
+			fire.SpreadAngle = Vector2.new(8, 8)
+			fire.Rate = 120
+			fire.Enabled = false
+			fire.Parent = att
+			table.insert(flames, fire)
+		end
+	end)
+
 	model.PrimaryPart = chassis
 	model.Parent = folder
-	return { model = model, chassis = chassis, seat = seat, home = home, speed = 0, idle = 0, lastOccupant = nil, stun = 0, cool = 0 }
+	return { model = model, chassis = chassis, seat = seat, home = home, speed = 0, idle = 0, lastOccupant = nil, stun = 0, cool = 0, boost = 0, charges = BOOST_CHARGES, recharge = 0, flames = flames }
 end
 
 local COLORS = {
@@ -267,6 +313,27 @@ RunService.Heartbeat:Connect(function(dt)
 	for _, car in cars do
 		car.cool = math.max(0, car.cool - dt)
 		car.stun = math.max(0, car.stun - dt)
+		if car.charges < BOOST_CHARGES then
+			car.recharge += dt
+			if car.recharge >= BOOST_REFILL then
+				car.recharge = 0
+				car.charges += 1
+			end
+		end
+		local boosting = car.boost > 0
+		if boosting then
+			car.boost = math.max(0, car.boost - dt)
+			if car.boost <= 0 or not seat.Occupant then
+				car.boost = 0
+				for _, f in car.flames do
+					f.Enabled = false
+				end
+			end
+		end
+		local driverPlr = seat.Occupant and game:GetService("Players"):GetPlayerFromCharacter(seat.Occupant.Parent)
+		if driverPlr and driverPlr:GetAttribute("BoostCharges") ~= car.charges then
+			driverPlr:SetAttribute("BoostCharges", car.charges)
+		end
 		local chassis, seat = car.chassis, car.seat
 		local occupant = seat.Occupant
 		if occupant ~= car.lastOccupant then
@@ -280,6 +347,9 @@ RunService.Heartbeat:Connect(function(dt)
 		if occupant then
 			local throttle = if car.stun > 0 then 0 else seat.ThrottleFloat
 			local target = if throttle >= 0 then throttle * MAX_SPEED else throttle * REVERSE
+			if boosting and car.stun <= 0 then
+				target = BOOST_SPEED
+			end
 			local look = chassis.CFrame.LookVector
 			local flat = Vector3.new(look.X, 0, look.Z)
 			if flat.Magnitude > 0.01 then
@@ -290,8 +360,15 @@ RunService.Heartbeat:Connect(function(dt)
 			if car.cool <= 0 and car.speed > 14 and moved < car.speed * 0.4 then
 				crash(car, car.speed)
 			end
-			car.speed += (target - car.speed) * math.min(1, dt * 2.5)
-			chassis.AssemblyLinearVelocity = flat * car.speed + Vector3.new(0, chassis.AssemblyLinearVelocity.Y, 0)
+			car.speed += (target - car.speed) * math.min(1, dt * (if boosting then 6 else 2.5))
+			local vy = chassis.AssemblyLinearVelocity.Y
+			if boosting then
+				vy += workspace.Gravity * BOOST_ANTIGRAV * dt
+				if chassis.Position.Y > GROUND + BOOST_CEILING and vy > 0 then
+					vy = 0
+				end
+			end
+			chassis.AssemblyLinearVelocity = flat * car.speed + Vector3.new(0, vy, 0)
 			if car.stun <= 0 then
 				local grip = math.clamp(car.speed / 12, -1, 1)
 				chassis.AssemblyAngularVelocity = Vector3.new(0, -seat.SteerFloat * TURN * grip, 0)
@@ -345,3 +422,52 @@ task.spawn(function()
 		task.wait(5)
 	end
 end)
+
+-- Build 79: Rocket Boost request from the driver (CarBoost.client.luau: button or Shift/B key).
+do
+	local Players = game:GetService("Players")
+	local remotes = game:GetService("ReplicatedStorage"):WaitForChild("Remotes")
+	local boostEv = Instance.new("RemoteEvent")
+	boostEv.Name = "CarBoost"
+	boostEv.Parent = remotes
+	local taught: { [Player]: number } = {}
+	local FACTS = {
+		"Rocket fact: thrusters push hot gas backwards, so the car is pushed forwards. That is Newton's third law.",
+		"Rocket fact: a rocket needs to go about 17,500 miles an hour to stay in orbit round Earth.",
+		"Rocket fact: gravity pulls everything down. The thrusters push up harder for a moment, so you fly!",
+		"Rocket fact: thrust is a push. More thrust and less weight means more speed.",
+	}
+	Players.PlayerRemoving:Connect(function(plr)
+		taught[plr] = nil
+	end)
+	boostEv.OnServerEvent:Connect(function(plr)
+		local char = plr.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if not hum then
+			return
+		end
+		for _, car in cars do
+			if car.seat.Occupant == hum then
+				if car.boost > 0 or car.stun > 0 or car.charges <= 0 then
+					return
+				end
+				car.charges -= 1
+				car.boost = BOOST_TIME
+				car.cool = math.max(car.cool, 0.4)
+				car.speed = math.max(car.speed, MAX_SPEED)
+				local v = car.chassis.AssemblyLinearVelocity
+				car.chassis.AssemblyLinearVelocity = Vector3.new(v.X, BOOST_LIFT, v.Z)
+				for _, f in car.flames do
+					f.Enabled = true
+				end
+				plr:SetAttribute("BoostCharges", car.charges)
+				local n = (taught[plr] or 0) + 1
+				taught[plr] = n
+				if n == 1 or n % 6 == 0 then
+					plr:SetAttribute("Coach", "🚀 ROCKET BOOST! " .. FACTS[(n // 6) % #FACTS + 1])
+				end
+				return
+			end
+		end
+	end)
+end

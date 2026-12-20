@@ -1,0 +1,34 @@
+-- MapPoints.luau (build 79)
+-- Places shown on the minimap and in the Phone mission list (GTA style).
+-- Positions copy the start rings in CityMissions.server.luau and the places in Guidance.server.luau:
+-- move a ring, move it here too. mission = true puts it at the top of the Phone list.
+
+local MapPoints = {}
+
+export type Point = { name: string, icon: string, x: number, z: number, color: Color3?, mission: boolean, tip: string }
+
+local function rgb(r, g, b)
+	return Color3.fromRGB(r, g, b)
+end
+
+MapPoints.list = {
+	{ name = "Pizza Rush", icon = "🍕", x = -61, z = -49.5, color = rgb(251, 146, 60), mission = true, tip = "Deliver a hot pizza fast" },
+	{ name = "Balloon Grab", icon = "🎈", x = -28, z = -49.5, color = rgb(244, 114, 182), mission = true, tip = "Crashes pop balloons!" },
+	{ name = "Taxi Driver", icon = "🚕", x = 56, z = 80.5, color = rgb(250, 204, 21), mission = true, tip = "Work out where the passenger wants to go" },
+	{ name = "Bank Run", icon = "💰", x = 82, z = 78.5, color = rgb(74, 222, 128), mission = true, tip = "Carry the pay, don't crash" },
+	{ name = "Police Chase", icon = "🚓", x = -104, z = -52, color = rgb(96, 165, 250), mission = true, tip = "Catch the Cake Bandit (needs a car)" },
+	{ name = "Genius Raceway", icon = "🏁", x = 108, z = -50, color = rgb(239, 68, 68), mission = true, tip = "One timed lap (needs a car)" },
+	{ name = "Laser Tag", icon = "🎯", x = 70, z = 122, color = rgb(167, 139, 250), mission = true, tip = "Tag the drone with the right answer" },
+	{ name = "Car Park", icon = "🚗", x = -36, z = -36, mission = false, tip = "Get a car" },
+	{ name = "Brain Battle", icon = "🧠", x = -36, z = 26, mission = false, tip = "Quiz battle vs bots" },
+	{ name = "Sky Pilot", icon = "✈️", x = 36, z = -26, mission = false, tip = "Fly a plane" },
+	{ name = "Math Arena", icon = "➗", x = 55, z = 0, mission = false, tip = "Race with maths" },
+	{ name = "Science Lab", icon = "🧪", x = -82, z = -55, mission = false, tip = "Be a scientist" },
+	{ name = "Hospital", icon = "🏥", x = -100, z = -109, mission = false, tip = "Be a doctor" },
+	{ name = "Cyber Lab", icon = "💻", x = -68, z = -109, mission = false, tip = "Stop the hackers" },
+	{ name = "Business Tower", icon = "🏢", x = 70, z = -109, mission = false, tip = "Run a company" },
+	{ name = "Courthouse", icon = "⚖️", x = 122, z = -109, mission = false, tip = "Judge and jury" },
+	{ name = "Super Builds", icon = "💎", x = -45, z = 64, mission = false, tip = "Spend gems on landmarks" },
+} :: { Point }
+
+return MapPoints

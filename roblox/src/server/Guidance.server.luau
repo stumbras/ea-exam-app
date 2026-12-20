@@ -93,6 +93,17 @@ task.spawn(function()
 					spoke[plr] = now + 90
 					Guidance.pointTo(plr, index)
 				end
+				-- Build 79: the plan's next place for the GPS line (GPS.client.luau). Missions use GoTo.
+				if index <= #PLAN then
+					local zone = PLAN[index]
+					if plr:GetAttribute("PlanText") ~= zone.name then
+						plr:SetAttribute("PlanTo", zone.pos)
+						plr:SetAttribute("PlanText", zone.name)
+					end
+				else
+					plr:SetAttribute("PlanTo", nil)
+					plr:SetAttribute("PlanText", nil)
+				end
 				if first then
 					first = false
 					arrow.Position = PLAN[math.min(index, #PLAN)].pos + Vector3.new(0, 16, 0)
