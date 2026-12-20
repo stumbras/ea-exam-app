@@ -49,16 +49,11 @@ function ZoneBuilder.buildAll()
 	end)
 
 
-	-- Simple lighting polish
-	local lighting = game:GetService("Lighting")
-	lighting.ClockTime = 14
-	lighting.Brightness = 2
-	lighting.Ambient = Color3.fromRGB(80, 80, 100)
-	lighting.OutdoorAmbient = Color3.fromRGB(120, 120, 140)
-
-	
 	-- Polish: signs and learning path
 	local Polish = require(script.Parent.Polish)
+	try("Atmosphere", function()
+		Polish.atmosphere()
+	end)
 	Polish.learningPath(folder)
 	Polish.sign("Math Arena →", Vector3.new(40, 5, 0), folder, Color3.fromRGB(239, 68, 68))
 	Polish.sign("Brain Battle ←", Vector3.new(-40, 5, 0), folder, Color3.fromRGB(59, 130, 246))
@@ -90,6 +85,35 @@ function ZoneBuilder.buildAll()
 	}
 	for _, r in routes do
 		Polish.path(r[1], r[2], paths, r[3])
+	end
+
+	-- Trees on the open grass (build 22). Fixed positions from a simple formula, so every server
+	-- looks the same, and never inside a zone, a path or the plaza.
+	local trees = Instance.new("Folder")
+	trees.Name = "Trees"
+	trees.Parent = folder
+	-- Keep-out boxes { minX, maxX, minZ, maxZ }: every zone footprint plus a walking margin.
+	local keepOut = {
+		{ -45, 45, -45, 45 }, { 40, 70, -15, 15 }, { 2, 32, 37, 67 }, { -60, -29, 17, 47 }, { -60, -29, -47, -17 }, { 2, 32, -67, -37 },
+		{ 64, 96, -46, 46 }, { -106, -54, -26, 26 }, { -36, 36, -111, -59 }, { -26, 12, -56, -24 }, { -18, 18, 56, 84 },
+		{ -50, 50, 84, 120 }, { -26, 26, 124, 176 }, { 49, 71, 89, 111 }, { -120, -48, 34, 126 }, { -135, -105, -56, 56 },
+		{ -173, -147, -36, 36 }, { 100, 140, 60, 100 }, { 104, 236, -46, 62 }, { -160, -100, -6, 6 }, { -85, -16, 34, 66 }, { 84, 114, 34, 74 }, { 8, 24, 56, 98 },
+	}
+	local function blocked(x, z)
+		for _, b in keepOut do
+			if x > b[1] and x < b[2] and z > b[3] and z < b[4] then
+				return true
+			end
+		end
+		return false
+	end
+	for i = 1, 140 do
+		local a = i * 2.39996
+		local r = 60 + ((i * 37) % 118)
+		local x, z = math.cos(a) * r, math.sin(a) * r
+		if not blocked(x, z) then
+			Polish.tree(Vector3.new(x, 0, z), trees, 0.8 + ((i * 13) % 7) / 10)
+		end
 	end
 
 	return folder

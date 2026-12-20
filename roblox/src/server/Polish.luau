@@ -95,4 +95,74 @@ function Polish.path(a: Vector3, b: Vector3, parent: Instance, width: number?)
 	return p
 end
 
+-- Simple low-poly tree made of Roblox primitives (build 22).
+function Polish.tree(pos: Vector3, parent: Instance, scale: number?)
+	local k = scale or 1
+	local m = Instance.new("Model")
+	m.Name = "Tree"
+	local trunk = Instance.new("Part")
+	trunk.Name = "Trunk"
+	trunk.Anchored = true
+	trunk.Size = Vector3.new(2 * k, 9 * k, 2 * k)
+	trunk.Position = Vector3.new(pos.X, 4.5 * k, pos.Z)
+	trunk.Color = Color3.fromRGB(120, 82, 50)
+	trunk.Material = Enum.Material.Wood
+	trunk.Parent = m
+	local greens = { Color3.fromRGB(46, 139, 87), Color3.fromRGB(60, 160, 80), Color3.fromRGB(34, 120, 70) }
+	for i = 1, 3 do
+		local leaf = Instance.new("Part")
+		leaf.Name = "Leaves"
+		leaf.Shape = Enum.PartType.Ball
+		leaf.Anchored = true
+		leaf.CanCollide = false
+		local d = (11 - i * 2) * k
+		leaf.Size = Vector3.new(d, d, d)
+		leaf.Position = Vector3.new(pos.X + (i - 2) * 1.5 * k, (8 + i * 2.6) * k, pos.Z + ((i % 2) * 2 - 1) * 1.2 * k)
+		leaf.Color = greens[i]
+		leaf.Material = Enum.Material.Grass
+		leaf.Parent = m
+	end
+	m.Parent = parent
+	return m
+end
+
+-- Sky, sun and air: makes the same parts look far better with no extra geometry (build 22).
+function Polish.atmosphere()
+	local lighting = game:GetService("Lighting")
+	lighting.ClockTime = 15.2
+	lighting.GeographicLatitude = 28
+	lighting.Brightness = 2.4
+	lighting.GlobalShadows = true
+	lighting.ShadowSoftness = 0.25
+	lighting.EnvironmentDiffuseScale = 1
+	lighting.EnvironmentSpecularScale = 1
+	lighting.Ambient = Color3.fromRGB(90, 96, 120)
+	lighting.OutdoorAmbient = Color3.fromRGB(140, 150, 170)
+	lighting.ColorShift_Top = Color3.fromRGB(255, 236, 200)
+	local function fx(class: string, props: { [string]: any })
+		local old = lighting:FindFirstChildOfClass(class)
+		if old then
+			old:Destroy()
+		end
+		local e = Instance.new(class)
+		for k, val in props do
+			(e :: any)[k] = val
+		end
+		e.Parent = lighting
+	end
+	fx("Atmosphere", { Density = 0.28, Offset = 0.2, Color = Color3.fromRGB(199, 220, 255), Decay = Color3.fromRGB(120, 150, 200), Glare = 0.2, Haze = 1.2 })
+	fx("BloomEffect", { Intensity = 0.55, Size = 24, Threshold = 1.1 })
+	fx("SunRaysEffect", { Intensity = 0.06, Spread = 0.8 })
+	fx("ColorCorrectionEffect", { Saturation = 0.18, Contrast = 0.06, Brightness = 0.02 })
+	local terrain = workspace:FindFirstChildOfClass("Terrain")
+	if terrain then
+		pcall(function()
+			(terrain :: any).WaterColor = Color3.fromRGB(38, 150, 210);
+			(terrain :: any).WaterTransparency = 0.35;
+			(terrain :: any).WaterWaveSize = 0.12;
+			(terrain :: any).WaterReflectance = 0.6
+		end)
+	end
+end
+
 return Polish
