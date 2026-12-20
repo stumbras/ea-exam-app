@@ -66,3 +66,25 @@ UserInputService.InputBegan:Connect(function(input, typing)
 		moveEv:FireServer("wave")
 	end
 end)
+
+-- Build 52: while you are sitting (driving a car, riding along) the "Drive" prompts hide, and the
+-- move buttons hide too so they do not sit on the steering thumb.
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local function watchSeat(character: Model)
+	local humanoid = character:WaitForChild("Humanoid", 10)
+	if not humanoid or not humanoid:IsA("Humanoid") then
+		return
+	end
+	ProximityPromptService.Enabled = true
+	humanoid.Seated:Connect(function(seated)
+		ProximityPromptService.Enabled = not seated
+		for _, b in buttons do
+			b.Visible = not seated
+		end
+	end)
+end
+if player.Character then
+	task.spawn(watchSeat, player.Character)
+end
+player.CharacterAdded:Connect(watchSeat)
+
