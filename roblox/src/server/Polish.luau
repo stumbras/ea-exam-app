@@ -45,9 +45,20 @@ end
 
 function Polish.sign(text, position, parent, color)
 	local p = Instance.new("Part")
+	p.Name = "Sign"
 	p.Size = Vector3.new(8, 4, 0.5)
-	p.Position = position
+	-- Build 23: signs hang above head height on a post and never block the way or the camera.
+	p.Position = position + Vector3.new(0, 7, 0)
 	p.Anchored = true
+	p.CanCollide = false
+	local post = Instance.new("Part")
+	post.Name = "SignPost"
+	post.Size = Vector3.new(0.6, position.Y + 5, 0.6)
+	post.Position = Vector3.new(position.X, (position.Y + 5) / 2, position.Z)
+	post.Anchored = true
+	post.Color = Color3.fromRGB(90, 70, 50)
+	post.Material = Enum.Material.Wood
+	post.Parent = parent
 	p.Color = color or Color3.fromRGB(30, 27, 75)
 	p.Material = Enum.Material.SmoothPlastic
 	p.Parent = parent
