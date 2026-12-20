@@ -15,6 +15,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local RoadGraph = require(Shared:WaitForChild("RoadGraph"))
 local MapPoints = require(Shared:WaitForChild("MapPoints"))
 local Hud = require(script.Parent:WaitForChild("Hud"))
+local press = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("ScreenPress") :: RemoteEvent
 
 local player = Players.LocalPlayer
 local GROUND = 2
@@ -300,6 +301,10 @@ for pass = 1, 2 do -- missions first, then places
 		end
 	end
 end
+row(0, "🛂 My Passport: stamps from every region", Color3.fromRGB(250, 204, 21), function()
+	closePhone()
+	press:FireServer("passport")
+end)
 row(order + 1, "🧭 No route, just explore", Color3.fromRGB(148, 163, 184), function()
 	pick = nil
 	player:SetAttribute("GpsOff", true)

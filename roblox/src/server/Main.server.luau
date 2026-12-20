@@ -71,6 +71,7 @@ type Profile = {
 	planDay: number?,
 	-- Build 87: Ticket Shop (Shop.server.luau)
 	owned: { [string]: boolean }?,
+	stamps: { [string]: boolean }?, -- build 88: Travel Passport (Passport.server.luau)
 	equip: { [string]: any }?,
 }
 local profiles: { [Player]: Profile } = {}
@@ -170,6 +171,13 @@ local function collectApp(plr: Player, p: Profile)
 		end
 	end
 	p.owned = owned
+	local stamps = p.stamps or {}
+	for k, v in plr:GetAttributes() do
+		if string.sub(k, 1, 6) == "Stamp_" and v == true then
+			stamps[string.sub(k, 7)] = true
+		end
+	end
+	p.stamps = stamps
 	p.equip = {
 		paint = plr:GetAttribute("Equip_Paint"),
 		pet = plr:GetAttribute("Equip_Pet"),
@@ -200,6 +208,9 @@ local function restoreApp(plr: Player, p: Profile)
 	end
 	for id in p.owned or {} do
 		plr:SetAttribute("Owned_" .. id, true)
+	end
+	for id in p.stamps or {} do
+		plr:SetAttribute("Stamp_" .. id, true)
 	end
 	local equip = p.equip or {}
 	if type(equip.paint) == "string" then
