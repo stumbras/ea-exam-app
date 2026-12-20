@@ -159,6 +159,53 @@ local function applySong(force: boolean)
 	end)
 end
 
+-- Build 45: DJ voices. Roblox's own text-to-speech reads each new DJ line out loud, a different
+-- voice per station. If the service is not available the radio simply stays text only.
+local DJ_VOICE = { "1", "2", "9", "3", "4" }
+local DJ_STYLE = {
+	{ pitch = 2, speed = 1.15 }, -- Nova: bright and bouncy
+	{ pitch = -3, speed = 1.2 }, -- Bolt: deep, fast sports-caster
+	{ pitch = 0, speed = 1 }, -- Pixel: retro robot voice
+	{ pitch = 3, speed = 0.9 }, -- Mochi: soft and slow
+	{ pitch = -1, speed = 0.85 }, -- Luna: calm late-night host
+}
+local voice: any = nil
+local lastSpoken = ""
+local function say(stationIndex: number, text: string)
+	if text == lastSpoken then
+		return
+	end
+	lastSpoken = text
+	local spoken = string.sub((string.gsub(text, "^%u+: ", "")), 1, 280)
+	pcall(function()
+		if not voice then
+			local tts = Instance.new("AudioTextToSpeech")
+			tts.Name = "DJVoice"
+			tts.Parent = script
+			local out = Instance.new("AudioDeviceOutput")
+			out.Parent = tts
+			local wire = Instance.new("Wire")
+			wire.SourceInstance = tts
+			wire.TargetInstance = out
+			wire.Parent = tts
+			voice = tts
+		end
+		voice.VoiceId = DJ_VOICE[stationIndex] or "1"
+		voice.Volume = math.clamp(Radio.volume(volStep) * 3, 0.3, 1.5)
+		-- Each DJ gets a character: pitch and pace. Set one at a time so an unknown
+		-- setting can never stop the voice from playing.
+		local style = DJ_STYLE[stationIndex] or DJ_STYLE[1]
+		pcall(function()
+			voice.Pitch = style.pitch
+		end)
+		pcall(function()
+			voice.Speed = style.speed
+		end)
+		voice.Text = spoken
+		voice:Play()
+	end)
+end
+
 local function show(forceSong: boolean)
 	local station = Radio.get(index)
 	stationLabel.Text = station.name
@@ -167,12 +214,21 @@ local function show(forceSong: boolean)
 		local secret = game:GetService("ReplicatedStorage"):GetAttribute("RadioSecretText")
 		if type(secret) == "string" and secret ~= "" then
 			jokeLabel.Text = station.dj .. ": " .. secret
+			say(index, secret)
 		else
-			jokeLabel.Text = station.dj .. ": " .. Radio.line(index, jokeN)
+			local djLine = Radio.line(index, jokeN)
+			jokeLabel.Text = station.dj .. ": " .. djLine
+			say(index, djLine)
 		end
 		powerBtn.Text = "On"
 	else
 		jokeLabel.Text = "Muted. Tap On."
+		lastSpoken = ""
+		pcall(function()
+			if voice then
+				voice:Pause()
+			end
+		end)
 		powerBtn.Text = "Off"
 	end
 	local loud = Radio.volume(volStep)
