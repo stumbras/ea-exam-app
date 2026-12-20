@@ -200,7 +200,7 @@ end
 -- stop it silently. Now a hit at speed is a crash: the car bounces back and spins, sparks and
 -- smoke fly from the nose, CRASH! pops up, and the driver loses control for a moment. Parked cars
 -- get shoved. Street poles get knocked flat (Streets.server.luau). Nobody is hurt: kid-safe.
-local function crash(car: Car, flat: Vector3, hitSpeed: number)
+local function crash(car: Car, hitSpeed: number)
 	car.stun = 0.7
 	car.cool = 1.2
 	car.speed = -math.min(16, hitSpeed * 0.45)
@@ -282,7 +282,7 @@ RunService.Heartbeat:Connect(function(dt)
 			-- What the car really did since last frame: far slower than asked means it hit something.
 			local moved = chassis.AssemblyLinearVelocity:Dot(flat)
 			if car.cool <= 0 and car.speed > 14 and moved < car.speed * 0.4 then
-				crash(car, flat, car.speed)
+				crash(car, car.speed)
 			end
 			car.speed += (target - car.speed) * math.min(1, dt * 2.5)
 			chassis.AssemblyLinearVelocity = flat * car.speed + Vector3.new(0, chassis.AssemblyLinearVelocity.Y, 0)
