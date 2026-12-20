@@ -69,9 +69,42 @@ local function startTimer()
 	end)
 end
 
+-- Build 28: a fixed arena camera behind your podium, so you face the rivals and see the beams.
+local ARENA = Vector3.new(-80, 0, 0)
+local camOn = false
+local function arenaCamera(on)
+	local cam = workspace.CurrentCamera
+	if not cam then
+		return
+	end
+	if not on then
+		if camOn then
+			cam.CameraType = Enum.CameraType.Custom
+			camOn = false
+		end
+		return
+	end
+	local char = player.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if not (root and root:IsA("BasePart")) then
+		return
+	end
+	local flat = Vector3.new(root.Position.X - ARENA.X, 0, root.Position.Z - ARENA.Z)
+	if flat.Magnitude < 4 or flat.Magnitude > 30 then
+		return -- not on a podium, keep the normal camera
+	end
+	cam.CameraType = Enum.CameraType.Scriptable
+	cam.CFrame = CFrame.new(ARENA + flat.Unit * 27 + Vector3.new(0, 12, 0), ARENA + Vector3.new(0, 4, 0))
+	camOn = true
+end
+player.CharacterAdded:Connect(function()
+	arenaCamera(false)
+end)
+
 local function hideBattle()
 	frame.Visible = false
 	timerToken += 1
+	arenaCamera(false)
 	Hud.set("battle", false)
 end
 
@@ -222,6 +255,7 @@ local startTime = 0
 local function showQuestion(q, index, total)
 	startTime = os.clock()
 	clearButtons()
+	questionLabel.TextColor3 = Color3.new(1, 1, 1)
 	info.Text = string.format("Question %d of %d", index or 1, total or 7)
 	questionLabel.Text = q and (q.q or q.question or "...") or "..."
 	if q and q.choices then
@@ -251,12 +285,23 @@ BattleUpdate.OnClientEvent:Connect(function(data)
 		frame.Visible = true
 		startTimer()
 		showQuestion(data.question, data.index, data.total)
+		if not camOn then
+			task.delay(0.4, function()
+				if frame.Visible then
+					arenaCamera(true)
+				end
+			end)
+		end
 		return
 	end
 	if data.type == "lobby" then
 		info.Text = "Lobby: " .. tostring(data.count or 0) .. " players"
 	elseif data.type == "score" then
-		if type(data.note) == "string" then
+		if data.player == player.Name then
+			local mine = if data.correct then "Correct! +" .. tostring(data.add or 0) else "Not quite. No points."
+			questionLabel.Text = if type(data.note) == "string" then mine .. "  " .. data.note else mine
+			questionLabel.TextColor3 = if data.correct then Color3.fromRGB(134, 239, 172) else Color3.fromRGB(252, 165, 165)
+		elseif type(data.note) == "string" then
 			info.Text = data.note
 		else
 			info.Text = (data.player or "") .. (if data.correct then " correct!" else " wrong") .. " +" .. tostring(data.add or 0)
@@ -270,7 +315,8 @@ BattleEnd.OnClientEvent:Connect(function(data)
 	timerToken += 1
 	clearButtons()
 	info.Text = "Winner: " .. tostring(data.winner or "?")
-	questionLabel.Text = "Battle over!"
+	questionLabel.TextColor3 = Color3.new(1, 1, 1)
+	questionLabel.Text = if data.winner == player.Name then "You win the battle!" else "Battle over!"
 	makeBtn("Play again", function()
 		clearButtons()
 		info.Text = "Finding rivals..."

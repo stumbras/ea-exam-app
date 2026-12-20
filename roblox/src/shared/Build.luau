@@ -4,6 +4,6 @@
 
 local Build = {}
 
-Build.number = 27
+Build.number = 28
 
 return Build
