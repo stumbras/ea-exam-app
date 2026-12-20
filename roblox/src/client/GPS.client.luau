@@ -187,6 +187,21 @@ phoneBtn.Text = "📱 Missions"
 phoneBtn.Parent = gui
 corner(phoneBtn, UDim.new(0, 10))
 
+-- Build 81: game clock for the day and night cycle (DayNight.server.luau).
+local clockLabel = Instance.new("TextLabel")
+clockLabel.Name = "Clock"
+clockLabel.AnchorPoint = Vector2.new(1, 0)
+clockLabel.Position = UDim2.new(1, -12, 0, 100 + MAP + 44)
+clockLabel.Size = UDim2.fromOffset(MAP, 24)
+clockLabel.BackgroundColor3 = INK
+clockLabel.BackgroundTransparency = 0.2
+clockLabel.TextColor3 = Color3.new(1, 1, 1)
+clockLabel.Font = Enum.Font.FredokaOne
+clockLabel.TextScaled = true
+clockLabel.Parent = gui
+corner(clockLabel, UDim.new(0, 8))
+local Lighting = game:GetService("Lighting")
+
 local phone = Instance.new("Frame")
 phone.Name = "Phone"
 phone.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -384,6 +399,12 @@ RunService.RenderStepped:Connect(function()
 	local hide = panelOpen or (pilot ~= nil and pilot:IsA("ScreenGui") and pilot.Enabled)
 	map.Visible = not hide
 	phoneBtn.Visible = not hide
+	clockLabel.Visible = not hide
+	local clock = Lighting.ClockTime
+	local h = math.floor(clock)
+	local m = math.floor((clock - h) * 60 / 5) * 5
+	local h12 = if h % 12 == 0 then 12 else h % 12
+	clockLabel.Text = (if clock >= 19 or clock < 6 then "🌙 " else "☀️ ") .. h12 .. ":" .. string.format("%02d", m) .. (if h < 12 then " AM" else " PM")
 	if not (root and root:IsA("BasePart") and cam) then
 		return
 	end

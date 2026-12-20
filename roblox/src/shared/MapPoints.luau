@@ -20,6 +20,7 @@ MapPoints.list = {
 	{ name = "Genius Raceway", icon = "🏁", x = 108, z = -50, color = rgb(239, 68, 68), mission = true, tip = "One timed lap (needs a car)" },
 	{ name = "Airport", icon = "✈️", x = 148, z = -14.5, color = rgb(14, 165, 233), mission = true, tip = "Fly a plane" },
 	{ name = "Rocket Ride", icon = "🚀", x = 120, z = 66, color = rgb(226, 232, 240), mission = true, tip = "Ride a rocket into space" },
+	{ name = "Stunt Park", icon = "🎳", x = 156, z = 29, color = rgb(250, 204, 21), mission = true, tip = "Jump ramps, crates, bowling" },
 	{ name = "Laser Tag", icon = "🎯", x = 70, z = 122, color = rgb(167, 139, 250), mission = true, tip = "Tag the drone with the right answer" },
 	{ name = "Car Park", icon = "🚗", x = -36, z = -36, mission = false, tip = "Get a car" },
 	{ name = "Police Car", icon = "🚔", x = -100, z = -72, mission = false, tip = "Chase the Cake Bandit" },
