@@ -114,10 +114,28 @@ local function finish(match)
 			Arena.clear()
 		end
 	end)
+	-- Build 33: tickets for every human who finished: 5 for first, 3 for second, 1 otherwise.
+	local order = BattleRules.places(scores)
+	local placeOf = {}
+	for i, name in order do
+		placeOf[name] = i
+	end
 	for _, plr in humansOf(match) do
 		plr:SetAttribute("InBattle", false)
 		plr:SetAttribute("InBattleLobby", false)
-		BattleEnd:FireClient(plr, { winner = winner, scores = scores })
+		local place = placeOf[plr.Name] or #order
+		local won = BattleRules.reward(place)
+		local data = plr:FindFirstChild("AppData")
+		local bank = data and data:FindFirstChild("Tickets")
+		if bank and bank:IsA("IntValue") then
+			bank.Value += won
+		else
+			won = 0
+		end
+		if place == 1 then
+			plr:SetAttribute("BattleWins", (plr:GetAttribute("BattleWins") or 0) + 1)
+		end
+		BattleEnd:FireClient(plr, { winner = winner, scores = scores, place = place, tickets = won })
 	end
 	scores = {}
 	questions = {}

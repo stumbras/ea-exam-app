@@ -318,7 +318,14 @@ BattleEnd.OnClientEvent:Connect(function(data)
 	clearButtons()
 	info.Text = "Winner: " .. tostring(data.winner or "?")
 	questionLabel.TextColor3 = Color3.new(1, 1, 1)
-	questionLabel.Text = if data.winner == player.Name then "You win the battle!" else "Battle over!"
+	local head = if data.winner == player.Name then "You win the battle!" else "Battle over!"
+	if type(data.place) == "number" and data.winner ~= player.Name then
+		head = "You finished in place " .. tostring(data.place) .. "."
+	end
+	if type(data.tickets) == "number" and data.tickets > 0 then
+		head ..= "  +" .. tostring(data.tickets) .. " tickets"
+	end
+	questionLabel.Text = head
 	makeBtn("Play again", function()
 		clearButtons()
 		info.Text = "Finding rivals..."
