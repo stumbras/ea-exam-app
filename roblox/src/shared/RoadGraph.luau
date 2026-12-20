@@ -25,6 +25,13 @@ RoadGraph.STREETS = {
 	{ 42, -116, 42, -34 }, -- Pilot Street
 	{ -125, -116, 136, -116 }, -- Ocean Drive
 	{ -125, -116, -125, -58 }, -- Harbor Street
+	-- build 84: the big map (WorldRegions.server.luau)
+	{ 0, -116, 0, -660 }, -- south over the sea bridge to Florida
+	{ -180, -540, 180, -540 }, -- Florida beach street
+	{ -85, 120, -85, 660 }, -- north over the red bridge to California
+	{ -260, 560, 90, 560 }, -- California coast road
+	{ -700, 60, -141, 60 }, -- west highway to Colorado
+	{ -450, -100, -450, 220 }, -- Colorado valley road
 }
 
 local TOL = 1.5

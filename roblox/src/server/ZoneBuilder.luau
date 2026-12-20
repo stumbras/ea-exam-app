@@ -126,6 +126,8 @@ function ZoneBuilder.buildAll()
 		{ 106, 140, -128, -78 }, -- Courthouse and the east end of Ocean Drive (build 73)
 		{ -72, -18, 60, 82 }, -- Super Build sites (build 68)
 		{ 72, 92, 78, 94 }, { -110, -98, -50, -34 }, -- Bank and Police station (build 65)
+		-- build 84: roads out to Florida (south), California (north) and Colorado (west)
+		{ -10, 10, -200, -100 }, { -95, -75, 110, 200 }, { -240, -130, 48, 72 },
 		-- build 58 streets
 		{ -153, -129, -70, 72 }, { -153, -75, 48, 72 }, { -95, 8, 44, 64 }, { 8, 110, 58, 82 }, { 86, 110, -70, 82 },
 		{ -153, -30, -70, -46 }, { 30, 110, -70, -46 }, { -54, -30, -128, -40 }, { 30, 54, -128, -26 }, { -54, 54, -128, -104 },

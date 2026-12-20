@@ -31,16 +31,20 @@ local places = {
 	{ x = -61, z = -49.5 }, { x = 56, z = 80.5 }, { x = 82, z = 78.5 }, { x = -104, z = -52 }, { x = 108, z = -50 },
 	{ x = -28, z = -49.5 }, { x = -100, z = -109 }, { x = 122, z = -109 }, { x = -85, z = 92 }, { x = -141, z = 0 },
 	{ x = 0, z = -116 }, { x = 104, z = 0 }, { x = -36, z = 26 },
+	{ x = 0, z = -600 }, { x = -85, z = 600 }, { x = -600, z = 60 }, { x = 150, z = -540 },
 }
 for _, a in places do
 	for _, b in places do
 		local p = RoadGraph.route(a, b)
 		check(#p >= 2 and p[#p] == b, "reaches")
-		check(RoadGraph.length(p) < 900, "not a crazy detour")
+		check(RoadGraph.length(p) < 2200, "not a crazy detour")
 	end
 end
 
 -- Close by: just a straight line.
 check(#RoadGraph.route({ x = 0, z = 0 }, { x = 10, z = 10 }) == 2, "near is direct")
 
+-- Build 84: Florida from the plaza goes over the sea bridge (x = 0 all the way south).
+local fl = RoadGraph.route({ x = 0, z = -116 }, { x = 0, z = -600 })
+check(#fl == 2 or (fl[2].x == 0), "Florida route uses the bridge")
 print("road_graph tests passed")

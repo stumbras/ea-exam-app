@@ -67,7 +67,12 @@ method("Model", "MoveTo", function() end)
 for _, n in { "FillCylinder", "FillBlock", "FillBall" } do
 	method("Terrain", n, function(_, cf, a, b, c)
 		local isNum = typeof(a) == "number"
-		table.insert(fills, { kind = n, x = cf.Position.X, y = cf.Position.Y, z = cf.Position.Z, height = isNum and a or nil, radius = isNum and b or nil, sx = (not isNum) and a.X or nil, sz = (not isNum) and a.Z or nil, material = (isNum and c or b).Name })
+		local at = if typeof(cf) == "Vector3" then cf else cf.Position -- FillBall takes a Vector3 centre
+		if n == "FillBall" then -- FillBall(centre, radius, material)
+			table.insert(fills, { kind = n, x = at.X, y = at.Y, z = at.Z, radius = a, material = b.Name })
+			return
+		end
+		table.insert(fills, { kind = n, x = at.X, y = at.Y, z = at.Z, height = isNum and a or nil, radius = isNum and b or nil, sx = (not isNum) and a.X or nil, sz = (not isNum) and a.Z or nil, material = (isNum and c or b).Name })
 	end)
 end
 pcall(roblox.implementProperty, "Workspace", "Gravity", function() return 196.2 end)

@@ -236,7 +236,7 @@ streetName(-151.5, -30, "RING ROAD", true)
 streetName(108.5, -30, "RING ROAD", true)
 streetName(-80, -68.5, "SOUTH STREET", false)
 streetName(72, -68.5, "SOUTH STREET", false)
-streetName(0, -126.5, "OCEAN DRIVE", false)
+streetName(-14, -126.5, "OCEAN DRIVE", false) -- build 84: moved off the road south to Florida
 streetName(-50, 63.5, "NORTH STREET", false)
 streetName(-115, 70.5, "NORTH STREET", false)
 streetName(60, 80.5, "SPACE STREET", false)
