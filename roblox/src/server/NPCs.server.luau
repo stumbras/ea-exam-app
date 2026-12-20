@@ -21,6 +21,11 @@ local function makeBot(bot, position)
 	local humanoid = Instance.new("Humanoid")
 	humanoid.DisplayName = bot.name
 	humanoid.Parent = model
+	-- Build 57: helper robots never sit. A car seat that brushed Luna took her along as a passenger
+	-- (seen in the Studio drive tests of builds 54 to 56).
+	pcall(function()
+		humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
+	end)
 
 	local root = Instance.new("Part")
 	root.Name = "HumanoidRootPart"
