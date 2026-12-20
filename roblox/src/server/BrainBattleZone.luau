@@ -11,10 +11,10 @@ local GOLD = Color3.fromRGB(250, 204, 21)
 BrainBattleZone.CENTER = CENTER
 -- Where fighters stand (top of each podium), in seat order.
 BrainBattleZone.SEATS = {
-	CENTER + Vector3.new(-10, 3.5, -10),
-	CENTER + Vector3.new(10, 3.5, 10),
-	CENTER + Vector3.new(10, 3.5, -10),
-	CENTER + Vector3.new(-10, 3.5, 10),
+	CENTER + Vector3.new(-10, 4.9, -10),
+	CENTER + Vector3.new(10, 4.9, 10),
+	CENTER + Vector3.new(10, 4.9, -10),
+	CENTER + Vector3.new(-10, 4.9, 10),
 }
 BrainBattleZone.SEAT_COLORS = {
 	Color3.fromRGB(59, 130, 246),
@@ -52,17 +52,18 @@ function BrainBattleZone.build(parent: Instance)
 	zone.Parent = parent
 
 	-- Floor: dark disc with a glowing rim and an inner ring
-	disc("ArenaRim", 20, 0.6, 0.9, GOLD, Enum.Material.Neon, zone)
-	disc("ArenaFloor", 19, 1, 1, NAVY, Enum.Material.SmoothPlastic, zone)
-	disc("ArenaRing", 7, 0.2, 1.45, Color3.fromRGB(99, 102, 241), Enum.Material.Neon, zone)
-	disc("ArenaRingFill", 6.4, 0.2, 1.5, Color3.fromRGB(17, 16, 50), Enum.Material.SmoothPlastic, zone)
+	-- Build 30: everything sits 1.4 studs higher. The grass terrain covered the old floor.
+	disc("ArenaRim", 20, 0.6, 2.3, GOLD, Enum.Material.Neon, zone)
+	disc("ArenaFloor", 19, 1, 2.4, NAVY, Enum.Material.SmoothPlastic, zone)
+	disc("ArenaRing", 7, 0.2, 2.9, Color3.fromRGB(99, 102, 241), Enum.Material.Neon, zone)
+	disc("ArenaRingFill", 6.4, 0.2, 2.95, Color3.fromRGB(17, 16, 50), Enum.Material.SmoothPlastic, zone)
 
 	-- Power core: beams look like they come out of the brains in the room
 	local core = part({
 		Name = "Core",
 		Shape = Enum.PartType.Ball,
 		Size = Vector3.new(4, 4, 4),
-		Position = CENTER + Vector3.new(0, 9, 0),
+		Position = CENTER + Vector3.new(0, 11, 0),
 		Color = Color3.fromRGB(125, 211, 252),
 		Material = Enum.Material.Neon,
 		CanCollide = false,
@@ -80,18 +81,18 @@ function BrainBattleZone.build(parent: Instance)
 			Name = "Podium" .. i,
 			Shape = Enum.PartType.Cylinder,
 			Size = Vector3.new(2, 7, 7),
-			CFrame = CFrame.new(seat.X, 2.5, seat.Z) * CFrame.Angles(0, 0, math.rad(90)),
+			CFrame = CFrame.new(seat.X, seat.Y - 1, seat.Z) * CFrame.Angles(0, 0, math.rad(90)),
 			Color = BrainBattleZone.SEAT_COLORS[i],
 			Material = Enum.Material.Neon,
 		}, zone)
 	end
 
-	-- Pylons with lights behind each podium (the east and west sides stay open for the path)
-	for i, off in { Vector3.new(-12.4, 0, -12.4), Vector3.new(12.4, 0, 12.4), Vector3.new(12.4, 0, -12.4), Vector3.new(-12.4, 0, 12.4) } do
+	-- Pylons with lights on the north and south sides, clear of the paths and of the battle camera
+	for i, off in { Vector3.new(-6.9, 0, -16.6), Vector3.new(6.9, 0, 16.6), Vector3.new(6.9, 0, -16.6), Vector3.new(-6.9, 0, 16.6) } do
 		part({
 			Name = "Pylon" .. i,
 			Size = Vector3.new(1.5, 12, 1.5),
-			Position = CENTER + off + Vector3.new(0, 7.5, 0),
+			Position = CENTER + off + Vector3.new(0, 8.9, 0),
 			Color = Color3.fromRGB(51, 65, 85),
 			Material = Enum.Material.Metal,
 		}, zone)
@@ -99,7 +100,7 @@ function BrainBattleZone.build(parent: Instance)
 			Name = "PylonLamp" .. i,
 			Shape = Enum.PartType.Ball,
 			Size = Vector3.new(3, 3, 3),
-			Position = CENTER + off + Vector3.new(0, 14.5, 0),
+			Position = CENTER + off + Vector3.new(0, 15.9, 0),
 			Color = GOLD,
 			Material = Enum.Material.Neon,
 			CanCollide = false,
@@ -115,33 +116,36 @@ function BrainBattleZone.build(parent: Instance)
 		Name = "JoinPad",
 		Shape = Enum.PartType.Cylinder,
 		Size = Vector3.new(0.6, 9, 9),
-		CFrame = CFrame.new(CENTER.X + 13, 1.6, CENTER.Z) * CFrame.Angles(0, 0, math.rad(90)),
+		CFrame = CFrame.new(CENTER.X + 14, 3, CENTER.Z) * CFrame.Angles(0, 0, math.rad(90)),
 		Color = GOLD,
 		Material = Enum.Material.Neon,
 	}, zone)
 
-	-- Scoreboard on the west side, facing the plaza
+	-- Scoreboard high on the north-east side, turned to face the centre: the first fighter's
+	-- camera looks straight at it, above the rival's head.
+	local boardAt = CENTER + Vector3.new(15, 16, 15)
 	local board = part({
 		Name = "Scoreboard",
-		Size = Vector3.new(1, 12, 22),
-		Position = CENTER + Vector3.new(-18.5, 13, 0),
+		Size = Vector3.new(16, 9, 1),
+		CFrame = CFrame.lookAt(boardAt, Vector3.new(CENTER.X, boardAt.Y, CENTER.Z)),
 		Color = Color3.fromRGB(15, 23, 42),
 		Material = Enum.Material.SmoothPlastic,
 		CanCollide = false,
 	}, zone)
-	for _, z in { -9, 9 } do
+	for _, side in { -7, 7 } do
 		part({
 			Name = "ScoreboardLeg",
-			Size = Vector3.new(1, 7, 1),
-			Position = CENTER + Vector3.new(-18.5, 4, z),
+			Size = Vector3.new(1, 10, 1),
+			CFrame = board.CFrame * CFrame.new(side, -9.5, 0),
 			Color = Color3.fromRGB(51, 65, 85),
 			Material = Enum.Material.Metal,
+			CanCollide = false,
 		}, zone)
 	end
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "Screen"
-	gui.Face = Enum.NormalId.Right
-	gui.CanvasSize = Vector2.new(880, 480)
+	gui.Face = Enum.NormalId.Front
+	gui.CanvasSize = Vector2.new(800, 450)
 	gui.Parent = board
 	local title = Instance.new("TextLabel")
 	title.Name = "Title"

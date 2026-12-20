@@ -124,7 +124,7 @@ function BattleArena.stage(seats, humans)
 			local char = plr.Character
 			local root = char and char:FindFirstChild("HumanoidRootPart")
 			if root and root:IsA("BasePart") then
-				root.CFrame = CFrame.new(Zone.SEATS[spot] + Vector3.new(0, 3, 0), Zone.CENTER + Vector3.new(0, 6.5, 0))
+				root.CFrame = CFrame.new(Zone.SEATS[spot] + Vector3.new(0, 3, 0), Zone.CENTER + Vector3.new(0, Zone.SEATS[spot].Y + 3, 0))
 			end
 			local head = char and char:FindFirstChild("Head")
 			if head then
