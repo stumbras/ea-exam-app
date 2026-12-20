@@ -99,8 +99,9 @@ task.spawn(function()
 			local root = char and char:FindFirstChild("HumanoidRootPart")
 			if root and root:IsA("BasePart") then
 				local pos = root.Position
+				local reach = if plr:GetAttribute("Disguise") == "scientist" then 10 else 5 -- scientist uniform: gem magnet
 				for _, gem in gems do
-					if gem.back == 0 and math.abs(pos.X - gem.at.X) < 5 and math.abs(pos.Z - gem.at.Z) < 5 then
+					if gem.back == 0 and math.abs(pos.X - gem.at.X) < reach and math.abs(pos.Z - gem.at.Z) < reach then
 						gem.back = now + 60
 						gem.part.Transparency = 1
 						ping(gem.at)

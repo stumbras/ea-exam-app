@@ -267,6 +267,10 @@ local function start(plr: Player, kind: string, from: Vector3)
 	end
 	local drop = DROPS[pick]
 	local allowed = math.floor(flat(from, drop.at) / 9 + 30)
+	local uniform = plr:GetAttribute("Disguise") -- build 69: career uniforms give abilities (Disguises.server.luau)
+	if uniform == "doctor" then
+		allowed = math.floor(allowed * 1.2)
+	end
 	local now = os.clock()
 	local run: Run = { kind = kind, drop = pick, marker = nil, label = nil, deadline = now + allowed, allowed = allowed, hintAt = now, hinted = true, crashes = crashCount(plr) }
 	if kind == "pizza" then
@@ -279,7 +283,7 @@ local function start(plr: Player, kind: string, from: Vector3)
 		-- Taxi: only a clue at first. Work out the place. The yellow column appears after 15 s.
 		run.allowed = allowed + 15
 		run.deadline = now + run.allowed
-		run.hintAt = now + 15
+		run.hintAt = now + (if uniform == "cyber" then 5 else 15)
 		run.hinted = false
 		plr:SetAttribute("Coach", "TAXI! Your passenger says: take me to " .. drop.clue .. ". You have " .. run.allowed .. " seconds.")
 	end
@@ -312,6 +316,10 @@ local function stepRun(plr: Player, run: Run, pos: Vector3, now: number)
 			local quick = (run.deadline - now) > run.allowed * 0.4
 			won = if quick then 5 else 3
 			praise = "Delivered" .. (if quick then ", and FAST!" else "!")
+		end
+		if plr:GetAttribute("Disguise") == "boss" then
+			won += 1
+			praise ..= " Boss bonus!"
 		end
 		tickets(plr).Value += won
 		plr:SetAttribute("Coach", praise .. " +" .. won .. " tickets. " .. fact(run.kind, run.drop))
@@ -380,7 +388,8 @@ local function stepChase(plr: Player, chase: Chase, pos: Vector3, seated: boolea
 	end
 	local at = a + (b - a).Unit * chase.along
 	chase.car:PivotTo(CFrame.lookAt(at, at + (b - a)))
-	if now >= chase.nextBump and seated and flat(pos, at) < 10 then
+	local range = if plr:GetAttribute("Disguise") == "police" then 15 else 10
+	if now >= chase.nextBump and seated and flat(pos, at) < range then
 		chase.bumps += 1
 		chase.nextBump = now + 2.5
 		chase.speed = 24 + chase.bumps * 5 -- he panics and speeds up
