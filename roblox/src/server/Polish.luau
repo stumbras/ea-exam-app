@@ -92,17 +92,44 @@ end
 
 -- Walkable stone path between two points on the ground (build 21).
 function Polish.path(a: Vector3, b: Vector3, parent: Instance, width: number?)
-	local from = Vector3.new(a.X, 0.3, a.Z)
-	local to = Vector3.new(b.X, 0.3, b.Z)
+	-- Build 53: paths are proper streets now: asphalt above the grass with a dashed centre line.
+	-- Streets are paint only (no collisions), so cars and feet never trip on an edge.
+	local from = Vector3.new(a.X, 2.0, a.Z)
+	local to = Vector3.new(b.X, 2.0, b.Z)
+	local length = (to - from).Magnitude
 	local p = Instance.new("Part")
 	p.Name = "Path"
 	p.Anchored = true
-	p.Size = Vector3.new(width or 6, 0.4, (to - from).Magnitude)
+	p.CanCollide = false
+	p.Size = Vector3.new((width or 6) + 5, 0.3, length)
 	p.CFrame = CFrame.lookAt((from + to) / 2, to)
-	p.Color = Color3.fromRGB(214, 196, 160)
-	p.Material = Enum.Material.Cobblestone
+	p.Color = Color3.fromRGB(63, 63, 70)
+	p.Material = Enum.Material.Asphalt
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.Parent = parent
+	local dashes = math.max(1, math.floor(length / 6))
+	for i = 1, dashes do
+		local d = Instance.new("Part")
+		d.Name = "LaneDash"
+		d.Anchored = true
+		d.CanCollide = false
+		d.Size = Vector3.new(0.45, 0.06, 2.6)
+		d.CFrame = p.CFrame * CFrame.new(0, 0.17, -length / 2 + (i - 0.5) * (length / dashes))
+		d.Color = Color3.fromRGB(250, 250, 250)
+		d.Material = Enum.Material.SmoothPlastic
+		d.Parent = parent
+	end
+	for _, side in { -1, 1 } do
+		local edge = Instance.new("Part")
+		edge.Name = "RoadEdge"
+		edge.Anchored = true
+		edge.CanCollide = false
+		edge.Size = Vector3.new(0.35, 0.06, length)
+		edge.CFrame = p.CFrame * CFrame.new(side * (p.Size.X / 2 - 0.5), 0.17, 0)
+		edge.Color = Color3.fromRGB(250, 204, 21)
+		edge.Material = Enum.Material.SmoothPlastic
+		edge.Parent = parent
+	end
 	return p
 end
 
