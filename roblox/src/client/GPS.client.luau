@@ -149,6 +149,18 @@ local dotRing = Instance.new("UIStroke")
 dotRing.Thickness = 2
 dotRing.Parent = targetDot
 
+-- Build 80: the Cake Bandit's car moves, so its icon follows it.
+local banditIcon = Instance.new("TextLabel")
+banditIcon.AnchorPoint = Vector2.new(0.5, 0.5)
+banditIcon.Size = UDim2.fromOffset(20, 20)
+banditIcon.BackgroundColor3 = Color3.fromRGB(239, 68, 68)
+banditIcon.Text = "🦹"
+banditIcon.TextScaled = true
+banditIcon.ZIndex = 4
+banditIcon.Visible = false
+banditIcon.Parent = world
+corner(banditIcon, UDim.new(0.5, 0))
+
 local me = Instance.new("TextLabel") -- you: always in the middle, pointing up
 me.AnchorPoint = Vector2.new(0.5, 0.5)
 me.Position = UDim2.fromScale(0.5, 0.5)
@@ -383,6 +395,16 @@ RunService.RenderStepped:Connect(function()
 	world.Position = UDim2.fromOffset(-pos.X * S, -pos.Z * S)
 	for _, icon in icons do
 		icon.Rotation = -pivot.Rotation
+	end
+	local missions = workspace:FindFirstChild("CityMissions")
+	local bandit = missions and (missions:FindFirstChild("CakeBandit") or missions:FindFirstChild("CakeBanditRoaming"))
+	if bandit and bandit:IsA("Model") then
+		local b = bandit:GetPivot().Position
+		banditIcon.Position = mapPos(b.X, b.Z)
+		banditIcon.Rotation = -pivot.Rotation
+		banditIcon.Visible = true
+	else
+		banditIcon.Visible = false
 	end
 
 	local at, text, color = target()

@@ -419,6 +419,7 @@ end
 local LOOP = { Vector3.new(-125, GROUND, -116), Vector3.new(-42, GROUND, -116), Vector3.new(-42, GROUND, -58), Vector3.new(-125, GROUND, -58) }
 type Chase = { car: Model, leg: number, along: number, bumps: number, deadline: number, nextBump: number, speed: number }
 local chases: { [Player]: Chase } = {}
+local banditRest: { [Player]: number } = {} -- no instant new chase right after one ends
 
 local function banditCar()
 	local model = Instance.new("Model")
@@ -446,16 +447,60 @@ local function endChase(plr: Player)
 	if chase then
 		chase.car:Destroy()
 		chases[plr] = nil
+		banditRest[plr] = os.clock() + 20
 		rest[plr] = os.clock() + 4
 		goClear(plr)
 		plr:SetAttribute("OnJob", false)
 	end
 end
 
+-- Build 80: the Cake Bandit is always out there (owner: police had nobody to chase). His car
+-- drives the block round the Hospital and Cyber Lab, slow and cheeky, shown on the minimap.
+-- Drive up to him in any car (or the police car across from the station) and the chase starts.
+local roam = { car = banditCar(), leg = 1, along = 0 }
+roam.car.Name = "CakeBanditRoaming"
+do
+	local tag = roam.car.PrimaryPart and roam.car.PrimaryPart:FindFirstChildWhichIsA("BillboardGui")
+	local label = tag and tag:FindFirstChildWhichIsA("TextLabel")
+	if label then
+		label.Text = "CAKE BANDIT: catch me if you can!"
+	end
+end
+local ROAM_SPEED = 16
+
+local function roamStep(dt: number)
+	if next(chases) ~= nil then
+		roam.car.Parent = nil -- the one being chased is the real bandit
+		return
+	end
+	roam.car.Parent = folder
+	roam.along += ROAM_SPEED * dt
+	local a, b = LOOP[roam.leg], LOOP[roam.leg % #LOOP + 1]
+	local length = (b - a).Magnitude
+	if roam.along >= length then
+		roam.along -= length
+		roam.leg = roam.leg % #LOOP + 1
+		a, b = LOOP[roam.leg], LOOP[roam.leg % #LOOP + 1]
+	end
+	local at = a + (b - a).Unit * roam.along
+	roam.car:PivotTo(CFrame.lookAt(at, at + (b - a)))
+end
+
+local function roamAt(): Vector3?
+	if roam.car.Parent == nil then
+		return nil
+	end
+	return roam.car:GetPivot().Position
+end
+
 local function startChase(plr: Player)
 	served += 1
 	local now = os.clock()
-	chases[plr] = { car = banditCar(), leg = 1, along = 30, bumps = 0, deadline = now + 90, nextBump = now + 2, speed = 24 }
+	local leg, along = 1, 30
+	if roam.car.Parent ~= nil then
+		leg, along = roam.leg, roam.along + 12 -- he speeds off from where he was
+	end
+	chases[plr] = { car = banditCar(), leg = leg, along = along, bumps = 0, deadline = now + 90, nextBump = now + 2, speed = 24 }
 	plr:SetAttribute("OnJob", true)
 	plr:SetAttribute("Coach", "POLICE CHASE! The Cake Bandit stole a cake. Bump his purple car 3 times to catch him. 90 seconds.")
 end
@@ -574,6 +619,8 @@ task.spawn(function()
 		local now = os.clock()
 		local dt = now - last
 		last = now
+		roamStep(dt)
+		local bandit = roamAt()
 		for _, plr in Players:GetPlayers() do
 			local char = plr.Character
 			local root = char and char:FindFirstChild("HumanoidRootPart")
@@ -588,7 +635,14 @@ task.spawn(function()
 				elseif chase then
 					stepChase(plr, chase, pos, hum ~= nil and hum.SeatPart ~= nil, now, dt)
 				elseif (rest[plr] or 0) < now then
-					if flat(pos, RACE_PICKUP) < 4.5 then
+					if bandit and flat(pos, bandit) < 24 and (banditRest[plr] or 0) < now then
+						if hum and hum.SeatPart then
+							startChase(plr)
+						else
+							plr:SetAttribute("Coach", "That's the Cake Bandit! Get a car to chase him. The police car is across from the station.")
+							rest[plr] = now + 8
+						end
+					elseif flat(pos, RACE_PICKUP) < 4.5 then
 						if hum and hum.SeatPart then
 							startRace(plr)
 						else
@@ -599,7 +653,7 @@ task.spawn(function()
 						if hum and hum.SeatPart then
 							startChase(plr)
 						else
-							plr:SetAttribute("Coach", "Police chase needs a car. Get one from the car park and pull up on the blue ring.")
+							plr:SetAttribute("Coach", "Police chase needs a car. The police car is parked right across the street!")
 							rest[plr] = now + 6
 						end
 					else

@@ -72,7 +72,7 @@ end
 type Car = { model: Model, chassis: BasePart, seat: VehicleSeat, home: CFrame, speed: number, idle: number, lastOccupant: Humanoid?, stun: number, cool: number, boost: number, charges: number, recharge: number, flames: { ParticleEmitter } }
 local cars: { Car } = {}
 
-local function makeCar(home: CFrame, color: Color3): Car
+local function makeCar(home: CFrame, color: Color3, police: boolean?): Car
 	local model = Instance.new("Model")
 	model.Name = "CityCar"
 
@@ -217,6 +217,36 @@ local function makeCar(home: CFrame, color: Color3): Car
 		end
 	end)
 
+	-- Build 80: the police car parked across the street from the station, with flashing roof lights.
+	if police then
+		model.Name = "PoliceCar"
+		local red = trim("SirenRed", Vector3.new(2.2, 0.5, 1), CFrame.new(-1.2, 3.1, 0.8), Color3.fromRGB(239, 68, 68), Enum.Material.Neon)
+		local blue = trim("SirenBlue", Vector3.new(2.2, 0.5, 1), CFrame.new(1.2, 3.1, 0.8), Color3.fromRGB(37, 99, 235), Enum.Material.Neon)
+		for _, side in { Enum.NormalId.Left, Enum.NormalId.Right } do
+			local gui = Instance.new("SurfaceGui")
+			gui.Face = side
+			gui.CanvasSize = Vector2.new(400, 60)
+			gui.Parent = chassis
+			local text = Instance.new("TextLabel")
+			text.Size = UDim2.fromScale(1, 1)
+			text.BackgroundTransparency = 1
+			text.Font = Enum.Font.FredokaOne
+			text.TextScaled = true
+			text.TextColor3 = Color3.fromRGB(30, 58, 138)
+			text.Text = "POLICE"
+			text.Parent = gui
+		end
+		task.spawn(function()
+			local on = true
+			while true do
+				on = not on
+				red.Transparency = if on then 0 else 0.7
+				blue.Transparency = if on then 0.7 else 0
+				task.wait(0.4)
+			end
+		end)
+	end
+
 	model.PrimaryPart = chassis
 	model.Parent = folder
 	return { model = model, chassis = chassis, seat = seat, home = home, speed = 0, idle = 0, lastOccupant = nil, stun = 0, cool = 0, boost = 0, charges = BOOST_CHARGES, recharge = 0, flames = flames }
@@ -233,6 +263,8 @@ for i, color in COLORS do
 	local home = CFrame.new(LOT.X - 10.5 + (i - 1) * 7, GROUND + 1.2, LOT.Z) * CFrame.Angles(0, math.rad(180), 0)
 	table.insert(cars, makeCar(home, color))
 end
+-- Build 80: police car on the grass across South Street from the station, nose to the east.
+table.insert(cars, makeCar(CFrame.new(-100, GROUND + 1.2, -72) * CFrame.Angles(0, math.rad(-90), 0), Color3.fromRGB(248, 250, 252), true))
 
 local function sendHome(car: Car)
 	car.speed = 0
