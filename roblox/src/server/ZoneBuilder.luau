@@ -76,12 +76,27 @@ function ZoneBuilder.buildAll()
 		{ v(-129, 0), v(-153, 0) }, -- EV road to Volt Drive
 		{ v(0, 36), v(0, 62) }, -- Shorts pad to Circuit Lab
 		{ v(16, 62), v(16, 92) }, -- past Circuit Lab to Career Paths
-		{ v(0, 100), v(0, 109) }, -- Career Paths to Career Sims
-		{ v(0, 115), v(0, 130) }, -- Career Sims to the Fight Arena
-		{ v(44, 98), v(55, 99) }, -- Career Paths to Word Tower
+		{ v(0, 100), v(0, 109), 3 }, -- Career Paths to Career Sims
+		{ v(0, 115), v(0, 130), 3 }, -- Career Sims to the Fight Arena
+		{ v(44, 98), v(55, 99), 3 }, -- Career Paths to Word Tower
 		{ v(-22, 40), v(-79, 60) }, -- plaza to the City road
 		{ v(90, 40), v(108, 68) }, -- Math Arena finish to Space Explorer
 		{ v(6.25, -34), v(6.25, -65), 3 }, -- between the reel pads and the geography portal to World Explorer
+		-- Build 54: the streets join into one grid. A ring road runs round the town, with cross
+		-- streets to the plaza, the car park, the City and Space Explorer. Corners and crossings
+		-- get a junction patch in Streets.server.luau. Every stretch was checked on the simulator
+		-- map to miss every zone, pad and building.
+		{ v(-105.5, -58), v(-105.5, 54), 4 }, -- Ring Road, west side (9 wide: between the arena and the EV road wall)
+		{ v(-105.5, 54), v(0, 54) }, -- North Street: ring to Lab Lane, across the City street
+		{ v(-85, 40), v(-85, 120), 7 }, -- City Street, laid over the old sunken city road
+		{ v(0, 59), v(21.5, 59), 4 }, -- Lab Lane round the corner into Career Road
+		{ v(16, 70), v(100, 70) }, -- Space Street: Career Road to the ring
+		{ v(100, -58), v(100, 70) }, -- Ring Road, east side
+		{ v(-105.5, -58), v(-40, -58) }, -- South Street, west half
+		{ v(40, -58), v(100, -58) }, -- South Street, east half
+		{ v(-40, -116), v(-40, -48) }, -- Park Street: car park down to Ocean Drive
+		{ v(40, -116), v(40, -34) }, -- Pilot Street: Sky Pilot pad down to Ocean Drive
+		{ v(-40, -116), v(40, -116) }, -- Ocean Drive, round the back of the World Explorer map
 	}
 	for _, r in routes do
 		Polish.path(r[1], r[2], paths, r[3])
@@ -98,6 +113,9 @@ function ZoneBuilder.buildAll()
 		{ 64, 96, -46, 46 }, { -106, -54, -26, 26 }, { -36, 36, -111, -59 }, { -26, 26, -62, -24 }, { -18, 18, 56, 84 },
 		{ -50, 50, 84, 120 }, { -34, 34, 118, 176 }, { 49, 71, 89, 111 }, { -120, -48, 34, 126 }, { -135, -105, -56, 56 },
 		{ -173, -147, -36, 36 }, { 100, 140, 60, 100 }, { 104, 236, -46, 62 }, { -160, -100, -6, 6 }, { -85, -16, 34, 66 }, { 84, 114, 34, 74 }, { 8, 24, 56, 98 },
+		-- build 54 streets
+		{ -114, -96, -66, 62 }, { -114, 8, 46, 62 }, { 8, 108, 62, 78 }, { 92, 108, -66, 78 }, { -114, -32, -66, -50 },
+		{ 32, 108, -66, -50 }, { -48, -32, -124, -40 }, { 32, 48, -124, -26 }, { -48, 48, -124, -108 },
 	}
 	local function blocked(x, z)
 		for _, b in keepOut do

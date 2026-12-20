@@ -1,4 +1,4 @@
--- Streets.server.luau (build 53)
+-- Streets.server.luau (build 53, joined grid in build 54)
 -- Street furniture for the island's roads: working traffic lights, stop signs, street name
 -- signs, a speed sign and lamp posts. Everything is scenery (no collisions except the poles).
 
@@ -97,27 +97,88 @@ local function lampPost(x, z)
 	glow.Parent = head
 end
 
--- Where the streets leave the plaza and where they arrive
+-- Junction patch: plain asphalt over a corner or crossing, so lane paint from two streets never
+-- crosses and square corners are filled in.
+local function junction(x, z, sx, sz)
+	block("Junction", Vector3.new(sx or 11.4, 0.2, sz or 11.4), Vector3.new(x, GROUND + 0.14, z), Color3.fromRGB(63, 63, 70), Enum.Material.Asphalt, false)
+end
+
+-- Zebra crossing. northSouth = true when the street it crosses runs north to south.
+local function crosswalk(x, z, northSouth)
+	for i = -3, 3 do
+		local size = if northSouth then Vector3.new(0.9, 0.06, 4) else Vector3.new(4, 0.06, 0.9)
+		local at = if northSouth then Vector3.new(x + i * 1.5, GROUND + 0.18, z) else Vector3.new(x, GROUND + 0.18, z + i * 1.5)
+		block("Crossing", size, at, Color3.fromRGB(250, 250, 250), Enum.Material.SmoothPlastic, false)
+	end
+end
+
+-- Build 54: corners and crossings of the joined grid
+junction(-105.5, -58, 9.4, 11.4)
+junction(-105.5, 0, 9.4, 11.4)
+junction(-105.5, 54, 9.4, 11.4)
+junction(-85, 54, 12.4, 11.4)
+junction(-62, 54, 20, 12)
+junction(0, 54)
+junction(16, 70)
+junction(100, 70)
+junction(100, 55.5, 12, 18)
+junction(100, 0)
+junction(100, -58)
+junction(40, -58)
+junction(-40, -58)
+junction(-40, -116)
+junction(40, -116)
+
+crosswalk(-105.5, 9, true)
+crosswalk(-105.5, -9, true)
+crosswalk(100, 9, true)
+crosswalk(100, -9, true)
+crosswalk(0, 45, true)
+crosswalk(-49, -58, false)
+crosswalk(49, -58, false)
+crosswalk(-40, -67, true)
+crosswalk(40, -67, true)
+
+-- Where the streets leave the plaza and where they cross
 trafficLight(38, 8, 0)
 trafficLight(-38, -8, 0)
 trafficLight(8, 39, 1)
-trafficLight(-27, 46, 1)
+trafficLight(-26, 33, 1)
 trafficLight(108, 8, 0)
-trafficLight(-112, -8, 1)
+trafficLight(-99.5, -10, 1)
+trafficLight(-108, -65, 0)
+trafficLight(107, -65, 1)
+trafficLight(93, 77, 0)
+trafficLight(-108, 61, 1)
+trafficLight(-47, -65, 1)
+trafficLight(47, -65, 0)
+trafficLight(23, 63, 1)
 
 stopSign(66, 8)
 stopSign(-58, 8)
-stopSign(8, 60)
 stopSign(24, 90)
 stopSign(-150, 8)
+stopSign(-47, -51)
+stopSign(33, -38)
+stopSign(-93, 34)
 
-streetName(46, -8, "MATH STREET", false)
+streetName(41, -9, "MATH STREET", false)
 streetName(-48, 8, "BATTLE AVENUE", false)
-streetName(-8, 48, "LAB LANE", true)
-streetName(24, 76, "CAREER ROAD", true)
-streetName(100, -8, "PILOT WAY", false)
+streetName(-8, 44, "LAB LANE", true)
+streetName(24, 80, "CAREER ROAD", true)
+streetName(92.5, -8, "PILOT WAY", false)
 streetName(-140, -8, "VOLT ROAD", false)
-streetName(-52, 58, "CITY ROAD", false)
+streetName(-70, 67, "CITY ROAD", false)
+streetName(-98, -30, "RING ROAD", true)
+streetName(107, -30, "RING ROAD", true)
+streetName(-70, -66, "SOUTH STREET", false)
+streetName(70, -66, "SOUTH STREET", false)
+streetName(0, -124, "OCEAN DRIVE", false)
+streetName(-30, 62, "NORTH STREET", false)
+streetName(60, 78, "SPACE STREET", false)
+streetName(-76, 104, "CITY STREET", true)
+streetName(-48, -90, "PARK STREET", true)
+streetName(48, -90, "PILOT STREET", true)
 
 do
 	block("SignPole", Vector3.new(0.35, 6, 0.35), Vector3.new(-45, GROUND + 3, -8), STEEL, Enum.Material.Metal, true)
@@ -125,7 +186,11 @@ do
 	words(limit, "SPEED\nLIMIT\n25", BLACK)
 end
 
-for _, spot in { { 98, 8 }, { -120, 8 }, { -140, 8 }, { 8, 50 }, { 24, 70 }, { 24, 84 }, { -42, 54 }, { -62, 62 } } do
+for _, spot in {
+	{ -140, 8 }, { 24, 84 }, { -42, 63 }, { -62, 63 },
+	{ -98, -40 }, { -98, 26 }, { 107, -40 }, { 107, 30 }, { -70, -51 }, { 70, -51 },
+	{ -20, -124 }, { 20, -124 }, { -47, -90 }, { 47, -90 }, { 50, 78 }, { 80, 78 }, { -77, 72 },
+} do
 	lampPost(spot[1], spot[2])
 end
 

@@ -97,6 +97,20 @@ function Polish.path(a: Vector3, b: Vector3, parent: Instance, width: number?)
 	local from = Vector3.new(a.X, 2.0, a.Z)
 	local to = Vector3.new(b.X, 2.0, b.Z)
 	local length = (to - from).Magnitude
+	if width and width <= 3 then
+		-- Build 54: a narrow route is a footpath (paving, no lane paint), so it fits between pads.
+		local walk = Instance.new("Part")
+		walk.Name = "Footpath"
+		walk.Anchored = true
+		walk.CanCollide = false
+		walk.Size = Vector3.new(width + 1, 0.3, length)
+		walk.CFrame = CFrame.lookAt((from + to) / 2, to)
+		walk.Color = Color3.fromRGB(203, 213, 225)
+		walk.Material = Enum.Material.Pavement
+		walk.TopSurface = Enum.SurfaceType.Smooth
+		walk.Parent = parent
+		return walk
+	end
 	local p = Instance.new("Part")
 	p.Name = "Path"
 	p.Anchored = true
