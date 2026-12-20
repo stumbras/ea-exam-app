@@ -161,7 +161,13 @@ local function show(forceSong: boolean)
 	local station = Radio.get(index)
 	stationLabel.Text = station.name
 	if on then
-		jokeLabel.Text = station.dj .. ": " .. Radio.line(index, jokeN)
+		-- A live secret announcement from the server beats the normal DJ line (build 25).
+		local secret = game:GetService("ReplicatedStorage"):GetAttribute("RadioSecretText")
+		if type(secret) == "string" and secret ~= "" then
+			jokeLabel.Text = station.dj .. ": " .. secret
+		else
+			jokeLabel.Text = station.dj .. ": " .. Radio.line(index, jokeN)
+		end
 		powerBtn.Text = "On"
 	else
 		jokeLabel.Text = "Muted. Tap On."
@@ -203,6 +209,14 @@ task.spawn(function()
 			show(false)
 		end
 	end
+end)
+
+game:GetService("ReplicatedStorage"):GetAttributeChangedSignal("RadioSecretText"):Connect(function()
+	local secret = game:GetService("ReplicatedStorage"):GetAttribute("RadioSecretText")
+	if type(secret) == "string" and secret ~= "" then
+		SoundPlayer.play("levelup")
+	end
+	show(false)
 end)
 
 Hud.listen(layout)
