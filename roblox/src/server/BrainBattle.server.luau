@@ -130,11 +130,21 @@ local function showQuestion()
 	scheduleBots(match.index)
 end
 
+-- Build 29: a short beat between questions, so the beam, the shield drop and
+-- the "Correct!" line are seen before the next question replaces them.
+local BEAT = 1.6
 local function onStep(step, match)
 	if step == "next" then
-		showQuestion()
+		askedAt = os.clock() + BEAT
+		task.delay(BEAT, function()
+			if session.active == match then
+				showQuestion()
+			end
+		end)
 	elseif step == "done" then
-		finish(match)
+		task.delay(BEAT, function()
+			finish(match)
+		end)
 	end
 end
 
