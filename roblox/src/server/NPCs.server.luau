@@ -86,14 +86,14 @@ local function makeBot(bot, position)
 	-- Chat lines
 	task.spawn(function()
 		while model.Parent do
-			task.wait(math.random(20, 35))
-			-- Build 43: only talk when someone is standing close, so the plaza is not
-			-- covered in speech bubbles.
+			task.wait(math.random(8, 15))
+			-- Build 47: back to talking as often as before (Linas wants them chatty), but
+			-- still only when a player is near enough to read it.
 			local near = false
 			for _, plr in game:GetService("Players"):GetPlayers() do
 				local char = plr.Character
 				local root = char and char:FindFirstChild("HumanoidRootPart")
-				if root and root:IsA("BasePart") and (root.Position - head.Position).Magnitude < 16 then
+				if root and root:IsA("BasePart") and (root.Position - head.Position).Magnitude < 45 then
 					near = true
 					break
 				end
@@ -112,10 +112,11 @@ end
 
 function NPCs.spawnAll()
 	local positions = {
-		Vector3.new(12, 3, 8),
-		Vector3.new(-12, 3, 8),
-		Vector3.new(18, 3, -8),
-		Vector3.new(-18, 3, -8),
+		-- Build 47: spread out, the plaza was too crowded
+		Vector3.new(22, 3, 14),
+		Vector3.new(-22, 3, 14),
+		Vector3.new(30, 3, -12),
+		Vector3.new(-30, 3, -12),
 	}
 	for i, bot in BOTS do
 		makeBot(bot, positions[i])

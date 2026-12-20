@@ -42,7 +42,7 @@ function SuperPolish.dailyChestPad(parent)
 	local pad = Instance.new("Part")
 	pad.Name = "DailyChestPad"
 	pad.Size = Vector3.new(8, 1, 8)
-	pad.Position = Vector3.new(0, 1.5, 20)
+	pad.Position = Vector3.new(16, 1.5, 36)
 	pad.Anchored = true
 	pad.Color = Color3.fromRGB(250, 180, 40)
 	pad.Material = Enum.Material.Neon

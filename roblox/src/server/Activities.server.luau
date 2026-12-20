@@ -166,9 +166,9 @@ end
 local plaza = Instance.new("Folder")
 plaza.Name = "PlazaPads"
 plaza.Parent = workspace
-pad(plaza, "BattlePad", Vector3.new(-26, 2.2, 16), Color3.fromRGB(250, 204, 21), "Battle vs bots", "battle")
-pad(plaza, "CareerPad", Vector3.new(26, 2.2, 16), Color3.fromRGB(59, 130, 246), "Career Lab", "career")
-pad(plaza, "ShortsPad", Vector3.new(0, 2.2, 32), Color3.fromRGB(168, 85, 247), "Genius Shorts", "shorts")
+pad(plaza, "BattlePad", Vector3.new(-36, 2.2, 26), Color3.fromRGB(250, 204, 21), "Battle vs bots", "battle")
+pad(plaza, "CareerPad", Vector3.new(36, 2.2, 26), Color3.fromRGB(59, 130, 246), "Career Lab", "career")
+pad(plaza, "ShortsPad", Vector3.new(-16, 2.2, 38), Color3.fromRGB(168, 85, 247), "Genius Shorts", "shorts")
 
 press.OnServerEvent:Connect(function(plr, action)
 	if type(action) ~= "string" or not plr.Parent then
