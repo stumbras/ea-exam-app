@@ -84,7 +84,7 @@ end
 
 -- Bank (build 65): stone front with columns on Space Street. You are the bank's delivery driver.
 local BANK = Vector3.new(82, GROUND - 0.8, 87)
-local BANK_PICKUP = Vector3.new(69.5, GROUND, 80.5) -- at the kerb beside the bank steps
+local BANK_PICKUP = Vector3.new(82, GROUND, 78.5) -- at the kerb in front of the bank steps (build 74: off the Laser Tag footpath)
 do
 	local stone = Color3.fromRGB(226, 232, 240)
 	local bank = Building.make(folder, {
@@ -343,7 +343,7 @@ local function stepRun(plr: Player, run: Run, pos: Vector3, now: number)
 			praise = (if noHint then "You worked it out with no hint!" else "Passenger delivered!") .. " It was " .. drop.name .. "."
 		elseif run.kind == "bank" then
 			won = 2 + math.floor(cash / 250)
-			praise = "Payroll delivered: $" .. cash .. " of $1,000. That is " .. math.floor(cash / 10) .. " percent."
+			praise = "Payroll delivered: $" .. (if cash >= 1000 then "1,000" else tostring(cash)) .. " of $1,000. That is " .. math.floor(cash / 10) .. " percent."
 		else
 			local quick = (run.deadline - now) > run.allowed * 0.4
 			won = if quick then 5 else 3

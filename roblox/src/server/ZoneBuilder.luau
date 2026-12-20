@@ -82,6 +82,7 @@ function ZoneBuilder.buildAll()
 		{ v(-26, 38), v(-26, 54), 4 }, -- plaza up to North Street (build 55: was a diagonal that ran along North Street)
 		{ v(90, 42), v(98, 42) }, -- Math Arena finish to the Ring Road (build 55: was a diagonal across it)
 		{ v(6.25, -34), v(6.25, -65), 3 }, -- between the reel pads and the geography portal to World Explorer
+		{ v(70, 78), v(70, 122), 2 }, -- footpath from Space Street (between the Taxi Stand and the Bank) to the Laser Tag gate (build 74)
 		-- Build 54: the streets join into one grid. A ring road runs round the town, with cross
 		-- streets to the plaza, the car park, the City and Space Explorer. Corners and crossings
 		-- get a junction patch in Streets.server.luau. Every stretch was checked on the simulator
@@ -121,6 +122,7 @@ function ZoneBuilder.buildAll()
 		{ -137, 110, -128, -104 }, { -137, -113, -128, -46 }, { -116, -50, -106, -78 }, { 54, 86, -106, -78 }, { -97, -67, -50, -26 }, { 8, 32, 56, 92 },
 		{ -68, -54, -50, -36 }, -- Pizza Palace stall (build 62)
 		{ 52, 68, 78, 94 }, -- Taxi Stand (build 64)
+		{ 44, 96, 110, 164 }, -- Laser Tag arena (build 74)
 		{ 106, 140, -128, -78 }, -- Courthouse and the east end of Ocean Drive (build 73)
 		{ -72, -18, 60, 82 }, -- Super Build sites (build 68)
 		{ 72, 92, 78, 94 }, { -110, -98, -50, -34 }, -- Bank and Police station (build 65)

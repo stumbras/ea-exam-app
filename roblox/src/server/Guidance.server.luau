@@ -20,7 +20,7 @@ local PLAN = {
 	{ name = "the Hospital", pos = Vector3.new(-100, 2, -96), tip = "Walk in on Ocean Drive and try being a doctor." },
 	{ name = "the Super Builds", pos = Vector3.new(-45, 2, 64), tip = "Spend gems to build a landmark on North Street." },
 	{ name = "the Taxi Stand", pos = Vector3.new(56, 2, 80.5), tip = "Take a passenger. Work out the place from the clue." },
-	{ name = "the Bank", pos = Vector3.new(69.5, 2, 80.5), tip = "Deliver the pay without crashing." },
+	{ name = "the Bank", pos = Vector3.new(82, 2, 78.5), tip = "Deliver the pay without crashing." },
 	{ name = "Brain Battle", pos = Vector3.new(-36, 2, 26), tip = "Stand on the gold pad and tap Battle vs bots." },
 	{ name = "Sky Pilot", pos = Vector3.new(36, 2, -26), tip = "Stand on the blue pad and tap Sky Pilot." },
 	{ name = "the Math Arena", pos = Vector3.new(55, 2, 0), tip = "Race by answering maths." },
