@@ -37,6 +37,7 @@ function open(){if(el){el.remove();el=null}
   <h2 style="margin:10px 0 4px">🎧 Colorado Casualty audio course</h2>
   <div class="small muted">Parts 1-4 teach every Casualty exam area: auto, commercial auto, liability, workers' comp and Colorado law. Parts 5-20 are quick drills: the question, then only the correct answer. No answer choices are read. Your study guide parts (21 to 23) are your own notes read aloud, with outdated numbers corrected. ${COCAS_AUDIO.length} parts, about ${Math.round(total/60*10)/10} hours. Keeps playing with the screen locked. Picks up where you stopped.</div>
   <a class="btn" href="Colorado_PC_Complete_Dump_Sheets.pdf" target="_blank" rel="noopener" style="display:block;width:100%;margin:8px 0 4px;padding:12px;text-align:center;text-decoration:none;font-weight:700;border:2px solid #0e7c66;box-sizing:border-box">📄 Open Printable 16 P&amp;C Dump Sheets PDF</a>
+  <a class="btn" href="Colorado_PC_Forms_Schedules_Numbers_Guide.pdf" target="_blank" rel="noopener" style="display:block;width:100%;margin:4px 0;padding:12px;text-align:center;text-decoration:none;font-weight:700;border:2px solid #0e7c66;box-sizing:border-box">📄 Forms, Schedules &amp; Numbers PDF</a>
   <button class="btn pri" data-apsave style="margin:10px 0;width:100%;padding:14px">⬇ Save all for offline (do this on Wi-Fi)</button>
   <audio controls preload="none" style="width:100%"></audio>
   <div class="row" style="gap:6px;margin:6px 0"><span class="small">Speed:</span><button class="btn" data-rate="1">1×</button><button class="btn" data-rate="1.15">1.15×</button><button class="btn" data-rate="1.3">1.3×</button><button class="btn" data-rate="1.5">1.5×</button><button class="btn" data-skip="-15">↺ 15s</button><button class="btn" data-skip="30">30s ↻</button></div>
@@ -48,9 +49,10 @@ function open(){if(el){el.remove();el=null}
   const v=ls.get();draw();
   if(v.i!=null&&COCAS_AUDIO[v.i]){const b=document.createElement("button");b.className="btn";b.style.cssText="width:100%;margin:4px 0";
     b.textContent="▶ Continue part "+COCAS_AUDIO[v.i].n+" at "+fmt(v.t);b.onclick=()=>{b.remove();play(v.i,v.t)};el.querySelector("audio").before(b)}}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-casaudio],[data-casdumpsheet],[data-ap],[data-apx],[data-apsave],[data-rate],[data-skip]");if(!t)return;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-casaudio],[data-casdumpsheet],[data-casforms],[data-ap],[data-apx],[data-apsave],[data-rate],[data-skip]");if(!t)return;
   if(t.hasAttribute("data-casaudio")){e.preventDefault();open();return}
   if(t.hasAttribute("data-casdumpsheet")){e.preventDefault();open();const di=COCAS_AUDIO.findIndex(p=>p.f.includes("copc_complete_dump_sheets"));if(di>=0)play(di);return}
+  if(t.hasAttribute("data-casforms")){e.preventDefault();open();const fi=COCAS_AUDIO.findIndex(p=>p.f.includes("Colorado_PC_Forms_Schedules_Numbers_Audio"));if(fi>=0)play(fi);return}
   if(!el||!el.contains(t))return;e.preventDefault();
   if(t.hasAttribute("data-apx")){const v=ls.get();if(cur>=0){v.i=cur;v.t=au.currentTime;ls.set(v)}au.pause();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=null;el.remove();el=null;cur=-1;return}
   if(t.hasAttribute("data-apsave")){saveAll(t);return}
