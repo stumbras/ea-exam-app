@@ -18,6 +18,11 @@ local scores = {}
 local questions = {}
 local askedAt = 0
 local duel = BattleDuel.new({})
+local BOT_STYLE = {
+	Nova = { right = 0.8, fast = { 8, 13 } },
+	Pixel = { right = 0.62, fast = { 5, 11 } },
+	Atlas = { right = 0.45, fast = { 2, 8 } },
+}
 local streaks = {} -- name -> right answers in a row; three in a row fires a mega beam
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -194,8 +199,11 @@ function scheduleBots(questionIndex)
 				if step == "ignored" then
 					return
 				end
-				local correct = math.random() > 0.35
-				local timeLeft = math.random(4, 12)
+				-- Build 36: each robot has its own style. Nova is sharp and quick,
+				-- Pixel is average, Atlas brags but is slow and misses more.
+				local style = BOT_STYLE[botName] or BOT_STYLE.Pixel
+				local correct = math.random() < style.right
+				local timeLeft = math.random(style.fast[1], style.fast[2])
 				local add = BattleRules.score(correct, timeLeft, 15)
 				scores[botName] = (scores[botName] or 0) + add
 				local note = attack(botName, add)
