@@ -69,7 +69,7 @@ local function robot(name, seat, color, parent)
 	end
 	local steel = Color3.fromRGB(203, 213, 225)
 	local body = piece("Body", Vector3.new(3, 3.2, 2), Vector3.new(0, 2.6, 0), color, Enum.Material.SmoothPlastic)
-	piece("Chest", Vector3.new(1.6, 1, 0.3), Vector3.new(0, 2.9, 0), Color3.fromRGB(125, 211, 252), Enum.Material.Neon)
+	piece("Chest", Vector3.new(1.6, 1, 2.3), Vector3.new(0, 2.9, 0), Color3.fromRGB(125, 211, 252), Enum.Material.Neon)
 	local head = piece("Head", Vector3.new(2.4, 2.4, 2.4), Vector3.new(0, 5.4, 0), steel, Enum.Material.Metal, Enum.PartType.Ball)
 	piece("Antenna", Vector3.new(0.3, 1.4, 0.3), Vector3.new(0, 7.2, 0), steel, Enum.Material.Metal)
 	piece("AntennaTip", Vector3.new(0.7, 0.7, 0.7), Vector3.new(0, 8.1, 0), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, Enum.PartType.Ball)

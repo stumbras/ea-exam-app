@@ -96,7 +96,7 @@ local function arenaCamera(on)
 	cam.CameraType = Enum.CameraType.Scriptable
 	-- Build 29: higher and tilted down, so the whole arena sits in the top half of the screen,
 	-- above the question sheet.
-	cam.CFrame = CFrame.new(ARENA + flat.Unit * 25 + Vector3.new(0, 19, 0), ARENA + flat.Unit * 3 + Vector3.new(0, -4, 0))
+	cam.CFrame = CFrame.new(ARENA + flat.Unit * 29 + Vector3.new(0, 18, 0), ARENA - flat.Unit * 1 + Vector3.new(0, -5, 0))
 	camOn = true
 end
 player.CharacterAdded:Connect(function()

@@ -99,15 +99,15 @@ function BrainBattleZone.build(parent: Instance)
 		local lamp = part({
 			Name = "PylonLamp" .. i,
 			Shape = Enum.PartType.Ball,
-			Size = Vector3.new(3, 3, 3),
-			Position = CENTER + off + Vector3.new(0, 15.9, 0),
+			Size = Vector3.new(1.8, 1.8, 1.8),
+			Position = CENTER + off + Vector3.new(0, 15.6, 0),
 			Color = GOLD,
 			Material = Enum.Material.Neon,
 			CanCollide = false,
 		}, zone)
 		local light = Instance.new("PointLight")
 		light.Color = GOLD
-		light.Range = 24
+		light.Range = 18
 		light.Parent = lamp
 	end
 
