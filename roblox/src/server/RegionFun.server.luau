@@ -390,3 +390,87 @@ Players.PlayerRemoving:Connect(function(plr)
 	end
 	goldRound:reset(plr)
 end)
+
+-- ======================================================================
+-- NEW YORK: Statue of Liberty on the empty south-west corner (build 96), with a 3-question quiz.
+-- ======================================================================
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local openEv = remotes:WaitForChild("ActivityOpen") :: RemoteEvent
+local answerEv = remotes:WaitForChild("ActivityAnswer") :: RemoteEvent
+local LIB = Vector3.new(-745, GROUND, 330)
+do
+	local COPPER = Color3.fromRGB(118, 183, 155)
+	local STONE = Color3.fromRGB(214, 211, 209)
+	local m = folder
+	-- stepped pedestal
+	part(m, "LibertyBase1", Vector3.new(26, 4, 26), CFrame.new(LIB + Vector3.new(0, 0, 0)), STONE, Enum.Material.Concrete, true)
+	part(m, "LibertyBase2", Vector3.new(16, 10, 16), CFrame.new(LIB + Vector3.new(0, 7, 0)), STONE, Enum.Material.Concrete, true)
+	part(m, "LibertyBase3", Vector3.new(12, 3, 12), CFrame.new(LIB + Vector3.new(0, 13.5, 0)), Color3.fromRGB(168, 162, 158), Enum.Material.Concrete, true)
+	-- robe: stacked, getting narrower
+	for i = 0, 5 do
+		local w = 7.5 - i * 0.7
+		part(m, "LibertyRobe", Vector3.new(w, 3, w * 0.8), CFrame.new(LIB + Vector3.new(0, 16.5 + i * 3, 0)), COPPER, Enum.Material.Metal, true)
+	end
+	part(m, "LibertyNeck", Vector3.new(1.6, 1.4, 1.6), CFrame.new(LIB + Vector3.new(0, 33.7, 0)), COPPER, Enum.Material.Metal, true)
+	part(m, "LibertyHead", Vector3.new(3, 3.4, 3), CFrame.new(LIB + Vector3.new(0, 36, 0)), COPPER, Enum.Material.Metal, true)
+	-- crown with 7 rays
+	for r = 0, 6 do
+		local a = math.rad(-90 + r * 30)
+		part(m, "LibertyRay", Vector3.new(0.4, 2.6, 0.4), CFrame.new(LIB + Vector3.new(math.cos(a) * 1.6, 38.4, -math.sin(a) * 0.4 - 1.2)) * CFrame.Angles(math.rad(-25), 0, -a + math.rad(90)), COPPER, Enum.Material.Metal, false)
+	end
+	-- raised right arm with the torch, tablet in the left arm
+	part(m, "LibertyArm", Vector3.new(1.4, 9, 1.4), CFrame.new(LIB + Vector3.new(3.2, 36.5, 0)) * CFrame.Angles(0, 0, math.rad(-12)), COPPER, Enum.Material.Metal, true)
+	part(m, "LibertyTorch", Vector3.new(1.8, 2, 1.8), CFrame.new(LIB + Vector3.new(4.2, 41.6, 0)), Color3.fromRGB(202, 138, 4), Enum.Material.Metal, true)
+	local flame = part(m, "LibertyFlame", Vector3.new(1.8, 2.6, 1.8), CFrame.new(LIB + Vector3.new(4.2, 43.8, 0)), Color3.fromRGB(253, 186, 116), Enum.Material.Neon, false)
+	flame.Shape = Enum.PartType.Ball
+	local light = Instance.new("PointLight")
+	light.Range = 30
+	light.Brightness = 2
+	light.Color = Color3.fromRGB(253, 186, 116)
+	light.Parent = flame
+	part(m, "LibertyTablet", Vector3.new(0.8, 4.4, 3), CFrame.new(LIB + Vector3.new(-3.6, 26.5, -1)) * CFrame.Angles(0, 0, math.rad(10)), COPPER, Enum.Material.Metal, true)
+	billboard(flame, "🗽 STATUE OF LIBERTY", Color3.fromRGB(167, 243, 208), 5, 300)
+
+	local plaque = part(m, "LibertyPlaque", Vector3.new(7, 4, 0.5), CFrame.new(LIB + Vector3.new(0, 4.5, -13.3)), Color3.fromRGB(161, 98, 7), Enum.Material.Wood, true)
+	billboard(plaque, "🗽 Ask Lady Liberty: 3 questions", Color3.new(1, 1, 1), 3, 90)
+	local QUIZ = {
+		{ q = "The Statue of Liberty is made of copper, which is brown like a penny. Why is she green now?", a = "Copper turns green in air and rain", wrong = { "She was painted green", "Moss grows on her", "Green lights shine on her" }, fact = "Over about 30 years the copper skin made a green coat called a patina. It protects the metal underneath!" },
+		{ q = "Her tablet says JULY IV MDCCLXXVI in Roman numerals. What date is that?", a = "July 4, 1776", wrong = { "July 4, 1886", "July 6, 1776", "June 4, 1676" }, fact = "M = 1000, D = 500, CC = 200, L = 50, XX = 20, VI = 6. Add them: 1776, the year the USA declared independence." },
+		{ q = "Which country gave the Statue of Liberty to the United States in 1886?", a = "France", wrong = { "England", "Spain", "Italy" }, fact = "It was a gift of friendship. It came across the ocean in 350 pieces packed in 214 crates!" },
+	}
+	local libTurn: { [Player]: number } = {}
+	local libAnswer: { [Player]: number } = {}
+	prompt(plaque, "Answer a question", "Lady Liberty", 0, function(plr)
+		local k = ((libTurn[plr] or 0) % #QUIZ) + 1
+		libTurn[plr] = k
+		libAnswer[plr] = k
+		local item = QUIZ[k]
+		local choices = { item.a, item.wrong[1], item.wrong[2], item.wrong[3] }
+		local shift = (k * 3 + os.time()) % 4
+		for _ = 1, shift do
+			table.insert(choices, 1, table.remove(choices))
+		end
+		openEv:FireClient(plr, { kind = "ask", title = "🗽 Lady Liberty asks", body = item.q, token = "libq:" .. k, choices = choices })
+	end)
+	answerEv.OnServerEvent:Connect(function(plr, token, choice)
+		if type(token) ~= "string" or string.sub(token, 1, 5) ~= "libq:" then
+			return
+		end
+		local k = libAnswer[plr]
+		if not k then
+			return
+		end
+		libAnswer[plr] = nil
+		local item = QUIZ[k]
+		if choice == item.a then
+			tickets(plr).Value += 1
+			plr:SetAttribute("Coach", "🗽 Correct! +1 ticket. " .. item.fact)
+		else
+			plr:SetAttribute("Coach", "🗽 Not this time: " .. item.a .. ". " .. item.fact)
+		end
+	end)
+	Players.PlayerRemoving:Connect(function(plr)
+		libTurn[plr] = nil
+		libAnswer[plr] = nil
+	end)
+end
