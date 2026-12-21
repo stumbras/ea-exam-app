@@ -38,6 +38,11 @@ jobs:
             echo "== $t"
             lune run "$t"
           done
+      - name: Simulator (every server script runs, every map point is on land)
+        working-directory: roblox
+        run: |
+          lune run tools/sim/run.luau /tmp/world.json
+          python3 tools/sim/check_points.py /tmp/world.json
       - name: Build place (rojo)
         working-directory: roblox
         run: rojo build default.project.json -o BecomingGenius.rbxl && ls -la BecomingGenius.rbxl

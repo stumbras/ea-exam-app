@@ -207,3 +207,4 @@ end
 fs.writeFile(out, serde.encode("json", { parts = parts, fills = fills, scriptsRun = ran, failed = failed, notes = notes }))
 print(("sim: %d parts, %d terrain fills, %d scripts ran, %d failed"):format(#parts, #fills, ran, #failed))
 for _, f in failed do print("  FAILED " .. f.name .. ": " .. f.err) end
+if #failed > 0 then process.exit(1) end
