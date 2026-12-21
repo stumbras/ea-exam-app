@@ -148,7 +148,6 @@ routeLayer.Size = UDim2.fromOffset(0, 0)
 routeLayer.BackgroundTransparency = 1
 routeLayer.Parent = world
 
-local icons: { TextLabel } = {}
 for _, p in MapPoints.list do
 	local icon = Instance.new("TextLabel")
 	icon.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -161,7 +160,6 @@ for _, p in MapPoints.list do
 	icon.ZIndex = 3
 	icon.Parent = world
 	corner(icon, UDim.new(0.5, 0))
-	table.insert(icons, icon)
 end
 
 local targetDot = Instance.new("Frame")
@@ -375,7 +373,7 @@ local function clearLine()
 end
 
 -- A flat arrow (two bars in a V) lying on the road, pointing the way to go.
-local function chevron(at: Vector3, dir: Vector3, color: Color3)
+local function chevron(at: Vector3, dir: Vector3)
 	for _, side in { -1, 1 } do
 		local bar = Instance.new("Part")
 		bar.Anchored = true
@@ -406,7 +404,7 @@ local function drawLine(path, color: Color3)
 			local dir = (to - from).Unit
 			local d = carry
 			while d < len and arrowLeft > 0 do
-				chevron(from + dir * d, dir, color)
+				chevron(from + dir * d, dir)
 				d += step
 				arrowLeft -= step
 			end
