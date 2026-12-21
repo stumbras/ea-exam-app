@@ -283,3 +283,110 @@ task.spawn(function()
 		end
 	end
 end)
+
+-- ======================================================================
+-- FLORIDA: Airboat swamp tour (build 93). A short ride around the swamp past the alligator,
+-- with Everglades facts on the way. Riders are held on the boat like the ferry, so nobody falls in.
+-- ======================================================================
+local SWAMP = Vector3.new(-130, 0, -620) -- swamp water (WorldRegions fills x -162..-98, z -642..-598)
+local RX, RZ = 24, 15 -- oval route, wide of the alligator statue in the middle
+local boat = Instance.new("Model")
+boat.Name = "Airboat"
+local hull = part(boat, "Hull", Vector3.new(6, 1.2, 10), CFrame.new(), Color3.fromRGB(14, 116, 144), smooth, true)
+part(boat, "Bench", Vector3.new(5, 1, 2), CFrame.new(0, 1.1, 1), Color3.fromRGB(250, 250, 250), smooth, true)
+part(boat, "FanCage", Vector3.new(1, 6, 6), CFrame.new(0, 3.6, 4.6) * CFrame.Angles(0, math.rad(90), 0), Color3.fromRGB(148, 163, 184), Enum.Material.Metal, false).Transparency = 0.6
+local fan = part(boat, "Fan", Vector3.new(0.4, 5, 0.8), CFrame.new(0, 3.6, 4.5), Color3.fromRGB(30, 41, 59), Enum.Material.Metal, false)
+part(boat, "Flag", Vector3.new(0.2, 1.6, 2.4), CFrame.new(0, 7.6, 5), Color3.fromRGB(249, 115, 22), smooth, false)
+boat.PrimaryPart = hull
+billboard(hull, "🐊 AIRBOAT", Color3.fromRGB(190, 242, 100), 6, 140)
+local function boatAt(a: number): CFrame
+	local p = SWAMP + Vector3.new(math.cos(a) * RX, 0.7, math.sin(a) * RZ)
+	local ahead = SWAMP + Vector3.new(math.cos(a + 0.05) * RX, 0.7, math.sin(a + 0.05) * RZ)
+	return CFrame.lookAt(p, ahead)
+end
+-- the boat parts were placed around the origin: move the model to its dock spot
+boat:PivotTo(boatAt(math.pi))
+boat.Parent = folder
+
+local DOCK = SWAMP + Vector3.new(-RX - 12, 0, 0)
+part(folder, "AirboatDock", Vector3.new(12, 1, 6), CFrame.new(DOCK + Vector3.new(2, 1.2, 0)), Color3.fromRGB(161, 98, 7), Enum.Material.WoodPlanks, true)
+local dockPost = part(folder, "AirboatPost", Vector3.new(0.8, 5, 0.8), CFrame.new(DOCK + Vector3.new(-3, 3.5, -2.6)), Color3.fromRGB(120, 72, 32), Enum.Material.Wood, true)
+billboard(dockPost, "🐊 SWAMP AIRBOAT TOUR", Color3.fromRGB(190, 242, 100), 4, 140)
+
+local SWAMP_FACTS = {
+	"🐊 Airboats push themselves with a giant fan, like an airplane propeller, so they glide over shallow water and grass.",
+	"🐊 South Florida is the only place on Earth where alligators and crocodiles live side by side.",
+	"🐊 The Everglades is really a very wide, very slow river of grass flowing to the sea.",
+	"🐊 Manatees, the gentle 'sea cows' of Florida, eat plants. Their closest living relatives are elephants!",
+}
+local riding = false
+local boatRiders: { [Player]: WeldConstraint } = {}
+local function dropOff()
+	for plr, weld in boatRiders do
+		weld:Destroy()
+		local char = plr.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			root.CFrame = CFrame.new(DOCK + Vector3.new(-2, 5, 0))
+		end
+		if hum then
+			hum.PlatformStand = false
+		end
+		plr:SetAttribute("Coach", "🐊 Thanks for riding! Swamps clean water like a giant sponge, so they are great for people too.")
+	end
+	table.clear(boatRiders)
+end
+prompt(dockPost, "Ride the airboat", "Swamp tour", 0, function(starter)
+	if riding then
+		starter:SetAttribute("Coach", "🐊 The airboat is out on a tour. It is back in a few seconds!")
+		return
+	end
+	riding = true
+	for _, plr in Players:GetPlayers() do
+		local char = plr.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+		if hum and root and root:IsA("BasePart") and (plr == starter or (root.Position - DOCK).Magnitude < 9) then
+			hum.Sit = false
+			hum.PlatformStand = true
+			root.CFrame = hull.CFrame * CFrame.new(0, 3.2, 1)
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = hull
+			weld.Part1 = root
+			weld.Parent = hull
+			boatRiders[plr] = weld
+			plr:SetAttribute("Coach", "🐊 Hold on! The fan is starting...")
+		end
+	end
+	local a = math.pi
+	local t = 0
+	local nextFact = 1
+	while t < 32 do
+		local dt = task.wait(0.05)
+		t += dt
+		a += dt * (2 * math.pi / 32)
+		boat:PivotTo(boatAt(a) * CFrame.new(0, math.sin(t * 3) * 0.12, 0))
+		fan.CFrame = hull.CFrame * CFrame.new(0, 3.6, 4.5) * CFrame.Angles(0, 0, t * 25)
+		if nextFact <= #SWAMP_FACTS and t > nextFact * 7 then
+			for plr in boatRiders do
+				plr:SetAttribute("Coach", SWAMP_FACTS[nextFact])
+			end
+			nextFact += 1
+		end
+	end
+	boat:PivotTo(boatAt(math.pi))
+	for plr in boatRiders do
+		tickets(plr).Value += 1
+	end
+	dropOff()
+	riding = false
+end)
+Players.PlayerRemoving:Connect(function(plr)
+	local weld = boatRiders[plr]
+	if weld then
+		weld:Destroy()
+		boatRiders[plr] = nil
+	end
+	goldRound:reset(plr)
+end)

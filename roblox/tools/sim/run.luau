@@ -62,7 +62,14 @@ end
 method("Humanoid", "SetStateEnabled", function() end)
 method("Humanoid", "ChangeState", function() end)
 method("Humanoid", "MoveTo", function() end)
-method("Model", "PivotTo", function() end)
+method("Model", "PivotTo", function(self, target) -- build 93: really move the parts, so a model placed by PivotTo shows on the map
+	local pp = self.PrimaryPart
+	local from = if pp then pp.CFrame else roblox.CFrame.new()
+	local delta = target * from:Inverse()
+	for _, d in self:GetDescendants() do
+		if d:IsA("BasePart") then d.CFrame = delta * d.CFrame end
+	end
+end)
 method("Model", "MoveTo", function() end)
 for _, n in { "FillCylinder", "FillBlock", "FillBall" } do
 	method("Terrain", n, function(_, cf, a, b, c)

@@ -36,6 +36,7 @@ MapPoints.list = {
 	{ name = "Summit Chairlift", icon = "🚡", x = -464, z = 180, color = rgb(37, 99, 235), mission = true, tip = "Colorado: ride to the top" },
 	{ name = "Gold Rush Creek", icon = "⛏️", x = -230, z = 480, color = rgb(250, 204, 21), mission = true, tip = "California: pan for 8 gold nuggets" },
 	{ name = "Dino Dig", icon = "🦕", x = -507, z = -118, color = rgb(190, 242, 100), mission = true, tip = "Colorado: dig up a Stegosaurus" },
+	{ name = "Airboat Tour", icon = "🐊", x = -166, z = -622, color = rgb(132, 204, 22), mission = true, tip = "Florida: ride around the swamp" },
 	{ name = "Ferry", icon = "⛴️", x = 243, z = -30, color = rgb(37, 99, 235), mission = true, tip = "Boat to Tropical Island (at the airport)" },
 	{ name = "Tropical Island", icon = "🏝️", x = 560, z = 38, color = rgb(74, 222, 128), mission = false, tip = "Volcano and treasure chest" },
 	{ name = "Car Park", icon = "🚗", x = -36, z = -36, mission = false, tip = "Get a car" },
