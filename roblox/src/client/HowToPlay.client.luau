@@ -67,7 +67,7 @@ local LINES = {
 	{ "📱", "TAP 📱 MISSIONS (top right) and pick a place. Follow the glowing GPS line and its arrows. The minimap shows everything." },
 	{ "🚗", "GET A CAR at the Car Park and tap Drive. 🚀 BOOST button = rocket thrusters. Jump to get out." },
 	{ "⭕", "RINGS ARE JOBS: Pizza, Taxi, Bank, Balloons, Police (police car!), Race. The top line says what to do." },
-	{ "🗺️", "BIG MAP: drive over the bridges to Florida, California, Colorado and New York, or take the 🚇 subway." },
+	{ "🗺️", "BIG MAP: Florida (airboat, shells), California (gold, quake drill), Colorado (dino dig, chairlift), New York. Bridges or 🚇 subway." },
 	{ "🎯", "LASER TAG: orange pad = battle the bots with a blaster. Green pad = tag the right answer." },
 	{ "🚀", "RIDE the rocket, fly a plane at the airport, take the ferry, climb the Sky Tower quiz elevator." },
 	{ "🛍️", "SPEND TICKETS at the Ticket Shop (by the plaza): car paint, pets, trail. 🛂 Passport = stamps." },
