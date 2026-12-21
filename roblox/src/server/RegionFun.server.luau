@@ -474,3 +474,152 @@ do
 		libAnswer[plr] = nil
 	end)
 end
+
+-- ======================================================================
+-- NEW YORK: Chess Park in City Park (build 97). A giant board shows a "checkmate in one move"
+-- puzzle; solve it for tickets and the board sets up the next one. (Tomas loves chess.)
+-- ======================================================================
+do
+	local B = Vector3.new(-595, GROUND, 612) -- board centre; White plays up the board (+z)
+	local SQ = 3
+	local LIGHT, DARK = Color3.fromRGB(238, 238, 210), Color3.fromRGB(118, 150, 86)
+	for f = 1, 8 do
+		for r = 1, 8 do
+			part(folder, "ChessSquare", Vector3.new(SQ, 0.4, SQ), CFrame.new(B + Vector3.new((4.5 - f) * SQ, -1.8, (r - 4.5) * SQ)), if (f + r) % 2 == 0 then DARK else LIGHT, smooth, false)
+		end
+	end
+	part(folder, "ChessFrame", Vector3.new(SQ * 8 + 2, 0.3, SQ * 8 + 2), CFrame.new(B + Vector3.new(0, -1.95, 0)), Color3.fromRGB(120, 72, 32), Enum.Material.Wood, true)
+	local FILES = "abcdefgh"
+	local function sq(name: string): Vector3
+		local f = string.find(FILES, string.sub(name, 1, 1), 1, true) or 1
+		local r = tonumber(string.sub(name, 2, 2)) or 1
+		-- file a is on the WEST (+x): a player at the sign faces north (+z), and in Roblox +x is then on the left
+		return B + Vector3.new((4.5 - f) * SQ, -1.6, (r - 4.5) * SQ)
+	end
+	-- file letters and rank numbers round the edge (numbers on the left side as you look up the board)
+	for i = 1, 8 do
+		local a = part(folder, "ChessLabel", Vector3.new(0.5, 0.5, 0.5), CFrame.new(B + Vector3.new((4.5 - i) * SQ, -1.4, -4.5 * SQ - 1.4)), Color3.new(1, 1, 1), smooth, false)
+		a.Transparency = 1
+		billboard(a, string.sub(FILES, i, i), Color3.new(1, 1, 1), 0.6, 40).Size = UDim2.fromScale(1, 1)
+		local n = part(folder, "ChessLabel", Vector3.new(0.5, 0.5, 0.5), CFrame.new(B + Vector3.new(4.5 * SQ + 1.4, -1.4, (i - 4.5) * SQ)), Color3.new(1, 1, 1), smooth, false)
+		n.Transparency = 1
+		billboard(n, tostring(i), Color3.new(1, 1, 1), 0.6, 40).Size = UDim2.fromScale(1, 1)
+	end
+
+	type Piece = { kind: string, white: boolean, at: string }
+	type Puzzle = { title: string, pieces: { Piece }, answer: string, wrong: { string }, why: string }
+	local PUZZLES: { Puzzle } = {
+		{
+			title = "White to move: checkmate in 1 (back rank)",
+			pieces = {
+				{ kind = "K", white = true, at = "g1" }, { kind = "R", white = true, at = "a1" },
+				{ kind = "K", white = false, at = "g8" }, { kind = "P", white = false, at = "f7" },
+				{ kind = "P", white = false, at = "g7" }, { kind = "P", white = false, at = "h7" },
+			},
+			answer = "Rook to a8",
+			wrong = { "Rook to a7", "King to f2", "Rook to b1" },
+			why = "The rook checks along the 8th row and Black's own pawns block the king's escape. That's a BACK RANK MATE!",
+		},
+		{
+			title = "White to move: checkmate in 1 (queen and king)",
+			pieces = {
+				{ kind = "K", white = true, at = "g6" }, { kind = "Q", white = true, at = "a7" },
+				{ kind = "K", white = false, at = "h8" },
+			},
+			answer = "Queen to h7",
+			wrong = { "King to f7", "Queen to a1", "Queen to d4" },
+			why = "The queen on h7 checks the king and covers g8, and your king protects her. Careful: King to f7 would be STALEMATE, a draw!",
+		},
+		{
+			title = "White to move: checkmate in 1 (knight trick)",
+			pieces = {
+				{ kind = "K", white = true, at = "b1" }, { kind = "N", white = true, at = "g5" },
+				{ kind = "K", white = false, at = "h8" }, { kind = "R", white = false, at = "g8" },
+				{ kind = "P", white = false, at = "g7" }, { kind = "P", white = false, at = "h7" },
+			},
+			answer = "Knight to f7",
+			wrong = { "Knight takes h7", "Knight to e6", "King to c2" },
+			why = "The knight jumps to f7 and checks. The king is boxed in by its own rook and pawns: a SMOTHERED MATE!",
+		},
+	}
+	local pieceFolder = Instance.new("Folder")
+	pieceFolder.Name = "ChessPieces"
+	pieceFolder.Parent = folder
+	local HEIGHT = { P = 1.6, N = 2.2, R = 2.2, Q = 3, K = 3.3 }
+	local function drawPiece(pc: Piece)
+		local at = sq(pc.at)
+		local col = if pc.white then Color3.fromRGB(250, 250, 249) else Color3.fromRGB(41, 37, 36)
+		local h = HEIGHT[pc.kind] or 2
+		local base = part(pieceFolder, "ChessBase", Vector3.new(0.6, 2, 2), CFrame.new(at + Vector3.new(0, 0.5, 0)) * CFrame.Angles(0, 0, math.rad(90)), col, smooth, true)
+		base.Shape = Enum.PartType.Cylinder
+		local body = part(pieceFolder, "ChessBody", Vector3.new(h, 1.2, 1.2), CFrame.new(at + Vector3.new(0, 0.8 + h / 2, 0)) * CFrame.Angles(0, 0, math.rad(90)), col, smooth, true)
+		body.Shape = Enum.PartType.Cylinder
+		local top = at + Vector3.new(0, 0.8 + h, 0)
+		if pc.kind == "P" or pc.kind == "Q" then
+			local ball = part(pieceFolder, "ChessHead", Vector3.new(1.2, 1.2, 1.2), CFrame.new(top + Vector3.new(0, 0.4, 0)), col, smooth, true)
+			ball.Shape = Enum.PartType.Ball
+		elseif pc.kind == "R" then
+			part(pieceFolder, "ChessHead", Vector3.new(1.6, 0.8, 1.6), CFrame.new(top + Vector3.new(0, 0.3, 0)), col, smooth, true)
+		elseif pc.kind == "N" then
+			part(pieceFolder, "ChessHead", Vector3.new(0.9, 1.4, 1.8), CFrame.new(top + Vector3.new(0, 0.5, if pc.white then 0.4 else -0.4)) * CFrame.Angles(math.rad(if pc.white then 20 else -20), 0, 0), col, smooth, true)
+		elseif pc.kind == "K" then
+			part(pieceFolder, "ChessCross", Vector3.new(0.4, 1.4, 0.4), CFrame.new(top + Vector3.new(0, 0.6, 0)), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false)
+			part(pieceFolder, "ChessCross", Vector3.new(1.1, 0.4, 0.4), CFrame.new(top + Vector3.new(0, 0.8, 0)), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false)
+		end
+		local names = { P = "pawn", N = "knight", R = "rook", Q = "queen", K = "king" }
+		local tag = part(pieceFolder, "ChessTag", Vector3.new(0.4, 0.4, 0.4), CFrame.new(top + Vector3.new(0, 2, 0)), col, smooth, false)
+		tag.Transparency = 1
+		billboard(tag, (names[pc.kind] or "?"), if pc.white then Color3.new(1, 1, 1) else Color3.fromRGB(250, 204, 21), 0.6, 45).Size = UDim2.fromOffset(90, 26)
+	end
+	local cur = 1
+	local function setUp(k: number)
+		pieceFolder:ClearAllChildren()
+		for _, pc in PUZZLES[k].pieces do
+			drawPiece(pc)
+		end
+	end
+	setUp(cur)
+
+	local sign = part(folder, "ChessSign", Vector3.new(6, 3.5, 0.5), CFrame.new(B + Vector3.new(0, 0.6, -4.5 * SQ - 4)), Color3.fromRGB(30, 41, 59), smooth, true)
+	billboard(sign, "♟️ CHESS PARK: checkmate in 1!", Color3.fromRGB(253, 224, 71), 3.5, 150)
+	local chessAnswer: { [Player]: number } = {}
+	prompt(sign, "Solve the puzzle", "Chess Park", 0, function(plr)
+		local p = PUZZLES[cur]
+		chessAnswer[plr] = cur
+		local choices = { p.answer, p.wrong[1], p.wrong[2], p.wrong[3] }
+		local shift = (cur + os.time()) % 4
+		for _ = 1, shift do
+			table.insert(choices, 1, table.remove(choices))
+		end
+		openEv:FireClient(plr, { kind = "ask", title = "♟️ " .. p.title, body = "Look at the big board (White pieces are white, Black pieces are dark; files a to h from left to right, rows 1 to 8 going away from you). Which move is CHECKMATE?", token = "chessq:" .. cur, choices = choices })
+	end)
+	local busy = false
+	answerEv.OnServerEvent:Connect(function(plr, token, choice)
+		if type(token) ~= "string" or string.sub(token, 1, 7) ~= "chessq:" then
+			return
+		end
+		local k = chessAnswer[plr]
+		if not k then
+			return
+		end
+		chessAnswer[plr] = nil
+		local p = PUZZLES[k]
+		if choice ~= p.answer then
+			plr:SetAttribute("Coach", "♟️ Not checkmate yet. Look for a move that gives CHECK and leaves the king nowhere to go. Tap the sign to try again!")
+			return
+		end
+		tickets(plr).Value += 2
+		plr:SetAttribute("Coach", "♟️ CHECKMATE! +2 tickets. " .. p.why)
+		if not busy and k == cur then
+			busy = true
+			task.delay(6, function()
+				cur = cur % #PUZZLES + 1
+				setUp(cur)
+				busy = false
+			end)
+		end
+	end)
+	Players.PlayerRemoving:Connect(function(plr)
+		chessAnswer[plr] = nil
+	end)
+end
