@@ -479,7 +479,7 @@ do
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.ActionText = "Open"
 	prompt.ObjectText = "Treasure chest"
-	prompt.HoldDuration = 0.5
+	prompt.HoldDuration = 0 -- build 91: a tap opens it (the hold confused testers)
 	prompt.MaxActivationDistance = 10
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = chest
@@ -549,6 +549,11 @@ local function landAll(toIsland: boolean)
 		weld:Destroy()
 		local char = plr.Character
 		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+		-- build 91: step everyone onto the dock, so nobody rides back by accident (Mac play test)
+		if root and root:IsA("BasePart") then
+			root.CFrame = CFrame.new(if toIsland then 484 else 238, 7, FERRY_Z)
+		end
 		if hum then
 			hum.PlatformStand = false
 		end

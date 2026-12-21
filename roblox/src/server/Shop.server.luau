@@ -87,6 +87,28 @@ local function equipped(plr: Player, it: Item): boolean
 	return plr:GetAttribute("Equip_Trail") == true
 end
 
+local function openShop(plr: Player)
+	local have = tickets(plr).Value
+	local items = {}
+	for _, it in ITEMS do
+		local label2
+		if plr:GetAttribute("Owned_" .. it.id) == true then
+			label2 = (if equipped(plr, it) then "⭐ Using: " else "✅ Use: ") .. it.name
+		elseif have >= it.price then
+			label2 = it.name .. "  ·  " .. it.price .. " 🎟"
+		else
+			label2 = it.name .. "  ·  " .. it.price .. " 🎟 (need " .. (it.price - have) .. " more)"
+		end
+		table.insert(items, { label = label2, action = "shop:" .. it.id })
+	end
+	openEv:FireClient(plr, {
+		kind = "menu",
+		title = "🛍️ Ticket Shop",
+		body = "You have " .. have .. " tickets. Earn more by playing missions and answering questions!",
+		items = items,
+	})
+end
+
 -- ---------- The shop building ----------
 do
 	part(folder, "ShopFloor", Vector3.new(12, 0.4, 9), CFrame.new(SHOP_AT + Vector3.new(0, 0.2, 0)), Color3.fromRGB(226, 232, 240), smooth, false)
@@ -120,25 +142,7 @@ do
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = counter
 	prompt.Triggered:Connect(function(plr)
-		local have = tickets(plr).Value
-		local items = {}
-		for _, it in ITEMS do
-			local label2
-			if plr:GetAttribute("Owned_" .. it.id) == true then
-				label2 = (if equipped(plr, it) then "⭐ Using: " else "✅ Use: ") .. it.name
-			elseif have >= it.price then
-				label2 = it.name .. "  ·  " .. it.price .. " 🎟"
-			else
-				label2 = it.name .. "  ·  " .. it.price .. " 🎟 (need " .. (it.price - have) .. " more)"
-			end
-			table.insert(items, { label = label2, action = "shop:" .. it.id })
-		end
-		openEv:FireClient(plr, {
-			kind = "menu",
-			title = "🛍️ Ticket Shop",
-			body = "You have " .. have .. " tickets. Earn more by playing missions and answering questions!",
-			items = items,
-		})
+		openShop(plr)
 	end)
 end
 
@@ -394,6 +398,7 @@ press.OnServerEvent:Connect(function(plr, action)
 		t.Value -= it.price
 		plr:SetAttribute("Owned_" .. it.id, true)
 		plr:SetAttribute("Coach", "🛍️ You bought " .. it.name .. "! " .. before .. " - " .. it.price .. " = " .. t.Value .. " tickets left.")
+		task.defer(openShop, plr) -- build 91: show the new ticket count right away (Mac play test)
 	end
 	-- use it (or switch off glow / trail if already on)
 	if it.kind == "paint" then

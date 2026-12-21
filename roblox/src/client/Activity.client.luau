@@ -23,15 +23,15 @@ gui.Parent = player:WaitForChild("PlayerGui")
 local frame = Instance.new("Frame")
 frame.Name = "Panel"
 frame.AnchorPoint = Vector2.new(0.5, 0.5)
-frame.Position = UDim2.fromScale(0.5, 0.44)
-frame.Size = UDim2.new(0.92, 0, 0.62, 0)
+frame.Position = UDim2.fromScale(0.5, 0.5)
+frame.Size = UDim2.new(0.92, 0, 0.9, 0) -- build 91: taller; the choices scroll (Mac play test: only 1 of 4 answers showed)
 frame.BackgroundColor3 = NAVY
 frame.Visible = false
 frame.ClipsDescendants = true
 frame.Parent = gui
 local header = Instance.new("Frame")
 header.Name = "Header"
-header.Size = UDim2.new(1, 0, 0, 64)
+header.Size = UDim2.new(1, 0, 0, 48)
 header.BackgroundColor3 = Color3.fromRGB(88, 28, 135)
 header.BorderSizePixel = 0
 header.Parent = frame
@@ -41,21 +41,28 @@ corner.Parent = frame
 
 local title = Instance.new("TextLabel")
 title.BackgroundTransparency = 1
-title.Size = UDim2.new(1, -20, 0, 48)
-title.Position = UDim2.new(0, 10, 0, 8)
+title.Size = UDim2.new(1, -70, 0, 40)
+title.Position = UDim2.new(0, 10, 0, 4)
 title.Parent = header
 title.Font = Enum.Font.FredokaOne
-title.TextSize = 26
+title.TextScaled = true
+title.TextXAlignment = Enum.TextXAlignment.Left
+local titleMax = Instance.new("UITextSizeConstraint")
+titleMax.MaxTextSize = 26
+titleMax.Parent = title
 title.TextColor3 = GOLD
 title.TextWrapped = true
 title.Text = ""
 
 local body = Instance.new("TextLabel")
 body.BackgroundTransparency = 1
-body.Size = UDim2.new(1, -24, 0, 100)
-body.Position = UDim2.new(0, 12, 0, 72)
+body.Size = UDim2.new(1, -24, 0.28, 0)
+body.Position = UDim2.new(0, 12, 0, 54)
 body.Font = Enum.Font.Gotham
-body.TextSize = 18
+body.TextScaled = true -- shrinks to fit short screens
+local bodyMax = Instance.new("UITextSizeConstraint")
+bodyMax.MaxTextSize = 18
+bodyMax.Parent = body
 body.TextColor3 = Color3.new(1, 1, 1)
 body.TextWrapped = true
 body.TextYAlignment = Enum.TextYAlignment.Top
@@ -63,10 +70,16 @@ body.TextXAlignment = Enum.TextXAlignment.Left
 body.Text = ""
 body.Parent = frame
 
-local list = Instance.new("Frame")
+local list = Instance.new("ScrollingFrame") -- build 91: scrolls, so every choice and Close can be reached
 list.BackgroundTransparency = 1
-list.Position = UDim2.new(0, 12, 0, 188)
-list.Size = UDim2.new(1, -24, 1, -212)
+list.BorderSizePixel = 0
+list.Position = UDim2.new(0, 12, 0.28, 62)
+list.Size = UDim2.new(1, -24, 0.72, -70)
+list.ScrollBarThickness = 10
+list.ScrollBarImageColor3 = GOLD
+list.AutomaticCanvasSize = Enum.AutomaticSize.Y
+list.CanvasSize = UDim2.new()
+list.ScrollingDirection = Enum.ScrollingDirection.Y
 list.Parent = frame
 local layout = Instance.new("UIListLayout")
 layout.Padding = UDim.new(0, 8)
@@ -82,7 +95,7 @@ end
 
 local function addButton(text: string, callback: () -> ())
 	local b = Instance.new("TextButton")
-	b.Size = UDim2.new(1, 0, 0, 44)
+	b.Size = UDim2.new(1, -14, 0, 42)
 	b.BackgroundColor3 = GOLD
 	b.TextColor3 = NAVY
 	b.Font = Enum.Font.FredokaOne
@@ -109,6 +122,22 @@ end
 
 Hud.bind("activity", hide)
 
+-- Close button always visible in the header
+local closeX = Instance.new("TextButton")
+closeX.AnchorPoint = Vector2.new(1, 0)
+closeX.Position = UDim2.new(1, -8, 0, 6)
+closeX.Size = UDim2.fromOffset(52, 36)
+closeX.BackgroundColor3 = Color3.fromRGB(239, 68, 68)
+closeX.TextColor3 = Color3.new(1, 1, 1)
+closeX.Font = Enum.Font.FredokaOne
+closeX.TextSize = 22
+closeX.Text = "✕"
+closeX.Parent = header
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 10)
+closeCorner.Parent = closeX
+closeX.Activated:Connect(hide)
+
 openEv.OnClientEvent:Connect(function(data)
 	if type(data) ~= "table" then
 		return
@@ -116,13 +145,13 @@ openEv.OnClientEvent:Connect(function(data)
 	clearList()
 	title.Text = tostring(data.title or "Genius Shorts")
 	body.Text = tostring(data.body or "")
-	if data.kind == "read" then
-		body.TextSize = 28
-		body.TextYAlignment = Enum.TextYAlignment.Center
-	else
-		body.TextSize = 18
-		body.TextYAlignment = Enum.TextYAlignment.Top
-	end
+	local reading = data.kind == "read"
+	bodyMax.MaxTextSize = if reading then 26 else 18
+	body.TextYAlignment = if reading then Enum.TextYAlignment.Center else Enum.TextYAlignment.Top
+	body.Size = UDim2.new(1, -24, if reading then 0.6 else 0.28, 0)
+	list.Position = UDim2.new(0, 12, if reading then 0.6 else 0.28, 62)
+	list.Size = UDim2.new(1, -24, if reading then 0.4 else 0.72, -70)
+	list.CanvasPosition = Vector2.zero
 	Hud.claim("activity")
 	frame.Visible = true
 	if data.kind == "menu" and type(data.items) == "table" then

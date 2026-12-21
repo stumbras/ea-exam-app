@@ -336,12 +336,18 @@ local function rideLift(plr: Player, up: boolean)
 		local f = math.min(1, t / trip)
 		chair.CFrame = CFrame.new(chairAt(if up then f else 1 - f))
 	end
+	-- build 91: unhook, move the player, and only then send the chair home (Mac play test:
+	-- the player snapped back to the base station with the chair)
 	weld:Destroy()
+	task.wait(0.1)
+	if root.Parent then
+		root.Anchored = true
+		root.CFrame = CFrame.new((if up then PEAK else BASE) + Vector3.new(0, 4, -3))
+		task.wait(0.4)
+		root.Anchored = false
+	end
 	if hum.Parent then
 		hum.PlatformStand = false
-	end
-	if root.Parent then
-		root.CFrame = CFrame.new((if up then PEAK else BASE) + Vector3.new(0, 4, -3))
 	end
 	chair.CFrame = CFrame.new(BASE + Vector3.new(0, 3, 4))
 	plr:SetAttribute("OnJob", false)

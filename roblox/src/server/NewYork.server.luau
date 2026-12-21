@@ -305,7 +305,7 @@ local function question(stop: number): (string, string, { string })
 		local a = floor * each
 		return q, a .. " feet", { a .. " feet", (a + each) .. " feet", (a - each) .. " feet", (floor + each) .. " feet" }
 	elseif kind == 1 then
-		local q = "The tower has " .. FLOORS .. " floors. You are on floor " .. floor .. ". How many floors to the top?"
+		local q = "The tower has " .. FLOORS .. " floors. The next stop is floor " .. floor .. ". How many floors from there to the top?"
 		local a = FLOORS - floor
 		return q, tostring(a), { tostring(a), tostring(a + 10), tostring(floor), tostring(FLOORS + floor) }
 	elseif kind == 2 then
@@ -337,21 +337,32 @@ local function ask(r: Ride)
 	r.token = "nyq:" .. tostring(asked)
 	openEv:FireClient(r.plr, {
 		kind = "ask",
-		title = "🛗 Floor " .. (r.stop * (FLOORS // STOPS)) .. " of " .. FLOORS,
+		title = "🛗 Going up to floor " .. ((r.stop + 1) * (FLOORS // STOPS)) .. " of " .. FLOORS,
 		body = q,
 		token = r.token,
-		choices = shuffled(choices),
+		-- build 91: a way out, last in the list (Mac play test: a kid could be stuck in the lift)
+		choices = (function()
+			local c = shuffled(choices)
+			table.insert(c, "🚪 Leave the elevator")
+			return c
+		end)(),
 	})
 end
 
 local function endRide(r: Ride, toTop: boolean)
+	-- build 91: move the player first, then reset the lift (Mac play test: the player snapped back
+	-- to the street with the lift because the reset ran while they were still attached)
 	r.weld:Destroy()
 	local hum, root = rootOf(r.plr)
+	task.wait(0.1)
+	if root then
+		root.Anchored = true
+		root.CFrame = if toTop then CFrame.new(TOWER + Vector3.new(0, TOWER_H + 4, 6)) else CFrame.new(LIFT_SIDE + Vector3.new(0, 4, -10))
+		task.wait(0.4)
+		root.Anchored = false
+	end
 	if hum then
 		hum.PlatformStand = false
-	end
-	if root then
-		root.CFrame = if toTop then CFrame.new(TOWER + Vector3.new(0, TOWER_H + 4, 6)) else CFrame.new(LIFT_SIDE + Vector3.new(0, 4, -10))
 	end
 	lift.CFrame = liftHome
 	r.plr:SetAttribute("OnJob", false)
@@ -397,14 +408,19 @@ answerEv.OnServerEvent:Connect(function(plr, token, choice)
 		return
 	end
 	r.moving = true
+	if choice == "🚪 Leave the elevator" then
+		endRide(r, false)
+		plr:SetAttribute("Coach", "🛗 You left the elevator. Come back any time!")
+		return
+	end
 	if choice == r.answer then
 		r.right += 1
-		r.stop += 1
-		plr:SetAttribute("Coach", "✅ Right! " .. r.answer .. ". Going up!")
-		liftTo(r.stop)
+		plr:SetAttribute("Coach", "✅ Right! " .. r.answer .. ". +1 ticket at the top. Going up!")
 	else
-		plr:SetAttribute("Coach", "Not quite: it was " .. r.answer .. ". Try the next one, the elevator waits.")
+		plr:SetAttribute("Coach", "Not quite: it was " .. r.answer .. ". Going up anyway, try the next one!")
 	end
+	r.stop += 1 -- build 91: wrong answers still go up, so nobody gets stuck
+	liftTo(r.stop)
 	r.moving = false
 	if ride ~= r then
 		return

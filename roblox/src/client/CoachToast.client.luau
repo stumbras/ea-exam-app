@@ -68,6 +68,10 @@ local function show(text: string)
 	toast.Text = text
 	toast.TextTransparency = 0
 	toast.BackgroundTransparency = 0.1
+	-- build 91: while flying, the Sky Pilot readout sits at the top, so show messages lower
+	local pilot = player:FindFirstChild("PlayerGui") and player.PlayerGui:FindFirstChild("SkyPilot")
+	local flying = pilot ~= nil and pilot:IsA("ScreenGui") and pilot.Enabled
+	toast.Position = UDim2.new(0.5, 0, 0, if flying then 150 else 48)
 	toast.Visible = true
 	task.delay(4, function()
 		if mine ~= showToken then

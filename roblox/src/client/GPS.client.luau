@@ -73,15 +73,18 @@ goalStroke.Parent = goal
 -- ---------- 3. Minimap ----------
 local MAP = 130 -- pixels across
 local S = 0.8 -- pixels per stud
-local map = Instance.new("CanvasGroup") -- clips rotated children, unlike a Frame
+-- Build 91: north-up map in a clipping Frame. The turning CanvasGroup did not clip on real screens
+-- (Mac play test: roads and icons spilled over the middle of the screen). Nothing inside is rotated,
+-- so ClipsDescendants works; your arrow in the middle turns to show where the camera faces.
+local map = Instance.new("Frame")
+map.ClipsDescendants = true
 map.Name = "Minimap"
 map.AnchorPoint = Vector2.new(1, 0)
 map.Position = UDim2.new(1, -12, 0, 100)
 map.Size = UDim2.fromOffset(MAP, MAP)
 map.BackgroundColor3 = Color3.fromRGB(74, 160, 80)
-map.GroupTransparency = 0.05
 map.Parent = gui
-corner(map, UDim.new(0.5, 0))
+corner(map, UDim.new(0, 14))
 local ring = Instance.new("UIStroke")
 ring.Thickness = 3
 ring.Color = INK
@@ -102,19 +105,35 @@ world.BackgroundTransparency = 1
 world.Parent = pivot
 
 local function mapPos(x: number, z: number): UDim2
-	return UDim2.fromOffset(x * S, z * S)
+	return UDim2.fromOffset(x * S, -z * S) -- north (+z) is up
 end
 
--- A straight bar from a to b on the map (streets and the route).
+-- A straight bar from a to b on the map. Streets run north-south or east-west, so they need no
+-- rotation (rotated frames are not clipped); a slanted leg is drawn as a row of dots.
 local function bar(parent: Instance, ax: number, az: number, bx: number, bz: number, width: number, color: Color3): Frame
 	local dx, dz = bx - ax, bz - az
 	local f = Instance.new("Frame")
 	f.AnchorPoint = Vector2.new(0.5, 0.5)
-	f.Position = mapPos((ax + bx) / 2, (az + bz) / 2)
-	f.Size = UDim2.fromOffset(math.sqrt(dx * dx + dz * dz) * S + width, width)
-	f.Rotation = math.deg(math.atan2(dz, dx))
 	f.BackgroundColor3 = color
 	f.BorderSizePixel = 0
+	if math.abs(dx) < 0.5 or math.abs(dz) < 0.5 then
+		f.Position = mapPos((ax + bx) / 2, (az + bz) / 2)
+		f.Size = UDim2.fromOffset(math.abs(dx) * S + width, math.abs(dz) * S + width)
+	else
+		f.Size = UDim2.fromOffset(0, 0)
+		f.BackgroundTransparency = 1
+		local len = math.sqrt(dx * dx + dz * dz)
+		local n = math.max(1, math.floor(len / 5))
+		for i = 0, n do
+			local d = Instance.new("Frame")
+			d.AnchorPoint = Vector2.new(0.5, 0.5)
+			d.Position = mapPos(ax + dx * i / n, az + dz * i / n)
+			d.Size = UDim2.fromOffset(width, width)
+			d.BackgroundColor3 = color
+			d.BorderSizePixel = 0
+			d.Parent = parent
+		end
+	end
 	f.Parent = parent
 	return f
 end
@@ -185,8 +204,8 @@ me.Parent = map
 local phoneBtn = Instance.new("TextButton")
 phoneBtn.Name = "PhoneButton"
 phoneBtn.AnchorPoint = Vector2.new(1, 0)
-phoneBtn.Position = UDim2.new(1, -12, 0, 100 + MAP + 6)
-phoneBtn.Size = UDim2.fromOffset(MAP, 34)
+phoneBtn.Position = UDim2.new(1, -12 - MAP - 8, 0, 100) -- build 91: left of the map, off the Wave button
+phoneBtn.Size = UDim2.fromOffset(120, 36)
 phoneBtn.BackgroundColor3 = GOLD
 phoneBtn.TextColor3 = INK
 phoneBtn.Font = Enum.Font.FredokaOne
@@ -199,8 +218,8 @@ corner(phoneBtn, UDim.new(0, 10))
 local clockLabel = Instance.new("TextLabel")
 clockLabel.Name = "Clock"
 clockLabel.AnchorPoint = Vector2.new(1, 0)
-clockLabel.Position = UDim2.new(1, -12, 0, 100 + MAP + 44)
-clockLabel.Size = UDim2.fromOffset(MAP, 24)
+clockLabel.Position = UDim2.new(1, -12 - MAP - 8, 0, 142)
+clockLabel.Size = UDim2.fromOffset(120, 24)
 clockLabel.BackgroundColor3 = INK
 clockLabel.BackgroundTransparency = 0.2
 clockLabel.TextColor3 = Color3.new(1, 1, 1)
@@ -365,8 +384,8 @@ local function chevron(at: Vector3, dir: Vector3, color: Color3)
 		bar.CanTouch = false
 		bar.CastShadow = false
 		bar.Material = Enum.Material.Neon
-		bar.Color = color
-		bar.Size = Vector3.new(0.7, 0.14, 3)
+		bar.Color = Color3.new(1, 1, 1) -- build 91: white arrows stand out on the coloured line
+		bar.Size = Vector3.new(0.8, 0.2, 3.4)
 		bar.CFrame = CFrame.lookAt(at, at + dir) * CFrame.Angles(0, math.rad(35 * side), 0) * CFrame.new(0, 0, 1.2)
 		bar.Parent = lineFolder
 	end
@@ -380,8 +399,8 @@ local function drawLine(path, color: Color3)
 	local carry = 6
 	for k = 2, #path do
 		local a, b = path[k - 1], path[k]
-		local from = Vector3.new(a.x, GROUND + 0.55, a.z)
-		local to = Vector3.new(b.x, GROUND + 0.55, b.z)
+		local from = Vector3.new(a.x, GROUND + 0.75, a.z)
+		local to = Vector3.new(b.x, GROUND + 0.75, b.z)
 		local len = (to - from).Magnitude
 		if len > 0.5 and arrowLeft > 0 then
 			local dir = (to - from).Unit
@@ -408,8 +427,8 @@ local function drawLine(path, color: Color3)
 			seg.CastShadow = false
 			seg.Material = Enum.Material.Neon
 			seg.Color = color
-			seg.Transparency = 0.25
-			seg.Size = Vector3.new(2.2, 0.12, len + 2.2)
+			seg.Transparency = 0.45
+			seg.Size = Vector3.new(1.4, 0.12, len + 1.4)
 			seg.CFrame = CFrame.lookAt((from + to) / 2, to)
 			seg.Parent = lineFolder
 		end
@@ -434,6 +453,12 @@ local function target(): (Vector3?, string?, Color3)
 	end
 	return nil, nil, GOLD
 end
+
+player:GetAttributeChangedSignal("OnJob"):Connect(function()
+	if player:GetAttribute("OnJob") then
+		pick = nil -- build 91: the objective stayed on the old pick after a chase (Mac play test)
+	end
+end)
 
 local flashText = ""
 local flashUntil = 0
@@ -471,17 +496,13 @@ RunService.RenderStepped:Connect(function()
 
 	-- Minimap: you in the middle, camera forward is up.
 	local look = cam.CFrame.LookVector
-	pivot.Rotation = -90 - math.deg(math.atan2(look.Z, look.X))
-	world.Position = UDim2.fromOffset(-pos.X * S, -pos.Z * S)
-	for _, icon in icons do
-		icon.Rotation = -pivot.Rotation
-	end
+	me.Rotation = math.deg(math.atan2(look.X, look.Z))
+	world.Position = UDim2.fromOffset(-pos.X * S, pos.Z * S)
 	local missions = workspace:FindFirstChild("CityMissions")
 	local bandit = missions and (missions:FindFirstChild("CakeBandit") or missions:FindFirstChild("CakeBanditRoaming"))
 	if bandit and bandit:IsA("Model") then
 		local b = bandit:GetPivot().Position
 		banditIcon.Position = mapPos(b.X, b.Z)
-		banditIcon.Rotation = -pivot.Rotation
 		banditIcon.Visible = true
 	else
 		banditIcon.Visible = false
