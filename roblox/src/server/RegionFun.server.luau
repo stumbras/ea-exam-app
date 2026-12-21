@@ -1,0 +1,285 @@
+-- RegionFun.server.luau (build 93)
+-- Two more "something to do and learn" spots for empty parts of the big map (owner: no empty spaces).
+--   California: GOLD RUSH CREEK. Pan for 8 gold nuggets in a creek beside a miner's cabin.
+--               Gold Rush history facts, and a weight sum at the end.
+--   Colorado:   DINO DIG. Dig up 6 fossil bones in a sand pit. Each bone you find appears on a
+--               Stegosaurus skeleton (Colorado's state fossil). Fossil facts.
+-- Tickets for each find and a bonus for finishing. Kid-safe: digging and panning only.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Collect = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Collect"))
+
+workspace:WaitForChild("GeniusAcademy", 60)
+task.wait(2) -- after the region land is filled
+
+local GROUND = 2
+local smooth = Enum.Material.SmoothPlastic
+local folder = Instance.new("Folder")
+folder.Name = "RegionFun"
+folder.Parent = workspace
+
+local function part(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material, solid: boolean): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Anchored = true
+	p.CanCollide = solid
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
+local function billboard(adornee: BasePart, text: string, color: Color3, up: number, far: number): TextLabel
+	local gui = Instance.new("BillboardGui")
+	gui.Size = UDim2.fromOffset(260, 50)
+	gui.StudsOffset = Vector3.new(0, up, 0)
+	gui.MaxDistance = far
+	gui.Parent = adornee
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.FredokaOne
+	label.TextScaled = true
+	label.TextColor3 = color
+	label.TextStrokeTransparency = 0
+	label.Text = text
+	label.Parent = gui
+	return label
+end
+
+local function prompt(parent: BasePart, action: string, object: string, hold: number, onUse: (Player) -> ()): ProximityPrompt
+	local p = Instance.new("ProximityPrompt")
+	p.ActionText = action
+	p.ObjectText = object
+	p.HoldDuration = hold
+	p.MaxActivationDistance = 10
+	p.RequiresLineOfSight = false
+	p.Parent = parent
+	p.Triggered:Connect(onUse)
+	return p
+end
+
+local function tickets(plr: Player): IntValue
+	local d = plr:FindFirstChild("AppData")
+	if not d then
+		d = Instance.new("Folder")
+		d.Name = "AppData"
+		d.Parent = plr
+	end
+	local t = d:FindFirstChild("Tickets")
+	if not t then
+		t = Instance.new("IntValue")
+		t.Name = "Tickets"
+		t.Parent = d
+	end
+	return t :: IntValue
+end
+
+local function sparkle(p: BasePart, color: Color3)
+	local glow = Instance.new("PointLight")
+	glow.Range = 9
+	glow.Brightness = 0.8
+	glow.Color = color
+	glow.Parent = p
+	local fx = Instance.new("ParticleEmitter")
+	fx.Rate = 4
+	fx.Lifetime = NumberRange.new(0.6, 1.1)
+	fx.Speed = NumberRange.new(1, 2)
+	fx.Size = NumberSequence.new(0.35)
+	fx.Color = ColorSequence.new(color)
+	fx.LightEmission = 1
+	fx.Parent = p
+end
+
+-- ======================================================================
+-- CALIFORNIA: Gold Rush Creek (empty grass south-west of the Tree Ring Lab)
+-- ======================================================================
+local GOLD_FACTS = {
+	"In January 1848 James Marshall found gold at Sutter's Mill in California. Word spread fast!",
+	"People who rushed to California in 1849 were called forty-niners.",
+	"About 300,000 people came to California during the Gold Rush.",
+	"California became the 31st state in 1850, just two years after gold was found.",
+	"Panning works because gold is about 19 times heavier than water. It sinks, the sand washes away.",
+	"Gold never rusts. Gold coins from old shipwrecks still shine.",
+	"Gold is so soft that a thin piece can be bent with your fingers.",
+	"California's nickname is the Golden State.",
+}
+local CREEK = Vector3.new(-190, GROUND, 490)
+local goldRound = Collect.new(#GOLD_FACTS)
+do
+	-- the creek: a shallow blue strip with rocks on both banks
+	part(folder, "Creek", Vector3.new(150, 0.3, 9), CFrame.new(CREEK + Vector3.new(0, -1.75, 0)), Color3.fromRGB(56, 189, 248), Enum.Material.Glass, false).Transparency = 0.25
+	for i = 0, 13 do
+		local x = -72 + i * 11
+		for _, side in { -1, 1 } do
+			local r = part(folder, "CreekRock", Vector3.new(2.4 + (i % 3) * 0.6, 1.2, 2), CFrame.new(CREEK + Vector3.new(x + side * 2, -1.4, side * 5.6)) * CFrame.Angles(0, math.rad(i * 37), 0), Color3.fromRGB(120, 113, 108), Enum.Material.Slate, true)
+			r.Shape = Enum.PartType.Block
+		end
+	end
+	-- miner's cabin
+	local cab = CREEK + Vector3.new(-52, 0, 26)
+	part(folder, "CabinWalls", Vector3.new(16, 9, 12), CFrame.new(cab + Vector3.new(0, 2.5, 0)), Color3.fromRGB(146, 64, 14), Enum.Material.WoodPlanks, true)
+	part(folder, "CabinRoofA", Vector3.new(18, 1, 8), CFrame.new(cab + Vector3.new(0, 8.4, -3.3)) * CFrame.Angles(math.rad(-30), 0, 0), Color3.fromRGB(87, 83, 78), Enum.Material.Slate, true)
+	part(folder, "CabinRoofB", Vector3.new(18, 1, 8), CFrame.new(cab + Vector3.new(0, 8.4, 3.3)) * CFrame.Angles(math.rad(30), 0, 0), Color3.fromRGB(87, 83, 78), Enum.Material.Slate, true)
+	part(folder, "CabinDoor", Vector3.new(3.4, 5.6, 0.3), CFrame.new(cab + Vector3.new(2, 0.8, -6.1)), Color3.fromRGB(69, 26, 3), Enum.Material.Wood, false)
+	-- a wooden sluice box leaning into the creek
+	part(folder, "Sluice", Vector3.new(3, 1, 14), CFrame.new(CREEK + Vector3.new(30, -0.4, -10)) * CFrame.Angles(math.rad(-8), 0, 0), Color3.fromRGB(180, 120, 60), Enum.Material.Wood, true)
+	local sign = part(folder, "GoldSign", Vector3.new(0.6, 7, 0.6), CFrame.new(CREEK + Vector3.new(-40, 1.5, -10)), Color3.fromRGB(120, 72, 32), Enum.Material.Wood, true)
+	billboard(sign, "⛏️ GOLD RUSH CREEK: pan for 8 nuggets!", Color3.fromRGB(253, 224, 71), 5, 160)
+	local board = part(folder, "GoldBoard", Vector3.new(6, 3.5, 0.4), CFrame.new(CREEK + Vector3.new(-40, 2.6, -10.4)), Color3.fromRGB(161, 98, 7), Enum.Material.Wood, false)
+	prompt(board, "Read", "How to pan", 0, function(plr)
+		plr:SetAttribute("Coach", "⛏️ Walk along the creek and hold E (or tap) at each sparkle to pan. Swirl the water, the light sand washes out and heavy gold stays in the pan!")
+	end)
+	for i, fact in GOLD_FACTS do
+		local x = -64 + (i - 1) * 18
+		local spot = part(folder, "GoldSpot", Vector3.new(2.2, 0.4, 2.2), CFrame.new(CREEK + Vector3.new(x, -1.5, ((i % 2) * 2 - 1) * 1.6)), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false)
+		spot.Shape = Enum.PartType.Cylinder
+		spot.CFrame = spot.CFrame * CFrame.Angles(0, 0, math.rad(90))
+		sparkle(spot, Color3.fromRGB(253, 224, 71))
+		prompt(spot, "Pan for gold", "Gold sparkle", 1.2, function(plr)
+			local r = goldRound:take(plr, i)
+			if not r.new then
+				plr:SetAttribute("Coach", "⛏️ You already panned here. Find the other sparkles: " .. r.count .. " of " .. r.total .. " nuggets.")
+				return
+			end
+			tickets(plr).Value += 1
+			if r.done then
+				tickets(plr).Value += 3
+				plr:SetAttribute("Coach", "🏆 ALL " .. r.total .. " NUGGETS! +1 and +3 bonus tickets. Each nugget weighed 2 ounces: " .. r.total .. " × 2 = " .. (r.total * 2) .. " ounces, which is exactly 1 pound of gold!")
+				goldRound:reset(plr)
+			else
+				plr:SetAttribute("Coach", "⛏️ Nugget " .. r.count .. " of " .. r.total .. "! +1 ticket. " .. fact)
+			end
+		end)
+	end
+end
+
+-- ======================================================================
+-- COLORADO: Dino Dig (flat grass south of the Colorado road, between two mountains)
+-- ======================================================================
+local DINO_FACTS = {
+	"Stegosaurus is Colorado's state fossil. School kids asked for it, and it became official in 1982.",
+	"Stegosaurus lived about 150 million years ago, long before the first people.",
+	"The big plates on its back may have helped it stay warm or cool, or show off to other dinosaurs.",
+	"The 4 spikes on the tail have a funny nickname: the thagomizer!",
+	"Its brain was tiny, only about the size of a lime, even though its body was as long as a bus.",
+	"A fossil forms when bones are buried and minerals slowly turn them into stone. Scientists who dig them up are paleontologists.",
+}
+local DIG = Vector3.new(-490, GROUND, -105)
+local skeleton: { { BasePart } } = {}
+for k = 1, #DINO_FACTS do
+	skeleton[k] = {}
+end
+local BONE = Color3.fromRGB(245, 238, 220)
+local function bone(group: number, name: string, size: Vector3, cf: CFrame)
+	local b = part(folder, name, size, cf, BONE, Enum.Material.Limestone, false)
+	b.Transparency = 0.85 -- a ghost outline until that bone is dug up
+	table.insert(skeleton[group], b)
+end
+local dinoFound: { [number]: boolean } = {}
+local function showBone(group: number, on: boolean)
+	dinoFound[group] = on or nil
+	for _, b in skeleton[group] do
+		b.Transparency = if on then 0 else 0.85
+	end
+end
+do
+	-- the pit with a rope fence
+	part(folder, "DigPit", Vector3.new(30, 0.4, 22), CFrame.new(DIG + Vector3.new(0, -1.7, 0)), Color3.fromRGB(214, 178, 120), Enum.Material.Sand, false)
+	for _, c in { { -15, -11 }, { 15, -11 }, { -15, 11 }, { 15, 11 } } do
+		part(folder, "DigPost", Vector3.new(0.6, 4, 0.6), CFrame.new(DIG + Vector3.new(c[1], 0, c[2])), Color3.fromRGB(120, 72, 32), Enum.Material.Wood, true)
+	end
+	for _, r in { { 0, -11, 30, 0 }, { 0, 11, 30, 0 }, { -15, 0, 0, 22 }, { 15, 0, 0, 22 } } do
+		part(folder, "DigRope", Vector3.new(math.max(r[3], 0.2), 0.2, math.max(r[4], 0.2)), CFrame.new(DIG + Vector3.new(r[1], 1.4, r[2])), Color3.fromRGB(250, 204, 21), smooth, false)
+	end
+	-- tool tent
+	part(folder, "DigTent", Vector3.new(10, 0.4, 8), CFrame.new(DIG + Vector3.new(-24, 5, 14)), Color3.fromRGB(34, 197, 94), smooth, true)
+	for _, c in { { -28.5, 10.5 }, { -19.5, 10.5 }, { -28.5, 17.5 }, { -19.5, 17.5 } } do
+		part(folder, "TentPole", Vector3.new(0.4, 6.6, 0.4), CFrame.new(DIG + Vector3.new(c[1], 1.6, c[2])), Color3.fromRGB(148, 163, 184), Enum.Material.Metal, true)
+	end
+	local sign = part(folder, "DinoSign", Vector3.new(0.6, 7, 0.6), CFrame.new(DIG + Vector3.new(-17, 1.5, -13)), Color3.fromRGB(120, 72, 32), Enum.Material.Wood, true)
+	billboard(sign, "🦕 DINO DIG: dig up 6 fossil bones!", Color3.fromRGB(190, 242, 100), 5, 160)
+
+	-- Stegosaurus skeleton on a stone base beside the pit (6 groups, one per bone you dig)
+	local S = DIG + Vector3.new(0, 0, 26)
+	part(folder, "DinoBase", Vector3.new(34, 1, 10), CFrame.new(S + Vector3.new(0, -1.5, 0)), Color3.fromRGB(120, 113, 108), Enum.Material.Slate, true)
+	-- 1 skull
+	bone(1, "DinoSkull", Vector3.new(3.4, 1.6, 1.6), CFrame.new(S + Vector3.new(-14, 4.2, 0)))
+	bone(1, "DinoJaw", Vector3.new(2.6, 0.5, 1.2), CFrame.new(S + Vector3.new(-14.4, 3.2, 0)))
+	-- 2 neck and backbone
+	bone(2, "DinoNeck", Vector3.new(4, 0.9, 0.9), CFrame.new(S + Vector3.new(-10.6, 5.2, 0)) * CFrame.Angles(0, 0, math.rad(-20)))
+	bone(2, "DinoSpine", Vector3.new(14, 1.1, 1.1), CFrame.new(S + Vector3.new(-1.5, 7.3, 0)) * CFrame.Angles(0, 0, math.rad(4)))
+	for r = 0, 5 do
+		bone(2, "DinoRib", Vector3.new(0.4, 4, 5), CFrame.new(S + Vector3.new(-6.5 + r * 2.1, 5.2, 0)))
+	end
+	-- 3 back plates
+	for p = 0, 6 do
+		local h = 2.2 + math.sin(p / 6 * math.pi) * 2.4
+		bone(3, "DinoPlate", Vector3.new(2.2, h, 0.4), CFrame.new(S + Vector3.new(-7.5 + p * 2.3, 7.8 + h / 2, if p % 2 == 0 then 0.4 else -0.4)) * CFrame.Angles(0, 0, math.rad(45)))
+	end
+	-- 4 tail and thagomizer
+	bone(4, "DinoTail", Vector3.new(10, 0.9, 0.9), CFrame.new(S + Vector3.new(10.3, 5.6, 0)) * CFrame.Angles(0, 0, math.rad(-22)))
+	for t = 0, 3 do
+		bone(4, "DinoSpike", Vector3.new(0.4, 3, 0.4), CFrame.new(S + Vector3.new(13.3 + (t % 2) * 1.6, 4.9, if t < 2 then 1.4 else -1.4)) * CFrame.Angles(math.rad(if t < 2 then 40 else -40), 0, math.rad(-30)))
+	end
+	-- 5 front legs, 6 back legs
+	for _, z in { -1.8, 1.8 } do
+		bone(5, "DinoFrontLeg", Vector3.new(1, 5.6, 1), CFrame.new(S + Vector3.new(-5.5, 1.8, z)))
+		bone(6, "DinoBackLeg", Vector3.new(1.4, 7.4, 1.4), CFrame.new(S + Vector3.new(4.5, 2.7, z)))
+	end
+	local plaque = part(folder, "DinoPlaque", Vector3.new(8, 3, 0.4), CFrame.new(S + Vector3.new(0, -0.2, -5.4)), Color3.fromRGB(161, 98, 7), Enum.Material.Wood, false)
+	billboard(plaque, "STEGOSAURUS: Colorado's state fossil", Color3.new(1, 1, 1), 2.5, 70)
+
+	-- buried bones: sand mounds in the pit
+	local dinoRound = Collect.new(#DINO_FACTS)
+	local names = { "skull", "backbone", "back plates", "tail spikes", "front legs", "back legs" }
+	for k, fact in DINO_FACTS do
+		local x = -10 + ((k - 1) % 3) * 10
+		local z = if k <= 3 then -5 else 5
+		local mound = part(folder, "DigMound", Vector3.new(4, 1.4, 4), CFrame.new(DIG + Vector3.new(x, -1.2, z)), Color3.fromRGB(194, 154, 96), Enum.Material.Sand, false)
+		mound.Shape = Enum.PartType.Ball
+		part(folder, "BoneTip", Vector3.new(1.6, 0.4, 0.4), CFrame.new(DIG + Vector3.new(x + 0.6, -0.4, z)) * CFrame.Angles(0, math.rad(k * 30), math.rad(15)), BONE, Enum.Material.Limestone, false)
+		prompt(mound, "Dig", "Fossil", 1.5, function(plr)
+			local r = dinoRound:take(plr, k)
+			if not r.new then
+				plr:SetAttribute("Coach", "🦕 You already dug here. " .. r.count .. " of " .. r.total .. " bones found: try the other mounds!")
+				return
+			end
+			showBone(k, true)
+			tickets(plr).Value += 1
+			if r.done then
+				tickets(plr).Value += 3
+				plr:SetAttribute("Coach", "🏆 SKELETON COMPLETE! +1 and +3 bonus tickets. You are a real paleontologist! Look: the whole Stegosaurus stands next to the pit.")
+				dinoRound:reset(plr)
+			else
+				plr:SetAttribute("Coach", "🦴 You found the " .. names[k] .. "! (" .. r.count .. " of " .. r.total .. ", +1 ticket). " .. fact)
+			end
+		end)
+	end
+end
+
+-- The skeleton goes back to ghost bones after a while, so the next explorer can rebuild it.
+task.spawn(function()
+	while true do
+		task.wait(240)
+		local anyone = false
+		for _, plr in Players:GetPlayers() do
+			local char = plr.Character
+			local root = char and char:FindFirstChild("HumanoidRootPart")
+			if root and root:IsA("BasePart") and (root.Position - DIG).Magnitude < 60 then
+				anyone = true
+			end
+		end
+		if not anyone then
+			for k in dinoFound do
+				showBone(k, false)
+			end
+		end
+	end
+end)
