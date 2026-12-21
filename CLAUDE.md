@@ -21,6 +21,14 @@ Nothing is reported as done, live or working until it is proven end to end. Sett
 - **When a check fails:** say so in the first line of your report, with what is and is not working. Never report the plan as the result.
 
 
+## Before you ask Linas to do anything, or load any list (owner, Dec 20 2026: "fix yourself once and for all")
+Three mistakes on Dec 20 came from skipping these. They are not optional.
+- **Read the project doc "00 STATE - read first in every chat" and its addenda at the start of every session and after every context reset.** Then check the live system. Only then speak about what is or is not set up.
+- **Never hand him a manual step until you have looked for the automatic route in the live systems.** Cold email: all 20 Zoho mailboxes are already connected in Instantly (SMTP, no sign-in). HQ sends from 6 of them through Zoho sign-in; the other 14 send from Instantly. Never ask him to sign in to mailboxes one by one.
+- **Before loading contacts anywhere (HQ, Instantly, a sheet): print a random 50 and read them.** Keep an email only when it is on the office's own domain or is a free-mail address shown on the office's own site. Drop placeholders (john@doe.com, you@email.com), website-builder and font-vendor addresses, CPA firms, law firms and anything with more than 2 preparers at the address. Report how many were dropped and why.
+- **One system per contact.** A contact loaded in HQ must not also be loaded in Instantly, and the other way round.
+- **When you were wrong, say so in the first line and say what you changed so it cannot repeat.** No long explanation.
+
 ## Study audio rule (owner, Dec 13 2026, repeated)
 - Audio NEVER reads answer choices or wrong answers. Only: the question, then the correct answer. No multiple choice, no dialog. `src/tmp/t_audio_rule.js` fails the test run if an audio list has exam-style parts.
 
