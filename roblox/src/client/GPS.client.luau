@@ -10,6 +10,7 @@
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SocialService = game:GetService("SocialService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local RoadGraph = require(Shared:WaitForChild("RoadGraph"))
@@ -329,7 +330,21 @@ row(0, "🛂 My Passport: stamps from every region", Color3.fromRGB(250, 204, 21
 	closePhone()
 	press:FireServer("passport")
 end)
-row(order + 1, "🧭 No route, just explore", Color3.fromRGB(148, 163, 184), function()
+row(order + 1, "👫 Invite a friend to play with you", Color3.fromRGB(134, 239, 172), function()
+	closePhone()
+	-- Roblox's own invite window: it follows each family's parental controls.
+	local okCan, can = pcall(function()
+		return SocialService:CanSendGameInviteAsync(player)
+	end)
+	if okCan and can then
+		pcall(function()
+			SocialService:PromptGameInvite(player)
+		end)
+	else
+		player:SetAttribute("FlashText", "Invites are not available on this account")
+	end
+end)
+row(order + 2, "🧭 No route, just explore", Color3.fromRGB(148, 163, 184), function()
 	pick = nil
 	player:SetAttribute("GpsOff", true)
 	closePhone()
