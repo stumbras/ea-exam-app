@@ -294,11 +294,16 @@ Hud.bind("phone", closePhone)
 local function row(order: number, text: string, color: Color3, onTap: () -> ())
 	local b = Instance.new("TextButton")
 	b.LayoutOrder = order
+	-- Build 103: one text size for every row (TextScaled made long rows tiny next to short ones);
+	-- long rows wrap onto a second line and the row grows to fit (46 is the smallest height).
 	b.Size = UDim2.new(1, -10, 0, 46)
+	b.AutomaticSize = Enum.AutomaticSize.Y
 	b.BackgroundColor3 = color
 	b.TextColor3 = INK
 	b.Font = Enum.Font.FredokaOne
-	b.TextScaled = true
+	b.TextScaled = false
+	b.TextSize = 19
+	b.TextWrapped = true
 	b.TextXAlignment = Enum.TextXAlignment.Left
 	b.Text = text
 	b.ZIndex = 12
@@ -326,11 +331,12 @@ for pass = 1, 2 do -- missions first, then places
 		end
 	end
 end
-row(0, "🛂 My Passport: stamps from every region", Color3.fromRGB(250, 204, 21), function()
+-- Build 103: Passport and Invite first (Invite was second from the bottom of ~30 rows)
+row(-2, "🛂 My Passport: stamps from every region", Color3.fromRGB(250, 204, 21), function()
 	closePhone()
 	press:FireServer("passport")
 end)
-row(order + 1, "👫 Invite a friend to play with you", Color3.fromRGB(134, 239, 172), function()
+row(-1, "👫 Invite a friend to play with you", Color3.fromRGB(134, 239, 172), function()
 	closePhone()
 	-- Roblox's own invite window: it follows each family's parental controls.
 	local okCan, can = pcall(function()

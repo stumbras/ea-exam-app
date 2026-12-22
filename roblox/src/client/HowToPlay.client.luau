@@ -69,6 +69,8 @@ local LINES = {
 	{ "⭕", "RINGS ARE JOBS: Pizza, Taxi, Bank, Balloons, Police (police car!), Race. The top line says what to do." },
 	{ "🗺️", "BIG MAP: Florida (airboat, shells), California (gold, quake drill), Colorado (dino dig, chairlift), New York. Bridges or 🚇 subway." },
 	{ "🎯", "LASER TAG: orange pad = battle the bots with a blaster. Green pad = tag the right answer." },
+	-- Build 103: the newer places
+	{ "🏖️", "NEW: Miami and California beaches, Chess Park puzzles, Planet Walk (Florida)." },
 	{ "🚀", "RIDE the rocket, fly a plane at the airport, take the ferry, climb the Sky Tower quiz elevator." },
 	{ "🛍️", "SPEND TICKETS at the Ticket Shop (by the plaza): car paint, pets, trail. 🛂 Passport = stamps." },
 	{ "🧠", "BATTLE button = quiz fight. STUDY button = quiz. Right answers = tickets and XP." },
