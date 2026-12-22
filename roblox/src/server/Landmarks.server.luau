@@ -426,6 +426,308 @@ BUILD.falls = function(m)
 	return 10
 end
 
+
+-- ======== build 116: world cities ========
+BUILD.jeepney = function(m)
+	m("JeepBody", Vector3.new(5, 3, 13), at(0, 2.6, 0), C(200, 210, 220), Enum.Material.Metal)
+	m("JeepStripeR", Vector3.new(5.05, 0.6, 13.05), at(0, 2.4, 0), C(210, 60, 60))
+	m("JeepStripeY", Vector3.new(5.05, 0.4, 13.05), at(0, 3.2, 0), C(240, 200, 70))
+	m("JeepRoof", Vector3.new(5.4, 0.4, 13.4), at(0, 4.3, 0), C(60, 120, 200))
+	m("JeepHood", Vector3.new(4.6, 1.6, 3), at(0, 1.8, -7.8), C(200, 210, 220), Enum.Material.Metal)
+	m("Horse", Vector3.new(0.4, 1, 1.6), at(0, 3, -9.2), C(230, 220, 180), Enum.Material.Metal, nil, false)
+	for _, x in { -2.5, 2.5 } do
+		for _, z in { -7.5, 4.5 } do
+			m("Wheel", Vector3.new(0.8, 2, 2), at(x, 1, z), C(24, 24, 26), smooth, CYL)
+		end
+	end
+	return 7
+end
+BUILD.intramuros = function(m)
+	local stone = C(150, 130, 100)
+	m("Wall", Vector3.new(16, 7, 3), at(0, 3.5, 0), stone, Enum.Material.Cobblestone)
+	m("GateArch", Vector3.new(4, 4.5, 3.2), at(0, 2.25, 0), C(40, 34, 28), smooth, nil, false)
+	for _, x in { -8, 8 } do
+		m("Bastion", Vector3.new(4, 9, 4), at(x, 4.5, 0), stone, Enum.Material.Cobblestone)
+	end
+	for x = -7, 7, 2 do
+		m("Crenel", Vector3.new(1, 1, 3), at(x, 7.5, 0), stone, Enum.Material.Cobblestone)
+	end
+	m("Moss", Vector3.new(16.1, 1, 3.1), at(0, 0.5, 0), C(80, 110, 60), Enum.Material.Grass, nil, false)
+	return 11
+end
+BUILD.obelisk = function(m)
+	m("Plaza", Vector3.new(12, 0.4, 12), at(0, 0.2, 0), C(220, 214, 200), Enum.Material.Granite)
+	m("Base", Vector3.new(5, 3, 5), at(0, 1.9, 0), C(200, 196, 186), Enum.Material.Granite)
+	m("Obelisk", Vector3.new(2, 14, 2), at(0, 10, 0), C(210, 206, 196), Enum.Material.Granite)
+	m("Tip", Vector3.new(1.4, 1.4, 1.4), at(0, 17.5, 0), C(210, 206, 196), Enum.Material.Granite, BALL)
+	m("Statue", Vector3.new(1.4, 3, 1), at(0, 5, -2.2), C(80, 76, 60), Enum.Material.Metal, nil, false)
+	m("StatueHead", Vector3.new(0.8, 0.8, 0.8), at(0, 6.9, -2.2), C(80, 76, 60), Enum.Material.Metal, BALL, false)
+	for _, x in { -5, 5 } do
+		m("Guard", Vector3.new(0.8, 2.6, 0.8), at(x, 1.7, -5), C(240, 240, 240), smooth, nil, false)
+	end
+	return 19
+end
+BUILD.nipahut = function(m)
+	for _, x in { -3, 3 } do
+		for _, z in { -2.5, 2.5 } do
+			m("Stilt", Vector3.new(0.5, 4, 0.5), at(x, 2, z), C(150, 120, 70), Enum.Material.Wood)
+		end
+	end
+	m("Floor", Vector3.new(7, 0.5, 6), at(0, 4, 0), C(190, 160, 100), Enum.Material.WoodPlanks)
+	m("Walls", Vector3.new(6.4, 3.4, 5.4), at(0, 5.9, 0), C(200, 175, 120), Enum.Material.Fabric)
+	m("Door", Vector3.new(1.4, 2.4, 0.1), at(0, 5.4, -2.75), C(80, 60, 40), Enum.Material.Wood, nil, false)
+	m("RoofL", Vector3.new(4.6, 0.5, 7.4), at(-2, 9, 0) * CFrame.Angles(0, 0, math.rad(35)), C(150, 130, 80), Enum.Material.Grass)
+	m("RoofR", Vector3.new(4.6, 0.5, 7.4), at(2, 9, 0) * CFrame.Angles(0, 0, math.rad(-35)), C(150, 130, 80), Enum.Material.Grass)
+	m("Ladder", Vector3.new(1.2, 4.6, 0.2), at(0, 2, -3.6) * CFrame.Angles(math.rad(-15), 0, 0), C(150, 120, 70), Enum.Material.Wood, nil, false)
+	return 12
+end
+BUILD.carabao = function(m)
+	local hide = C(80, 80, 86)
+	m("Paddy", Vector3.new(12, 0.3, 9), at(0, 0.15, 0), C(110, 150, 120), Enum.Material.Glass, nil, false).Transparency = 0.2
+	for k = 1, 10 do
+		m("RiceShoot", Vector3.new(0.2, 1, 0.2), at(-5 + k, 0.7, 3.5), C(120, 180, 80), Enum.Material.Grass, nil, false)
+	end
+	m("Body", Vector3.new(5, 2.6, 2.6), at(0, 3, 0), hide, smooth, BALL)
+	m("Head", Vector3.new(1.4, 1.4, 1.6), at(-3, 3.2, 0), hide, smooth, nil, false)
+	for _, z in { -1, 1 } do
+		m("Horn", Vector3.new(0.4, 0.4, 2.2), at(-3, 4, z * 1.2) * CFrame.Angles(0, 0, math.rad(z * 20)), C(60, 56, 52), smooth, nil, false)
+		for _, x in { -1.6, 1.6 } do
+			m("Leg", Vector3.new(0.6, 2, 0.6), at(x, 1.2, z * 0.8), hide, smooth, nil, false)
+		end
+	end
+	return 7
+end
+BUILD.jasmine = function(m)
+	for k = 1, 9 do
+		local x, z = math.cos(k * 2.1) * (1.5 + k * 0.35), math.sin(k * 2.1) * (1.5 + k * 0.35)
+		m("Bush", Vector3.new(1.6, 1.4, 1.6), at(x, 0.7, z), C(70, 120, 60), Enum.Material.Grass, BALL, false)
+		for j = 0, 2 do
+			m("Flower", Vector3.new(0.4, 0.4, 0.4), at(x + math.cos(j * 2) * 0.6, 1.4, z + math.sin(j * 2) * 0.6), C(250, 250, 244), smooth, BALL, false)
+		end
+	end
+	m("Garland", Vector3.new(0.3, 3, 3), at(0, 3, -5) * UP, C(250, 250, 244), smooth, CYL, false).Transparency = 0.1
+	m("GarlandPost", Vector3.new(0.3, 3, 0.3), at(0, 1.5, -5), C(120, 90, 60), Enum.Material.Wood)
+	return 6
+end
+BUILD.eagle = function(m)
+	m("Branch", Vector3.new(10, 0.8, 0.8), at(0, 6, 0), C(110, 80, 50), Enum.Material.Wood)
+	m("Trunk", Vector3.new(1.2, 6, 1.2), at(-4, 3, 0), C(110, 80, 50), Enum.Material.Wood)
+	m("EagleBody", Vector3.new(1.8, 2.6, 1.6), at(1, 7.6, 0), C(110, 76, 46), smooth, BALL, false)
+	m("EagleChest", Vector3.new(1.4, 1.8, 0.8), at(1, 7.4, -0.5), C(236, 230, 214), smooth, BALL, false)
+	m("EagleHead", Vector3.new(1.3, 1.3, 1.3), at(1, 9.2, 0), C(200, 170, 110), smooth, BALL, false)
+	m("Crest", Vector3.new(1.6, 0.7, 1), at(1, 9.9, 0.3), C(180, 150, 90), smooth, nil, false)
+	m("Beak", Vector3.new(0.5, 0.6, 0.8), at(1, 9.1, -0.8), C(80, 90, 110), smooth, nil, false)
+	for _, x in { -1, 1 } do
+		m("Wing", Vector3.new(0.4, 2.4, 3.4), at(1 + x * 1.4, 8, 0.4) * CFrame.Angles(0, 0, math.rad(x * 25)), C(100, 70, 44), smooth, nil, false)
+	end
+	return 11
+end
+BUILD.terraces = function(m)
+	for k = 0, 4 do
+		local w = 14 - k * 2.4
+		m("Step", Vector3.new(w, 1.2, 8 - k * 1.2), at(0, 0.6 + k * 1.2, k * 0.6), C(110, 90, 60), Enum.Material.Ground)
+		m("Rice", Vector3.new(w - 0.4, 0.2, 7.6 - k * 1.2), at(0, 1.25 + k * 1.2, k * 0.6), C(120 + k * 6, 180, 80), Enum.Material.Grass, nil, false)
+	end
+	return 8
+end
+BUILD.clocktower = function(m)
+	local stone = C(214, 196, 150)
+	m("Tower", Vector3.new(5, 26, 5), at(0, 13, 0), stone, Enum.Material.Limestone)
+	for _, face in { -1, 1 } do
+		m("ClockFace", Vector3.new(0.6, 3.6, 3.6), at(0, 22, face * 2.6) * CFrame.Angles(0, math.rad(90), 0), C(240, 236, 220), smooth, CYL, false)
+		m("Hand", Vector3.new(0.15, 1.6, 0.1), at(0, 22.6, face * 2.95), C(30, 30, 30), smooth, nil, false)
+	end
+	for _, face in { -1, 1 } do
+		m("ClockFaceS", Vector3.new(0.6, 3.6, 3.6), at(face * 2.6, 22, 0), C(240, 236, 220), smooth, CYL, false)
+	end
+	m("Belfry", Vector3.new(5.4, 3, 5.4), at(0, 26.5, 0), C(200, 180, 130), Enum.Material.Limestone)
+	m("Spire", Vector3.new(3, 6, 3), at(0, 31, 0), C(70, 90, 80), Enum.Material.Metal)
+	m("SpireTip", Vector3.new(0.6, 3, 0.6), at(0, 35.5, 0), C(200, 170, 80), Enum.Material.Metal, nil, false)
+	return 38
+end
+BUILD.doubledecker = function(m)
+	local red = C(200, 40, 40)
+	m("BusLower", Vector3.new(5, 4, 14), at(0, 2.8, 0), red)
+	m("BusUpper", Vector3.new(5, 3.4, 13.4), at(0, 6.5, 0.2), red)
+	for _, y in { 3.4, 6.8 } do
+		m("Windows", Vector3.new(5.06, 1.4, 12), at(0, y, 0.2), C(40, 50, 60), Enum.Material.Glass, nil, false)
+	end
+	m("Roof", Vector3.new(4.8, 0.3, 13.2), at(0, 8.3, 0.2), C(230, 230, 230))
+	for _, x in { -2.5, 2.5 } do
+		for _, z in { -5, 5 } do
+			m("Wheel", Vector3.new(0.8, 2, 2), at(x, 1, z), C(24, 24, 26), smooth, CYL)
+		end
+	end
+	return 10
+end
+BUILD.phonebox = function(m)
+	local red = C(200, 30, 36)
+	m("Box", Vector3.new(3, 8, 3), at(0, 4, 0), red)
+	m("Glass", Vector3.new(3.06, 5, 2.4), at(0, 4.2, 0), C(200, 220, 230), Enum.Material.Glass, nil, false).Transparency = 0.4
+	m("Crown", Vector3.new(3.3, 0.8, 3.3), at(0, 8.4, 0), red)
+	m("Dome", Vector3.new(3, 1, 3), at(0, 9, 0), red, smooth, BALL, false)
+	m("Sign", Vector3.new(2.6, 0.5, 3.1), at(0, 7.4, 0), C(240, 240, 240), smooth, nil, false)
+	return 11
+end
+BUILD.towerbridge = function(m)
+	local stone = C(200, 190, 170)
+	m("River", Vector3.new(16, 0.2, 6), at(0, 0.1, 0), C(60, 100, 120), Enum.Material.Glass, nil, false).Transparency = 0.2
+	for _, x in { -5, 5 } do
+		m("Tower", Vector3.new(3, 12, 3), at(x, 6, 0), stone, Enum.Material.Limestone)
+		m("TowerTop", Vector3.new(3.4, 2, 3.4), at(x, 13, 0), C(80, 100, 120), Enum.Material.Slate)
+	end
+	m("Walkway", Vector3.new(10, 1, 2), at(0, 11, 0), C(80, 120, 160), Enum.Material.Metal)
+	m("BasculeL", Vector3.new(4, 0.5, 2.4), at(-2.2, 3.6, 0) * CFrame.Angles(0, 0, math.rad(25)), C(80, 120, 160), Enum.Material.Metal)
+	m("BasculeR", Vector3.new(4, 0.5, 2.4), at(2.2, 3.6, 0) * CFrame.Angles(0, 0, math.rad(-25)), C(80, 120, 160), Enum.Material.Metal)
+	for _, x in { -7.5, 7.5 } do
+		m("Approach", Vector3.new(3, 0.5, 2.4), at(x, 2.8, 0), C(80, 120, 160), Enum.Material.Metal)
+	end
+	return 15
+end
+BUILD.bigwheel = function(m)
+	m("Base", Vector3.new(6, 1, 6), at(0, 0.5, 0), C(200, 200, 206), Enum.Material.Concrete)
+	for _, a in { -25, 25 } do
+		m("Leg", Vector3.new(0.6, 11, 0.6), at(0, 5.5, 0) * CFrame.Angles(0, 0, math.rad(a)), C(230, 230, 236), Enum.Material.Metal)
+	end
+	local R = 7
+	for k = 0, 23 do
+		local a = k / 24 * math.pi * 2
+		m("Rim", Vector3.new(0.4, 0.4, 2), at(math.cos(a) * R, 11 + math.sin(a) * R, 0) * CFrame.Angles(0, 0, a) * CFrame.Angles(0, math.rad(90), 0), C(236, 236, 240), Enum.Material.Metal, nil, false)
+		if k % 3 == 0 then
+			m("Capsule", Vector3.new(1.4, 0.9, 0.9), at(math.cos(a) * (R + 0.6), 11 + math.sin(a) * (R + 0.6), 0), C(200, 220, 236), Enum.Material.Glass, BALL, false)
+			m("Spoke", Vector3.new(0.12, 0.12, R), at(math.cos(a) * R / 2, 11 + math.sin(a) * R / 2, 0) * CFrame.Angles(0, 0, a) * CFrame.Angles(0, math.rad(90), 0), C(200, 200, 206), Enum.Material.Metal, nil, false)
+		end
+	end
+	return 20
+end
+BUILD.guard = function(m)
+	m("SentryBox", Vector3.new(3, 8, 3), at(3, 4, 1), C(60, 50, 40), Enum.Material.WoodPlanks)
+	m("SentryRoof", Vector3.new(3.4, 1.2, 3.4), at(3, 8.6, 1), C(60, 50, 40), Enum.Material.WoodPlanks)
+	m("Legs", Vector3.new(1.6, 2.6, 0.8), at(-1, 1.3, 0), C(30, 30, 36))
+	m("Tunic", Vector3.new(1.8, 2.4, 1), at(-1, 3.8, 0), C(190, 30, 36))
+	m("Belt", Vector3.new(1.85, 0.3, 1.05), at(-1, 3, 0), C(240, 240, 240), smooth, nil, false)
+	m("Face", Vector3.new(1, 1, 1), at(-1, 5.5, 0), C(232, 196, 160), smooth, nil, false)
+	m("Bearskin", Vector3.new(1.3, 2.4, 1.3), at(-1, 6.9, 0), C(20, 20, 22), Enum.Material.Fabric, BALL, false)
+	m("Rifle", Vector3.new(0.2, 3, 0.2), at(-0.2, 4.4, -0.4), C(70, 60, 50), Enum.Material.Wood, nil, false)
+	return 9
+end
+BUILD.blackcab = function(m)
+	local black = C(24, 24, 28)
+	m("CabBody", Vector3.new(5, 2, 10), at(0, 1.8, 0), black)
+	m("CabTop", Vector3.new(4.6, 2, 5.6), at(0, 3.7, 0.4), black)
+	m("Windows", Vector3.new(4.66, 1.2, 5), at(0, 3.8, 0.4), C(60, 70, 80), Enum.Material.Glass, nil, false)
+	m("TaxiLight", Vector3.new(1.6, 0.6, 0.6), at(0, 5, -1.8), C(250, 200, 80), Enum.Material.Neon, nil, false)
+	for _, x in { -2.5, 2.5 } do
+		for _, z in { -3.2, 3.2 } do
+			m("Wheel", Vector3.new(0.8, 2, 2), at(x, 1, z), C(30, 30, 30), smooth, CYL)
+		end
+	end
+	return 7
+end
+BUILD.tube = function(m)
+	m("Stairwell", Vector3.new(6, 0.4, 9), at(0, 0.2, 0), C(70, 70, 74), Enum.Material.Concrete, nil, false)
+	for k = 0, 5 do
+		m("Stair", Vector3.new(5, 0.3, 1.3), at(0, 0.1 - k * 0.2, 3.5 - k * 1.4), C(150, 150, 150), Enum.Material.Concrete, nil, false)
+	end
+	for _, x in { -3.2, 3.2 } do
+		m("Railing", Vector3.new(0.3, 3, 9), at(x, 1.5, 0), C(30, 50, 110), Enum.Material.Metal)
+	end
+	m("SignPost", Vector3.new(0.4, 6, 0.4), at(-4.5, 3, -4), C(60, 60, 64), Enum.Material.Metal)
+	m("SignBoard", Vector3.new(0.3, 1.4, 4), at(-4.5, 6.5, -4), C(30, 50, 110), smooth, nil, false)
+	return 8
+end
+BUILD.tablemtn = function(m)
+	m("Mountain", Vector3.new(16, 9, 9), at(0, 4.5, 3), C(120, 116, 108), Enum.Material.Slate)
+	m("Slope", Vector3.new(20, 4, 12), at(0, 2, 3), C(110, 120, 90), Enum.Material.Grass)
+	m("FlatTop", Vector3.new(16, 0.4, 9), at(0, 9.2, 3), C(140, 136, 126), Enum.Material.Slate)
+	local cloud = m("Tablecloth", Vector3.new(15, 1.4, 8), at(0, 10, 3.5), C(250, 250, 252), smooth, nil, false)
+	cloud.Transparency = 0.25
+	m("CloudSpill", Vector3.new(15, 3, 1.2), at(0, 8.4, -1.2), C(250, 250, 252), smooth, nil, false).Transparency = 0.35
+	return 12
+end
+BUILD.bokaap = function(m)
+	local cols = { C(236, 90, 120), C(90, 190, 220), C(250, 210, 80), C(150, 210, 110), C(200, 130, 220) }
+	for k = 1, 5 do
+		local x = -8.4 + (k - 1) * 4.2
+		m("House", Vector3.new(4, 6, 6), at(x, 3, 0), cols[k], Enum.Material.Concrete)
+		m("Door", Vector3.new(1.2, 2.4, 0.1), at(x, 1.2, -3.05), C(70, 50, 40), Enum.Material.Wood, nil, false)
+		m("Window", Vector3.new(1.4, 1.4, 0.1), at(x, 4.2, -3.05), C(240, 240, 240), smooth, nil, false)
+		m("Parapet", Vector3.new(4, 0.6, 6), at(x, 6.3, 0), cols[k]:Lerp(Color3.new(1, 1, 1), 0.3), Enum.Material.Concrete)
+	end
+	m("Cobbles", Vector3.new(21, 0.2, 3), at(0, 0.1, -4.6), C(140, 130, 120), Enum.Material.Cobblestone, nil, false)
+	return 9
+end
+BUILD.penguins = function(m)
+	m("Beach", Vector3.new(14, 0.3, 9), at(0, 0.15, 0), C(230, 214, 180), Enum.Material.Sand, nil, false)
+	for k = 1, 3 do
+		m("Boulder", Vector3.new(3 + k, 2.2 + k * 0.4, 3), at(-6 + k * 4, 1, 3), C(150, 140, 130), Enum.Material.Granite, BALL)
+	end
+	for k = 1, 5 do
+		local x, z = -5 + k * 2, -2 + (k % 2) * 1.4
+		m("PenguinBody", Vector3.new(1, 1.8, 0.9), at(x, 1.2, z), C(30, 30, 34), smooth, BALL, false)
+		m("PenguinBelly", Vector3.new(0.7, 1.3, 0.3), at(x, 1.1, z - 0.4), C(245, 245, 245), smooth, BALL, false)
+		m("PenguinHead", Vector3.new(0.7, 0.7, 0.7), at(x, 2.3, z), C(30, 30, 34), smooth, BALL, false)
+		m("PenguinBeak", Vector3.new(0.2, 0.15, 0.4), at(x, 2.25, z - 0.45), C(40, 40, 40), smooth, nil, false)
+	end
+	return 6
+end
+BUILD.capesign = function(m)
+	m("Rocks", Vector3.new(10, 3, 6), at(0, 1.2, 2), C(120, 110, 100), Enum.Material.Slate, BALL)
+	for _, x in { -2.5, 2.5 } do
+		m("Post", Vector3.new(0.5, 4, 0.5), at(x, 2, -2), C(120, 90, 60), Enum.Material.Wood)
+	end
+	m("Board", Vector3.new(6, 2.4, 0.3), at(0, 4.4, -2), C(130, 100, 60), Enum.Material.Wood)
+	m("Lighthouse", Vector3.new(1.6, 6, 1.6), at(3.5, 5.5, 3), C(240, 240, 236), smooth, CYL, false).CFrame *= CFrame.Angles(0, 0, math.rad(90))
+	m("Lamp", Vector3.new(1.2, 1.2, 1.2), at(3.5, 9, 3), C(250, 220, 120), Enum.Material.Glass, BALL, false)
+	return 11
+end
+BUILD.protea = function(m)
+	for k = 1, 5 do
+		local x, z = math.cos(k * 1.26) * 3, math.sin(k * 1.26) * 3
+		m("Stem", Vector3.new(0.3, 2.4, 0.3), at(x, 1.2, z), C(90, 110, 70), smooth, nil, false)
+		m("Bloom", Vector3.new(1.6, 1.4, 1.6), at(x, 2.8, z), C(230, 140, 150), smooth, BALL, false)
+		m("Centre", Vector3.new(0.9, 0.9, 0.9), at(x, 3.1, z), C(240, 220, 200), smooth, BALL, false)
+		m("Leaf", Vector3.new(0.4, 1.2, 0.8), at(x + 0.5, 1.6, z), C(100, 130, 80), smooth, nil, false)
+	end
+	m("BigProtea", Vector3.new(3, 2.6, 3), at(0, 3.4, 0), C(220, 120, 140), smooth, BALL, false)
+	m("BigStem", Vector3.new(0.5, 2.6, 0.5), at(0, 1.3, 0), C(90, 110, 70), smooth)
+	return 6
+end
+BUILD.springbok = function(m)
+	local tan = C(196, 140, 80)
+	m("Body", Vector3.new(3.4, 1.4, 1.2), at(0, 3.4, 0) * CFrame.Angles(0, 0, math.rad(12)), tan, smooth, BALL, false)
+	m("Belly", Vector3.new(3, 0.6, 1.1), at(0, 2.9, 0) * CFrame.Angles(0, 0, math.rad(12)), C(240, 236, 226), smooth, nil, false)
+	m("Stripe", Vector3.new(3, 0.3, 1.25), at(0, 3.2, 0) * CFrame.Angles(0, 0, math.rad(12)), C(110, 70, 40), smooth, nil, false)
+	m("Neck", Vector3.new(0.5, 1.4, 0.5), at(-1.7, 4.4, 0), tan, smooth, nil, false)
+	m("Head", Vector3.new(0.9, 0.7, 0.6), at(-2, 5.1, 0), C(240, 236, 226), smooth, nil, false)
+	for _, z in { -0.2, 0.2 } do
+		m("Horn", Vector3.new(0.15, 1.2, 0.15), at(-1.9, 5.9, z), C(40, 36, 30), smooth, nil, false)
+	end
+	for _, x in { -1.2, 1.2 } do
+		m("Leg", Vector3.new(0.25, 2.6, 0.25), at(x, 1.6, 0) * CFrame.Angles(0, 0, math.rad(if x < 0 then -25 else 25)), tan, smooth, nil, false)
+	end
+	m("Grass", Vector3.new(8, 0.4, 5), at(0, 0.2, 0), C(170, 160, 90), Enum.Material.Grass, nil, false)
+	return 8
+end
+BUILD.noongun = function(m)
+	m("Platform", Vector3.new(8, 1, 6), at(0, 0.5, 0), C(180, 170, 150), Enum.Material.Concrete)
+	m("Barrel", Vector3.new(5, 1, 1), at(0, 2.6, -0.5) * CFrame.Angles(0, math.rad(90), math.rad(10)), C(40, 40, 42), Enum.Material.Metal, CYL)
+	for _, x in { -1, 1 } do
+		m("Wheel", Vector3.new(0.4, 2.2, 2.2), at(x, 1.9, 0.6), C(90, 70, 50), Enum.Material.Wood, CYL)
+	end
+	m("Clock", Vector3.new(0.3, 2, 2), at(3.5, 3, 2) * CFrame.Angles(0, math.rad(90), 0), C(240, 236, 220), smooth, CYL, false)
+	return 6
+end
+BUILD.ferryboat = function(m)
+	m("Water", Vector3.new(16, 0.2, 8), at(0, 0.1, 0), C(60, 110, 130), Enum.Material.Glass, nil, false).Transparency = 0.2
+	m("Hull", Vector3.new(4, 2, 12), at(0, 1.2, 0), C(240, 240, 240))
+	m("HullStripe", Vector3.new(4.05, 0.4, 12.05), at(0, 0.6, 0), C(40, 90, 150), smooth, nil, false)
+	m("Cabin", Vector3.new(3.4, 2.4, 6), at(0, 3.4, 1), C(230, 230, 230))
+	m("Windows", Vector3.new(3.45, 0.8, 5), at(0, 3.6, 1), C(50, 60, 70), Enum.Material.Glass, nil, false)
+	m("Plaque", Vector3.new(4, 2.4, 0.3), at(6, 1.6, -3), C(90, 80, 70), Enum.Material.Metal)
+	return 7
+end
+
 -- discovery
 local function tickets(plr: Player): IntValue
 	local d = plr:FindFirstChild("AppData")

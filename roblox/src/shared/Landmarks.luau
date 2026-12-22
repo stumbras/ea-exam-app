@@ -7,14 +7,19 @@
 -- Pure data (tested in tests/landmarks.luau). Server/Landmarks.server.luau builds and runs them.
 
 local Landmarks = {}
+local WorldCities = if script then require((script :: any).Parent.WorldCities) else (require :: any)("./WorldCities")
 
-export type Landmark = { id: string, region: string, title: string, fact: string, kind: string, x: number, z: number, face: number? }
+export type Landmark = { id: string, region: string, title: string, fact: string, kind: string, x: number?, z: number?, face: number? }
 
 Landmarks.REGIONS = {
 	florida = { name = "Florida", box = { -210, 210, -690, -430 } },
 	california = { name = "California", box = { -295, 125, 430, 690 } },
 	colorado = { name = "Colorado", box = { -760, -200, -150, 270 } },
 	newyork = { name = "New York", box = { -760, -400, 300, 770 } },
+	-- build 116: world cities (boxes from shared/WorldCities)
+	manila = { name = "Manila", box = { 530, 770, 285, 475 } },
+	london = { name = "London", box = { 740, 980, -95, 95 } },
+	capetown = { name = "Cape Town", box = { 600, 840, -695, -505 } },
 }
 
 Landmarks.LIST = {
@@ -86,7 +91,69 @@ Landmarks.LIST = {
 		fact = "New York City's nickname is the Big Apple, and the apple is New York State's official fruit." },
 	{ id = "niagara", region = "newyork", kind = "falls", x = -680, z = 374, title = "Niagara Falls model",
 		fact = "Niagara Falls is on the border of New York and Canada. Every second, about 750,000 gallons of water pour over the falls." },
+	-- MANILA (build 116)
+	{ id = "jeepney", region = "manila", kind = "jeepney", title = "Jeepney",
+		fact = "Jeepneys are Manila's colourful shared buses. The first ones were made from US Army jeeps left after World War II, and each is painted in its own style." },
+	{ id = "intramuros", region = "manila", kind = "intramuros", title = "Intramuros walls",
+		fact = "Intramuros means 'within the walls'. It is the old walled city of Manila, built by Spain from the 1500s, with stone walls and gates." },
+	{ id = "rizal", region = "manila", kind = "obelisk", title = "Rizal Monument",
+		fact = "This monument honours Jose Rizal, the national hero of the Philippines: a doctor, artist and writer whose books helped Filipinos stand up for their country." },
+	{ id = "bahaykubo", region = "manila", kind = "nipahut", title = "Bahay kubo",
+		fact = "A bahay kubo is a traditional Filipino house on stilts, made of bamboo and nipa palm leaves. It stays cool in the heat and dry in floods." },
+	{ id = "carabao", region = "manila", kind = "carabao", title = "Carabao",
+		fact = "The carabao is a water buffalo, a national symbol of the Philippines. Carabaos help farmers plough muddy rice fields." },
+	{ id = "sampaguita", region = "manila", kind = "jasmine", title = "Sampaguita",
+		fact = "Sampaguita, a small white jasmine flower, is the national flower of the Philippines. People string it into sweet-smelling garlands." },
+	{ id = "eagle", region = "manila", kind = "eagle", title = "Philippine eagle",
+		fact = "The Philippine eagle is the national bird and one of the biggest eagles in the world. It lives only in the rainforests of the Philippines." },
+	{ id = "riceterraces", region = "manila", kind = "terraces", title = "Rice terraces model",
+		fact = "In the mountains north of Manila, the Ifugao people carved the Banaue Rice Terraces by hand, step by step. Farmers still grow rice on them today." },
+	-- LONDON (build 116)
+	{ id = "bigben", region = "london", kind = "clocktower", title = "Big Ben",
+		fact = "Big Ben is really the name of the giant bell inside the clock tower at the Houses of Parliament. The tower is called the Elizabeth Tower, and the bell weighs about 13.7 tonnes." },
+	{ id = "doubledecker", region = "london", kind = "doubledecker", title = "Double-decker bus",
+		fact = "London's red double-decker buses carry people on two floors. The famous Routemaster design first ran in 1956." },
+	{ id = "phonebox", region = "london", kind = "phonebox", title = "Red phone box",
+		fact = "London's red telephone boxes were designed by architect Giles Gilbert Scott in the 1920s and 1930s. Today some are tiny libraries!" },
+	{ id = "towerbridge", region = "london", kind = "towerbridge", title = "Tower Bridge model",
+		fact = "Tower Bridge opened in 1894. The road in the middle splits and lifts up so tall ships can sail along the River Thames." },
+	{ id = "eye", region = "london", kind = "bigwheel", title = "Giant observation wheel",
+		fact = "The London Eye is a giant observation wheel 135 metres (443 feet) tall. One trip all the way round takes about 30 minutes." },
+	{ id = "guard", region = "london", kind = "guard", title = "King's Guard",
+		fact = "Soldiers of the King's Guard wear tall black bearskin hats and red tunics. They guard Buckingham Palace, the King's London home." },
+	{ id = "blackcab", region = "london", kind = "blackcab", title = "Black cab",
+		fact = "To drive a London black cab you must pass 'The Knowledge': learning about 25,000 streets by heart. It can take 3 or 4 years!" },
+	{ id = "tube", region = "london", kind = "tube", title = "The Tube",
+		fact = "The London Underground, called the Tube, opened in 1863. It was the first underground railway in the world." },
+	-- CAPE TOWN (build 116)
+	{ id = "tablemountain", region = "capetown", kind = "tablemtn", title = "Table Mountain",
+		fact = "Table Mountain has a flat top about 3 km long and 1,085 metres high. A white cloud called the 'tablecloth' often pours over its edge." },
+	{ id = "bokaap", region = "capetown", kind = "bokaap", title = "Bo-Kaap houses",
+		fact = "The Bo-Kaap neighbourhood is famous for its brightly painted houses on steep cobbled streets. It is the home of Cape Town's Cape Malay community." },
+	{ id = "penguins", region = "capetown", kind = "penguins", title = "African penguins",
+		fact = "African penguins live on Boulders Beach near Cape Town. They bray like donkeys, so people once called them jackass penguins!" },
+	{ id = "goodhope", region = "capetown", kind = "capesign", title = "Cape of Good Hope",
+		fact = "The Cape of Good Hope is a rocky point south of Cape Town. For hundreds of years, ships sailing between Europe and Asia went round it." },
+	{ id = "protea", region = "capetown", kind = "protea", title = "King protea",
+		fact = "The king protea is South Africa's national flower. Its flower head can be as big as a dinner plate." },
+	{ id = "springbok", region = "capetown", kind = "springbok", title = "Springbok",
+		fact = "The springbok, a small antelope that leaps high in the air when it is excited, is South Africa's national animal." },
+	{ id = "noongun", region = "capetown", kind = "noongun", title = "Noon Gun",
+		fact = "Every day except Sunday, a cannon called the Noon Gun fires from Signal Hill at 12 o'clock. Ships used it to set their clocks, and it has fired since 1806." },
+	{ id = "robben", region = "capetown", kind = "ferryboat", title = "Robben Island ferry",
+		fact = "Nelson Mandela was kept in prison on Robben Island for 18 years. He later became South Africa's first president elected by all its people, in 1994." },
 } :: { Landmark }
+
+-- build 116: city landmarks stand on the city's landmark plots, in list order
+do
+	local slot: { [string]: number } = {}
+	for _, l in Landmarks.LIST do
+		if WorldCities.byId(l.region) then
+			slot[l.region] = (slot[l.region] or 0) + 1
+			l.x, l.z = WorldCities.plot(l.region, slot[l.region])
+		end
+	end
+end
 
 function Landmarks.inRegion(region: string): { Landmark }
 	local out = {}
