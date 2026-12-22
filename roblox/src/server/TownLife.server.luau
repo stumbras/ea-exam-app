@@ -40,7 +40,7 @@ end
 -- until you have heard them all.
 type Walker = {
 	model: Model, path: { Vector3 }, k: number, pos: Vector3, speed: number, maxSpeed: number, lane: number, lift: number, kind: string,
-	stuck: number, faceAt: Vector3?, tail: BasePart?, specialty: number, person: any?, waveUntil: number?,
+	stuck: number, faceAt: Vector3?, tail: BasePart?, specialty: number, person: any?, waveUntil: number?, face: Vector3?,
 }
 
 local function randomStreetPoint(): Vector3
@@ -232,9 +232,21 @@ local function step(w: Walker, dt: number, roots: { Vector3 }, people: { Vector3
 	local stop = want < 0.5
 	w.speed += (want - w.speed) * math.min(1, dt * (if stop then 6 else 1.5))
 	w.pos += dir * math.min(d.Magnitude, w.speed * dt)
-	at = w.pos + rightOf(dir) * w.lane
+	-- build 120 (owner: "cars taking turns glitchy"): the body turns smoothly towards the new street
+	-- (a turning circle) instead of snapping 90 degrees, and the lane offset follows the body, so a
+	-- car sweeps round the corner instead of jumping sideways
+	local face = w.face or dir
+	local turnRate = if w.kind == "car" then math.max(1.6, w.speed / 5) else 6
+	local ang = math.acos(math.clamp(face:Dot(dir), -1, 1))
+	if ang > 1e-3 then
+		local k = math.min(1, turnRate * dt / ang)
+		local blended = face:Lerp(dir, k)
+		face = if blended.Magnitude > 1e-3 then blended.Unit else dir
+	end
+	w.face = face
+	at = w.pos + rightOf(face) * w.lane
 	local bob = if w.kind == "folk" and w.speed > 1 then math.abs(math.sin(os.clock() * 8)) * 0.25 else 0
-	local look = at + dir
+	local look = at + face
 	if w.faceAt then
 		local f = Vector3.new(w.faceAt.X, at.Y, w.faceAt.Z)
 		if (f - at).Magnitude > 0.5 then
@@ -273,6 +285,14 @@ task.spawn(function()
 					table.insert(roots, m:GetPivot().Position)
 				end
 			end
+		end
+		local bus = workspace:FindFirstChild("BusLine")
+		local busModel = bus and bus:FindFirstChild("TownBus")
+		if busModel and busModel:IsA("Model") then
+			-- build 120: robot cars keep their distance from the town bus (front and back of it)
+			local cf = busModel:GetPivot()
+			table.insert(roots, cf.Position + cf.LookVector * 6)
+			table.insert(roots, cf.Position - cf.LookVector * 6)
 		end
 		local people = table.clone(roots)
 		local traffic: { Vector3 } = {}

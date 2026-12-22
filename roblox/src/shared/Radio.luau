@@ -43,6 +43,22 @@ local stations: { Station } = {
 			"This beat was made for charging lanes and brave answers.",
 		},
 	},
+	-- build 120 (owner: "add techno radio station"): APM catalog techno (Kosinus, TEK DANCE; Soho, RETRO GROOVES)
+	{
+		name = "Techno Drive",
+		dj = "DJ Volt",
+		uri = "rbxassetid://1839246774",
+		fallback = "rbxassetid://1845397575",
+		lines = {
+			"DJ Volt on Techno Drive. Four beats to the bar, foot off the brake.",
+			"Techno was born in Detroit in the 1980s. Machines making music: very genius.",
+			"Volt here. A drum machine counts beats perfectly. Can you count with it? One, two, three, four.",
+			"Most techno runs at about 120 to 150 beats per minute. Your heart at rest: about 70 to 100.",
+			"Drive safe, drift smart, and keep the bass low near the library.",
+			"Time check: beat o'clock. The robots are dancing in the arcade.",
+			"Synthesizers make sound from electricity: waves you can shape like clay.",
+		},
+	},
 	{
 		name = "Retro Arcade",
 		dj = "DJ Pixel",

@@ -180,13 +180,81 @@ local speed = 0
 local dwellUntil = 0
 local atStop: number? = nil
 
-local function busCF(): CFrame
+-- build 120 (owner: "buses just run over people, not smooth at all"): the bus turns along a smooth
+-- curve (its body turns towards the new street at a steady rate and the lane offset follows the body),
+-- slows down for corners, and stops for people, cars and other traffic in front of it.
+type Rider = { dest: number, weld: WeldConstraint }
+local riders: { [Player]: Rider } = {}
+local waiting: { [Player]: { from: number, dest: number } } = {}
+local face = Vector3.new(1, 0, 0)
+local lastCF = CFrame.new()
+local lane = 4
+local function busCF(dt: number?): CFrame
 	local p, dir = pointAt(s)
-	local right = Vector3.new(-dir.Z, 0, dir.X)
+	if dt then
+		local ang = math.acos(math.clamp(face:Dot(dir), -1, 1))
+		if ang > 1e-3 then
+			local k = math.min(1, math.max(0.8, speed / 6) * dt / ang)
+			local blended = face:Lerp(dir, k)
+			face = if blended.Magnitude > 1e-3 then blended.Unit else dir
+		end
+	else
+		face = dir
+	end
+	local right = Vector3.new(-face.Z, 0, face.X)
 	local half = RoadGraph.onRoad(p.X, p.Z, 0) or 8
-	local lane = math.max(3.6, half / 2)
+	local want = math.max(3.6, half / 2)
+	lane += (want - lane) * (if dt then math.min(1, dt * 1.5) else 1)
 	local at = p + right * lane + Vector3.new(0, GROUND, 0)
-	return CFrame.lookAt(at, at + dir)
+	lastCF = CFrame.lookAt(at, at + face)
+	return lastCF
+end
+
+-- distance along the route to the next corner
+local function toCorner(): number
+	local best = math.huge
+	for i in ROUTE do
+		local d = (legStart[i] - s) % TOTAL
+		if d > 0.01 and d < best then
+			best = d
+		end
+	end
+	return best
+end
+
+-- the nearest thing in front of the bus (or right beside it), from players, city cars and town traffic
+local function gapAhead(cf: CFrame): number
+	local pts: { Vector3 } = {}
+	for _, plr in Players:GetPlayers() do
+		if not riders[plr] then
+			local char = plr.Character
+			local r = char and char:FindFirstChild("HumanoidRootPart")
+			if r and r:IsA("BasePart") then
+				table.insert(pts, r.Position)
+			end
+		end
+	end
+	for _, name in { "CityCars", "TownLife" } do
+		local f = workspace:FindFirstChild(name)
+		if f then
+			for _, m in f:GetChildren() do
+				if m:IsA("Model") then
+					table.insert(pts, m:GetPivot().Position)
+				end
+			end
+		end
+	end
+	local gap = math.huge
+	local look, right = cf.LookVector, cf.RightVector
+	for _, q in pts do
+		local rel = q - cf.Position
+		local along = rel:Dot(look)
+		local side = math.abs(rel:Dot(right))
+		if side < 4.8 and along > -9 and along < 26 then
+			gap = math.min(gap, along - 9.5)
+		end
+	end
+	return gap
 end
 
 do
@@ -198,9 +266,7 @@ do
 	workspace:BulkMoveTo(busParts, cfs, Enum.BulkMoveMode.FireCFrameChanged)
 end
 
-type Rider = { dest: number, weld: WeldConstraint }
-local riders: { [Player]: Rider } = {}
-local waiting: { [Player]: { from: number, dest: number } } = {}
+
 
 local function rootOf(plr: Player): (Humanoid?, BasePart?)
 	local char = plr.Character
@@ -213,6 +279,7 @@ local function rootOf(plr: Player): (Humanoid?, BasePart?)
 end
 
 local seat = 0
+local blockedFor, hornAt = 0, 0
 local function board(plr: Player, dest: number)
 	local hum, r = rootOf(plr)
 	if not (hum and r) or riders[plr] then
@@ -331,9 +398,27 @@ RunService.Heartbeat:Connect(function(dt)
 		end
 	end
 	local brake = math.sqrt(2 * 8 * nextD)
-	local want = math.min(SPEED, brake)
-	speed += math.clamp(want - speed, -14 * dt, 6 * dt)
-	speed = math.max(speed, 1.2)
+	local corner = math.sqrt(36 + 2 * 6 * toCorner()) -- about 6 studs/s round a corner
+	local want = math.min(SPEED, brake, corner)
+	local gap = gapAhead(lastCF)
+	if gap < 14 then
+		want = math.min(want, math.max(0, (gap - 2) * 1.4))
+		if gap < 3 then
+			want = 0
+			blockedFor += dt
+			if blockedFor > 1.5 and os.clock() > hornAt then
+				hornAt = os.clock() + 6
+				signText.Text = "PLEASE STAND CLEAR"
+			end
+		end
+	else
+		blockedFor = 0
+	end
+	speed += math.clamp(want - speed, -18 * dt, 5 * dt)
+	if want > 0.5 then
+		speed = math.max(speed, 1)
+	end
+	speed = math.max(0, speed)
 	s = (s + speed * dt) % TOTAL
 	if nextD <= speed * dt + 0.3 then
 		s = stopS[nextI]
@@ -358,7 +443,7 @@ RunService.Heartbeat:Connect(function(dt)
 	else
 		signText.Text = "NEXT: " .. string.upper(STOPS[nextI].name)
 	end
-	local cf = busCF()
+	local cf = busCF(dt)
 	local cfs = table.create(#busParts)
 	for i, off in busOffs do
 		cfs[i] = cf * off
