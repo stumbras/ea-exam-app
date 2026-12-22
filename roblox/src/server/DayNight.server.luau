@@ -16,9 +16,9 @@ local function isNight(clock: number): boolean
 end
 
 -- Night must still be playable: lift the ambient light so roads and cars stay easy to see.
-local DAY_OUT = Color3.fromRGB(128, 128, 134) -- build 110: neutral, less washed-out
+local DAY_OUT = Color3.fromRGB(118, 122, 134) -- build 125: matches Polish.atmosphere (cooler shade, more depth)
 local NIGHT_OUT = Color3.fromRGB(120, 130, 175)
-local DAY_AMB = Color3.fromRGB(72, 72, 80)
+local DAY_AMB = Color3.fromRGB(70, 72, 82)
 local NIGHT_AMB = Color3.fromRGB(105, 110, 150)
 
 local function darkness(clock: number): number

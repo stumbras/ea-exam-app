@@ -55,6 +55,14 @@ function ZoneBuilder.buildAll()
 	try("Atmosphere", function()
 		Polish.atmosphere()
 	end)
+	-- build 125: real-world surfaces once the other scripts have built roads, cities and towns
+	for _, wait in { 12, 45 } do
+		task.delay(wait, function()
+			try("Realism", function()
+				print("[Realism] surfaces updated:", Polish.realism())
+			end)
+		end)
+	end
 	Polish.learningPath(folder)
 	Polish.sign("Math Arena →", Vector3.new(42, 5, 12.5), folder, Color3.fromRGB(239, 68, 68))
 	Polish.sign("Brain Battle ←", Vector3.new(-57, 5, -11), folder, Color3.fromRGB(59, 130, 246))

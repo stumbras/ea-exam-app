@@ -230,7 +230,19 @@ local function gapAhead(cf: CFrame): number
 			local char = plr.Character
 			local r = char and char:FindFirstChild("HumanoidRootPart")
 			if r and r:IsA("BasePart") then
-				table.insert(pts, r.Position)
+				-- build 125 (Mac play test): a kid waiting on the yellow spot stood 4.5 studs from the
+				-- bus centre line, so the bus braked for them 3 studs short of the stop and never arrived.
+				-- People at a shelter are on the kerb waiting, not in the road.
+				local atShelter = false
+				for _, sh in shelters do
+					if (r.Position - sh.CFrame.Position).Magnitude < 9 then
+						atShelter = true
+						break
+					end
+				end
+				if not atShelter then
+					table.insert(pts, r.Position)
+				end
 			end
 		end
 	end

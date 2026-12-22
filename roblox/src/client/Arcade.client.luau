@@ -170,7 +170,7 @@ button("X", UDim2.fromScale(0.86, 0.015), nil, close).Size = UDim2.fromScale(0.1
 local function showReady()
 	mode = "ready"
 	msg.Visible = true
-	msg.Text = current.title .. "\n\n" .. current.how .. "\n\nPress A or Space to start!"
+	msg.Text = current.title .. "\n\n" .. current.how .. "\n\n🎟 1 ticket for every " .. current.per .. " points (up to 5)\n\nPress A or Space to start!"
 end
 
 local function start()
@@ -282,7 +282,8 @@ RunService.RenderStepped:Connect(function(dt)
 			scoreEv:FireServer(current.id, state.score)
 			local t = Arcade.tickets(current.id, state.score)
 			msg.Visible = true
-			msg.Text = "GAME OVER\n\nScore " .. state.score .. (if t > 0 then "  (+" .. t .. " tickets)" else "") .. "\n\n" .. current.fact .. "\n\nA = play again   X = exit"
+			local toNext = if t < 5 then current.per - (state.score % current.per) else 0
+			msg.Text = "GAME OVER\n\nScore " .. state.score .. (if t > 0 then "  (+" .. t .. " tickets)" else "") .. (if toNext > 0 then "\nJust " .. toNext .. " more points for the next ticket!" else "") .. "\n\n" .. current.fact .. "\n\nA = play again   X = exit"
 		end
 	end
 	if mode ~= "play" then
@@ -291,6 +292,8 @@ RunService.RenderStepped:Connect(function(dt)
 		end
 	end
 	local extra = if state.lines then "  LINES " .. state.lines else ""
-	status.Text = "SCORE " .. (state.score or 0) .. "   LIVES " .. (state.lives or "-") .. "   LEVEL " .. (state.level or 1) .. extra
+	-- build 125: show tickets earned so far while playing, so a kid knows what the score is worth
+	local earned = if current then Arcade.tickets(current.id, state.score or 0) else 0
+	status.Text = "SCORE " .. (state.score or 0) .. "  🎟" .. earned .. "   LIVES " .. (state.lives or "-") .. "   LEVEL " .. (state.level or 1) .. extra
 	draw()
 end)

@@ -2,6 +2,7 @@
 -- Career Lab and Genius Shorts screens. The server sends the questions.
 
 local TextService = game:GetService("TextService")
+local UserInputService = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -86,7 +87,10 @@ local layout = Instance.new("UIListLayout")
 layout.Padding = UDim.new(0, 8)
 layout.Parent = list
 
+-- build 125: number keys pick a choice on a computer (1 = first button), shown on the buttons
+local choices: { () -> () } = {}
 local function clearList()
+	table.clear(choices)
 	for _, child in list:GetChildren() do
 		if child:IsA("TextButton") then
 			child:Destroy()
@@ -102,18 +106,21 @@ local function addButton(text: string, callback: () -> ())
 	b.Font = Enum.Font.FredokaOne
 	b.TextSize = 18
 	b.TextWrapped = true
-	b.Text = text
+	local n = #choices + 1
+	b.Text = if UserInputService.KeyboardEnabled and n <= 9 then "[" .. n .. "]  " .. text else text
 	b.Parent = list
 	local c = Instance.new("UICorner")
 	c.CornerRadius = UDim.new(0, 10)
 	c.Parent = b
 	local readyAt = os.clock() + 0.45
-	b.Activated:Connect(function()
+	local function fire()
 		if os.clock() < readyAt then
 			return
 		end
 		callback()
-	end)
+	end
+	b.Activated:Connect(fire)
+	table.insert(choices, fire)
 end
 
 local function hide()
@@ -142,9 +149,15 @@ closeX.Activated:Connect(hide)
 -- build 99: the question area is only as tall as its text, so the answers start right under
 -- it (Mac play test: about 90 px of empty space above the answers on every short question).
 local reading = false
+local FULL = UDim2.new(0.92, 0, 0.9, 0)
 local function layoutBody()
-	local h = frame.AbsoluteSize.Y
+	-- build 125: menus are only as tall as their buttons (Mac play test: the airport and bus menus
+	-- had half a screen of empty navy under 4 buttons); long lists still scroll inside 90%.
+	local h = math.floor(gui.AbsoluteSize.Y * 0.9)
 	if reading or h <= 0 then
+		if frame.Size ~= FULL then
+			frame.Size = FULL
+		end
 		body.Size = UDim2.new(1, -24, if reading then 0.6 else 0.28, 0)
 		list.Position = UDim2.new(0, 12, if reading then 0.6 else 0.28, 62)
 		list.Size = UDim2.new(1, -24, if reading then 0.4 else 0.72, -70)
@@ -157,8 +170,42 @@ local function layoutBody()
 	local top = 54 + bodyH + 8
 	list.Position = UDim2.new(0, 12, 0, top)
 	list.Size = UDim2.new(1, -24, 1, -(top + 8))
+	local want = math.min(h, top + layout.AbsoluteContentSize.Y + 18)
+	if math.abs(frame.AbsoluteSize.Y - want) > 1 then
+		frame.Size = UDim2.new(0.92, 0, 0, want)
+	end
 end
 frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutBody)
+layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(layoutBody)
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutBody)
+
+local KEYS = { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five, Enum.KeyCode.Six, Enum.KeyCode.Seven, Enum.KeyCode.Eight, Enum.KeyCode.Nine }
+UserInputService.InputBegan:Connect(function(io, processed)
+	if processed or not frame.Visible then
+		return
+	end
+	local n = table.find(KEYS, io.KeyCode)
+	if n and choices[n] then
+		choices[n]()
+	end
+end)
+
+-- build 125: after picking a bus or train stop the panel closes, so the top line counts down to
+-- the ride ("about 35 seconds" in the menu used to be the only hint, and it never changed).
+local waitToken = 0
+local function countdown(kind: string, seconds: number)
+	waitToken += 1
+	local mine = waitToken
+	task.spawn(function()
+		for left = seconds, 1, -1 do
+			if mine ~= waitToken or player:GetAttribute("OnTrain") then
+				return
+			end
+			player:SetAttribute("FlashText", kind .. " in about " .. left .. " s · wait at the yellow spot")
+			task.wait(1)
+		end
+	end)
+end
 
 -- build 119 (Mac play test): picking a train stop, bus stop or flight, or sending the pet on
 -- fetch / find treasure / agility, left the menu open over the ride or the pet's run.
@@ -200,10 +247,21 @@ openEv.OnClientEvent:Connect(function(data)
 		for _, item in data.items do
 			if type(item) == "table" and type(item.action) == "string" then
 				local action = item.action
-				addButton(tostring(item.label or "Open"), function()
+				local label = tostring(item.label or "Open")
+				local waitText = body.Text
+				addButton(label, function()
 					press:FireServer(action)
 					if closesPanel(action) then
 						hide() -- build 85/119: travel and pet-outing choices close the panel
+						-- build 125: say what was picked, since the panel is gone
+						local secs = tonumber(string.match(waitText, "about (%d+) sec"))
+						if secs and string.sub(action, 1, 6) == "bus:go" then
+							countdown("🚌 Bus", secs)
+						elseif secs and string.sub(action, 1, 8) == "train:go" then
+							countdown("🚆 Train", secs)
+						else
+							player:SetAttribute("FlashText", "✅ " .. label)
+						end
 					end
 				end)
 			end
