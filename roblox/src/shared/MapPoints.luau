@@ -37,6 +37,7 @@ MapPoints.list = {
 	{ name = "Gold Rush Creek", icon = "⛏️", x = -230, z = 480, color = rgb(250, 204, 21), mission = true, tip = "California: pan for 8 gold nuggets" },
 	{ name = "Dino Dig", icon = "🦕", x = -507, z = -118, color = rgb(190, 242, 100), mission = true, tip = "Colorado: dig up a Stegosaurus" },
 	{ name = "Airboat Tour", icon = "🐊", x = -166, z = -622, color = rgb(132, 204, 22), mission = true, tip = "Florida: ride around the swamp" },
+	{ name = "Genius Arcade", icon = "🕹️", x = -722, z = 392, color = rgb(236, 120, 200), mission = false, tip = "New York: 5 classic-style arcade games" },
 	{ name = "Statue of Liberty", icon = "🗽", x = -745, z = 316, color = rgb(118, 183, 155), mission = true, tip = "New York: answer Lady Liberty's questions" },
 	{ name = "Chess Park", icon = "♟️", x = -595, z = 594, color = rgb(238, 238, 210), mission = true, tip = "New York: checkmate in 1 puzzles" },
 	{ name = "Planet Walk", icon = "🪐", x = -191, z = -480, color = rgb(253, 224, 71), mission = true, tip = "Florida: visit the planets in order" },
