@@ -183,14 +183,14 @@ function Polish.atmosphere()
 	local lighting = game:GetService("Lighting")
 	lighting.ClockTime = 15.2
 	lighting.GeographicLatitude = 28
-	lighting.Brightness = 2.4
+	lighting.Brightness = 2
 	lighting.GlobalShadows = true
 	lighting.ShadowSoftness = 0.25
 	lighting.EnvironmentDiffuseScale = 1
-	lighting.EnvironmentSpecularScale = 1
-	lighting.Ambient = Color3.fromRGB(90, 96, 120)
-	lighting.OutdoorAmbient = Color3.fromRGB(140, 150, 170)
-	lighting.ColorShift_Top = Color3.fromRGB(255, 236, 200)
+	lighting.EnvironmentSpecularScale = 0.4 -- build 110: less shine, avatars and pets looked glowing
+	lighting.Ambient = Color3.fromRGB(72, 72, 80)
+	lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 134)
+	lighting.ColorShift_Top = Color3.fromRGB(255, 246, 232)
 	local function fx(class: string, props: { [string]: any })
 		local old = lighting:FindFirstChildOfClass(class)
 		if old then
@@ -202,18 +202,38 @@ function Polish.atmosphere()
 		end
 		e.Parent = lighting
 	end
-	fx("Atmosphere", { Density = 0.28, Offset = 0.2, Color = Color3.fromRGB(199, 220, 255), Decay = Color3.fromRGB(120, 150, 200), Glare = 0.2, Haze = 1.2 })
-	fx("BloomEffect", { Intensity = 0.55, Size = 24, Threshold = 1.1 })
-	fx("SunRaysEffect", { Intensity = 0.06, Spread = 0.8 })
-	fx("ColorCorrectionEffect", { Saturation = 0.18, Contrast = 0.06, Brightness = 0.02 })
+	-- build 110 (owner: "too bright, blurry, strange"): less haze and glare, softer bloom, no extra saturation
+	fx("Atmosphere", { Density = 0.26, Offset = 0.15, Color = Color3.fromRGB(205, 220, 235), Decay = Color3.fromRGB(140, 160, 185), Glare = 0, Haze = 0.5 })
+	fx("BloomEffect", { Intensity = 0.12, Size = 18, Threshold = 1.8 })
+	fx("SunRaysEffect", { Intensity = 0.03, Spread = 0.6 })
+	fx("ColorCorrectionEffect", { Saturation = -0.04, Contrast = 0.05, Brightness = 0 })
 	local terrain = workspace:FindFirstChildOfClass("Terrain")
 	if terrain then
 		pcall(function()
-			(terrain :: any).WaterColor = Color3.fromRGB(38, 150, 210);
-			(terrain :: any).WaterTransparency = 0.35;
+			(terrain :: any).WaterColor = Color3.fromRGB(34, 118, 140);
+			(terrain :: any).WaterTransparency = 0.45;
 			(terrain :: any).WaterWaveSize = 0.12;
-			(terrain :: any).WaterReflectance = 0.6
+			(terrain :: any).WaterReflectance = 0.45
 		end)
+		-- build 110: natural ground colours (owner: "pick good colors ... more natural, realistic")
+		local NATURAL = {
+			{ Enum.Material.Grass, Color3.fromRGB(96, 132, 64) },
+			{ Enum.Material.LeafyGrass, Color3.fromRGB(88, 124, 58) },
+			{ Enum.Material.Sand, Color3.fromRGB(224, 204, 164) },
+			{ Enum.Material.Mud, Color3.fromRGB(176, 152, 112) }, -- wet sand at the water's edge
+			{ Enum.Material.Ground, Color3.fromRGB(124, 100, 74) },
+			{ Enum.Material.Rock, Color3.fromRGB(122, 118, 112) },
+			{ Enum.Material.Slate, Color3.fromRGB(104, 104, 102) },
+			{ Enum.Material.Snow, Color3.fromRGB(238, 242, 246) },
+			{ Enum.Material.Asphalt, Color3.fromRGB(70, 72, 76) },
+			{ Enum.Material.Basalt, Color3.fromRGB(64, 62, 60) },
+			{ Enum.Material.Sandstone, Color3.fromRGB(196, 150, 104) },
+		}
+		for _, mc in NATURAL do
+			pcall(function()
+				(terrain :: any):SetMaterialColor(mc[1], mc[2])
+			end)
+		end
 	end
 end
 

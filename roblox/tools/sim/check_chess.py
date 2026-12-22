@@ -30,9 +30,24 @@ for n, pz in enumerate(puzzles, 1):
         moves = [mv for mv in board.legal_moves if mv.to_square == to and board.piece_type_at(mv.from_square) == ptype]
         return moves[0] if len(moves) == 1 else None
 
+    # build 110: the board draws each move from a square; check it is the square the move really starts on
+    over = dict(re.findall(r'\["([^"]+)"\] = "([a-h][1-8])"', (re.search(r'from = \{([^}]*)\}', pz) or re.match("()", "")).group(1) or ""))
+    def drawn_from(text, mv):
+        if text in over:
+            return over[text]
+        kind = WORD[text.split()[0].lower()]
+        for kind_l, white, at in re.findall(r'kind = "(\w)", white = (true|false), at = "(\w\d)"', pz):
+            if white == "true" and KIND[kind_l] == kind:
+                return at
+        return None
+
     problems = []
     if not board.is_valid():
         problems.append(f"position not legal: {board.status()!r}")
+    for t in [answer] + wrong:
+        tm = move_for(t)
+        if tm is not None and drawn_from(t, tm) != chess.square_name(tm.from_square):
+            problems.append(f"board would draw '{t}' from {drawn_from(t, tm)}, real move starts on {chess.square_name(tm.from_square)}")
     mv = move_for(answer)
     if mv is None:
         problems.append(f"answer '{answer}' is not one legal move")

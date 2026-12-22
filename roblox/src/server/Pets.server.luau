@@ -206,38 +206,65 @@ local function makeRig(kind: string, name: string, ownerName: string): Rig
 	model.Name = "Pet_" .. kind
 	local rig: Rig = { model = model, parts = {}, label = nil :: any, head = nil :: any }
 	if kind == "dog" then
-		local fur = Color3.fromRGB(180, 120, 60)
-		local light = Color3.fromRGB(236, 200, 150)
-		local dark = Color3.fromRGB(90, 56, 30)
-		rigPart(rig, "Body", Vector3.new(1.9, 1.4, 3.1), CFrame.new(0, 1.85, 0), fur, smooth)
-		rig.head = rigPart(rig, "Head", Vector3.new(1.5, 1.4, 1.5), CFrame.new(0, 2.85, -1.85), fur, smooth)
-		rigPart(rig, "Snout", Vector3.new(0.9, 0.6, 0.8), CFrame.new(0, 2.55, -2.9), light, smooth)
-		rigPart(rig, "Nose", Vector3.new(0.4, 0.3, 0.2), CFrame.new(0, 2.8, -3.32), Color3.fromRGB(20, 20, 20), smooth)
+		-- build 110: real breed looks for Hero (labradoodle) and Kobey (German Shepherd); natural fur colours
+		local breed = PetBrain.breed(kind, name)
+		local fur = Color3.fromRGB(160, 112, 66) -- friendly brown mix
+		local light = Color3.fromRGB(214, 186, 148)
+		local dark = Color3.fromRGB(92, 62, 38)
+		local coat = smooth
+		if breed == "labradoodle" then
+			fur = Color3.fromRGB(214, 170, 118) -- apricot cream, curly
+			light = Color3.fromRGB(232, 205, 164)
+			dark = Color3.fromRGB(196, 150, 100)
+			coat = Enum.Material.Fabric
+		elseif breed == "shepherd" then
+			fur = Color3.fromRGB(176, 120, 62) -- tan
+			light = Color3.fromRGB(196, 146, 88)
+			dark = Color3.fromRGB(34, 28, 24) -- black saddle and mask
+		end
+		local body = if breed == "labradoodle" then Vector3.new(2.05, 1.55, 3.1) else Vector3.new(1.9, 1.4, 3.2)
+		rigPart(rig, "Body", body, CFrame.new(0, 1.85, 0), fur, coat)
+		rig.head = rigPart(rig, "Head", Vector3.new(1.5, 1.4, 1.5), CFrame.new(0, 2.85, -1.85), fur, coat)
+		rigPart(rig, "Snout", Vector3.new(0.9, 0.6, if breed == "shepherd" then 1.05 else 0.8), CFrame.new(0, 2.55, if breed == "shepherd" then -3 else -2.9), if breed == "shepherd" then dark else light, coat)
+		rigPart(rig, "Nose", Vector3.new(0.4, 0.3, 0.2), CFrame.new(0, 2.8, if breed == "shepherd" then -3.55 else -3.32), Color3.fromRGB(24, 20, 18), smooth)
 		for _, x in { -0.4, 0.4 } do
-			rigPart(rig, "Eye", Vector3.new(0.22, 0.26, 0.1), CFrame.new(x, 3.15, -2.6), Color3.fromRGB(20, 20, 20), smooth)
-			rigPart(rig, "Ear", Vector3.new(0.3, 1, 0.75), CFrame.new(x * 2.05, 2.85, -1.75) * CFrame.Angles(0, 0, math.rad(x > 0 and -12 or 12)), dark, smooth)
+			rigPart(rig, "Eye", Vector3.new(0.22, 0.26, 0.1), CFrame.new(x, 3.15, -2.6), Color3.fromRGB(40, 28, 20), smooth)
+			if breed == "shepherd" then
+				-- tall pointed ears that stand up
+				rigPart(rig, "Ear", Vector3.new(0.22, 1.05, 0.6), CFrame.new(x * 1.4, 3.95, -1.7) * CFrame.Angles(0, 0, math.rad(x > 0 and -10 or 10)), dark, smooth)
+			else
+				rigPart(rig, "Ear", Vector3.new(0.3, 1, 0.75), CFrame.new(x * 2.05, 2.85, -1.75) * CFrame.Angles(0, 0, math.rad(x > 0 and -12 or 12)), dark, coat)
+			end
 		end
-		rigPart(rig, "Collar", Vector3.new(1.6, 0.32, 0.5), CFrame.new(0, 2.35, -1.25), Color3.fromRGB(220, 38, 38), smooth)
-		rigPart(rig, "Tag", Vector3.new(0.3, 0.3, 0.1), CFrame.new(0, 2.05, -1.52), Color3.fromRGB(250, 204, 21), Enum.Material.Neon)
+		if breed == "labradoodle" then
+			-- fluffy top knot and curly beard
+			rigPart(rig, "Fluff", Vector3.new(1.1, 0.6, 1), CFrame.new(0, 3.7, -1.85), light, coat, Enum.PartType.Ball)
+			rigPart(rig, "Beard", Vector3.new(0.8, 0.5, 0.6), CFrame.new(0, 2.2, -2.75), light, coat, Enum.PartType.Ball)
+		elseif breed == "shepherd" then
+			rigPart(rig, "Saddle", Vector3.new(1.95, 0.5, 2.2), CFrame.new(0, 2.4, 0.2), dark, smooth)
+		end
+		rigPart(rig, "Collar", Vector3.new(1.6, 0.32, 0.5), CFrame.new(0, 2.35, -1.25), if breed == "shepherd" then Color3.fromRGB(44, 82, 130) else Color3.fromRGB(170, 50, 46), smooth)
+		rigPart(rig, "Tag", Vector3.new(0.3, 0.3, 0.1), CFrame.new(0, 2.05, -1.52), Color3.fromRGB(212, 175, 55), Enum.Material.Metal)
 		for _, x in { -0.6, 0.6 } do
-			rigPart(rig, "LegF", Vector3.new(0.5, 1.3, 0.5), CFrame.new(x, 0.65, -1.1), fur, smooth)
-			rigPart(rig, "LegB", Vector3.new(0.5, 1.3, 0.5), CFrame.new(x, 0.65, 1.1), fur, smooth)
+			rigPart(rig, "LegF", Vector3.new(0.5, 1.3, 0.5), CFrame.new(x, 0.65, -1.1), fur, coat)
+			rigPart(rig, "LegB", Vector3.new(0.5, 1.3, 0.5), CFrame.new(x, 0.65, 1.1), fur, coat)
 		end
-		rigPart(rig, "Tail", Vector3.new(0.3, 0.3, 1.3), CFrame.new(0, 2.5, 1.95) * CFrame.Angles(math.rad(35), 0, 0), dark, smooth)
+		local bushy = PetBrain.breed(kind, name) == "shepherd"
+		rigPart(rig, "Tail", if bushy then Vector3.new(0.45, 0.45, 1.7) else Vector3.new(0.3, 0.3, 1.3), CFrame.new(0, 2.5, 1.95) * CFrame.Angles(math.rad(if bushy then 20 else 35), 0, 0), if bushy then Color3.fromRGB(70, 52, 36) else Color3.fromRGB(150, 104, 62), smooth)
 	else
-		local fur = Color3.fromRGB(240, 150, 60)
-		local light = Color3.fromRGB(255, 236, 210)
+		local fur = Color3.fromRGB(206, 138, 72) -- ginger tabby, natural
+		local light = Color3.fromRGB(236, 214, 186)
 		rigPart(rig, "Body", Vector3.new(1.5, 1.2, 2.5), CFrame.new(0, 1.55, 0), fur, smooth)
 		rig.head = rigPart(rig, "Head", Vector3.new(1.35, 1.2, 1.25), CFrame.new(0, 2.45, -1.55), fur, smooth)
 		rigPart(rig, "Muzzle", Vector3.new(0.7, 0.4, 0.3), CFrame.new(0, 2.25, -2.22), light, smooth)
-		rigPart(rig, "Nose", Vector3.new(0.22, 0.16, 0.1), CFrame.new(0, 2.45, -2.4), Color3.fromRGB(244, 114, 182), smooth)
+		rigPart(rig, "Nose", Vector3.new(0.22, 0.16, 0.1), CFrame.new(0, 2.45, -2.4), Color3.fromRGB(196, 130, 130), smooth)
 		for _, x in { -0.32, 0.32 } do
-			rigPart(rig, "Eye", Vector3.new(0.24, 0.24, 0.1), CFrame.new(x, 2.65, -2.18), Color3.fromRGB(74, 222, 128), Enum.Material.Neon)
+			rigPart(rig, "Eye", Vector3.new(0.24, 0.24, 0.1), CFrame.new(x, 2.65, -2.18), Color3.fromRGB(110, 150, 70), smooth)
 			rigPart(rig, "Ear", Vector3.new(0.12, 0.55, 0.42), CFrame.new(x * 1.45, 3.2, -1.5) * CFrame.Angles(0, 0, math.rad(x > 0 and -15 or 15)), fur, smooth)
 			rigPart(rig, "Whisker", Vector3.new(0.7, 0.04, 0.04), CFrame.new(x * 2.2, 2.3, -2.25), Color3.new(1, 1, 1), smooth)
 		end
 		for i = 0, 2 do
-			rigPart(rig, "Stripe", Vector3.new(1.52, 0.18, 0.25), CFrame.new(0, 2.15, -0.6 + i * 0.6), Color3.fromRGB(200, 110, 30), smooth)
+			rigPart(rig, "Stripe", Vector3.new(1.52, 0.18, 0.25), CFrame.new(0, 2.15, -0.6 + i * 0.6), Color3.fromRGB(168, 100, 48), smooth)
 		end
 		for _, x in { -0.45, 0.45 } do
 			rigPart(rig, "LegF", Vector3.new(0.4, 1.1, 0.4), CFrame.new(x, 0.55, -0.9), fur, smooth)
@@ -245,7 +272,7 @@ local function makeRig(kind: string, name: string, ownerName: string): Rig
 		end
 		rigPart(rig, "Tail", Vector3.new(0.25, 0.25, 1.9), CFrame.new(0, 2.25, 1.95) * CFrame.Angles(math.rad(55), 0, 0), fur, smooth)
 	end
-	rig.label = billboard(rig.head, name .. " (" .. ownerName .. "'s " .. kind .. ")", Color3.new(1, 1, 1), 1.8, 45, 170, 24)
+	rig.label = billboard(rig.head, name .. " (" .. ownerName .. "'s " .. (if kind == "dog" then PetBrain.BREED_TEXT[PetBrain.breed(kind, name)] else kind) .. ")", Color3.new(1, 1, 1), 1.8, 45, 170, 24)
 	model.PrimaryPart = rig.parts[1].part
 	model.Parent = petsFolder
 	return rig
@@ -319,7 +346,7 @@ local function pose(rig: Rig, kind: string, anim: string, p: number, t: number, 
 			local amp = if kind == "dog" then math.rad(15 + happy / 4) else math.rad(18)
 			local root = rp.base * CFrame.new(0, 0, -rp.part.Size.Z / 2)
 			cf = whole * root * CFrame.Angles(0, math.sin(t * speed) * amp, 0) * CFrame.new(0, 0, rp.part.Size.Z / 2)
-		elseif rp.role == "Head" or rp.role == "Snout" or rp.role == "Nose" or rp.role == "Eye" or rp.role == "Ear" or rp.role == "Muzzle" or rp.role == "Whisker" then
+		elseif rp.role == "Head" or rp.role == "Snout" or rp.role == "Nose" or rp.role == "Eye" or rp.role == "Ear" or rp.role == "Muzzle" or rp.role == "Whisker" or rp.role == "Fluff" or rp.role == "Beard" then
 			local neck = rig.head.Size.Z / 2
 			local headBase = (rig.parts[2] :: RigPart).base
 			local yaw, pitch = 0, 0
@@ -759,7 +786,7 @@ task.spawn(function()
 				continue
 			end
 			local hum = plr.Character and plr.Character:FindFirstChildOfClass("Humanoid")
-			local driving = (hum ~= nil and hum.SeatPart ~= nil) or plr:GetAttribute("OnTrain") == true -- build 108: also hides on the train
+			local driving = (hum ~= nil and hum.SeatPart ~= nil) or plr:GetAttribute("OnTrain") == true or plr:GetAttribute("InLaser") == true -- build 108: also hides on the train; 110: waits outside the Laser Arena
 			-- hop out of sight while you drive, back at your heel when you get out
 			if driving ~= s.hidden then
 				s.hidden = driving

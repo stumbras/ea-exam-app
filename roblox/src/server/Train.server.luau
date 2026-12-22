@@ -11,6 +11,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Teleport = require(script.Parent:WaitForChild("Teleport"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local press = remotes:WaitForChild("ScreenPress") :: RemoteEvent
@@ -308,8 +309,8 @@ local function getOff(plr: Player, station: number)
 	local hum, root = rootOf(plr)
 	if hum and root then
 		local b = booths[station]
-		root.CFrame = b.CFrame * CFrame.new(0, 1, -5)
 		hum.PlatformStand = false
+		Teleport.place(plr, b.CFrame * CFrame.new(0, 3, -5)) -- build 110: sticks (Mac: was left on the track)
 	end
 	local secs = math.max(1, math.floor(os.clock() - r.boardedAt + 0.5))
 	local dist = math.floor(ahead(r.boardedS, s) + 0.5)

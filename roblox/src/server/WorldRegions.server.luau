@@ -209,8 +209,12 @@ bigSign(folder, Vector3.new(16, GROUND, -150), "FLORIDA ↓  over the sea bridge
 
 -- Palm trees along the streets and the beach
 for i = 0, 11 do
-	palm(florida, Vector3.new(-14, GROUND - 2, -450 - i * 18), math.rad(i * 37))
-	palm(florida, Vector3.new(14, GROUND - 2, -459 - i * 18), math.rad(i * 53))
+	-- build 110: no palm in the middle of the cross street at z -540 (owner: "stuff in the road")
+	for _, pz in { { -14, -450 - i * 18, 37 }, { 14, -459 - i * 18, 53 } } do
+		if math.abs(pz[2] + 540) > 11 then
+			palm(florida, Vector3.new(pz[1], GROUND - 2, pz[2]), math.rad(i * pz[3]))
+		end
+	end
 end
 for i = 0, 13 do
 	palm(florida, Vector3.new(-195 + i * 30, GROUND - 2, -684), math.rad(i * 71))

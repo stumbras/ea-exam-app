@@ -27,9 +27,20 @@ PetBrain.SPECIES = {
 } :: { [string]: Species }
 
 PetBrain.NAMES = {
-	dog = { "Buddy", "Max", "Biscuit", "Rocket", "Pepper", "Scout", "Daisy", "Ziggy" },
-	cat = { "Whiskers", "Mochi", "Shadow", "Ginger", "Nala", "Pixel", "Luna", "Oreo" },
+	-- build 110 (owner): Hero the labradoodle and Kobey the German Shepherd come first
+	dog = { "Hero", "Kobey", "Buddy", "Max", "Biscuit", "Rocket", "Pepper", "Scout", "Daisy", "Ziggy" },
+	cat = { "Whiskers", "Mochi", "Shadow", "Ginger", "Nala", "Pixel", "Luna", "Domino" },
 }
+
+-- What a dog looks like comes from its name (build 110). Others are friendly mixed-breed pups.
+PetBrain.BREEDS = { Hero = "labradoodle", Kobey = "shepherd" }
+PetBrain.BREED_TEXT = { labradoodle = "Labradoodle", shepherd = "German Shepherd", mix = "pup" }
+function PetBrain.breed(kind: string, name: string): string
+	if kind ~= "dog" then
+		return "cat"
+	end
+	return PetBrain.BREEDS[name] or "mix"
+end
 
 function PetBrain.trick(id: string): Trick?
 	for _, t in PetBrain.TRICKS do

@@ -16,9 +16,9 @@ local function isNight(clock: number): boolean
 end
 
 -- Night must still be playable: lift the ambient light so roads and cars stay easy to see.
-local DAY_OUT = Color3.fromRGB(140, 150, 170)
+local DAY_OUT = Color3.fromRGB(128, 128, 134) -- build 110: neutral, less washed-out
 local NIGHT_OUT = Color3.fromRGB(120, 130, 175)
-local DAY_AMB = Color3.fromRGB(90, 96, 120)
+local DAY_AMB = Color3.fromRGB(72, 72, 80)
 local NIGHT_AMB = Color3.fromRGB(105, 110, 150)
 
 local function darkness(clock: number): number
@@ -77,7 +77,7 @@ local function apply(clock: number)
 	local k = darkness(clock)
 	Lighting.OutdoorAmbient = DAY_OUT:Lerp(NIGHT_OUT, k)
 	Lighting.Ambient = DAY_AMB:Lerp(NIGHT_AMB, k)
-	Lighting.Brightness = 2.4 - k * 0.4
+	Lighting.Brightness = 2 - k * 0.4
 	local night = k > 0.5
 	for _, glow in lamps do
 		glow.Brightness = 0.8 + k * 2.6

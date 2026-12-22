@@ -20,6 +20,12 @@ local STREETS = {
 	{ -42, -116, -42, -48 }, { 42, -116, 42, -34 }, { -85, 60, -85, 120 },
 }
 
+-- every drivable street (the gem streets plus short links), so no gem lands on a road (build 110)
+local ALL_ROADS = table.clone(STREETS)
+table.insert(ALL_ROADS, { 64, 0, 110, 0 })
+table.insert(ALL_ROADS, { 90, 42, 98, 42 })
+table.insert(ALL_ROADS, { -153, 0, -129, 0 })
+
 type Gem = { part: BasePart, at: Vector3, back: number }
 local gems: { Gem } = {}
 
@@ -32,8 +38,24 @@ for _, s in STREETS do
 	local n = math.floor(length / SPACING)
 	for i = 1, n - 1 do
 		count += 1
-		local lane = if count % 2 == 0 then 4 else -4
+		-- build 110 (owner: "stuff in the road, move it to the side, on the grass"): gems sit on the verge
+		-- beside the road (the road is 16 wide), alternating sides, so cars have a clear road
+		local lane = if count % 2 == 0 then 10.5 else -10.5
 		local at = a + dir * (i * SPACING) + side * lane + Vector3.new(0, GROUND + 2.4, 0)
+		-- not on a crossing street either
+		local onRoad = false
+		for _, o in ALL_ROADS do
+			local oa, ob = Vector3.new(o[1], 0, o[2]), Vector3.new(o[3], 0, o[4])
+			local flatAt = Vector3.new(at.X, 0, at.Z)
+			local t = math.clamp((flatAt - oa):Dot(ob - oa) / math.max(1, (ob - oa):Dot(ob - oa)), 0, 1)
+			if (flatAt - (oa + (ob - oa) * t)).Magnitude < 9.5 then
+				onRoad = true
+			end
+		end
+		if onRoad then
+			count -= 1
+			continue
+		end
 		local p = Instance.new("Part")
 		p.Name = "Gem"
 		p.Anchored = true
@@ -41,7 +63,8 @@ for _, s in STREETS do
 		p.Size = Vector3.new(1.5, 1.5, 1.5)
 		p.CFrame = CFrame.new(at) * CFrame.Angles(math.rad(45), 0, math.rad(45))
 		p.Color = COLORS[count % #COLORS + 1]
-		p.Material = Enum.Material.Neon
+		p.Material = Enum.Material.Glass -- build 110: softer than Neon (owner: too bright)
+		p.Transparency = 0.1
 		p.Parent = folder
 		table.insert(gems, { part = p, at = at, back = 0 })
 	end
@@ -91,7 +114,7 @@ task.spawn(function()
 		for _, gem in gems do
 			if gem.back > 0 and now >= gem.back then
 				gem.back = 0
-				gem.part.Transparency = 0
+				gem.part.Transparency = 0.1
 			end
 		end
 		for _, plr in Players:GetPlayers() do
@@ -99,7 +122,7 @@ task.spawn(function()
 			local root = char and char:FindFirstChild("HumanoidRootPart")
 			if root and root:IsA("BasePart") then
 				local pos = root.Position
-				local reach = if plr:GetAttribute("Disguise") == "scientist" then 10 else 5 -- scientist uniform: gem magnet
+				local reach = if plr:GetAttribute("Disguise") == "scientist" then 10 else 7 -- scientist uniform: gem magnet (build 110: 7, gems are beside the road now)
 				for _, gem in gems do
 					if gem.back == 0 and math.abs(pos.X - gem.at.X) < reach and math.abs(pos.Z - gem.at.Z) < reach then
 						gem.back = now + 60

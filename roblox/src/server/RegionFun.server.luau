@@ -515,7 +515,7 @@ do
 	end
 
 	type Piece = { kind: string, white: boolean, at: string }
-	type Puzzle = { title: string, story: string?, pieces: { Piece }, answer: string, wrong: { string }, why: string }
+	type Puzzle = { title: string, story: string?, pieces: { Piece }, answer: string, wrong: { string }, why: string, from: { [string]: string }? }
 	local PUZZLES: { Puzzle } = {
 		{
 			title = "White to move: checkmate in 1 (back rank)",
@@ -557,6 +557,7 @@ do
 			},
 			answer = "Rook to b8",
 			wrong = { "Rook to b1", "Rook to h7", "King to b2" },
+			from = { ["Rook to b8"] = "b6", ["Rook to b1"] = "b6", ["Rook to h7"] = "a7" },
 			why = "One rook guards the 7th row, the other checks on the 8th row. The king has no square left: the LADDER MATE!",
 		},
 		{
@@ -582,51 +583,200 @@ do
 	pieceFolder.Name = "ChessPieces"
 	pieceFolder.Parent = folder
 	local HEIGHT = { P = 1.6, N = 2.2, B = 2.6, R = 2.2, Q = 3, K = 3.3 }
+	local pieceAt: { [string]: Model } = {}
 	local function drawPiece(pc: Piece)
+		-- build 110: each piece is its own model so it can slide when a move is played
+		local holder = Instance.new("Model")
+		holder.Name = "Piece_" .. pc.at
+		holder.Parent = pieceFolder
+		pieceAt[pc.at] = holder
 		local at = sq(pc.at)
 		local col = if pc.white then Color3.fromRGB(250, 250, 249) else Color3.fromRGB(41, 37, 36)
 		local h = HEIGHT[pc.kind] or 2
-		local base = part(pieceFolder, "ChessBase", Vector3.new(0.6, 2, 2), CFrame.new(at + Vector3.new(0, 0.5, 0)) * CFrame.Angles(0, 0, math.rad(90)), col, smooth, true)
+		local base = part(holder, "ChessBase", Vector3.new(0.6, 2, 2), CFrame.new(at + Vector3.new(0, 0.5, 0)) * CFrame.Angles(0, 0, math.rad(90)), col, smooth, true)
 		base.Shape = Enum.PartType.Cylinder
-		local body = part(pieceFolder, "ChessBody", Vector3.new(h, 1.2, 1.2), CFrame.new(at + Vector3.new(0, 0.8 + h / 2, 0)) * CFrame.Angles(0, 0, math.rad(90)), col, smooth, true)
+		local body = part(holder, "ChessBody", Vector3.new(h, 1.2, 1.2), CFrame.new(at + Vector3.new(0, 0.8 + h / 2, 0)) * CFrame.Angles(0, 0, math.rad(90)), col, smooth, true)
 		body.Shape = Enum.PartType.Cylinder
 		local top = at + Vector3.new(0, 0.8 + h, 0)
 		if pc.kind == "P" or pc.kind == "Q" then
-			local ball = part(pieceFolder, "ChessHead", Vector3.new(1.2, 1.2, 1.2), CFrame.new(top + Vector3.new(0, 0.4, 0)), col, smooth, true)
+			local ball = part(holder, "ChessHead", Vector3.new(1.2, 1.2, 1.2), CFrame.new(top + Vector3.new(0, 0.4, 0)), col, smooth, true)
 			ball.Shape = Enum.PartType.Ball
 		elseif pc.kind == "B" then
-			local mitre = part(pieceFolder, "ChessHead", Vector3.new(1, 1.4, 1), CFrame.new(top + Vector3.new(0, 0.5, 0)), col, smooth, true)
+			local mitre = part(holder, "ChessHead", Vector3.new(1, 1.4, 1), CFrame.new(top + Vector3.new(0, 0.5, 0)), col, smooth, true)
 			mitre.Shape = Enum.PartType.Ball
-			part(pieceFolder, "ChessNotch", Vector3.new(0.15, 0.9, 1.05), CFrame.new(top + Vector3.new(0, 0.7, 0)) * CFrame.Angles(0, 0, math.rad(35)), if pc.white then Color3.fromRGB(120, 113, 108) else Color3.fromRGB(214, 211, 209), smooth, false)
+			part(holder, "ChessNotch", Vector3.new(0.15, 0.9, 1.05), CFrame.new(top + Vector3.new(0, 0.7, 0)) * CFrame.Angles(0, 0, math.rad(35)), if pc.white then Color3.fromRGB(120, 113, 108) else Color3.fromRGB(214, 211, 209), smooth, false)
 		elseif pc.kind == "R" then
-			part(pieceFolder, "ChessHead", Vector3.new(1.6, 0.8, 1.6), CFrame.new(top + Vector3.new(0, 0.3, 0)), col, smooth, true)
+			part(holder, "ChessHead", Vector3.new(1.6, 0.8, 1.6), CFrame.new(top + Vector3.new(0, 0.3, 0)), col, smooth, true)
 		elseif pc.kind == "N" then
-			part(pieceFolder, "ChessHead", Vector3.new(0.9, 1.4, 1.8), CFrame.new(top + Vector3.new(0, 0.5, if pc.white then 0.4 else -0.4)) * CFrame.Angles(math.rad(if pc.white then 20 else -20), 0, 0), col, smooth, true)
+			part(holder, "ChessHead", Vector3.new(0.9, 1.4, 1.8), CFrame.new(top + Vector3.new(0, 0.5, if pc.white then 0.4 else -0.4)) * CFrame.Angles(math.rad(if pc.white then 20 else -20), 0, 0), col, smooth, true)
 		elseif pc.kind == "K" then
-			part(pieceFolder, "ChessCross", Vector3.new(0.4, 1.4, 0.4), CFrame.new(top + Vector3.new(0, 0.6, 0)), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false)
-			part(pieceFolder, "ChessCross", Vector3.new(1.1, 0.4, 0.4), CFrame.new(top + Vector3.new(0, 0.8, 0)), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false)
+			part(holder, "ChessCross", Vector3.new(0.4, 1.4, 0.4), CFrame.new(top + Vector3.new(0, 0.6, 0)), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false)
+			part(holder, "ChessCross", Vector3.new(1.1, 0.4, 0.4), CFrame.new(top + Vector3.new(0, 0.8, 0)), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false)
 		end
 		if pc.kind == "P" then
 			return -- build 102: pawns are easy to spot, and a row of "pawn" labels ran together
 		end
 		local names = { P = "pawn", N = "knight", B = "bishop", R = "rook", Q = "queen", K = "king" }
-		local tag = part(pieceFolder, "ChessTag", Vector3.new(0.4, 0.4, 0.4), CFrame.new(top + Vector3.new(0, 2, 0)), col, smooth, false)
+		local tag = part(holder, "ChessTag", Vector3.new(0.4, 0.4, 0.4), CFrame.new(top + Vector3.new(0, 2, 0)), col, smooth, false)
 		tag.Transparency = 1
 		billboard(tag, (names[pc.kind] or "?"), if pc.white then Color3.new(1, 1, 1) else Color3.fromRGB(250, 204, 21), 0.6, 45).Size = UDim2.fromOffset(90, 26)
 	end
+	-- build 110 (owner: "make chess easier to play, more visual, not just d5 to h6"): the 4 possible
+	-- moves are drawn ON the big board as coloured paths with numbers. Walk onto the board and tap a glowing
+	-- square to play that move (phone and computer), or pick it in the panel. The piece really slides there.
+	local KIND_OF = { Pawn = "P", Knight = "N", Bishop = "B", Rook = "R", Queen = "Q", King = "K" }
+	local MARK = {
+		{ color = Color3.fromRGB(86, 170, 96), emoji = "🟩" },
+		{ color = Color3.fromRGB(70, 140, 200), emoji = "🟦" },
+		{ color = Color3.fromRGB(226, 150, 60), emoji = "🟧" },
+		{ color = Color3.fromRGB(160, 110, 190), emoji = "🟪" },
+	}
+	type Move = { text: string, from: string, to: string, n: number }
+	local function parseMove(p: Puzzle, text: string): Move
+		local to = string.sub(text, -2)
+		local from = p.from and p.from[text]
+		if not from then
+			local kind = KIND_OF[string.match(text, "^(%a+)") or ""] or "P"
+			for _, pc in p.pieces do
+				if pc.white and pc.kind == kind then
+					from = pc.at
+					break
+				end
+			end
+		end
+		return { text = text, from = from or to, to = to, n = 0 }
+	end
+	local markFolder = Instance.new("Folder")
+	markFolder.Name = "ChessMoves"
+	markFolder.Parent = folder
 	local cur = 1
+	local busy = false
+	local moves: { Move } = {}
+	local tryMove: (Player, string) -> ()
+
+	local function drawMoves()
+		markFolder:ClearAllChildren()
+		local seenTo: { [string]: number } = {}
+		for i, mv in moves do
+			local m = MARK[i]
+			local a, z = sq(mv.from), sq(mv.to)
+			local stack = seenTo[mv.to] or 0
+			seenTo[mv.to] = stack + 1
+			-- the path from the piece to the square
+			local lift = Vector3.new(0, 0.25 + i * 0.03, 0)
+			local len = (z - a).Magnitude
+			if len > 0.1 then
+				local mid = (a + z) / 2 + lift
+				local path = part(markFolder, "MovePath", Vector3.new(0.45, 0.08, len), CFrame.lookAt(mid, mid + (z - a)), m.color, Enum.Material.Neon, false)
+				path.Transparency = 0.35
+				path.CanQuery = false
+			end
+			-- the target square, glowing, with its number
+			local size = SQ - 0.4 - stack * 0.8
+			local target = part(markFolder, "MoveSquare", Vector3.new(size, 0.12, size), CFrame.new(z + lift + Vector3.new(0, stack * 0.05, 0)), m.color, Enum.Material.Neon, false)
+			target.Transparency = 0.25
+			local label = billboard(target, m.emoji .. " " .. i, Color3.new(1, 1, 1), 2.4 + stack * 1.6, 70)
+			label.Size = UDim2.fromScale(1, 1)
+			local gui = label.Parent :: BillboardGui
+			gui.Size = UDim2.fromOffset(70, 34)
+			local pr = Instance.new("ProximityPrompt")
+			pr.ActionText = "Play " .. i .. ": " .. mv.text
+			pr.ObjectText = "Chess move"
+			pr.HoldDuration = 0
+			pr.MaxActivationDistance = 7
+			pr.RequiresLineOfSight = false
+			pr.UIOffset = Vector2.new(0, stack * 60)
+			pr.Parent = target
+			pr.Triggered:Connect(function(plr)
+				tryMove(plr, mv.text)
+			end)
+		end
+	end
+
 	local function setUp(k: number)
 		pieceFolder:ClearAllChildren()
+		table.clear(pieceAt)
 		for _, pc in PUZZLES[k].pieces do
 			drawPiece(pc)
 		end
+		local p = PUZZLES[k]
+		local list = { p.answer, p.wrong[1], p.wrong[2], p.wrong[3] }
+		shuffle(list)
+		moves = {}
+		for i, text in list do
+			local mv = parseMove(p, text)
+			mv.n = i
+			table.insert(moves, mv)
+		end
+		drawMoves()
 	end
 	setUp(cur)
 
+	-- slide a piece model from one square to another in a little hop (server-side, 0.6 s)
+	local function slide(model: Model, from: Vector3, to: Vector3, secs: number)
+		local start = model:GetPivot()
+		local t0 = os.clock()
+		while true do
+			local k = math.min(1, (os.clock() - t0) / secs)
+			local e = k * k * (3 - 2 * k)
+			local hop = math.sin(k * math.pi) * 1.5
+			model:PivotTo(start + (to - from) * e + Vector3.new(0, hop, 0))
+			if k >= 1 then
+				break
+			end
+			task.wait()
+		end
+	end
+
 	local sign = part(folder, "ChessSign", Vector3.new(6, 3.5, 0.5), CFrame.new(B + Vector3.new(0, 0.6, -4.5 * SQ - 4)), Color3.fromRGB(30, 41, 59), smooth, true)
-	billboard(sign, "♟️ CHESS PARK: checkmate in 1!", Color3.fromRGB(253, 224, 71), 3.5, 150)
+	billboard(sign, "♟️ CHESS PARK: checkmate in 1! Tap a glowing square on the board", Color3.fromRGB(253, 224, 71), 3.5, 150)
 	local chessAnswer: { [Player]: number } = {}
-	local busy = false
+
+	tryMove = function(plr: Player, text: string)
+		if busy then
+			plr:SetAttribute("Coach", "♟️ Wait a moment, the pieces are moving!")
+			return
+		end
+		local p = PUZZLES[cur]
+		local mv
+		for _, m in moves do
+			if m.text == text then
+				mv = m
+			end
+		end
+		if not mv then
+			return
+		end
+		local piece = pieceAt[mv.from]
+		busy = true
+		local victim = pieceAt[mv.to]
+		local correct = text == p.answer
+		task.spawn(function()
+			if piece then
+				slide(piece, sq(mv.from), sq(mv.to), 0.6)
+			end
+			if correct then
+				if victim then
+					victim:Destroy()
+				end
+				tickets(plr).Value += 2
+				plr:SetAttribute("FlashText", "♟️ CHECKMATE! +2 tickets")
+				plr:SetAttribute("Coach", "♟️ CHECKMATE with " .. text .. "! +2 tickets. " .. p.why)
+				markFolder:ClearAllChildren()
+				task.wait(3.5)
+				cur = cur % #PUZZLES + 1
+				setUp(cur)
+			else
+				plr:SetAttribute("Coach", "♟️ " .. text .. " is not checkmate. Look for a move that gives CHECK and leaves the king no safe square. Try another colour!")
+				task.wait(1.4)
+				if piece and piece.Parent then
+					slide(piece, sq(mv.to), sq(mv.from), 0.5)
+				end
+			end
+			busy = false
+		end)
+	end
+
 	prompt(sign, "Solve the puzzle", "Chess Park", 0, function(plr)
 		if busy then
 			plr:SetAttribute("Coach", "♟️ Setting up the next puzzle on the board... try again in a moment!")
@@ -634,19 +784,15 @@ do
 		end
 		local p = PUZZLES[cur]
 		chessAnswer[plr] = cur
-		local choices = { p.answer, p.wrong[1], p.wrong[2], p.wrong[3] }
-		shuffle(choices)
-		-- build 98: the panel covers the board (Mac test), so the question also says where every piece is
-		local white, black = {}, {}
-		local NAMES = { P = "pawn", N = "knight", B = "bishop", R = "rook", Q = "queen", K = "king" }
-		for _, pc in p.pieces do
-			table.insert(if pc.white then white else black, (NAMES[pc.kind] or "?") .. " " .. pc.at)
+		local choices = {}
+		for i, mv in moves do
+			table.insert(choices, MARK[i].emoji .. " " .. i .. ": " .. mv.text)
 		end
-		local body = (p.story or ("White: " .. table.concat(white, ", ") .. ". Black: " .. table.concat(black, ", ") .. ". The same position is on the big board.")) .. " Which move is CHECKMATE?"
+		local body = (p.story or "") .. " Each colour on the big board shows one move. Which move is CHECKMATE? (You can also walk onto the board and tap a glowing square.)"
 		openEv:FireClient(plr, { kind = "ask", title = "♟️ Puzzle " .. cur .. " of " .. #PUZZLES .. ": " .. p.title, body = body, token = "chessq:" .. cur, choices = choices })
 	end)
 	answerEv.OnServerEvent:Connect(function(plr, token, choice)
-		if type(token) ~= "string" or string.sub(token, 1, 7) ~= "chessq:" then
+		if type(token) ~= "string" or string.sub(token, 1, 7) ~= "chessq:" or type(choice) ~= "string" then
 			return
 		end
 		local k = chessAnswer[plr]
@@ -658,20 +804,11 @@ do
 			plr:SetAttribute("Coach", "♟️ That puzzle was already solved, and a new one is on the board now. Tap the sign!")
 			return
 		end
-		local p = PUZZLES[k]
-		if choice ~= p.answer then
-			plr:SetAttribute("Coach", "♟️ Not checkmate yet. Look for a move that gives CHECK and leaves the king nowhere to go. Tap the sign to try again!")
-			return
-		end
-		tickets(plr).Value += 2
-		plr:SetAttribute("Coach", "♟️ CHECKMATE! +2 tickets. " .. p.why)
-		if not busy and k == cur then
-			busy = true
-			task.delay(2, function()
-				cur = cur % #PUZZLES + 1
-				setUp(cur)
-				busy = false
-			end)
+		for i, mv in moves do
+			if choice == MARK[i].emoji .. " " .. i .. ": " .. mv.text then
+				tryMove(plr, mv.text)
+				return
+			end
 		end
 	end)
 	Players.PlayerRemoving:Connect(function(plr)

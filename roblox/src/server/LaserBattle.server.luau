@@ -349,6 +349,7 @@ local function startGame(plr: Player)
 		b.model.Parent = arena
 	end
 	plr:SetAttribute("OnJob", true)
+	plr:SetAttribute("InLaser", true) -- build 110: the pet waits outside (Mac test)
 	plr:SetAttribute("Coach", "⚡ LASER BATTLE! Aim at the red bots and click or tap to fire. Hide behind the blocks, climb the platforms. 2 minutes!")
 end
 
@@ -379,6 +380,7 @@ local function endGame()
 		local won = math.min(6, g.hits // 2)
 		tickets(plr).Value += won
 		plr:SetAttribute("OnJob", false)
+		plr:SetAttribute("InLaser", nil)
 		plr:SetAttribute("GoText", nil)
 		plr:SetAttribute("FlashText", "⚡ BATTLE OVER: " .. g.hits .. " bots tagged, " .. pct .. "% of shots hit. +" .. won .. " tickets")
 		plr:SetAttribute("Coach", "⚡ BATTLE OVER! You tagged " .. g.hits .. " bots, they tagged you " .. g.tagged .. " times. You hit " .. g.hits .. " of " .. g.shots .. " shots: " .. g.hits .. " / " .. g.shots .. " = " .. pct .. " percent. +" .. won .. " tickets.")

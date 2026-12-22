@@ -83,39 +83,31 @@ local function tickets(plr: Player): IntValue
 	return t :: IntValue
 end
 
--- A beach: sand from the grass edge down into the sea.
--- edge: a point on the grass edge (y ignored); out: unit direction towards the sea (x or z axis);
--- width: length of the beach along the shore; wet: where the sand meets the water; depth: how far it runs out.
--- build 104: past the waterline the sand keeps going as a long, gentle shallow shelf (6 studs deeper over
--- depth - wet studs). Mac's test: with the old single slope a swimmer met a 2-stud lip at the waterline and
--- could not get out. On a shelf you wade out on your feet instead of swimming.
--- Terrain filled to height h shows its surface about 2 studs higher (Mac's raycast: region grass filled
--- to 0 is walked on at y 2), so things stand at fill top + SHOW.
-local SHOW = 2
-type Beach = { edge: Vector3, out: Vector3, side: Vector3, wet: number, depth: number }
-local function fillTop(b: Beach, d: number): number
-	if d <= 0 then
-		return TOP
-	elseif d <= b.wet then
-		return TOP - d / b.wet * (TOP - SEA)
-	end
-	return SEA - (d - b.wet) / (b.depth - b.wet) * 6
-end
-local function makeBeach(edge: Vector3, out: Vector3, width: number, wet: number, depth: number): Beach
-	local b = { edge = edge, out = out, side = Vector3.new(out.Z, 0, out.X), wet = wet, depth = depth }
+-- build 110: the beach shape lives in shared/BeachShape (flat berm, long gentle slope, shallow shelf),
+-- so BeachLife.server (games, beachgoers, pier) puts things on exactly the same sand.
+local BeachShape = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BeachShape"))
+local SHOW = BeachShape.SHOW
+type Beach = BeachShape.Beach
+local function makeBeach(b: Beach): Beach
 	local step = 2
-	for d = -6, depth, step do
-		local top = fillTop(b, d + step / 2)
+	for d = -6, b.depth, step do
+		local top = BeachShape.fillTop(b, d + step / 2)
 		local bottom = SEA - 16
-		local c = edge + out * (d + step / 2)
-		local size = if math.abs(out.X) > 0 then Vector3.new(step, top - bottom, width) else Vector3.new(width, top - bottom, step)
+		local c = b.edge + b.out * (d + step / 2)
+		local size = if math.abs(b.out.X) > 0 then Vector3.new(step, top - bottom, b.width) else Vector3.new(b.width, top - bottom, step)
 		terrain:FillBlock(CFrame.new(c.X, (top + bottom) / 2, c.Z), size, Enum.Material.Sand)
 	end
+	-- a thin strip of wet, darker sand at the water's edge
+	local w = b.edge + b.out * (b.wet - 6)
+	local wsize = if math.abs(b.out.X) > 0 then Vector3.new(14, 4, b.width) else Vector3.new(b.width, 4, 14)
+	pcall(function()
+		terrain:FillBlock(CFrame.new(w.X, BeachShape.fillTop(b, b.wet - 6) - 2, w.Z), wsize, Enum.Material.Mud)
+	end)
 	return b
 end
 -- the ground (as you see it) d studs out to sea, s studs along the shore
 local function on(b: Beach, d: number, s: number): Vector3
-	return b.edge + b.out * d + b.side * s + Vector3.new(0, fillTop(b, d) + SHOW - b.edge.Y, 0)
+	return BeachShape.ground(b, d, s)
 end
 -- a part standing on the slope: bottom at the sand
 local function stand(parent: Instance, name: string, b: Beach, d: number, s: number, size: Vector3, lift: number, color: Color3, material: Enum.Material, solid: boolean): Part
@@ -171,7 +163,7 @@ local answerEv = remotes:WaitForChild("ActivityAnswer") :: RemoteEvent
 local miami = Instance.new("Folder")
 miami.Name = "MiamiBeach"
 miami.Parent = folder
-local MB = makeBeach(Vector3.new(210, TOP, -555), Vector3.new(1, 0, 0), 190, 85, 125)
+local MB = makeBeach(BeachShape.MIAMI)
 do
 	-- Art Deco hotels on the grass above the beach (pastel colours)
 	local PASTEL = { Color3.fromRGB(251, 207, 232), Color3.fromRGB(167, 243, 208), Color3.fromRGB(253, 230, 138), Color3.fromRGB(186, 230, 253) }
@@ -189,22 +181,14 @@ do
 	billboard(sign, "🌴 MIAMI BEACH 🌴", Color3.fromRGB(244, 114, 182), 4, 400)
 	sign:FindFirstChildOfClass("BillboardGui").Size = UDim2.fromOffset(320, 64)
 
-	for i = 0, 7 do
-		local s = -80 + i * 22
-		umbrella(miami, MB, 22 + (i % 3) * 9, s, Color3.fromHSV((i * 0.13) % 1, 0.55, 1))
+	-- build 110: umbrellas in two groups, around the soccer (s -95..-35) and volleyball (s 19..51) courts
+	local UMBRELLA = { Color3.fromRGB(244, 114, 182), Color3.fromRGB(56, 189, 248), Color3.fromRGB(250, 204, 21), Color3.fromRGB(52, 211, 153), Color3.fromRGB(251, 146, 60), Color3.fromRGB(167, 139, 250) }
+	local spots = { { 12, -26 }, { 26, -20 }, { 14, -6 }, { 30, 8 }, { 12, 62 }, { 26, 72 }, { 14, 86 }, { 30, 98 }, { 60, -10 }, { 64, 70 } }
+	for i, sp in spots do
+		umbrella(miami, MB, sp[1], sp[2], UMBRELLA[(i - 1) % #UMBRELLA + 1])
 	end
-	-- beach volleyball
-	for _, s in { 40, 64 } do
-		stand(miami, "NetPole", MB, 48, s, Vector3.new(0.5, 9, 0.5), -1, Color3.new(1, 1, 1), smooth, true)
-	end
-	local mid = on(MB, 48, 52)
-	part(miami, "Net", Vector3.new(0.2, 3, 24), CFrame.new(mid + Vector3.new(0, 5.5, 0)), Color3.fromRGB(30, 41, 59), Enum.Material.Fabric, false).Transparency = 0.4
-	local ball = part(miami, "BeachBall", Vector3.new(2.4, 2.4, 2.4), CFrame.new(on(MB, 44, 48) + Vector3.new(0, 1.2, 0)), Color3.fromRGB(250, 204, 21), smooth, true)
-	ball.Shape = Enum.PartType.Ball
-	ball.Anchored = false -- kick it around!
-
 	-- sea turtle nest with a fact
-	local nest = stand(miami, "TurtleNest", MB, 34, -95, Vector3.new(5, 0.6, 5), -0.3, Color3.fromRGB(194, 154, 96), Enum.Material.Sand, false)
+	local nest = stand(miami, "TurtleNest", MB, 34, 112, Vector3.new(5, 0.6, 5), -0.3, Color3.fromRGB(194, 154, 96), Enum.Material.Sand, false)
 	for k = 0, 4 do
 		local egg = part(miami, "TurtleEgg", Vector3.new(0.8, 0.8, 0.8), nest.CFrame * CFrame.new(-1.4 + k * 0.7, 0.5, (k % 2) * 0.6 - 0.3), Color3.fromRGB(250, 250, 249), smooth, false)
 		egg.Shape = Enum.PartType.Ball
@@ -216,6 +200,9 @@ do
 
 	-- Lifeguard tower with the Beach Safety quiz
 	local hut = lifeguardTower(miami, MB, 40, 0, Color3.fromRGB(244, 114, 182), "🛟 LIFEGUARD: Beach Safety quiz")
+	-- build 110: Miami Beach is famous for its colourful lifeguard towers, one every few blocks
+	lifeguardTower(miami, MB, 120, -70, Color3.fromRGB(122, 196, 190), "🛟 LIFEGUARD")
+	lifeguardTower(miami, MB, 120, 80, Color3.fromRGB(236, 190, 90), "🛟 LIFEGUARD")
 	local QUIZ = {
 		{ q = "A rip current is pulling you away from the beach. What should you do?", a = "Swim sideways, along the beach", wrong = { "Swim straight back to shore", "Dive under the water", "Stand still and wait" }, fact = "Swim along the beach until you are out of the current, then swim in. Or float and wave for a lifeguard." },
 		{ q = "What does a RED flag on a lifeguard tower mean?", a = "Danger: big waves or strong currents", wrong = { "Free ice cream today", "Best day for swimming", "The beach is for surfers only" }, fact = "Red means high danger. Double red flags mean the water is closed. Yellow means be careful, green means calm." },
@@ -262,24 +249,24 @@ end
 local cali = Instance.new("Folder")
 cali.Name = "CaliforniaBeach"
 cali.Parent = folder
-local CB = makeBeach(Vector3.new(-200, TOP, 430), Vector3.new(0, 0, -1), 170, 80, 120)
+local CB = makeBeach(BeachShape.CALIFORNIA)
 do
-	local sign = part(cali, "CaliSign", Vector3.new(1, 1, 1), CFrame.new(Vector3.new(-200, TOP + 6, 426)), Color3.new(1, 1, 1), smooth, false)
+	local sign = part(cali, "CaliSign", Vector3.new(1, 1, 1), CFrame.new(Vector3.new(-180, TOP + 8, 456)), Color3.new(1, 1, 1), smooth, false)
 	sign.Transparency = 1
 	billboard(sign, "🏄 CALIFORNIA BEACH 🏄", Color3.fromRGB(56, 189, 248), 4, 400)
 	sign:FindFirstChildOfClass("BillboardGui").Size = UDim2.fromOffset(340, 64)
 	-- surfboard rack
 	local SURF = { Color3.fromRGB(251, 146, 60), Color3.fromRGB(56, 189, 248), Color3.fromRGB(250, 204, 21), Color3.fromRGB(244, 114, 182), Color3.fromRGB(74, 222, 128) }
 	for i, c in SURF do
-		local at = on(CB, 14, -60 + i * 4)
+		local at = on(CB, 12, 44 + i * 4)
 		part(cali, "Surfboard", Vector3.new(0.4, 8, 2), CFrame.new(at + Vector3.new(0, 3.5, 0)) * CFrame.Angles(math.rad(-10), 0, 0), c, smooth, true)
 	end
-	stand(cali, "SurfRack", CB, 15, -48, Vector3.new(24, 0.6, 1), 2.5, Color3.fromRGB(161, 98, 7), Enum.Material.Wood, false)
+	stand(cali, "SurfRack", CB, 13, 56, Vector3.new(24, 0.6, 1), 2.5, Color3.fromRGB(161, 98, 7), Enum.Material.Wood, false)
 	for i = 0, 5 do
-		umbrella(cali, CB, 26 + (i % 2) * 10, -10 + i * 18, Color3.fromHSV((0.55 + i * 0.11) % 1, 0.5, 1))
+		umbrella(cali, CB, 36 + (i % 2) * 10, -24 + i * 16, Color3.fromHSV((0.55 + i * 0.11) % 1, 0.5, 1))
 	end
-	lifeguardTower(cali, CB, 36, -30, Color3.fromRGB(56, 189, 248), "🛟 LIFEGUARD")
-	local fact = part(cali, "CaliFact", Vector3.new(6, 3.5, 0.4), CFrame.new(on(CB, 6, 60) + Vector3.new(0, 2, 0)), Color3.fromRGB(161, 98, 7), Enum.Material.Wood, false)
+	lifeguardTower(cali, CB, 60, -14, Color3.fromRGB(56, 189, 248), "🛟 LIFEGUARD")
+	local fact = part(cali, "CaliFact", Vector3.new(6, 3.5, 0.4), CFrame.new(on(CB, 6, 68) + Vector3.new(0, 2, 0)), Color3.fromRGB(161, 98, 7), Enum.Material.Wood, false)
 	billboard(fact, "🌊 Ocean facts", Color3.new(1, 1, 1), 3, 60)
 	prompt(fact, "Read", "Pacific Ocean", 0, function(plr)
 		plr:SetAttribute("Coach", "🌊 This is the Pacific, the biggest and deepest ocean on Earth. All the land on Earth would fit inside it! Waves are made by the wind blowing over the water.")
