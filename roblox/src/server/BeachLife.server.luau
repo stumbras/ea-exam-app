@@ -19,7 +19,7 @@ local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local BeachShape = require(Shared:WaitForChild("BeachShape"))
 local BeachBall = require(Shared:WaitForChild("BeachBall"))
-local RobotLook = require(script.Parent:WaitForChild("RobotLook"))
+local PersonLook = require(script.Parent:WaitForChild("PersonLook"))
 local Teleport = require(script.Parent:WaitForChild("Teleport"))
 
 workspace:WaitForChild("GeniusAcademy", 60)
@@ -112,52 +112,61 @@ local function at(b: BeachShape.Beach, d: number, s: number): Vector3
 	return BeachShape.ground(b, d, s)
 end
 
--- ---------- robots ----------
--- Anchored dressed robots, moved by the server. FEET: root centre sits this far above the ground.
-local FEET = RobotLook.LEG + 1
-type Bot = { model: Model, pos: Vector3, look: Vector3, label: TextLabel, sayUntil: number, name: string }
-local SWIM = { Color3.fromRGB(214, 92, 84), Color3.fromRGB(70, 130, 180), Color3.fromRGB(236, 190, 80), Color3.fromRGB(90, 160, 120), Color3.fromRGB(200, 120, 170), Color3.fromRGB(240, 150, 90) }
-local BOT_NAMES = { "Sandy", "Coral", "Reef", "Sunny", "Marina", "Shelly", "Dune", "Skipper", "Breeze", "Pebble", "Wave", "Kelp", "Tide", "Gull", "Splash", "Cove", "Bay", "Surf", "Lagoon", "Drift" }
+-- ---------- people (build 112: human-like beachgoers in beachwear, owner's ask) ----------
+-- Blocky Roblox-style people from server/PersonLook, posed by the server. FEET kept for old maths.
+local FEET = PersonLook.HIP
+type Bot = { person: PersonLook.Person, model: Model, pos: Vector3, look: Vector3, sayUntil: number, name: string, anim: string, hold: string?, holdUntil: number, lie: boolean, lastT: number }
 local botCount = 0
-local function makeBot(parent: Instance, accent: Color3, pos: Vector3, tag: string?): Bot
+local function makeBot(parent: Instance, accent: Color3?, pos: Vector3, team: number?): Bot
 	botCount += 1
-	local name = BOT_NAMES[(botCount - 1) % #BOT_NAMES + 1]
-	local model = Instance.new("Model")
-	model.Name = "Beachgoer"
-	local root = part(model, "Root", Vector3.new(2, 2, 1), CFrame.new(pos + Vector3.new(0, FEET, 0)), accent, smooth, false)
-	local head = part(model, "Head", RobotLook.HEAD_SIZE, root.CFrame * CFrame.new(0, RobotLook.HEAD_UP, 0), accent, smooth, false)
-	RobotLook.dress(model, root, head, accent, true)
-	root.Color = accent -- swimsuit colour on the body
-	for _, p in model:GetDescendants() do
-		if p:IsA("BasePart") then
-			p.CanQuery = false
-			p.CanTouch = false
-		end
+	local opts: { [string]: any } = { seed = botCount * 7 + 3 }
+	if team then
+		-- team jersey: blue or orange tee, dark shorts, no big hats on the court
+		opts.top = accent
+		opts.top_kind = "tee"
+		opts.shorts = Color3.fromRGB(40, 44, 52)
+		opts.hat = if botCount % 3 == 0 then "cap" else "none"
 	end
-	model.PrimaryPart = root
-	model.Parent = parent
-	local label = billboard(head, if tag then "🤖 " .. name .. " " .. tag else "🤖 " .. name, Color3.new(1, 1, 1), 2.2, 40, 160, 30)
-	return { model = model, pos = pos, look = Vector3.new(0, 0, -1), label = label, sayUntil = 0, name = name }
+	local person = PersonLook.new(parent, opts)
+	person.model.Name = if team then "BeachPlayer" else "Beachgoer"
+	local b: Bot = { person = person, model = person.model, pos = pos, look = Vector3.new(0, 0, -1), sayUntil = 0, name = person.name, anim = "stand", hold = nil, holdUntil = 0, lie = false, lastT = os.clock() }
+	PersonLook.pose(person, CFrame.lookAt(pos + Vector3.new(0, FEET, 0), pos + Vector3.new(0, FEET, -1)), "stand", 0)
+	return b
 end
 
-local function place(b: Bot, pos: Vector3, look: Vector3?)
+-- place a person at `pos` (on the ground) facing `look`; walks or runs by how far they moved
+local function place(b: Bot, pos: Vector3, look: Vector3?, anim: string?)
+	local moved = Vector3.new(pos.X - b.pos.X, 0, pos.Z - b.pos.Z).Magnitude
 	b.pos = pos
 	if look and Vector3.new(look.X, 0, look.Z).Magnitude > 0.05 then
 		b.look = Vector3.new(look.X, 0, look.Z).Unit
 	end
+	local now = os.clock()
+	local speed = moved / math.max(0.016, now - b.lastT)
+	b.lastT = now
+	local a = anim or (if speed > 7 then "run" elseif speed > 0.4 then "walk" else "stand")
+	if b.hold and now < b.holdUntil then
+		a = b.hold
+	end
+	b.anim = a
 	local p = pos + Vector3.new(0, FEET, 0)
-	b.model:PivotTo(CFrame.lookAt(p, p + b.look))
+	PersonLook.pose(b.person, CFrame.lookAt(p, p + b.look), a, now)
+end
+
+local function act(b: Bot, anim: string, secs: number)
+	b.hold = anim
+	b.holdUntil = os.clock() + secs
 end
 
 local function say(b: Bot, text: string, secs: number)
-	b.label.Text = "💬 " .. text
+	PersonLook.say(b.person, text)
 	b.sayUntil = os.clock() + secs
 end
 
-local function sayTick(b: Bot, tag: string?)
+local function sayTick(b: Bot, _tag: string?)
 	if b.sayUntil > 0 and os.clock() > b.sayUntil then
 		b.sayUntil = 0
-		b.label.Text = if tag then "🤖 " .. b.name .. " " .. tag else "🤖 " .. b.name
+		PersonLook.say(b.person, "")
 	end
 end
 
@@ -519,7 +528,7 @@ local function newCourt(beach: BeachShape.Beach, game: string, d0: number, d1: n
 			local d = (c.d0 + c.d1) / 2 + (if k == 1 then -2 else 3)
 			local home = cpt(c, d, s)
 			local color = if team == 1 then Color3.fromRGB(70, 130, 180) else Color3.fromRGB(226, 120, 60)
-			local bot = makeBot(f, color, home, if team == 1 then "🔵" else "🟠")
+			local bot = makeBot(f, color, home, team)
 			table.insert(c.bots, { bot = bot, team = team, role = role, home = home, cool = 0, sitting = false })
 		end
 	end
@@ -666,6 +675,7 @@ local function stepSoccer(c: Court, dt: number, now: number)
 		-- kick
 		if not sitting and flat(bot.pos, b) < 2.8 and b.Y < bot.pos.Y + 3 and now > cb.cool and now >= c.serveAt then
 			cb.cool = now + 0.7
+			act(bot, "kick", 0.3)
 			local distGoal = flat(b, attack)
 			local target
 			if distGoal < 26 or cb.role == "keeper" then
@@ -822,6 +832,7 @@ local function stepVolley(c: Court, dt: number, now: number)
 			-- hit
 			if cb == chaser and flat(bot.pos, b) < 3.5 and b.Y < bot.pos.Y + 8 and b.Y > bot.pos.Y + 1 and c.ball.vel.Y < 0 and now > cb.cool then
 				cb.cool = now + 0.6
+				act(bot, "reach", 0.45)
 				-- robots are good, not perfect: about 1 in 9 shanks it out
 				local def = {}
 				for _, other in c.bots do
@@ -870,19 +881,36 @@ local function nextFact(): string
 	return FACTS[factN]
 end
 
+local TOWEL = { Color3.fromRGB(232, 120, 110), Color3.fromRGB(110, 170, 210), Color3.fromRGB(245, 214, 120), Color3.fromRGB(140, 200, 160), Color3.fromRGB(220, 160, 200), Color3.fromRGB(250, 246, 236) }
+local function towel(parent: Instance, p: Vector3, dir: Vector3, k: number)
+	local c = TOWEL[k % #TOWEL + 1]
+	part(parent, "Towel", Vector3.new(3.4, 0.15, 6.6), CFrame.lookAt(p + Vector3.new(0, 0.08, 0), p + Vector3.new(0, 0.08, 0) + dir), c, Enum.Material.Fabric, false)
+	part(parent, "TowelStripe", Vector3.new(3.42, 0.16, 0.6), CFrame.lookAt(p + Vector3.new(0, 0.09, 0), p + Vector3.new(0, 0.09, 0) + dir) * CFrame.new(0, 0, -2.4), Color3.new(1, 1, 1), Enum.Material.Fabric, false)
+end
+local function beachChair(parent: Instance, p: Vector3, face: Vector3, k: number)
+	local c = TOWEL[(k + 2) % #TOWEL + 1]
+	local cf = CFrame.lookAt(p, p + face)
+	part(parent, "ChairSeat", Vector3.new(2.4, 0.3, 2.4), cf * CFrame.new(0, 0.9, 0), c, Enum.Material.Fabric, false)
+	part(parent, "ChairBack", Vector3.new(2.4, 2.6, 0.3), cf * CFrame.new(0, 1.9, 1.3) * CFrame.Angles(math.rad(-20), 0, 0), c, Enum.Material.Fabric, false)
+	for _, x in { -1.1, 1.1 } do
+		part(parent, "ChairLeg", Vector3.new(0.15, 0.9, 2.4), cf * CFrame.new(x, 0.45, 0), Color3.fromRGB(220, 220, 214), Enum.Material.Metal, false)
+	end
+end
+
 local function addGoer(parent: Instance, kind: string, beach: BeachShape.Beach, d: number, s: number, s0: number, s1: number)
-	local accent = SWIM[(botCount % #SWIM) + 1]
-	local bot = makeBot(parent, accent, at(beach, d, s))
+	local bot = makeBot(parent, nil, at(beach, d, s))
 	local g: Goer = { bot = bot, kind = kind, beach = beach, d = d, s = s, s0 = s0, s1 = s1, dir = if rng:NextNumber() < 0.5 then -1 else 1, wait = rng:NextNumber(0, 6), greeted = {} }
 	if kind == "sunbather" then
-		-- on a towel, lying on its back
+		-- on a towel, lying on their back, head towards the land
 		local p = at(beach, d, s)
-		part(parent, "Towel", Vector3.new(3.2, 0.15, 6.4), CFrame.lookAt(p + Vector3.new(0, 0.08, 0), p + Vector3.new(0, 0.08, 0) + beach.out), accent:Lerp(Color3.new(1, 1, 1), 0.45), Enum.Material.Fabric, false)
-		bot.model:PivotTo(CFrame.lookAt(p + Vector3.new(0, 0.7, 0), p + Vector3.new(0, 0.7, 0) + beach.out) * CFrame.Angles(math.rad(90), 0, 0) * CFrame.new(0, 0.5, 0))
-		local gui = bot.label.Parent
-		if gui and gui:IsA("BillboardGui") then
-			gui.Enabled = false -- no name tag floating over sleepers
-		end
+		towel(parent, p, beach.out, botCount)
+		bot.lie = true
+		PersonLook.lie(bot.person, p, -beach.out)
+	elseif kind == "sitter" then
+		-- in a beach chair looking at the sea
+		local p = at(beach, d, s)
+		beachChair(parent, p, beach.out, botCount)
+		place(bot, p + Vector3.new(0, 0.9, 0) - beach.out * 0.2, beach.out, "sit")
 	elseif kind == "builder" then
 		local p = at(beach, d, s + 3)
 		local sand = Color3.fromRGB(214, 190, 146)
@@ -895,9 +923,7 @@ local function addGoer(parent: Instance, kind: string, beach: BeachShape.Beach, 
 		keep.Shape = Enum.PartType.Cylinder
 		part(parent, "SandFlag", Vector3.new(0.1, 0.8, 1), CFrame.new(p + Vector3.new(0, 5, 0.5)), Color3.fromRGB(200, 70, 64), Enum.Material.Fabric, false)
 		part(parent, "Bucket", Vector3.new(1, 1.2, 1), CFrame.new(p + Vector3.new(2.8, 0.6, -2)), Color3.fromRGB(70, 140, 190), smooth, false)
-		place(bot, at(beach, d, s), beach.side)
-	elseif kind == "fisher" then
-		place(bot, at(beach, d, s), beach.side) -- reset below for the pier deck
+		place(bot, at(beach, d, s), beach.side, "kneel")
 	else
 		place(bot, at(beach, d, s), beach.side * g.dir)
 	end
@@ -905,84 +931,169 @@ local function addGoer(parent: Instance, kind: string, beach: BeachShape.Beach, 
 	return g
 end
 
+-- two friends throwing a flying disc to each other
+type Toss = { a: Bot, b: Bot, disc: BasePart, from: Vector3, to: Vector3, t0: number, dur: number, toB: boolean }
+local tosses: { Toss } = {}
+local function addToss(parent: Instance, beach: BeachShape.Beach, d: number, s: number, gap: number)
+	local ga = addGoer(parent, "tosser", beach, d, s, 0, 0)
+	local gb = addGoer(parent, "tosser", beach, d, s + gap, 0, 0)
+	place(ga.bot, at(beach, d, s), beach.side)
+	place(gb.bot, at(beach, d, s + gap), -beach.side)
+	local disc = part(parent, "FlyingDisc", Vector3.new(0.25, 1.6, 1.6), CFrame.new(ga.bot.pos + Vector3.new(0, 3, 0)), Color3.fromRGB(240, 120, 70), smooth, false)
+	disc.Shape = Enum.PartType.Cylinder
+	table.insert(tosses, { a = ga.bot, b = gb.bot, disc = disc, from = ga.bot.pos, to = gb.bot.pos, t0 = os.clock(), dur = 1.8, toB = true })
+end
+
 do
-	-- Miami: sunbathers by the umbrellas, walkers on the wet sand, waders in the shallows, a castle builder
-	for _, sp in { { 16, -21 }, { 34, 13 }, { 18, 91 }, { 68, 75 } } do -- beside the umbrellas
+	-- Miami: a busy beach (owner: "make more ... human like, beach wear and all")
+	for _, sp in { { 16, -21 }, { 34, 13 }, { 18, 91 }, { 68, 75 }, { 60, 110 }, { 80, -40 }, { 84, 20 } } do
 		addGoer(miami, "sunbather", MB, sp[1], sp[2], 0, 0)
+	end
+	for _, sp in { { 26, -2 }, { 30, 66 }, { 64, -60 }, { 76, 100 } } do
+		addGoer(miami, "sitter", MB, sp[1], sp[2], 0, 0)
 	end
 	addGoer(miami, "walker", MB, MB.wet - 8, -60, -110, 110)
 	addGoer(miami, "walker", MB, MB.wet - 12, 40, -110, 110)
 	addGoer(miami, "walker", MB, MB.wet - 9, 90, -110, 110)
+	addGoer(miami, "walker", MB, MB.wet - 14, -10, -110, 110)
+	addGoer(miami, "jogger", MB, MB.wet - 4, -100, -115, 115)
+	addGoer(miami, "jogger", MB, MB.wet - 6, 80, -115, 115)
 	addGoer(miami, "wader", MB, MB.wet + 10, -20, -60, 20)
 	addGoer(miami, "wader", MB, MB.wet + 16, 60, 30, 100)
+	addGoer(miami, "wader", MB, MB.wet + 8, 0, -30, 30)
+	addGoer(miami, "wader", MB, MB.wet + 20, -80, -100, -50)
 	addGoer(miami, "builder", MB, 70, 30, 0, 0)
+	addGoer(miami, "builder", MB, MB.wet - 24, -70, 0, 0)
+	addToss(miami, MB, 100, -20, 16)
+	addToss(miami, MB, 150, 50, 18)
 	-- California
-	for _, sp in { { 40, 13 }, { 50, 29 }, { 40, 45 } } do
+	for _, sp in { { 40, 13 }, { 50, 29 }, { 40, 45 }, { 70, 64 } } do
 		addGoer(cali, "sunbather", CB, sp[1], sp[2], 0, 0)
+	end
+	for _, sp in { { 32, 26 }, { 60, 50 }, { 76, 8 } } do
+		addGoer(cali, "sitter", CB, sp[1], sp[2], 0, 0)
 	end
 	addGoer(cali, "walker", CB, CB.wet - 8, 10, -20, 70)
 	addGoer(cali, "walker", CB, CB.wet - 11, 50, -20, 70)
+	addGoer(cali, "walker", CB, CB.wet - 14, 30, -20, 70)
+	addGoer(cali, "jogger", CB, CB.wet - 5, -20, -25, 72)
 	addGoer(cali, "wader", CB, CB.wet + 12, 30, 0, 60)
+	addGoer(cali, "wader", CB, CB.wet + 8, 60, 40, 72)
+	addGoer(cali, "wader", CB, CB.wet + 16, 5, -10, 30)
 	addGoer(cali, "builder", CB, 30, -12, 0, 0)
+	addToss(cali, CB, 110, 20, 16)
 	-- fishers at the pier rail
 	for _, d in { 96, 132 } do
 		local g = addGoer(cali, "fisher", CB, d, PIER_S + PIER_W / 2 - 1.5, 0, 0)
 		local p = CB.edge + CB.out * d + CB.side * (PIER_S + PIER_W / 2 - 1.5)
-		place(g.bot, Vector3.new(p.X, DECK_Y, p.Z), CB.side)
+		place(g.bot, Vector3.new(p.X, DECK_Y, p.Z), CB.side, "fish")
 		local rodBase = Vector3.new(p.X, DECK_Y + 4, p.Z) + CB.side * 1
 		local tip = rodBase + CB.side * 5 + Vector3.new(0, 2, 0)
 		part(cali, "FishingRod", Vector3.new(0.15, 0.15, (tip - rodBase).Magnitude), CFrame.lookAt((rodBase + tip) / 2, tip), Color3.fromRGB(60, 50, 40), Enum.Material.Wood, false)
 		local line = Vector3.new(tip.X, (tip.Y + BeachShape.SEA) / 2, tip.Z)
 		part(cali, "FishingLine", Vector3.new(0.05, tip.Y - BeachShape.SEA, 0.05), CFrame.new(line), Color3.fromRGB(230, 230, 230), smooth, false)
 	end
+	-- people strolling the pier
+	for k, d in { 20, 90 } do
+		local g = addGoer(cali, "pierwalk", CB, d, PIER_S + (if k == 1 then -3 else 3), 4, PIER_END - 4)
+		g.dir = if k == 1 then 1 else -1
+	end
 end
 
 local FISH = { "a mackerel", "a halibut", "a perch", "a sand bass" }
+local function goerPos(g: Goer): Vector3
+	if g.kind == "pierwalk" then
+		local p = CB.edge + CB.out * g.d + CB.side * g.s
+		return Vector3.new(p.X, DECK_Y, p.Z)
+	end
+	return at(g.beach, g.d, g.s)
+end
 local function stepGoers(dt: number, now: number, roots: { [Player]: BasePart })
 	for _, g in goers do
 		local bot = g.bot
 		-- greet a kid who comes close (once a minute each), facing them, with a beach fact
-		if g.kind ~= "sunbather" then
+		if g.kind ~= "sunbather" and g.kind ~= "tosser" then
 			for plr, r in roots do
 				if flat(r.Position, bot.pos) < 9 and now - (g.greeted[plr] or -999) > 60 then
 					g.greeted[plr] = now
 					say(bot, "Hi " .. plr.DisplayName .. "! " .. nextFact(), 7)
 					g.wait = math.max(g.wait, 4)
-					place(bot, bot.pos, r.Position - bot.pos)
+					if g.kind ~= "sitter" and g.kind ~= "builder" and g.kind ~= "fisher" then
+						act(bot, "wave", 1.5)
+						place(bot, bot.pos, r.Position - bot.pos)
+					end
 				end
 			end
 		end
 		sayTick(bot, nil)
-		if g.kind == "walker" or g.kind == "wader" then
+		if g.kind == "walker" or g.kind == "wader" or g.kind == "jogger" or g.kind == "pierwalk" then
 			if g.wait > 0 then
 				g.wait -= dt
-			else
-				g.s += g.dir * (if g.kind == "walker" then 4 else 1.6) * dt
-				if g.s > g.s1 or g.s < g.s0 then
-					g.dir = -g.dir
-					g.wait = rng:NextNumber(2, 5) -- stop and look at the sea before turning
-					place(bot, bot.pos, g.beach.out)
-				else
-					-- the walker drifts with the edge of the waves
-					local wob = if g.kind == "walker" then math.sin(now * 0.3 + g.s * 0.05) * 3 else 0
-					local p = at(g.beach, g.d + wob, g.s)
-					place(bot, p, g.beach.side * g.dir)
+				if bot.hold and now < bot.holdUntil then
+					place(bot, bot.pos, nil)
 				end
-				if rng:NextNumber() < dt / 25 then
+			else
+				local speed = if g.kind == "jogger" then 9 elseif g.kind == "wader" then 1.6 else 4
+				if g.kind == "pierwalk" then
+					g.d += g.dir * speed * dt
+					if g.d > g.s1 or g.d < g.s0 then
+						g.dir = -g.dir
+						g.d = math.clamp(g.d, g.s0, g.s1)
+						g.wait = rng:NextNumber(3, 7) -- look over the rail
+						place(bot, goerPos(g), CB.side * (if g.s < PIER_S then -1 else 1))
+					else
+						place(bot, goerPos(g), CB.out * g.dir)
+					end
+				else
+					g.s += g.dir * speed * dt
+					if g.s > g.s1 or g.s < g.s0 then
+						g.dir = -g.dir
+						g.s = math.clamp(g.s, g.s0, g.s1)
+						g.wait = if g.kind == "jogger" then 0.5 else rng:NextNumber(2, 5) -- stop and look at the sea
+						place(bot, bot.pos, g.beach.out)
+					else
+						-- walkers drift with the edge of the waves
+						local wob = if g.kind == "walker" then math.sin(now * 0.3 + g.s * 0.05) * 3 else 0
+						local p = at(g.beach, g.d + wob, g.s)
+						place(bot, p, g.beach.side * g.dir)
+					end
+				end
+				if g.kind ~= "jogger" and rng:NextNumber() < dt / 25 then
 					g.wait = rng:NextNumber(3, 6)
-					place(bot, bot.pos, g.beach.out)
+					place(bot, bot.pos, if g.kind == "pierwalk" then CB.side else g.beach.out)
 				end
 			end
 		elseif g.kind == "builder" then
-			-- busy hands: bob down and up next to the castle
-			local p = at(g.beach, g.d, g.s)
-			local bob = math.abs(math.sin(now * 2)) * 0.8
-			bot.model:PivotTo(CFrame.lookAt(p + Vector3.new(0, FEET - bob, 0), p + Vector3.new(0, FEET - bob, 0) + g.beach.side) * CFrame.Angles(math.rad(-bob * 15), 0, 0))
+			-- patting the sand: kneel, sometimes reach out
+			place(bot, bot.pos, g.beach.side, "kneel")
 		elseif g.kind == "fisher" then
 			if rng:NextNumber() < dt / 40 then
 				say(bot, "I caught " .. FISH[rng:NextInteger(1, #FISH)] .. "! Back you go, little fish.", 5)
 			end
 		end
+	end
+	-- flying discs
+	for _, t in tosses do
+		local k = (now - t.t0) / t.dur
+		if k >= 1 then
+			local catcher = if t.toB then t.b else t.a
+			act(catcher, "reach", 0.5)
+			place(catcher, catcher.pos, (if t.toB then t.a else t.b).pos - catcher.pos)
+			t.toB = not t.toB
+			t.from, t.to = t.to, t.from
+			t.t0 = now + rng:NextNumber(0.6, 1.4)
+			t.dur = rng:NextNumber(1.4, 2.2)
+			k = 0
+		elseif k >= 0 then
+			local thrower = if t.toB then t.a else t.b
+			if k < 0.2 then
+				act(thrower, "reach", 0.3)
+				place(thrower, thrower.pos, nil)
+			end
+		end
+		k = math.clamp(k, 0, 1)
+		local p = t.from:Lerp(t.to, k) + Vector3.new(0, 3.2 + math.sin(k * math.pi) * 3, 0)
+		t.disc.CFrame = CFrame.new(p) * CFrame.Angles(0, now * 12, math.rad(90))
 	end
 end
 

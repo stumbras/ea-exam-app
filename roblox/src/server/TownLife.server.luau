@@ -9,6 +9,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RoadGraph = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("RoadGraph"))
 local BotBrain = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BotBrain"))
+local PersonLook = require(script.Parent:WaitForChild("PersonLook"))
 
 local GROUND = 2
 local folder = Instance.new("Folder")
@@ -39,7 +40,7 @@ end
 -- until you have heard them all.
 type Walker = {
 	model: Model, path: { Vector3 }, k: number, pos: Vector3, speed: number, maxSpeed: number, lane: number, lift: number, kind: string,
-	stuck: number, faceAt: Vector3?, tail: BasePart?, specialty: number,
+	stuck: number, faceAt: Vector3?, tail: BasePart?, specialty: number, person: any?, waveUntil: number?,
 }
 
 local function randomStreetPoint(): Vector3
@@ -110,11 +111,6 @@ for _, w in cars do
 end
 
 -- ---------- Townsfolk ----------
-local FOLK_COLORS = {
-	Color3.fromRGB(96, 165, 250), Color3.fromRGB(244, 114, 182), Color3.fromRGB(74, 222, 128),
-	Color3.fromRGB(250, 204, 21), Color3.fromRGB(167, 139, 250), Color3.fromRGB(251, 146, 60),
-}
-local NAMES = { "Bolt", "Zuri", "Pip", "Nova", "Gizmo", "Luna", "Sprocket", "Echo" }
 local FACTS = {
 	"A cheetah can run about 70 miles an hour, as fast as a car on the highway!",
 	"Octopuses have three hearts and blue blood.",
@@ -130,39 +126,20 @@ local FACTS = {
 	"9 x 9 = 81. A trick: the digits of 9 x anything up to 10 add up to 9 (8 + 1 = 9).",
 }
 
-local function makeFolk(i: number): Model
-	local m = Instance.new("Model")
-	m.Name = "Townsfolk"
-	local color = FOLK_COLORS[(i - 1) % #FOLK_COLORS + 1]
-	local body = part(m, "Body", Vector3.new(2, 2.4, 1.2), CFrame.new(0, 2.6, 0), color, smooth, false)
-	part(m, "Head", Vector3.new(1.6, 1.4, 1.4), CFrame.new(0, 4.6, 0), Color3.fromRGB(226, 232, 240), smooth, false)
-	part(m, "Eyes", Vector3.new(1.2, 0.35, 0.1), CFrame.new(0, 4.7, -0.72), Color3.fromRGB(34, 211, 238), Enum.Material.Neon, false)
-	part(m, "LegL", Vector3.new(0.6, 1.4, 0.6), CFrame.new(-0.5, 0.7, 0), Color3.fromRGB(51, 65, 85), smooth, false)
-	part(m, "LegR", Vector3.new(0.6, 1.4, 0.6), CFrame.new(0.5, 0.7, 0), Color3.fromRGB(51, 65, 85), smooth, false)
-	m.PrimaryPart = body
-	local gui = Instance.new("BillboardGui")
-	gui.Size = UDim2.fromOffset(110, 28)
-	gui.StudsOffset = Vector3.new(0, 3.4, 0)
-	gui.MaxDistance = 60
-	gui.Parent = body
-	local label = Instance.new("TextLabel")
-	label.Size = UDim2.fromScale(1, 1)
-	label.BackgroundTransparency = 1
-	label.Font = Enum.Font.FredokaOne
-	label.TextScaled = true
-	label.TextColor3 = color
-	label.TextStrokeTransparency = 0
-	label.Text = NAMES[(i - 1) % #NAMES + 1]
-	label.Parent = gui
-	m.Parent = folder
-	return m
+-- build 112 (owner: "make more npc but human like ... and people on the streets"): townsfolk are
+-- human-looking people in everyday summer clothes (server/PersonLook), not robots.
+local function makeFolk(i: number): any
+	local person = PersonLook.new(folder, { seed = i * 5 + 2 })
+	person.model.Name = "Townsfolk"
+	return person
 end
 
 local folk: { Walker } = {}
-for i = 1, 8 do
+for i = 1, 18 do
 	local start = randomStreetPoint()
+	local person = makeFolk(i)
 	table.insert(folk, {
-		model = makeFolk(i), path = newPath(start), k = 1, pos = start, speed = 5, maxSpeed = 5, lane = 9, lift = 0, kind = "folk", stuck = 0, specialty = i,
+		model = person.model, person = person, path = newPath(start), k = 1, pos = start, speed = 5, maxSpeed = 4 + (i % 4) * 0.6, lane = 9, lift = 0, kind = "folk", stuck = 0, specialty = i,
 	})
 end
 
@@ -264,7 +241,13 @@ local function step(w: Walker, dt: number, roots: { Vector3 }, people: { Vector3
 			look = f
 		end
 	end
-	w.model:PivotTo(CFrame.lookAt(at + Vector3.new(0, bob, 0), look))
+	if w.person then
+		local hip = Vector3.new(at.X, 2 + PersonLook.HIP, at.Z)
+		local anim = if w.waveUntil and os.clock() < w.waveUntil then "wave" elseif w.speed > 0.6 then "walk" else "stand"
+		PersonLook.pose(w.person, CFrame.lookAt(hip, Vector3.new(look.X, hip.Y, look.Z)), anim, os.clock() + w.specialty)
+	else
+		w.model:PivotTo(CFrame.lookAt(at + Vector3.new(0, bob, 0), look))
+	end
 end
 
 task.spawn(function()
@@ -323,9 +306,7 @@ end)
 -- Townsfolk turn to face anyone close, and say hello with a fact when you walk up (one fact every
 -- 25 s per player). They greet you by name, remember you, and each robot has its own favourite facts.
 local function robotName(w: Walker): string
-	local gui = w.model.PrimaryPart and w.model.PrimaryPart:FindFirstChildWhichIsA("BillboardGui")
-	local label = gui and gui:FindFirstChildWhichIsA("TextLabel")
-	return if label then label.Text else "Robot"
+	return if w.person then w.person.name else "Robot"
 end
 task.spawn(function()
 	while true do
@@ -360,7 +341,14 @@ task.spawn(function()
 				heardFacts[closest] = heard
 				-- each robot starts from its own part of the list, so they feel different
 				local k = BotBrain.nextFact(heard, #FACTS, (w.specialty - 1) * 3 + 1)
-				closest:SetAttribute("Coach", "🤖 " .. name .. ": " .. hello .. " Did you know? " .. FACTS[k])
+				closest:SetAttribute("Coach", "👋 " .. name .. ": " .. hello .. " Did you know? " .. FACTS[k])
+				if w.person then
+					w.waveUntil = now + 1.5
+					PersonLook.say(w.person, "Hi " .. closest.DisplayName .. "!")
+					task.delay(4, function()
+						PersonLook.say(w.person, "")
+					end)
+				end
 			end
 		end
 	end
