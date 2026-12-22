@@ -170,7 +170,7 @@ function PersonLook.pose(p: Person, hip: CFrame, anim: string, t: number)
 	elseif anim == "fish" then
 		armSwing = math.rad(70)
 	end
-	for i, part in p.parts do
+	for i = 1, #p.parts do
 		local role = p.roles[i]
 		local off = p.offs[i]
 		local cf
