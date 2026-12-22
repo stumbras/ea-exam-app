@@ -216,6 +216,29 @@ function RoadGraph.route(a: P, b: P): { P }
 	return out
 end
 
+-- build 109: the street network itself, for bots that pick their own way (the Cake Bandit).
+-- nodes: every street end and crossing; adj[i]: the nodes next to node i along a street.
+local adjCache: { { number } }? = nil
+function RoadGraph.graph(): ({ P }, { { number } })
+	if not adjCache then
+		local adj: { { number } } = {}
+		for i = 1, #nodes do
+			adj[i] = {}
+		end
+		for _, list in segPoints do
+			for k = 1, #list - 1 do
+				local a, b = list[k], list[k + 1]
+				if not table.find(adj[a], b) then
+					table.insert(adj[a], b)
+					table.insert(adj[b], a)
+				end
+			end
+		end
+		adjCache = adj
+	end
+	return nodes, adjCache :: { { number } }
+end
+
 function RoadGraph.length(path: { P }): number
 	local total = 0
 	for k = 2, #path do

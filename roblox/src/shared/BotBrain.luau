@@ -235,6 +235,56 @@ function BotBrain.turnAngle(ax: number, az: number, bx: number, bz: number): num
 	return math.deg(math.acos(c))
 end
 
+-- ---------- getaway driver (Cake Bandit) ----------
+-- At a crossing, pick the next street node to run to. It wants to end up far from the police car,
+-- doesn't like turning back, and when the police are right behind it tends to turn (a juke) rather
+-- than go straight. Only nodes allowed by `ok` count (keeps the chase on the island).
+-- nodes: { {x, z} }, adj: neighbours, here/came: node ids, px/pz: police car, r: 0..1
+function BotBrain.fleeNext(nodes: { any }, adj: { { number } }, here: number, came: number?, px: number, pz: number, r: number, ok: ((number) -> boolean)?): number
+	local h = nodes[here]
+	local close = math.sqrt((h.x - px) ^ 2 + (h.z - pz) ^ 2) < 35
+	local best, bestScore = nil, -math.huge
+	for k, n in adj[here] do
+		if ok == nil or ok(n) then
+			local p = nodes[n]
+			local score = math.sqrt((p.x - px) ^ 2 + (p.z - pz) ^ 2)
+			if n == came then
+				score -= 60 -- turning back is a last resort
+			end
+			if close and came then
+				-- going straight on is easy to follow: prefer a turn
+				local c = nodes[came]
+				local ax, az = h.x - c.x, h.z - c.z
+				local bx, bz = p.x - h.x, p.z - h.z
+				if BotBrain.turnAngle(ax, az, bx, bz) < 30 then
+					score -= 25
+				end
+			end
+			score += ((r * 7 + k * 3) % 10) -- a little unpredictable
+			if score > bestScore then
+				best, bestScore = n, score
+			end
+		end
+	end
+	return best or came or here
+end
+
+-- Getaway speed: slows down when the police are far behind (so a kid can catch up), races when
+-- they are close. bumps: times caught so far.
+function BotBrain.getawaySpeed(dist: number, bumps: number): number
+	local v
+	if dist > 90 then
+		v = 13
+	elseif dist > 50 then
+		v = 19
+	elseif dist > 22 then
+		v = 25
+	else
+		v = 29
+	end
+	return v + bumps * 2.5
+end
+
 -- ---------- townsfolk ----------
 -- Next fact for this player from this robot's list: every fact once before any repeats.
 function BotBrain.nextFact(heard: { [number]: boolean }, count: number, start: number): number

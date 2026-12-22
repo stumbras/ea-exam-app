@@ -56,3 +56,36 @@ assert(n == 5, "five different facts first")
 local again = B.nextFact(heard, 5, 3)
 assert(again >= 1 and again <= 5, "then starts over")
 print("bot brain ok")
+-- getaway driver on a little plus-shaped map: centre 1, north 2, south 3, east 4, west 5
+do
+	local nodes = { { x = 0, z = 0 }, { x = 0, z = 50 }, { x = 0, z = -50 }, { x = 50, z = 0 }, { x = -50, z = 0 } }
+	local adj = { { 2, 3, 4, 5 }, { 1 }, { 1 }, { 1 }, { 1 } }
+	-- police to the east: run west
+	assert(B.fleeNext(nodes, adj, 1, nil, 60, 0, 0) == 5, "runs away from the police")
+	-- came from the north, police far to the south: don't turn back, go away from them
+	local n = B.fleeNext(nodes, adj, 1, 2, 0, -200, 0)
+	assert(n ~= 3 and n ~= 2, "away from police, not back where it came from: " .. n)
+	-- dead end: only way out is back
+	assert(B.fleeNext(nodes, adj, 2, 1, 0, 80, 0.5) == 1, "dead end: turn back")
+	-- ok() limits where it may go
+	assert(B.fleeNext(nodes, adj, 1, nil, 60, 0, 0, function(i) return i ~= 5 end) ~= 5, "stays inside the allowed area")
+	-- speeds
+	assert(B.getawaySpeed(120, 0) < B.getawaySpeed(30, 0) and B.getawaySpeed(10, 0) > B.getawaySpeed(30, 0), "rubber band")
+	assert(B.getawaySpeed(10, 2) > B.getawaySpeed(10, 0), "panics after a bump")
+end
+-- RoadGraph network is connected and neighbours are real
+do
+	local RoadGraph = require("../src/shared/RoadGraph")
+	local nodes, adj = RoadGraph.graph()
+	assert(#nodes > 20, "street network has nodes")
+	local seen, stack, count = { [1] = true }, { 1 }, 1
+	while #stack > 0 do
+		local u = table.remove(stack)
+		for _, v in adj[u] do
+			assert(table.find(adj[v], u), "links go both ways")
+			if not seen[v] then seen[v] = true; count += 1; table.insert(stack, v) end
+		end
+	end
+	assert(count == #nodes, "every street node can reach every other (" .. count .. " of " .. #nodes .. ")")
+end
+print("getaway ok")

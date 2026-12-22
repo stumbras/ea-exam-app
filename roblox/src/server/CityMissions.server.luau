@@ -6,6 +6,9 @@
 
 local Players = game:GetService("Players")
 local Building = require(script.Parent.Building)
+local SharedFolder = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local RoadGraph = require(SharedFolder:WaitForChild("RoadGraph"))
+local BotBrain = require(SharedFolder:WaitForChild("BotBrain"))
 
 local folder = Instance.new("Folder")
 folder.Name = "CityMissions"
@@ -420,7 +423,28 @@ end
 -- ---------- Police chase: catch the Cake Bandit (from the app's Undercover Cop) ----------
 -- The bandit's car laps the block round the Hospital and Cyber Lab. Bump it 3 times in your car.
 local LOOP = { Vector3.new(-125, GROUND, -116), Vector3.new(-42, GROUND, -116), Vector3.new(-42, GROUND, -58), Vector3.new(-125, GROUND, -58) }
-type Chase = { car: Model, leg: number, along: number, bumps: number, deadline: number, nextBump: number, speed: number }
+-- build 109: during a chase the bandit is a getaway driver (BotBrain.fleeNext): at every crossing he
+-- picks the street that takes him away from your police car, avoids turning back, jukes round corners
+-- when you're right behind him, and stays on Genius Town's island. He slows down when you fall far
+-- behind (so you can always catch up) and races when you're close.
+type Chase = { car: Model, leg: number, along: number, bumps: number, deadline: number, nextBump: number, speed: number, from: number, to: number, came: number? }
+local NODES, ADJ = RoadGraph.graph()
+local function onIsland(i: number): boolean
+	local n = NODES[i]
+	return math.sqrt(n.x * n.x + n.z * n.z) < 175
+end
+local function nearestNode(at: Vector3): number
+	local best, bestD = 1, math.huge
+	for i, n in NODES do
+		if onIsland(i) then
+			local d = (n.x - at.X) ^ 2 + (n.z - at.Z) ^ 2
+			if d < bestD then
+				best, bestD = i, d
+			end
+		end
+	end
+	return best
+end
 local chases: { [Player]: Chase } = {}
 local banditRest: { [Player]: number } = {} -- no instant new chase right after one ends
 
@@ -503,33 +527,45 @@ local function startChase(plr: Player)
 	if roam.car.Parent ~= nil then
 		leg, along = roam.leg, roam.along + 12 -- he speeds off from where he was
 	end
-	chases[plr] = { car = banditCar(), leg = leg, along = along, bumps = 0, deadline = now + 90, nextBump = now + 2, speed = 24 }
+	local a, b = LOOP[leg], LOOP[leg % #LOOP + 1]
+	local start = a + (b - a).Unit * math.min(along, (b - a).Magnitude)
+	local first = nearestNode(start)
+	chases[plr] = { car = banditCar(), leg = leg, along = 0, bumps = 0, deadline = now + 90, nextBump = now + 2, speed = 24, from = first, to = first, came = nil }
+	chases[plr].car:PivotTo(CFrame.new(Vector3.new(NODES[first].x, GROUND, NODES[first].z)))
 	plr:SetAttribute("OnJob", true)
 	plr:SetAttribute("Coach", "POLICE CHASE! The Cake Bandit stole a cake. Bump his purple car 3 times to catch him. 90 seconds.")
 end
 
 local function stepChase(plr: Player, chase: Chase, pos: Vector3, seated: boolean, now: number, dt: number)
-	-- Move the bandit along the loop
-	chase.along += chase.speed * dt
-	local a, b = LOOP[chase.leg], LOOP[chase.leg % #LOOP + 1]
+	-- Drive the getaway: along the street from node `from` to node `to`, then pick the next street
+	local here = chase.car:GetPivot().Position
+	chase.speed = BotBrain.getawaySpeed(flat(pos, here), chase.bumps)
+	local a = Vector3.new(NODES[chase.from].x, GROUND, NODES[chase.from].z)
+	local b = Vector3.new(NODES[chase.to].x, GROUND, NODES[chase.to].z)
 	local length = (b - a).Magnitude
+	chase.along += chase.speed * dt
 	if chase.along >= length then
-		chase.along -= length
-		chase.leg = chase.leg % #LOOP + 1
-		a, b = LOOP[chase.leg], LOOP[chase.leg % #LOOP + 1]
+		chase.along = 0
+		chase.came = chase.from
+		chase.from = chase.to
+		chase.to = BotBrain.fleeNext(NODES, ADJ, chase.from, chase.came, pos.X, pos.Z, math.random(), onIsland)
+		a = Vector3.new(NODES[chase.from].x, GROUND, NODES[chase.from].z)
+		b = Vector3.new(NODES[chase.to].x, GROUND, NODES[chase.to].z)
+		length = (b - a).Magnitude
 	end
-	local at = a + (b - a).Unit * chase.along
-	chase.car:PivotTo(CFrame.lookAt(at, at + (b - a)))
+	local dir = if length > 0.01 then (b - a).Unit else Vector3.new(0, 0, -1)
+	-- drive in the right-hand lane
+	local at = a + dir * math.min(chase.along, length) + Vector3.new(-dir.Z, 0, dir.X) * 3
+	chase.car:PivotTo(CFrame.lookAt(at, at + dir))
 	goTo(plr, at, "🚓 Bump the Cake Bandit's purple car! " .. chase.bumps .. " of 3", BLUE)
 	local range = if plr:GetAttribute("Disguise") == "police" then 15 else 10
 	if now >= chase.nextBump and seated and flat(pos, at) < range then
 		chase.bumps += 1
 		chase.nextBump = now + 2.5
-		chase.speed = 24 + chase.bumps * 5 -- he panics and speeds up
 		if chase.bumps >= 3 then
 			local won = if plr:GetAttribute("Disguise") == "lawyer" then 10 else 8 -- the lawyer wins the case too
 			tickets(plr).Value += won
-			plr:SetAttribute("Coach", "CAUGHT! The cake is safe. +" .. won .. " tickets. " .. fact("police", chase.leg))
+			plr:SetAttribute("Coach", "CAUGHT! The cake is safe. +" .. won .. " tickets. " .. fact("police", chase.from))
 			plr:SetAttribute("FlashText", "🚓 CAUGHT! +" .. won .. " tickets")
 			endChase(plr)
 			return
