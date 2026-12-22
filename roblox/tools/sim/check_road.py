@@ -11,7 +11,7 @@ ROAD_GROUPS = ("ActivityZones/Paths", "WorldRegions/RegionRoads", "NewYork/NYRoa
 OK_NAMES = {"LaneDash", "RoadEdge", "Path", "Footpath", "Crosswalk", "CrosswalkStripe", "StopLine", "Zebra", "Manhole",
             "Arrow", "RoadArrow", "Marking", "Lane", "Road", "MainRoad", "ParkingLine", "Ramp",
             "Start", "ChargePad", "VehicleSeat", "Body"}  # driving starts and parked cars belong on the road
-OK_GROUP_PARTS = ("TownLife", "Traffic", "Cars", "CakeBandit")
+OK_GROUP_PARTS = ("TownLife", "Traffic", "Cars", "CakeBandit", "BusLine/TownBus")
 
 def inside(road, x, z, shrink):
     a = math.radians(road.get("rot", 0))

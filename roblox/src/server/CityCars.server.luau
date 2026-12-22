@@ -80,7 +80,7 @@ do
 	end
 end
 
-type Car = { model: Model, chassis: BasePart, seat: VehicleSeat, home: CFrame, speed: number, steer: number, tail: BasePart?, smoke: { ParticleEmitter }, shownSpeed: number, idle: number, lastOccupant: Humanoid?, stun: number, cool: number, boost: number, charges: number, recharge: number, flames: { ParticleEmitter } }
+type Car = { model: Model, chassis: BasePart, seat: VehicleSeat, home: CFrame, speed: number, steer: number, drift: number, tail: BasePart?, smoke: { ParticleEmitter }, shownSpeed: number, idle: number, lastOccupant: Humanoid?, stun: number, cool: number, boost: number, charges: number, recharge: number, flames: { ParticleEmitter } }
 local cars: { Car } = {}
 
 local function makeCar(home: CFrame, color: Color3, police: boolean?): Car
@@ -281,7 +281,7 @@ local function makeCar(home: CFrame, color: Color3, police: boolean?): Car
 
 	model.PrimaryPart = chassis
 	model.Parent = folder
-	return { model = model, chassis = chassis, seat = seat, home = home, speed = 0, steer = 0, tail = tail, smoke = smoke, shownSpeed = -1, idle = 0, lastOccupant = nil, stun = 0, cool = 0, boost = 0, charges = BOOST_CHARGES, recharge = 0, flames = flames }
+	return { model = model, chassis = chassis, seat = seat, home = home, speed = 0, steer = 0, drift = 0, tail = tail, smoke = smoke, shownSpeed = -1, idle = 0, lastOccupant = nil, stun = 0, cool = 0, boost = 0, charges = BOOST_CHARGES, recharge = 0, flames = flames }
 end
 
 local COLORS = {
@@ -380,6 +380,45 @@ waterParams.FilterType = Enum.RaycastFilterType.Include
 waterParams.FilterDescendantsInstances = { workspace.Terrain }
 waterParams.IgnoreWater = false
 local seaCheck = 0
+local driftPaid: { [Player]: number } = {}
+local camSeen: { [Player]: number } = {}
+local SPEED_CAM = Vector3.new(30, 3, -116) -- Ocean Drive, in front of the Genius Town buildings
+do
+	local pole = Instance.new("Part")
+	pole.Name = "SpeedCameraPole"
+	pole.Anchored = true
+	pole.Size = Vector3.new(0.5, 8, 0.5)
+	pole.Position = Vector3.new(SPEED_CAM.X, 6, SPEED_CAM.Z - RoadGraph.widthOf(-125, -116, 136, -116) / 2 - 2.5)
+	pole.Color = Color3.fromRGB(80, 80, 86)
+	pole.Material = Enum.Material.Metal
+	pole.Parent = folder
+	local box = Instance.new("Part")
+	box.Name = "SpeedCamera"
+	box.Anchored = true
+	box.CanCollide = false
+	box.Size = Vector3.new(1.4, 1, 2)
+	box.Position = pole.Position + Vector3.new(0, 4.4, 0.6)
+	box.Color = Color3.fromRGB(240, 200, 60)
+	box.Parent = folder
+	local gui = Instance.new("BillboardGui")
+	gui.Size = UDim2.fromOffset(150, 34)
+	gui.StudsOffset = Vector3.new(0, 1.8, 0)
+	gui.MaxDistance = 70
+	gui.Parent = box
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.fromScale(1, 1)
+	l.BackgroundTransparency = 1
+	l.Font = Enum.Font.FredokaOne
+	l.TextScaled = true
+	l.TextColor3 = Color3.new(1, 1, 1)
+	l.TextStrokeTransparency = 0.2
+	l.Text = "📸 25 mph"
+	l.Parent = gui
+end
+game:GetService("Players").PlayerRemoving:Connect(function(plr)
+	driftPaid[plr] = nil
+	camSeen[plr] = nil
+end)
 local function backToRoad(car: Car)
 	local p = car.chassis.Position
 	local si, at = RoadGraph.snap({ x = p.X, z = p.Z })
@@ -507,6 +546,32 @@ RunService.Heartbeat:Connect(function(dt)
 			local skid = math.abs(car.steer) > 0.75 and math.abs(car.speed) > 30
 			for _, puff in car.smoke do
 				puff.Enabled = skid
+			end
+			-- build 117: drift score: hold a smoky turn and get a score when it ends
+			if skid then
+				car.drift += dt
+			elseif car.drift > 0 then
+				if car.drift >= 1.2 and driverPlr then
+					local secs = math.floor(car.drift * 10 + 0.5) / 10
+					driverPlr:SetAttribute("FlashText", "🔥 DRIFT " .. secs .. " s!" .. (if car.drift >= 3 then " +1 ticket" else ""))
+					if car.drift >= 3 and os.clock() - (driftPaid[driverPlr] or -999) > 30 then
+						driftPaid[driverPlr] = os.clock()
+						local d = driverPlr:FindFirstChild("AppData")
+						local t = d and d:FindFirstChild("Tickets")
+						if t and t:IsA("IntValue") then
+							t.Value += 1
+						end
+					end
+				end
+				car.drift = 0
+			end
+			-- build 117: speed camera on Ocean Drive teaches the town speed limit (no fines, kid-safe)
+			if driverPlr and (chassis.Position - SPEED_CAM).Magnitude < 14 then
+				local mph = math.floor(math.abs(car.speed) * 0.68 + 0.5)
+				if mph > 30 and os.clock() - (camSeen[driverPlr] or -999) > 40 then
+					camSeen[driverPlr] = os.clock()
+					driverPlr:SetAttribute("Coach", "📸 SPEED CAMERA: " .. mph .. " mph! The town limit is 25 mph. A car's braking distance grows with speed squared: at 40 mph it needs about 2.5 times as far to stop as at 25 mph.")
+				end
 			end
 			if car.tail then
 				car.tail.Color = if braking then Color3.fromRGB(255, 50, 50) else Color3.fromRGB(150, 30, 30)

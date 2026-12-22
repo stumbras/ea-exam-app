@@ -813,6 +813,24 @@ local function discover(plr: Player, l: Landmarks.Landmark)
 	local n, total = countRegion(plr, l.region)
 	local name = Landmarks.REGIONS[l.region].name
 	plr:SetAttribute("Coach", "📍 DISCOVERED: " .. l.title .. "! " .. l.fact .. " (+1 ticket, " .. n .. " of " .. total .. " in " .. name .. ")")
+	-- build 117: the gold GPS line leads on to the nearest place you haven't found in this area
+	local here = Vector3.new(l.x :: number, GROUND, l.z :: number)
+	local nextL, nextD = nil, math.huge
+	for _, o in Landmarks.inRegion(l.region) do
+		if not plr:GetAttribute("Stamp_lm_" .. o.id) then
+			local d = (Vector3.new(o.x :: number, GROUND, o.z :: number) - here).Magnitude
+			if d < nextD then
+				nextL, nextD = o, d
+			end
+		end
+	end
+	if nextL then
+		plr:SetAttribute("PlanTo", Vector3.new(nextL.x :: number, GROUND, nextL.z :: number))
+		plr:SetAttribute("PlanText", "📍 Next: " .. nextL.title)
+	else
+		plr:SetAttribute("PlanTo", nil)
+		plr:SetAttribute("PlanText", nil)
+	end
 	if n >= total then
 		tickets(plr).Value += 5
 		plr:SetAttribute("FlashText", "🏅 " .. name .. " EXPERT! All " .. total .. " places found. +5 tickets")
