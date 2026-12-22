@@ -7,6 +7,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local BotBrain = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BotBrain"))
 
 -- Build 90: the battle moved to a big arena of its own in Florida (owner: the arena looked crowded).
 -- The old Laser Tag arena behind the Bank keeps the quiz game and gets a pad that sends you here.
@@ -177,7 +178,14 @@ if oldArena then
 end
 
 -- ---------- Bots ----------
-type Bot = { model: Model, root: Part, visor: Part, parts: { Part }, at: Vector3, goal: Vector3, out: number, nextShot: number }
+-- build 106: smarter bots (BotBrain): roles, cover, steering round blocks, reaction time, a visor
+-- "wind-up" flash before each shot, and difficulty that eases off when you are losing.
+type Bot = {
+	model: Model, root: Part, visor: Part, parts: { Part }, at: Vector3, goal: Vector3, out: number, nextShot: number,
+	role: string, seen: number, windup: number, rethink: number, peek: boolean,
+}
+local ROLES = { "holder", "flanker", "chaser", "holder", "flanker", "roam" }
+local YELLOW = Color3.fromRGB(250, 204, 21)
 local bots: { Bot } = {}
 -- bots start in the south half, away from the gate
 local SPAWNS = {
@@ -225,6 +233,7 @@ local function makeBot(i: number): Bot
 	label.Parent = gui
 	return {
 		model = model, root = root, visor = visor, at = at, goal = randomGoal(), out = 0, nextShot = 0,
+		role = ROLES[(i - 1) % #ROLES + 1], seen = 0, windup = 0, rethink = 0, peek = false,
 		parts = { root, head, visor, antenna, tip, legL, legR, blaster },
 	}
 end
@@ -335,6 +344,7 @@ local function startGame(plr: Player)
 		b.at = C + SPAWNS[i]
 		b.out = 0
 		b.nextShot = now + 3 + i
+		b.seen, b.windup, b.rethink, b.peek = 0, 0, 0, false
 		setBotLook(b, false)
 		b.model.Parent = arena
 	end
@@ -436,6 +446,19 @@ fireEv.OnServerEvent:Connect(function(plr, target)
 	end
 end)
 
+-- Obstacles the bots know about (2D boxes, relative to the arena centre)
+local BOXES: { BotBrain.Box } = {}
+for _, d in arena:GetChildren() do
+	if d:IsA("BasePart") and (d.Name == "Cover" or d.Name == "CentreTower" or d.Name == "Platform") then
+		table.insert(BOXES, { x = d.CFrame.Position.X - C.X, z = d.CFrame.Position.Z - C.Z, hx = d.Size.X / 2, hz = d.Size.Z / 2 })
+	end
+end
+local BOUNDS = { -(HALF_X - 4), HALF_X - 4, -(HALF_Z - 4), HALF_Z - 12 }
+local rng = Random.new()
+local function rnd(): number
+	return rng:NextNumber()
+end
+
 -- Bots move, aim and fire back; the pad starts a game.
 task.spawn(function()
 	local last = os.clock()
@@ -460,46 +483,84 @@ task.spawn(function()
 				end
 				hum.WalkSpeed = if now < g.slowUntil then 6 else 16
 				g.plr:SetAttribute("GoText", "⚡ Tag the red bots!  Tagged: " .. g.hits .. "  ·  " .. math.ceil(g.ends - now) .. " s")
+				local target = (root :: BasePart).Position
+				local px, pz = target.X - C.X, target.Z - C.Z
+				local playerSpeed = Vector3.new((root :: BasePart).AssemblyLinearVelocity.X, 0, (root :: BasePart).AssemblyLinearVelocity.Z).Magnitude
+				local diff = BotBrain.difficulty(g.hits, g.tagged)
+				local taken: { { number } } = {}
 				for _, b in bots do
 					if b.out > 0 then
 						b.out -= dt
+						b.seen, b.windup = 0, 0
 						if b.out <= 0 then
-							b.at = C + SPAWNS[math.random(1, #SPAWNS)] -- respawn at the back
+							b.at = C + SPAWNS[rng:NextInteger(1, #SPAWNS)] -- respawn at the back
 							setBotLook(b, false)
 							b.nextShot = now + 1.5
+							b.rethink = 0
 						end
 					else
-						local step = b.goal - b.at
-						step = Vector3.new(step.X, 0, step.Z)
-						if step.Magnitude < 1 then
-							b.goal = randomGoal()
-						else
-							b.at += step.Unit * math.min(step.Magnitude, 6 * dt)
+						local bx, bz = b.at.X - C.X, b.at.Z - C.Z
+						local gx, gz = b.goal.X - C.X, b.goal.Z - C.Z
+						local arrived = (gx - bx) ^ 2 + (gz - bz) ^ 2 < 1
+						if now >= b.rethink or (arrived and b.role ~= "holder") then
+							gx, gz = BotBrain.pickGoal(b.role, bx, bz, px, pz, BOXES, taken, BOUNDS, rnd)
+							if b.role == "holder" then
+								-- holders peek out from the side of their cover every other time they think
+								b.peek = not b.peek
+								if b.peek then
+									local dx, dz = px - gx, pz - gz
+									local len = math.max(0.001, math.sqrt(dx * dx + dz * dz))
+									gx, gz = gx - dz / len * 3.5, gz + dx / len * 3.5
+								end
+							end
+							b.goal = C + Vector3.new(gx, 0, gz)
+							b.rethink = now + 2.2 + rnd() * 1.8
+						end
+						table.insert(taken, { gx, gz })
+						if b.windup == 0 then -- stand still while winding up a shot
+							local nx, nz = BotBrain.steer(bx, bz, gx, gz, BOXES, 1.6)
+							local dx, dz = nx - bx, nz - bz
+							local len = math.sqrt(dx * dx + dz * dz)
+							local speed = (if b.role == "holder" then 6 else 7.5) * (0.8 + 0.2 * diff)
+							if len > 0.05 then
+								local stepLen = math.min(len, speed * dt)
+								b.at += Vector3.new(dx / len * stepLen, 0, dz / len * stepLen)
+							end
 						end
 					end
-					local target = (root :: BasePart).Position
 					local face = Vector3.new(target.X, b.at.Y, target.Z)
 					if (face - b.at).Magnitude < 0.1 then
 						face = b.at + Vector3.new(0, 0, -1)
 					end
 					b.model:PivotTo(CFrame.lookAt(b.at + Vector3.new(0, 2.2, 0), face + Vector3.new(0, 2.2, 0)))
-					if b.out <= 0 and now >= b.nextShot then
-						b.nextShot = now + 1.4 + math.random() * 1.4
+					if b.out <= 0 then
 						local from = b.at + Vector3.new(0, 3, 0)
 						local aim = target + Vector3.new(0, 1, 0)
-						if (aim - from).Magnitude < 50 then
+						local dist = (aim - from).Magnitude
+						local clear = false
+						if dist < 55 then
 							rayParams.FilterDescendantsInstances = { b.model :: Instance }
 							local los = workspace:Raycast(from, aim - from, rayParams)
-							local clear = los == nil or (g.plr.Character ~= nil and los.Instance:IsDescendantOf(g.plr.Character :: Instance))
+							clear = los == nil or (g.plr.Character ~= nil and los.Instance:IsDescendantOf(g.plr.Character :: Instance))
+						end
+						-- reaction time: a bot has to see you for half a second before it can start a shot
+						b.seen = if clear then b.seen + dt else 0
+						if b.windup == 0 and clear and b.seen >= 0.5 and now >= b.nextShot then
+							b.windup = now + 0.45 -- the visor flashes yellow: a warning you can dodge
+							b.visor.Color = YELLOW
+						elseif b.windup > 0 and now >= b.windup then
+							b.windup = 0
+							b.visor.Color = CYAN
+							b.nextShot = now + (1.5 + rnd() * 1.3) / diff
 							if clear then
-								local lucky = math.random() < 0.35 -- bots miss a lot
-								if lucky and now >= g.slowUntil then
+								local chance = BotBrain.hitChance(dist, playerSpeed, diff)
+								if rnd() < chance and now >= g.slowUntil then
 									beam(from, aim, RED)
 									g.tagged += 1
 									g.slowUntil = now + 1.5
-									g.plr:SetAttribute("Coach", "⚡ ZAP! A bot tagged you. Slowed for a moment. Take cover!")
+									g.plr:SetAttribute("Coach", "⚡ ZAP! A bot tagged you. Tip: when a visor flashes YELLOW, that bot is about to fire: move!")
 								else
-									beam(from, aim + Vector3.new(math.random(-3, 3), math.random(1, 3), math.random(-3, 3)), RED)
+									beam(from, aim + Vector3.new(rng:NextInteger(-3, 3), rng:NextInteger(1, 3), rng:NextInteger(-3, 3)), RED)
 								end
 							end
 						end

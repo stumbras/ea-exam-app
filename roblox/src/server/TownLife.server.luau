@@ -8,6 +8,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RoadGraph = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("RoadGraph"))
+local BotBrain = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BotBrain"))
 
 local GROUND = 2
 local folder = Instance.new("Folder")
@@ -32,7 +33,14 @@ local function part(parent: Instance, name: string, size: Vector3, offset: CFram
 end
 
 -- A walker follows a path of points; `lane` shifts it to the right of its direction of travel.
-type Walker = { model: Model, path: { Vector3 }, k: number, pos: Vector3, speed: number, maxSpeed: number, lane: number, lift: number, kind: string }
+-- build 106: smarter town (BotBrain): cars keep a safe gap that grows with speed, slow into bends and
+-- near people, light their brake lights, and find another way if traffic is stuck. Townsfolk stop
+-- and turn to face you, greet you by name, remember you, and never tell you the same fact twice
+-- until you have heard them all.
+type Walker = {
+	model: Model, path: { Vector3 }, k: number, pos: Vector3, speed: number, maxSpeed: number, lane: number, lift: number, kind: string,
+	stuck: number, faceAt: Vector3?, tail: BasePart?, specialty: number,
+}
 
 local function randomStreetPoint(): Vector3
 	local s = RoadGraph.STREETS[math.random(1, #RoadGraph.STREETS)]
@@ -90,8 +98,15 @@ for i = 1, 8 do
 	local start = randomStreetPoint()
 	table.insert(cars, {
 		model = makeTrafficCar(CAR_COLORS[(i - 1) % #CAR_COLORS + 1]),
-		path = newPath(start), k = 1, pos = start, speed = 0, maxSpeed = 18 + (i % 3) * 3, lane = 3.6, lift = 0, kind = "car",
+		path = newPath(start), k = 1, pos = start, speed = 0, maxSpeed = 18 + (i % 3) * 3, lane = 3.6, lift = 0, kind = "car", stuck = 0, specialty = 0,
 	})
+end
+
+for _, w in cars do
+	local tail = w.model:FindFirstChild("Tail")
+	if tail and tail:IsA("BasePart") then
+		w.tail = tail
+	end
 end
 
 -- ---------- Townsfolk ----------
@@ -147,7 +162,7 @@ local folk: { Walker } = {}
 for i = 1, 8 do
 	local start = randomStreetPoint()
 	table.insert(folk, {
-		model = makeFolk(i), path = newPath(start), k = 1, pos = start, speed = 5, maxSpeed = 5, lane = 9, lift = 0, kind = "folk",
+		model = makeFolk(i), path = newPath(start), k = 1, pos = start, speed = 5, maxSpeed = 5, lane = 9, lift = 0, kind = "folk", stuck = 0, specialty = i,
 	})
 end
 
@@ -156,22 +171,37 @@ local function rightOf(dir: Vector3): Vector3
 	return Vector3.new(-dir.Z, 0, dir.X)
 end
 
-local function blockedAhead(w: Walker, at: Vector3, dir: Vector3, roots: { Vector3 }): boolean
-	local reach = if w.kind == "car" then 13 else 3
+-- distance to the nearest thing in this walker's lane ahead (math.huge if none), and whether a
+-- person is close to the road ahead (cars slow down for them)
+local function lookAhead(w: Walker, at: Vector3, dir: Vector3, roots: { Vector3 }, people: { Vector3 }): (number, boolean)
+	local reach = if w.kind == "car" then 40 else 4
+	local half = if w.kind == "car" then 4 else 1.6
+	local gap = math.huge
 	for _, r in roots do
 		local d = Vector3.new(r.X - at.X, 0, r.Z - at.Z)
 		local along = d:Dot(dir)
-		if along > 0 and along < reach and math.abs(d:Dot(rightOf(dir))) < (if w.kind == "car" then 4 else 1.6) then
-			return true
+		if along > 0 and along < reach and math.abs(d:Dot(rightOf(dir))) < half and along < gap then
+			gap = along
 		end
 	end
-	return false
+	local caution = false
+	if w.kind == "car" then
+		for _, r in people do
+			local d = Vector3.new(r.X - at.X, 0, r.Z - at.Z)
+			local along = d:Dot(dir)
+			if along > 0 and along < 24 and math.abs(d:Dot(rightOf(dir))) < 9 then
+				caution = true
+			end
+		end
+	end
+	return gap, caution
 end
 
 local said: { [Player]: number } = {}
-local factIndex = 0
+local met: { [Player]: { [number]: boolean } } = {} -- which robots this player has met
+local heardFacts: { [Player]: { [number]: boolean } } = {}
 
-local function step(w: Walker, dt: number, roots: { Vector3 })
+local function step(w: Walker, dt: number, roots: { Vector3 }, people: { Vector3 }, trafficOnly: { Vector3 })
 	local target = w.path[w.k + 1]
 	if not target then
 		w.path = newPath(w.pos)
@@ -186,13 +216,50 @@ local function step(w: Walker, dt: number, roots: { Vector3 })
 	end
 	local dir = d.Unit
 	local at = w.pos + rightOf(dir) * w.lane
-	local stop = blockedAhead(w, at, dir, roots)
-	local want = if stop then 0 else w.maxSpeed
+	local gap, caution = lookAhead(w, at, dir, roots, people)
+	local want
+	if w.kind == "car" then
+		-- the bend after this point
+		local after = w.path[w.k + 2]
+		local turn = 0
+		if after then
+			local n = after - target
+			turn = BotBrain.turnAngle(dir.X, dir.Z, n.X, n.Z)
+		end
+		want = BotBrain.carSpeed(w.maxSpeed, gap, turn, d.Magnitude, caution)
+		-- stuck behind other traffic (not a person) for a while: find another way
+		if want < 0.5 then
+			w.stuck += dt
+			local byTraffic = select(1, lookAhead(w, at, dir, trafficOnly, {})) < 8
+			if w.stuck > 5 and byTraffic then
+				w.stuck = 0
+				w.path = newPath(w.pos)
+				w.k = 1
+			end
+		else
+			w.stuck = 0
+		end
+		if w.tail then -- brake lights
+			local braking = want < w.speed - 0.5
+			w.tail.Color = if braking then Color3.fromRGB(255, 40, 40) else Color3.fromRGB(150, 30, 30)
+		end
+	else
+		-- townsfolk: stop while chatting to someone
+		want = if gap < 3 or w.faceAt then 0 else w.maxSpeed
+	end
+	local stop = want < 0.5
 	w.speed += (want - w.speed) * math.min(1, dt * (if stop then 6 else 1.5))
 	w.pos += dir * math.min(d.Magnitude, w.speed * dt)
 	at = w.pos + rightOf(dir) * w.lane
 	local bob = if w.kind == "folk" and w.speed > 1 then math.abs(math.sin(os.clock() * 8)) * 0.25 else 0
-	w.model:PivotTo(CFrame.lookAt(at + Vector3.new(0, bob, 0), at + dir))
+	local look = at + dir
+	if w.faceAt then
+		local f = Vector3.new(w.faceAt.X, at.Y, w.faceAt.Z)
+		if (f - at).Magnitude > 0.5 then
+			look = f
+		end
+	end
+	w.model:PivotTo(CFrame.lookAt(at + Vector3.new(0, bob, 0), look))
 end
 
 task.spawn(function()
@@ -219,46 +286,76 @@ task.spawn(function()
 				end
 			end
 		end
+		local people = table.clone(roots)
+		local traffic: { Vector3 } = {}
 		for _, w in cars do
-			table.insert(roots, w.model:GetPivot().Position)
+			local p = w.model:GetPivot().Position
+			table.insert(roots, p)
+			table.insert(traffic, p)
 		end
 		for _, w in cars do
 			-- leave this car's own spot out of its check
 			local own = w.model:GetPivot().Position
-			local others = {}
+			local others, otherTraffic = {}, {}
 			for _, r in roots do
 				if (r - own).Magnitude > 0.5 then
 					table.insert(others, r)
 				end
 			end
-			step(w, dt, others)
+			for _, r in traffic do
+				if (r - own).Magnitude > 0.5 then
+					table.insert(otherTraffic, r)
+				end
+			end
+			step(w, dt, others, people, otherTraffic)
 		end
 		for _, w in folk do
-			step(w, dt, {})
+			step(w, dt, people, {}, {})
 		end
 	end
 end)
 
--- Townsfolk say hello with a fact when you walk up (once every 25 s per player).
+-- Townsfolk turn to face anyone close, and say hello with a fact when you walk up (one fact every
+-- 25 s per player). They greet you by name, remember you, and each robot has its own favourite facts.
+local function robotName(w: Walker): string
+	local gui = w.model.PrimaryPart and w.model.PrimaryPart:FindFirstChildWhichIsA("BillboardGui")
+	local label = gui and gui:FindFirstChildWhichIsA("TextLabel")
+	return if label then label.Text else "Robot"
+end
 task.spawn(function()
 	while true do
-		task.wait(0.5)
+		task.wait(0.3)
 		local now = os.clock()
+		local roots: { [Player]: Vector3 } = {}
 		for _, plr in Players:GetPlayers() do
 			local char = plr.Character
 			local root = char and char:FindFirstChild("HumanoidRootPart")
-			if root and root:IsA("BasePart") and not plr:GetAttribute("OnJob") and (said[plr] or 0) < now then
-				for _, w in folk do
-					if (w.model:GetPivot().Position - root.Position).Magnitude < 7 then
-						said[plr] = now + 25
-						factIndex += 1
-						local gui = w.model.PrimaryPart and w.model.PrimaryPart:FindFirstChildWhichIsA("BillboardGui")
-						local label = gui and gui:FindFirstChildWhichIsA("TextLabel")
-						local name = if label then label.Text else "Robot"
-						plr:SetAttribute("Coach", "🤖 " .. name .. ": Hi! Did you know? " .. FACTS[(factIndex - 1) % #FACTS + 1])
-						break
-					end
+			if root and root:IsA("BasePart") then
+				roots[plr] = root.Position
+			end
+		end
+		for _, w in folk do
+			local me = w.model:GetPivot().Position
+			local closest, closestD = nil, 10
+			for plr, r in roots do
+				local dd = (r - me).Magnitude
+				if dd < closestD then
+					closest, closestD = plr, dd
 				end
+			end
+			w.faceAt = if closest then roots[closest] else nil
+			if closest and closestD < 7 and not closest:GetAttribute("OnJob") and (said[closest] or 0) < now then
+				said[closest] = now + 25
+				local name = robotName(w)
+				local metList = met[closest] or {}
+				met[closest] = metList
+				local hello = if metList[w.specialty] then "Welcome back, " .. closest.DisplayName .. "!" else "Hi " .. closest.DisplayName .. ", I'm " .. name .. "!"
+				metList[w.specialty] = true
+				local heard = heardFacts[closest] or {}
+				heardFacts[closest] = heard
+				-- each robot starts from its own part of the list, so they feel different
+				local k = BotBrain.nextFact(heard, #FACTS, (w.specialty - 1) * 3 + 1)
+				closest:SetAttribute("Coach", "🤖 " .. name .. ": " .. hello .. " Did you know? " .. FACTS[k])
 			end
 		end
 	end
@@ -266,4 +363,6 @@ end)
 
 Players.PlayerRemoving:Connect(function(plr)
 	said[plr] = nil
+	met[plr] = nil
+	heardFacts[plr] = nil
 end)
