@@ -457,7 +457,9 @@ end
 
 -- What to go to right now.
 local function target(): (Vector3?, string?, Color3)
-	if player:GetAttribute("OnJob") then
+	-- build 124: minigames and rides (Shoot Hoops, beach games) put their score in GoText with
+	-- InRide instead of OnJob; the plan line used to cover it (Mac play test)
+	if player:GetAttribute("OnJob") or player:GetAttribute("InRide") then
 		local text = player:GetAttribute("GoText")
 		if text then
 			return player:GetAttribute("GoTo"), text, player:GetAttribute("GoColor") or GOLD
@@ -468,7 +470,11 @@ local function target(): (Vector3?, string?, Color3)
 	end
 	local planTo = player:GetAttribute("PlanTo")
 	if planTo and not player:GetAttribute("GpsOff") then
-		return planTo, "⭐ Today's plan: go to " .. tostring(player:GetAttribute("PlanText")), GOLD
+		local planText = tostring(player:GetAttribute("PlanText"))
+		if string.sub(planText, 1, #"📍") == "📍" then
+			return planTo, planText, GOLD -- build 124: a city's "📍 Next: ..." (WorldCities) reads as is
+		end
+		return planTo, "⭐ Today's plan: go to " .. planText, GOLD
 	end
 	return nil, nil, GOLD
 end
@@ -529,7 +535,8 @@ RunService.RenderStepped:Connect(function()
 
 	local at, text, color = target()
 	local now = os.clock()
-	if now < flashUntil then
+	local flashing = now < flashUntil
+	if flashing then
 		text = flashText -- build 89: show how a job ended (chase lost, battle score) for a few seconds
 	end
 	if pick and (Vector3.new(pos.X, 0, pos.Z) - Vector3.new(pick.at.X, 0, pick.at.Z)).Magnitude < 12 then
@@ -541,7 +548,7 @@ RunService.RenderStepped:Connect(function()
 	end
 	goal.Visible = text ~= nil and not hide
 	if text then
-		local far = if at then math.floor((Vector3.new(pos.X, 0, pos.Z) - Vector3.new(at.X, 0, at.Z)).Magnitude) else nil
+		local far = if at and not flashing then math.floor((Vector3.new(pos.X, 0, pos.Z) - Vector3.new(at.X, 0, at.Z)).Magnitude) else nil
 		goal.Text = text .. (if far and far > 15 then "  ·  " .. far .. " m" else "")
 		goalStroke.Color = color
 	end

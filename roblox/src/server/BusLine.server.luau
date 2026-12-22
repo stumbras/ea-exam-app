@@ -234,13 +234,23 @@ local function gapAhead(cf: CFrame): number
 			end
 		end
 	end
-	for _, name in { "CityCars", "TownLife" } do
-		local f = workspace:FindFirstChild(name)
-		if f then
-			for _, m in f:GetChildren() do
-				if m:IsA("Model") then
-					table.insert(pts, m:GetPivot().Position)
-				end
+	local cityCars = workspace:FindFirstChild("CityCars")
+	if cityCars then
+		for _, m in cityCars:GetChildren() do
+			if m:IsA("Model") then
+				table.insert(pts, m:GetPivot().Position)
+			end
+		end
+	end
+	-- build 124 (Mac play test): a robot car that ended up INSIDE the bus body (same spot as the
+	-- bus on Ocean Drive) blocked it forever, and the car waited for the bus: both stuck, traffic
+	-- queued behind. Robot traffic and townsfolk only count when they are in front of the bus.
+	local robots: { Vector3 } = {}
+	local townLife = workspace:FindFirstChild("TownLife")
+	if townLife then
+		for _, m in townLife:GetChildren() do
+			if m:IsA("Model") then
+				table.insert(robots, m:GetPivot().Position)
 			end
 		end
 	end
@@ -251,6 +261,14 @@ local function gapAhead(cf: CFrame): number
 		local along = rel:Dot(look)
 		local side = math.abs(rel:Dot(right))
 		if side < 4.8 and along > -9 and along < 26 then
+			gap = math.min(gap, along - 9.5)
+		end
+	end
+	for _, q in robots do
+		local rel = q - cf.Position
+		local along = rel:Dot(look)
+		local side = math.abs(rel:Dot(right))
+		if side < 4.8 and along > 8 and along < 26 then
 			gap = math.min(gap, along - 9.5)
 		end
 	end

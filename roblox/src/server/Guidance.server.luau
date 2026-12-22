@@ -103,6 +103,11 @@ task.spawn(function()
 			if index <= #PLAN and root and root:IsA("BasePart") then
 				local zone = PLAN[index]
 				local away = Vector3.new(root.Position.X - zone.pos.X, 0, root.Position.Z - zone.pos.Z).Magnitude
+				-- build 124 (Mac play test): in Manila, London or Cape Town (city islands east of x 450) the
+				-- plan kept pointing to the Car Park 800 m across the sea, and during Shoot Hoops / beach
+				-- games / rides the reminder covered the score. WorldCities sets PlanTo to the next city place.
+				local abroad = root.Position.X > 450
+				local busy = abroad or plr:GetAttribute("InRide") or plr:GetAttribute("OnTrain")
 				if away < 12 then
 					index += 1
 					plr:SetAttribute("PlanStep", index)
@@ -112,7 +117,7 @@ task.spawn(function()
 						tickets(plr).Value += 5
 						plr:SetAttribute("Coach", "TODAY'S PLAN DONE! All " .. #PLAN .. " places visited. +5 bonus tickets. Explore freely.")
 					end
-				elseif not plr:GetAttribute("OnJob") and (spoke[plr] or 0) <= now then
+				elseif not plr:GetAttribute("OnJob") and not busy and (spoke[plr] or 0) <= now then
 					local quietFor = now - (lastCoach[plr] or -math.huge)
 					if quietFor < QUIET then
 						spoke[plr] = now + (QUIET - quietFor)
@@ -122,13 +127,14 @@ task.spawn(function()
 					end
 				end
 				-- Build 79: the plan's next place for the GPS line (GPS.client.luau). Missions use GoTo.
-				if index <= #PLAN then
+				-- abroad: leave the city's own PlanTo / PlanText alone
+				if not abroad and index <= #PLAN then
 					local zone = PLAN[index]
 					if plr:GetAttribute("PlanText") ~= zone.name then
 						plr:SetAttribute("PlanTo", zone.pos)
 						plr:SetAttribute("PlanText", zone.name)
 					end
-				else
+				elseif not abroad then
 					plr:SetAttribute("PlanTo", nil)
 					plr:SetAttribute("PlanText", nil)
 				end
