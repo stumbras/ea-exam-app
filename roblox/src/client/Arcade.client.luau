@@ -256,11 +256,7 @@ RunService.RenderStepped:Connect(function(dt)
 	if mode == "off" or not current then
 		return
 	end
-	if mode == "ready" then
-		if pressed.a then
-			start()
-		end
-	elseif mode == "over" then
+	if mode == "ready" or mode == "over" then
 		if pressed.a then
 			start()
 		end
