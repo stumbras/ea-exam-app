@@ -226,9 +226,12 @@ beamPart.Transparency = 0.4
 billboard(beamPart, "LIGHTHOUSE", Color3.new(1, 1, 1), Vector2.new(160, 36), 8, 250)
 factStone(florida, Vector3.new(165, GROUND - 2, -655), "Lighthouse", "Lighthouses flash so ships at night know where the rocks and the coast are. Each one has its own flash pattern.", Color3.fromRGB(220, 38, 38))
 -- Swamp with a friendly alligator statue
-terrain:FillBlock(CFrame.new(-130, -2, -620), Vector3.new(64, 4, 44), Enum.Material.Water)
+-- build 98: dig a basin first, then water 2 studs below the grass, so the swamp shows as water
+-- (Mac test: at grass level it looked like grass and the airboat drove on it).
+terrain:FillBlock(CFrame.new(-130, 0, -620), Vector3.new(64, 8, 44), Enum.Material.Air)
+terrain:FillBlock(CFrame.new(-130, -4, -620), Vector3.new(64, 4, 44), Enum.Material.Water)
 do
-	local g = Vector3.new(-130, GROUND - 1.4, -620)
+	local g = Vector3.new(-130, GROUND - 3.6, -620) -- alligator half in the water
 	part(florida, "GatorBody", Vector3.new(3, 1.4, 12), CFrame.new(g), Color3.fromRGB(63, 98, 18), Enum.Material.Slate, true)
 	part(florida, "GatorHead", Vector3.new(2.4, 1, 4), CFrame.new(g + Vector3.new(0, 0.1, -7.5)), Color3.fromRGB(77, 124, 15), Enum.Material.Slate, true)
 	part(florida, "GatorTail", Vector3.new(1.2, 0.8, 7), CFrame.new(g + Vector3.new(0, -0.2, 9)), Color3.fromRGB(63, 98, 18), Enum.Material.Slate, true)

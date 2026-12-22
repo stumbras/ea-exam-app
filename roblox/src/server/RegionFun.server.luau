@@ -288,7 +288,7 @@ end)
 -- FLORIDA: Airboat swamp tour (build 93). A short ride around the swamp past the alligator,
 -- with Everglades facts on the way. Riders are held on the boat like the ferry, so nobody falls in.
 -- ======================================================================
-local SWAMP = Vector3.new(-130, 0, -620) -- swamp water (WorldRegions fills x -162..-98, z -642..-598)
+local SWAMP = Vector3.new(-130, -2, -620) -- swamp water surface (WorldRegions: x -162..-98, z -642..-598, surface y -2 since build 98)
 local RX, RZ = 24, 15 -- oval route, wide of the alligator statue in the middle
 local boat = Instance.new("Model")
 boat.Name = "Airboat"
@@ -300,8 +300,8 @@ part(boat, "Flag", Vector3.new(0.2, 1.6, 2.4), CFrame.new(0, 7.6, 5), Color3.fro
 boat.PrimaryPart = hull
 billboard(hull, "🐊 AIRBOAT", Color3.fromRGB(190, 242, 100), 6, 140)
 local function boatAt(a: number): CFrame
-	local p = SWAMP + Vector3.new(math.cos(a) * RX, 0.7, math.sin(a) * RZ)
-	local ahead = SWAMP + Vector3.new(math.cos(a + 0.05) * RX, 0.7, math.sin(a + 0.05) * RZ)
+	local p = SWAMP + Vector3.new(math.cos(a) * RX, 0.4, math.sin(a) * RZ)
+	local ahead = SWAMP + Vector3.new(math.cos(a + 0.05) * RX, 0.4, math.sin(a + 0.05) * RZ)
 	return CFrame.lookAt(p, ahead)
 end
 -- the boat parts were placed around the origin: move the model to its dock spot
@@ -309,7 +309,7 @@ boat:PivotTo(boatAt(math.pi))
 boat.Parent = folder
 
 local DOCK = SWAMP + Vector3.new(-RX - 12, 0, 0)
-part(folder, "AirboatDock", Vector3.new(12, 1, 6), CFrame.new(DOCK + Vector3.new(2, 1.2, 0)), Color3.fromRGB(161, 98, 7), Enum.Material.WoodPlanks, true)
+part(folder, "AirboatDock", Vector3.new(12, 1, 6), CFrame.new(DOCK + Vector3.new(2, 1.8, 0)), Color3.fromRGB(161, 98, 7), Enum.Material.WoodPlanks, true) -- top a little above the grass
 local dockPost = part(folder, "AirboatPost", Vector3.new(0.8, 5, 0.8), CFrame.new(DOCK + Vector3.new(-3, 3.5, -2.6)), Color3.fromRGB(120, 72, 32), Enum.Material.Wood, true)
 billboard(dockPost, "🐊 SWAMP AIRBOAT TOUR", Color3.fromRGB(190, 242, 100), 4, 140)
 
@@ -446,9 +446,9 @@ do
 		libAnswer[plr] = k
 		local item = QUIZ[k]
 		local choices = { item.a, item.wrong[1], item.wrong[2], item.wrong[3] }
-		local shift = (k * 3 + os.time()) % 4
-		for _ = 1, shift do
-			table.insert(choices, 1, table.remove(choices))
+		for i = #choices, 2, -1 do
+			local j = math.random(1, i)
+			choices[i], choices[j] = choices[j], choices[i]
 		end
 		openEv:FireClient(plr, { kind = "ask", title = "🗽 Lady Liberty asks", body = item.q, token = "libq:" .. k, choices = choices })
 	end)
@@ -587,11 +587,18 @@ do
 		local p = PUZZLES[cur]
 		chessAnswer[plr] = cur
 		local choices = { p.answer, p.wrong[1], p.wrong[2], p.wrong[3] }
-		local shift = (cur + os.time()) % 4
-		for _ = 1, shift do
-			table.insert(choices, 1, table.remove(choices))
+		for i = #choices, 2, -1 do
+			local j = math.random(1, i)
+			choices[i], choices[j] = choices[j], choices[i]
 		end
-		openEv:FireClient(plr, { kind = "ask", title = "♟️ " .. p.title, body = "Look at the big board (White pieces are white, Black pieces are dark; files a to h from left to right, rows 1 to 8 going away from you). Which move is CHECKMATE?", token = "chessq:" .. cur, choices = choices })
+		-- build 98: the panel covers the board (Mac test), so the question also says where every piece is
+		local white, black = {}, {}
+		local NAMES = { P = "pawn", N = "knight", R = "rook", Q = "queen", K = "king" }
+		for _, pc in p.pieces do
+			table.insert(if pc.white then white else black, (NAMES[pc.kind] or "?") .. " " .. pc.at)
+		end
+		local body = "White: " .. table.concat(white, ", ") .. ". Black: " .. table.concat(black, ", ") .. ". The same position is on the big board. Which move is CHECKMATE?"
+		openEv:FireClient(plr, { kind = "ask", title = "♟️ " .. p.title, body = body, token = "chessq:" .. cur, choices = choices })
 	end)
 	local busy = false
 	answerEv.OnServerEvent:Connect(function(plr, token, choice)

@@ -325,7 +325,9 @@ end
 local function shuffled(list: { string }): { string }
 	local out = table.clone(list)
 	for i = #out, 2, -1 do
-		local j = rand(i) + 1
+		-- build 98: math.random, not rand(). rand() is the fixed-seed LCG for the building layout, and its
+		-- low bits repeat (seed % n), so the right answer landed on the same button every time (Mac test).
+		local j = math.random(1, i)
 		out[i], out[j] = out[j], out[i]
 	end
 	return out
