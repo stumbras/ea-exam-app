@@ -40,6 +40,7 @@ MapPoints.list = {
 	{ name = "Statue of Liberty", icon = "🗽", x = -745, z = 316, color = rgb(118, 183, 155), mission = true, tip = "New York: answer Lady Liberty's questions" },
 	{ name = "Chess Park", icon = "♟️", x = -595, z = 594, color = rgb(238, 238, 210), mission = true, tip = "New York: checkmate in 1 puzzles" },
 	{ name = "Planet Walk", icon = "🪐", x = -191, z = -480, color = rgb(253, 224, 71), mission = true, tip = "Florida: visit the planets in order" },
+	{ name = "Pet Park", icon = "🐾", x = 111, z = -58, color = rgb(180, 120, 60), mission = true, tip = "Adopt a dog or a cat for free" },
 	{ name = "Miami Beach", icon = "🌴", x = 212, z = -555, color = rgb(244, 114, 182), mission = true, tip = "Florida: beach safety quiz, sea turtles" },
 	{ name = "California Beach", icon = "🏄", x = -200, z = 428, color = rgb(56, 189, 248), mission = true, tip = "California: tide pool creatures" },
 	{ name = "Ferry", icon = "⛴️", x = 243, z = -30, color = rgb(37, 99, 235), mission = true, tip = "Boat to Tropical Island (at the airport)" },

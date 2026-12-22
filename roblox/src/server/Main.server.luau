@@ -73,6 +73,7 @@ type Profile = {
 	owned: { [string]: boolean }?,
 	stamps: { [string]: boolean }?, -- build 88: Travel Passport (Passport.server.luau)
 	equip: { [string]: any }?,
+	pet: { [string]: any }?, -- build 107: Pet_ attributes (Pets.server.luau): kind, names, happiness, trick skills
 }
 local profiles: { [Player]: Profile } = {}
 local rounds: { [Player]: any } = {}
@@ -178,6 +179,14 @@ local function collectApp(plr: Player, p: Profile)
 		end
 	end
 	p.stamps = stamps
+	-- build 107: pets (every attribute starting Pet_ that is a number, string or true/false)
+	local pet = {}
+	for k, v in plr:GetAttributes() do
+		if string.sub(k, 1, 4) == "Pet_" and (type(v) == "number" or type(v) == "string" or type(v) == "boolean") then
+			pet[string.sub(k, 5)] = v
+		end
+	end
+	p.pet = pet
 	p.equip = {
 		paint = plr:GetAttribute("Equip_Paint"),
 		pet = plr:GetAttribute("Equip_Pet"),
@@ -212,6 +221,12 @@ local function restoreApp(plr: Player, p: Profile)
 	for id in p.stamps or {} do
 		plr:SetAttribute("Stamp_" .. id, true)
 	end
+	for k, v in p.pet or {} do
+		if type(k) == "string" and (type(v) == "number" or type(v) == "string" or type(v) == "boolean") then
+			plr:SetAttribute("Pet_" .. k, v)
+		end
+	end
+	plr:SetAttribute("PetLoaded", true) -- build 107: Pets.server.luau waits for this before showing the pet
 	local equip = p.equip or {}
 	if type(equip.paint) == "string" then
 		plr:SetAttribute("Equip_Paint", equip.paint)
