@@ -263,7 +263,7 @@ closeBtn.BackgroundColor3 = Color3.fromRGB(239, 68, 68)
 closeBtn.TextColor3 = Color3.new(1, 1, 1)
 closeBtn.Font = Enum.Font.FredokaOne
 closeBtn.TextSize = 22
-closeBtn.Text = "✕"
+closeBtn.Text = "X"
 closeBtn.ZIndex = 11
 closeBtn.Parent = phone
 corner(closeBtn, UDim.new(0, 10))

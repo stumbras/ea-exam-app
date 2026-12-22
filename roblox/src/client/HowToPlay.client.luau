@@ -70,7 +70,8 @@ local LINES = {
 	{ "🗺️", "BIG MAP: Florida (airboat, shells), California (gold, quake drill), Colorado (dino dig, chairlift), New York. Bridges or 🚇 subway." },
 	{ "🎯", "LASER TAG: orange pad = battle the bots with a blaster. Green pad = tag the right answer." },
 	-- Build 103: the newer places
-	{ "🏖️", "NEW: Miami and California beaches, Chess Park puzzles, Planet Walk (Florida)." },
+	{ "🏖️", "NEW: beaches (tap PLAY on the score post), Ferris wheel, Chess Park, Planet Walk, landmarks to find (8 in each place)." },
+	{ "🚌", "GET AROUND: bus shelters, scooter stands, train stations, World Airport (Manila, London, Cape Town). Arcade in New York. Pets: P key." },
 	{ "🚀", "RIDE the rocket, fly a plane at the airport, take the ferry, climb the Sky Tower quiz elevator." },
 	{ "🛍️", "SPEND TICKETS at the Ticket Shop (by the plaza): car paint, pets, trail. 🛂 Passport = stamps." },
 	{ "🧠", "BATTLE button = quiz fight. STUDY button = quiz. Right answers = tickets and XP." },

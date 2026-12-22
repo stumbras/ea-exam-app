@@ -165,7 +165,7 @@ local function close()
 	Hud.set("Arcade", false)
 end
 Hud.bind("Arcade", close)
-button("✕", UDim2.fromScale(0.86, 0.015), nil, close).Size = UDim2.fromScale(0.1, 0.06)
+button("X", UDim2.fromScale(0.86, 0.015), nil, close).Size = UDim2.fromScale(0.1, 0.06)
 
 local function showReady()
 	mode = "ready"
@@ -213,8 +213,8 @@ UserInputService.InputBegan:Connect(function(io)
 	local k = KEYS[io.KeyCode]
 	if k then
 		press(k, true)
-	elseif io.KeyCode == Enum.KeyCode.Escape then
-		close()
+	elseif io.KeyCode == Enum.KeyCode.Escape or io.KeyCode == Enum.KeyCode.X or io.KeyCode == Enum.KeyCode.Backspace then
+		close() -- build 119: Esc also opens the Roblox menu, so X and Backspace exit too
 	end
 end)
 UserInputService.InputEnded:Connect(function(io)
@@ -282,7 +282,7 @@ RunService.RenderStepped:Connect(function(dt)
 			scoreEv:FireServer(current.id, state.score)
 			local t = Arcade.tickets(current.id, state.score)
 			msg.Visible = true
-			msg.Text = "GAME OVER\n\nScore " .. state.score .. (if t > 0 then "  (+" .. t .. " tickets)" else "") .. "\n\n" .. current.fact .. "\n\nA = play again   ✕ = exit"
+			msg.Text = "GAME OVER\n\nScore " .. state.score .. (if t > 0 then "  (+" .. t .. " tickets)" else "") .. "\n\n" .. current.fact .. "\n\nA = play again   X = exit"
 		end
 	end
 	if mode ~= "play" then

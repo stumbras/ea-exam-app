@@ -326,7 +326,7 @@ RunService.Heartbeat:Connect(function(dt)
 	local nextI, nextD = 1, math.huge
 	for i, ss in stopS do
 		local d = (ss - s) % TOTAL
-		if d > 0.5 and d < nextD then
+		if d > 0.05 and d < nextD then -- build 119: was 0.5, wider than the 0.3 catch below, so the slow bus slid past every stop
 			nextI, nextD = i, d
 		end
 	end

@@ -132,7 +132,7 @@ closeX.BackgroundColor3 = Color3.fromRGB(239, 68, 68)
 closeX.TextColor3 = Color3.new(1, 1, 1)
 closeX.Font = Enum.Font.FredokaOne
 closeX.TextSize = 22
-closeX.Text = "✕"
+closeX.Text = "X" -- build 119: FredokaOne has no ✕ glyph, the button showed blank
 closeX.Parent = header
 local closeCorner = Instance.new("UICorner")
 closeCorner.CornerRadius = UDim.new(0, 10)
@@ -159,6 +159,18 @@ local function layoutBody()
 	list.Size = UDim2.new(1, -24, 1, -(top + 8))
 end
 frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutBody)
+
+-- build 119 (Mac play test): picking a train stop, bus stop or flight, or sending the pet on
+-- fetch / find treasure / agility, left the menu open over the ride or the pet's run.
+local CLOSE_PREFIXES = { "go:", "train:go", "bus:go", "fly:", "pet:fetch", "pet:find", "pet:agility", "pet:route" }
+local function closesPanel(action: string): boolean
+	for _, pre in CLOSE_PREFIXES do
+		if string.sub(action, 1, #pre) == pre then
+			return true
+		end
+	end
+	return false
+end
 
 openEv.OnClientEvent:Connect(function(data)
 	if type(data) ~= "table" then
@@ -190,8 +202,8 @@ openEv.OnClientEvent:Connect(function(data)
 				local action = item.action
 				addButton(tostring(item.label or "Open"), function()
 					press:FireServer(action)
-					if string.sub(action, 1, 3) == "go:" then
-						hide() -- build 85: travel choices (subway) close the panel
+					if closesPanel(action) then
+						hide() -- build 85/119: travel and pet-outing choices close the panel
 					end
 				end)
 			end
