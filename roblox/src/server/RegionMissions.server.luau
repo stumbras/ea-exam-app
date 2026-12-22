@@ -115,7 +115,7 @@ local SHELL_FACTS = {
 type Shell = { part: BasePart, home: Vector3, away: number }
 local shells: { Shell } = {}
 for i = 0, 9 do
-	local at = Vector3.new(-180 + i * 36, GROUND - 1.2, -672 - (i % 3) * 5)
+	local at = Vector3.new(-180 + i * 36, GROUND + 0.5, -672 - (i % 3) * 5) -- build 105: on the grass (surface y 2), were under it
 	local s = part(folder, "Seashell", Vector3.new(1.6, 1.2, 1.6), CFrame.new(at), if i % 3 == 0 then Color3.fromRGB(253, 186, 116) elseif i % 3 == 1 then Color3.fromRGB(251, 207, 232) else Color3.new(1, 1, 1), Enum.Material.Marble, false)
 	s.Shape = Enum.PartType.Ball
 	local glow = Instance.new("PointLight")
@@ -204,7 +204,7 @@ answerEv.OnServerEvent:Connect(function(plr, token, choice)
 end)
 
 -- Earthquake Drill: a small quake lab with a table to hide under
-local QUAKE = Vector3.new(60, GROUND - 2, 525)
+local QUAKE = Vector3.new(60, GROUND, 525) -- build 105: was GROUND - 2, which put the lab floor under the grass (surface y 2)
 local quakeFloor = part(folder, "QuakeFloor", Vector3.new(24, 0.6, 18), CFrame.new(QUAKE + Vector3.new(0, 0.3, 0)), Color3.fromRGB(226, 232, 240), smooth, true)
 local shakers: { { part: BasePart, home: CFrame } } = {}
 local function shaker(p: BasePart)
