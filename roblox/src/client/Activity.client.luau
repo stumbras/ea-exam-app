@@ -1,6 +1,7 @@
 -- Activity.client.luau
 -- Career Lab and Genius Shorts screens. The server sends the questions.
 
+local TextService = game:GetService("TextService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -138,20 +139,49 @@ closeCorner.CornerRadius = UDim.new(0, 10)
 closeCorner.Parent = closeX
 closeX.Activated:Connect(hide)
 
+-- build 99: the question area is only as tall as its text, so the answers start right under
+-- it (Mac play test: about 90 px of empty space above the answers on every short question).
+local reading = false
+local function layoutBody()
+	local h = frame.AbsoluteSize.Y
+	if reading or h <= 0 then
+		body.Size = UDim2.new(1, -24, if reading then 0.6 else 0.28, 0)
+		list.Position = UDim2.new(0, 12, if reading then 0.6 else 0.28, 62)
+		list.Size = UDim2.new(1, -24, if reading then 0.4 else 0.72, -70)
+		return
+	end
+	local width = math.max(frame.AbsoluteSize.X - 24, 50)
+	local need = TextService:GetTextSize(body.Text, bodyMax.MaxTextSize, body.Font, Vector2.new(width, 10000)).Y
+	local bodyH = math.clamp(need + 4, 22, math.floor(h * 0.28))
+	body.Size = UDim2.new(1, -24, 0, bodyH)
+	local top = 54 + bodyH + 8
+	list.Position = UDim2.new(0, 12, 0, top)
+	list.Size = UDim2.new(1, -24, 1, -(top + 8))
+end
+frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutBody)
+
 openEv.OnClientEvent:Connect(function(data)
 	if type(data) ~= "table" then
 		return
 	end
+	-- build 99: the same panel sent again while open (Ticket Shop after a buy) keeps its scroll
+	-- place (Mac play test: the shop list jumped back to the top after every buy)
+	local newTitle = tostring(data.title or "Genius Shorts")
+	local keepScroll = frame.Visible and title.Text == newTitle and data.kind == "menu"
+	local oldCanvas = list.CanvasPosition
 	clearList()
-	title.Text = tostring(data.title or "Genius Shorts")
+	title.Text = newTitle
 	body.Text = tostring(data.body or "")
-	local reading = data.kind == "read"
+	reading = data.kind == "read"
 	bodyMax.MaxTextSize = if reading then 26 else 18
 	body.TextYAlignment = if reading then Enum.TextYAlignment.Center else Enum.TextYAlignment.Top
-	body.Size = UDim2.new(1, -24, if reading then 0.6 else 0.28, 0)
-	list.Position = UDim2.new(0, 12, if reading then 0.6 else 0.28, 62)
-	list.Size = UDim2.new(1, -24, if reading then 0.4 else 0.72, -70)
+	layoutBody()
 	list.CanvasPosition = Vector2.zero
+	if keepScroll then
+		task.defer(function()
+			list.CanvasPosition = oldCanvas
+		end)
+	end
 	Hud.claim("activity")
 	frame.Visible = true
 	if data.kind == "menu" and type(data.items) == "table" then

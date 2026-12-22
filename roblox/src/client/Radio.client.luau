@@ -28,6 +28,10 @@ bar.Size = UDim2.new(0.5, 0, 0, 46)
 bar.BackgroundColor3 = NAVY
 bar.BackgroundTransparency = 0.08
 bar.Parent = gui
+-- build 99: never wider than 330 px, so the middle of the screen stays free for button prompts
+local barMax = Instance.new("UISizeConstraint")
+barMax.MaxSize = Vector2.new(330, math.huge)
+barMax.Parent = bar
 local corner = Instance.new("UICorner")
 corner.CornerRadius = UDim.new(0, 14)
 corner.Parent = bar
@@ -279,3 +283,50 @@ end)
 
 Hud.listen(layout)
 show(true)
+
+-- build 99: while a "press E" prompt shows low on the screen, the radio bar steps aside (it hides;
+-- the music keeps playing). Mac play test: Sky Tower and Chess Park prompts sat half under the
+-- bar, so on a phone a kid could tap the radio instead. Moving the prompt itself (UIOffset every
+-- frame) made Roblox redraw it in a loop and it never showed, so the bar moves instead.
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local RunService = game:GetService("RunService")
+local shownPrompts: { [ProximityPrompt]: boolean } = {}
+ProximityPromptService.PromptShown:Connect(function(p)
+	shownPrompts[p] = true
+end)
+ProximityPromptService.PromptHidden:Connect(function(p)
+	shownPrompts[p] = nil
+end)
+local function promptPoint(p: ProximityPrompt): Vector3?
+	local parent = p.Parent
+	if parent and parent:IsA("BasePart") then
+		return parent.Position
+	elseif parent and parent:IsA("Attachment") then
+		return parent.WorldPosition
+	elseif parent and parent:IsA("Model") then
+		return parent:GetPivot().Position
+	end
+	return nil
+end
+RunService.RenderStepped:Connect(function()
+	local cam = workspace.CurrentCamera
+	local low = false
+	if cam and not collapsed then
+		local limit = cam.ViewportSize.Y - 200
+		for p in shownPrompts do
+			local world = if p.Parent then promptPoint(p) else nil
+			if world then
+				local v, onScreen = cam:WorldToViewportPoint(world)
+				if onScreen and v.Y > limit then
+					low = true
+					break
+				end
+			else
+				shownPrompts[p] = nil
+			end
+		end
+	end
+	if bar.Visible == low then
+		bar.Visible = not low
+	end
+end)
