@@ -115,7 +115,7 @@ BUILD.reef = function(m)
 end
 BUILD.hurricane = function(m)
 	m("Hut", Vector3.new(8, 6, 6), at(0, 3, 0), C(230, 226, 214), Enum.Material.Concrete)
-	m("Shutters", Vector3.new(6, 3, 0.3), at(0, 3.5, -3.1), C(110, 120, 130), Enum.Material.CorrugatedSteel)
+	m("Shutters", Vector3.new(6, 3, 0.3), at(0, 3.5, -3.1), C(110, 120, 130), Enum.Material.DiamondPlate)
 	m("MastWind", Vector3.new(0.3, 10, 0.3), at(3.5, 11, 0), C(90, 90, 96), Enum.Material.Metal)
 	m("WindSock", Vector3.new(0.8, 0.8, 3), at(3.5, 15.5, -1.5), C(240, 120, 50), Enum.Material.Fabric, nil, false)
 	-- a spiral storm map on the roof
@@ -373,7 +373,7 @@ BUILD.suitcases = function(m)
 	local cols = { C(120, 80, 50), C(90, 60, 40), C(140, 110, 80), C(70, 80, 90) }
 	for k = 1, 6 do
 		local w = 3 - (k % 3) * 0.4
-		m("Suitcase", Vector3.new(w, 1.4, 2), at(((k - 1) % 3 - 1) * 3.2, 0.7 + math.floor((k - 1) / 3) * 1.5, 0), cols[k % #cols + 1], Enum.Material.Leather)
+		m("Suitcase", Vector3.new(w, 1.4, 2), at(((k - 1) % 3 - 1) * 3.2, 0.7 + math.floor((k - 1) / 3) * 1.5, 0), cols[k % #cols + 1], Enum.Material.Fabric)
 	end
 	m("Trunk", Vector3.new(4, 2.2, 2.4), at(6, 1.1, 0), C(60, 70, 60), Enum.Material.Wood)
 	m("RegistryDesk", Vector3.new(4, 3, 2), at(-7, 1.5, 0), C(120, 90, 60), Enum.Material.Wood)

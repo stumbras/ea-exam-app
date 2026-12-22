@@ -437,7 +437,7 @@ type Court = {
 	-- build 113 (owner: "make beach games playable minigames, now they look awkward"):
 	-- a court is idle (robots wait, ball still) until a kid taps PLAY; then 3-2-1-GO, a timed match
 	-- with the score and clock on screen, a result, and back to idle.
-	state: string, goAt: number, endsAt: number, inGame: { [Player]: boolean }, hudAt: number, marker: BasePart?, title: string,
+	state: string, goAt: number, endsAt: number, inGame: { [Player]: boolean }, hudAt: number, marker: BasePart?, title: string, prompt: ProximityPrompt?,
 }
 local courts: { Court } = {}
 local MATCH_TIME = { soccer = 120, volley = 150 }
@@ -499,6 +499,7 @@ local function newCourt(beach: BeachShape.Beach, game: string, d0: number, d1: n
 	play.MaxActivationDistance = 14
 	play.RequiresLineOfSight = false
 	play.Parent = post
+	c.prompt = play
 	play.Triggered:Connect(function(plr)
 		if c.state == "idle" then
 			c.state = "count"
@@ -648,9 +649,15 @@ local function idleCourt(c: Court, now: number)
 	end
 	if c.state == "done" and now >= c.goAt then
 		c.state = "idle"
+		if c.prompt then
+			c.prompt.ActionText = "PLAY"
+		end
 		showScore(c, "▶ tap PLAY")
 	elseif c.state == "count" and now >= c.goAt then
 		c.state = "play"
+		if c.prompt then
+			c.prompt.ActionText = "JOIN the game"
+		end
 		c.endsAt = now + MATCH_TIME[c.game]
 		c.serveAt = now + 0.5
 		c.served = false
@@ -664,7 +671,10 @@ end
 -- the score and clock on screen for everyone in the game, and the end of time
 local function matchClock(c: Court, now: number, people: { { plr: Player, root: BasePart } }): boolean
 	for _, p in people do
-		c.inGame[p.plr] = true
+		if not c.inGame[p.plr] then
+			c.inGame[p.plr] = true
+			p.plr:SetAttribute("FlashText", (if c.game == "soccer" then "⚽ You joined Beach Soccer on 🔵 BLUE!" else "🏐 You joined Beach Volleyball!"))
+		end
 	end
 	for who in c.inGame do
 		if not who.Parent then
