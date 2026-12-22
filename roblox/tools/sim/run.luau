@@ -48,6 +48,10 @@ method("RunService", "IsStudio", function() return false end)
 method("RunService", "IsServer", function() return true end)
 method("TweenService", "Create", function() return { Play = function() end, Cancel = function() end, Completed = fakeSignal() } end)
 method("Debris", "AddItem", function() end)
+method("Workspace", "Raycast", function() return nil end) -- build 108: no physics here; callers fall back to a default
+method("Workspace", "BulkMoveTo", function(_, parts, cfs) -- build 108: really move them (the train is placed this way)
+	for i, p in parts do p.CFrame = cfs[i] end
+end)
 method("DataStoreService", "GetDataStore", function() error("no datastores in the simulator") end)
 method("DataStoreService", "GetOrderedDataStore", function() error("no datastores in the simulator") end)
 method("BasePart", "SetNetworkOwner", function() end)

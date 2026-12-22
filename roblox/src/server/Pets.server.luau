@@ -759,7 +759,7 @@ task.spawn(function()
 				continue
 			end
 			local hum = plr.Character and plr.Character:FindFirstChildOfClass("Humanoid")
-			local driving = hum ~= nil and hum.SeatPart ~= nil
+			local driving = (hum ~= nil and hum.SeatPart ~= nil) or plr:GetAttribute("OnTrain") == true -- build 108: also hides on the train
 			-- hop out of sight while you drive, back at your heel when you get out
 			if driving ~= s.hidden then
 				s.hidden = driving
