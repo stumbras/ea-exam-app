@@ -68,7 +68,7 @@ Landmarks.LIST = {
 		fact = "The Rocky Mountain bighorn sheep is Colorado's state animal. A male's curled horns can weigh about 30 pounds." },
 	{ id = "columbine", region = "colorado", kind = "flowers", x = -554, z = 32, title = "Columbine flowers",
 		fact = "The white and lavender Rocky Mountain columbine is Colorado's state flower. It grows high in the mountains." },
-	{ id = "redrocks", region = "colorado", kind = "redrocks", x = -320, z = 80, title = "Red Rocks",
+	{ id = "redrocks", region = "colorado", kind = "redrocks", x = -346, z = 94, title = "Red Rocks",
 		fact = "Near Denver, Red Rocks is a concert stage built between giant red sandstone rocks. The rocks are about 300 million years old." },
 	{ id = "pikespeak", region = "colorado", kind = "summit", x = -428, z = -46, title = "Pikes Peak marker",
 		fact = "Pikes Peak is 14,115 feet high. The view from the top inspired Katharine Lee Bates to write America the Beautiful in 1893." },

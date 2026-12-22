@@ -29,9 +29,9 @@ local REGIONS: { Region } = {
 	{ id = "colorado", name = "⛰️ Colorado", inside = box(-760, -200, -150, 270), fact = "Colorado: capital Denver, the Mile High City, 5,280 feet up. Nickname the Centennial State: it joined the USA in 1876, 100 years after 1776." },
 	{ id = "newyork", name = "🗽 New York", inside = box(-760, -400, 300, 770), fact = "New York: the capital is Albany, not New York City! Nickname the Empire State." },
 	-- build 116: world cities (reached by plane from the World Airport desk)
-	{ id = "manila", name = "🇵🇭 Manila", inside = box(530, 770, 285, 475), fact = "Manila is the capital of the Philippines, a country of more than 7,000 islands." },
-	{ id = "london", name = "🇬🇧 London", inside = box(740, 980, -95, 95), fact = "London is the capital of the United Kingdom. The River Thames flows through it." },
-	{ id = "capetown", name = "🇿🇦 Cape Town", inside = box(600, 840, -695, -505), fact = "Cape Town is in South Africa, under flat-topped Table Mountain." },
+	{ id = "manila", name = "🌴 Manila", inside = box(530, 770, 285, 475), fact = "Manila is the capital of the Philippines, a country of more than 7,000 islands." },
+	{ id = "london", name = "🎡 London", inside = box(740, 980, -95, 95), fact = "London is the capital of the United Kingdom. The River Thames flows through it." },
+	{ id = "capetown", name = "⛰️ Cape Town", inside = box(600, 840, -695, -505), fact = "Cape Town is in South Africa, under flat-topped Table Mountain." },
 	{
 		id = "island", name = "🏝️ Tropical Island",
 		inside = function(p)

@@ -654,12 +654,15 @@ local function idleCourt(c: Court, now: number)
 		c.state = "idle"
 		if c.prompt then
 			c.prompt.ActionText = "PLAY"
+			c.prompt.Enabled = true
 		end
 		showScore(c, "▶ tap PLAY")
 	elseif c.state == "count" and now >= c.goAt then
 		c.state = "play"
 		if c.prompt then
-			c.prompt.ActionText = "JOIN the game"
+			-- build 122 (Mac: still said JOIN after joining): no prompt during a match, you join by
+			-- walking onto the court; it comes back as PLAY when the match ends
+			c.prompt.Enabled = false
 		end
 		c.endsAt = now + MATCH_TIME[c.game]
 		c.serveAt = now + 0.5

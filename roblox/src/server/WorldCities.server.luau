@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local WorldCities = require(Shared:WaitForChild("WorldCities"))
+local Landmarks = require(Shared:WaitForChild("Landmarks"))
 local Polish = require(script.Parent:WaitForChild("Polish"))
 local PersonLook = require(script.Parent:WaitForChild("PersonLook"))
 local Teleport = require(script.Parent:WaitForChild("Teleport"))
@@ -209,7 +210,7 @@ end
 
 -- Genius Town desk: open spot near the plaza (simulator)
 do
-	local at = Vector3.new(-36, GROUND, 16)
+	local at = Vector3.new(-24, GROUND, -4) -- build 122: was beside the Today's Quest board (Mac)
 	local f = Instance.new("Folder")
 	f.Name = "WorldAirport"
 	f.Parent = root
@@ -258,7 +259,7 @@ press.OnServerEvent:Connect(function(plr, action)
 	if city then
 		x, z = WorldCities.arrival(dest)
 	elseif dest == "home" then
-		x, z = -36, 8
+		x, z = -24, -12
 	else
 		return
 	end
@@ -272,6 +273,22 @@ press.OnServerEvent:Connect(function(plr, action)
 		Teleport.place(plr, CFrame.new(x, GROUND + 3, z) * CFrame.Angles(0, math.rad(-90), 0))
 		if city then
 			plr:SetAttribute("Stamp_" .. city.id, true)
+			-- build 122 (Mac: GPS abroad still pointed at the Car Park across the sea): lead to this city's
+			-- nearest place not found yet, and clear the town objective
+			plr:SetAttribute("GoTo", nil)
+			local best, bestD = nil, math.huge
+			for _, l in Landmarks.inRegion(city.id) do
+				if not plr:GetAttribute("Stamp_lm_" .. l.id) then
+					local dd = ((l.x :: number) - x) ^ 2 + ((l.z :: number) - z) ^ 2
+					if dd < bestD then
+						best, bestD = l, dd
+					end
+				end
+			end
+			if best then
+				plr:SetAttribute("PlanTo", Vector3.new(best.x :: number, GROUND, best.z :: number))
+				plr:SetAttribute("PlanText", "📍 Next: " .. best.title)
+			end
 			plr:SetAttribute("Coach", city.flag .. " Welcome to " .. city.name .. "! " .. city.fact .. " Walk along the avenue and find all 8 📍 places.")
 			plr:SetAttribute("FlashText", city.flag .. " " .. city.name)
 		else
