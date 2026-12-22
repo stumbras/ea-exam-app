@@ -14,7 +14,10 @@ local Collect = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("C
 workspace:WaitForChild("GeniusAcademy", 60)
 task.wait(2) -- after the region land is filled
 
-local GROUND = 2
+-- build 102: Mac's raycast shows the real grass surface on the region land is y 2 (terrain filled to 0 shows
+-- its surface about 2 studs higher). Everything below was laid out as if the grass were at GROUND - 2, so
+-- GROUND here is 4: that puts the boards, sparkles, mounds and paths on top of the grass instead of under it.
+local GROUND = 4
 local smooth = Enum.Material.SmoothPlastic
 local folder = Instance.new("Folder")
 folder.Name = "RegionFun"
@@ -288,7 +291,7 @@ end)
 -- FLORIDA: Airboat swamp tour (build 93). A short ride around the swamp past the alligator,
 -- with Everglades facts on the way. Riders are held on the boat like the ferry, so nobody falls in.
 -- ======================================================================
-local SWAMP = Vector3.new(-130, -2, -620) -- swamp water surface (WorldRegions: x -162..-98, z -642..-598, surface y -2 since build 98)
+local SWAMP = Vector3.new(-130, 0, -620) -- swamp water surface: filled to y -2, shows at about y 0 (grass shows at y 2)
 local RX, RZ = 24, 15 -- oval route, wide of the alligator statue in the middle
 local boat = Instance.new("Model")
 boat.Name = "Airboat"
@@ -598,6 +601,9 @@ do
 			part(pieceFolder, "ChessCross", Vector3.new(0.4, 1.4, 0.4), CFrame.new(top + Vector3.new(0, 0.6, 0)), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false)
 			part(pieceFolder, "ChessCross", Vector3.new(1.1, 0.4, 0.4), CFrame.new(top + Vector3.new(0, 0.8, 0)), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false)
 		end
+		if pc.kind == "P" then
+			return -- build 102: pawns are easy to spot, and a row of "pawn" labels ran together
+		end
 		local names = { P = "pawn", N = "knight", B = "bishop", R = "rook", Q = "queen", K = "king" }
 		local tag = part(pieceFolder, "ChessTag", Vector3.new(0.4, 0.4, 0.4), CFrame.new(top + Vector3.new(0, 2, 0)), col, smooth, false)
 		tag.Transparency = 1
@@ -615,7 +621,12 @@ do
 	local sign = part(folder, "ChessSign", Vector3.new(6, 3.5, 0.5), CFrame.new(B + Vector3.new(0, 0.6, -4.5 * SQ - 4)), Color3.fromRGB(30, 41, 59), smooth, true)
 	billboard(sign, "♟️ CHESS PARK: checkmate in 1!", Color3.fromRGB(253, 224, 71), 3.5, 150)
 	local chessAnswer: { [Player]: number } = {}
+	local busy = false
 	prompt(sign, "Solve the puzzle", "Chess Park", 0, function(plr)
+		if busy then
+			plr:SetAttribute("Coach", "♟️ Setting up the next puzzle on the board... try again in a moment!")
+			return
+		end
 		local p = PUZZLES[cur]
 		chessAnswer[plr] = cur
 		local choices = { p.answer, p.wrong[1], p.wrong[2], p.wrong[3] }
@@ -632,7 +643,6 @@ do
 		local body = (p.story or ("White: " .. table.concat(white, ", ") .. ". Black: " .. table.concat(black, ", ") .. ". The same position is on the big board.")) .. " Which move is CHECKMATE?"
 		openEv:FireClient(plr, { kind = "ask", title = "♟️ Puzzle " .. cur .. " of " .. #PUZZLES .. ": " .. p.title, body = body, token = "chessq:" .. cur, choices = choices })
 	end)
-	local busy = false
 	answerEv.OnServerEvent:Connect(function(plr, token, choice)
 		if type(token) ~= "string" or string.sub(token, 1, 7) ~= "chessq:" then
 			return
@@ -642,6 +652,10 @@ do
 			return
 		end
 		chessAnswer[plr] = nil
+		if k ~= cur then
+			plr:SetAttribute("Coach", "♟️ That puzzle was already solved, and a new one is on the board now. Tap the sign!")
+			return
+		end
 		local p = PUZZLES[k]
 		if choice ~= p.answer then
 			plr:SetAttribute("Coach", "♟️ Not checkmate yet. Look for a move that gives CHECK and leaves the king nowhere to go. Tap the sign to try again!")
@@ -651,7 +665,7 @@ do
 		plr:SetAttribute("Coach", "♟️ CHECKMATE! +2 tickets. " .. p.why)
 		if not busy and k == cur then
 			busy = true
-			task.delay(6, function()
+			task.delay(2, function()
 				cur = cur % #PUZZLES + 1
 				setUp(cur)
 				busy = false

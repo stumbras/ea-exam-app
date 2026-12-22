@@ -101,9 +101,12 @@ local function makeBeach(edge: Vector3, out: Vector3, width: number, depth: numb
 	return { edge = edge, out = out, side = side, depth = depth }
 end
 -- the ground height and position on a beach: d studs out to sea, s studs along the shore
+-- build 102: terrain filled to height h shows its surface about 2 studs higher (Mac's raycast: region
+-- grass filled to 0 is walked on at y 2), so things stand at fill top + SHOW.
+local SHOW = 2
 local function on(b: Beach, d: number, s: number): Vector3
 	local top = TOP - math.max(d, 0) / b.depth * (TOP - SEA + 4)
-	return b.edge + b.out * d + b.side * s + Vector3.new(0, top - b.edge.Y, 0)
+	return b.edge + b.out * d + b.side * s + Vector3.new(0, top - b.edge.Y + SHOW, 0)
 end
 -- a part standing on the slope: bottom at the sand
 local function stand(parent: Instance, name: string, b: Beach, d: number, s: number, size: Vector3, lift: number, color: Color3, material: Enum.Material, solid: boolean): Part
@@ -151,10 +154,10 @@ do
 		local z = -625 + i * 42
 		local h = 18 + (i % 2) * 8
 		local c = PASTEL[i + 1]
-		part(miami, "DecoHotel", Vector3.new(14, h, 26), CFrame.new(Vector3.new(196, TOP + h / 2, z)), c, smooth, true)
-		part(miami, "DecoStripe", Vector3.new(14.4, 1.2, 26.4), CFrame.new(Vector3.new(196, TOP + h - 3, z)), Color3.new(1, 1, 1), smooth, false)
-		part(miami, "DecoTower", Vector3.new(4, 6, 4), CFrame.new(Vector3.new(196, TOP + h + 3, z)), c:Lerp(Color3.new(1, 1, 1), 0.3), smooth, true)
-		part(miami, "DecoNeon", Vector3.new(0.4, 1.4, 12), CFrame.new(Vector3.new(203.3, TOP + h - 6, z)), Color3.fromRGB(236, 72, 153), Enum.Material.Neon, false)
+		part(miami, "DecoHotel", Vector3.new(14, h, 26), CFrame.new(Vector3.new(196, TOP + SHOW + h / 2, z)), c, smooth, true)
+		part(miami, "DecoStripe", Vector3.new(14.4, 1.2, 26.4), CFrame.new(Vector3.new(196, TOP + SHOW + h - 3, z)), Color3.new(1, 1, 1), smooth, false)
+		part(miami, "DecoTower", Vector3.new(4, 6, 4), CFrame.new(Vector3.new(196, TOP + SHOW + h + 3, z)), c:Lerp(Color3.new(1, 1, 1), 0.3), smooth, true)
+		part(miami, "DecoNeon", Vector3.new(0.4, 1.4, 12), CFrame.new(Vector3.new(203.3, TOP + SHOW + h - 6, z)), Color3.fromRGB(236, 72, 153), Enum.Material.Neon, false)
 	end
 	local sign = part(miami, "MiamiSign", Vector3.new(1, 1, 1), CFrame.new(Vector3.new(214, TOP + 6, -555)), Color3.new(1, 1, 1), smooth, false)
 	sign.Transparency = 1
