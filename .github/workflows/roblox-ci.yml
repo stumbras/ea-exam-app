@@ -23,7 +23,12 @@ jobs:
         working-directory: roblox
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: rokit install --no-trust-check
+        # build 108: rokit only uses a token it was given with "rokit authenticate"; without it the
+        # GitHub API rate limit (403) broke CI several times. Retry a few times as well.
+        run: |
+          rokit authenticate github --token "$GITHUB_TOKEN" || true
+          for i in 1 2 3 4; do rokit install --no-trust-check && exit 0; echo "rokit install failed, try $i"; sleep $((i * 15)); done
+          exit 1
       - name: Lint (selene)
         working-directory: roblox
         run: selene src
