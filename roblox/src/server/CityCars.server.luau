@@ -373,7 +373,43 @@ local function crash(car: Car, hitSpeed: number)
 	end)
 end
 
+-- build 114 (Mac: a car drove off the sand bank and across the sea at 29 mph): a car that ends up on
+-- water or off the island is put back on the nearest road, facing along it, with a friendly note.
+local waterParams = RaycastParams.new()
+waterParams.FilterType = Enum.RaycastFilterType.Include
+waterParams.FilterDescendantsInstances = { workspace.Terrain }
+waterParams.IgnoreWater = false
+local seaCheck = 0
+local function backToRoad(car: Car)
+	local p = car.chassis.Position
+	local si, at = RoadGraph.snap({ x = p.X, z = p.Z })
+	local st = RoadGraph.STREETS[si]
+	local dir = Vector3.new(st[3] - st[1], 0, st[4] - st[2])
+	dir = if dir.Magnitude > 0.1 then dir.Unit else Vector3.new(0, 0, -1)
+	local spot = Vector3.new(at.x, GROUND + 1.2, at.z)
+	car.speed = 0
+	car.chassis.AssemblyLinearVelocity = Vector3.zero
+	car.chassis.AssemblyAngularVelocity = Vector3.zero
+	car.model:PivotTo(CFrame.lookAt(spot, spot + dir))
+	local driver = car.seat.Occupant
+	local who = driver and game:GetService("Players"):GetPlayerFromCharacter(driver.Parent)
+	if who then
+		who:SetAttribute("Coach", "🌊 Cars can't drive on water! A tow truck put you back on the road. (Real cars sink: water is too soft to hold them up.)")
+	end
+end
+
 RunService.Heartbeat:Connect(function(dt)
+	seaCheck += dt
+	if seaCheck >= 0.3 then
+		seaCheck = 0
+		for _, car in cars do
+			local p = car.chassis.Position
+			local hit = workspace:Raycast(p + Vector3.new(0, 2, 0), Vector3.new(0, -14, 0), waterParams)
+			if p.Y < -6 or (hit and hit.Material == Enum.Material.Water) then
+				backToRoad(car)
+			end
+		end
+	end
 	for _, car in cars do
 		car.cool = math.max(0, car.cool - dt)
 		car.stun = math.max(0, car.stun - dt)

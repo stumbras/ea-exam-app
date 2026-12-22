@@ -37,7 +37,7 @@ local STATIONS = {
 	{ name = "Florida", at = { 40, -470 }, booth = { 40, -480 }, fact = "Florida is called the Sunshine State." },
 	{ name = "Genius Town", at = { 104, 48 }, booth = { 114, 46 }, fact = "Genius Town is where every mission starts!" },
 	{ name = "California", at = { -10, 470 }, booth = { -10, 480 }, fact = "California has the tallest trees on Earth, the redwoods." },
-	{ name = "New York", at = { -400, 370 }, booth = { -390, 366 }, fact = "New York City has more than 8 million people." },
+	{ name = "New York", at = { -400, 370 }, booth = { -410, 366 }, fact = "New York City has more than 8 million people." },
 	{ name = "Colorado", at = { -400, 20 }, booth = { -390, 16 }, fact = "Colorado has more than 50 mountains taller than 14,000 feet." },
 }
 

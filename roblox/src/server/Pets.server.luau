@@ -216,7 +216,7 @@ local function makeRig(kind: string, name: string, ownerName: string): Rig
 			fur = Color3.fromRGB(214, 170, 118) -- apricot cream, curly
 			light = Color3.fromRGB(232, 205, 164)
 			dark = Color3.fromRGB(196, 150, 100)
-			coat = Enum.Material.Fabric
+			-- build 114: Fabric rendered dark and knitted (Mac test): smooth, curly look from the fluff balls
 		elseif breed == "shepherd" then
 			fur = Color3.fromRGB(176, 120, 62) -- tan
 			light = Color3.fromRGB(196, 146, 88)
@@ -786,7 +786,7 @@ task.spawn(function()
 				continue
 			end
 			local hum = plr.Character and plr.Character:FindFirstChildOfClass("Humanoid")
-			local driving = (hum ~= nil and hum.SeatPart ~= nil) or plr:GetAttribute("OnTrain") == true or plr:GetAttribute("InLaser") == true -- build 108: also hides on the train; 110: waits outside the Laser Arena
+			local driving = (hum ~= nil and hum.SeatPart ~= nil) or plr:GetAttribute("OnTrain") == true or plr:GetAttribute("InLaser") == true or plr:GetAttribute("InRide") == true -- build 108: also hides on the train; 110: waits outside the Laser Arena
 			-- hop out of sight while you drive, back at your heel when you get out
 			if driving ~= s.hidden then
 				s.hidden = driving

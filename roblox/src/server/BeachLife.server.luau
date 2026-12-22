@@ -393,6 +393,7 @@ local function getOffWheel(plr: Player)
 		Teleport.place(plr, (wheel.board :: any).CFrame * CFrame.new(0, 3.5, 0))
 	end
 	plr:SetAttribute("OnTrain", nil)
+	plr:SetAttribute("InRide", nil)
 	plr:SetAttribute("Coach", "🎡 What a view! A Ferris wheel is a giant wheel: the cabins hang on pins and gravity keeps them upright the whole way round.")
 end
 prompt(wheel.board :: any, "Ride", "Ferris wheel", function(plr)
@@ -414,6 +415,7 @@ prompt(wheel.board :: any, "Ride", "Ferris wheel", function(plr)
 	weld.Parent = cab
 	wheelRiders[plr] = { cab = i, weld = weld, until_ = os.clock() + WHEEL_TURN }
 	plr:SetAttribute("OnTrain", true) -- the pet waits on the pier
+	plr:SetAttribute("InRide", true)
 	plr:SetAttribute("Coach", "🎡 Up you go! One full turn. Look out over the Pacific and the red bridge.")
 end)
 Players.PlayerRemoving:Connect(function(plr)
@@ -629,6 +631,7 @@ local function finishMatch(c: Court, winner: number, people: { { plr: Player, ro
 	for who in c.inGame do
 		if who.Parent then
 			who:SetAttribute("GoText", nil)
+			who:SetAttribute("InRide", nil)
 		end
 	end
 	table.clear(c.inGame)
@@ -674,6 +677,7 @@ local function matchClock(c: Court, now: number, people: { { plr: Player, root: 
 		if not c.inGame[p.plr] then
 			c.inGame[p.plr] = true
 			p.plr:SetAttribute("FlashText", (if c.game == "soccer" then "⚽ You joined Beach Soccer on 🔵 BLUE!" else "🏐 You joined Beach Volleyball!"))
+			p.plr:SetAttribute("InRide", true) -- pets wait at the edge, reminders stay quiet (Mac)
 		end
 	end
 	for who in c.inGame do
@@ -703,6 +707,7 @@ local function matchClock(c: Court, now: number, people: { { plr: Player, root: 
 			c.goAt = now + 5
 			for who in c.inGame do
 				who:SetAttribute("GoText", nil)
+				who:SetAttribute("InRide", nil)
 			end
 			table.clear(c.inGame)
 			showScore(c, "Draw!")
@@ -995,7 +1000,8 @@ local function stepVolley(c: Court, dt: number, now: number)
 						table.insert(def, p.root.Position)
 					end
 				end
-				if rng:NextNumber() < 0.11 then
+				-- build 114 (Mac: a rally never ended): misses get likelier as the rally goes on
+				if rng:NextNumber() < math.min(0.55, 0.12 + c.rally * 0.06 + (if #people > 0 then 0.08 else 0)) then
 					c.ball.vel = Vector3.new(rng:NextNumber(-12, 12), 22, rng:NextNumber(-12, 12))
 					c.lastHit = team
 					say(bot, "Oops!", 1.5)
