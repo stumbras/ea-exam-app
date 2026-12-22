@@ -97,10 +97,20 @@ local function retry<T>(fn: () -> T): (boolean, T?)
 	return false, nil
 end
 
-local function genius(p: Profile): number
+local function genius(p: Profile, plr: Player?): number
 	local t = 0
 	for _, v in p.lv do
 		t += v
+	end
+	-- build 119: exploring makes you a genius too: every 2 real places discovered = +1 Genius Level
+	if plr then
+		local found = 0
+		for k, v in plr:GetAttributes() do
+			if v == true and string.sub(k, 1, 9) == "Stamp_lm_" then
+				found += 1
+			end
+		end
+		t += found // 2
 	end
 	return t
 end
@@ -114,8 +124,9 @@ local function refresh(plr: Player)
 	local xpValue = ls:FindFirstChild("XP") :: IntValue
 	xpValue.Value = p.xp
 	local levelValue = ls:FindFirstChild("Genius Level") :: IntValue
-	levelValue.Value = genius(p)
-	plr:SetAttribute("GeniusLevel", genius(p))
+	local level = genius(p, plr)
+	levelValue.Value = level
+	plr:SetAttribute("GeniusLevel", level)
 	plr:SetAttribute("Streak", p.streak)
 end
 

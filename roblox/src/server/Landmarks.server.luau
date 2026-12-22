@@ -810,6 +810,11 @@ end
 local function discover(plr: Player, l: Landmarks.Landmark)
 	plr:SetAttribute("Stamp_lm_" .. l.id, true)
 	tickets(plr).Value += 1
+	-- build 119: discoveries count towards your Genius Level (Main.server refreshes it on AwardXP)
+	local award = game:GetService("ServerStorage"):FindFirstChild("AwardXP")
+	if award and award:IsA("BindableEvent") then
+		award:Fire(plr, 5)
+	end
 	local n, total = countRegion(plr, l.region)
 	local name = Landmarks.REGIONS[l.region].name
 	plr:SetAttribute("Coach", "📍 DISCOVERED: " .. l.title .. "! " .. l.fact .. " (+1 ticket, " .. n .. " of " .. total .. " in " .. name .. ")")

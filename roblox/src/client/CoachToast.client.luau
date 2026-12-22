@@ -51,6 +51,21 @@ local tcorner = Instance.new("UICorner")
 tcorner.CornerRadius = UDim.new(0, 10)
 tcorner.Parent = tickets
 
+-- build 119 (owner: "missing genius level counter"): Genius Level chip under the tickets
+local level = Instance.new("TextLabel")
+level.Name = "GeniusLevel"
+level.Position = UDim2.new(0, 16, 0, 104)
+level.Size = UDim2.fromOffset(130, 32)
+level.BackgroundColor3 = Color3.fromRGB(124, 92, 220)
+level.TextColor3 = Color3.new(1, 1, 1)
+level.Font = Enum.Font.FredokaOne
+level.TextScaled = true
+level.Text = "🧠 Lv 0"
+level.Parent = gui
+local lcorner = Instance.new("UICorner")
+lcorner.CornerRadius = UDim.new(0, 10)
+lcorner.Parent = level
+
 local showToken = 0
 local lastText = ""
 local lastAt = 0
@@ -115,6 +130,24 @@ for attr, fmt in WATCH do
 			show(fmt(v))
 		end
 	end)
+end
+
+-- Genius Level: learning levels plus 1 for every 2 real places discovered (Main.server)
+do
+	local shown: number? = nil
+	local function updateLevel()
+		local v = player:GetAttribute("GeniusLevel")
+		if type(v) ~= "number" then
+			return
+		end
+		level.Text = "🧠 Genius Lv " .. v
+		if shown and v > shown then
+			show("🧠 GENIUS LEVEL UP! You are now Level " .. v .. ". Keep learning and exploring!")
+		end
+		shown = v
+	end
+	player:GetAttributeChangedSignal("GeniusLevel"):Connect(updateLevel)
+	updateLevel()
 end
 
 -- Ticket counter from AppData.Tickets (created by the server).
