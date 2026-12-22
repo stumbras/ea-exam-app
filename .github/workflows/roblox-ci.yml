@@ -43,6 +43,11 @@ jobs:
         run: |
           lune run tools/sim/run.luau /tmp/world.json
           python3 tools/sim/check_points.py /tmp/world.json
+      - name: Chess Park puzzles are real checkmates (python-chess)
+        working-directory: roblox
+        run: |
+          pip install --quiet chess==1.11.2 || pip install --quiet chess
+          python3 tools/sim/check_chess.py
       - name: Build place (rojo)
         working-directory: roblox
         run: rojo build default.project.json -o BecomingGenius.rbxl && ls -la BecomingGenius.rbxl

@@ -507,7 +507,7 @@ do
 	end
 
 	type Piece = { kind: string, white: boolean, at: string }
-	type Puzzle = { title: string, pieces: { Piece }, answer: string, wrong: { string }, why: string }
+	type Puzzle = { title: string, story: string?, pieces: { Piece }, answer: string, wrong: { string }, why: string }
 	local PUZZLES: { Puzzle } = {
 		{
 			title = "White to move: checkmate in 1 (back rank)",
@@ -527,8 +527,8 @@ do
 				{ kind = "K", white = false, at = "h8" },
 			},
 			answer = "Queen to h7",
-			wrong = { "King to f7", "Queen to a1", "Queen to d4" },
-			why = "The queen on h7 checks the king and covers g8, and your king protects her. Careful: King to f7 would be STALEMATE, a draw!",
+			wrong = { "Queen to f7", "Queen to a1", "Queen to d4" },
+			why = "The queen on h7 checks the king and covers g8, and your king protects her. Careful: Queen to f7 would be STALEMATE (Black has no move but is not in check), and that is only a draw!",
 		},
 		{
 			title = "White to move: checkmate in 1 (knight trick)",
@@ -541,11 +541,39 @@ do
 			wrong = { "Knight takes h7", "Knight to e6", "King to c2" },
 			why = "The knight jumps to f7 and checks. The king is boxed in by its own rook and pawns: a SMOTHERED MATE!",
 		},
+		{
+			title = "White to move: checkmate in 1 (two rooks ladder)",
+			pieces = {
+				{ kind = "K", white = true, at = "a1" }, { kind = "R", white = true, at = "a7" }, { kind = "R", white = true, at = "b6" },
+				{ kind = "K", white = false, at = "h8" },
+			},
+			answer = "Rook to b8",
+			wrong = { "Rook to b1", "Rook to h7", "King to b2" },
+			why = "One rook guards the 7th row, the other checks on the 8th row. The king has no square left: the LADDER MATE!",
+		},
+		{
+			title = "White to move: checkmate in 1 (queen with king help)",
+			pieces = {
+				{ kind = "K", white = true, at = "e6" }, { kind = "Q", white = true, at = "a1" },
+				{ kind = "K", white = false, at = "e8" },
+			},
+			answer = "Queen to a8",
+			wrong = { "Queen to a4", "Queen to e5", "King to d6" },
+			why = "The queen checks along the 8th row and your king guards d7, e7 and f7. Queen to a4 is check too, but the king escapes to d8 or f8!",
+		},
+		{
+			title = "White to move: checkmate in 1 (the famous 4-move mate)",
+			story = "The game went: 1. e4 e5  2. Bishop c4, Knight c6  3. Queen h5, Knight f6?? Black forgot to guard f7! The whole position is on the big board.",
+			pieces = { { kind = "R", white = false, at = "h8" }, { kind = "B", white = false, at = "f8" }, { kind = "K", white = false, at = "e8" }, { kind = "Q", white = false, at = "d8" }, { kind = "B", white = false, at = "c8" }, { kind = "R", white = false, at = "a8" }, { kind = "P", white = false, at = "h7" }, { kind = "P", white = false, at = "g7" }, { kind = "P", white = false, at = "f7" }, { kind = "P", white = false, at = "d7" }, { kind = "P", white = false, at = "c7" }, { kind = "P", white = false, at = "b7" }, { kind = "P", white = false, at = "a7" }, { kind = "N", white = false, at = "f6" }, { kind = "N", white = false, at = "c6" }, { kind = "Q", white = true, at = "h5" }, { kind = "P", white = false, at = "e5" }, { kind = "P", white = true, at = "e4" }, { kind = "B", white = true, at = "c4" }, { kind = "P", white = true, at = "h2" }, { kind = "P", white = true, at = "g2" }, { kind = "P", white = true, at = "f2" }, { kind = "P", white = true, at = "d2" }, { kind = "P", white = true, at = "c2" }, { kind = "P", white = true, at = "b2" }, { kind = "P", white = true, at = "a2" }, { kind = "R", white = true, at = "h1" }, { kind = "N", white = true, at = "g1" }, { kind = "K", white = true, at = "e1" }, { kind = "B", white = true, at = "c1" }, { kind = "N", white = true, at = "b1" }, { kind = "R", white = true, at = "a1" } },
+			answer = "Queen takes f7",
+			wrong = { "Queen takes e5", "Bishop takes f7", "Queen to g4" },
+			why = "Queen takes f7 is SCHOLAR'S MATE. The bishop on c4 protects the queen, so the king can't take her. Guard f7 in your own games!",
+		},
 	}
 	local pieceFolder = Instance.new("Folder")
 	pieceFolder.Name = "ChessPieces"
 	pieceFolder.Parent = folder
-	local HEIGHT = { P = 1.6, N = 2.2, R = 2.2, Q = 3, K = 3.3 }
+	local HEIGHT = { P = 1.6, N = 2.2, B = 2.6, R = 2.2, Q = 3, K = 3.3 }
 	local function drawPiece(pc: Piece)
 		local at = sq(pc.at)
 		local col = if pc.white then Color3.fromRGB(250, 250, 249) else Color3.fromRGB(41, 37, 36)
@@ -558,6 +586,10 @@ do
 		if pc.kind == "P" or pc.kind == "Q" then
 			local ball = part(pieceFolder, "ChessHead", Vector3.new(1.2, 1.2, 1.2), CFrame.new(top + Vector3.new(0, 0.4, 0)), col, smooth, true)
 			ball.Shape = Enum.PartType.Ball
+		elseif pc.kind == "B" then
+			local mitre = part(pieceFolder, "ChessHead", Vector3.new(1, 1.4, 1), CFrame.new(top + Vector3.new(0, 0.5, 0)), col, smooth, true)
+			mitre.Shape = Enum.PartType.Ball
+			part(pieceFolder, "ChessNotch", Vector3.new(0.15, 0.9, 1.05), CFrame.new(top + Vector3.new(0, 0.7, 0)) * CFrame.Angles(0, 0, math.rad(35)), if pc.white then Color3.fromRGB(120, 113, 108) else Color3.fromRGB(214, 211, 209), smooth, false)
 		elseif pc.kind == "R" then
 			part(pieceFolder, "ChessHead", Vector3.new(1.6, 0.8, 1.6), CFrame.new(top + Vector3.new(0, 0.3, 0)), col, smooth, true)
 		elseif pc.kind == "N" then
@@ -566,7 +598,7 @@ do
 			part(pieceFolder, "ChessCross", Vector3.new(0.4, 1.4, 0.4), CFrame.new(top + Vector3.new(0, 0.6, 0)), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false)
 			part(pieceFolder, "ChessCross", Vector3.new(1.1, 0.4, 0.4), CFrame.new(top + Vector3.new(0, 0.8, 0)), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false)
 		end
-		local names = { P = "pawn", N = "knight", R = "rook", Q = "queen", K = "king" }
+		local names = { P = "pawn", N = "knight", B = "bishop", R = "rook", Q = "queen", K = "king" }
 		local tag = part(pieceFolder, "ChessTag", Vector3.new(0.4, 0.4, 0.4), CFrame.new(top + Vector3.new(0, 2, 0)), col, smooth, false)
 		tag.Transparency = 1
 		billboard(tag, (names[pc.kind] or "?"), if pc.white then Color3.new(1, 1, 1) else Color3.fromRGB(250, 204, 21), 0.6, 45).Size = UDim2.fromOffset(90, 26)
@@ -593,12 +625,12 @@ do
 		end
 		-- build 98: the panel covers the board (Mac test), so the question also says where every piece is
 		local white, black = {}, {}
-		local NAMES = { P = "pawn", N = "knight", R = "rook", Q = "queen", K = "king" }
+		local NAMES = { P = "pawn", N = "knight", B = "bishop", R = "rook", Q = "queen", K = "king" }
 		for _, pc in p.pieces do
 			table.insert(if pc.white then white else black, (NAMES[pc.kind] or "?") .. " " .. pc.at)
 		end
-		local body = "White: " .. table.concat(white, ", ") .. ". Black: " .. table.concat(black, ", ") .. ". The same position is on the big board. Which move is CHECKMATE?"
-		openEv:FireClient(plr, { kind = "ask", title = "♟️ " .. p.title, body = body, token = "chessq:" .. cur, choices = choices })
+		local body = (p.story or ("White: " .. table.concat(white, ", ") .. ". Black: " .. table.concat(black, ", ") .. ". The same position is on the big board.")) .. " Which move is CHECKMATE?"
+		openEv:FireClient(plr, { kind = "ask", title = "♟️ Puzzle " .. cur .. " of " .. #PUZZLES .. ": " .. p.title, body = body, token = "chessq:" .. cur, choices = choices })
 	end)
 	local busy = false
 	answerEv.OnServerEvent:Connect(function(plr, token, choice)
@@ -628,5 +660,75 @@ do
 	end)
 	Players.PlayerRemoving:Connect(function(plr)
 		chessAnswer[plr] = nil
+	end)
+end
+
+-- ======================================================================
+-- FLORIDA: Space Coast Planet Walk (build 100). The Sun and 8 planets in a row on the empty north-west
+-- of Florida (real rockets launch from Florida's Space Coast). Visit them in order from the Sun.
+-- Sizes are roughly right next to each other; the distances are squeezed so it fits on the map.
+-- ======================================================================
+do
+	local ROW_Z = -470
+	local SUN = Vector3.new(-195, GROUND, ROW_Z)
+	local PLANETS = {
+		{ name = "Mercury", d = 1.6, color = Color3.fromRGB(168, 162, 158), fact = "Mercury is closest to the Sun. Its year is only 88 Earth days long!" },
+		{ name = "Venus", d = 2.6, color = Color3.fromRGB(253, 230, 138), fact = "Venus is the hottest planet: its thick clouds trap the heat. It also spins backwards!" },
+		{ name = "Earth", d = 2.8, color = Color3.fromRGB(59, 130, 246), fact = "Earth is the only planet we know with life. Water covers about 71% of it." },
+		{ name = "Mars", d = 2, color = Color3.fromRGB(220, 38, 38), fact = "Mars is red because its dust has rusty iron in it. It has Olympus Mons, the biggest volcano we know." },
+		{ name = "Jupiter", d = 7, color = Color3.fromRGB(217, 160, 102), fact = "Jupiter is the biggest planet. Its Great Red Spot is a storm wider than Earth!" },
+		{ name = "Saturn", d = 6, color = Color3.fromRGB(234, 211, 156), fact = "Saturn's rings are made of ice and rock. Saturn is so light it would float in a giant bathtub!" },
+		{ name = "Uranus", d = 4, color = Color3.fromRGB(125, 211, 252), fact = "Uranus spins tipped over on its side, like a rolling ball." },
+		{ name = "Neptune", d = 4, color = Color3.fromRGB(37, 99, 235), fact = "Neptune is the windiest planet, with winds over 1,000 miles per hour. Its year lasts 165 Earth years!" },
+	}
+	part(folder, "PlanetPath", Vector3.new(170, 0.3, 6), CFrame.new(Vector3.new(-115, GROUND - 1.85, ROW_Z - 6)), Color3.fromRGB(30, 41, 59), smooth, false)
+	local sunBall = part(folder, "Sun", Vector3.new(10, 10, 10), CFrame.new(SUN + Vector3.new(0, 7, 0)), Color3.fromRGB(253, 186, 116), Enum.Material.Neon, true)
+	sunBall.Shape = Enum.PartType.Ball
+	local sunLight = Instance.new("PointLight")
+	sunLight.Range = 40
+	sunLight.Brightness = 2
+	sunLight.Color = Color3.fromRGB(253, 224, 71)
+	sunLight.Parent = sunBall
+	part(folder, "SunStand", Vector3.new(3, 3, 3), CFrame.new(SUN + Vector3.new(0, 0, 0)), Color3.fromRGB(71, 85, 105), Enum.Material.Metal, true)
+	local sunSign = part(folder, "PlanetSign", Vector3.new(0.6, 7, 0.6), CFrame.new(SUN + Vector3.new(4, 1.5, -10)), Color3.fromRGB(71, 85, 105), Enum.Material.Metal, true)
+	billboard(sunSign, "🪐 PLANET WALK: visit the planets in order from the Sun!", Color3.fromRGB(253, 224, 71), 5, 170)
+	prompt(sunSign, "Read", "Planet Walk", 0, function(plr)
+		plr:SetAttribute("Coach", "🪐 Start at the planet closest to the Sun and walk out. A trick to remember the order: My Very Excellent Mother Just Served Us Noodles (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune).")
+	end)
+	local nextPlanet: { [Player]: number } = {}
+	for i, pl in PLANETS do
+		local at = SUN + Vector3.new(20 + (i - 1) * 18, 0, 0)
+		local top = 3.4
+		part(folder, "PlanetStand", Vector3.new(1.2, top + 1, 1.2), CFrame.new(at + Vector3.new(0, (top + 1) / 2 - 1.8, 0)), Color3.fromRGB(71, 85, 105), Enum.Material.Metal, true)
+		local ball = part(folder, "Planet" .. pl.name, Vector3.new(pl.d, pl.d, pl.d), CFrame.new(at + Vector3.new(0, top - 1.8 + pl.d / 2, 0)), pl.color, smooth, true)
+		ball.Shape = Enum.PartType.Ball
+		if pl.name == "Saturn" then
+			local ring = part(folder, "SaturnRing", Vector3.new(0.3, pl.d * 1.9, pl.d * 1.9), ball.CFrame * CFrame.Angles(0, 0, math.rad(90)) * CFrame.Angles(math.rad(20), 0, 0), Color3.fromRGB(214, 190, 140), smooth, false)
+			ring.Shape = Enum.PartType.Cylinder
+			ring.Transparency = 0.25
+		end
+		billboard(ball, pl.name, Color3.new(1, 1, 1), pl.d / 2 + 1.5, 80)
+		prompt(ball, "Visit " .. pl.name, "Planet " .. i, 0, function(plr)
+			local want = nextPlanet[plr] or 1
+			if i < want then
+				plr:SetAttribute("Coach", "🪐 You already visited " .. pl.name .. ". Next stop: " .. PLANETS[want].name .. "!")
+				return
+			elseif i > want then
+				plr:SetAttribute("Coach", "🪐 Oops, not yet! Planet number " .. want .. " from the Sun is next. Hint: My Very Excellent Mother Just Served Us Noodles.")
+				return
+			end
+			tickets(plr).Value += 1
+			if i == #PLANETS then
+				nextPlanet[plr] = nil
+				tickets(plr).Value += 3
+				plr:SetAttribute("Coach", "🚀 ALL 8 PLANETS IN ORDER! +1 and +3 bonus tickets. " .. pl.fact .. " Real rockets to space launch from Florida's Space Coast!")
+			else
+				nextPlanet[plr] = i + 1
+				plr:SetAttribute("Coach", "🪐 Planet " .. i .. ": " .. pl.name .. "! +1 ticket. " .. pl.fact .. " Next: " .. PLANETS[i + 1].name .. ".")
+			end
+		end)
+	end
+	Players.PlayerRemoving:Connect(function(plr)
+		nextPlanet[plr] = nil
 	end)
 end
