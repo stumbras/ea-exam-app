@@ -385,8 +385,8 @@ pillar.CanCollide = false
 pillar.CanQuery = false
 pillar.CanTouch = false
 pillar.CastShadow = false
-pillar.Material = Enum.Material.Neon
-pillar.Transparency = 0.55
+pillar.Material = Enum.Material.Glass -- build 110: softer than Neon (owner: glowing white columns)
+pillar.Transparency = 0.6
 
 local function clearLine()
 	lineFolder:ClearAllChildren()

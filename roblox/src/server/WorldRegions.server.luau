@@ -11,6 +11,7 @@
 -- Ground height matches the main island (terrain grass to y 0, streets at y 2).
 
 local Players = game:GetService("Players")
+local RoadGraph = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("RoadGraph"))
 
 -- Wait for the main island (HubBuilder) so our terrain is filled after its water.
 workspace:WaitForChild("GeniusAcademy", 60)
@@ -22,6 +23,21 @@ local terrain = workspace.Terrain
 local folder = Instance.new("Folder")
 folder.Name = "WorldRegions"
 folder.Parent = workspace
+-- build 110: each region road is as wide as RoadGraph says (bridges 22 like their decks), minus the
+-- 5 that Polish.path adds back
+local function regionWidth(a: Vector3, b: Vector3): number
+	for _, s in RoadGraph.STREETS do
+		local along = if s[1] == s[3] then (a.X == s[1] and b.X == s[1]) else (a.Z == s[2] and b.Z == s[2])
+		if along then
+			local lo, hi = if s[1] == s[3] then math.min(s[2], s[4]) else math.min(s[1], s[3]), if s[1] == s[3] then math.max(s[2], s[4]) else math.max(s[1], s[3])
+			local ma, mb = if s[1] == s[3] then a.Z else a.X, if s[1] == s[3] then b.Z else b.X
+			if math.min(ma, mb) >= lo - 1 and math.max(ma, mb) <= hi + 1 then
+				return (s[5] or 16) - 5
+			end
+		end
+	end
+	return 11
+end
 local roads = Instance.new("Folder")
 roads.Name = "RegionRoads"
 roads.Parent = folder
@@ -67,6 +83,9 @@ end
 
 -- A big roadside sign: two posts and a board with words on both faces.
 local function bigSign(parent: Instance, at: Vector3, text: string, board: Color3, ink: Color3, facing: number)
+	-- build 110: roads are wider; a 16-wide sign stands fully on the verge
+	local vx, vz = RoadGraph.toVerge(at.X, at.Z, 7.5)
+	at = Vector3.new(vx, at.Y, vz)
 	local cf = CFrame.new(at) * CFrame.Angles(0, math.rad(facing), 0)
 	for _, x in { -6, 6 } do
 		part(parent, "SignPost", Vector3.new(0.6, 9, 0.6), cf * CFrame.new(x, 4.5, 0), Color3.fromRGB(71, 85, 105), Enum.Material.Metal, true)
@@ -190,7 +209,7 @@ local function bridgeDeck(parent: Instance, a: Vector3, b: Vector3, color: Color
 			part(parent, "BridgePillar", Vector3.new(3, 36, 3), cf * CFrame.new(x, -18.5, z), Color3.fromRGB(100, 116, 139), Enum.Material.Concrete, true)
 		end
 	end
-	Polish.path(a, b, roads, 11)
+	Polish.path(a, b, roads, regionWidth(a, b))
 end
 
 -- ======================================================================
@@ -200,10 +219,10 @@ local florida = Instance.new("Folder")
 florida.Name = "Florida"
 florida.Parent = folder
 land(Vector3.new(0, 0, -560), Vector3.new(420, 0, 260))
-Polish.path(v(0, -116), v(0, -186), roads, 11)
+Polish.path(v(0, -116), v(0, -186), roads, regionWidth(v(0, -116), v(0, -186)))
 bridgeDeck(florida, v(0, -186), v(0, -432), Color3.fromRGB(56, 189, 248))
-Polish.path(v(0, -432), v(0, -660), roads, 11)
-Polish.path(v(-180, -540), v(180, -540), roads, 11)
+Polish.path(v(0, -432), v(0, -660), roads, regionWidth(v(0, -432), v(0, -660)))
+Polish.path(v(-180, -540), v(180, -540), roads, regionWidth(v(-180, -540), v(180, -540)))
 bigSign(florida, Vector3.new(16, GROUND, -446), "WELCOME TO FLORIDA ☀️", Color3.fromRGB(14, 165, 233), Color3.new(1, 1, 1), 180)
 bigSign(folder, Vector3.new(16, GROUND, -150), "FLORIDA ↓  over the sea bridge", Color3.fromRGB(14, 165, 233), Color3.new(1, 1, 1), 0)
 
@@ -275,10 +294,10 @@ local california = Instance.new("Folder")
 california.Name = "California"
 california.Parent = folder
 land(Vector3.new(-85, 0, 560), Vector3.new(420, 0, 260))
-Polish.path(v(-85, 120), v(-85, 166), roads, 11)
+Polish.path(v(-85, 120), v(-85, 166), roads, regionWidth(v(-85, 120), v(-85, 166)))
 bridgeDeck(california, v(-85, 166), v(-85, 432), Color3.fromRGB(200, 40, 30))
-Polish.path(v(-85, 432), v(-85, 660), roads, 11)
-Polish.path(v(-260, 560), v(90, 560), roads, 11)
+Polish.path(v(-85, 432), v(-85, 660), roads, regionWidth(v(-85, 432), v(-85, 660)))
+Polish.path(v(-260, 560), v(90, 560), roads, regionWidth(v(-260, 560), v(90, 560)))
 bigSign(california, Vector3.new(-69, GROUND, 446), "WELCOME TO CALIFORNIA 🌉", Color3.fromRGB(234, 179, 8), Color3.fromRGB(30, 41, 59), 0)
 bigSign(folder, Vector3.new(-69, GROUND, 108), "CALIFORNIA ↑  over the red bridge", Color3.fromRGB(200, 40, 30), Color3.new(1, 1, 1), 180)
 -- Suspension bridge: two red towers, sagging main cables and hangers
@@ -400,8 +419,8 @@ colorado.Name = "Colorado"
 colorado.Parent = folder
 land(Vector3.new(-480, 0, 60), Vector3.new(560, 0, 420))
 terrain:FillBlock(CFrame.new(-200, -8, 60), Vector3.new(70, 16, 44), Enum.Material.Grass) -- neck to the main island
-Polish.path(v(-141, 60), v(-700, 60), roads, 11)
-Polish.path(v(-450, -100), v(-450, 220), roads, 11)
+Polish.path(v(-141, 60), v(-700, 60), roads, regionWidth(v(-141, 60), v(-700, 60)))
+Polish.path(v(-450, -100), v(-450, 220), roads, regionWidth(v(-450, -100), v(-450, 220)))
 bigSign(colorado, Vector3.new(-222, GROUND, 74), "WELCOME TO COLORADO ⛰️", Color3.fromRGB(22, 101, 52), Color3.new(1, 1, 1), 90)
 mountain(Vector3.new(-350, 0, -80), 70, 90, 7)
 mountain(Vector3.new(-560, 0, 180), 90, 120, 7)

@@ -12,6 +12,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Teleport = require(script.Parent:WaitForChild("Teleport"))
+local RoadGraph = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("RoadGraph"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local press = remotes:WaitForChild("ScreenPress") :: RemoteEvent
@@ -148,6 +149,16 @@ for i = 2, #pts do
 	local n = math.floor(len / 40)
 	for k = 0, n do
 		local p = a:Lerp(b, k / math.max(1, n))
+		-- build 110: never a pillar standing in a road (owner: stuff in the road). If the track is over a
+		-- road, the pillar stands on the verge beside it and a steel arm holds the track.
+		local vx, vz = RoadGraph.toVerge(p.X, p.Z, 2)
+		if vx ~= p.X or vz ~= p.Z then
+			local arm = Vector3.new(vx, RAIL - 1.6, vz)
+			local top = Vector3.new(p.X, RAIL - 1.6, p.Z)
+			local mid = (arm + top) / 2
+			part(folder, "PillarArm", Vector3.new(1.6, 1.6, (top - arm).Magnitude + 1.6), CFrame.lookAt(mid, mid + (top - arm)), Color3.fromRGB(148, 163, 184), Enum.Material.Concrete, true)
+			p = Vector3.new(vx, p.Y, vz)
+		end
 		local g = groundBelow(p.X, p.Z)
 		local h = RAIL - 1 - g
 		if h > 2 then

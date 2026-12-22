@@ -5,10 +5,21 @@
 -- home after a while. No brand names or logos.
 
 local RunService = game:GetService("RunService")
+local RoadGraph = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("RoadGraph"))
+
+-- build 110 (owner: "roads too small for car sizes, hard to drive"): cars are 82% of their old size
+-- (about 5 studs wide in an 8-stud lane), steer by a real turning circle (tight when slow, wide when
+-- fast, smooth on a phone stick), slow down in hard turns, and hold the road's direction when you
+-- drive straight. Tyres smoke when you turn hard at speed; brake lights; the speed shows on screen.
+local K = 0.82
+local function sc(cf: CFrame): CFrame
+	return CFrame.new(cf.Position * K) * cf.Rotation
+end
+local MIN_RADIUS = 13 -- studs: the tightest turning circle at low speed
+local MAX_YAW = 2.4 -- radians per second
 
 local MAX_SPEED = 46 -- studs per second forward
 local REVERSE = 16
-local TURN = 1.6 -- radians per second at speed (build 58: 1.9 was twitchy on a phone)
 local LOT = Vector3.new(-36, 2.1, -36) -- centre of the car park
 -- Build 79: Rocket Boost. A short burst of thrust: much faster, and the thrusters lift the car
 -- off the road for a hop (gravity is mostly cancelled while they fire). 3 charges, 1 back every 4 s.
@@ -69,20 +80,20 @@ do
 	end
 end
 
-type Car = { model: Model, chassis: BasePart, seat: VehicleSeat, home: CFrame, speed: number, idle: number, lastOccupant: Humanoid?, stun: number, cool: number, boost: number, charges: number, recharge: number, flames: { ParticleEmitter } }
+type Car = { model: Model, chassis: BasePart, seat: VehicleSeat, home: CFrame, speed: number, steer: number, tail: BasePart?, smoke: { ParticleEmitter }, shownSpeed: number, idle: number, lastOccupant: Humanoid?, stun: number, cool: number, boost: number, charges: number, recharge: number, flames: { ParticleEmitter } }
 local cars: { Car } = {}
 
 local function makeCar(home: CFrame, color: Color3, police: boolean?): Car
 	local model = Instance.new("Model")
 	model.Name = "CityCar"
 
-	local chassis = block(model, "Chassis", Vector3.new(6, 1.4, 12), home, color, Enum.Material.SmoothPlastic)
+	local chassis = block(model, "Chassis", Vector3.new(6, 1.4, 12) * K, home, color, Enum.Material.SmoothPlastic)
 	pcall(function()
 		chassis.CustomPhysicalProperties = PhysicalProperties.new(1.2, 0.15, 0.1)
 	end)
 
 	local function trim(name, size, offset, tint, material, shape, alpha)
-		local p = block(model, name, size, home * offset, tint, material)
+		local p = block(model, name, size * K, home * sc(offset), tint, material)
 		p.CanCollide = false
 		p.Massless = true
 		p.Transparency = alpha or 0
@@ -102,7 +113,7 @@ local function makeCar(home: CFrame, color: Color3, police: boolean?): Car
 	trim("Cabin", Vector3.new(5.2, 1.5, 5.6), CFrame.new(0, 1.9, 0.6), dark, Enum.Material.Glass, nil, 0.45)
 	trim("RoofPanel", Vector3.new(5.3, 0.25, 4.4), CFrame.new(0, 2.75, 0.8), color, smooth)
 	trim("LightBar", Vector3.new(5.4, 0.25, 0.2), CFrame.new(0, 0.75, -5.95), Color3.fromRGB(248, 250, 252), Enum.Material.Neon)
-	trim("TailBar", Vector3.new(5.4, 0.25, 0.2), CFrame.new(0, 0.75, 5.95), Color3.fromRGB(239, 68, 68), Enum.Material.Neon)
+	local tail = trim("TailBar", Vector3.new(5.4, 0.25, 0.2), CFrame.new(0, 0.75, 5.95), Color3.fromRGB(150, 30, 30), Enum.Material.Neon)
 	for _, x in { -3, 3 } do
 		for _, z in { -3.7, 3.9 } do
 			trim("Wheel", Vector3.new(0.9, 2.2, 2.2), CFrame.new(x, -0.45, z), dark, smooth, Enum.PartType.Cylinder)
@@ -113,7 +124,7 @@ local function makeCar(home: CFrame, color: Color3, police: boolean?): Car
 	local seat = Instance.new("VehicleSeat")
 	seat.Name = "DriverSeat"
 	seat.Size = Vector3.new(2, 0.5, 2)
-	seat.CFrame = home * CFrame.new(-1.3, 0.95, 0.2)
+	seat.CFrame = home * sc(CFrame.new(-1.3, 0.95, 0.2))
 	seat.MaxSpeed = 0
 	seat.Torque = 0
 	seat.TurnSpeed = 0
@@ -129,7 +140,7 @@ local function makeCar(home: CFrame, color: Color3, police: boolean?): Car
 	local passenger = Instance.new("Seat")
 	passenger.Name = "PassengerSeat"
 	passenger.Size = Vector3.new(2, 0.5, 2)
-	passenger.CFrame = home * CFrame.new(1.3, 0.95, 0.2)
+	passenger.CFrame = home * sc(CFrame.new(1.3, 0.95, 0.2))
 	passenger.Color = dark
 	passenger.Massless = true
 	passenger.Parent = model
@@ -187,8 +198,8 @@ local function makeCar(home: CFrame, color: Color3, police: boolean?): Car
 			local nozzle = Instance.new("Part")
 			nozzle.Name = "Thruster"
 			nozzle.Shape = Enum.PartType.Cylinder
-			nozzle.Size = Vector3.new(1.2, 1, 1)
-			nozzle.CFrame = home * CFrame.new(x, 0.3, 6.3) * CFrame.Angles(0, math.rad(90), 0)
+			nozzle.Size = Vector3.new(1.2, 1, 1) * K
+			nozzle.CFrame = home * sc(CFrame.new(x, 0.3, 6.3)) * CFrame.Angles(0, math.rad(90), 0)
 			nozzle.Color = Color3.fromRGB(71, 85, 105)
 			nozzle.Material = Enum.Material.Metal
 			nozzle.CanCollide = false
@@ -199,7 +210,7 @@ local function makeCar(home: CFrame, color: Color3, police: boolean?): Car
 			weld.Part1 = nozzle
 			weld.Parent = nozzle
 			local att = Instance.new("Attachment")
-			att.Position = Vector3.new(x, 0.3, 6.9)
+			att.Position = Vector3.new(x, 0.3, 6.9) * K
 			att.Axis = Vector3.new(0, 0, 1)
 			att.Parent = chassis
 			local fire = Instance.new("ParticleEmitter")
@@ -247,9 +258,30 @@ local function makeCar(home: CFrame, color: Color3, police: boolean?): Car
 		end)
 	end
 
+	-- tyre smoke at the back wheels (hard turns at speed)
+	local smoke: { ParticleEmitter } = {}
+	pcall(function()
+		for _, x in { -3, 3 } do
+			local att = Instance.new("Attachment")
+			att.Position = Vector3.new(x, -1, 4) * K
+			att.Parent = chassis
+			local puff = Instance.new("ParticleEmitter")
+			puff.Color = ColorSequence.new(Color3.fromRGB(226, 226, 222))
+			puff.Transparency = NumberSequence.new(0.5, 1)
+			puff.Size = NumberSequence.new(0.8, 3.2)
+			puff.Lifetime = NumberRange.new(0.5, 1)
+			puff.Speed = NumberRange.new(1, 3)
+			puff.SpreadAngle = Vector2.new(60, 60)
+			puff.Rate = 40
+			puff.Enabled = false
+			puff.Parent = att
+			table.insert(smoke, puff)
+		end
+	end)
+
 	model.PrimaryPart = chassis
 	model.Parent = folder
-	return { model = model, chassis = chassis, seat = seat, home = home, speed = 0, idle = 0, lastOccupant = nil, stun = 0, cool = 0, boost = 0, charges = BOOST_CHARGES, recharge = 0, flames = flames }
+	return { model = model, chassis = chassis, seat = seat, home = home, speed = 0, steer = 0, tail = tail, smoke = smoke, shownSpeed = -1, idle = 0, lastOccupant = nil, stun = 0, cool = 0, boost = 0, charges = BOOST_CHARGES, recharge = 0, flames = flames }
 end
 
 local COLORS = {
@@ -292,7 +324,7 @@ local function crash(car: Car, hitSpeed: number)
 	car.chassis.AssemblyAngularVelocity = Vector3.new(0, side * math.clamp(hitSpeed / 8, 1.5, 4.5), 0)
 	pcall(function()
 		local nose = Instance.new("Attachment")
-		nose.Position = Vector3.new(0, 0.2, -6)
+		nose.Position = Vector3.new(0, 0.2, -6) * K
 		nose.Parent = car.chassis
 		local sparks = Instance.new("ParticleEmitter")
 		sparks.Color = ColorSequence.new(Color3.fromRGB(253, 224, 71), Color3.fromRGB(249, 115, 22))
@@ -369,6 +401,14 @@ RunService.Heartbeat:Connect(function(dt)
 		local chassis, seat = car.chassis, car.seat
 		local occupant = seat.Occupant
 		if occupant ~= car.lastOccupant then
+			local before = car.lastOccupant and game:GetService("Players"):GetPlayerFromCharacter(car.lastOccupant.Parent)
+			if before then
+				before:SetAttribute("CarSpeed", nil)
+			end
+			car.shownSpeed = -1
+			for _, puff in car.smoke do
+				puff.Enabled = false
+			end
 			car.lastOccupant = occupant
 			car.idle = 0
 			-- The server drives the car, so it must own the physics even with a player sitting in it.
@@ -392,7 +432,14 @@ RunService.Heartbeat:Connect(function(dt)
 			if car.cool <= 0 and car.speed > 14 and moved < car.speed * 0.4 then
 				crash(car, car.speed)
 			end
-			car.speed += (target - car.speed) * math.min(1, dt * (if boosting then 6 else 2.5))
+			-- smooth steering (a phone stick jumps straight to full lock)
+			car.steer += (seat.SteerFloat - car.steer) * math.min(1, dt * 7)
+			-- ease off in a hard turn at speed, like a real driver
+			if not boosting and target > 24 then
+				target *= 1 - 0.3 * math.abs(car.steer)
+			end
+			local braking = (throttle < -0.1 and car.speed > 2) or target < car.speed - 6
+			car.speed += (target - car.speed) * math.min(1, dt * (if boosting then 6 elseif braking then 4 else 2.5))
 			local vy = chassis.AssemblyLinearVelocity.Y
 			if boosting then
 				vy += workspace.Gravity * BOOST_ANTIGRAV * dt
@@ -402,8 +449,38 @@ RunService.Heartbeat:Connect(function(dt)
 			end
 			chassis.AssemblyLinearVelocity = flat * car.speed + Vector3.new(0, vy, 0)
 			if car.stun <= 0 then
-				local grip = math.clamp(car.speed / 12, -1, 1)
-				chassis.AssemblyAngularVelocity = Vector3.new(0, -seat.SteerFloat * TURN * grip, 0)
+				-- a turning circle: yaw = speed / radius, the radius growing with speed
+				local v = car.speed
+				local radius = MIN_RADIUS + math.abs(v) * 0.25
+				local yaw = math.min(MAX_YAW, math.abs(v) / radius) * (if v < 0 then -1 else 1)
+				local spin = -car.steer * yaw
+				-- lane assist: driving straight down a street, the car settles onto the street's direction
+				if math.abs(car.steer) < 0.12 and math.abs(v) > 8 then
+					local p = chassis.Position
+					if RoadGraph.onRoad(p.X, p.Z, 0) then
+						local heading = math.atan2(-flat.X, -flat.Z)
+						local axis = math.floor(heading / (math.pi / 2) + 0.5) * (math.pi / 2)
+						local off = heading - axis
+						if math.abs(off) < math.rad(14) then
+							spin -= off * 2.2
+						end
+					end
+				end
+				chassis.AssemblyAngularVelocity = Vector3.new(0, spin, 0)
+			end
+			local skid = math.abs(car.steer) > 0.75 and math.abs(car.speed) > 30
+			for _, puff in car.smoke do
+				puff.Enabled = skid
+			end
+			if car.tail then
+				car.tail.Color = if braking then Color3.fromRGB(255, 50, 50) else Color3.fromRGB(150, 30, 30)
+			end
+			if driverPlr then
+				local shown = math.floor(math.abs(car.speed) + 0.5)
+				if shown ~= car.shownSpeed then
+					car.shownSpeed = shown
+					driverPlr:SetAttribute("CarSpeed", shown)
+				end
 			end
 		elseif math.abs(car.speed) > 0.5 then
 			car.speed *= math.max(0, 1 - dt * 3)

@@ -7,7 +7,13 @@ local folder = Instance.new("Folder")
 folder.Name = "Streets"
 folder.Parent = workspace
 
+local RoadGraph = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("RoadGraph"))
 local GROUND = 2
+-- build 110: streets got wider (RoadGraph widths), so every pole is pushed out to the verge,
+-- 2.5 studs clear of the edge of whichever road it stood beside
+local function verge(x: number, z: number): (number, number)
+	return RoadGraph.toVerge(x, z, 2.5)
+end
 local STEEL = Color3.fromRGB(71, 85, 105)
 local BLACK = Color3.fromRGB(15, 23, 42)
 local OFF = Color3.fromRGB(51, 65, 85)
@@ -111,6 +117,7 @@ end
 -- Traffic lights: three lamps on a pole, visible from both sides
 local lights = {}
 local function trafficLight(x, z, phase)
+	x, z = verge(x, z)
 	local pole = block(nil, "LightPole", Vector3.new(0.5, 9, 0.5), Vector3.new(x, GROUND + 4.5, z), STEEL, Enum.Material.Metal)
 	local model = furniture("TrafficLight", pole)
 	block(model, "LightBox", Vector3.new(1.3, 4, 1.3), Vector3.new(x, GROUND + 9, z), BLACK, Enum.Material.SmoothPlastic)
@@ -134,6 +141,7 @@ local function show(light, which)
 end
 
 local function stopSign(x, z)
+	x, z = verge(x, z)
 	local pole = block(nil, "SignPole", Vector3.new(0.35, 6, 0.35), Vector3.new(x, GROUND + 3, z), STEEL, Enum.Material.Metal)
 	local model = furniture("StopSignPost", pole)
 	local board = block(model, "StopSign", Vector3.new(2.6, 2.6, 0.3), Vector3.new(x, GROUND + 6.6, z), RED, Enum.Material.SmoothPlastic)
@@ -142,6 +150,7 @@ end
 
 -- Street name: green board on a pole. turned = true makes it face east and west.
 local function streetName(x, z, text, turned)
+	x, z = verge(x, z)
 	local pole = block(nil, "SignPole", Vector3.new(0.35, 7, 0.35), Vector3.new(x, GROUND + 3.5, z), STEEL, Enum.Material.Metal)
 	local model = furniture("StreetNamePost", pole)
 	local board = block(model, "StreetName", Vector3.new(7, 1.5, 0.3), Vector3.new(x, GROUND + 7.4, z), Color3.fromRGB(21, 128, 61), Enum.Material.SmoothPlastic)
@@ -152,6 +161,7 @@ local function streetName(x, z, text, turned)
 end
 
 local function lampPost(x, z)
+	x, z = verge(x, z)
 	local pole = block(nil, "LampPost", Vector3.new(0.4, 10, 0.4), Vector3.new(x, GROUND + 5, z), STEEL, Enum.Material.Metal)
 	local model = furniture("StreetLamp", pole)
 	local head = block(model, "LampHead", Vector3.new(1.4, 0.5, 1.4), Vector3.new(x, GROUND + 10.2, z), Color3.fromRGB(254, 249, 195), Enum.Material.Neon)
@@ -165,6 +175,15 @@ end
 -- Junction patch: plain asphalt over a corner or crossing, so lane paint from two streets never
 -- crosses and square corners are filled in.
 local function junction(x, z, sx, sz)
+	-- build 110: as wide as the widest street through this corner in each direction
+	for _, st in RoadGraph.STREETS do
+		local w = (st[5] or 16) + 0.4
+		if st[1] == st[3] and math.abs(st[1] - x) < 1 and z >= math.min(st[2], st[4]) - 1 and z <= math.max(st[2], st[4]) + 1 then
+			sx = math.max(sx or 16.4, w)
+		elseif st[2] == st[4] and math.abs(st[2] - z) < 1 and x >= math.min(st[1], st[3]) - 1 and x <= math.max(st[1], st[3]) + 1 then
+			sz = math.max(sz or 16.4, w)
+		end
+	end
 	block(folder, "Junction", Vector3.new(sx or 16.4, 0.2, sz or 16.4), Vector3.new(x, GROUND + 0.14, z), ASPHALT, Enum.Material.Asphalt)
 end
 
@@ -231,7 +250,7 @@ streetName(-48, 10.5, "BATTLE AVENUE", false)
 streetName(-10.5, 45, "LAB LANE", true)
 streetName(30.5, 83, "CAREER ROAD", true)
 streetName(108.5, -10.5, "PILOT WAY", false)
-streetName(-151.5, -10.5, "VOLT ROAD", false)
+streetName(-127.5, -10.5, "VOLT ROAD", false) -- build 110: east side, the west verge is the Volt Drive track
 streetName(-151.5, -30, "RING ROAD", true)
 streetName(108.5, -30, "RING ROAD", true)
 streetName(-80, -68.5, "SOUTH STREET", false)

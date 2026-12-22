@@ -4,6 +4,7 @@
 -- division out loud so collecting teaches counting in tens. A gem comes back after 60 seconds.
 
 local Players = game:GetService("Players")
+local RoadGraph = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("RoadGraph"))
 
 local folder = Instance.new("Folder")
 folder.Name = "CityGems"
@@ -25,6 +26,7 @@ local ALL_ROADS = table.clone(STREETS)
 table.insert(ALL_ROADS, { 64, 0, 110, 0 })
 table.insert(ALL_ROADS, { 90, 42, 98, 42 })
 table.insert(ALL_ROADS, { -153, 0, -129, 0 })
+table.insert(ALL_ROADS, { -160, -30, -160, 30 }) -- Volt Drive track
 
 type Gem = { part: BasePart, at: Vector3, back: number }
 local gems: { Gem } = {}
@@ -40,10 +42,11 @@ for _, s in STREETS do
 		count += 1
 		-- build 110 (owner: "stuff in the road, move it to the side, on the grass"): gems sit on the verge
 		-- beside the road (the road is 16 wide), alternating sides, so cars have a clear road
-		local lane = if count % 2 == 0 then 10.5 else -10.5
+		local half = RoadGraph.widthOf(s[1], s[2], s[3], s[4]) / 2 -- build 110: roads have their own widths now
+		local lane = if count % 2 == 0 then half + 2.5 else -(half + 2.5)
 		local at = a + dir * (i * SPACING) + side * lane + Vector3.new(0, GROUND + 2.4, 0)
 		-- not on a crossing street either
-		local onRoad = false
+		local onRoad = RoadGraph.onRoad(at.X, at.Z, 1.5) ~= nil
 		for _, o in ALL_ROADS do
 			local oa, ob = Vector3.new(o[1], 0, o[2]), Vector3.new(o[3], 0, o[4])
 			local flatAt = Vector3.new(at.X, 0, at.Z)

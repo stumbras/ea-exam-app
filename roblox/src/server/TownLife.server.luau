@@ -215,6 +215,11 @@ local function step(w: Walker, dt: number, roots: { Vector3 }, people: { Vector3
 		return
 	end
 	local dir = d.Unit
+	-- build 110: roads have their own widths; cars keep to the middle of the right-hand lane, people
+	-- walk on the verge just off the road. Eases over so nothing jumps at a corner.
+	local half = RoadGraph.onRoad(w.pos.X, w.pos.Z, 0) or 8
+	local wantLane = if w.kind == "folk" then half + 2 else math.max(3.6, half / 2)
+	w.lane += (wantLane - w.lane) * math.min(1, dt * 2)
 	local at = w.pos + rightOf(dir) * w.lane
 	local gap, caution = lookAhead(w, at, dir, roots, people)
 	local want

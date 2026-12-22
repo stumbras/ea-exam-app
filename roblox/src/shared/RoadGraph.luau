@@ -8,36 +8,38 @@ local RoadGraph = {}
 
 export type P = { x: number, z: number }
 
--- { x1, z1, x2, z2 }: every street runs straight north-south or east-west.
+-- { x1, z1, x2, z2, width }: every street runs straight north-south or east-west.
+-- build 110 (owner: "roads too small for the cars, too crowded"): each street has its full width here,
+-- the one place ZoneBuilder, WorldRegions, Streets, CityGems, TownLife and the CI road check read it.
 RoadGraph.STREETS = {
-	{ -141, -58, -141, 60 }, -- Ring Road, west side
-	{ -141, 60, -85, 60 }, -- North Street, west half
-	{ -91, 54, 0, 54 }, -- North Street
-	{ -85, 40, -85, 120 }, -- City Street
-	{ 0, 54, 0, 59 }, -- North Street into Lab Lane (junction patch)
-	{ 0, 59, 28, 59 }, -- Lab Lane
-	{ 20, 59, 20, 70 }, -- Career Road up to Space Street
-	{ 20, 70, 98, 70 }, -- Space Street
-	{ 98, -116, 98, 70 }, -- Ring Road, east side
-	{ -141, -58, -42, -58 }, -- South Street, west half
-	{ 42, -58, 98, -58 }, -- South Street, east half
-	{ -42, -116, -42, -48 }, -- Park Street
-	{ 42, -116, 42, -34 }, -- Pilot Street
-	{ -125, -116, 136, -116 }, -- Ocean Drive
-	{ -125, -116, -125, -58 }, -- Harbor Street
+	{ -141, -58, -141, 60, 22 }, -- Ring Road, west side
+	{ -141, 60, -85, 60, 20 }, -- North Street, west half
+	{ -91, 54, 0, 54, 14 }, -- North Street
+	{ -85, 40, -85, 120, 12 }, -- City Street
+	{ 0, 54, 0, 59, 16 }, -- North Street into Lab Lane (junction patch)
+	{ 0, 59, 28, 59, 9 }, -- Lab Lane
+	{ 20, 59, 20, 70, 16 }, -- Career Road up to Space Street
+	{ 20, 70, 98, 70, 16 }, -- Space Street (the Bank columns stand at the edge)
+	{ 98, -116, 98, 70, 16 }, -- Ring Road, east side
+	{ -141, -58, -42, -58, 16 }, -- South Street, west half
+	{ 42, -58, 98, -58, 16 }, -- South Street, east half
+	{ -42, -116, -42, -48, 20 }, -- Park Street
+	{ 42, -116, 42, -34, 20 }, -- Pilot Street
+	{ -125, -116, 136, -116, 20 }, -- Ocean Drive
+	{ -125, -116, -125, -58, 22 }, -- Harbor Street
 	-- build 84: the big map (WorldRegions.server.luau)
-	{ 0, -116, 0, -660 }, -- south over the sea bridge to Florida
-	{ -180, -540, 180, -540 }, -- Florida beach street
-	{ -85, 120, -85, 660 }, -- north over the red bridge to California
-	{ -260, 560, 90, 560 }, -- California coast road
-	{ -700, 60, -141, 60 }, -- west highway to Colorado
-	{ -450, -100, -450, 220 }, -- Colorado valley road
+	{ 0, -116, 0, -660, 22 }, -- south over the sea bridge to Florida
+	{ -180, -540, 180, -540, 26 }, -- Florida beach street
+	{ -85, 120, -85, 660, 22 }, -- north over the red bridge to California
+	{ -260, 560, 90, 560, 26 }, -- California coast road
+	{ -700, 60, -141, 60, 22 }, -- west highway to Colorado
+	{ -450, -100, -450, 220, 20 }, -- Colorado valley road
 	-- build 85: New York (NewYork.server.luau)
-	{ -450, 220, -450, 740 }, -- main avenue (continues the Colorado valley road)
-	{ -620, 330, -620, 740 }, -- west avenue
-	{ -700, 400, -400, 400 },
-	{ -700, 560, -260, 560 }, -- across the channel bridge to the California coast road
-	{ -700, 700, -400, 700 },
+	{ -450, 220, -450, 740, 16 }, -- main avenue (continues the Colorado valley road)
+	{ -620, 330, -620, 740, 16 }, -- west avenue
+	{ -700, 400, -400, 400, 16 },
+	{ -700, 560, -260, 560, 16 }, -- across the channel bridge to the California coast road
+	{ -700, 700, -400, 700, 16 },
 }
 
 local TOL = 1.5
@@ -237,6 +239,55 @@ function RoadGraph.graph(): ({ P }, { { number } })
 		adjCache = adj
 	end
 	return nodes, adjCache :: { { number } }
+end
+
+-- build 110: road width helpers
+RoadGraph.DEFAULT_WIDTH = 16
+function RoadGraph.widthOf(x1: number, z1: number, x2: number, z2: number): number
+	for _, s in RoadGraph.STREETS do
+		if (s[1] == x1 and s[2] == z1 and s[3] == x2 and s[4] == z2) or (s[1] == x2 and s[2] == z2 and s[3] == x1 and s[4] == z1) then
+			return s[5] or RoadGraph.DEFAULT_WIDTH
+		end
+	end
+	return RoadGraph.DEFAULT_WIDTH
+end
+-- The widest street whose paved area covers (x, z), padded by `pad`; returns its half width, the
+-- street, and how far (x, z) is from the centre line. nil if not on any street.
+function RoadGraph.onRoad(x: number, z: number, pad: number): (number?, { number }?, number?)
+	local bestHalf, bestS, bestOff = nil, nil, nil
+	for _, s in RoadGraph.STREETS do
+		local half = (s[5] or RoadGraph.DEFAULT_WIDTH) / 2
+		local x1, z1, x2, z2 = s[1], s[2], s[3], s[4]
+		local off, inside
+		if x1 == x2 then
+			off = x - x1
+			inside = z >= math.min(z1, z2) - half and z <= math.max(z1, z2) + half
+		else
+			off = z - z1
+			inside = x >= math.min(x1, x2) - half and x <= math.max(x1, x2) + half
+		end
+		if inside and math.abs(off) < half + pad and (bestHalf == nil or half > bestHalf) then
+			bestHalf, bestS, bestOff = half, s, off
+		end
+	end
+	return bestHalf, bestS, bestOff
+end
+-- Push a roadside thing (sign, lamp, tree) off the paved road onto the verge: moves it straight
+-- out from the centre line until it is `pad` studs clear of the edge. Repeats for crossing streets.
+function RoadGraph.toVerge(x: number, z: number, pad: number): (number, number)
+	for _ = 1, 4 do
+		local half, s, off = RoadGraph.onRoad(x, z, pad)
+		if not half or not s or off == nil then
+			break
+		end
+		local sign = if off >= 0 then 1 else -1
+		if s[1] == s[3] then
+			x = s[1] + sign * (half + pad)
+		else
+			z = s[2] + sign * (half + pad)
+		end
+	end
+	return x, z
 end
 
 function RoadGraph.length(path: { P }): number

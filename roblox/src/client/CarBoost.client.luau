@@ -39,6 +39,25 @@ stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 stroke.Color = Color3.fromRGB(253, 224, 71)
 stroke.Parent = button
 
+-- build 110: speedometer above the boost button (owner: "real nice driving game features").
+-- The server sends CarSpeed in studs per second; 1 stud is about a foot, so mph = studs/s x 0.68.
+local speedo = Instance.new("TextLabel")
+speedo.Name = "Speedometer"
+speedo.AnchorPoint = Vector2.new(1, 1)
+speedo.Position = UDim2.new(1, -112, 1, -232)
+speedo.Size = UDim2.fromOffset(112, 44)
+speedo.BackgroundColor3 = Color3.fromRGB(24, 28, 36)
+speedo.BackgroundTransparency = 0.2
+speedo.TextColor3 = Color3.new(1, 1, 1)
+speedo.Font = Enum.Font.FredokaOne
+speedo.TextScaled = true
+speedo.Text = "0 mph"
+speedo.Visible = false
+speedo.Parent = gui
+local speedoCorner = Instance.new("UICorner")
+speedoCorner.CornerRadius = UDim.new(0, 12)
+speedoCorner.Parent = speedo
+
 local blocked = false
 Hud.listen(function(b)
 	blocked = b
@@ -70,7 +89,11 @@ end)
 RunService.Heartbeat:Connect(function()
 	local on = driving() and not blocked
 	button.Visible = on
+	speedo.Visible = on
 	if on then
+		local mph = math.floor((player:GetAttribute("CarSpeed") or 0) * 0.68 + 0.5)
+		speedo.Text = mph .. " mph"
+		speedo.TextColor3 = if mph >= 50 then Color3.fromRGB(255, 190, 90) else Color3.new(1, 1, 1)
 		local n = player:GetAttribute("BoostCharges") or 3
 		button.Text = "🚀 BOOST " .. string.rep("●", n) .. string.rep("○", 3 - n)
 		button.BackgroundTransparency = if n > 0 then 0 else 0.5
