@@ -156,7 +156,9 @@ function Flight.step(plane: Plane, dt: number, throttleKey: number, pitchKey: nu
 	if throttleKey == 0 and pitchKey == 0 and rollKey == 0 then
 		roll *= math.clamp(1 - dt * 1.5, 0, 1)
 	end
-	local heading = plane.heading + roll * dt * 1.1
+	-- build 118 (owner: "airplane steering is wrong, opposite sides"): heading grows to the LEFT
+	-- (LookVector = -sin, -cos), so banking right (roll > 0) must turn right: heading goes down
+	local heading = plane.heading - roll * dt * 1.1
 	local drag = Flight.dragFactor(plane.flaps, plane.gear)
 	local target = thr * 58
 	local blend = math.clamp(dt * (0.55 + drag), 0, 1)

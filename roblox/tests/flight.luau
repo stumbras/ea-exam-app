@@ -62,3 +62,15 @@ check(Flight.hardHit(true, 0, 12), "hard hit")
 check(not Flight.hardHit(true, 0, 2), "soft touch is not a crash")
 
 print("flight tests passed")
+-- build 118: roll right turns the plane right (owner: steering was the wrong way)
+do
+	local F = require("../src/shared/Flight")
+	local p = F.blank(0, 0, 0)
+	do
+		p.airborne, p.speed, p.throttle, p.altitude, p.roll = true, 40, 0.8, 100, 20
+		local before = p.heading
+		local after = F.step(p, 0.5, 0, 0, 0).heading
+		-- facing -z, right is +x: heading must go down (heading up = turn left)
+		assert(after < before, "banking right must turn right")
+	end
+end
