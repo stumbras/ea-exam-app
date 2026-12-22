@@ -434,8 +434,14 @@ type Court = {
 	served: boolean,
 	rally: number,
 	thanks: { [Player]: number },
+	-- build 113 (owner: "make beach games playable minigames, now they look awkward"):
+	-- a court is idle (robots wait, ball still) until a kid taps PLAY; then 3-2-1-GO, a timed match
+	-- with the score and clock on screen, a result, and back to idle.
+	state: string, goAt: number, endsAt: number, inGame: { [Player]: boolean }, hudAt: number, marker: BasePart?, title: string,
 }
 local courts: { Court } = {}
+local MATCH_TIME = { soccer = 120, volley = 150 }
+local WIN_AT = { soccer = 3, volley = 5 }
 
 -- world point at (d, s) of a court, on the sand
 local function cpt(c: Court, d: number, s: number): Vector3
@@ -475,6 +481,7 @@ local function newCourt(beach: BeachShape.Beach, game: string, d0: number, d1: n
 		ball = BeachBall.new(Vector3.zero, if game == "soccer" then 90 else 34, if game == "soccer" then 0.45 else 0.3, if game == "soccer" then 1.6 else 4, if game == "soccer" then 1.1 else 1.2),
 		ballPart = nil :: any, bots = {}, score = { 0, 0 }, label = nil :: any, net = nil, netS = (s0 + s1) / 2,
 		lastHit = 0, serveAt = os.clock() + 3, served = false, rally = 0, thanks = {},
+		state = "idle", goAt = 0, endsAt = 0, inGame = {}, hudAt = 0, marker = nil, title = if game == "soccer" then "Beach Soccer" else "Beach Volleyball",
 	}
 	courtLines(c, f, Color3.fromRGB(240, 238, 230))
 	local ball = part(f, "GameBall", Vector3.new(c.ball.r * 2, c.ball.r * 2, c.ball.r * 2), CFrame.new(cpt(c, (d0 + d1) / 2, c.netS) + Vector3.new(0, c.ball.r, 0)), if game == "soccer" then Color3.fromRGB(238, 238, 232) else Color3.fromRGB(240, 214, 90), smooth, false)
@@ -485,6 +492,34 @@ local function newCourt(beach: BeachShape.Beach, game: string, d0: number, d1: n
 	-- scoreboard post at the side
 	local post = part(f, "ScorePost", Vector3.new(0.5, 7, 0.5), CFrame.new(cpt(c, d0 - 4, c.netS) + Vector3.new(0, 3.5, 0)), Color3.fromRGB(60, 64, 70), Enum.Material.Metal, true)
 	c.label = billboard(post, "", Color3.new(1, 1, 1), 5, 120, 300, 56)
+	local play = Instance.new("ProximityPrompt")
+	play.ActionText = "PLAY"
+	play.ObjectText = if game == "soccer" then "Beach Soccer" else "Beach Volleyball"
+	play.HoldDuration = 0
+	play.MaxActivationDistance = 14
+	play.RequiresLineOfSight = false
+	play.Parent = post
+	play.Triggered:Connect(function(plr)
+		if c.state == "idle" then
+			c.state = "count"
+			c.goAt = os.clock() + 3.2
+			c.score = { 0, 0 }
+			c.lastHit = 0
+			c.served = false
+			c.inGame[plr] = true
+			for _, n in { 3, 2, 1 } do
+				task.delay(3 - n, function()
+					for who in c.inGame do
+						who:SetAttribute("FlashText", (if game == "soccer" then "⚽ " else "🏐 ") .. n .. "...")
+					end
+				end)
+			end
+			plr:SetAttribute("Coach", if game == "soccer" then "⚽ BEACH SOCCER! You are 🔵 BLUE with a teammate. Run into the ball to kick it: face the orange goal and it flies in! First to 3 goals, 2 minutes." else "🏐 BEACH VOLLEYBALL! Stand on the yellow ring on the sand: that is where the ball will land, and you hit it over the net. First to 5, robots and all!")
+		elseif c.state == "play" or c.state == "count" then
+			c.inGame[plr] = true
+			plr:SetAttribute("Coach", "Joined the game! " .. (if game == "soccer" then "You are on 🔵 BLUE." else "Stand on the ring where the ball lands."))
+		end
+	end)
 	local goalW = 0
 	if game == "soccer" then
 		-- goals at both ends (s0 and s1), mouth 12 wide in d, 5 high
@@ -500,7 +535,7 @@ local function newCourt(beach: BeachShape.Beach, game: string, d0: number, d1: n
 			local back = cpt(c, midD, gs + (if gs == s0 then -2.5 else 2.5)) + Vector3.new(0, 2.5, 0)
 			part(f, "GoalNet", Vector3.new(goalW, 5, 0.2), CFrame.lookAt(back, back + c.beach.side), Color3.fromRGB(230, 230, 226), Enum.Material.Fabric, false).Transparency = 0.6
 		end
-		billboard(post, "⚽ BEACH SOCCER: run into the ball to kick it! First to 3.", Color3.fromRGB(255, 230, 160), 9, 90, 340, 50)
+		billboard(post, "⚽ BEACH SOCCER: tap PLAY! Run into the ball to kick it. First to 3 goals.", Color3.fromRGB(255, 230, 160), 9, 90, 340, 50)
 	else
 		-- net across the middle of the court (along d)
 		local top = cpt(c, d0, c.netS).Y + 7.5
@@ -515,7 +550,13 @@ local function newCourt(beach: BeachShape.Beach, game: string, d0: number, d1: n
 		local lo = if math.abs(beach.side.X) > 0 then math.min(a.Z, b.Z) else math.min(a.X, b.X)
 		local hi = if math.abs(beach.side.X) > 0 then math.max(a.Z, b.Z) else math.max(a.X, b.X)
 		c.net = { axis = if math.abs(beach.side.X) > 0 then "x" else "z", at = netAt, top = top, lo = lo, hi = hi }
-		billboard(post, "🏐 BEACH VOLLEYBALL: stand under the ball to hit it over! First to 7.", Color3.fromRGB(255, 230, 160), 9, 90, 340, 50)
+		billboard(post, "🏐 BEACH VOLLEYBALL: tap PLAY! Stand on the ring where the ball lands. First to 5.", Color3.fromRGB(255, 230, 160), 9, 90, 340, 50)
+		-- where the ball will land: a ring on the sand (big help for kids)
+		local ring = part(f, "LandingRing", Vector3.new(0.2, 5, 5), CFrame.new(cpt(c, d0, c.netS)) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(250, 236, 160), smooth, false)
+		ring.Shape = Enum.PartType.Cylinder
+		ring.Transparency = 1
+		ring.CanQuery = false
+		c.marker = ring
 	end
 	-- robot players: soccer 2 v 2 (keeper + striker), volleyball 2 v 2
 	for team = 1, 2 do
@@ -582,11 +623,98 @@ local function finishMatch(c: Court, winner: number, people: { { plr: Player, ro
 		end
 	end
 	c.score = { 0, 0 }
+	c.state = "done"
+	c.goAt = os.clock() + 5 -- back to idle after the result
+	for who in c.inGame do
+		if who.Parent then
+			who:SetAttribute("GoText", nil)
+		end
+	end
+	table.clear(c.inGame)
+end
+
+-- idle court: robots stand at their spots watching, the ball waits in the middle
+local function idleCourt(c: Court, now: number)
+	local midD = (c.d0 + c.d1) / 2
+	resetBall(c, cpt(c, midD, c.netS) + Vector3.new(0, c.ball.r, 0))
+	for _, cb in c.bots do
+		local toward = cpt(c, midD, c.netS) - cb.bot.pos
+		local nextPos = BeachBall.approach(cb.bot.pos, cb.home, 6, 1 / 30)
+		place(cb.bot, nextPos, toward)
+		sayTick(cb.bot, nil)
+	end
+	if c.marker then
+		c.marker.Transparency = 1
+	end
+	if c.state == "done" and now >= c.goAt then
+		c.state = "idle"
+		showScore(c, "▶ tap PLAY")
+	elseif c.state == "count" and now >= c.goAt then
+		c.state = "play"
+		c.endsAt = now + MATCH_TIME[c.game]
+		c.serveAt = now + 0.5
+		c.served = false
+		for who in c.inGame do
+			who:SetAttribute("FlashText", (if c.game == "soccer" then "⚽ " else "🏐 ") .. "GO!")
+		end
+		showScore(c)
+	end
+end
+
+-- the score and clock on screen for everyone in the game, and the end of time
+local function matchClock(c: Court, now: number, people: { { plr: Player, root: BasePart } }): boolean
+	for _, p in people do
+		c.inGame[p.plr] = true
+	end
+	for who in c.inGame do
+		if not who.Parent then
+			c.inGame[who] = nil
+		end
+	end
+	if now >= c.hudAt then
+		c.hudAt = now + 0.5
+		local left = math.max(0, math.ceil(c.endsAt - now))
+		local txt = (if c.game == "soccer" then "⚽ " else "🏐 ") .. "🔵 " .. c.score[1] .. " - " .. c.score[2] .. " 🟠   ⏱ " .. left // 60 .. ":" .. string.format("%02d", left % 60)
+		for who in c.inGame do
+			who:SetAttribute("GoText", txt)
+		end
+	end
+	if now >= c.endsAt then
+		local winner = if c.score[1] > c.score[2] then 1 elseif c.score[2] > c.score[1] then 2 else 0
+		for _, p in people do
+			if winner == 0 then
+				tickets(p.plr).Value += 2
+				p.plr:SetAttribute("FlashText", "⏱ TIME! A draw. +2 tickets")
+			end
+		end
+		if winner == 0 then
+			c.score = { 0, 0 }
+			c.state = "done"
+			c.goAt = now + 5
+			for who in c.inGame do
+				who:SetAttribute("GoText", nil)
+			end
+			table.clear(c.inGame)
+			showScore(c, "Draw!")
+		else
+			finishMatch(c, winner, people)
+			showScore(c, if winner == 1 then "🔵 won!" else "🟠 won!")
+		end
+		return true
+	end
+	return false
 end
 
 -- ---- soccer ----
 local function stepSoccer(c: Court, dt: number, now: number)
+	if c.state ~= "play" then
+		idleCourt(c, now)
+		return
+	end
 	local people = playersOn(c)
+	if matchClock(c, now, people) then
+		return
+	end
 	local g = groundY(c)
 	local midD = (c.d0 + c.d1) / 2
 	local goal1, goal2 = cpt(c, midD, c.s0), cpt(c, midD, c.s1) -- team 1 defends s0
@@ -610,7 +738,7 @@ local function stepSoccer(c: Court, dt: number, now: number)
 					say(cb.bot, "GOAL!", 2)
 				end
 			end
-			if c.score[scorer] >= 3 then
+			if c.score[scorer] >= WIN_AT.soccer then
 				finishMatch(c, scorer, people)
 				showScore(c, if scorer == 1 then "🔵 won!" else "🟠 won!")
 			else
@@ -709,7 +837,14 @@ local function hitOver(c: Court, from: Vector3, team: number, defenders: { Vecto
 end
 
 local function stepVolley(c: Court, dt: number, now: number)
+	if c.state ~= "play" then
+		idleCourt(c, now)
+		return
+	end
 	local people = playersOn(c)
+	if matchClock(c, now, people) then
+		return
+	end
 	local g = groundY(c)
 	-- which side are the players on? robots step out to make room
 	local onSide = { 0, 0 }
@@ -760,7 +895,7 @@ local function stepVolley(c: Court, dt: number, now: number)
 			for _, cb in c.bots do
 				say(cb.bot, if cb.team == winner then CHEER[rng:NextInteger(1, 3)] else CHEER[rng:NextInteger(4, 6)], 2)
 			end
-			if c.score[winner] >= 7 then
+			if c.score[winner] >= WIN_AT.volley then
 				finishMatch(c, winner, people)
 				showScore(c, if winner == 1 then "🔵 won!" else "🟠 won!")
 			else
@@ -773,11 +908,16 @@ local function stepVolley(c: Court, dt: number, now: number)
 	end
 	local b = c.ball.pos
 	local landing = BeachBall.landing(b, c.ball.vel, c.ball.g, g + 3) or b
+	if c.marker then
+		local flying = c.served and b.Y > g + 2.5
+		c.marker.Transparency = if flying then 0.25 else 1
+		c.marker.CFrame = CFrame.new(Vector3.new(landing.X, g + 0.12, landing.Z)) * CFrame.Angles(0, 0, math.rad(90))
+	end
 	local landSide = sideOf(c, landing)
 	-- players: stand under the ball to bump it over
 	for _, p in people do
 		local r = p.root
-		if flat(r.Position, b) < 4.2 and b.Y > r.Position.Y - 2 and b.Y < r.Position.Y + 7 and c.ball.vel.Y < 4 and now > (c.thanks[p.plr] or 0) and c.served then
+		if flat(r.Position, b) < 5.5 and b.Y > r.Position.Y - 2.5 and b.Y < r.Position.Y + 9 and c.ball.vel.Y < 4 and now > (c.thanks[p.plr] or 0) and c.served then
 			c.thanks[p.plr] = now + 0.5
 			local team = sideOf(c, r.Position)
 			local def = {}
@@ -859,7 +999,7 @@ local function stepVolley(c: Court, dt: number, now: number)
 end
 
 for _, c in courts do
-	showScore(c)
+	showScore(c, "▶ tap PLAY")
 end
 
 -- ---------- beachgoers ----------
