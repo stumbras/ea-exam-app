@@ -19,6 +19,14 @@ task.wait(2) -- after the region land is filled
 -- GROUND here is 4: that puts the boards, sparkles, mounds and paths on top of the grass instead of under it.
 local GROUND = 4
 local smooth = Enum.Material.SmoothPlastic
+-- build 104: one Random per server for answer shuffles (Mac saw the chess answer on button 1 six times in a row)
+local rng = Random.new()
+local function shuffle(list: { string })
+	for i = #list, 2, -1 do
+		local j = rng:NextInteger(1, i)
+		list[i], list[j] = list[j], list[i]
+	end
+end
 local folder = Instance.new("Folder")
 folder.Name = "RegionFun"
 folder.Parent = workspace
@@ -449,10 +457,7 @@ do
 		libAnswer[plr] = k
 		local item = QUIZ[k]
 		local choices = { item.a, item.wrong[1], item.wrong[2], item.wrong[3] }
-		for i = #choices, 2, -1 do
-			local j = math.random(1, i)
-			choices[i], choices[j] = choices[j], choices[i]
-		end
+		shuffle(choices)
 		openEv:FireClient(plr, { kind = "ask", title = "🗽 Lady Liberty asks", body = item.q, token = "libq:" .. k, choices = choices })
 	end)
 	answerEv.OnServerEvent:Connect(function(plr, token, choice)
@@ -630,10 +635,7 @@ do
 		local p = PUZZLES[cur]
 		chessAnswer[plr] = cur
 		local choices = { p.answer, p.wrong[1], p.wrong[2], p.wrong[3] }
-		for i = #choices, 2, -1 do
-			local j = math.random(1, i)
-			choices[i], choices[j] = choices[j], choices[i]
-		end
+		shuffle(choices)
 		-- build 98: the panel covers the board (Mac test), so the question also says where every piece is
 		local white, black = {}, {}
 		local NAMES = { P = "pawn", N = "knight", B = "bishop", R = "rook", Q = "queen", K = "king" }

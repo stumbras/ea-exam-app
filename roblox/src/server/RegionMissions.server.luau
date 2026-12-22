@@ -131,7 +131,7 @@ local shellCount: { [Player]: number } = {}
 
 -- Sea turtle nest with babies
 do
-	local nest = Vector3.new(120, GROUND - 1.6, -676)
+	local nest = Vector3.new(120, GROUND + 0.3, -676) -- build 104: on the grass (surface y 2), was under it
 	part(folder, "TurtleNest", Vector3.new(6, 0.6, 6), CFrame.new(nest), Color3.fromRGB(214, 190, 140), Enum.Material.Sand, false)
 	for k = 0, 3 do
 		local t = nest + Vector3.new(-3 + k * 2, 0.6, -4 - (k % 2) * 2)

@@ -322,12 +322,13 @@ local function question(stop: number): (string, string, { string })
 	return q, tostring(a), { tostring(a), tostring(a + people), tostring(people + cars), tostring(a - 1) }
 end
 
+local shuffleRng = Random.new() -- build 104: answer shuffles use their own Random
 local function shuffled(list: { string }): { string }
 	local out = table.clone(list)
 	for i = #out, 2, -1 do
-		-- build 98: math.random, not rand(). rand() is the fixed-seed LCG for the building layout, and its
+		-- build 98: not rand() (build 104: its own Random). rand() is the fixed-seed LCG for the building layout, and its
 		-- low bits repeat (seed % n), so the right answer landed on the same button every time (Mac test).
-		local j = math.random(1, i)
+		local j = shuffleRng:NextInteger(1, i)
 		out[i], out[j] = out[j], out[i]
 	end
 	return out

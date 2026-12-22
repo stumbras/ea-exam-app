@@ -146,6 +146,11 @@ env = {
 	-- build 90: plain stand-ins for engine types Lune does not have
 	RaycastParams = { new = function() return { FilterType = nil, FilterDescendantsInstances = {} } end },
 	PhysicalProperties = { new = function(...) return { ... } end },
+	-- build 104: Random stand-in (servers use Random.new() for answer shuffles)
+	Random = { new = function() return {
+		NextInteger = function(_, a, b) return math.random(a, b) end,
+		NextNumber = function(_, a, b) a = a or 0; b = b or 1; return a + math.random() * (b - a) end,
+	} end },
 }
 
 -- Run every server Script the way Roblox would (top to bottom), Main first.

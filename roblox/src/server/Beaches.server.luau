@@ -85,33 +85,49 @@ end
 
 -- A beach: sand from the grass edge down into the sea.
 -- edge: a point on the grass edge (y ignored); out: unit direction towards the sea (x or z axis);
--- width: length of the beach along the shore; depth: how far it runs out to sea.
-type Beach = { edge: Vector3, out: Vector3, side: Vector3, depth: number }
-local function makeBeach(edge: Vector3, out: Vector3, width: number, depth: number): Beach
-	local side = Vector3.new(out.Z, 0, out.X) -- along the shore
+-- width: length of the beach along the shore; wet: where the sand meets the water; depth: how far it runs out.
+-- build 104: past the waterline the sand keeps going as a long, gentle shallow shelf (6 studs deeper over
+-- depth - wet studs). Mac's test: with the old single slope a swimmer met a 2-stud lip at the waterline and
+-- could not get out. On a shelf you wade out on your feet instead of swimming.
+-- Terrain filled to height h shows its surface about 2 studs higher (Mac's raycast: region grass filled
+-- to 0 is walked on at y 2), so things stand at fill top + SHOW.
+local SHOW = 2
+type Beach = { edge: Vector3, out: Vector3, side: Vector3, wet: number, depth: number }
+local function fillTop(b: Beach, d: number): number
+	if d <= 0 then
+		return TOP
+	elseif d <= b.wet then
+		return TOP - d / b.wet * (TOP - SEA)
+	end
+	return SEA - (d - b.wet) / (b.depth - b.wet) * 6
+end
+local function makeBeach(edge: Vector3, out: Vector3, width: number, wet: number, depth: number): Beach
+	local b = { edge = edge, out = out, side = Vector3.new(out.Z, 0, out.X), wet = wet, depth = depth }
 	local step = 2
 	for d = -6, depth, step do
-		-- slope from TOP at the edge to 4 studs under the sea at the far end
-		local top = TOP - math.max(d, 0) / depth * (TOP - SEA + 4)
-		local bottom = SEA - 14
+		local top = fillTop(b, d + step / 2)
+		local bottom = SEA - 16
 		local c = edge + out * (d + step / 2)
 		local size = if math.abs(out.X) > 0 then Vector3.new(step, top - bottom, width) else Vector3.new(width, top - bottom, step)
 		terrain:FillBlock(CFrame.new(c.X, (top + bottom) / 2, c.Z), size, Enum.Material.Sand)
 	end
-	return { edge = edge, out = out, side = side, depth = depth }
+	return b
 end
--- the ground height and position on a beach: d studs out to sea, s studs along the shore
--- build 102: terrain filled to height h shows its surface about 2 studs higher (Mac's raycast: region
--- grass filled to 0 is walked on at y 2), so things stand at fill top + SHOW.
-local SHOW = 2
+-- the ground (as you see it) d studs out to sea, s studs along the shore
 local function on(b: Beach, d: number, s: number): Vector3
-	local top = TOP - math.max(d, 0) / b.depth * (TOP - SEA + 4)
-	return b.edge + b.out * d + b.side * s + Vector3.new(0, top - b.edge.Y + SHOW, 0)
+	return b.edge + b.out * d + b.side * s + Vector3.new(0, fillTop(b, d) + SHOW - b.edge.Y, 0)
 end
 -- a part standing on the slope: bottom at the sand
 local function stand(parent: Instance, name: string, b: Beach, d: number, s: number, size: Vector3, lift: number, color: Color3, material: Enum.Material, solid: boolean): Part
 	local at = on(b, d, s)
 	return part(parent, name, size, CFrame.new(at + Vector3.new(0, lift + size.Y / 2, 0)), color, material, solid)
+end
+-- a flat thing lying on the slope (towel), tilted to match the sand, long side down the slope
+local function lie(parent: Instance, name: string, b: Beach, d: number, s: number, size: Vector3, color: Color3, material: Enum.Material): Part
+	local a, z = on(b, d - size.Z / 2, s), on(b, d + size.Z / 2, s)
+	local mid = (a + z) / 2 + Vector3.new(0, size.Y / 2 + 0.05, 0)
+	local cf = CFrame.lookAt(mid, mid + (z - a))
+	return part(parent, name, size, cf, color, material, false)
 end
 
 local function umbrella(parent: Instance, b: Beach, d: number, s: number, color: Color3)
@@ -120,7 +136,7 @@ local function umbrella(parent: Instance, b: Beach, d: number, s: number, color:
 	local canopy = part(parent, "Umbrella", Vector3.new(1, 9, 9), CFrame.new(top) * CFrame.Angles(0, 0, math.rad(90)), color, Enum.Material.Fabric, false)
 	canopy.Shape = Enum.PartType.Cylinder
 	part(parent, "UmbrellaTip", Vector3.new(0.8, 0.8, 0.8), CFrame.new(top + Vector3.new(0, 0.8, 0)), Color3.new(1, 1, 1), smooth, false)
-	stand(parent, "Towel", b, d + 3, s + 1, Vector3.new(3, 0.2, 6), -0.15, color:Lerp(Color3.new(1, 1, 1), 0.4), Enum.Material.Fabric, false)
+	lie(parent, "Towel", b, d + 4, s + 1, Vector3.new(3, 0.2, 6), color:Lerp(Color3.new(1, 1, 1), 0.4), Enum.Material.Fabric)
 end
 
 local function lifeguardTower(parent: Instance, b: Beach, d: number, s: number, color: Color3, label: string): BasePart
@@ -136,6 +152,15 @@ local function lifeguardTower(parent: Instance, b: Beach, d: number, s: number, 
 	return hut
 end
 
+-- build 104: one Random per server for answer shuffles
+local rng = Random.new()
+local function shuffle(list: { string })
+	for i = #list, 2, -1 do
+		local j = rng:NextInteger(1, i)
+		list[i], list[j] = list[j], list[i]
+	end
+end
+
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local openEv = remotes:WaitForChild("ActivityOpen") :: RemoteEvent
 local answerEv = remotes:WaitForChild("ActivityAnswer") :: RemoteEvent
@@ -146,7 +171,7 @@ local answerEv = remotes:WaitForChild("ActivityAnswer") :: RemoteEvent
 local miami = Instance.new("Folder")
 miami.Name = "MiamiBeach"
 miami.Parent = folder
-local MB = makeBeach(Vector3.new(210, TOP, -555), Vector3.new(1, 0, 0), 190, 90)
+local MB = makeBeach(Vector3.new(210, TOP, -555), Vector3.new(1, 0, 0), 190, 85, 125)
 do
 	-- Art Deco hotels on the grass above the beach (pastel colours)
 	local PASTEL = { Color3.fromRGB(251, 207, 232), Color3.fromRGB(167, 243, 208), Color3.fromRGB(253, 230, 138), Color3.fromRGB(186, 230, 253) }
@@ -205,10 +230,7 @@ do
 		asked[plr] = k
 		local item = QUIZ[k]
 		local choices = { item.a, item.wrong[1], item.wrong[2], item.wrong[3] }
-		for i = #choices, 2, -1 do
-			local j = math.random(1, i)
-			choices[i], choices[j] = choices[j], choices[i]
-		end
+		shuffle(choices)
 		openEv:FireClient(plr, { kind = "ask", title = "🛟 Beach Safety " .. k .. " of " .. #QUIZ, body = item.q, token = "beachq:" .. k, choices = choices })
 	end)
 	answerEv.OnServerEvent:Connect(function(plr, token, choice)
@@ -240,7 +262,7 @@ end
 local cali = Instance.new("Folder")
 cali.Name = "CaliforniaBeach"
 cali.Parent = folder
-local CB = makeBeach(Vector3.new(-200, TOP, 430), Vector3.new(0, 0, -1), 170, 80)
+local CB = makeBeach(Vector3.new(-200, TOP, 430), Vector3.new(0, 0, -1), 170, 80, 120)
 do
 	local sign = part(cali, "CaliSign", Vector3.new(1, 1, 1), CFrame.new(Vector3.new(-200, TOP + 6, 426)), Color3.new(1, 1, 1), smooth, false)
 	sign.Transparency = 1
@@ -301,3 +323,52 @@ do
 		pools:reset(plr)
 	end)
 end
+
+-- ======================================================================
+-- LIFEGUARD RESCUE (build 104): a safety net for the whole sea. If a player has been swimming for a long
+-- time (lost, or stuck at a shore they can't climb), first a hint, then the lifeguard brings them to the
+-- nearest beach or the spawn.
+-- ======================================================================
+local SAFE: { Vector3 } = {
+	on(MB, 2, 0) + Vector3.new(0, 3, 0),
+	on(CB, 2, 0) + Vector3.new(0, 3, 0),
+}
+local spawnPad = workspace:FindFirstChildWhichIsA("SpawnLocation", true)
+if spawnPad and spawnPad:IsA("BasePart") then
+	table.insert(SAFE, spawnPad.Position + Vector3.new(0, 4, 0))
+end
+local swimFor: { [Player]: number } = {}
+task.spawn(function()
+	while true do
+		task.wait(1)
+		for _, plr in Players:GetPlayers() do
+			local char = plr.Character
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
+			local root = char and char:FindFirstChild("HumanoidRootPart")
+			if hum and root and root:IsA("BasePart") and hum:GetState() == Enum.HumanoidStateType.Swimming then
+				local t = (swimFor[plr] or 0) + 1
+				swimFor[plr] = t
+				if t == 15 then
+					plr:SetAttribute("Coach", "🛟 Swim to the sand and walk out! If you can't, wait 10 seconds and the lifeguard will bring you to the beach.")
+				elseif t >= 25 then
+					swimFor[plr] = nil
+					local best, bestD = SAFE[1], math.huge
+					for _, p in SAFE do
+						local dd = (p - root.Position).Magnitude
+						if dd < bestD then
+							best, bestD = p, dd
+						end
+					end
+					root.AssemblyLinearVelocity = Vector3.zero
+					root.CFrame = CFrame.new(best)
+					plr:SetAttribute("Coach", "🛟 The lifeguard pulled you out! Remember: always swim near a lifeguard, and with a buddy.")
+				end
+			else
+				swimFor[plr] = nil
+			end
+		end
+	end
+end)
+Players.PlayerRemoving:Connect(function(plr)
+	swimFor[plr] = nil
+end)
