@@ -46151,3 +46151,59 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 
 - Dec 23, 2026 (Grok): Regenerated roblox/src/shared/QuestionBank.luau from the updated Becoming Genius web bank so Roblox CI matches the new tiers 6–9 questions and the rewritten English prompts. Export check: 564 questions, 0 duplicates, 0 bad rows.
 - 2026-12-23 (genius): Becoming Genius web: Science mix mode at tier 6-9 (level 21+) no longer serves easy generated items (animal IDs, moon phases, EV/rocket/planet trivia); it gives 85% tier 6-9 bank questions and 15% calculation questions (kGen in src/kids.js, same line patched in the built index.html). Build id "Build 2026-12-23 kids advanced 2" so installed apps update. Follow-up to PR #45 (live check by the Cursor session found the gap at Science level 22). Roblox: main run for 44ac38df published place version 180 (HTTP 200, ROBLOX_API_KEY present).
+- 2026-12-23 kids weekly review (scheduled, cloud). Phone sweep at 390x844 with a fake profile (QA Fake): all 28 home buttons and every section one level deep, once in guided mode and once with the gates open. 0 page errors, 0 dead buttons, no sideways scroll; the only console errors are the message board failing to reach the network because the test blocks outside requests. Fixed: in the Learning Center the small 4-across tiles (Spelling Bee, Music Lab, Genius Lessons) showed the "🔴 +1 🎟️ bonus" comeback badge wrapped onto 2 lines on top of the tile icon; on those tiles it is now a one-line "+1 🎟️" corner pill (app.html CSS, .kgymb.kneg). Added (src/kids_weekly3.js, loaded after kids_read2.js): 11 coding questions at tiers 1-2 (step order, output devices, files and folders, undo, asking a grown-up online, robot moves on a grid, events, repeat loops, debugging, the cloud) and 6 English tier 1 (plurals, capital letters for names, question words, compound words, feeling words, sentence order); coding tier 1 12 to 18, tier 2 13 to 18, English tier 1 14 to 20. Reward polish: quiz questions show a "🔥 6/10 → +1 🎟️" meter while an in-a-row run is going and today's 2 streak tickets are not used up, so the Dec 16 reward is visible. Roblox QuestionBank.luau regenerated (581 questions, 0 duplicates). Tests: tmp/tkidsreview3.js 10 pass, new tmp/tkidsreview4.js all pass, tgate.js 7 pass, t_audio_rule ok, t_bias_guard pass, t651.js 10 pass and the same 2 study-app home-order failures as on main before this change. Rollback: main a637aa49 (Build 2026-12-23 kids advanced 2).
+
+- 2026-12-23 Build 2026-12-23 kids weekly review: Becoming Genius weekly review: small-tile bonus badge fix, 17 young-tier coding/English questions, in-a-row ticket meter
+- 2026-12-23 Becoming Genius: Science tiers 6-9 stay hard in mix mode
+- 2026-12-23 Merge pull request #45 from stumbras/cursor/kids-advanced-content-d374
+- 2026-12-23 Regenerate the Roblox question bank from the new kids quizzes
+- 2026-12-23 Add harder Becoming Genius content and fix Shorts playback
+- 2026-12-22 Merge pull request #44 from stumbras/cursor/co-life-health-dora-1560
+- 2026-12-23 Expand CO Life and Health with DORA coverage and full Life audio
+- 2026-12-22 Roblox build 125: menus fit and take number keys, ride countdown, arcade ticket hints, bus boards waiting kids, realistic lighting and surfaces
+- 2026-12-22 Roblox build 124: Mac fixes (bus no longer stuck inside a robot car, GPS abroad keeps the city's next place, minigame score in the top line)
+- 2026-12-22 Roblox build 123: Shoot Hoops basketball on the Manila court
+- 2026-12-22 Roblox build 122: Mac report fixes (Red Rocks, airport spot, GPS abroad, emoji, game prompt)
+- 2026-12-22 Roblox build 121: radio test for 6 stations, build number after the Mac's 120
+- 2026-12-22 Roblox build 120: bus stops for people and curves round corners, smooth robot traffic turns, Techno Drive radio
+- 2026-12-22 Roblox build 120: Mac fixes (bus stops again, travel and pet menus close, X close buttons, arcade X/Backspace exit, How To Play)
+- 2026-12-22 Roblox build 119: Genius Level counter on screen, exploring raises your Genius Level
+- 2026-12-22 Roblox build 118: plane turns the way you bank (steering was reversed)
+- 2026-12-22 Roblox build 117: town bus line with 5 stops, scooters, drift score, speed camera, GPS to the next landmark
+- 2026-12-22 Roblox build 116: Manila, London and Cape Town city islands with a World Airport, 24 new landmarks
+- 2026-12-22 Roblox build 115: lint fix
+- 2026-12-22 Roblox build 115: Genius Arcade in New York with 5 original classic-style arcade games
+- 2026-12-22 Roblox build 114: Mac fixes (cars off the sea, NY booth, Hero look, volleyball rallies end, InRide)
+- 2026-12-22 Roblox build 113: lint fix (material names), JOIN a running beach game
+- 2026-12-22 history: Studio play test of Roblox build 111 (Mac)
+- 2026-12-22 Roblox build 113: 32 real-place landmarks to discover (8 per state), beach soccer and volleyball as real minigames
+- 2026-12-22 Roblox build 112: lint fix
+- 2026-12-22 Roblox build 112: human-like people in beachwear on the beaches and 18 townspeople on the streets
+- 2026-12-22 Roblox build 111: wider roads from one width list, signs/lamps/trees/pillars off the road, smaller nimbler cars with lane assist, speedometer
+- 2026-12-22 Roblox build 110: gentle beaches, soccer + volleyball with robot players, pier + Ferris wheel, beachgoers, Hero and Kobey, natural colours, visual chess, road check, Mac fixes
+- 2026-12-22 history: Studio play test of Roblox build 108 (Mac)
+- 2026-12-22 Roblox build 109: getaway-driver Cake Bandit, guide helper robots
+- 2026-12-22 llc: one consistent AFSP representation position across index, disclaimer and about
+- 2026-12-22 llc: match or beat self-prep prices plus the AFSP representation point on the nonresident page, pricing page and J-1 post
+- 2026-12-22 roblox CI: authenticate rokit with the workflow token and retry installs
+- 2026-12-22 roblox build 108: Genius Express train between the cities; CI railway clearance check
+- 2026-12-22 roblox build 107: trainable pet dog and cat with fetch, tasks, commands and a Pet Park
+- 2026-12-22 roblox build 106: smarter laser bots, traffic and townsfolk (BotBrain)
+- 2026-12-22 llc: 1040-NR niche positioning for all J-1 cases (Work and Travel, au pair, camp counselor, intern, teacher, OPT, dual-status), price promise, and a new J-1 blog post
+- 2026-12-22 roblox build 105: shells and quake lab above the grass; CI check for buried region game parts
+- 2026-12-22 roblox build 104: wade out of the sea on a shallow shelf, lifeguard rescue, Random shuffles, towels and turtle nest heights
+- 2026-12-22 HISTORY: Custom Ink complaint result, USPS checks (Dec 22)
+- 2026-12-22 llc: toll-free (877) 771-1040 in the top contact bar on every page
+- 2026-12-21 roblox build 103: Invite near the top of the phone with one text size; plan reminder never wipes a fresh message; How To Play lists the new places
+- 2026-12-21 history: Studio play test of Roblox build 102 (Mac)
+- 2026-12-21 roblox build 102: region games on the real grass height, chess labels and next-puzzle fixes
+- 2026-12-21 history: Studio play test of Roblox build 100 (Mac)
+- 2026-12-21 roblox build 101: Miami Beach and California Beach
+- 2026-12-21 roblox build 100: 6 verified chess puzzles, Planet Walk in Florida; CI proves chess puzzles
+- 2026-12-21 roblox build 99: radio bar steps aside for low prompts; quiz panel fits its text, shop keeps scroll
+- 2026-12-21 roblox build 98: fix Mac test bugs A-C (Sky Tower shuffle, chess question shows the position, swamp water level)
+- 2026-12-21 history: Studio play test of Roblox build 97 (Mac)
+- 2026-12-21 HISTORY: TikTok follower campaign, bio, business verification (Dec 21)
+- 2026-12-21 llc/get-started: two-column layout, add reassurance column (price, steps, what to bring, privacy, contact); mobile reorders price above the form
+- 2026-12-21 HISTORY: first real cold-email reply (Janell Ball) researched and answered; log the double-signature rule for business_mail
+- 2026-12-21 HISTORY: Growth subscribed, 492 imported and verified at 711 leads; flag HQ stop as now-correct next step

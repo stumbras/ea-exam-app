@@ -812,7 +812,7 @@ body.xafast .opts+.small.muted{display:none}
 /* ---- tidy pass ---- */
 .kride.lock{padding:8px 14px;border-radius:14px;gap:10px;box-shadow:none}.kride.lock span{font-size:24px}.kride.lock em{display:none}.kride.lock b{font-size:14.5px}
 .kbtn.kstick{position:sticky;bottom:10px;z-index:6;box-shadow:0 10px 24px -6px rgba(0,0,0,.75),0 0 0 3px rgba(11,16,38,.85)}
-.khub.kneg::after{top:6px;right:8px}.khub>.khubt{max-width:100%;min-width:0}
+.khub.kneg::after{top:6px;right:8px}.kneg::after{white-space:nowrap}.kgymb.kneg::after{content:"+1 🎟️";top:-7px;right:-3px;padding:2px 5px}/* Dec 23 2026 weekly review: badge wrapped to 2 lines over the icon on small 4-across tiles */.khub>.khubt{max-width:100%;min-width:0}
 .kfold{border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);margin:10px 0;overflow:hidden}.kfold>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:12px 14px;align-items:center}.kfold>summary::-webkit-details-marker{display:none}
 .kfold>summary b{font-size:15.5px;color:#fff}.kfold>summary span{grid-column:1;font-size:12px;opacity:.75;color:#e5e7eb}.kfold>summary i{grid-row:1/span 2;grid-column:2;font-style:normal;font-size:18px;color:#fff;transition:transform .2s}.kfold[open]>summary i{transform:rotate(180deg)}
 .kfoldb{padding:0 8px 8px}.kfoldb>.kcard{margin:8px 0 0}.kfold.in{background:rgba(148,163,184,.1);margin:8px 0 0}.kfold.in .kfoldb{padding:0 10px 8px}
@@ -28469,7 +28469,7 @@ async function pull(){if(!mainRef)return false;
   acct={items:Object.keys(remote.it).length,upd:remote.upd};
   if(startBlank&&!loaded&&!S.upd){S=Object.assign(remote,{ex:S.ex||{}})}else{S=mergeState(S,remote)}
   try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}return true}
-const BUILD="Build 2026-12-23 kids advanced 2";
+const BUILD="Build 2026-12-23 kids weekly review";
 // Light / dark switch. With no choice saved, the device setting decides.
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");return a||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")}
 function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
