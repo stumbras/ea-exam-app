@@ -67,6 +67,7 @@ const PC={
 "NIPR":"National Insurance Producer Registry",
 "DORA":"Department of Regulatory Agencies",
 "GLBA":"Gramm-Leach-Bliley Act",
+"APA":"Administrative Procedure Act",
 "TNC":"Transportation Network Company",
 "NCCI":"National Council on Compensation Insurance",
 "TTD":"Temporary Total Disability",
@@ -120,6 +121,9 @@ const LH={
 "FCRA":"Fair Credit Reporting Act",
 "FIA":"Fixed Indexed Annuity",
 "FINRA":"Financial Industry Regulatory Authority",
+"GLBA":"Gramm-Leach-Bliley Act",
+"APA":"Administrative Procedure Act",
+"HIV":"Human Immunodeficiency Virus",
 "FPDA":"Flexible Premium Deferred Annuity",
 "FSA":"Flexible Spending Account",
 "GIR":"Guaranteed Insurability Rider",
@@ -171,7 +175,7 @@ const LH={
 "WOP":"Waiver of Premium",
 "CE":"Continuing Education"
 };
-const LIFE=Object.assign({},LH,{"SEP":"Simplified Employee Pension"});
+const LIFE=Object.assign({},LH,{"SEP":"Simplified Employee Pension","SIMPLE":"Savings Incentive Match Plan for Employees"});
 delete LIFE.POS;
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
 function makeRx(M){const KEYS=Object.keys(M).sort((a,b)=>b.length-a.length);return new RegExp("(?<![A-Za-z0-9])(?:"+KEYS.map(escRe).join("|")+")(?![A-Za-z0-9])","g")}
