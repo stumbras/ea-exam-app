@@ -3,7 +3,7 @@
    and plays saved copies with byte ranges when there is no internet. Here: the Shorts screen shows how many are saved,
    a "Save all for offline" button (with progress and Stop), a ✅ offline mark on saved cards, and a clear note when an
    unsaved video is opened offline. Sizes are averages of the real files (Nov 30, 2026): Short ≈ 3.5 MB, reel ≈ 5.3 MB. */
-const KOFF_CACHE="kids-shorts-v1",KOFF_SH_MB=3.5,KOFF_RW_MB=5.3;
+const KOFF_CACHE="kids-shorts-v2",KOFF_SH_MB=3.5,KOFF_RW_MB=5.3;
 let kOffRun=null;
 function kOffUrls(){const u=[];for(const S of KSHORTS)u.push([KSH_BASE+S[0]+".mp4",KSH_BASE+S[0]+".jpg","s"]);
   if(typeof KREWARDS!=="undefined")for(const R of KREWARDS)u.push([KRW_BASE+R[0]+".mp4",KRW_BASE+R[0]+".jpg","r"]);return u}
@@ -31,5 +31,5 @@ async function kOffSave(){if(kOffRun&&!kOffRun.done)return;try{if(navigator.stor
   kOffRun.done=true;if(!kOffRun.msg&&kOffRun.n===kOffRun.total){kOffRun.msg="";try{kT("✅ All videos saved. They work with no internet now!")}catch(_){}}kOffFill();kOffMark()}
 /* hooks: Shorts screen gets the offline card and marks; a video that is not saved shows a clear note when offline */
 (function(){const V=kShortsView;kShortsView=function(v){V(v);try{const first=v.querySelector(".kids .kcard");if(first){const d=document.createElement("div");d.className="kcard koff";d.id="koff";d.innerHTML='<div class="kh">📴 Offline videos</div><div class="ksmall">Checking…</div>';first.after(d)}kOffFill();kOffMark()}catch(_){}};
-  const W=kShortView;kShortView=function(v){W(v);try{const vid=document.getElementById("kshv");if(vid)vid.addEventListener("error",()=>{if(navigator.onLine)return;const p=vid.closest(".kshplay");if(p&&!p.querySelector(".koffn")){p.insertAdjacentHTML("afterend",'<div class="kcard koffn">📴 No internet, and this Short isn\'t saved on this phone yet. Watch it once with internet, or use "Save all for offline" on the Shorts screen.</div>')}})}catch(_){}}})();
+  const W=kShortView;kShortView=function(v){W(v);try{if(typeof kShBindVideo==="function")kShBindVideo()}catch(_){}}})();
 (function(){const st=document.createElement("style");st.textContent=`.koffm{color:#1f8a4c;font-weight:800}.koffn{font-weight:700}`;document.head.appendChild(st)})();

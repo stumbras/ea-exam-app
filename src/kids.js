@@ -7,7 +7,8 @@ function kLockUI(){try{if(!KLOCK())return;document.title="Becoming Genius";const
 const KAV=["🧑‍🚀","🦸","🥷","🧙","🤖","🐉","🦊","👾"];
 const KMON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const KBIO=["#6abf45","#a9a9a9","#c8552a","#7d6b5d","#d9a066","#d8c690","#7fc6d4","#4a6fd1","#cfc8bb","#3b2f86"];
-const KMAXLV={math:25,eng:20,sci:20,code:20,geo:20};
+const KMAXLV={math:40,eng:36,sci:36,code:36,geo:36};
+function kTierOf(L){L=Math.max(1,L||1);if(L<=20)return Math.min(5,Math.ceil(L/4));return Math.min(9,5+Math.ceil((L-20)/4))}
 const KBAD=[["first","🚀","Liftoff","Answer your first question"],["combo5","🔥","On Fire","5 right in a row"],["combo10","☄️","Comet Streak","10 right in a row"],["q100","💯","Century","100 right answers"],["q500","🏅","Marathon","500 right answers"],
  ["lv5","⭐","Rising Star","Level 5 in any subject"],["lv10","🌟","Superstar","Level 10 in any subject"],["lv15","💫","Genius Mode","Level 15 in any subject"],["all5","🧑‍🚀","All-Rounder","Level 5 in every subject"],["all10","👨‍🚀","Mission Specialist","Level 10 in every subject"],
  ["moon","🌕","Moon Landing","Fly a rocket to the Moon"],["mars","🔴","Martian","Fly a rocket to Mars"],["saturn","🪐","Ring Rider","Fly a rocket to Saturn"],["alpha","✨","Star Traveler","Reach Alpha Centauri"],["show5","🎯","Perfect Round","5 of 5 in a quiz show round"],
@@ -38,7 +39,7 @@ function KS(){if(!S.kids){try{const b=localStorage.getItem("kidsBackup");if(b){S
   const def={name:"",avatar:0,setup:false,bday:null,xp:0,coins:0,lv:{},st:{},badges:{},days:{},streak:{d:"",n:0},combo:0,bestCombo:0,rocket:{dest:0,missions:0},mine:{lvl:1,solved:0,stars3:0,dia:0},
     chess:{lv:1,st:{n:0,c:0,run:0,h:[]},solved:0,mates:0,forks:0,promos:0},inv:{grass:6,dirt:6,stone:4,wood:4,flower:1,tree:1},unl:{},base:[],placed:0,secs:0,daySecs:{},goal:{prize:"",mins:120,correct:200,s0:0,c0:0,ms:{},hist:[]},
     chest:{d:"",n:0},quest:{d:""},questsAll:0,today:{d:""},sound:true,voice:"max",music:false,autoRead:false,know:{flag:{},state:{},country:{},planet:{},bee:{}},
-    term:{lv:0},poker:{lv:1,st:{n:0,c:0,run:0,h:[]},chips:1000,hands:0,won:0},show:{rounds:0,perfect:0,best:0},tix:1,drive:{best:0,rides:0},tesLv:0,scan:null,rev:[],fixed:0,hints:0,seen:{}};
+    term:{lv:0},poker:{lv:1,st:{n:0,c:0,run:0,h:[]},chips:1000,hands:0,won:0},show:{rounds:0,perfect:0,best:0},tix:1,drive:{best:0,rides:0},tesLv:0,scan:null,rev:[],fixed:0,hints:0,seen:{},qseen:{math:[],eng:[],sci:[],code:[],geo:[]},jobs2:{}};
   for(const x in def)if(k[x]===undefined||k[x]===null&&x!=="bday"&&x!=="scan")k[x]=JSON.parse(JSON.stringify(def[x]));
   for(const c of ["flag","state","country","planet","bee"])if(!k.know[c])k.know[c]={};if(!k.vmig){if(k.voice==="cmd")k.voice="max";k.vmig=1}
   for(const s in KSUB){if(!k.lv[s])k.lv[s]=1;if(!k.st[s])k.st[s]={n:0,c:0,run:0,h:[]}}
@@ -63,7 +64,7 @@ function kGive(id,n){const k=KS();k.inv[id]=(k.inv[id]||0)+n}
 function kUnl(id){const k=KS(),b=KBM[id];return !b[4]||!!k.unl[id]}
 function kUnlocks(){const k=KS();for(const b of KBLK)if(b[4]&&!k.unl[b[0]]&&b[4](k)){k.unl[b[0]]=1;kT(`🔓 New for your base: ${b[2]||""}${b[1]}`)}}
 /* ---------- grade levels (an honest approximation of U.S. school grades for each level) ---------- */
-function kGrade(L){return L<=3?2:L<=6?3:L<=9?4:L<=12?5:L<=15?6:L<=18?7:L<=21?8:9}
+function kGrade(L){return L<=3?2:L<=6?3:L<=9?4:L<=12?5:L<=15?6:L<=18?7:L<=21?8:L<=28?9:L<=34?10:11}
 function kOrd(g){return g===1?"1st":g===2?"2nd":g===3?"3rd":g>=9?"high-school":g+"th"}
 function kExpect(k){const a=kAge(k);return a==null?3:Math.max(1,Math.min(12,a-5))}
 /* ---------- sound: small synthesizer, no files needed ---------- */
@@ -141,6 +142,12 @@ const KFLAG=[["US","United States",1],["CA","Canada",1],["MX","Mexico",1],["GB",
  ["BT","Bhutan",5],["KZ","Kazakhstan",5],["LK","Sri Lanka",5],["TZ","Tanzania",5],["SN","Senegal",5],["PG","Papua New Guinea",5],["KH","Cambodia",5],["LA","Laos",5],["BD","Bangladesh",5],["HR","Croatia",5],["RS","Serbia",5],["SK","Slovakia",5],["SI","Slovenia",5],["PY","Paraguay",5],["EC","Ecuador",5],["BS","Bahamas",5]];
 function kFlag(c){return String.fromCodePoint(...[...c].map(ch=>0x1F1E6+ch.charCodeAt(0)-65))}
 function kCont(a2){const m=KWMAP.find(x=>x[1]===a2);return m&&KCN[m[2]]?KCN[m[2]]:""}
+function kQHash(s){s=String(s||"");let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)}
+function kSeenList(sub){const k=KS();k.qseen=k.qseen||{};if(!Array.isArray(k.qseen[sub]))k.qseen[sub]=[];return k.qseen[sub]}
+function kWasSeen(sub,key){const id=kQHash(key);return kRecent.includes(key)||kSeenList(sub).includes(id)}
+function kRememberQ(sub,key){if(!key)return;const id=kQHash(key),L=kSeenList(sub),i=L.indexOf(id);if(i>=0)L.splice(i,1);L.push(id);if(L.length>400)L.splice(0,L.length-400)}
+function kPreferUnseen(sub,list,keyFn){if(!list||!list.length)return null;const unseen=list.filter(x=>!kWasSeen(sub,keyFn(x)));if(unseen.length)return kPick(unseen);
+  const L=kSeenList(sub);let best=list[0],bestI=1e9;for(const x of list){const i=L.indexOf(kQHash(keyFn(x))),rank=i<0?-1:i;if(rank<bestI){bestI=rank;best=x}}return best}
 function kFresh(list,key){const f=list.filter(x=>!kRecent.includes(key(x)));return kPick(f.length?f:list)}
 function kFlagQ(T){const pool=KFLAG.filter(x=>Math.abs(x[2]-T)<=1),it=kFresh(pool,x=>"flag"+x[0]),wr=kShuf(KFLAG.filter(x=>x[0]!==it[0]&&Math.abs(x[2]-it[2])<=1)).slice(0,3),ct=kCont(it[0]),f=`${kFlag(it[0])} ${it[1]}${ct?" is in "+ct:""}.`;
   let Q;if(Math.random()<.6){Q=kMk("geo","Which country's flag is this?",it[1],wr.map(x=>x[1]),f);Q.pic=`<div class="kflagbig">${kFlag(it[0])}</div>`}else{Q=kMk("geo",`Which flag belongs to ${it[1]}?`,kFlag(it[0]),wr.map(x=>kFlag(x[0])),f);Q.big=true;Q.say=`Which flag belongs to ${it[1]}?`}
@@ -320,10 +327,26 @@ function kMath(L){let q,a,w,f="";const r=kR;
   else if(L===22){if(Math.random()<.5){const b=r(2,10)*2,h=r(2,12);q=`A triangle has base ${b} and height ${h}. What is its area?`;a=b*h/2;f=`Area = base × height ÷ 2 = ${b} × ${h} ÷ 2 = ${a}.`}else{const rr=r(1,6),A=+(3.14*rr*rr).toFixed(2),C=+(2*3.14*rr).toFixed(2);q=`A circle has radius ${rr}. What is its area? (Use π ≈ 3.14)`;return kMk("math",q,A,[C,+(3.14*rr).toFixed(2),+(3.14*rr*rr*2).toFixed(2)],`Area = π × r × r = 3.14 × ${rr} × ${rr} = ${A}. (${C} would be the distance around.)`)}}
   else if(L===23){const t=r(0,2);if(t===0){const b=kPick([2,3,5,10]),m=r(2,4),n=r(2,3);q=`${b}^${m} × ${b}^${n} = ${b}^?`;a=m+n;f=`Same base: add the exponents. ${m} + ${n} = ${a}.`}else if(t===1){const m=r(12,95)/10,e=r(2,5);q=`What is ${m} × 10^${e}?`;const v=Math.round(m*Math.pow(10,e));return kMk("math",q,v.toLocaleString("en-US"),[Math.round(v/10).toLocaleString("en-US"),Math.round(v*10).toLocaleString("en-US"),Math.round(m*e*10).toLocaleString("en-US")],`× 10^${e} moves the decimal point ${e} places right: ${v.toLocaleString("en-US")}.`)}else{const x=r(2,6);q=`(${x}²)² = ?`;a=Math.pow(x,4);f=`${x}² = ${x*x}, and ${x*x}² = ${a}. Same as ${x}⁴.`}}
   else if(L===24){if(Math.random()<.5){const p=kPick([10,20,25,50]),pr=kPick([20,40,60,80,100,120]);q=`A $${pr} game is ${p}% off. What is the sale price in dollars?`;a=pr-pr*p/100;f=`${p}% of ${pr} = ${pr*p/100}. ${pr} − ${pr*p/100} = ${a}.`}else{const c=r(2,5),n=r(6,12),m=r(2,4);q=`A recipe uses ${c} cups of flour for ${n} cookies. How many cups for ${n*m} cookies?`;a=c*m;f=`${n*m} is ${m} times ${n}, so use ${m} × ${c} = ${a} cups.`}}
-  else if(L>=25){const t=r(0,2);if(t===0){const m=r(2,7),b=r(-5,9),x=r(1,6);q=`y = ${m}x ${b<0?"−":"+"} ${Math.abs(b)}. What is y when x = ${x}?`;a=m*x+b;f=`${m} × ${x} ${b<0?"−":"+"} ${Math.abs(b)} = ${a}.`;return kMk("math",q,a,kNear(a,3,true),f)}else if(t===1){const m=r(2,9),b=r(1,9);q=`What is the slope of y = ${m}x + ${b}?`;a=m;f=`In y = mx + b, m is the slope (how steep the line is). Here m = ${m}.`}else{const x=r(1,8),c=r(2,5),d=r(1,6);q=`Solve: ${c}(x + ${d}) = ${c*(x+d)}`;a=x;f=`Divide by ${c}: x + ${d} = ${x+d}. Then x = ${x}.`}}
-  return kMk("math",q,a,kNear(a),f)}
+  else if(L===25){const t=r(0,2);if(t===0){const m=r(2,7),b=r(-5,9),x=r(1,6);q=`y = ${m}x ${b<0?"−":"+"} ${Math.abs(b)}. What is y when x = ${x}?`;a=m*x+b;f=`${m} × ${x} ${b<0?"−":"+"} ${Math.abs(b)} = ${a}.`;return kMk("math",q,a,kNear(a,3,true),f)}else if(t===1){const m=r(2,9),b=r(1,9);q=`What is the slope of y = ${m}x + ${b}?`;a=m;f=`In y = mx + b, m is the slope (how steep the line is). Here m = ${m}.`}else{const x=r(1,8),c=r(2,5),d=r(1,6);q=`Solve: ${c}(x + ${d}) = ${c*(x+d)}`;a=x;f=`Divide by ${c}: x + ${d} = ${x+d}. Then x = ${x}.`}}
+  else if(L===26){const a0=r(2,6),b0=r(3,8),k=r(2,5);q=`${a0}:${b0} = ${a0*k}:?`;a=b0*k;f=`Multiply both parts by ${k}: ${b0} × ${k} = ${a}.`}
+  else if(L===27){if(Math.random()<.5){const p=kPick([12,15,16,18,24,30,35,40]),n=kPick([50,80,120,150,200,250]);q=`What is ${p}% of ${n}?`;a=n*p/100;f=`${p}% of ${n} = ${n} × ${p}/100 = ${a}.`}else{const p=kPick([10,20,25,50]),n=kPick([40,60,80,120]);q=`A ${n} is increased by ${p}%. What is the new value?`;a=n+n*p/100;f=`${p}% of ${n} = ${n*p/100}. ${n} + ${n*p/100} = ${a}.`}}
+  else if(L===28){const x=r(2,9),y=r(2,8);if(Math.random()<.5){q=`(−${x}) × ${y} = ?`;a=-x*y}else{q=`(−${x*y}) ÷ ${y} = ?`;a=-x}return kMk("math",q,a,kNear(a,3,true),"A negative times a positive is negative. A negative divided by a positive is negative.")}
+  else if(L===29){const x=r(3,12),m=r(2,6),b=r(2,15),c=m*x+b;q=`${m}x + ${b} = ${c}. What is x?`;a=x;f=`Subtract ${b}: ${m}x = ${c-b}. Divide by ${m}: x = ${x}.`}
+  else if(L===30){const x=r(2,10),a1=r(3,7),b1=r(1,9),a2=r(1,a1-1),b2=a1*x+b1-a2*x;q=`${a1}x + ${b1} = ${a2}x + ${b2}. What is x?`;a=x;f=`Move x terms to one side: ${a1-a2}x = ${b2-b1}. Then x = ${x}.`}
+  else if(L===31){const b=kPick([2,3,4,5]),e=b===2?r(4,8):b===3?r(3,5):r(2,4);q=`${b}^${e} = ?`;a=Math.pow(b,e);f=`Multiply ${b} by itself ${e} times: ${a}.`}
+  else if(L===32){if(Math.random()<.5){const n=kPick([36,49,64,81,100,121,144,169,196,225]);q=`√${n} = ?`;a=Math.round(Math.sqrt(n));f=`${a} × ${a} = ${n}.`}else{const n=kPick([8,27,64,125]);q=`∛${n} = ?`;a=Math.round(Math.cbrt(n));f=`${a} × ${a} × ${a} = ${n}.`}}
+  else if(L===33){if(Math.random()<.5){const red=r(2,6);let blue=r(2,6);if(blue===red)blue=red===6?5:red+1;const tot=red+blue;q=`A bag has ${red} red and ${blue} blue marbles. What is the probability of drawing a red marble?`;const c=`${red}/${tot}`;return kMk("math",q,c,[`${blue}/${tot}`,`${red}/${blue}`,`${tot}/${red}`],`Probability = favorable ÷ total = ${red}/${tot}.`)}
+    const n=kPick([2,3,4,5]);q=`A fair die is rolled. What is the probability of rolling a number greater than ${n-1}?`;const fav=7-n,c=`${fav}/6`;return kMk("math",q,c,[`${n}/6`,`1/6`,`${fav}/5`],`${fav} faces are greater than ${n-1}, out of 6.`)}
+  else if(L===34){if(Math.random()<.5){const n=r(4,8),k=2,C=n*(n-1)/2;q=`How many ways can you choose 2 items from ${n}? (order does not matter)`;a=C;f=`C(${n},2) = ${n}×${n-1}/2 = ${C}.`}else{const n=r(3,6);q=`How many ways can ${n} different books stand in a row?`;a=[1,1,2,6,24,120,720][n];f=`${n}! = ${a}.`}}
+  else if(L===35){const d=kPick([3,4,6,7,8,9]),q0=r(8,20),rem=r(1,d-1),n=d*q0+rem;q=`What is the remainder when ${n} is divided by ${d}?`;a=rem;f=`${d} × ${q0} = ${d*q0}, and ${n} − ${d*q0} = ${rem}.`}
+  else if(L===36){const a0=r(3,7),b0=r(2,5);q=`A code uses ${a0} letters followed by ${b0} digits. How many codes are possible if letters and digits may repeat? (26 letters, 10 digits)`;a=Math.pow(26,a0)*Math.pow(10,b0);return kMk("math",q,a.toLocaleString("en-US"),[(Math.pow(26,a0)+Math.pow(10,b0)).toLocaleString("en-US"),(a0*26+b0*10).toLocaleString("en-US"),(Math.pow(26,a0)*b0).toLocaleString("en-US")],`Each letter has 26 choices and each digit has 10: 26^${a0} × 10^${b0} = ${a.toLocaleString("en-US")}.`)}
+  else if(L===37){const r1=r(20,50),t=r(2,5),r2=r(10,40);q=`A train travels ${r1} mph for ${t} hours, then ${r2} mph for 1 hour. How many miles in all?`;a=r1*t+r2;f=`${r1} × ${t} = ${r1*t}, plus ${r2} = ${a} miles.`}
+  else if(L===38){const x=r(2,9),y=r(1,8);q=`x + y = ${x+y} and x − y = ${x-y}. What is x?`;a=x;f=`Add the equations: 2x = ${2*x}, so x = ${x}.`}
+  else if(L===39){const a0=r(2,6),d=r(2,5),n=r(6,12);q=`An arithmetic sequence starts ${a0}, ${a0+d}, ${a0+2*d}, … What is term ${n}?`;a=a0+(n-1)*d;f=`Term n = first + (n−1)×difference = ${a0} + ${n-1}×${d} = ${a}.`}
+  else if(L>=40){const t=r(0,2);if(t===0){const n=r(5,12);q=`What is the sum of the first ${n} positive integers?`;a=n*(n+1)/2;f=`n(n+1)/2 = ${n}×${n+1}/2 = ${a}.`}else if(t===1){const p=kPick([3,5,7,11]),m=r(4,9);q=`What is the least common multiple of ${p} and ${m}?`;const gcd=(x,y)=>{while(y){[x,y]=[y,x%y]}return x};a=p*m/gcd(p,m);f=`LCM(${p}, ${m}) = ${a}.`}else{const x=r(3,9);q=`If 3x − 7 = ${3*x-7}, what is 6x?`;a=6*x;f=`x = ${x}, so 6x = ${a}.`}}
+  return kMk("math",q,a,kNear(a,3,true),f)}
 function kBank(sub,T){let pool=KB[sub].filter(x=>x[0]===T);if(pool.length<4)pool=pool.concat(KB[sub].filter(x=>x[0]===T-1||x[0]===T+1));if(!pool.length)pool=KB[sub];
-  const fresh=pool.filter(x=>!kRecent.includes(x[1]));const it=kPick(fresh.length?fresh:pool);return kMk(sub,it[1],it[2],it.slice(3,6),it[6])}
+  const it=kPreferUnseen(sub,pool,x=>x[1]);return kMk(sub,it[1],it[2],it.slice(3,6),it[6])}
 function kTierPick(list,T){let p=list.filter(x=>x[0]===T);if(p.length<3)p=list.filter(x=>Math.abs(x[0]-T)<=1);if(!p.length)p=list;const f=p.filter(x=>!kRecent.includes(x[1]+"|"+x[2]));return kPick(f.length?f:p)}
 function kEng(T){const t=Math.random();
   if(t<.3){const it=kTierPick(KSP,T);const brit={favorite:"British spelling is 'favourite'; American English drops the u.",color:"British spelling is 'colour'; American English drops the u."};return kMk("eng","Which word is spelled correctly in American English?",it[1],it.slice(2,5),brit[it[1]]||`Correct spelling: ${it[1]}.`)}
@@ -338,6 +361,8 @@ function kCode(T){const t=Math.random();
     if(T===5&&Math.random()<.4)return kMk("code",`What is ${n} written in binary?`,b,[(n+1).toString(2),(n-1).toString(2),(n^1).toString(2)===b?(n+2).toString(2):(n^2).toString(2)],`Binary place values are 1, 2, 4, 8, 16. ${n} = ${b}.`);
     return kMk("code",`The binary number ${b} equals which normal number?`,n,kNear(n),`Place values from the right: 1, 2, 4, 8, 16. ${b} = ${n}.`)}
   if(T===5&&t<.6){const a=kR(2,9),m=kR(2,4),c=kR(1,6);return kMk("code",`x = ${a}\nx = x × ${m}\nx = x − ${c}\nWhat is x now?`,a*m-c,kNear(a*m-c),`${a} × ${m} = ${a*m}, then − ${c} = ${a*m-c}.`)}
+  if(T>=6&&t<.45){const bits=kR(6,8),n=kR(Math.pow(2,bits-1),Math.pow(2,bits)-1),b=n.toString(2);return kMk("code",`The binary number ${b} equals which normal number?`,n,kNear(n),`Place values from the right: 1, 2, 4, 8, 16, 32, 64, 128. ${b} = ${n}.`)}
+  if(T>=7&&t<.7){const a=kR(3,12),m=kR(2,5),c=kR(1,8),d=kR(1,4);return kMk("code",`x = ${a}\nrepeat ${d} times: x = x × ${m} − ${c}\nWhat is x now?`,(()=>{let x=a;for(let i=0;i<d;i++)x=x*m-c;return x})(),kNear((()=>{let x=a;for(let i=0;i<d;i++)x=x*m-c;return x})()),`Start at ${a} and apply × ${m} then − ${c}, ${d} times.`)}
   return kBank("code",T)}
 function kGeo(T){const t=Math.random();
   if(t<.3){const p=KUS.filter(x=>Math.abs(x[2]-T)<=1),it=kPick(p.length?p:KUS),w=kShuf(KUS.filter(x=>x[1]!==it[1])).slice(0,3).map(x=>x[1]);
@@ -392,18 +417,18 @@ function kGen(sub,L,T,cat){const v=Math.random();
   if(sub==="sci")return v<.08?kTeslaQ(T):v<.15?kSpaceXQ(T):v<.26?kPlanetQ(T):v<.3?kAnimalQ(T):v<.36?kMoonQ():v<.62&&T>=2?kSciGen(T):kBank("sci",T);
   if(sub==="code")return v<.22?kPatternQ(T):v<.4&&T>=2?kTermQ(T):kCode(T);
   return v<.25?kFlagQ(T):v<.45?kMapQ(T):kGeo(T)}
-function kQ(sub,cat){const k=KS(),L=k.lv[sub],T=Math.min(5,Math.ceil(L/4));let Q=null;
+function kQ(sub,cat){const k=KS(),L=k.lv[sub],T=kTierOf(L);let Q=null;
   if(!cat||cat==="mix"){const rv=kRevDue(sub);if(rv)return rv}
-  for(let i=0;i<8;i++){try{Q=kGen(sub,L,T,cat)}catch(_){Q=null}if(!Q||(Q.kind!=="bee"&&!Array.isArray(Q.o))){Q=null;continue}const key=Q.key||Q.q;if(!kRecent.includes(key)&&(Q.kind==="bee"||(Q.a>=0&&Q.o.length===4)))break}
+  for(let i=0;i<12;i++){try{Q=kGen(sub,L,T,cat)}catch(_){Q=null}if(!Q||(Q.kind!=="bee"&&!Array.isArray(Q.o))){Q=null;continue}const key=Q.key||Q.q;if(!kWasSeen(sub,key)&&(Q.kind==="bee"||(Q.a>=0&&Q.o.length===4)))break}
   if(!Q||(Q.kind!=="bee"&&(!Array.isArray(Q.o)||Q.a<0||Q.o.length!==4||new Set(Q.o).size!==4)))Q=sub==="math"?kMath(L):kBank(sub==="sci"||sub==="geo"||sub==="code"||sub==="eng"?sub:"sci",T);
-  kRecent.push(Q.key||Q.q);if(kRecent.length>80)kRecent.shift();Q.lv=L;Q.s=Q.s||sub;return Q}
+  const key=Q.key||Q.q;kRecent.push(key);if(kRecent.length>80)kRecent.shift();kRememberQ(sub,key);Q.lv=L;Q.s=Q.s||sub;return Q}
 function kSubPick(weights){const k=KS();const subs=Object.keys(KSUB);const sc=subs.map(s=>{const st=k.st[s],acc=st.h.length?st.h.reduce((a,b)=>a+b,0)/st.h.length:.6;return (weights&&weights[s]||1)*(1.4-acc)*(1+(Math.max(...subs.map(x=>k.lv[x]))-k.lv[s])*0.15)});
   let tot=sc.reduce((a,b)=>a+b,0),x=Math.random()*tot;for(let i=0;i<subs.length;i++){x-=sc[i];if(x<=0)return subs[i]}return subs[0]}
 /* brain power: grade level per subject, only from real answers */
 function kBrain(){const k=KS(),exp=kExpect(k),rows=Object.entries(KSUB).map(([s,[n,ic,col]])=>{const st=k.st[s],known=st.n>=8||(k.scan&&k.scan.done&&k.scan.subs&&k.scan.subs[s]);return{s,n,ic,col,lv:k.lv[s],g:kGrade(k.lv[s]),known}});
   const kn=rows.filter(r=>r.known),avgLv=kn.length?kn.reduce((a,r)=>a+r.lv,0)/kn.length:0,g=kn.length?kGrade(Math.round(avgLv)):0;return{rows,known:kn.length,avgLv,g,exp,ahead:kn.length?g-exp:0}}
 function kCheerFor(n,g,exp,age){const d=g-exp;return d>=2?`🤯 ${n}: ${kOrd(g)}-grade level. That's ${d} grades ahead${age!=null?" for age "+age:""}!`:d===1?`🚀 ${n}: ${kOrd(g)}-grade level. One grade ahead!`:d===0?`✅ ${n}: ${kOrd(g)}-grade level. Right on track. Level up to pull ahead!`:`💪 ${n} is your next power-up. 3 right in a row = level up!`}
-function kGauge(avgLv,label){const v=Math.max(1,Math.min(25,avgLv||1)),ang=Math.PI*(1-(v-1)/24),nx=100+70*Math.cos(ang),ny=100-70*Math.sin(ang),cols=["#ff4d6d","#ff8a00","#ffd23f","#a5e05a","#2ec27e","#3fb6ff","#7a6bff","#d36bff"];
+function kGauge(avgLv,label){const v=Math.max(1,Math.min(40,avgLv||1)),ang=Math.PI*(1-(v-1)/39),nx=100+70*Math.cos(ang),ny=100-70*Math.sin(ang),cols=["#ff4d6d","#ff8a00","#ffd23f","#a5e05a","#2ec27e","#3fb6ff","#7a6bff","#d36bff"];
   const arc=(i)=>{const a0=Math.PI*(1-i/8),a1=Math.PI*(1-(i+1)/8),p=(a,r)=>`${(100+r*Math.cos(a)).toFixed(1)} ${(100-r*Math.sin(a)).toFixed(1)}`;return `<path d="M${p(a0,88)} A88 88 0 0 1 ${p(a1,88)} L${p(a1,66)} A66 66 0 0 0 ${p(a0,66)}Z" fill="${cols[i]}"/>`};
   return `<svg class="kgauge" viewBox="0 0 200 118" role="img" aria-label="Brain power gauge">${Array.from({length:8},(_,i)=>arc(i)).join("")}${[2,3,4,5,6,7,8,9].map((g,i)=>{const a=Math.PI*(1-(i+.5)/8);return `<text x="${(100+77*Math.cos(a)).toFixed(1)}" y="${(104-77*Math.sin(a)).toFixed(1)}" font-size="8" font-weight="900" text-anchor="middle" fill="#14163a">${g===9?"HS":g}</text>`}).join("")}
    <line x1="100" y1="100" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#fff" stroke-width="4" stroke-linecap="round" class="kneedle"/><circle cx="100" cy="100" r="8" fill="#fff"/><text x="100" y="117" font-size="11" font-weight="900" text-anchor="middle" fill="#fff">${esc(label)}</text></svg>`}
@@ -881,6 +906,7 @@ function kBeeCheck(){const Q=kCurQ(),inp=$("#kbeein");if(!Q||Q.kind!=="bee"||!in
   const k=KS(),vv=kNatural(k)?k.voice:"max",ids=[ok?kRecId("Correct!",vv):null,kRecId(Q.word,vv),...[...Q.word].map(ch=>kRecId(ch.toUpperCase(),vv)),kRecId(Q.word,vv)];
   setTimeout(()=>{if(k.voice!=="off"&&ids.slice(1).every(Boolean))kPlayRec(ids.filter(Boolean),vv,()=>kSpeak(`${Q.word}. ${[...Q.word].join(", ")}. ${Q.word}.`,{read:true,force:true,rate:.85,seq:1}));else kSpeak(`${ok?"Correct! ":""}${Q.word}. ${[...Q.word].join(", ")}. ${Q.word}.`,{read:true,force:true,rate:.85,seq:1})},ok?700:200);return ok}
 function kidsClick(b){const d=b.dataset;try{if(kGate(d)){render();return true}kPlayMark(d);kPathNudge(d)}catch(_){}
+  if(d&&d.ksh&&typeof kShOpen==="function"){try{kShOpen(d.ksh);render();return true}catch(_){}}
   if(b.id==="kidsbtn"){kidsGive();return true}
   if(view!=="kids")return false;kLastAct=Date.now();const k=KS(),g=KV,go=(o,top=true)=>{KV=o;render();if(top)window.scrollTo(0,0);return true},top=()=>{render();window.scrollTo(0,0);return true};
   if(k.music&&!kMus)kMusicStart();if(!kGreeted&&k.setup&&k.name){kGreeted=true;kLine(`Welcome back, ${k.name}!`,0)}
