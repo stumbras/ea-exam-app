@@ -46207,3 +46207,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-21 llc/get-started: two-column layout, add reassurance column (price, steps, what to bring, privacy, contact); mobile reorders price above the form
 - 2026-12-21 HISTORY: first real cold-email reply (Janell Ball) researched and answered; log the double-signature rule for business_mail
 - 2026-12-21 HISTORY: Growth subscribed, 492 imported and verified at 711 leads; flag HQ stop as now-correct next step
+- 2026-12-23 kids weekly review follow-up: Roblox QuestionBank.luau regenerated (581 questions) and src/tmp/gen_kids_data3.py, gen_kids_read2.py restored. ship.sh had overwritten the regenerated bank with the older copy in the build folder's roblox/ and dropped the two generator scripts (its sync keeps only tmp/t*.js). Next ship: regenerate the Roblox bank inside /home/claude/ea-app/pwa/roblox as well.
