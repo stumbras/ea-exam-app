@@ -6,6 +6,9 @@
 
 local Players = game:GetService("Players")
 local Building = require(script.Parent.Building)
+local SharedFolder = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local RoadGraph = require(SharedFolder:WaitForChild("RoadGraph"))
+local BotBrain = require(SharedFolder:WaitForChild("BotBrain"))
 
 local folder = Instance.new("Folder")
 folder.Name = "CityMissions"
@@ -150,12 +153,29 @@ local function ringAt(name, at, color, words)
 	ring.Shape = Enum.PartType.Cylinder
 	ring.CFrame = CFrame.new(ring.Position) * CFrame.Angles(0, 0, math.rad(90))
 	ring.Transparency = 0.35
-	banner(ring, words, color)
+	local label = banner(ring, words, color)
+	local gui = label.Parent :: BillboardGui
+	gui.MaxDistance = 110 -- build 89: ring labels piled into one strip at spawn (play test)
+	gui.AlwaysOnTop = false
 end
 ringAt("PizzaPickup", PICKUP, ORANGE, "PIZZA RUSH: pull up here")
 ringAt("TaxiPickup", TAXI_PICKUP, YELLOW, "TAXI DRIVER: pull up here")
 ringAt("BankPickup", BANK_PICKUP, GREEN, "BANK RUN: pull up here")
 ringAt("PolicePickup", POLICE_PICKUP, BLUE, "POLICE CHASE: pull up here in a car")
+
+-- Balloon Grab (build 78, from the app's Brick Bay city): pick up 5 party balloons, drive them to the party.
+-- Every crash pops one balloon. At the party you learn the multiplication: balloons x price.
+local BALLOON_PICKUP = Vector3.new(-28, GROUND, -49.5) -- grass east of the junction, clear of the car park and the reel pads
+local PINK = Color3.fromRGB(244, 114, 182)
+ringAt("BalloonPickup", BALLOON_PICKUP, PINK, "BALLOON GRAB: pull up here")
+do
+	local colors = { PINK, Color3.fromRGB(96, 165, 250), Color3.fromRGB(250, 204, 21), Color3.fromRGB(74, 222, 128), Color3.fromRGB(167, 139, 250) }
+	for i, c in colors do
+		local b = Building.block(folder, "BalloonDecor", Vector3.new(2.2, 2.6, 2.2), BALLOON_PICKUP + Vector3.new(-6 + i * 2, 9 + (i % 2), -5), c, smooth, false)
+		b.Shape = Enum.PartType.Ball
+		Building.block(folder, "BalloonString", Vector3.new(0.08, 6, 0.08), BALLOON_PICKUP + Vector3.new(-6 + i * 2, 5, -5), Color3.new(1, 1, 1), smooth, false)
+	end
+end
 
 -- Genius Raceway (build 72): a timed lap of the whole ring road, checkpoint by checkpoint.
 local RACE_PICKUP = Vector3.new(108, GROUND, -50)
@@ -219,6 +239,13 @@ local FACTS = {
 		"Taxi maths: 3 rides of 12 minutes each take 36 minutes.",
 		"Map fact: a map scale of 1 inch to 1 mile means 5 inches on the map is 5 miles.",
 	},
+	balloon = {
+		"Party maths: 5 balloons at $3 each cost 5 x 3 = $15.",
+		"Science fact: helium is lighter than air, so helium balloons float up.",
+		"Party maths: 4 friends and 12 balloons is 12 / 4 = 3 balloons each.",
+		"Science fact: a balloon rubbed on your hair sticks to the wall. That is static electricity.",
+		"Party maths: 3 of 5 balloons saved is 3/5, which is 60 percent.",
+	},
 	bank = {
 		"Money fact: a bank keeps your money safe and pays you a little extra called interest.",
 		"Money fact: $100 at 5 percent interest earns $5 in a year.",
@@ -274,6 +301,18 @@ local function column(at: Vector3, color: Color3, words: string)
 	return marker, banner(marker, words, color)
 end
 
+-- Build 79: GTA-style objective. GoTo/GoText/GoColor tell GPS.client.luau where to draw the road line.
+local function goTo(plr: Player, at: Vector3?, text: string, color: Color3)
+	plr:SetAttribute("GoTo", at)
+	plr:SetAttribute("GoText", text)
+	plr:SetAttribute("GoColor", color)
+end
+
+local function goClear(plr: Player)
+	plr:SetAttribute("GoTo", nil)
+	plr:SetAttribute("GoText", nil)
+end
+
 local function finish(plr: Player)
 	local run = runs[plr]
 	if run then
@@ -282,6 +321,7 @@ local function finish(plr: Player)
 		end
 		runs[plr] = nil
 		rest[plr] = os.clock() + 4
+		goClear(plr)
 		plr:SetAttribute("OnJob", false)
 	end
 end
@@ -306,9 +346,15 @@ local function start(plr: Player, kind: string, from: Vector3)
 	local run: Run = { kind = kind, drop = pick, marker = nil, label = nil, deadline = now + allowed, allowed = allowed, hintAt = now, hinted = true, crashes = crashCount(plr) }
 	if kind == "pizza" then
 		run.marker, run.label = column(drop.at, ORANGE, "PIZZA HERE")
+		goTo(plr, drop.at, "🍕 Deliver the pizza to " .. drop.name, ORANGE)
 		plr:SetAttribute("Coach", "PIZZA RUSH! Get the pizza to " .. drop.name .. " in " .. allowed .. " seconds. Follow the orange column.")
+	elseif kind == "balloon" then
+		run.marker, run.label = column(drop.at, PINK, "PARTY HERE")
+		goTo(plr, drop.at, "🎈 Take the balloons to the party at " .. drop.name, PINK)
+		plr:SetAttribute("Coach", "BALLOON GRAB! Take 5 balloons to the party at " .. drop.name .. ". Every crash pops one! " .. allowed .. " seconds.")
 	elseif kind == "bank" then
 		run.marker, run.label = column(drop.at, GREEN, "PAYROLL HERE")
+		goTo(plr, drop.at, "💰 Take the pay to " .. drop.name .. ". Don't crash!", GREEN)
 		plr:SetAttribute("Coach", "BANK RUN! You are carrying $1,000 of pay to " .. drop.name .. ". Every crash drops a $100 bag. " .. allowed .. " seconds.")
 	else
 		-- Taxi: only a clue at first. Work out the place. The yellow column appears after 15 s.
@@ -316,6 +362,7 @@ local function start(plr: Player, kind: string, from: Vector3)
 		run.deadline = now + run.allowed
 		run.hintAt = now + (if uniform == "cyber" then 5 else 15)
 		run.hinted = false
+		goTo(plr, nil, "🚕 Where does the passenger want to go? Think! A hint comes soon.", YELLOW)
 		plr:SetAttribute("Coach", "TAXI! Your passenger says: take me to " .. drop.clue .. ". You have " .. run.allowed .. " seconds.")
 	end
 	runs[plr] = run
@@ -329,10 +376,12 @@ local function stepRun(plr: Player, run: Run, pos: Vector3, now: number)
 		run.hinted = true
 		run.marker, run.label = column(drop.at, YELLOW, "TAXI DROP")
 		plr:SetAttribute("Coach", "Hint: it is " .. drop.name .. ". Follow the yellow column.")
+		goTo(plr, drop.at, "🚕 Drive your passenger to " .. drop.name, YELLOW)
 	end
 	local cash = math.max(0, 1000 - (crashCount(plr) - run.crashes) * 100)
 	if run.label then
-		local word = if run.kind == "pizza" then "PIZZA HERE  " elseif run.kind == "bank" then "PAYROLL $" .. cash .. "  " else "TAXI DROP  "
+		local balloons = math.max(0, 5 - (crashCount(plr) - run.crashes))
+		local word = if run.kind == "pizza" then "PIZZA HERE  " elseif run.kind == "bank" then "PAYROLL $" .. cash .. "  " elseif run.kind == "balloon" then "PARTY  🎈x" .. balloons .. "  " else "TAXI DROP  "
 		run.label.Text = word .. math.max(0, left) .. " s"
 	end
 	if flat(pos, drop.at) < 11 then
@@ -341,6 +390,11 @@ local function stepRun(plr: Player, run: Run, pos: Vector3, now: number)
 			local noHint = run.marker == nil
 			won = if noHint then 7 else 4
 			praise = (if noHint then "You worked it out with no hint!" else "Passenger delivered!") .. " It was " .. drop.name .. "."
+		elseif run.kind == "balloon" then
+			local saved = math.max(0, 5 - (crashCount(plr) - run.crashes))
+			local price = 2 + (run.drop % 4)
+			won = 1 + saved
+			praise = "Party saved! " .. saved .. " of 5 balloons made it. " .. saved .. " balloons x $" .. price .. " = $" .. (saved * price) .. "."
 		elseif run.kind == "bank" then
 			won = 2 + math.floor(cash / 250)
 			praise = "Payroll delivered: $" .. (if cash >= 1000 then "1,000" else tostring(cash)) .. " of $1,000. That is " .. math.floor(cash / 10) .. " percent."
@@ -359,6 +413,7 @@ local function stepRun(plr: Player, run: Run, pos: Vector3, now: number)
 	elseif left <= 0 then
 		local sorry = if run.kind == "pizza" then "The pizza went cold. Pull up at Pizza Palace to try again."
 			elseif run.kind == "bank" then "Too late, the workers went home. Try again at the Bank."
+			elseif run.kind == "balloon" then "The party started without the balloons. Try again at the pink ring."
 			else "The passenger gave up waiting. It was " .. drop.name .. ". Try again at the Taxi Stand."
 		plr:SetAttribute("Coach", sorry)
 		finish(plr)
@@ -368,8 +423,30 @@ end
 -- ---------- Police chase: catch the Cake Bandit (from the app's Undercover Cop) ----------
 -- The bandit's car laps the block round the Hospital and Cyber Lab. Bump it 3 times in your car.
 local LOOP = { Vector3.new(-125, GROUND, -116), Vector3.new(-42, GROUND, -116), Vector3.new(-42, GROUND, -58), Vector3.new(-125, GROUND, -58) }
-type Chase = { car: Model, leg: number, along: number, bumps: number, deadline: number, nextBump: number, speed: number }
+-- build 109: during a chase the bandit is a getaway driver (BotBrain.fleeNext): at every crossing he
+-- picks the street that takes him away from your police car, avoids turning back, jukes round corners
+-- when you're right behind him, and stays on Genius Town's island. He slows down when you fall far
+-- behind (so you can always catch up) and races when you're close.
+type Chase = { car: Model, leg: number, along: number, bumps: number, deadline: number, nextBump: number, speed: number, from: number, to: number, came: number? }
+local NODES, ADJ = RoadGraph.graph()
+local function onIsland(i: number): boolean
+	local n = NODES[i]
+	return math.sqrt(n.x * n.x + n.z * n.z) < 175
+end
+local function nearestNode(at: Vector3): number
+	local best, bestD = 1, math.huge
+	for i, n in NODES do
+		if onIsland(i) then
+			local d = (n.x - at.X) ^ 2 + (n.z - at.Z) ^ 2
+			if d < bestD then
+				best, bestD = i, d
+			end
+		end
+	end
+	return best
+end
 local chases: { [Player]: Chase } = {}
+local banditRest: { [Player]: number } = {} -- no instant new chase right after one ends
 
 local function banditCar()
 	local model = Instance.new("Model")
@@ -397,46 +474,106 @@ local function endChase(plr: Player)
 	if chase then
 		chase.car:Destroy()
 		chases[plr] = nil
+		banditRest[plr] = os.clock() + 20
 		rest[plr] = os.clock() + 4
+		goClear(plr)
 		plr:SetAttribute("OnJob", false)
 	end
+end
+
+-- Build 80: the Cake Bandit is always out there (owner: police had nobody to chase). His car
+-- drives the block round the Hospital and Cyber Lab, slow and cheeky, shown on the minimap.
+-- Drive up to him in any car (or the police car across from the station) and the chase starts.
+local roam = { car = banditCar(), leg = 1, along = 0 }
+roam.car.Name = "CakeBanditRoaming"
+do
+	local tag = roam.car.PrimaryPart and roam.car.PrimaryPart:FindFirstChildWhichIsA("BillboardGui")
+	local label = tag and tag:FindFirstChildWhichIsA("TextLabel")
+	if label then
+		label.Text = "CAKE BANDIT: catch me if you can!"
+	end
+end
+local ROAM_SPEED = 16
+
+local function roamStep(dt: number)
+	if next(chases) ~= nil then
+		roam.car.Parent = nil -- the one being chased is the real bandit
+		return
+	end
+	roam.car.Parent = folder
+	roam.along += ROAM_SPEED * dt
+	local a, b = LOOP[roam.leg], LOOP[roam.leg % #LOOP + 1]
+	local length = (b - a).Magnitude
+	if roam.along >= length then
+		roam.along -= length
+		roam.leg = roam.leg % #LOOP + 1
+		a, b = LOOP[roam.leg], LOOP[roam.leg % #LOOP + 1]
+	end
+	local at = a + (b - a).Unit * roam.along
+	roam.car:PivotTo(CFrame.lookAt(at, at + (b - a)))
+end
+
+local function roamAt(): Vector3?
+	if roam.car.Parent == nil then
+		return nil
+	end
+	return roam.car:GetPivot().Position
 end
 
 local function startChase(plr: Player)
 	served += 1
 	local now = os.clock()
-	chases[plr] = { car = banditCar(), leg = 1, along = 30, bumps = 0, deadline = now + 90, nextBump = now + 2, speed = 24 }
+	local leg, along = 1, 30
+	if roam.car.Parent ~= nil then
+		leg, along = roam.leg, roam.along + 12 -- he speeds off from where he was
+	end
+	local a, b = LOOP[leg], LOOP[leg % #LOOP + 1]
+	local start = a + (b - a).Unit * math.min(along, (b - a).Magnitude)
+	local first = nearestNode(start)
+	chases[plr] = { car = banditCar(), leg = leg, along = 0, bumps = 0, deadline = now + 90, nextBump = now + 2, speed = 24, from = first, to = first, came = nil }
+	chases[plr].car:PivotTo(CFrame.new(Vector3.new(NODES[first].x, GROUND, NODES[first].z)))
 	plr:SetAttribute("OnJob", true)
 	plr:SetAttribute("Coach", "POLICE CHASE! The Cake Bandit stole a cake. Bump his purple car 3 times to catch him. 90 seconds.")
 end
 
 local function stepChase(plr: Player, chase: Chase, pos: Vector3, seated: boolean, now: number, dt: number)
-	-- Move the bandit along the loop
-	chase.along += chase.speed * dt
-	local a, b = LOOP[chase.leg], LOOP[chase.leg % #LOOP + 1]
+	-- Drive the getaway: along the street from node `from` to node `to`, then pick the next street
+	local here = chase.car:GetPivot().Position
+	chase.speed = BotBrain.getawaySpeed(flat(pos, here), chase.bumps)
+	local a = Vector3.new(NODES[chase.from].x, GROUND, NODES[chase.from].z)
+	local b = Vector3.new(NODES[chase.to].x, GROUND, NODES[chase.to].z)
 	local length = (b - a).Magnitude
+	chase.along += chase.speed * dt
 	if chase.along >= length then
-		chase.along -= length
-		chase.leg = chase.leg % #LOOP + 1
-		a, b = LOOP[chase.leg], LOOP[chase.leg % #LOOP + 1]
+		chase.along = 0
+		chase.came = chase.from
+		chase.from = chase.to
+		chase.to = BotBrain.fleeNext(NODES, ADJ, chase.from, chase.came, pos.X, pos.Z, math.random(), onIsland)
+		a = Vector3.new(NODES[chase.from].x, GROUND, NODES[chase.from].z)
+		b = Vector3.new(NODES[chase.to].x, GROUND, NODES[chase.to].z)
+		length = (b - a).Magnitude
 	end
-	local at = a + (b - a).Unit * chase.along
-	chase.car:PivotTo(CFrame.lookAt(at, at + (b - a)))
+	local dir = if length > 0.01 then (b - a).Unit else Vector3.new(0, 0, -1)
+	-- drive in the right-hand lane
+	local at = a + dir * math.min(chase.along, length) + Vector3.new(-dir.Z, 0, dir.X) * 3
+	chase.car:PivotTo(CFrame.lookAt(at, at + dir))
+	goTo(plr, at, "🚓 Bump the Cake Bandit's purple car! " .. chase.bumps .. " of 3", BLUE)
 	local range = if plr:GetAttribute("Disguise") == "police" then 15 else 10
 	if now >= chase.nextBump and seated and flat(pos, at) < range then
 		chase.bumps += 1
 		chase.nextBump = now + 2.5
-		chase.speed = 24 + chase.bumps * 5 -- he panics and speeds up
 		if chase.bumps >= 3 then
 			local won = if plr:GetAttribute("Disguise") == "lawyer" then 10 else 8 -- the lawyer wins the case too
 			tickets(plr).Value += won
-			plr:SetAttribute("Coach", "CAUGHT! The cake is safe. +" .. won .. " tickets. " .. fact("police", chase.leg))
+			plr:SetAttribute("Coach", "CAUGHT! The cake is safe. +" .. won .. " tickets. " .. fact("police", chase.from))
+			plr:SetAttribute("FlashText", "🚓 CAUGHT! +" .. won .. " tickets")
 			endChase(plr)
 			return
 		end
 		plr:SetAttribute("Coach", "Bump " .. chase.bumps .. " of 3! He is speeding up. " .. fact("police", chase.bumps))
 	elseif now >= chase.deadline then
 		plr:SetAttribute("Coach", "The Cake Bandit got away with " .. chase.bumps .. " bumps. Try again at the Police station.")
+		plr:SetAttribute("FlashText", "🚓 The Cake Bandit got away! " .. chase.bumps .. " of 3 bumps.")
 		endChase(plr)
 	end
 end
@@ -465,6 +602,7 @@ local function endRace(plr: Player)
 		race.marker:Destroy()
 		races[plr] = nil
 		rest[plr] = os.clock() + 4
+		goClear(plr)
 		plr:SetAttribute("OnJob", false)
 	end
 end
@@ -474,6 +612,7 @@ local function startRace(plr: Player)
 	local now = os.clock()
 	local marker, label = column(LAP[1], RACE_RED, "CHECKPOINT 1")
 	races[plr] = { cp = 1, marker = marker, label = label, began = now, deadline = now + 180 }
+	goTo(plr, LAP[1], "🏁 Checkpoint 1 of " .. #LAP .. ". GO!", RACE_RED)
 	plr:SetAttribute("OnJob", true)
 	plr:SetAttribute("Coach", "GENIUS RACEWAY! One lap of the ring road, " .. LAP_LENGTH .. " studs. Drive through each red column. GO!")
 end
@@ -499,6 +638,7 @@ local function stepRace(plr: Player, race: Race, pos: Vector3, now: number)
 		race.cp += 1
 		race.marker:Destroy()
 		race.marker, race.label = column(LAP[race.cp], RACE_RED, "CHECKPOINT")
+		goTo(plr, LAP[race.cp], if race.cp == #LAP then "🏁 FINISH at the arch!" else "🏁 Checkpoint " .. race.cp .. " of " .. #LAP, RACE_RED)
 	elseif now >= race.deadline then
 		plr:SetAttribute("Coach", "Race over, 3 minutes are up. You reached checkpoint " .. (race.cp - 1) .. " of " .. #LAP .. ". Try again at the arch.")
 		endRace(plr)
@@ -512,7 +652,7 @@ Players.PlayerRemoving:Connect(function(plr)
 	rest[plr] = nil
 end)
 
-local STARTS = { { PICKUP, "pizza" }, { TAXI_PICKUP, "taxi" }, { BANK_PICKUP, "bank" } }
+local STARTS = { { PICKUP, "pizza" }, { TAXI_PICKUP, "taxi" }, { BANK_PICKUP, "bank" }, { BALLOON_PICKUP, "balloon" } }
 local last = os.clock()
 task.spawn(function()
 	while true do
@@ -520,6 +660,8 @@ task.spawn(function()
 		local now = os.clock()
 		local dt = now - last
 		last = now
+		roamStep(dt)
+		local bandit = roamAt()
 		for _, plr in Players:GetPlayers() do
 			local char = plr.Character
 			local root = char and char:FindFirstChild("HumanoidRootPart")
@@ -534,7 +676,17 @@ task.spawn(function()
 				elseif chase then
 					stepChase(plr, chase, pos, hum ~= nil and hum.SeatPart ~= nil, now, dt)
 				elseif (rest[plr] or 0) < now then
-					if flat(pos, RACE_PICKUP) < 4.5 then
+					if bandit and flat(pos, bandit) < 24 and (banditRest[plr] or 0) < now then
+						-- build 89: only the police car starts a chase here (any car started it by accident)
+						local seat = hum and hum.SeatPart
+						local inPolice = seat ~= nil and seat.Parent ~= nil and seat.Parent.Name == "PoliceCar"
+						if inPolice then
+							startChase(plr)
+						else
+							plr:SetAttribute("Coach", "That's the Cake Bandit! Chase him in the POLICE CAR across from the station, or pull up on the blue ring.")
+							banditRest[plr] = now + 20
+						end
+					elseif flat(pos, RACE_PICKUP) < 4.5 then
 						if hum and hum.SeatPart then
 							startRace(plr)
 						else
@@ -545,7 +697,7 @@ task.spawn(function()
 						if hum and hum.SeatPart then
 							startChase(plr)
 						else
-							plr:SetAttribute("Coach", "Police chase needs a car. Get one from the car park and pull up on the blue ring.")
+							plr:SetAttribute("Coach", "Police chase needs a car. The police car is parked right across the street!")
 							rest[plr] = now + 6
 						end
 					else

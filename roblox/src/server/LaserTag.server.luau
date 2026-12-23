@@ -276,16 +276,18 @@ task.spawn(function()
 		end
 		if running and now >= roundEnds then
 			running = false
+			arena:SetAttribute("QuizOn", false) -- build 82: LaserBattle waits for the quiz round
 			finishRound()
 		end
 		for _, plr in Players:GetPlayers() do
 			local char = plr.Character
 			local root = char and char:FindFirstChild("HumanoidRootPart")
-			if root and root:IsA("BasePart") and scores[plr] == nil and (again[plr] or 0) < now then
+			if root and root:IsA("BasePart") and scores[plr] == nil and (again[plr] or 0) < now and not arena:GetAttribute("Battle") then
 				local d = root.Position - startPad.Position
 				if math.abs(d.X) < 3.5 and math.abs(d.Z) < 3.5 then
 					if not running then
 						running = true
+						arena:SetAttribute("QuizOn", true)
 						roundEnds = now + 60
 						ask()
 					end

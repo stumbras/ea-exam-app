@@ -3,6 +3,7 @@
 -- Called once from the server.
 
 local ZoneBuilder = {}
+local RoadGraph = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("RoadGraph"))
 
 function ZoneBuilder.buildAll()
 	local folder = Instance.new("Folder")
@@ -54,9 +55,17 @@ function ZoneBuilder.buildAll()
 	try("Atmosphere", function()
 		Polish.atmosphere()
 	end)
+	-- build 125: real-world surfaces once the other scripts have built roads, cities and towns
+	for _, wait in { 12, 45 } do
+		task.delay(wait, function()
+			try("Realism", function()
+				print("[Realism] surfaces updated:", Polish.realism())
+			end)
+		end)
+	end
 	Polish.learningPath(folder)
 	Polish.sign("Math Arena →", Vector3.new(42, 5, 12.5), folder, Color3.fromRGB(239, 68, 68))
-	Polish.sign("Brain Battle ←", Vector3.new(-44, 5, -13), folder, Color3.fromRGB(59, 130, 246))
+	Polish.sign("Brain Battle ←", Vector3.new(-57, 5, -11), folder, Color3.fromRGB(59, 130, 246))
 	Polish.sign("Circuit Lab ↑", Vector3.new(11, 5, 45), folder, Color3.fromRGB(34, 197, 94))
 	Polish.sign("Space Explorer →", Vector3.new(60, 5, 40), folder)
 
@@ -104,7 +113,13 @@ function ZoneBuilder.buildAll()
 		{ v(-125, -116), v(-125, -58), 11 }, -- Harbor Street: Ocean Drive up to South Street
 	}
 	for _, r in routes do
-		Polish.path(r[1], r[2], paths, r[3])
+		-- build 110: a street listed in RoadGraph takes its (wider) width from there
+		local width = r[3]
+		local full = RoadGraph.widthOf(r[1].X, r[1].Z, r[2].X, r[2].Z)
+		if (width == nil or width >= 5) and full > (width or 11) + 5 then
+			width = full - 5
+		end
+		Polish.path(r[1], r[2], paths, width)
 	end
 
 	-- Trees on the open grass (build 22). Fixed positions from a simple formula, so every server
@@ -126,6 +141,8 @@ function ZoneBuilder.buildAll()
 		{ 106, 140, -128, -78 }, -- Courthouse and the east end of Ocean Drive (build 73)
 		{ -72, -18, 60, 82 }, -- Super Build sites (build 68)
 		{ 72, 92, 78, 94 }, { -110, -98, -50, -34 }, -- Bank and Police station (build 65)
+		-- build 84: roads out to Florida (south), California (north) and Colorado (west)
+		{ -10, 10, -200, -100 }, { -95, -75, 110, 200 }, { -240, -130, 48, 72 },
 		-- build 58 streets
 		{ -153, -129, -70, 72 }, { -153, -75, 48, 72 }, { -95, 8, 44, 64 }, { 8, 110, 58, 82 }, { 86, 110, -70, 82 },
 		{ -153, -30, -70, -46 }, { 30, 110, -70, -46 }, { -54, -30, -128, -40 }, { 30, 54, -128, -26 }, { -54, 54, -128, -104 },
@@ -142,7 +159,8 @@ function ZoneBuilder.buildAll()
 		local a = i * 2.39996
 		local r = 60 + ((i * 37) % 118)
 		local x, z = math.cos(a) * r, math.sin(a) * r
-		if not blocked(x, z) then
+		-- build 110: a tree's leaves reach about 5 studs out; keep them off every (wider) road
+		if not blocked(x, z) and not RoadGraph.onRoad(x, z, 6) then
 			Polish.tree(Vector3.new(x, 0, z), trees, 0.8 + ((i * 13) % 7) / 10)
 		end
 	end

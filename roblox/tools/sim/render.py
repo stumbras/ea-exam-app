@@ -22,11 +22,19 @@ def font(n):
 F, FS = font(17), font(12)
 # North (+z in Roblox) is drawn at the top.
 def P(x, z): return ((x - xmin) * S, (zmax - z) * S)
-MAT = {"Grass": (74, 160, 80), "Sand": (226, 204, 150)}
-for f in sorted(d["fills"], key=lambda f: f["y"]):
-    if f["kind"] == "FillCylinder" and f["material"] in MAT:
-        cx, cz = P(f["x"], f["z"]); r = f["radius"] * S
-        dr.ellipse([cx - r, cz - r, cx + r, cz + r], fill=MAT[f["material"]])
+MAT = {"Grass": (74, 160, 80), "Sand": (226, 204, 150), "Rock": (120, 113, 108), "Snow": (241, 245, 249), "Basalt": (68, 64, 60), "Water": (56, 150, 214)}
+# Build 84: blocks and balls too (the big map regions), drawn in fill order (water last at its own height)
+for f in sorted(d["fills"], key=lambda f: (f["y"] if f["material"] != "Water" or f.get("sx", 0) < 1500 else -999)):
+    if f["material"] not in MAT or (f["material"] == "Water" and f.get("sx", 0) >= 1500):
+        continue
+    col = MAT[f["material"]]
+    cx, cz = P(f["x"], f["z"])
+    if f["kind"] in ("FillCylinder", "FillBall") and f.get("radius"):
+        r = f["radius"] * S
+        dr.ellipse([cx - r, cz - r, cx + r, cz + r], fill=col)
+    elif f["kind"] == "FillBlock" and f.get("sx"):
+        hx, hz = f["sx"] * S / 2, f["sz"] * S / 2
+        dr.rectangle([cx - hx, cz - hz, cx + hx, cz + hz], fill=col)
 for p in sorted(d["parts"], key=lambda p: p["y"] + p["sy"] / 2):
     a = math.radians(p.get("rot", 0) or 0)
     hx, hz = p["sx"] / 2, p["sz"] / 2

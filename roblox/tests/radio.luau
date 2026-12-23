@@ -7,11 +7,11 @@ local function check(cond, msg)
 	end
 end
 
-check(Radio.count() == 5, "five stations")
+check(Radio.count() == 6, "six stations (build 120: Techno Drive)")
 check(Radio.get(1).name == "Upbeat Pop", "first is upbeat")
-check(Radio.wrap(5) == 5, "last stays")
-check(Radio.wrap(6) == 1, "wraps forward")
-check(Radio.wrap(0) == 5, "wraps back")
+check(Radio.wrap(6) == 6, "last stays")
+check(Radio.wrap(7) == 1, "wraps forward")
+check(Radio.wrap(0) == 6, "wraps back")
 check(Radio.get(1).fallback ~= Radio.get(1).uri, "upbeat has a fallback")
 check(Radio.line(1, 1) ~= Radio.line(1, 2), "dj lines change")
 check(Radio.volume(1) == 0.15, "quiet step")

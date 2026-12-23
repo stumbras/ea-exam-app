@@ -522,6 +522,43 @@ padText.TextColor3 = Color3.new(1, 1, 1)
 padText.Text = "Sky Pilot"
 padText.Parent = padGui
 
+-- Build 80: the airport itself lets you fly (owner: the airport did nothing). A second pad on the
+-- apron in front of the hangar, and a "Fly a plane" prompt on both pads, so you can walk up and
+-- tap instead of looking for the screen button.
+local function flyPrompt(part: BasePart)
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "FlyPrompt"
+	prompt.ActionText = "Fly a plane"
+	prompt.ObjectText = "Sky Pilot"
+	prompt.HoldDuration = 0
+	prompt.MaxActivationDistance = 14
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = part
+	prompt.Triggered:Connect(function(plr)
+		if not flights[plr] then
+			sendMenu(plr)
+		end
+	end)
+end
+flyPrompt(pad)
+do
+	local airPad = pad:Clone()
+	airPad.Name = "SkyPadAirport"
+	airPad.Size = Vector3.new(7, 1, 7)
+	airPad.Position = Vector3.new(148, 2.2, -14.5) -- on the apron, in front of the hangar doors
+	airPad.Parent = workspace
+	local gui = airPad:FindFirstChildWhichIsA("BillboardGui")
+	local text = gui and gui:FindFirstChildWhichIsA("TextLabel")
+	if text then
+		text.Text = "✈️ FLY A PLANE"
+	end
+	local old = airPad:FindFirstChild("FlyPrompt")
+	if old then
+		old:Destroy()
+	end
+	flyPrompt(airPad)
+end
+
 Players.PlayerRemoving:Connect(function(plr)
 	clearFlight(plr, false)
 	shown[plr] = nil

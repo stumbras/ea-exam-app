@@ -48,6 +48,10 @@ method("RunService", "IsStudio", function() return false end)
 method("RunService", "IsServer", function() return true end)
 method("TweenService", "Create", function() return { Play = function() end, Cancel = function() end, Completed = fakeSignal() } end)
 method("Debris", "AddItem", function() end)
+method("Workspace", "Raycast", function() return nil end) -- build 108: no physics here; callers fall back to a default
+method("Workspace", "BulkMoveTo", function(_, parts, cfs) -- build 108: really move them (the train is placed this way)
+	for i, p in parts do p.CFrame = cfs[i] end
+end)
 method("DataStoreService", "GetDataStore", function() error("no datastores in the simulator") end)
 method("DataStoreService", "GetOrderedDataStore", function() error("no datastores in the simulator") end)
 method("BasePart", "SetNetworkOwner", function() end)
@@ -62,12 +66,24 @@ end
 method("Humanoid", "SetStateEnabled", function() end)
 method("Humanoid", "ChangeState", function() end)
 method("Humanoid", "MoveTo", function() end)
-method("Model", "PivotTo", function() end)
+method("Model", "PivotTo", function(self, target) -- build 93: really move the parts, so a model placed by PivotTo shows on the map
+	local pp = self.PrimaryPart
+	local from = if pp then pp.CFrame else roblox.CFrame.new()
+	local delta = target * from:Inverse()
+	for _, d in self:GetDescendants() do
+		if d:IsA("BasePart") then d.CFrame = delta * d.CFrame end
+	end
+end)
 method("Model", "MoveTo", function() end)
 for _, n in { "FillCylinder", "FillBlock", "FillBall" } do
 	method("Terrain", n, function(_, cf, a, b, c)
 		local isNum = typeof(a) == "number"
-		table.insert(fills, { kind = n, x = cf.Position.X, y = cf.Position.Y, z = cf.Position.Z, height = isNum and a or nil, radius = isNum and b or nil, sx = (not isNum) and a.X or nil, sz = (not isNum) and a.Z or nil, material = (isNum and c or b).Name })
+		local at = if typeof(cf) == "Vector3" then cf else cf.Position -- FillBall takes a Vector3 centre
+		if n == "FillBall" then -- FillBall(centre, radius, material)
+			table.insert(fills, { kind = n, x = at.X, y = at.Y, z = at.Z, radius = a, material = b.Name })
+			return
+		end
+		table.insert(fills, { kind = n, x = at.X, y = at.Y, z = at.Z, height = isNum and a or nil, radius = isNum and b or nil, sx = (not isNum) and a.X or nil, sz = (not isNum) and a.Z or nil, material = (isNum and c or b).Name })
 	end)
 end
 pcall(roblox.implementProperty, "Workspace", "Gravity", function() return 196.2 end)
@@ -131,6 +147,14 @@ env = {
 	tostring = tostring, tonumber = tonumber, pairs = pairs, ipairs = ipairs, next = next, select = select, unpack = table.unpack,
 	setmetatable = setmetatable, getmetatable = getmetatable, rawget = rawget, rawset = rawset, rawequal = rawequal,
 	tick = os.clock, time = os.clock, utf8 = utf8, bit32 = bit32, coroutine = coroutine, buffer = buffer,
+	-- build 90: plain stand-ins for engine types Lune does not have
+	RaycastParams = { new = function() return { FilterType = nil, FilterDescendantsInstances = {} } end },
+	PhysicalProperties = { new = function(...) return { ... } end },
+	-- build 104: Random stand-in (servers use Random.new() for answer shuffles)
+	Random = { new = function() return {
+		NextInteger = function(_, a, b) return math.random(a, b) end,
+		NextNumber = function(_, a, b) a = a or 0; b = b or 1; return a + math.random() * (b - a) end,
+	} end },
 }
 
 -- Run every server Script the way Roblox would (top to bottom), Main first.
@@ -192,3 +216,4 @@ end
 fs.writeFile(out, serde.encode("json", { parts = parts, fills = fills, scriptsRun = ran, failed = failed, notes = notes }))
 print(("sim: %d parts, %d terrain fills, %d scripts ran, %d failed"):format(#parts, #fills, ran, #failed))
 for _, f in failed do print("  FAILED " .. f.name .. ": " .. f.err) end
+if #failed > 0 then process.exit(1) end
