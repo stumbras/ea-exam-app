@@ -223,8 +223,8 @@ function kReadState(){const k=KS();k.read=k.read||{done:{},stars:0,n:0};k.read.d
 function kReadStars(){const R=kReadState();let n=0;for(const id in R.done)if(R.done[id]&&R.done[id].star)n++;R.stars=n;return n}
 function kReadBy(id){return KREAD.find(s=>s.id===id)}
 function kReadWords(S){return S.paras.join(" ").trim().split(/\s+/).length}
-function kReadCard(){const n=kReadStars();
-  return `<button class="kreadcard" data-k="read" data-kreadcard="1"><span class="kreadic">📖</span><span><b>5-Min Stories</b><i>${n?`${n}/12 stars · read, learn 3 words, take the quiz`:"12 original stories · ~5 min read · quiz after"}</i></span></button>`}
+function kReadCard(){const n=kReadStars(),tot=KREAD.length;
+  return `<button class="kreadcard" data-k="read" data-kreadcard="1"><span class="kreadic">📖</span><span><b>5-Min Stories</b><i>${n?`${n}/${tot} stars · read, learn words, take the quiz`:`${tot} original stories · quiz after`}</i></span></button>`}
 function kReadInject(){try{const scr=typeof KV!=="undefined"?(KV.scr||"home"):"";if(scr!=="home"&&scr!=="learnhub")return;if(document.querySelector("[data-kreadcard]"))return;const root=document.querySelector("#view .kids");if(!root)return;const wrap=document.createElement("div");wrap.innerHTML=kReadCard();const card=wrap.firstElementChild;if(!card)return;
   if(scr==="learnhub"){const hero=root.querySelector(".khubhero");if(hero)hero.after(card);else root.prepend(card)}
   else{const hubs=root.querySelector(".khubs");if(hubs)hubs.before(card);else{const gen=root.querySelector(".kgenbtn,.kgenius");if(gen)gen.after(card);else root.appendChild(card)}}}catch(_){}}
@@ -233,10 +233,12 @@ function kReadSpeak(S){try{speechSynthesis.cancel();const u=new SpeechSynthesisU
   u.onend=()=>{if(KV.raloud==="play"){KV.raloud="off";const b=document.querySelector("[data-kraloud=play]");if(b)b.textContent="🔊 Read Aloud"}};
   KV.raloud="play";speechSynthesis.speak(u)}catch(_){kT("Read Aloud is not available on this device.")}}
 function kReadHi(text,S){let h=esc(text);for(const v of S.vocab){const re=new RegExp("\\b("+v.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")\\b","i");h=h.replace(re,`<button type="button" class="kreadw" data-krv="${esc(v.w)}">${esc(v.w)}</button>`)}return h}
-function kReadListView(v){const R=kReadState();
-  v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("📖 5-Min Stories","home")}
-   <div class="kcard kreadhero"><div class="kh">Read a story. Learn three words. Take the quiz.</div><div class="ksmall">Each story is about a 5-minute read for grades 2–4. Stars and rewards are earned once per story. Replays are for practice.</div><div class="ksmall">⭐ ${kReadStars()} of 12 stars</div></div>
-   <div class="kreadgrid">${KREAD.map(S=>{const d=R.done[S.id]||{},star=d.star?"⭐":d.paid?"📘":"📖";return `<button class="kreadtile" data-krid="${S.id}"><span>${S.ic}</span><b>${esc(S.title)}</b><i>${esc(S.topic)}</i><em>${star} ~5 min read · ${kReadWords(S)} words</em></button>`}).join("")}</div></div>`}
+function kReadGrade(S){return S.grade||"2-4"}
+function kReadListView(v){const R=kReadState(),f=KV.rf||"all",list=KREAD.filter(S=>f==="all"||kReadGrade(S)===f);
+  v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("📖 Stories","home")}
+   <div class="kcard kreadhero"><div class="kh">Read a story. Learn the words. Take the quiz.</div><div class="ksmall">Grades 2–4 stories are about 5 minutes. Grades 5–8 stories are longer challenge reads. Stars and rewards are earned once per story. Existing story IDs stay the same, so old stars stay.</div><div class="ksmall">⭐ ${kReadStars()} of ${KREAD.length} stars</div>
+   <div class="kshchips">${[["all","All"],["2-4","Grades 2–4"],["5-8","Grades 5–8"]].map(([id,n])=>`<button class="kshchip${f===id?" on":""}" data-krf="${id}">${n}</button>`).join("")}</div></div>
+   <div class="kreadgrid">${list.map(S=>{const d=R.done[S.id]||{},star=d.star?"⭐":d.paid?"📘":"📖";return `<button class="kreadtile" data-krid="${S.id}"><span>${S.ic}</span><b>${esc(S.title)}</b><i>${esc(S.topic)} · grades ${kReadGrade(S)}</i><em>${star} ${kReadWords(S)} words · ${S.quiz.length} questions</em></button>`}).join("")}</div></div>`}
 function kReadView(v){if(!KV.id)return kReadListView(v);const S=kReadBy(KV.id);if(!S){KV={scr:"read"};return kReadListView(v)}
   const d=kReadState().done[S.id]||{};
   v.innerHTML=`<div class="kids kreadscr">${kToastHtml()}${kTop(S.ic+" "+S.title,"read")}
@@ -268,7 +270,7 @@ function kReadDoneView(v,S){const right=KV.right||0,n=S.quiz.length,pct=Math.rou
     <div class="kpad"><button class="kbtn big" data-krid="${S.id}">Read again</button><button class="kbtn green" data-k="read">More stories</button></div></div></div>`}
 function kReadAward(S,right){const k=KS(),R=kReadState(),n=S.quiz.length,pct=right/n,prev=R.done[S.id];
   if(prev&&prev.paid){if(pct>=.75&&!prev.star){prev.star=1;prev.best=Math.max(prev.best||0,right);kReadStars();kBadges();if(kReadStars()>=12)kTrophy("read12","📚","Story Master!","Finished every 5-minute story with a star.");persist();return{coins:0,xp:0,first:false,star:true,lateStar:true}}
-    prev.best=Math.max(prev.best||0,right);persist();return{coins:0,xp:0,first:false,star:!!prev.star}}
+    prev.best=Math.max(prev.best||0,right);if(kReadStars()>=KREAD.length)kTrophy("readall","📚","Library Legend!","Earned a star on every story.");persist();return{coins:0,xp:0,first:false,star:!!prev.star}}
   const full=pct>=.75,coins=full?15:Math.round(15*pct),xp=full?35:Math.round(35*pct);
   R.done[S.id]={paid:1,star:full?1:0,best:right,coins,xp,t:Date.now()};R.n=(R.n||0)+1;k.coins=(k.coins||0)+coins;k.xp=(k.xp||0)+xp;
   k.today=k.today||{d:kToday()};k.today.sub=k.today.sub||{};k.today.sub.eng=(k.today.sub.eng||0)+right;k.today.read=(k.today.read||0)+1;
@@ -276,11 +278,13 @@ function kReadAward(S,right){const k=KS(),R=kReadState(),n=S.quiz.length,pct=rig
   if(full)kTrophy("read-"+S.id,"📖",S.title,`Finished the story quiz with ${right} of ${n}.`);
   if(kReadStars()===1)kTrophy("book1","📖","Bookworm!","Finished a 5-minute story quiz with a star.");
   if(kReadStars()>=6)kTrophy("book6","📚","Story Explorer!","Earned stars on 6 stories.");
-  if(kReadStars()>=12)kTrophy("read12","📚","Story Master!","Finished every 5-minute story with a star.");
+  if(kReadStars()>=12)kTrophy("read12","📚","Story Master!","Earned stars on 12 stories.");
+  if(kReadStars()>=KREAD.length)kTrophy("readall","📚","Library Legend!","Earned a star on every story.");
   persist();kBeep(full?"chest":"ok");return{coins,xp,first:true,star:full}}
 function kReadShuffleQ(S){return S.quiz.map(Q=>{const pairs=Q.o.map((t,i)=>({t,ok:i===Q.a}));for(let i=pairs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pairs[i],pairs[j]]=[pairs[j],pairs[i]]}return{t:Q.t,q:Q.q,why:Q.why,o:pairs.map(p=>p.t),a:pairs.findIndex(p=>p.ok)}})}
 function kReadClick(d){if(!d)return false;
-  if(d.k==="read"){kReadStopSpeech();KV={scr:"read"};kBeep("click");return true}
+  if(d.k==="read"){kReadStopSpeech();KV={scr:"read",rf:KV.rf||"all"};kBeep("click");return true}
+  if(d.krf){KV={scr:"read",rf:d.krf};kBeep("click");return true}
   if(d.krid){kReadStopSpeech();KV={scr:"read",id:d.krid,t0:Date.now(),sec:0,vdef:null};kBeep("click");return true}
   if(d.krv){const S=kReadBy(KV.id),v=S&&S.vocab.find(x=>x.w.toLowerCase()===String(d.krv).toLowerCase());if(v)KV.vdef=v;kBeep("click");return true}
   if(d.kraloud){const S=kReadBy(KV.id);if(!S)return true;if(d.kraloud==="play"){if(KV.raloud==="pause"){try{speechSynthesis.resume();KV.raloud="play"}catch(_){kReadSpeak(S)}}else kReadSpeak(S);const b=document.querySelector("[data-kraloud=play]");if(b)b.textContent="🔊 Reading…"}
@@ -295,7 +299,7 @@ function kReadStartClock(){clearInterval(kReadClock);if(KV.scr!=="read"||!KV.id)
   kReadClock=setInterval(()=>{if(KV.scr!=="read"||!KV.id){clearInterval(kReadClock);return}if(document.hidden)return;KV.sec=(KV.sec||0)+1;const el=document.getElementById("kreadclock");if(el){const m=Math.floor(KV.sec/60),s=KV.sec%60;el.textContent="⏱️ "+m+":"+String(s).padStart(2,"0")}try{kLastAct=Date.now()}catch(_){}},1000)}
 function kReadBindScroll(){const bar=document.getElementById("kreadprog");if(!bar)return;if(kReadBindScroll.on)window.removeEventListener("scroll",kReadBindScroll.on);const upd=()=>{const art=document.getElementById("kreadart");if(!art)return;const r=art.getBoundingClientRect(),vh=window.innerHeight||1,total=Math.max(1,art.offsetHeight-vh+160),seen=Math.min(total,Math.max(0,-r.top+80));bar.style.width=Math.round(seen/total*100)+"%";try{kLastAct=Date.now()}catch(_){}};
   kReadBindScroll.on=upd;upd();window.addEventListener("scroll",upd,{passive:true})}
-function kReadIs(d){return !!(d&&(d.k==="read"||d.krid||d.krv||d.krq!==undefined||d.kraloud||d.krquiz||d.krnext))}
+function kReadIs(d){return !!(d&&(d.k==="read"||d.krid||d.krv||d.krq!==undefined||d.kraloud||d.krquiz||d.krnext||d.krf))}
 (function(){
   const RK=renderKids;renderKids=function(){try{if(KV&&KS().setup&&(KV.scr==="read"||KV.scr==="readq")){const v=$("#view");if(KV.scr==="readq")kReadQuizView(v);else kReadView(v);try{const root=v.querySelector(".kids");if(root)root.classList.add("th-"+(KS().theme||"galaxy"))}catch(_){}try{kAfterRender()}catch(_){}return}}catch(_){}
     const r=RK.apply(this,arguments);try{kReadInject()}catch(_){}return r};
