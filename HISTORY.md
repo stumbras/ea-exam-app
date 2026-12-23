@@ -46208,3 +46208,39 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-21 HISTORY: first real cold-email reply (Janell Ball) researched and answered; log the double-signature rule for business_mail
 - 2026-12-21 HISTORY: Growth subscribed, 492 imported and verified at 711 leads; flag HQ stop as now-correct next step
 - 2026-12-23 kids weekly review follow-up: Roblox QuestionBank.luau regenerated (581 questions) and src/tmp/gen_kids_data3.py, gen_kids_read2.py restored. ship.sh had overwritten the regenerated bank with the older copy in the build folder's roblox/ and dropped the two generator scripts (its sync keeps only tmp/t*.js). Next ship: regenerate the Roblox bank inside /home/claude/ea-app/pwa/roblox as well.
+
+## 2026-12-17 / 2026-12-18 — HQ Call Coach Steps 1–6, Incoming Prescreen & Items B–G
+- **Live deploys (Solving Life LLC HQ):**
+  - `sl-phone`: `1f0b3176-5f30-4efa-bdc1-ba7beb1f475a` (rollback `c91f6098-4e79-4c91-812f-75265624ec1c`; 2 bindings intact).
+  - `sl-board` Step 1–6 deploy: `8c2f68ab-8d1b-4140-872a-eebf23723491` (rollback `59fb88d2-df2e-4c0b-9b34-2850f76d564d`; 63 → 64 modules, +`ai-stream.js`, 21 bindings incl. `CALL_COACH` DO, 3 crons intact).
+  - `sl-hq` KV `ph:cfg`: `mode` switched from `"ai"` to `"screen"` (incoming prescreen; rollback = set `mode` back to `"ai"`).
+  - `sl-board` items B–G deploy: `bfe4d073-87f0-4841-928f-09800008818b` (rollback `bba54bd4-f099-4919-86ba-f551906c3f32`; 64 modules intact, 4 patched: `call-coach-worker.js`, `call-ui.js`, `rtc.js`, `phone.js`; 21 bindings & 3 crons intact).
+- **Capabilities:** Telnyx built-in Deepgram `nova-3` transcription (`/v/ctx`), browser WebRTC Call Control webhook (`/v/cc`), token-by-token Claude SSE coaching (`/api/call-coach/stream`, fast tier Haiku + smart tier Sonnet summaries, `$20/day` cap in `ph:cfg.coachDayCap`), dual-format `/v/crec` recording archival (`phm:call:<id>`, 120d KV + Workers AI Whisper + D1 `call_coach`), duplicate guard, live `#phc-status` bar, latency logging (`ph:cc:lat`), and strict "Call from" allowlist (`+17206401644` / `+18777711040`).
+- **Docs & tests:** Added `docs/HQ_CALL_COACH.md` and `hq-src/main-board/` Call Coach source/test patch (`76/76` unit tests passing in `t_main_board.mjs`). HQ Intro Course (`src/tp_path.js`, `src/tp_journey.js`) already merged separately in PR #23.
+- **Note:** Live Telnyx WebRTC credential webhook (`<PHONE_HOOK>`) and toll-free `+18777711040` status require Telnyx Mission Control verification + a live test call on `(877) 771-1040`.
+
+## 2026-12-18 — Automated Daily Owners Summary Emails
+- **Sender:** Solving Life LLC business Gmail (`info@solvinglifellc.com`).
+- **Partner daily summary routine:** Runs daily around 6:00 AM Asia/Manila with mobile-friendly HTML cards pulling live study sync + HQ KV (`books:clients`, `leadstate`, `lai:*`, `mb:replies`, `srcsum:list`, `w:tasks`, `sign:live`).
+- **Owner twice-daily summary routine:** Runs daily around 5:00 AM and 3:00 PM America/Denver with the same summary plus "What Changed & New Tasks Arrived".
+- **Filtering:** Excludes spam, raw marketing leads, test intakes, test callers, and already-resolved items.
+
+## 2026-12-19 — `sl-board` v211 (prior baseline)
+- Live version recorded: `b162b15c-067a-4d08-9f99-db1c09e77a15` (rollback `cfdc0b24-1995-4f25-b0be-c826261e5b58`).
+
+## 2026-12-23 — Ask HQ Side Assistant (Phases 1b–5, ALL PHASES LIVE)
+- **Live Worker (`sl-board`):** Deployed sequentially before the 12:00–4:30 PM MT deploy freeze:
+  - Phase 1b (10:43 AM MT): `0c9dd9e6-5e7d-44da-aead-68de3ca1c2b2` (rollback `2ae4acc2-4f1d-45d9-9296-7faebe7000d4`, Claude's Dec 23 hot-patch).
+  - Phase 2 + 3 (11:16 AM MT): `19b5398d-d814-4169-9140-166615e7d497` (rollback `0c9dd9e6-5e7d-44da-aead-68de3ca1c2b2`; modified `hq.js`, `inv.js`, `ask-ui.js`).
+  - Phases 3b, 4, and 5 (11:24 AM MT, **current LIVE v217**): `a1e6ba1a-5ab9-47ac-af80-5b18fd0ff867` (rollback `19b5398d-d814-4169-9140-166615e7d497`; modified `hq.js`, `inv.js`, `ask-ui.js`, `oauth.js`; `call-coach-worker.js` and `dismiss.js` untouched and verified byte-identical).
+- **Verified post-deploy counts:** 64 modules, 24 bindings (8 non-secret + 16 `secret_text` preserved), 1 Durable Object (`CallCoachDO`), 3 crons (`*/15 * * * *`, `*/2 * * * *`, `41 13 * * *`).
+- **What shipped:**
+  - Phase 1b: Per-user KV chat sync (`/api/ask/chat` GET/POST/DELETE, `ask:chat:<user>`, 50-turn cap, PII-filtered), open-item screen context injected into `/api/ask`, always-visible Ask HQ button in phone bottom bar, up to 3 one-tap follow-up chips.
+  - Phase 2 + 3: **34 wired actions** in `POST /api/ask/do` — tasks, leads, clients, signature requests & IRC 7216 disclaimers (`sign_send`), all-in-one client packages (`package_send`), QBO invoices/payment links (`invoice_send`, `invoice_status`), email/SMS/WhatsApp/call/fax (inline PDF upload, Drive PDF, or built-in cover PDF generator), inbox search/read/reply, Calendar list/add, Drive search/upload, cold-email status & mailbox/campaign toggles, social draft queue. Preserved 1-tap Approve for consequential sends, partner `needsOwner` queue, and targeted PII guard (blocks SSNs, Luhn-valid cards, passwords/keys, OTPs without blocking invoices/forms/disclaimers).
+  - Phase 3b: Read-only `web_search` with clickable source links using existing `GEMINI_KEY` (`google_search` grounding) with automatic `ANTHROPIC_KEY` (`web_search_20250305`) fallback (zero new secrets).
+  - Phase 4: Responsive **Business | Personal** toggle with strict server-enforced per-user isolation (`ask:chat:<userKey>:personal`, `oauth:google:u:<userKey>` via `/oauth/google/start?acct=personal`). Legacy `:p` personal Google key is locked strictly to owner account; unconnected users get a clean connect notice instead of falling back to business mail or another user's token.
+  - Phase 5: 1-tap **"Hand off to Claude"** header button + `handoff_claude` action packaging active screen/open-item context and last 10 scrubbed turns (strips private turns in Personal mode), appending to Bot Board when Sheets write scope is present and always showing an inline copyable brief card.
+  - **Total wired Ask HQ action types:** **36**.
+- **Verification:** `node --check` 64/64 OK; Phase 2/3 regression tests, Phase 3b/4/5 unit & cross-user isolation tests 100% pass; headless Chrome passed at 1440 px, 1000 px, and 390 px with 0 console/page errors and 0 horizontal overflow; live SHA-256 read-backs matched byte-for-byte. Detailed reference: `docs/ASK_HQ.md`.
+- **Signed-in checks remaining (for Linas / Claude):** Run live authenticated smoke tests behind Cloudflare Access (`/api/ph`, `/api/inbox`, `/api/ask`, `/api/ask/do`, `/api/ask/chat`), `web_search` ("2026 IRS standard mileage rate"), Business → Personal toggle, "Hand off to Claude" button (checks Sheets write scope), and 1 test email to `info@solvinglifellc.com` via Ask HQ.
+- 2026-12-23 HQ: land Call Coach source and tests, Ask HQ docs, and the HQ changelog entries in this repo for Claude review. No Worker deploy.
