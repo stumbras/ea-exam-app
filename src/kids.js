@@ -414,6 +414,7 @@ function kGen(sub,L,T,cat){const v=Math.random();
   if(cat==="flags")return kFlagQ(T);if(cat==="maps")return kMapQ(T);if(cat==="space")return v<.5?kPlanetQ(T):v<.65?kMoonQ():v<.85?kSciGen(Math.max(2,T)):kBank("sci",T);if(cat==="bee")return kBeeQ(T);if(cat==="spacex")return kSpaceXQ(T);if(cat==="tesla")return kTeslaQ(Math.min(5,Math.ceil(Math.max(KS().tesLv||0,L)/4)));
   if(sub==="math")return v<.38?kMathVis(L):kMath(L);
   if(sub==="eng")return v<.2?kPicWordQ(T):v<.3?kBeeQ(T):kEng(T);
+  if(sub==="sci"&&T>=6)return v<.15?kSciGen(T):kBank("sci",T);/* Dec 23: tiers 6-9 stay hard (no animal IDs, moon phases or EV trivia in mix) */
   if(sub==="sci")return v<.08?kTeslaQ(T):v<.15?kSpaceXQ(T):v<.26?kPlanetQ(T):v<.3?kAnimalQ(T):v<.36?kMoonQ():v<.62&&T>=2?kSciGen(T):kBank("sci",T);
   if(sub==="code")return v<.22?kPatternQ(T):v<.4&&T>=2?kTermQ(T):kCode(T);
   return v<.25?kFlagQ(T):v<.45?kMapQ(T):kGeo(T)}
