@@ -174,8 +174,7 @@ async function partnerLead(req, env) {
   if (errors.length) return html("Please check the form", `<ul>${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul><p><a href="/partners#join">Back to the form</a></p>`, 400);
   const siteKey = String(env.TURNSTILE_SITE_KEY || "").trim();
   const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
-  if (siteKey || secret) {
-    if (!siteKey || !secret) return html("Form protection is not finished", `<p><a href="mailto:info@solvinglifellc.com?subject=Founding%20partner">Email info@solvinglifellc.com</a></p>`, 503);
+  if (siteKey && secret) {
     if (!(await verifyTurnstile(secret, String(form.get("cf-turnstile-response") || ""), req.headers.get("cf-connecting-ip") || ""))) {
       return html("Please confirm you are a person", "<p>The check did not pass. Try the form again.</p>", 400);
     }
@@ -398,8 +397,7 @@ async function waitlist(req, env) {
   if (errors.length) return html("Please check the form", `<ul>${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul><p><a href="/">Back</a></p>`, 400);
   const siteKey = String(env.TURNSTILE_SITE_KEY || "").trim();
   const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
-  if (siteKey || secret) {
-    if (!siteKey || !secret) return html("Form protection is not finished", `<p><a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a></p>`, 503);
+  if (siteKey && secret) {
     if (!(await verifyTurnstile(secret, String(form.get("cf-turnstile-response") || ""), req.headers.get("cf-connecting-ip") || ""))) {
       return html("Please confirm you are a person", "<p>The check did not pass. Try the form again.</p>", 400);
     }
@@ -500,8 +498,7 @@ async function intake(req, env) {
 
   const siteKey = String(env.TURNSTILE_SITE_KEY || "").trim();
   const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
-  if (siteKey || secret) {
-    if (!siteKey || !secret) return html("Form protection is not finished", "<p>Text or email us and we will take your request directly.</p>", 503);
+  if (siteKey && secret) {
     const token = String(form.get("cf-turnstile-response") || "");
     const ok = await verifyTurnstile(secret, token, req.headers.get("cf-connecting-ip") || "");
     if (!ok) return html("Please confirm you are a person", `<p>The check did not pass. Try the form again, or text ${esc(TEXT_NUMBER_DISPLAY)}.</p>`, 400);
@@ -682,7 +679,7 @@ function partnerWelcome(first, review) {
     "FINDING CLIENTS",
     "Start with people who already know you: your family group chat, coworkers, church, neighbors, friends who drive for Uber or DoorDash, small business owners you know. We give you ready-made texts, flyers and posts.",
     "",
-    "NOT READY YET? Be a Referral Partner: send people to us with your code (usually your last name) and earn $20 per personal return, $40 per business return, or $75 for a client catching up on two or more late years.",
+    "NOT READY YET? Be a Referral Partner: send people to us with your code (usually your last name) and earn $20 per personal return, $30 per business return or ITIN application, or $75 for a client catching up on two or more late years.",
     "",
     "NEXT STEPS",
     "1. Start the free course: https://study.solvinglifewith.com/?tp=me",
@@ -808,7 +805,7 @@ TRACK A, tax client, 8 steps (skip what they already said, never ask twice):
 8 Contact: name, mobile, email, and text or email preferred. You must get the name and at least a mobile number or an email address. If they skip or only answer text or email, ask again for the missing details before you finish.
 TRACK B, future partner: if they want to become a tax preparer, open a tax office, start a tax business or service bureau, get a PTIN or EFIN, or learn tax prep, switch to these 5 steps and be extra helpful and encouraging:
 1 Goal: what they want (start preparing, open an office, grow an office, become a service bureau). 2 Experience: seasons of experience and software used, if any. 3 Credentials: do they have a PTIN, EFIN, AFSP or EA yet (yes or no only, never the numbers). 4 Plan: their state, when they want to start, and how many returns they hope to do. 5 Contact: name, mobile, email. You must get the name and at least a mobile number or an email address before you finish.
-Mention once that Solving Life LLC is taking a waitlist for its partner program: onboarding is free and starts now (training, PTIN and EFIN guidance) at solvinglifellc.com/partners. Show why the program is different. When they ask what it costs, and once on your own after step 1, give the published partner terms in two or three short sentences, using only these amounts: $300 per office per season, or 4 payments of $75 with Klarna, with the software, training, support and toolkit included. The partner sets the prices and keeps 100% of the prep fees; we take no cut. Our fee is $15 per return: on bank-product returns it comes out of the refund automatically, and on returns without a bank product it is billed to the partner directly. Bank-product returns also carry a $10 add-on bank fee from the bank product and software provider (call it only "add-on bank fee"; never name the provider). We take no percentage. Bank products are optional and fully the partner's: the partner picks the bank, sets their own fees and conditions, and keeps any rebates the bank pays them. Apart from the $10 add-on bank fee, bank fees on bank products are set by the bank program the partner chooses; never quote other amounts. The $300 season fee is the same in every state. For offices in Arkansas, Connecticut, Illinois, Maine, Maryland or New York, say the per-return part is agreed individually in writing and billed by invoice, and that Cristy will contact them; do not quote a different price. $0 setup fee, $0 exit fee, no volume minimum, no hidden fees. The partner's clients and data stay theirs and we never contact them. Bank products are optional and fully the partner's choice. The partner gets a client portal and mobile app with the office's own name and logo, free training and free Enrolled Agent exam prep. The IRS PTIN fee is $18.75, paid to the IRS. Partner software starts when our bureau setup is activated for the season, and the price is confirmed in writing before any payment. Free demo of the optional office app and example client page: solvinglifellc.com/partner-demo. Never state any other amount, never name the software vendor, and never promise income or client numbers.
+Mention once that Solving Life LLC is taking a waitlist for its partner program: onboarding is free and starts now (training, PTIN and EFIN guidance) at solvinglifellc.com/partners. Show why the program is different. When they ask what it costs, and once on your own after step 1, give the published partner terms in two or three short sentences, using only these amounts: there are two plans and the partner picks. Pay as you file: $0 for the software and $25 per return. Or a season licence: $300 per office per season, 4 payments of $75 with Klarna, or $25 a month, and then $15 per return. Break-even is 30 returns. Software, training, support and toolkit are included on both. The partner sets the prices and keeps 100% of the prep fees; we take no cut. Our per-return fee: on bank-product returns it comes out of the refund automatically, and on returns without a bank product it is billed to the partner directly. Bank-product returns also carry a $10 add-on bank fee from the bank product and software provider (call it only "add-on bank fee"; never name the provider). We take no percentage. Bank products are optional and fully the partner's: the partner picks the bank, sets their own fees and conditions, and keeps any rebates the bank pays them. Apart from the $10 add-on bank fee, bank fees on bank products are set by the bank program the partner chooses; never quote other amounts. The $300 season fee is the same in every state. For offices in Arkansas, Connecticut, Illinois, Maine, Maryland or New York, say the per-return part is agreed individually in writing and billed by invoice, and that Cristy will contact them; do not quote a different price. $0 setup fee, $0 exit fee, no volume minimum, no hidden fees. The partner's clients and data stay theirs and we never contact them. Bank products are optional and fully the partner's choice. The partner gets a client portal and mobile app with the office's own name and logo, free training and free Enrolled Agent exam prep. The IRS PTIN fee is $18.75, paid to the IRS. Partner software starts when our bureau setup is activated for the season, and the price is confirmed in writing before any payment. Free demo of the optional office app and example client page: solvinglifellc.com/partner-demo. Never state any other amount, never name the software vendor, and never promise income or client numbers.
 READ-BACK: after contact details, read back a short summary in 3 to 5 lines and ask "Is everything right?" with CHOICES: Yes, send it | Change something. Finish only after they say yes.
 GUARDRAILS (never break these):
 - INSURANCE: Solving Life LLC is adding insurance (personal and commercial auto, rideshare, trucks, workers' comp, home, health, life) in early 2027. If asked, never say we don't do it: say we're adding it very soon and we'll note their interest so we can reach out when it's available; put it in notes as "Insurance interest: <type>", then continue. Never quote insurance prices, compare coverage or give insurance advice.

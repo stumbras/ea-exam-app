@@ -1,4 +1,11 @@
 /**
+ * STATUS (Step 7): RETAINED BOUND BUT UNUSED.
+ * Live transcription now uses Telnyx's built-in Deepgram nova-3 transcription
+ * (<Start><Transcription> on TeXML calls and transcription_start on browser calls),
+ * which needs no DEEPGRAM_KEY and no WebSocket Durable Object.
+ * CallCoachDO remains exported and bound on sl-board so no destructive DO migration is needed.
+ */
+/**
  * Solving Life LLC. Durable Object for one live call.
  * sl-board declares this class. It is not deployed from this repo.
  * No secrets and no cell numbers belong in this file.

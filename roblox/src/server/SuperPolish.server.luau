@@ -6,10 +6,15 @@ local Workspace = game:GetService("Workspace")
 local TweenService = game:GetService("TweenService")
 local SuperPolish = {}
 
+-- Build 18: glow only real portals and pads (by name), and only once each.
+-- Before, every Neon part on the island got a new endless tween every 30 seconds,
+-- which stacked up and slowed long-running servers.
+local pulsing: { [Instance]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+
 local function findPortals()
 	local list = {}
 	for _, d in Workspace:GetDescendants() do
-		if d:IsA("BasePart") and (d.Name:find("Portal") or d.Name:find("Pad") or d.Material == Enum.Material.Neon) then
+		if d:IsA("BasePart") and not pulsing[d] and (d.Name:find("Portal") or d.Name:find("Pad")) then
 			table.insert(list, d)
 		end
 	end
@@ -21,6 +26,7 @@ function SuperPolish.pulsePortals()
 		while true do
 			for _, p in findPortals() do
 				if p and p.Parent then
+					pulsing[p] = true
 					local t = TweenService:Create(p, TweenInfo.new(1.2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {
 						Transparency = 0.35
 					})
@@ -36,7 +42,7 @@ function SuperPolish.dailyChestPad(parent)
 	local pad = Instance.new("Part")
 	pad.Name = "DailyChestPad"
 	pad.Size = Vector3.new(8, 1, 8)
-	pad.Position = Vector3.new(0, 1.5, 20)
+	pad.Position = Vector3.new(16, 1.5, 36)
 	pad.Anchored = true
 	pad.Color = Color3.fromRGB(250, 180, 40)
 	pad.Material = Enum.Material.Neon

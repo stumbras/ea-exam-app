@@ -18,7 +18,7 @@ function CityZone.build(parent)
 	part({
 		Name = "MainRoad",
 		Size = Vector3.new(12, 1, 80),
-		Position = Vector3.new(0, 1, 80),
+		Position = Vector3.new(-85, 1, 80),
 		Color = Color3.fromRGB(45, 45, 45),
 		Material = Enum.Material.Asphalt,
 		Anchored = true,
@@ -30,7 +30,7 @@ function CityZone.build(parent)
 		part({
 			Name = "Building" .. i,
 			Size = Vector3.new(10, 12 + i * 2, 10),
-			Position = Vector3.new(-20 + i * 12, 6 + i, 90),
+			Position = Vector3.new(-85 + (if i <= 2 then -1 else 1) * (12 + ((i - 1) % 2) * 12), 6 + i, 90), -- two each side of the road
 			Color = colors[(i % 3) + 1],
 			Material = Enum.Material.Concrete,
 			Anchored = true,
@@ -41,7 +41,7 @@ function CityZone.build(parent)
 	part({
 		Name = "Park",
 		Size = Vector3.new(20, 1, 20),
-		Position = Vector3.new(30, 1, 100),
+		Position = Vector3.new(-55, 1, 112),
 		Color = Color3.fromRGB(60, 140, 60),
 		Material = Enum.Material.Grass,
 		Anchored = true,

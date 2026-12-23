@@ -7,7 +7,7 @@ const KGN={win:{nm:"Windows 11",ic:"🪟",files:"File Explorer",fic:"📁",trash
 const KGM=[
  ["Open your files",N=>`Open ${N.files}: tap its icon on the ${N===KGN.mac?"Dock":"taskbar"}.`,G=>G.win==="files"],
  ["Make a folder",N=>`In Documents, make a new folder named Rockets.`,G=>(G.fs.Documents||[]).some(x=>x.t==="d"&&x.n.toLowerCase()==="rockets")],
- ["Move a file",N=>`Find moon.png in Downloads and move it into Documents → Rockets (Cut, then Paste).`,G=>(G.fs["Documents/Rockets"]||[]).some(x=>x.n==="moon.png")&&!(G.fs.Downloads||[]).some(x=>x.n==="moon.png")],
+ ["Move a file",N=>`Find moon.png in Downloads and move it into Documents → Rockets (Cut, then Paste).`,G=>Object.keys(G.fs).some(k=>k.toLowerCase()==="documents/rockets"&&(G.fs[k]||[]).some(x=>x.n==="moon.png"))&&!(G.fs.Downloads||[]).some(x=>x.n==="moon.png")],
  ["Rename a file",N=>`On the Desktop, rename "homework draft.txt" to "homework.txt".`,G=>(G.fs.Desktop||[]).some(x=>x.n==="homework.txt")],
  ["Delete a file",N=>`Delete "old game.${N.ext}" from the Desktop. It goes to the ${N.trash}.`,G=>(G.fs.Trash||[]).some(x=>x.n.startsWith("old game"))],
  ["Restore from the trash",N=>`Oops, you need it back! Open the ${N.trash} and restore "old game.${N.ext}".`,G=>(G.fs.Desktop||[]).some(x=>x.n.startsWith("old game"))&&!(G.fs.Trash||[]).some(x=>x.n.startsWith("old game"))],
@@ -24,12 +24,17 @@ function kGuiNew(os){const N=KGN[os];const G={os,win:null,cwd:"Desktop",sel:null
   const L=kGuiLv(os);if(L>1){G.fs.Documents.push({n:"Rockets",t:"d"});G.fs["Documents/Rockets"]=[]}if(L>2){G.fs.Downloads=G.fs.Downloads.filter(x=>x.n!=="moon.png");G.fs["Documents/Rockets"].push({n:"moon.png",t:"f",ic:"🌕"})}
   if(L>3)G.fs.Desktop[0].n="homework.txt";if(L>6){G.set.wifi=1;G.set.net="Home-WiFi"}if(L>7)G.set.dark=1;if(L>8)G.inst.Scratch=1;if(L>9)G.procs=G.procs.filter(p=>!p.fz);if(L>11)G.set.upd=2;return G}
 function kGuiStart(os){KV={scr:"gui",G:kGuiNew(os||KV.gos||"win"),msg:""};KV.gos=KV.G.os}
-function kGuiCheck(){const G=KV.G,os=G.os,L=kGuiLv(os),M=KGM[L];if(!M||!M[2](G))return;const k=KS();k.term=k.term||{};k.term.gui=k.term.gui||{};k.term.gui[os]=L+1;k.coins+=8;k.xp+=20;
+function kGuiCheck(){const G=KV.G;if(!G)return;const os=G.os,L=kGuiLv(os),M=KGM[L];if(!M||!M[2](G))return;const k=KS();k.term=k.term||{};k.term.gui=k.term.gui||{};k.term.guiGot=k.term.guiGot||{};
+  const got=k.term.guiGot[os]=k.term.guiGot[os]||{};
+  if(got[L]||(k.term.gui[os]||0)>L){if((k.term.gui[os]||0)<=L)k.term.gui[os]=L+1;return}
+  got[L]=1;k.term.gui[os]=L+1;k.coins+=8;k.xp+=20;
   KV.msg=`✅ ${M[0]}! Real ${KGN[os].nm} skill learned. +8 ⚡`;kBeep("ok");kLine(`${M[0]}. Nice work!`,2);try{kRotDone("term")}catch(_){}
   if(L+1>=KGM.length)kTrophy("gui"+os,KGN[os].ic,`${KGN[os].nm} Power User!`,`Did all ${KGM.length} real tasks on ${KGN[os].nm}: files, trash, Wi-Fi, apps, updates.`);try{kDay(k);kBadges()}catch(_){}persist()}
 function kGuiItems(G,p){return G.fs[p]||[]}
 function kGuiClick(d){const G=KV.G;if(!G)return;const N=KGN[G.os],a=d.kg,x=d.x;KV.msg="";
   if(a==="os"){kGuiStart(x);return}if(a==="reset"){KV.G=kGuiNew(G.os);return}
+  if(KV.guiBusy)return;KV.guiBusy=1;try{kGuiClickDo(d,G,N,a,x)}finally{KV.guiBusy=0}}
+function kGuiClickDo(d,G,N,a,x){
   if(a==="open"){G.win=x;G.mode=null;G.sel=null;G.search=false;if(x==="files"&&!G.cwd)G.cwd="Desktop";kBeep("click")}
   if(a==="close"){G.win=null;G.sel=null;G.mode=null}
   if(a==="cd"){G.cwd=x;G.sel=null;G.mode=null}
@@ -43,7 +48,7 @@ function kGuiClick(d){const G=KV.G;if(!G)return;const N=KGN[G.os],a=d.kg,x=d.x;K
     if(G.mode==="ren"&&G.sel!=null&&L[G.sel]){L[G.sel].n=v;kBeep("ok")}G.mode=null}
   if(a==="cancel")G.mode=null;
   if(a==="cut"||a==="copy"){const it=kGuiItems(G,G.cwd)[G.sel];if(it){G.clip={from:G.cwd,it:Object.assign({},it),cut:a==="cut"};KV.msg=a==="cut"?`✂️ Cut "${it.n}". Now open the folder you want and tap Paste.`:`📋 Copied "${it.n}".`}}
-  if(a==="paste"&&G.clip){const L=kGuiItems(G,G.cwd);if(!G.fs[G.cwd])G.fs[G.cwd]=L;if(L.some(i=>i.n===G.clip.it.n)&&!G.clip.cut){G.clip.it.n=G.clip.it.n.replace(/(\.[^.]+)?$/," copy$1")}L.push(Object.assign({},G.clip.it));if(G.clip.cut){G.fs[G.clip.from]=kGuiItems(G,G.clip.from).filter(i=>i.n!==G.clip.it.n);G.clip=null}kBeep("ok")}
+  if(a==="paste"&&G.clip){if(G.clip.cut&&G.clip.from===G.cwd){KV.msg="It's already in this folder — open a different folder, then tap Paste."}else{const L=kGuiItems(G,G.cwd),nm=G.clip.it.n,to=G.cwd;if(!G.fs[G.cwd])G.fs[G.cwd]=L;if(L.some(i=>i.n===G.clip.it.n)&&!G.clip.cut){G.clip.it.n=G.clip.it.n.replace(/(\.[^.]+)?$/," copy$1")}L.push(Object.assign({},G.clip.it));if(G.clip.cut){G.fs[G.clip.from]=kGuiItems(G,G.clip.from).filter(i=>i.n!==G.clip.it.n);G.clip=null}kBeep("ok");if(kGuiLv(G.os)===2&&nm==="moon.png"&&to==="Documents")KV.msg="Almost! moon.png is in Documents — Cut it, tap the Rockets folder twice to open it, then tap Paste."}}
   if(a==="del"){const L=kGuiItems(G,G.cwd),it=L[G.sel];if(it){G.fs[G.cwd]=L.filter((_,i)=>i!==G.sel);G.fs.Trash.push(Object.assign({from:G.cwd},it));G.sel=null;kBeep("click");KV.msg=`🗑️ Moved to the ${N.trash}. You can still restore it.`}}
   if(a==="restore"){const it=G.fs.Trash[G.sel];if(it){G.fs.Trash=G.fs.Trash.filter((_,i)=>i!==G.sel);const to=it.from||"Desktop";(G.fs[to]=G.fs[to]||[]).push({n:it.n,t:it.t,ic:it.ic});G.sel=null;kBeep("ok");KV.msg=`♻️ Restored to ${to}.`}}
   if(a==="empty"){if(G.fs.Trash.length){G.fs.Trash=[];KV.msg=`🔥 ${N.trash} emptied: those files are gone for good.`}}

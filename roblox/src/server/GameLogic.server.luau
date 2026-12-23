@@ -68,6 +68,9 @@ end
 -- Smart ticket: refund 1 ticket if player scores high in a premium activity
 function GameLogic.tryActivity(plr, activityKey)
 	local p = getProfile(plr)
+	if plr:GetAttribute("Vip") == true then
+		return true, p.tickets or 0
+	end
 	local ok, left = TicketGate.tryEnter(p.tickets or 0, activityKey)
 	if ok then
 		p.tickets = left
@@ -204,8 +207,13 @@ suggestBindable.OnInvoke = function(plr)
 	return GameLogic.suggestNext(plr)
 end
 suggestBindable.Parent = game:GetService("ServerStorage")
-rf("MathAnswer").OnServerInvoke = function(plr, correct)
-	return GameLogic.mathAnswer(plr, correct == true)
+-- Anti-cheat (build 18): the client must never tell the server an answer was right.
+-- No screen in the game calls this remote; real math answers go through the server-checked
+-- quiz (Main Answer, Activities answer tokens). It stays only so old clients do not error,
+-- and it gives nothing: no XP, no tickets, no streak.
+rf("MathAnswer").OnServerInvoke = function(plr, _claimed)
+	local p = getProfile(plr)
+	return p.mathStreak or 0
 end
 rf("SuggestNext").OnServerInvoke = function(plr)
 	return GameLogic.suggestNext(plr)

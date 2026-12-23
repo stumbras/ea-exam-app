@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bank = require(Shared:WaitForChild("QuestionBank")) :: any
+local Build = require(Shared:WaitForChild("Build")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
 local Quiz = require(Shared:WaitForChild("QuizEngine")) :: any
 local Hub = require(script.Parent:WaitForChild("HubBuilder")) :: any
@@ -61,6 +62,18 @@ type Profile = {
 	freeReelDay: number?,
 	bonusDay: number?,
 	loginStreak: number?,
+	vipTicketDay: number?,
+	skyDone: { [string]: boolean }?,
+	-- Build 71: city progress (CityGems, Guidance) is saved too
+	gems: number?,
+	gemsSpent: number?,
+	planStep: number?,
+	planDay: number?,
+	-- Build 87: Ticket Shop (Shop.server.luau)
+	owned: { [string]: boolean }?,
+	stamps: { [string]: boolean }?, -- build 88: Travel Passport (Passport.server.luau)
+	equip: { [string]: any }?,
+	pet: { [string]: any }?, -- build 107: Pet_ attributes (Pets.server.luau): kind, names, happiness, trick skills
 }
 local profiles: { [Player]: Profile } = {}
 local rounds: { [Player]: any } = {}
@@ -84,10 +97,20 @@ local function retry<T>(fn: () -> T): (boolean, T?)
 	return false, nil
 end
 
-local function genius(p: Profile): number
+local function genius(p: Profile, plr: Player?): number
 	local t = 0
 	for _, v in p.lv do
 		t += v
+	end
+	-- build 119: exploring makes you a genius too: every 2 real places discovered = +1 Genius Level
+	if plr then
+		local found = 0
+		for k, v in plr:GetAttributes() do
+			if v == true and string.sub(k, 1, 9) == "Stamp_lm_" then
+				found += 1
+			end
+		end
+		t += found // 2
 	end
 	return t
 end
@@ -101,8 +124,9 @@ local function refresh(plr: Player)
 	local xpValue = ls:FindFirstChild("XP") :: IntValue
 	xpValue.Value = p.xp
 	local levelValue = ls:FindFirstChild("Genius Level") :: IntValue
-	levelValue.Value = genius(p)
-	plr:SetAttribute("GeniusLevel", genius(p))
+	local level = genius(p, plr)
+	levelValue.Value = level
+	plr:SetAttribute("GeniusLevel", level)
 	plr:SetAttribute("Streak", p.streak)
 end
 
@@ -135,8 +159,51 @@ local function collectApp(plr: Player, p: Profile)
 	end
 	p.reels = reels
 	p.freeReelDay = plr:GetAttribute("FreeReelDay") or p.freeReelDay
+	p.gems = plr:GetAttribute("Gems") or p.gems
+	p.gemsSpent = plr:GetAttribute("GemsSpent") or p.gemsSpent
+	p.planStep = plr:GetAttribute("PlanStep") or p.planStep
+	p.planDay = today()
 	p.bonusDay = plr:GetAttribute("BonusDay") or p.bonusDay
 	p.loginStreak = plr:GetAttribute("LoginStreak") or p.loginStreak
+	local vipDay = plr:GetAttribute("VipTicketDay")
+	if type(vipDay) == "number" then
+		p.vipTicketDay = vipDay
+	end
+	local sky = p.skyDone or {}
+	for k, v in plr:GetAttributes() do
+		if string.sub(k, 1, 8) == "SkyDone_" and v == true then
+			sky[string.sub(k, 9)] = true
+		end
+	end
+	p.skyDone = sky
+	local owned = p.owned or {}
+	for k, v in plr:GetAttributes() do
+		if string.sub(k, 1, 6) == "Owned_" and v == true then
+			owned[string.sub(k, 7)] = true
+		end
+	end
+	p.owned = owned
+	local stamps = p.stamps or {}
+	for k, v in plr:GetAttributes() do
+		if string.sub(k, 1, 6) == "Stamp_" and v == true then
+			stamps[string.sub(k, 7)] = true
+		end
+	end
+	p.stamps = stamps
+	-- build 107: pets (every attribute starting Pet_ that is a number, string or true/false)
+	local pet = {}
+	for k, v in plr:GetAttributes() do
+		if string.sub(k, 1, 4) == "Pet_" and (type(v) == "number" or type(v) == "string" or type(v) == "boolean") then
+			pet[string.sub(k, 5)] = v
+		end
+	end
+	p.pet = pet
+	p.equip = {
+		paint = plr:GetAttribute("Equip_Paint"),
+		pet = plr:GetAttribute("Equip_Pet"),
+		glow = plr:GetAttribute("Equip_Glow") == true,
+		trail = plr:GetAttribute("Equip_Trail") == true,
+	}
 end
 
 -- Put saved island data back on the player when they join.
@@ -150,7 +217,36 @@ local function restoreApp(plr: Player, p: Profile)
 		plr:SetAttribute("FreeReelDay", p.freeReelDay)
 	end
 	plr:SetAttribute("BonusDay", p.bonusDay or 0)
+	plr:SetAttribute("Gems", p.gems or 0)
+	plr:SetAttribute("GemsSpent", p.gemsSpent or 0)
+	-- Today's Plan starts again each day
+	plr:SetAttribute("PlanStep", if p.planDay == today() then (p.planStep or 1) else 1)
 	plr:SetAttribute("LoginStreak", p.loginStreak or 0)
+	plr:SetAttribute("VipTicketDay", p.vipTicketDay or 0)
+	for id in p.skyDone or {} do
+		plr:SetAttribute("SkyDone_" .. id, true)
+	end
+	for id in p.owned or {} do
+		plr:SetAttribute("Owned_" .. id, true)
+	end
+	for id in p.stamps or {} do
+		plr:SetAttribute("Stamp_" .. id, true)
+	end
+	for k, v in p.pet or {} do
+		if type(k) == "string" and (type(v) == "number" or type(v) == "string" or type(v) == "boolean") then
+			plr:SetAttribute("Pet_" .. k, v)
+		end
+	end
+	plr:SetAttribute("PetLoaded", true) -- build 107: Pets.server.luau waits for this before showing the pet
+	local equip = p.equip or {}
+	if type(equip.paint) == "string" then
+		plr:SetAttribute("Equip_Paint", equip.paint)
+	end
+	if type(equip.pet) == "string" then
+		plr:SetAttribute("Equip_Pet", equip.pet)
+	end
+	plr:SetAttribute("Equip_Glow", equip.glow == true)
+	plr:SetAttribute("Equip_Trail", equip.trail == true)
 end
 
 local function save(plr: Player)
@@ -183,6 +279,10 @@ Players.PlayerAdded:Connect(function(plr)
 	local gl = Instance.new("IntValue")
 	gl.Name = "Genius Level"
 	gl.Parent = ls
+	local ver = Instance.new("IntValue")
+	ver.Name = "Version"
+	ver.Value = Build.number
+	ver.Parent = ls
 	local ok, saved = false, nil :: any
 	if store then
 		ok, saved = retry(function()

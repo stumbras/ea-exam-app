@@ -36,7 +36,7 @@ function SpaceExplorerZone.build(parent: Instance)
 	zone.Name = "SpaceExplorer"
 	zone.Parent = parent
 
-	local base = Vector3.new(120, 0, 40)
+	local base = Vector3.new(120, 0, 80) -- clear of the Sky Pilot airfield
 
 	-- Concrete pad
 	part({

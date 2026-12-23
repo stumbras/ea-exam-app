@@ -84,6 +84,32 @@ function Shorts.get(id: string): Short?
 	return nil
 end
 
+-- One fact at a time. The check comes only after the last fact.
+function Shorts.page(id: string, step: number): { [string]: any }?
+	local short = Shorts.get(id)
+	if not short then
+		return nil
+	end
+	local total = #short.facts
+	if step < 1 then
+		step = 1
+	end
+	if step > total then
+		return { kind = "check", id = id }
+	end
+	local last = step == total
+	return {
+		kind = "fact",
+		id = id,
+		step = step,
+		total = total,
+		title = short.emoji .. " " .. short.title .. "  ·  " .. tostring(step) .. "/" .. tostring(total),
+		body = short.facts[step],
+		button = if last then "Quick check" else "Next fact",
+		action = if last then "shortq:" .. id else "short:" .. id .. ":" .. tostring(step + 1),
+	}
+end
+
 function Shorts.grade(id: string, choice: string): boolean?
 	local short = Shorts.get(id)
 	if not short then

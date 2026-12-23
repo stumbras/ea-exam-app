@@ -3,12 +3,18 @@
  * This is the minimal change to the live 1 KB gate. It is not deployed from here.
  * PHONE_HOOK is read from the worker secret. No secret value belongs in this file.
  *
- * /v/stream is a WebSocket from Telnyx. The original Request is forwarded so
- * Upgrade and the WebSocket headers survive. Rebuilding a two-header request
- * would drop Upgrade and the media stream would never reach sl-board.
+ * Added routes:
+ * - /v/ctx    : Telnyx built-in <Start><Transcription> callback -> /tx/v/ctx
+ * - /v/screen : Prescreened Gather callback (mode "screen")     -> /tx/v/screen
+ * - /v/cc     : Telnyx Call Control webhook (browser calls)     -> /tx/v/cc
+ * - /v/crec   : Call recording callback (TeXML + Call Control)  -> /tx/v/crec
+ * - /v/stream : Retained unused WebSocket pass-through          -> /tx/v/stream
+ *
+ * Query params: passes both ?to= and ?from= through so /v/bridge can select
+ * the outbound business caller ID (+17206401644 or +18777711040).
  */
 
-export const ALLOW = /^\/(v\/(in|after|done|rec|crec|status|bridge|talk|vm|quiet|stream)|s\/in|f\/in|m\/[a-z0-9]+)$/;
+export const ALLOW = /^\/(v\/(in|after|done|rec|crec|ctx|screen|cc|status|bridge|talk|vm|quiet|stream)|s\/in|f\/in|m\/[a-z0-9]+)$/;
 
 export function describeForward(req, env) {
   const url = new URL(req.url);
@@ -23,10 +29,16 @@ export function describeForward(req, env) {
   if (url.pathname.startsWith("/m/")) {
     path = "/tx/m";
     query = "?id=" + encodeURIComponent(url.pathname.slice(3));
-  } else if (url.searchParams.get("to")) {
-    query = "?to=" + encodeURIComponent(url.searchParams.get("to"));
   } else if (websocket && url.search) {
     query = url.search;
+  } else {
+    const keep = new URLSearchParams();
+    if (url.searchParams.get("to")) keep.set("to", url.searchParams.get("to"));
+    if (url.searchParams.get("from")) keep.set("from", url.searchParams.get("from"));
+    if (url.searchParams.get("call")) keep.set("call", url.searchParams.get("call"));
+    if (url.searchParams.get("line")) keep.set("line", url.searchParams.get("line"));
+    const qs = keep.toString();
+    if (qs) query = "?" + qs;
   }
   const headers = websocket ? new Headers(req.headers) : new Headers();
   headers.set("x-phone-hook", env.PHONE_HOOK);

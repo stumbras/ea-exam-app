@@ -57,3 +57,23 @@ Redeploy the sl-board version id from step 1, and the sl-phone version from befo
 - `DEEPGRAM_KEY` does not exist. Gather Deepgram keeps working without it.
 - `ph:tf` still says pending. Toll-free +1 877 771 1040 stays off.
 - The engagement letter does not yet say calls may be recorded.
+
+## 2026-12-17 Update — Steps 1–6, Low-Latency SSE Streaming & $20/day Coach Cap (Review Only, Not Deployed)
+
+- **AI connection & models:** Uses Solving Life LLC HQ's existing connected Claude API through `ai.js` and `env.ANTHROPIC_KEY` (no separate AI provider or key):
+  - Live suggestions: fast tier (`claude-haiku-5-5`) via `ai.js` `askStream()` with ephemeral prompt caching, token-by-token SSE streaming (`/api/call-coach/stream`), capped at ~150 tokens (1 `Say:` line + at most 2 tips).
+  - After-call summaries: smart tier (`claude-sonnet-5-5`) via `ai.js` `ask()`.
+  - Spending guard: separate daily runaway guard in `ph:cfg.coachDayCap` (default **$20/day**, adjustable 1–200), tracked in KV under `coach:use:YYYY-MM`, so live calls use Linas's $100/month Claude API credits first without being blocked by the shared `ai:cfg` $3/day cap. Gemini fallback triggers only if Anthropic fails or the $20/day coach cap is reached.
+- **Built-in Telnyx Deepgram nova-3 transcription (no `DEEPGRAM_KEY`):**
+  - TeXML calls use `<Start><Transcription transcriptionEngine="Deepgram" model="deepgram/nova-3" language="en" interimResults="true" transcriptionCallback="https://sl-phone.linaskerbelis.workers.dev/v/ctx"/>`.
+  - Browser (WebRTC) calls use `/v/cc` (`call.answered` -> `transcription_start` + `record_start` via `TELNYX_KEY`, only when switches are on).
+  - `CallCoachDO` and `/v/stream` remain bound and untouched as unused (Step 7).
+- **Zero-throttle streaming & stale-draft cancellation:** Interim results appear immediately in the live transcript and start drafting; newer interim or final caller lines immediately abort stale drafts (`AbortController` + monotonic generation ID) so old suggestions never overwrite newer ones. `firstWordMs` measures time from the caller's final transcript timestamp to the first suggestion word on screen (target < 1.5s; must be measured on a real live call after deploy).
+- **Call-from picker (Step 2):** Strict 2-number allowlist: Regular `+17206401644` (default) or Toll-Free `+18777711040`, wired across browser WebRTC (`callerNumber`), `/api/ph/save` `action:"call"`, `sl-phone` `?from=` forwarding, and `/tx/v/bridge`.
+- **Prescreened answer mode `"screen"` (Step 3):** Off unless selected in Phone settings. Gathers caller name & reason, pushes `"<Name>: <reason> — tap to answer"`, rings HQ via `K()`, and falls back to existing AI intake on `/v/after` with the screened speech as the caller's first line.
+- **Dual-format `/v/crec` (Step 5):** Accepts both TeXML form and Call Control JSON `call.recording.saved`, downloads the mp3 immediately, transcribes with Workers AI Whisper (base64 audio), saves audio in KV `phm:call:<id>` for 120 days, stores the Telnyx `recordingId` (never the expiring URL), and writes the D1 `call_coach` row with a smart-tier summary. Voicemail `/v/rec` is untouched.
+- **HQ Intro Course:** Added 4-lesson beginner unit `TP_UNITHQ` (`uhq1`–`uhq4`) to `src/tp_path.js` and wired it into Cristy's guided Tax Preparer Path (`src/tp_journey.js`, step `shq`).
+- **Live go-live checklist (requires Linas's explicit written OK):**
+  1. Step 0 (Telnyx Mission Control): verify toll-free `+18777711040` is active on an outbound voice profile, and note the WebRTC credential connection webhook URL.
+  2. Patch `sl-phone` (`/workspace/hq-fixes-live-staging/sl-phone/index.js`) and `sl-board` (`/workspace/hq-fixes-live-staging/sl-board/` — adding `ai-stream.js`, patching `ai.js`, `texml.js`, `call-coach-worker.js`, `phone.js`, `call-ui.js`, `hq.js`) with `coach=false`, `recordCalls=false`, `mode="ai"`, recording fresh rollback version IDs first.
+  3. Test with switches off, then enable `coach: true`, `recordCalls: true`, `coachDayCap: 20` in `ph:cfg`, and point the Telnyx WebRTC credential connection webhook URL to `https://sl-phone.linaskerbelis.workers.dev/v/cc?k=<PHONE_HOOK>`.

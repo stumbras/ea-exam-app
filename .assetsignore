@@ -13,7 +13,6 @@ llc
 social
 site_llc
 docs
-hq-src
 bookkeeper_web
 movers-api
 roblox
@@ -21,3 +20,4 @@ GROK_KIDS.md
 CLAUDE.md
 DESIGN.md
 DEVELOPER.md
+hq-src

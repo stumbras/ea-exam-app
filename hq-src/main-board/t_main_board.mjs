@@ -10,8 +10,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { handleCallCoach, resetCoachMemory, forwardCallEventToHQ, shouldPlayNotice, objectionScript, isComplexCase, checklistFromTranscript, nextIntakeQuestion } from "./call-coach-worker.js";
-import { applyCoachTexml, callPathTexml, LIVE_GATE, GATE_WITH_STREAM, recordingKind } from "./texml.js";
+import { handleCallCoach, resetCoachMemory, forwardCallEventToHQ, shouldPlayNotice, objectionScript, isComplexCase, checklistFromTranscript, nextIntakeQuestion, buildCoachPrompt, SYSTEM, parseRecordingPayload } from "./call-coach-worker.js";
+import { applyCoachTexml, callPathTexml, LIVE_GATE, GATE_WITH_STREAM, GATE_V2, recordingKind, allowedCallerId, phoneFlags } from "./texml.js";
+import { askStream, coachDayCap, coachCapReached } from "./ai-stream.js";
+import { createCoachController, normalizeAllowedLine } from "./call-ui-patch.js";
+import { PHONE_MODES, buildBridgeTexml, buildScreenPromptTexml, formatScreenPush, handleScreenCallback, handleScreenAfterFallback } from "./phone-patch.js";
 import { describeForward } from "./sl-phone-index.js";
 import { CallCoachDO, parseTelnyxMedia, deepgramListenUrl } from "./call-coach-do.js";
 
@@ -257,8 +260,7 @@ async function runWorkerChecks() {
   const fakeAi = {
     ask: async function (_env, opts) {
       asked.push(opts);
-      const packed = JSON.parse(opts.prompt);
-      if (packed.mode === "summary") return { text: JSON.stringify({ summary: "Short recap.", actions: ["Call back"], note: "Recap note" }) };
+      if (opts.smart) return { text: JSON.stringify({ summary: "Short recap.", actions: ["Call back"], note: "Recap note" }) };
       return { text: JSON.stringify({ say: "Say the next step.", advice: ["Ask one question."], facts: ["Verify the date."] }) };
     }
   };
@@ -281,9 +283,10 @@ async function runWorkerChecks() {
   check("summary uses the smart tier through ai.js", asked[1].smart === true && summaryBody.summary === "Short recap.");
   const stillTalking = await handleCallCoach(new Request("https://hq.example/api/call-coach", {
     method: "POST",
-    body: JSON.stringify({ mode: "coach", final: false, transcript: [{ speaker: "Caller", text: "um" }] })
+    body: JSON.stringify({ mode: "coach", final: false, isInterim: true, transcript: [{ speaker: "Caller", text: "I got an IRS letter" }] })
   }), { __ai: fakeAi });
-  check("partial speech does not call the model", (await stillTalking.json()).skipped === true && asked.length === 2);
+  const stillBody = await stillTalking.json();
+  check("interim speech drafts immediately on fast tier", stillBody.ok === true && stillBody.isInterim === true && asked[2].smart === false && asked[2].max === 150);
   check("Colorado area code does not force a notice", shouldPlayNotice({}, "+17206401644") === false);
   check("California area code asks for the notice", shouldPlayNotice({}, "+14155550100") === true);
   check("always-on notice override", shouldPlayNotice({ RECORDING_NOTICE: "on" }, "+17206401644") === true);
@@ -295,13 +298,13 @@ async function runWorkerChecks() {
   check("scam answer uses published wording", scam.indexOf("family-owned") >= 0 && scam.indexOf("do not represent") >= 0 && !/guaranteed|IRS-approved|enrolled agent/i.test(scam));
   const dial = "<Dial timeout=\"20\" action=\"https://sl-phone.linaskerbelis.workers.dev/v/after\" method=\"POST\"><Number>+17206401644</Number></Dial>";
   check("flags off leave TeXML byte-identical", applyCoachTexml(dial, { coach: false, recordCalls: false }) === dial);
-  const on = applyCoachTexml(dial, { coach: true, recordCalls: true, streamUrl: "wss://sl-phone.linaskerbelis.workers.dev/v/stream", voice: "Telnyx.Ultra", noticeSay: true, noticeText: "This call may be recorded." });
-  check("flags on add stream, record, and say", on.indexOf("track=\"both_tracks\"") >= 0 && on.indexOf("record=\"record-from-answer-dual\"") >= 0 && on.indexOf("/v/crec") >= 0 && on.indexOf("/v/rec\"") < 0 && on.indexOf("<Say voice=\"Telnyx.Ultra\">") >= 0);
+  const on = applyCoachTexml(dial, { coach: true, recordCalls: true, ctxUrl: "https://sl-phone.linaskerbelis.workers.dev/v/ctx", voice: "Telnyx.Ultra", noticeSay: true, noticeText: "This call may be recorded." });
+  check("flags on add built-in Deepgram transcription, record, and say", on.indexOf("<Start><Transcription transcriptionEngine=\"Deepgram\" model=\"deepgram/nova-3\" language=\"en\" interimResults=\"true\"") >= 0 && on.indexOf("/v/ctx") >= 0 && on.indexOf("record=\"record-from-answer-dual\"") >= 0 && on.indexOf("/v/crec") >= 0 && on.indexOf("/v/rec\"") < 0 && on.indexOf("<Say voice=\"Telnyx.Ultra\">") >= 0);
   ["ring", "bridge", "transfer"].forEach(function (path) {
     const plain = callPathTexml(path, { coach: false, recordCalls: false, main: "+17206401644" });
     check(path + " TeXML is byte-identical with flags off", plain === callPathTexml(path, { coach: false, recordCalls: false, main: "+17206401644" }) && plain.indexOf("<Start>") < 0 && plain.indexOf("record=") < 0);
-    const live = callPathTexml(path, { coach: true, recordCalls: true, main: "+17206401644", streamUrl: "wss://sl-phone.linaskerbelis.workers.dev/v/stream" });
-    check(path + " attaches coach and recording", live.indexOf("both_tracks") >= 0 && live.indexOf("/v/crec") >= 0 && live.indexOf("/v/rec\"") < 0);
+    const live = callPathTexml(path, { coach: true, recordCalls: true, main: "+17206401644", ctxUrl: "https://sl-phone.linaskerbelis.workers.dev/v/ctx" });
+    check(path + " attaches coach and recording", live.indexOf("deepgram/nova-3") >= 0 && live.indexOf("/v/ctx") >= 0 && live.indexOf("/v/crec") >= 0 && live.indexOf("/v/rec\"") < 0);
   });
   const vm = "<Record maxLength=\"180\" playBeep=\"true\" action=\"https://sl-phone.linaskerbelis.workers.dev/v/done\" recordingStatusCallback=\"https://sl-phone.linaskerbelis.workers.dev/v/rec\"/>";
   check("voicemail Record is not rewritten", applyCoachTexml(vm, { coach: true, recordCalls: true }) === vm);
@@ -380,7 +383,7 @@ async function runWorkerChecks() {
   resetCoachMemory();
   const live = await handleCallCoach(new Request("https://hq.example/api/call-coach/live?line=regular"), { COACH_KV: kv });
   const liveBody = await live.json();
-  check("live read uses KV and skips interim", liveBody.utterances.length === 1 && liveBody.utterances[0].text === "Hello from Telnyx" && liveBody.status === "live");
+  check("live read uses KV with finalized utterances and separate interim draft", liveBody.utterances.length === 1 && liveBody.utterances[0].text === "Hello from Telnyx" && liveBody.interim && liveBody.interim.text && liveBody.status === "listening");
   const other = await handleCallCoach(new Request("https://sl-board.internal/tx/call-transcript", {
     method: "POST",
     body: JSON.stringify({ data: { event_type: "call.transcription", payload: { to: "+17206401644", from: "+13035550123", transcription_data: { transcript: "Regular line hello", is_final: true } } } })
@@ -400,13 +403,449 @@ async function runWorkerChecks() {
   const hq = { HQ_APP: { fetch: async function (url, opts) { calls.push({ url: String(url), body: opts.body }); return new Response("ok"); } } };
   const skipped = await forwardCallEventToHQ(hq, { data: { event_type: "call.speak.ended" } });
   await forwardCallEventToHQ(hq, telnyx);
-  check("sl-phone forwarder posts transcription to sl-board", skipped === null && calls.length === 1 && calls[0].url === "https://sl-board.internal/tx/call-transcript");
+  check("sl-phone forwarder posts transcription to sl-board", skipped === null && calls.length === 1 && calls[0].url === "https://sl-board.internal/tx/v/cc");
 
   const src = fs.readFileSync(path.join(dir, "client.js"), "utf8") + fs.readFileSync(path.join(dir, "page.html"), "utf8") + fs.readFileSync(path.join(dir, "call-coach-worker.js"), "utf8");
   check("browser calls the three HQ reads", src.indexOf('"/api/hub"') >= 0 && src.indexOf('"/api/inbox/notif"') >= 0 && src.indexOf('"/api/ph"') >= 0);
   check("same-origin credentials", src.indexOf('credentials:"same-origin"') >= 0);
   check("no secret material in the source", !/sk-ant|BEGIN PRIVATE|AKIA[0-9A-Z]{8}/.test(src));
   check("company name is written in full", src.indexOf("Solving Life LLC") >= 0);
+
+  // ===== Coach $20/day cap stops suggestions instead of switching to Gemini =====
+  {
+    const mkm = new Date(Date.now() - 7 * 36e5);
+    const dayK = mkm.toISOString().slice(0, 10), monK = mkm.toISOString().slice(0, 7);
+    const mkEnv = function (capped) {
+      const kv = new Map();
+      if (capped) kv.set("coach:use:" + monK, JSON.stringify({ month: monK, usd: 20.5, days: { [dayK]: 20.5 } }));
+      const urls = [];
+      const enc = new TextEncoder();
+      const f = async function (u, init) {
+        u = String(u);
+        urls.push(u.indexOf("anthropic") >= 0 ? "claude" : (u.indexOf("googleapis") >= 0 ? "gemini" : u));
+        if (u.indexOf("anthropic") >= 0 && init && String(init.body).indexOf('"stream":true') >= 0) {
+          return new Response(new ReadableStream({ start(c) { c.enqueue(enc.encode('data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"Say: Hello."}}\n\n')); c.close(); } }), { status: 200 });
+        }
+        if (u.indexOf("anthropic") >= 0) return new Response(JSON.stringify({ content: [{ type: "text", text: '{"say":"Hi","summary":"S"}' }], usage: { input_tokens: 10, output_tokens: 5 } }), { status: 200 });
+        return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: "GEMINI ANSWER" }] } }] }), { status: 200 });
+      };
+      return { urls: urls, env: { HQ: { get: async function (k, ty) { const v = kv.get(k); if (v == null) return null; return ty === "json" ? JSON.parse(v) : v; }, put: async function (k, v) { kv.set(k, v); } }, ANTHROPIC_KEY: "k", GEMINI_KEY: "g", __fetch: f } };
+    };
+    const realFetch = globalThis.fetch;
+    const capped = mkEnv(true);
+    globalThis.fetch = capped.env.__fetch;
+    const s1 = await (await handleCallCoach(new Request("https://hq.example/api/call-coach/stream", { method: "POST", body: JSON.stringify({ transcript: [{ speaker: "Caller", text: "hi" }] }) }), capped.env)).text();
+    const s2 = await handleCallCoach(new Request("https://hq.example/api/call-coach", { method: "POST", body: JSON.stringify({ mode: "summary", transcript: [{ speaker: "Caller", text: "hi" }] }) }), capped.env);
+    const s2b = await s2.json();
+    check("coach $20/day cap stops suggestions instead of switching to Gemini (stream and summary)", s1.indexOf("Coach daily cap reached.") >= 0 && s2.status === 501 && s2b.error === "Coach daily cap reached." && capped.urls.length === 0, JSON.stringify(capped.urls));
+    const open = mkEnv(false);
+    globalThis.fetch = open.env.__fetch;
+    const o1 = await (await handleCallCoach(new Request("https://hq.example/api/call-coach/stream", { method: "POST", body: JSON.stringify({ transcript: [{ speaker: "Caller", text: "hi" }] }) }), open.env)).text();
+    globalThis.fetch = realFetch;
+    check("under the cap the coach uses Claude and not Gemini", o1.indexOf('"via":"claude"') >= 0 && open.urls.length >= 1 && open.urls.every(function (u) { return u === "claude"; }), JSON.stringify(open.urls));
+  }
+
+
+  // ===== STEP 1: Prompt hygiene (no code names) + system rule =====
+  const builtP = buildCoachPrompt({ transcript: [{ speaker: "Caller", text: "My 2024 and 2025 LLC filing failed" }], caller: "Thomas" });
+  check("Step 1: coach prompt has no .js or internal names", !/\.js\b|askNext|priceRule|intake\.js/i.test(builtP.prompt) && builtP.prompt.indexOf("Next intake question to ask:") >= 0 && builtP.prompt.indexOf("Never quote a total") >= 0);
+  check("Step 1: system rule forbids files, code, variables, internal names", /never mention files, code, variables, or internal names/i.test(SYSTEM));
+
+  // ===== STEP 2: Call-from picker allowlist + sl-phone ?from= forwarding + /v/bridge =====
+  check("Step 2: allowedCallerId allows only the two business lines", allowedCallerId("+18777711040") === "+18777711040" && allowedCallerId("+17206401644") === "+17206401644" && allowedCallerId("+13035550199") === "+17206401644" && normalizeAllowedLine("877-771-1040") === "+18777711040" && normalizeAllowedLine("303-555-0199") === "+17206401644");
+  const bridgeReq = new Request("https://sl-phone.example/v/bridge?k=test-hook&to=%2B13035550123&from=%2B18777711040", { method: "POST" });
+  const bridgePlan = describeForward(bridgeReq, { PHONE_HOOK: "test-hook" });
+  check("Step 2: sl-phone forwards both to and from query params", bridgePlan.mode === "http" && bridgePlan.url.indexOf("to=%2B13035550123") >= 0 && bridgePlan.url.indexOf("from=%2B18777711040") >= 0);
+  const bridgeXmlTf = buildBridgeTexml("+13035550123", "+18777711040", { number: "+17206401644", coach: false, recordCalls: false }, "?k=h", "CA2");
+  const bridgeXmlBad = buildBridgeTexml("+13035550123", "+19995550199", { number: "+17206401644", coach: false, recordCalls: false }, "?k=h", "CA2");
+  check("Step 2: /v/bridge uses chosen allowed callerId and rejects unknown", bridgeXmlTf.indexOf('callerId="+18777711040"') >= 0 && bridgeXmlBad.indexOf('callerId="+17206401644"') >= 0);
+
+  // ===== STEP 3: Prescreened answer mode "screen" =====
+  check("Step 3: screen mode registered and /v/screen allowed on sl-phone", PHONE_MODES.indexOf("screen") >= 0 && GATE_V2.test("/v/screen") && GATE_V2.test("/v/ctx") && GATE_V2.test("/v/cc"));
+  const screenGather = buildScreenPromptTexml({}, "?k=h");
+  check("Step 3: screen Gather uses Deepgram nova-3 and posts to /v/screen", screenGather.indexOf('transcriptionEngine="Deepgram"') >= 0 && screenGather.indexOf('model="deepgram/nova-3"') >= 0 && screenGather.indexOf("/v/screen") >= 0);
+  check("Step 3: screen push formats Name: reason — tap to answer", formatScreenPush("Thomas", "+13035550123", "question about a failed filing") === "Thomas: question about a failed filing — tap to answer");
+  let screenSaved = null, screenPushed = null;
+  const screenDial = await handleScreenCallback({
+    lookupName: async function () { return "Thomas"; },
+    liveStart: async function (row) { screenSaved = row; },
+    notify: async function (_t, body) { screenPushed = body; },
+    getTargets: async function () { return ["sip:hq@example"]; },
+    buildDial: function (_cfg, targets, _cells, timeout, action) { return '<Dial timeout="' + timeout + '" action="' + action + '"><Sip>' + targets[0] + '</Sip></Dial>'; }
+  }, { speechResult: "question about a failed filing", from: "+13035550123", callSid: "CA-SCR", cfg: { ring: 20, coach: false, recordCalls: false }, hookQuery: "?k=h" });
+  check("Step 3: /v/screen saves ph:live, pushes message, and dials HQ", screenSaved && screenSaved.mode === "screen" && screenSaved.screened === "question about a failed filing" && screenPushed === "Thomas: question about a failed filing — tap to answer" && screenDial.indexOf("<Sip>sip:hq@example</Sip>") >= 0);
+  let fallbackHeard = "";
+  const fb = await handleScreenAfterFallback({
+    voiceTurn: async function (_sid, _from, text) { fallbackHeard = text; return { say: "I can help with your failed filing." }; }
+  }, screenSaved, "+13035550123", "CA-SCR");
+  check("Step 3: /v/after falls back to AI intake with screened text as first line", fallbackHeard === "question about a failed filing" && fb.say.indexOf("virtual assistant") >= 0);
+
+  // ===== STEP 4 + t656u/t657u/t658u: Streaming SSE, stale-draft cancellation, $20/day cap, Claude-first =====
+  check("t658u: coachDayCap defaults to $20/day in phoneFlags", phoneFlags({}).coachDayCap === 20 && phoneFlags({ coachDayCap: 35 }).coachDayCap === 35);
+  const mockKvMap = new Map();
+  const mockKv = {
+    get: async function (k) { return mockKvMap.get(k) || null; },
+    put: async function (k, v) { mockKvMap.set(k, JSON.parse(v)); }
+  };
+  // Put shared ai:cfg at $3/day cap reached -> coach MUST STILL USE CLAUDE FIRST because coach uses its own $20/day cap!
+  mockKvMap.set("ai:cfg", { dayCap: 3, monthCap: 90, model: "claude-haiku-5-5", smart: "claude-sonnet-5-5" });
+  mockKvMap.set("ph:cfg", { coachDayCap: 20 });
+  const dayKey = new Date(Date.now() - 7 * 36e5).toISOString().slice(0, 10);
+  const monthKey = new Date(Date.now() - 7 * 36e5).toISOString().slice(0, 7);
+  mockKvMap.set("ai:use:" + monthKey, { month: monthKey, usd: 5, days: { [dayKey]: 5 } }); // shared $3 cap exceeded
+  let capturedAnthropicReq = null;
+  const fakeSseFetch = async function (url, init) {
+    capturedAnthropicReq = { url: String(url), body: JSON.parse(init.body) };
+    const enc = new TextEncoder();
+    const body = new ReadableStream({
+      start(c) {
+        c.enqueue(enc.encode('data: {"type":"message_start","message":{"usage":{"input_tokens":120}}}\n\n'));
+        c.enqueue(enc.encode('data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"Say: What tax year?"}}\n\n'));
+        c.enqueue(enc.encode('data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"\\nTip 1: Confirm filing status."}}\n\n'));
+        c.enqueue(enc.encode('data: {"type":"message_delta","usage":{"output_tokens":18}}\n\n'));
+        c.close();
+      }
+    });
+    return new Response(body, { status: 200, headers: { "content-type": "text/event-stream" } });
+  };
+  const streamedChunks = [];
+  const streamRes = await askStream({ HQ: mockKv, ANTHROPIC_KEY: "test-key", GEMINI_KEY: "gem-key", __fetch: fakeSseFetch }, {
+    system: SYSTEM, prompt: builtP.prompt, max: 150, smart: false
+  }, function (chunk) { streamedChunks.push(chunk); });
+  check("t657u/t658u: coach uses Claude Haiku via ANTHROPIC_KEY first with prompt caching & ignores shared $3 cap",
+    streamRes.via === "claude" &&
+    capturedAnthropicReq.body.model === "claude-haiku-5-5" &&
+    capturedAnthropicReq.body.stream === true &&
+    capturedAnthropicReq.body.max_tokens === 150 &&
+    capturedAnthropicReq.body.system[0].cache_control.type === "ephemeral" &&
+    streamedChunks.length === 2 &&
+    typeof streamRes.firstTokenMs === "number"
+  );
+  // Check $20/day coach cap blocks Claude once $20 is reached
+  mockKvMap.set("coach:use:" + monthKey, { month: monthKey, usd: 20.01, days: { [dayKey]: 20.01 } });
+  check("t658u: coach $20/day runaway guard triggers at $20", (await coachDayCap({ HQ: mockKv })) === 20 && (await coachCapReached({ HQ: mockKv })) === true);
+
+  // Test /api/call-coach/stream SSE endpoint & firstWordMs metric
+  const sseCoachResp = await handleCallCoach(new Request("https://hq.example/api/call-coach/stream", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ transcript: [{ speaker: "Caller", text: "My 2024 return failed" }], isInterim: false, finalAt: Date.now() })
+  }), {
+    __ai: {
+      askStream: async function (_e, _o, onDelta) {
+        onDelta("Say: Which form failed?");
+        onDelta("\nTip 1: Ask for the IRS notice.");
+        return { text: "Say: Which form failed?\nTip 1: Ask for the IRS notice.", via: "claude", firstTokenMs: 12, totalMs: 18 };
+      }
+    }
+  });
+  const sseCoachText = await sseCoachResp.text();
+  check("t656u: /api/call-coach/stream streams token deltas and reports firstWordMs",
+    (sseCoachResp.headers.get("content-type") || "").indexOf("text/event-stream") >= 0 &&
+    sseCoachText.indexOf('"type":"delta"') >= 0 &&
+    sseCoachText.indexOf('"type":"done"') >= 0 &&
+    sseCoachText.indexOf('"firstWordMs":') >= 0
+  );
+
+  // Test stale-draft cancellation (AbortController + monotonic genId): slow interim MUST NOT overwrite newer final!
+  const renderedStates = [];
+  let abortedCount = 0;
+  const ctrl = createCoachController({
+    onRender: function (st) { renderedStates.push(st); },
+    fetch: function (_url, init) {
+      const payload = JSON.parse(init.body);
+      return new Promise(function (resolve, reject) {
+        const delay = payload.isInterim ? 80 : 5;
+        const timer = setTimeout(function () {
+          const enc = new TextEncoder();
+          const label = payload.isInterim ? "STALE INTERIM DRAFT" : "FRESH FINAL ANSWER";
+          const stream = new ReadableStream({
+            start(c) {
+              c.enqueue(enc.encode('data: {"type":"delta","text":"' + label + '"}\n\n'));
+              c.enqueue(enc.encode('data: {"type":"done","ok":true,"say":"' + label + '"}\n\n'));
+              c.close();
+            }
+          });
+          resolve(new Response(stream, { status: 200 }));
+        }, delay);
+        if (init.signal) {
+          init.signal.addEventListener("abort", function () {
+            clearTimeout(timer);
+            abortedCount++;
+            reject(new Error("AbortError"));
+          });
+        }
+      });
+    }
+  });
+  const pInterim = ctrl.onLiveInterim({ speaker: "Caller", text: "I got a letter about", t: Date.now() }, "Thomas");
+  const pFinal = ctrl.onLiveFinal({ id: "u-final-1", speaker: "Caller", text: "I got a CP2000 letter for 2024", t: Date.now() }, "Thomas");
+  await Promise.all([pInterim, pFinal]);
+  const lastDone = renderedStates.filter(function (s) { return s.status === "done"; }).pop();
+  check("t656u: stale interim draft is aborted and never overwrites newer final suggestion",
+    abortedCount === 1 &&
+    lastDone && lastDone.text === "FRESH FINAL ANSWER" &&
+    !renderedStates.some(function (s) { return s.text && s.text.indexOf("STALE INTERIM DRAFT") >= 0; }) &&
+    ctrl.getLastMetric() && typeof ctrl.getLastMetric().firstWordMs === "number"
+  );
+
+  // ===== STEP 5: /v/crec dual format (TeXML form + Call Control JSON), mp3 download, Whisper base64, 120-day KV, recordingId =====
+  let whisperAudioInput = null;
+  const crecKvPuts = [];
+  const d1Binds = [];
+  const fakeMp3Fetch = async function () {
+    return new Response(new Uint8Array([73, 68, 51, 3, 0, 1, 2, 3]), { status: 200, headers: { "content-type": "audio/mpeg" } });
+  };
+  const crecEnv = {
+    __fetch: fakeMp3Fetch,
+    AI: { run: async function (_model, inp) { whisperAudioInput = inp.audio; return { text: "Caller asked about 2024 taxes." }; } },
+    __ai: { ask: async function (_e, opts) { return { text: JSON.stringify({ summary: opts.smart ? "Smart recap of 2024 tax call." : "fast", actions: ["Send quote"] }) }; } },
+    HQ: { put: async function (k, v, opts) { crecKvPuts.push({ k: k, v: v, ttl: opts && opts.expirationTtl, meta: opts && opts.metadata }); } },
+    LLC: { prepare: function (sql) { return { bind: function (...args) { if (String(sql || "").indexOf("INSERT") >= 0) d1Binds.push(args); return { first: async function () { return null; }, run: async function () {} }; } }; } }
+  };
+  // 5a. Call Control JSON call.recording.saved
+  const ccRecResp = await handleCallCoach(new Request("https://sl-board.internal/tx/v/crec", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      data: {
+        event_type: "call.recording.saved",
+        payload: {
+          call_control_id: "v3:cc-123",
+          recording_id: "rec-999",
+          from: "+13035550123",
+          recording_urls: { mp3: "https://telnyx.example/temp-expiring.mp3" }
+        }
+      }
+    })
+  }), crecEnv);
+  const ccRecBody = await ccRecResp.json();
+  const audioPut = crecKvPuts.find(function (p) { return p.k === "phm:call:v3:cc-123"; });
+  const metaPut = crecKvPuts.find(function (p) { return p.k === "phcr:v3:cc-123"; });
+  check("Step 5: /v/crec handles Call Control JSON, Whisper base64, 120-day KV audio, recordingId (not expiring URL), smart D1 summary",
+    ccRecBody.ok === true &&
+    ccRecBody.format === "call_control" &&
+    ccRecBody.recordingId === "rec-999" &&
+    typeof whisperAudioInput === "string" && whisperAudioInput.length > 0 &&
+    audioPut && audioPut.ttl === 120 * 24 * 60 * 60 &&
+    metaPut && metaPut.v.indexOf("rec-999") >= 0 && metaPut.v.indexOf("temp-expiring.mp3") < 0 &&
+    d1Binds.length === 1 && d1Binds[0][4] === "Smart recap of 2024 tax call."
+  );
+  // 5b. TeXML form-encoded format
+  const formRecResp = await handleCallCoach(new Request("https://sl-board.internal/tx/v/crec", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: "CallSid=CA-FORM-1&RecordingSid=RE-777&From=%2B13035550123&RecordingUrl=https%3A%2F%2Ftelnyx.example%2Fformrec"
+  }), crecEnv);
+  const formRecBody = await formRecResp.json();
+  check("Step 5: /v/crec also handles TeXML form-encoded payload", formRecBody.ok === true && formRecBody.format === "texml" && formRecBody.recordingId === "RE-777" && formRecBody.audioKey === "phm:call:CA-FORM-1");
+
+  // ===== STEP 6: Browser calls (/tx/v/cc) Call Control webhook =====
+  const telnyxCalls = [];
+  const ccEnvOff = {
+    TELNYX_KEY: "test-tx-key",
+    HQ: { get: async function () { return { coach: false, recordCalls: false }; } },
+    __fetch: async function (url, init) { telnyxCalls.push({ url: String(url), body: JSON.parse(init.body) }); return new Response("{}", { status: 200 }); }
+  };
+  const ccOffResp = await handleCallCoach(new Request("https://sl-board.internal/tx/v/cc", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ data: { event_type: "call.answered", payload: { call_control_id: "v3:webrtc-1" } } })
+  }), ccEnvOff);
+  check("Step 6: /tx/v/cc does nothing when switches are off", (await ccOffResp.json()).skipped === true && telnyxCalls.length === 0);
+
+  const ccEnvOn = {
+    TELNYX_KEY: "test-tx-key",
+    HQ: { get: async function (k) { return k === "ph:cfg" ? { coach: true, recordCalls: true } : null; }, put: async function () {} },
+    __fetch: async function (url, init) { telnyxCalls.push({ url: String(url), body: JSON.parse(init.body) }); return new Response("{}", { status: 200 }); }
+  };
+  const ccOnResp = await handleCallCoach(new Request("https://sl-board.internal/tx/v/cc", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ data: { event_type: "call.answered", payload: { call_control_id: "v3:webrtc-1", from: "+17206401644" } } })
+  }), ccEnvOn);
+  const ccOnBody = await ccOnResp.json();
+  check("Step 6: /tx/v/cc starts Deepgram nova-3 transcription (both tracks, en) and dual mp3 recording on call.answered when switches are on",
+    ccOnBody.ok === true &&
+    telnyxCalls.length === 2 &&
+    telnyxCalls[0].url.indexOf("/actions/transcription_start") >= 0 &&
+    telnyxCalls[0].body.transcription_engine === "Deepgram" &&
+    telnyxCalls[0].body.transcription_engine_config.model === "deepgram/nova-3" &&
+    telnyxCalls[0].body.transcription_engine_config.language === "en" &&
+    telnyxCalls[0].body.transcription_tracks === "both" &&
+    telnyxCalls[1].url.indexOf("/actions/record_start") >= 0 &&
+    telnyxCalls[1].body.format === "mp3" &&
+    telnyxCalls[1].body.channels === "dual"
+  );
+
+  // ===== HQ INTRO COURSE (t660u) =====
+  const tpPathSrc = fs.readFileSync(path.join(dir, "..", "..", "src", "tp_path.js"), "utf8");
+  const tpJourneySrc = fs.readFileSync(path.join(dir, "..", "..", "src", "tp_journey.js"), "utf8");
+  check("HQ Intro Course: TP_UNITHQ (uhq1-uhq4) added to tp_path.js and wired into Cristy's training path (tp_journey.js)",
+    tpPathSrc.indexOf("const TP_UNITHQ=") >= 0 &&
+    tpPathSrc.indexOf('id:"uhq1"') >= 0 &&
+    tpPathSrc.indexOf('id:"uhq4"') >= 0 &&
+    tpPathSrc.indexOf("Add to Home Screen") >= 0 &&
+    tpPathSrc.indexOf("Add to Dock") >= 0 &&
+    tpPathSrc.indexOf("Send to coach") >= 0 &&
+    tpJourneySrc.indexOf('id:"shq"') >= 0 &&
+    !/\bOLT\b|guaranteed|IRS-approved/i.test(tpPathSrc.slice(tpPathSrc.indexOf("const TP_UNITHQ="), tpPathSrc.indexOf("const TP_UNITS=")))
+  );
+
+  // ===== ITEM B: Duplicate events guard & call_coach row deduplication =====
+  {
+    resetCoachMemory();
+    const dupKv = new Map();
+    dupKv.set("ph:cfg", JSON.stringify({ coach: true, recordCalls: true, coachDayCap: 20 }));
+    dupKv.set("ph:live", JSON.stringify({
+      "sid-live-1": { sid: "sid-live-1", from: "+13035559876", name: "Pat", screened: "2025 taxes", ring: 20, mode: "screen", t: Date.now() - 10000 }
+    }));
+    const dupCalls = [];
+    const dupEnv = {
+      TELNYX_KEY: "test-key",
+      HQ: {
+        get: async (k, type) => { const v = dupKv.get(k); return v == null ? null : (type === "json" ? JSON.parse(v) : v); },
+        put: async (k, v) => { dupKv.set(k, typeof v === "string" ? v : JSON.stringify(v)); }
+      },
+      __fetch: async (url, init) => { dupCalls.push({ url, body: JSON.parse(init.body) }); return new Response("{}", { status: 200 }); }
+    };
+
+    // Guard case 1: direction === "incoming"
+    const incRes = await handleCallCoach(new Request("https://sl-board.internal/tx/v/cc", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ data: { event_type: "call.answered", payload: { call_control_id: "cc-in-1", direction: "incoming", from: "+17205550100", to: "+17206401644" } } })
+    }), dupEnv);
+    const incJson = await incRes.json();
+    check("Item B: /tx/v/cc skips transcription_start & record_start when direction is incoming",
+      incJson.ok && incJson.skipped === true && incJson.duplicate === true && incJson.reason === "incoming_direction" && dupCalls.length === 0
+    );
+
+    // Guard case 2: recent ph:live entry with same from number within 60s
+    const liveRes = await handleCallCoach(new Request("https://sl-board.internal/tx/v/cc", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ data: { event_type: "call.answered", payload: { call_control_id: "cc-live-1", direction: "outgoing", from: "+13035559876", to: "+17206401644" } } })
+    }), dupEnv);
+    const liveJson = await liveRes.json();
+    check("Item B: /tx/v/cc skips when ph:live has same from number in last 60s",
+      liveJson.ok && liveJson.skipped === true && liveJson.duplicate === true && liveJson.reason === "recent_ph_live" && dupCalls.length === 0
+    );
+
+    // Non-duplicate outbound browser call DOES start transcription + recording & updates live status (Item C)
+    const outRes = await handleCallCoach(new Request("https://sl-board.internal/tx/v/cc", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ data: { event_type: "call.answered", payload: { call_control_id: "cc-out-1", direction: "outgoing", from: "+17206401644", to: "+13035551111" } } })
+    }), dupEnv);
+    const outJson = await outRes.json();
+    check("Item B+C: genuine outbound WebRTC call starts transcription & recording and sets status flags",
+      outJson.ok && outJson.transcriptOn === true && outJson.recordingOn === true && outJson.coachTier === "fast" && dupCalls.length === 2
+    );
+
+    // Item C: /api/call-coach/live reflects transcriptOn / recordingOn / coachTier, then resets on hangup
+    const snap1 = await (await handleCallCoach(new Request("https://sl-board.internal/api/call-coach/live?line=regular"), dupEnv)).json();
+    check("Item C: /api/call-coach/live snapshot reports active transcriptOn, recordingOn, coachTier",
+      snap1.transcriptOn === true && snap1.recordingOn === true && snap1.coachTier === "fast"
+    );
+    await handleCallCoach(new Request("https://sl-board.internal/tx/v/cc", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ data: { event_type: "call.hangup", payload: { call_control_id: "cc-out-1", from: "+17206401644", to: "+13035551111" } } })
+    }), dupEnv);
+    const snap2 = await (await handleCallCoach(new Request("https://sl-board.internal/api/call-coach/live?line=regular"), dupEnv)).json();
+    check("Item C: call.hangup resets transcriptOn and recordingOn to false",
+      snap2.transcriptOn === false && snap2.recordingOn === false && snap2.status === "idle"
+    );
+
+    // Item B+E: call_coach row deduplication + ph:calls play button & summary update
+    const d1Rows = new Map();
+    const recKv = new Map();
+    recKv.set("ph:calls", JSON.stringify([{ id: "call-a", dir: "in", other: "+13035552222", status: "answered in HQ", t: Date.now() - 5000 }]));
+    const recEnv = {
+      HQ: {
+        get: async (k, type) => { const v = recKv.get(k); return v == null ? null : (type === "json" ? JSON.parse(v) : v); },
+        put: async (k, v) => { recKv.set(k, v); }
+      },
+      LLC: {
+        prepare: (sql) => ({
+          bind: (...args) => ({
+            first: async () => {
+              if (sql.indexOf("SELECT id, created_at FROM call_coach") >= 0) {
+                const wantId = args[0];
+                const likeTail = String(args[1] || "").replace(/^%/, "");
+                for (const row of d1Rows.values()) {
+                  if (row.id === wantId || (likeTail && String(row.from_number || "").endsWith(likeTail))) {
+                    return { id: row.id, created_at: row.created_at };
+                  }
+                }
+              }
+              return null;
+            },
+            run: async () => {
+              if (sql.indexOf("INSERT OR REPLACE INTO call_coach") >= 0) {
+                d1Rows.set(args[0], { id: args[0], from_number: args[1], caller_name: args[2], transcript: args[3], summary: args[4], actions_json: args[5], r2_key: args[6], created_at: args[7] });
+              }
+              return { success: true };
+            }
+          })
+        })
+      },
+      AI: { run: async () => ({ text: "Caller asked about 2025 tax filing. SSN 123-45-6789." }) },
+      __ai: { ask: async () => ({ summary: "Caller asked about 2025 tax filing.", actions: ["Send checklist"] }) },
+      __fetch: async () => new Response(new Uint8Array([1, 2, 3, 4]), { status: 200, headers: { "content-type": "audio/mpeg" } })
+    };
+    const crec1 = await (await handleCallCoach(new Request("https://sl-board.internal/tx/v/crec", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ data: { event_type: "call.recording.saved", payload: { call_leg_id: "call-a", recording_id: "rec-1", from: "+13035552222", recording_urls: { mp3: "https://example.test/a.mp3" } } } })
+    }), recEnv)).json();
+    const crec2 = await (await handleCallCoach(new Request("https://sl-board.internal/tx/v/crec", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ data: { event_type: "call.recording.saved", payload: { call_leg_id: "call-b-dup", recording_id: "rec-2", from: "+13035552222", recording_urls: { mp3: "https://example.test/b.mp3" } } } })
+    }), recEnv)).json();
+    const updatedCalls = JSON.parse(recKv.get("ph:calls"));
+    check("Item B: call_coach deduplicates duplicate recording events to one row per conversation",
+      crec1.ok && crec2.ok && crec2.id === "call-a" && crec2.deduped === true && d1Rows.size === 1
+    );
+    check("Item E: /tx/v/crec attaches audio key, summary, and SSN-redacted transcript to ph:calls row",
+      updatedCalls.length === 1 &&
+      updatedCalls[0].audio && updatedCalls[0].audio.indexOf("call:") === 0 &&
+      updatedCalls[0].summary === "Caller asked about 2025 tax filing." &&
+      updatedCalls[0].transcript.indexOf("[removed]") >= 0 &&
+      updatedCalls[0].transcript.indexOf("123-45-6789") < 0
+    );
+
+    // Item D: Latency logging to KV ph:cc:lat (keeps last 20 entries)
+    const latKv = new Map();
+    const latEnv = {
+      HQ: {
+        get: async (k, type) => { const v = latKv.get(k); return v == null ? null : (type === "json" ? JSON.parse(v) : v); },
+        put: async (k, v) => { latKv.set(k, typeof v === "string" ? v : JSON.stringify(v)); }
+      },
+      __ai: {
+        askStream: async (_e, _o, onDelta) => {
+          onDelta("Say: Let us review your notice.\nTip 1: Ask for the letter date.");
+          return { text: "Say: Let us review your notice.\nTip 1: Ask for the letter date.", via: "claude", firstTokenMs: 120, totalMs: 240 };
+        }
+      }
+    };
+    for (let i = 0; i < 23; i++) {
+      const sRes = await handleCallCoach(new Request("https://sl-board.internal/api/call-coach/stream", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ transcript: [{ speaker: "Caller", text: "I got a letter " + i }], isInterim: false, finalAt: Date.now() - 50 })
+      }), latEnv);
+      await sRes.text();
+    }
+    const latList = JSON.parse(latKv.get("ph:cc:lat") || "[]");
+    check("Item D: /api/call-coach/stream logs firstWordMs to KV ph:cc:lat and caps at last 20 entries",
+      Array.isArray(latList) && latList.length === 20 &&
+      typeof latList[19].firstWordMs === "number" && latList[19].model === "claude-haiku-5-5"
+    );
+  }
+
 }
 
 async function runBrowser(browser, base) {

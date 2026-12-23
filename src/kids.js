@@ -7,7 +7,8 @@ function kLockUI(){try{if(!KLOCK())return;document.title="Becoming Genius";const
 const KAV=["🧑‍🚀","🦸","🥷","🧙","🤖","🐉","🦊","👾"];
 const KMON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const KBIO=["#6abf45","#a9a9a9","#c8552a","#7d6b5d","#d9a066","#d8c690","#7fc6d4","#4a6fd1","#cfc8bb","#3b2f86"];
-const KMAXLV={math:25,eng:20,sci:20,code:20,geo:20};
+const KMAXLV={math:40,eng:36,sci:36,code:36,geo:36};
+function kTierOf(L){L=Math.max(1,L||1);if(L<=20)return Math.min(5,Math.ceil(L/4));return Math.min(9,5+Math.ceil((L-20)/4))}
 const KBAD=[["first","🚀","Liftoff","Answer your first question"],["combo5","🔥","On Fire","5 right in a row"],["combo10","☄️","Comet Streak","10 right in a row"],["q100","💯","Century","100 right answers"],["q500","🏅","Marathon","500 right answers"],
  ["lv5","⭐","Rising Star","Level 5 in any subject"],["lv10","🌟","Superstar","Level 10 in any subject"],["lv15","💫","Genius Mode","Level 15 in any subject"],["all5","🧑‍🚀","All-Rounder","Level 5 in every subject"],["all10","👨‍🚀","Mission Specialist","Level 10 in every subject"],
  ["moon","🌕","Moon Landing","Fly a rocket to the Moon"],["mars","🔴","Martian","Fly a rocket to Mars"],["saturn","🪐","Ring Rider","Fly a rocket to Saturn"],["alpha","✨","Star Traveler","Reach Alpha Centauri"],["show5","🎯","Perfect Round","5 of 5 in a quiz show round"],
@@ -16,7 +17,8 @@ const KBAD=[["first","🚀","Liftoff","Answer your first question"],["combo5","�
  ["chess1","♟️","First Move","Solve a chess puzzle"],["chess25","♞","Chess Knight","Solve 25 chess puzzles"],["mate10","♚","Checkmate Hero","Find 10 checkmates"],["fork","🍴","Fork Master","Win with a knight fork"],["promo","👑","Promotion","Promote a pawn to a queen"],
  ["term1","💻","Hacker","Learn your first Computer Academy skill"],["term10","🐧","Power User","Learn 10 Computer Academy skills"],["termall","🖥️","Linux Master","Finish every Linux terminal mission"],
  ["build10","🧱","Builder","Place 10 blocks in your base"],["build50","🏰","Architect","Place 50 blocks in your base"],["chest","🎁","Treasure Hunter","Open a daily chest"],["quests","📜","Quest Master","Finish all 3 daily quests"],
- ["hour1","⏱️","Power Hour","1 hour of learning"],["goal","🏆","Prize Winner","Finish a prize goal"],["days3","📅","3-Day Streak","Play 3 days in a row"],["days7","🗓️","7-Day Streak","Play 7 days in a row"]];
+ ["hour1","⏱️","Power Hour","1 hour of learning"],["goal","🏆","Prize Winner","Finish a prize goal"],["days3","📅","3-Day Streak","Play 3 days in a row"],["days7","🗓️","7-Day Streak","Play 7 days in a row"],
+ ["book1","📖","Bookworm","Finish your first 5-minute story"],["book6","📚","Story Explorer","Finish 6 stories with a star"]];
 /* base blocks and items: [id, name, emoji (items only), coin price, unlock test, how to unlock] */
 const KBLK=[["grass","Grass","",1],["dirt","Dirt","",1],["stone","Stone","",1],["sand","Sand","",1],["wood","Wood","",2],["leaf","Leaves","",1],["water","Water","",2],["glass","Glass","",2],
  ["brick","Brick","",3,k=>kRank(k.xp)>=1,"Reach the Rocket Pilot rank"],["moon","Moon rock","",3,k=>k.rocket.dest>=1,"Fly a rocket to the Moon"],["mars","Mars dust","",3,k=>k.rocket.dest>=2,"Fly a rocket to Mars"],["ice","Ice","",3,k=>k.rocket.dest>=5,"Fly a rocket to Saturn"],
@@ -37,7 +39,7 @@ function KS(){if(!S.kids){try{const b=localStorage.getItem("kidsBackup");if(b){S
   const def={name:"",avatar:0,setup:false,bday:null,xp:0,coins:0,lv:{},st:{},badges:{},days:{},streak:{d:"",n:0},combo:0,bestCombo:0,rocket:{dest:0,missions:0},mine:{lvl:1,solved:0,stars3:0,dia:0},
     chess:{lv:1,st:{n:0,c:0,run:0,h:[]},solved:0,mates:0,forks:0,promos:0},inv:{grass:6,dirt:6,stone:4,wood:4,flower:1,tree:1},unl:{},base:[],placed:0,secs:0,daySecs:{},goal:{prize:"",mins:120,correct:200,s0:0,c0:0,ms:{},hist:[]},
     chest:{d:"",n:0},quest:{d:""},questsAll:0,today:{d:""},sound:true,voice:"max",music:false,autoRead:false,know:{flag:{},state:{},country:{},planet:{},bee:{}},
-    term:{lv:0},poker:{lv:1,st:{n:0,c:0,run:0,h:[]},chips:1000,hands:0,won:0},show:{rounds:0,perfect:0,best:0},tix:1,drive:{best:0,rides:0},tesLv:0,scan:null,rev:[],fixed:0,hints:0,seen:{}};
+    term:{lv:0},poker:{lv:1,st:{n:0,c:0,run:0,h:[]},chips:1000,hands:0,won:0},show:{rounds:0,perfect:0,best:0},tix:1,drive:{best:0,rides:0},tesLv:0,scan:null,rev:[],fixed:0,hints:0,seen:{},qseen:{math:[],eng:[],sci:[],code:[],geo:[]},jobs2:{}};
   for(const x in def)if(k[x]===undefined||k[x]===null&&x!=="bday"&&x!=="scan")k[x]=JSON.parse(JSON.stringify(def[x]));
   for(const c of ["flag","state","country","planet","bee"])if(!k.know[c])k.know[c]={};if(!k.vmig){if(k.voice==="cmd")k.voice="max";k.vmig=1}
   for(const s in KSUB){if(!k.lv[s])k.lv[s]=1;if(!k.st[s])k.st[s]={n:0,c:0,run:0,h:[]}}
@@ -62,7 +64,7 @@ function kGive(id,n){const k=KS();k.inv[id]=(k.inv[id]||0)+n}
 function kUnl(id){const k=KS(),b=KBM[id];return !b[4]||!!k.unl[id]}
 function kUnlocks(){const k=KS();for(const b of KBLK)if(b[4]&&!k.unl[b[0]]&&b[4](k)){k.unl[b[0]]=1;kT(`🔓 New for your base: ${b[2]||""}${b[1]}`)}}
 /* ---------- grade levels (an honest approximation of U.S. school grades for each level) ---------- */
-function kGrade(L){return L<=3?2:L<=6?3:L<=9?4:L<=12?5:L<=15?6:L<=18?7:L<=21?8:9}
+function kGrade(L){return L<=3?2:L<=6?3:L<=9?4:L<=12?5:L<=15?6:L<=18?7:L<=21?8:L<=28?9:L<=34?10:11}
 function kOrd(g){return g===1?"1st":g===2?"2nd":g===3?"3rd":g>=9?"high-school":g+"th"}
 function kExpect(k){const a=kAge(k);return a==null?3:Math.max(1,Math.min(12,a-5))}
 /* ---------- sound: small synthesizer, no files needed ---------- */
@@ -140,6 +142,12 @@ const KFLAG=[["US","United States",1],["CA","Canada",1],["MX","Mexico",1],["GB",
  ["BT","Bhutan",5],["KZ","Kazakhstan",5],["LK","Sri Lanka",5],["TZ","Tanzania",5],["SN","Senegal",5],["PG","Papua New Guinea",5],["KH","Cambodia",5],["LA","Laos",5],["BD","Bangladesh",5],["HR","Croatia",5],["RS","Serbia",5],["SK","Slovakia",5],["SI","Slovenia",5],["PY","Paraguay",5],["EC","Ecuador",5],["BS","Bahamas",5]];
 function kFlag(c){return String.fromCodePoint(...[...c].map(ch=>0x1F1E6+ch.charCodeAt(0)-65))}
 function kCont(a2){const m=KWMAP.find(x=>x[1]===a2);return m&&KCN[m[2]]?KCN[m[2]]:""}
+function kQHash(s){s=String(s||"");let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)}
+function kSeenList(sub){const k=KS();k.qseen=k.qseen||{};if(!Array.isArray(k.qseen[sub]))k.qseen[sub]=[];return k.qseen[sub]}
+function kWasSeen(sub,key){const id=kQHash(key);return kRecent.includes(key)||kSeenList(sub).includes(id)}
+function kRememberQ(sub,key){if(!key)return;const id=kQHash(key),L=kSeenList(sub),i=L.indexOf(id);if(i>=0)L.splice(i,1);L.push(id);if(L.length>400)L.splice(0,L.length-400)}
+function kPreferUnseen(sub,list,keyFn){if(!list||!list.length)return null;const unseen=list.filter(x=>!kWasSeen(sub,keyFn(x)));if(unseen.length)return kPick(unseen);
+  const L=kSeenList(sub);let best=list[0],bestI=1e9;for(const x of list){const i=L.indexOf(kQHash(keyFn(x))),rank=i<0?-1:i;if(rank<bestI){bestI=rank;best=x}}return best}
 function kFresh(list,key){const f=list.filter(x=>!kRecent.includes(key(x)));return kPick(f.length?f:list)}
 function kFlagQ(T){const pool=KFLAG.filter(x=>Math.abs(x[2]-T)<=1),it=kFresh(pool,x=>"flag"+x[0]),wr=kShuf(KFLAG.filter(x=>x[0]!==it[0]&&Math.abs(x[2]-it[2])<=1)).slice(0,3),ct=kCont(it[0]),f=`${kFlag(it[0])} ${it[1]}${ct?" is in "+ct:""}.`;
   let Q;if(Math.random()<.6){Q=kMk("geo","Which country's flag is this?",it[1],wr.map(x=>x[1]),f);Q.pic=`<div class="kflagbig">${kFlag(it[0])}</div>`}else{Q=kMk("geo",`Which flag belongs to ${it[1]}?`,kFlag(it[0]),wr.map(x=>kFlag(x[0])),f);Q.big=true;Q.say=`Which flag belongs to ${it[1]}?`}
@@ -319,10 +327,26 @@ function kMath(L){let q,a,w,f="";const r=kR;
   else if(L===22){if(Math.random()<.5){const b=r(2,10)*2,h=r(2,12);q=`A triangle has base ${b} and height ${h}. What is its area?`;a=b*h/2;f=`Area = base × height ÷ 2 = ${b} × ${h} ÷ 2 = ${a}.`}else{const rr=r(1,6),A=+(3.14*rr*rr).toFixed(2),C=+(2*3.14*rr).toFixed(2);q=`A circle has radius ${rr}. What is its area? (Use π ≈ 3.14)`;return kMk("math",q,A,[C,+(3.14*rr).toFixed(2),+(3.14*rr*rr*2).toFixed(2)],`Area = π × r × r = 3.14 × ${rr} × ${rr} = ${A}. (${C} would be the distance around.)`)}}
   else if(L===23){const t=r(0,2);if(t===0){const b=kPick([2,3,5,10]),m=r(2,4),n=r(2,3);q=`${b}^${m} × ${b}^${n} = ${b}^?`;a=m+n;f=`Same base: add the exponents. ${m} + ${n} = ${a}.`}else if(t===1){const m=r(12,95)/10,e=r(2,5);q=`What is ${m} × 10^${e}?`;const v=Math.round(m*Math.pow(10,e));return kMk("math",q,v.toLocaleString("en-US"),[Math.round(v/10).toLocaleString("en-US"),Math.round(v*10).toLocaleString("en-US"),Math.round(m*e*10).toLocaleString("en-US")],`× 10^${e} moves the decimal point ${e} places right: ${v.toLocaleString("en-US")}.`)}else{const x=r(2,6);q=`(${x}²)² = ?`;a=Math.pow(x,4);f=`${x}² = ${x*x}, and ${x*x}² = ${a}. Same as ${x}⁴.`}}
   else if(L===24){if(Math.random()<.5){const p=kPick([10,20,25,50]),pr=kPick([20,40,60,80,100,120]);q=`A $${pr} game is ${p}% off. What is the sale price in dollars?`;a=pr-pr*p/100;f=`${p}% of ${pr} = ${pr*p/100}. ${pr} − ${pr*p/100} = ${a}.`}else{const c=r(2,5),n=r(6,12),m=r(2,4);q=`A recipe uses ${c} cups of flour for ${n} cookies. How many cups for ${n*m} cookies?`;a=c*m;f=`${n*m} is ${m} times ${n}, so use ${m} × ${c} = ${a} cups.`}}
-  else if(L>=25){const t=r(0,2);if(t===0){const m=r(2,7),b=r(-5,9),x=r(1,6);q=`y = ${m}x ${b<0?"−":"+"} ${Math.abs(b)}. What is y when x = ${x}?`;a=m*x+b;f=`${m} × ${x} ${b<0?"−":"+"} ${Math.abs(b)} = ${a}.`;return kMk("math",q,a,kNear(a,3,true),f)}else if(t===1){const m=r(2,9),b=r(1,9);q=`What is the slope of y = ${m}x + ${b}?`;a=m;f=`In y = mx + b, m is the slope (how steep the line is). Here m = ${m}.`}else{const x=r(1,8),c=r(2,5),d=r(1,6);q=`Solve: ${c}(x + ${d}) = ${c*(x+d)}`;a=x;f=`Divide by ${c}: x + ${d} = ${x+d}. Then x = ${x}.`}}
-  return kMk("math",q,a,kNear(a),f)}
+  else if(L===25){const t=r(0,2);if(t===0){const m=r(2,7),b=r(-5,9),x=r(1,6);q=`y = ${m}x ${b<0?"−":"+"} ${Math.abs(b)}. What is y when x = ${x}?`;a=m*x+b;f=`${m} × ${x} ${b<0?"−":"+"} ${Math.abs(b)} = ${a}.`;return kMk("math",q,a,kNear(a,3,true),f)}else if(t===1){const m=r(2,9),b=r(1,9);q=`What is the slope of y = ${m}x + ${b}?`;a=m;f=`In y = mx + b, m is the slope (how steep the line is). Here m = ${m}.`}else{const x=r(1,8),c=r(2,5),d=r(1,6);q=`Solve: ${c}(x + ${d}) = ${c*(x+d)}`;a=x;f=`Divide by ${c}: x + ${d} = ${x+d}. Then x = ${x}.`}}
+  else if(L===26){const a0=r(2,6),b0=r(3,8),k=r(2,5);q=`${a0}:${b0} = ${a0*k}:?`;a=b0*k;f=`Multiply both parts by ${k}: ${b0} × ${k} = ${a}.`}
+  else if(L===27){if(Math.random()<.5){const p=kPick([12,15,16,18,24,30,35,40]),n=kPick([50,80,120,150,200,250]);q=`What is ${p}% of ${n}?`;a=n*p/100;f=`${p}% of ${n} = ${n} × ${p}/100 = ${a}.`}else{const p=kPick([10,20,25,50]),n=kPick([40,60,80,120]);q=`A ${n} is increased by ${p}%. What is the new value?`;a=n+n*p/100;f=`${p}% of ${n} = ${n*p/100}. ${n} + ${n*p/100} = ${a}.`}}
+  else if(L===28){const x=r(2,9),y=r(2,8);if(Math.random()<.5){q=`(−${x}) × ${y} = ?`;a=-x*y}else{q=`(−${x*y}) ÷ ${y} = ?`;a=-x}return kMk("math",q,a,kNear(a,3,true),"A negative times a positive is negative. A negative divided by a positive is negative.")}
+  else if(L===29){const x=r(3,12),m=r(2,6),b=r(2,15),c=m*x+b;q=`${m}x + ${b} = ${c}. What is x?`;a=x;f=`Subtract ${b}: ${m}x = ${c-b}. Divide by ${m}: x = ${x}.`}
+  else if(L===30){const x=r(2,10),a1=r(3,7),b1=r(1,9),a2=r(1,a1-1),b2=a1*x+b1-a2*x;q=`${a1}x + ${b1} = ${a2}x + ${b2}. What is x?`;a=x;f=`Move x terms to one side: ${a1-a2}x = ${b2-b1}. Then x = ${x}.`}
+  else if(L===31){const b=kPick([2,3,4,5]),e=b===2?r(4,8):b===3?r(3,5):r(2,4);q=`${b}^${e} = ?`;a=Math.pow(b,e);f=`Multiply ${b} by itself ${e} times: ${a}.`}
+  else if(L===32){if(Math.random()<.5){const n=kPick([36,49,64,81,100,121,144,169,196,225]);q=`√${n} = ?`;a=Math.round(Math.sqrt(n));f=`${a} × ${a} = ${n}.`}else{const n=kPick([8,27,64,125]);q=`∛${n} = ?`;a=Math.round(Math.cbrt(n));f=`${a} × ${a} × ${a} = ${n}.`}}
+  else if(L===33){if(Math.random()<.5){const red=r(2,6);let blue=r(2,6);if(blue===red)blue=red===6?5:red+1;const tot=red+blue;q=`A bag has ${red} red and ${blue} blue marbles. What is the probability of drawing a red marble?`;const c=`${red}/${tot}`;return kMk("math",q,c,[`${blue}/${tot}`,`${red}/${blue}`,`${tot}/${red}`],`Probability = favorable ÷ total = ${red}/${tot}.`)}
+    const n=kPick([2,3,4,5]);q=`A fair die is rolled. What is the probability of rolling a number greater than ${n-1}?`;const fav=7-n,c=`${fav}/6`;return kMk("math",q,c,[`${n}/6`,`1/6`,`${fav}/5`],`${fav} faces are greater than ${n-1}, out of 6.`)}
+  else if(L===34){if(Math.random()<.5){const n=r(4,8),k=2,C=n*(n-1)/2;q=`How many ways can you choose 2 items from ${n}? (order does not matter)`;a=C;f=`C(${n},2) = ${n}×${n-1}/2 = ${C}.`}else{const n=r(3,6);q=`How many ways can ${n} different books stand in a row?`;a=[1,1,2,6,24,120,720][n];f=`${n}! = ${a}.`}}
+  else if(L===35){const d=kPick([3,4,6,7,8,9]),q0=r(8,20),rem=r(1,d-1),n=d*q0+rem;q=`What is the remainder when ${n} is divided by ${d}?`;a=rem;f=`${d} × ${q0} = ${d*q0}, and ${n} − ${d*q0} = ${rem}.`}
+  else if(L===36){const a0=r(3,7),b0=r(2,5);q=`A code uses ${a0} letters followed by ${b0} digits. How many codes are possible if letters and digits may repeat? (26 letters, 10 digits)`;a=Math.pow(26,a0)*Math.pow(10,b0);return kMk("math",q,a.toLocaleString("en-US"),[(Math.pow(26,a0)+Math.pow(10,b0)).toLocaleString("en-US"),(a0*26+b0*10).toLocaleString("en-US"),(Math.pow(26,a0)*b0).toLocaleString("en-US")],`Each letter has 26 choices and each digit has 10: 26^${a0} × 10^${b0} = ${a.toLocaleString("en-US")}.`)}
+  else if(L===37){const r1=r(20,50),t=r(2,5),r2=r(10,40);q=`A train travels ${r1} mph for ${t} hours, then ${r2} mph for 1 hour. How many miles in all?`;a=r1*t+r2;f=`${r1} × ${t} = ${r1*t}, plus ${r2} = ${a} miles.`}
+  else if(L===38){const x=r(2,9),y=r(1,8);q=`x + y = ${x+y} and x − y = ${x-y}. What is x?`;a=x;f=`Add the equations: 2x = ${2*x}, so x = ${x}.`}
+  else if(L===39){const a0=r(2,6),d=r(2,5),n=r(6,12);q=`An arithmetic sequence starts ${a0}, ${a0+d}, ${a0+2*d}, … What is term ${n}?`;a=a0+(n-1)*d;f=`Term n = first + (n−1)×difference = ${a0} + ${n-1}×${d} = ${a}.`}
+  else if(L>=40){const t=r(0,2);if(t===0){const n=r(5,12);q=`What is the sum of the first ${n} positive integers?`;a=n*(n+1)/2;f=`n(n+1)/2 = ${n}×${n+1}/2 = ${a}.`}else if(t===1){const p=kPick([3,5,7,11]),m=r(4,9);q=`What is the least common multiple of ${p} and ${m}?`;const gcd=(x,y)=>{while(y){[x,y]=[y,x%y]}return x};a=p*m/gcd(p,m);f=`LCM(${p}, ${m}) = ${a}.`}else{const x=r(3,9);q=`If 3x − 7 = ${3*x-7}, what is 6x?`;a=6*x;f=`x = ${x}, so 6x = ${a}.`}}
+  return kMk("math",q,a,kNear(a,3,true),f)}
 function kBank(sub,T){let pool=KB[sub].filter(x=>x[0]===T);if(pool.length<4)pool=pool.concat(KB[sub].filter(x=>x[0]===T-1||x[0]===T+1));if(!pool.length)pool=KB[sub];
-  const fresh=pool.filter(x=>!kRecent.includes(x[1]));const it=kPick(fresh.length?fresh:pool);return kMk(sub,it[1],it[2],it.slice(3,6),it[6])}
+  const it=kPreferUnseen(sub,pool,x=>x[1]);return kMk(sub,it[1],it[2],it.slice(3,6),it[6])}
 function kTierPick(list,T){let p=list.filter(x=>x[0]===T);if(p.length<3)p=list.filter(x=>Math.abs(x[0]-T)<=1);if(!p.length)p=list;const f=p.filter(x=>!kRecent.includes(x[1]+"|"+x[2]));return kPick(f.length?f:p)}
 function kEng(T){const t=Math.random();
   if(t<.3){const it=kTierPick(KSP,T);const brit={favorite:"British spelling is 'favourite'; American English drops the u.",color:"British spelling is 'colour'; American English drops the u."};return kMk("eng","Which word is spelled correctly in American English?",it[1],it.slice(2,5),brit[it[1]]||`Correct spelling: ${it[1]}.`)}
@@ -337,6 +361,8 @@ function kCode(T){const t=Math.random();
     if(T===5&&Math.random()<.4)return kMk("code",`What is ${n} written in binary?`,b,[(n+1).toString(2),(n-1).toString(2),(n^1).toString(2)===b?(n+2).toString(2):(n^2).toString(2)],`Binary place values are 1, 2, 4, 8, 16. ${n} = ${b}.`);
     return kMk("code",`The binary number ${b} equals which normal number?`,n,kNear(n),`Place values from the right: 1, 2, 4, 8, 16. ${b} = ${n}.`)}
   if(T===5&&t<.6){const a=kR(2,9),m=kR(2,4),c=kR(1,6);return kMk("code",`x = ${a}\nx = x × ${m}\nx = x − ${c}\nWhat is x now?`,a*m-c,kNear(a*m-c),`${a} × ${m} = ${a*m}, then − ${c} = ${a*m-c}.`)}
+  if(T>=6&&t<.45){const bits=kR(6,8),n=kR(Math.pow(2,bits-1),Math.pow(2,bits)-1),b=n.toString(2);return kMk("code",`The binary number ${b} equals which normal number?`,n,kNear(n),`Place values from the right: 1, 2, 4, 8, 16, 32, 64, 128. ${b} = ${n}.`)}
+  if(T>=7&&t<.7){const a=kR(3,12),m=kR(2,5),c=kR(1,8),d=kR(1,4);return kMk("code",`x = ${a}\nrepeat ${d} times: x = x × ${m} − ${c}\nWhat is x now?`,(()=>{let x=a;for(let i=0;i<d;i++)x=x*m-c;return x})(),kNear((()=>{let x=a;for(let i=0;i<d;i++)x=x*m-c;return x})()),`Start at ${a} and apply × ${m} then − ${c}, ${d} times.`)}
   return kBank("code",T)}
 function kGeo(T){const t=Math.random();
   if(t<.3){const p=KUS.filter(x=>Math.abs(x[2]-T)<=1),it=kPick(p.length?p:KUS),w=kShuf(KUS.filter(x=>x[1]!==it[1])).slice(0,3).map(x=>x[1]);
@@ -388,21 +414,22 @@ function kGen(sub,L,T,cat){const v=Math.random();
   if(cat==="flags")return kFlagQ(T);if(cat==="maps")return kMapQ(T);if(cat==="space")return v<.5?kPlanetQ(T):v<.65?kMoonQ():v<.85?kSciGen(Math.max(2,T)):kBank("sci",T);if(cat==="bee")return kBeeQ(T);if(cat==="spacex")return kSpaceXQ(T);if(cat==="tesla")return kTeslaQ(Math.min(5,Math.ceil(Math.max(KS().tesLv||0,L)/4)));
   if(sub==="math")return v<.38?kMathVis(L):kMath(L);
   if(sub==="eng")return v<.2?kPicWordQ(T):v<.3?kBeeQ(T):kEng(T);
+  if(sub==="sci"&&T>=6)return v<.15?kSciGen(T):kBank("sci",T);/* Dec 23: tiers 6-9 stay hard (no animal IDs, moon phases or EV trivia in mix) */
   if(sub==="sci")return v<.08?kTeslaQ(T):v<.15?kSpaceXQ(T):v<.26?kPlanetQ(T):v<.3?kAnimalQ(T):v<.36?kMoonQ():v<.62&&T>=2?kSciGen(T):kBank("sci",T);
   if(sub==="code")return v<.22?kPatternQ(T):v<.4&&T>=2?kTermQ(T):kCode(T);
   return v<.25?kFlagQ(T):v<.45?kMapQ(T):kGeo(T)}
-function kQ(sub,cat){const k=KS(),L=k.lv[sub],T=Math.min(5,Math.ceil(L/4));let Q=null;
+function kQ(sub,cat){const k=KS(),L=k.lv[sub],T=kTierOf(L);let Q=null;
   if(!cat||cat==="mix"){const rv=kRevDue(sub);if(rv)return rv}
-  for(let i=0;i<8;i++){try{Q=kGen(sub,L,T,cat)}catch(_){Q=null}if(!Q||(Q.kind!=="bee"&&!Array.isArray(Q.o))){Q=null;continue}const key=Q.key||Q.q;if(!kRecent.includes(key)&&(Q.kind==="bee"||(Q.a>=0&&Q.o.length===4)))break}
+  for(let i=0;i<12;i++){try{Q=kGen(sub,L,T,cat)}catch(_){Q=null}if(!Q||(Q.kind!=="bee"&&!Array.isArray(Q.o))){Q=null;continue}const key=Q.key||Q.q;if(!kWasSeen(sub,key)&&(Q.kind==="bee"||(Q.a>=0&&Q.o.length===4)))break}
   if(!Q||(Q.kind!=="bee"&&(!Array.isArray(Q.o)||Q.a<0||Q.o.length!==4||new Set(Q.o).size!==4)))Q=sub==="math"?kMath(L):kBank(sub==="sci"||sub==="geo"||sub==="code"||sub==="eng"?sub:"sci",T);
-  kRecent.push(Q.key||Q.q);if(kRecent.length>80)kRecent.shift();Q.lv=L;Q.s=Q.s||sub;return Q}
+  const key=Q.key||Q.q;kRecent.push(key);if(kRecent.length>80)kRecent.shift();kRememberQ(sub,key);Q.lv=L;Q.s=Q.s||sub;return Q}
 function kSubPick(weights){const k=KS();const subs=Object.keys(KSUB);const sc=subs.map(s=>{const st=k.st[s],acc=st.h.length?st.h.reduce((a,b)=>a+b,0)/st.h.length:.6;return (weights&&weights[s]||1)*(1.4-acc)*(1+(Math.max(...subs.map(x=>k.lv[x]))-k.lv[s])*0.15)});
   let tot=sc.reduce((a,b)=>a+b,0),x=Math.random()*tot;for(let i=0;i<subs.length;i++){x-=sc[i];if(x<=0)return subs[i]}return subs[0]}
 /* brain power: grade level per subject, only from real answers */
 function kBrain(){const k=KS(),exp=kExpect(k),rows=Object.entries(KSUB).map(([s,[n,ic,col]])=>{const st=k.st[s],known=st.n>=8||(k.scan&&k.scan.done&&k.scan.subs&&k.scan.subs[s]);return{s,n,ic,col,lv:k.lv[s],g:kGrade(k.lv[s]),known}});
   const kn=rows.filter(r=>r.known),avgLv=kn.length?kn.reduce((a,r)=>a+r.lv,0)/kn.length:0,g=kn.length?kGrade(Math.round(avgLv)):0;return{rows,known:kn.length,avgLv,g,exp,ahead:kn.length?g-exp:0}}
 function kCheerFor(n,g,exp,age){const d=g-exp;return d>=2?`🤯 ${n}: ${kOrd(g)}-grade level. That's ${d} grades ahead${age!=null?" for age "+age:""}!`:d===1?`🚀 ${n}: ${kOrd(g)}-grade level. One grade ahead!`:d===0?`✅ ${n}: ${kOrd(g)}-grade level. Right on track. Level up to pull ahead!`:`💪 ${n} is your next power-up. 3 right in a row = level up!`}
-function kGauge(avgLv,label){const v=Math.max(1,Math.min(25,avgLv||1)),ang=Math.PI*(1-(v-1)/24),nx=100+70*Math.cos(ang),ny=100-70*Math.sin(ang),cols=["#ff4d6d","#ff8a00","#ffd23f","#a5e05a","#2ec27e","#3fb6ff","#7a6bff","#d36bff"];
+function kGauge(avgLv,label){const v=Math.max(1,Math.min(40,avgLv||1)),ang=Math.PI*(1-(v-1)/39),nx=100+70*Math.cos(ang),ny=100-70*Math.sin(ang),cols=["#ff4d6d","#ff8a00","#ffd23f","#a5e05a","#2ec27e","#3fb6ff","#7a6bff","#d36bff"];
   const arc=(i)=>{const a0=Math.PI*(1-i/8),a1=Math.PI*(1-(i+1)/8),p=(a,r)=>`${(100+r*Math.cos(a)).toFixed(1)} ${(100-r*Math.sin(a)).toFixed(1)}`;return `<path d="M${p(a0,88)} A88 88 0 0 1 ${p(a1,88)} L${p(a1,66)} A66 66 0 0 0 ${p(a0,66)}Z" fill="${cols[i]}"/>`};
   return `<svg class="kgauge" viewBox="0 0 200 118" role="img" aria-label="Brain power gauge">${Array.from({length:8},(_,i)=>arc(i)).join("")}${[2,3,4,5,6,7,8,9].map((g,i)=>{const a=Math.PI*(1-(i+.5)/8);return `<text x="${(100+77*Math.cos(a)).toFixed(1)}" y="${(104-77*Math.sin(a)).toFixed(1)}" font-size="8" font-weight="900" text-anchor="middle" fill="#14163a">${g===9?"HS":g}</text>`}).join("")}
    <line x1="100" y1="100" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#fff" stroke-width="4" stroke-linecap="round" class="kneedle"/><circle cx="100" cy="100" r="8" fill="#fff"/><text x="100" y="117" font-size="11" font-weight="900" text-anchor="middle" fill="#fff">${esc(label)}</text></svg>`}
@@ -430,7 +457,8 @@ function kBadges(){const k=KS(),b=k.badges,give=id=>{if(!b[id]){b[id]=Date.now()
   if(c.solved>=1)give("chess1");if(c.solved>=25)give("chess25");if(c.mates>=10)give("mate10");if(c.forks>=1)give("fork");if(c.promos>=1)give("promo");
   {const cp=kCompPower();if(cp.got>=1)give("term1");if(cp.got>=10)give("term10");if(k.term.lv>=KTERM.length)give("termall")}
   if(k.placed>=10)give("build10");if(k.placed>=50)give("build50");if(k.chest.n>=1)give("chest");if(k.questsAll>=1)give("quests");
-  if(k.secs>=3600)give("hour1");if(k.goal.ms[100]||k.goal.hist.length)give("goal");if(k.streak.n>=3)give("days3");if(k.streak.n>=7)give("days7")}
+  if(k.secs>=3600)give("hour1");if(k.goal.ms[100]||k.goal.hist.length)give("goal");if(k.streak.n>=3)give("days3");if(k.streak.n>=7)give("days7");
+  {const rs=k.read&&k.read.stars||0;if(rs>=1)give("book1");if(rs>=6)give("book6")}}
 function kQuests(){const k=KS(),t=kToday();if(k.quest.d!==t){let h=7;for(const ch of t)h=(h*31+ch.charCodeAt(0))>>>0;const r=()=>{h=(h*1103515245+12345)>>>0;return h/4294967296};
     k.quest={d:t,ids:[["math","eng","sci","code","geo"][Math.floor(r()*5)],["chess","dia","show","term","bee"][Math.floor(r()*5)],["place","combo","review"][Math.floor(r()*3)]],cl:{}}}
   if(k.quest.ids.includes("review")&&!k.rev.length)k.quest.ids[2]="combo";return k.quest}
@@ -556,9 +584,9 @@ const KCATS=[["mix","🎲","Mix it up","Every subject, picked for you",""],["fla
  ["math","🔢","Math","Numbers, pictures, puzzles","math"],["science","🔬","Science","Animals, matter, energy","sci"],["bee","🐝","Spelling Bee","Hear it, spell it","eng"],["words","📖","Words","Spelling, meanings, grammar","eng"],["code","💻","Code & logic","Patterns, binary, Linux","code"],["brain","🧠","Brain Scan","Find your grade level","*"]];
 const KSCAN=["math","eng","sci","code","geo"];
 function kShowQ(){const g=KV,c=g.cat;let sub;if(c==="brain")sub=KSCAN[g.i%5];else if(c==="mix")sub=kSubPick();else sub=KCATS.find(x=>x[0]===c)[4];
-  const cat=["flags","maps","space","bee","tesla","spacex"].includes(c)?c:c==="brain"?"scan":c==="mix"?"mix":"";g.Q=kQ(sub,cat);g.ans=null;KV.lock=null;g.Q.t0=0}
-function kShowStart(cat){KV={scr:"show",stage:"play",cat,i:0,n:cat==="warm"?10:5,right:0,score:0,res:[],before:cat==="brain"?Object.assign({},KS().lv):null};kShowQ();kLine(cat==="brain"?"Brain scan starting! Five questions.":"Let's play! Question one!",2)}
-function kShowAnswer(ok){const g=KV,k=KS(),Q=g.Q,el=(Date.now()-(Q.t0||Date.now()))/1000;if(typeof kCovMark==="function")kCovMark(ok);g.res[g.i]=ok;if(g.cat==="tesla"&&!Q.rm){k.tesLv=Math.max(1,Math.min(20,(k.tesLv||k.lv.sci)+(ok?1:-1)))}
+  const cat=["flags","maps","space","bee","tesla","spacex"].includes(c)?c:c==="brain"?"scan":c==="mix"?"mix":"";g.Q=kQ(sub,cat);g.ans=null;g.scored=0;g.ansBusy=0;KV.lock=null;g.Q.t0=0}
+function kShowStart(cat){KV={scr:"show",stage:"play",cat,i:0,n:cat==="warm"?10:5,right:0,score:0,res:[],scored:0,before:cat==="brain"?Object.assign({},KS().lv):null};kShowQ();kLine(cat==="brain"?"Brain scan starting! Five questions.":"Let's play! Question one!",2)}
+function kShowAnswer(ok){const g=KV,k=KS(),Q=g.Q;if(!Q||g.scored)return;g.scored=1;const el=(Date.now()-(Q.t0||Date.now()))/1000;if(typeof kCovMark==="function")kCovMark(ok);g.res[g.i]=ok;if(g.cat==="tesla"&&!Q.rm){k.tesLv=Math.max(1,Math.min(20,(k.tesLv||k.lv.sci)+(ok?1:-1)))}
   if(ok&&!Q.rm){g.right++;Q.speed=el<8?30:el<14?15:0;g.score+=100+Q.speed;Q.cheer=kPick(KCHEER)}
   const lv0=k.lv[Q.s];kAnswer(Q.s,ok,Q);if(Q.hero&&!Q.rm)kHeroTrack(Q.hero,ok);
   if(g.cat==="brain"&&!Q.rm){const mx=KMAXLV[Q.s]||20;k.lv[Q.s]=Math.max(1,Math.min(mx,ok?Math.max(k.lv[Q.s],lv0+2):lv0-1));k.st[Q.s].run=0}persist()}
@@ -627,7 +655,7 @@ function kMineView(v){const P=KV.P,k=KS(),bio=KBIO[kLocIdx(k)];
     <div class="kpad"><button class="kbtn big green" data-k="run" ${!P.prog.length||P.state==="run"?"disabled":""}>▶ Run</button><button class="kbtn ghost" data-k="undo" ${P.state==="run"?"disabled":""}>⌫ Undo</button><button class="kbtn ghost" data-k="clear" ${P.state==="run"?"disabled":""}>Clear</button><button class="kbtn ghost" data-k="newmap" ${P.state==="run"?"disabled":""}>New map</button></div></div></div>`}
 /* ---------- game 3: chess quest (5 steps: puzzle, question, puzzle, question, puzzle) ---------- */
 function kChessStart(){KV={scr:"chess",step:0,pawn:0,need:5};kChessNext()}
-function kChessNext(){const g=KV,k=KS();if(g.step%4!==3){g.P=kPuzzle(k.chess.lv);g.Q=null;const key="chess:"+g.P.type;if(!k.seen[key])k.lessonQ=key}else{g.Q=kQ(kSubPick());g.ans=null;g.P=null}}
+function kChessNext(){const g=KV,k=KS();g.ansBusy=0;if(g.step%4!==3){g.P=kPuzzle(k.chess.lv);g.Q=null;const key="chess:"+g.P.type;if(!k.seen[key])k.lessonQ=key}else{g.Q=kQ(kSubPick());g.ans=null;g.P=null}}
 const KGL={K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟"};
 function kBoard(P){const b=P.state==="play"?P.b:P.b2,last=P.last||[],hint=(P.tries>=2||P.hinted)&&P.state==="play"?P.ok[0][0]:-1;
   return `<div class="kboard">${b.map((p,i)=>{const r=i>>3,c=i&7,cls=["ksq",(r+c)%2?"d":"l"];if(i===P.sel)cls.push("sel");if(last.includes(i))cls.push("last");if(i===hint)cls.push("hint");if(P.state==="play"&&P.dots.includes(i))cls.push(p?"dot cap":"dot");
@@ -768,10 +796,11 @@ function tRun(line){const k=KS(),T=KV.T,H="/home/"+tUser();line=line.trim();if(!
   kSaveSoon();return{out,err,ctx,nav}}
 function tPrompt(){const k=KS(),H="/home/"+tUser(),c=k.term.cwd,o=tOS();if(KV.T&&KV.T.remote)return `<span class="tp">${esc(KV.T.remote.who)}@home-pc</span>:<span class="tdir">~</span>$`;if(o==="termux")return `<span class="tdir">${esc(c===H?"~":c.replace(H,"~"))}</span> <span class="tp">$</span>`;if(o==="win")return `<span class="tp">PS</span> <span class="tdir">${esc(tDisp(c))}</span>&gt;`;if(o==="mac")return `<span class="tp">${esc(tUser())}@MacBook</span> <span class="tdir">${esc(c===H?"~":c.split("/").pop())}</span> %`;return `<span class="tp">${esc(tUser())}@${o==="tesla"?"tesla":"station"}</span>:<span class="tdir">${esc(c===H?"~":c.startsWith(H+"/")?"~"+c.slice(H.length):c)}</span>$`}
 function tColor(s){return esc(s).replace(/(^|\s)([^\s/][^\s]*\/)(?=\s|$)/g,'$1<span class="tdir">$2</span>')}
-function tExec(){const inp=$("#tin");if(!inp)return;const line=inp.value,T=KV.T,k=KS(),box=$("#tout");const before=tPrompt();const r=tRun(line);inp.value="";
+function tExec(){const inp=$("#tin");if(!inp)return;const T=KV.T;if(!T||T.runLock)return;T.runLock=1;try{tExecDo()}finally{if(KV.T)KV.T.runLock=0}}
+function tExecDo(){const inp=$("#tin");if(!inp)return;const line=inp.value,T=KV.T,k=KS(),box=$("#tout");const before=tPrompt();const r=tRun(line);inp.value="";
   T.lines.push({h:`${before} ${tHi(line)}`});if(r.err)T.lines.push({h:`<span class="terr">${esc(r.err)}</span>`});else for(const l of r.out||[])T.lines.push({h:tColor(l)});
   if(T.lines.length>150)T.lines.splice(0,T.lines.length-150);kBeep(r.err?"no":"key");
-  const m=tMis()[tLv()];if(m&&!r.err&&r.ctx&&m[5](r.ctx)){T.done=true;const hint=T.hinted;k.term[tLvKey()]=tLv()+1;k.today.term++;const HR=kHackGive(),tg=tTarget(tLv()-1);T.lines.push({h:`<span class="tok">🔓 ACCESS GRANTED: ${esc(tg)}</span>`},{h:`<span class="tok">🎁 ${HR[1]} ${esc(HR[2])} unlocked for EV Drive!</span>`});setTimeout(()=>tGranted(HR,tg),350);T.nudge="";T.byte=null;T.autoStep=0;
+  const m=tMis()[tLv()];if(m&&!r.err&&r.ctx&&m[5](r.ctx)){T.done=true;const hint=T.hinted;k.term[tLvKey()]=tLv()+1;k.today.term++;const HR=kHackGive(hint?{noCoins:1}:null),tg=tTarget(tLv()-1);T.lines.push({h:`<span class="tok">🔓 ACCESS GRANTED: ${esc(tg)}</span>`});if(HR&&!(hint&&HR[0]==="loot"))T.lines.push({h:`<span class="tok">🎁 ${HR[1]} ${esc(HR[2])} unlocked for EV Drive!</span>`});setTimeout(()=>tGranted(hint&&HR&&HR[0]==="loot"?null:HR,tg),350);T.nudge="";T.byte=null;T.autoStep=0;
     if(hint){T.lines.push({h:`<span class="tok">✔ MISSION COMPLETE</span> (hint used, so no points this time)`});kLine("Mission complete! Try the next one without a hint.",3)}
     else{k.coins+=10;k.xp+=25;k.extraC=(k.extraC||0)+1;kRotDone("term");if(tLv()%3===0)kTix(1,"3 missions");kDay(k);kGoalCheck();T.lines.push({h:`<span class="tok">✔ MISSION COMPLETE! +10 ⚡ +25 XP</span>`});kFx=true;kBeep("chest");kLine(`Mission complete! ${m[0]}!`,4)}
     kCompCheck();kBadges();kUnlocks();kTrophyCheck();kSaveSoon();T.hinted=false;const by0=$("#tbyte");if(by0)by0.innerHTML=tByteHtml();const g0=$("#tgo");if(g0)g0.classList.remove("pulse");const ms=$("#tmstrip"),ch=$("#tchips"),tab=document.querySelector(".kostab.on i");if(tab)tab.textContent=`${tLv()}/${tMis().length}`;if(ms){ms.innerHTML=tMisHtml();ms.classList.remove("flash");void ms.offsetWidth;ms.classList.add("flash")}if(ch)ch.innerHTML=tChipsHtml();if(kToast){const tt=document.createElement("div");tt.className="ktoast tfloat";tt.textContent=kToast;kToast="";document.body.appendChild(tt);setTimeout(()=>tt.remove(),2600)}if(r.nav)setTimeout(()=>{if(KV.scr!=="term")return;if(r.nav==="quiz")KV={scr:"show",stage:"pick"};else if(r.nav==="drive"){if(!kDriveStart())KV={scr:"home"}}else if(r.nav==="chess")kChessStart();else if(r.nav==="miner")kMineStart();else KV={scr:"brain"};render()},1600);if(box){box.innerHTML=T.lines.map(l=>`<div>${l.h}</div>`).join("");box.scrollTop=box.scrollHeight}const pr2=$("#tprompt");if(pr2)pr2.innerHTML=tPrompt();if(document.activeElement===inp)inp.focus();if((k.trophyQ||[]).length)setTimeout(()=>{if(KV.scr==="term"){KV={scr:"home"};render()}},2200);return}
@@ -784,7 +813,7 @@ function tMisHtml(){const k=KS(),T=KV.T,mis=tMis(),lv=tLv(),m=mis[lv],os=tOS();i
   return `<div class="tmtop"><span class="ksmall">${KOS[os][0]} ${lv+1}/${mis.length}</span><b>${esc(m[0])}</b></div><div class="ttarget">🔓 Hack target: <b>${esc(tTarget(lv))}</b><br>🎁 ${esc(tNextReward())}</div>${(os==="tesla"||os==="termux")&&lv===0?`<div class="ksmall">${esc(m[1])}</div>`:""}${os==="termux"&&m[6]?`<div class="kpow">📱 <b>Try it for real in Termux:</b> ${esc(m[6])}</div>`:""}<div class="tgoal">🎯 ${esc(m[2])}</div><div class="ksmall">📘 ${esc(m[3])}</div>${T.hinted?`<div class="khint">💡 Type: <code>${esc(m[4])}</code> (no points with a hint)</div>`:""}<div class="tbtns"><button class="kbtn small" data-k="tbyte">🤖 Help</button><button class="kbtn ghost small" data-k="tmap">🗺️ Map</button>${T.hinted?"":`<button class="kbtn ghost small" data-k="thint">💡 Show</button>`}<button class="kbtn ghost small" data-k="tauto">🪄 Type it</button></div><div class="kbar sm"><i style="width:${Math.min(100,lv/mis.length*100)}%"></i></div>`}
 function tChipsHtml(){const m=tMis()[tLv()];if(!m)return "";const toks=m[4].replace(/\s+then\s+/g," ").split(/\s+/).filter(Boolean),pool=(tOS()==="win"?["Get-ChildItem","cd","Get-Content","..","mkdir"]:["ls","cd","cat","..","pwd","mkdir"]).filter(x=>!toks.includes(x));
   return [...new Set(kShuf(toks.concat(kShuf(pool).slice(0,2))))].map(x=>`<button class="tchip" data-tch="${esc(x)}">${esc(x)}</button>`).join("")+`<button class="tchip clr" data-k="tclr">⌫ clear</button>`}
-function kTermView(v){kHackRetro();const k=KS(),T=KV.T,os=tOS(),cp=kCompPower(),qk=os==="win"?["Get-ChildItem","cd ","Get-Content ","..","\\","|",">","⇥ Tab","⬆"]:os==="mac"?["ls","cd ","cat ","open ","say ","..","/","|",">","⇥ Tab","⬆"]:["ls","cd ","cat ","..","/","~","|",">","-a","⇥ Tab","⬆"];
+function kTermView(v){if(!KV.T)tInit();kHackRetro();const k=KS(),T=KV.T,os=tOS(),cp=kCompPower(),qk=os==="win"?["Get-ChildItem","cd ","Get-Content ","..","\\","|",">","⇥ Tab","⬆"]:os==="mac"?["ls","cd ","cat ","open ","say ","..","/","|",">","⇥ Tab","⬆"]:["ls","cd ","cat ","..","/","~","|",">","-a","⇥ Tab","⬆"];
   v.innerHTML=`<div class="kids">${kToastHtml()}${kTop("Computer Academy","home")}
    <div class="kostabs">${Object.entries(KOS).map(([o,x])=>`<button class="kostab ${o===os?"on":""}" data-kos="${o}">${x[0]} ${x[1]} <i>${KS().term[tKeyOf(o)]||0}/${x[2]().length}</i></button>`).join("")}<button class="kostab desk" data-k="desk">⌨️ Shortcuts <i>${kDeskLv("win")+kDeskLv("mac")+kDeskLv("mint")}/45</i></button><button class="kostab desk" data-k="gui">🖥️ Desktop Lab <i>${typeof kGuiLv==="function"?kGuiLv("win")+kGuiLv("mac")+kGuiLv("mint"):0}/36</i></button></div>
    <div class="kcard tmis" id="tmstrip">${tMisHtml()}</div>
@@ -878,6 +907,7 @@ function kBeeCheck(){const Q=kCurQ(),inp=$("#kbeein");if(!Q||Q.kind!=="bee"||!in
   const k=KS(),vv=kNatural(k)?k.voice:"max",ids=[ok?kRecId("Correct!",vv):null,kRecId(Q.word,vv),...[...Q.word].map(ch=>kRecId(ch.toUpperCase(),vv)),kRecId(Q.word,vv)];
   setTimeout(()=>{if(k.voice!=="off"&&ids.slice(1).every(Boolean))kPlayRec(ids.filter(Boolean),vv,()=>kSpeak(`${Q.word}. ${[...Q.word].join(", ")}. ${Q.word}.`,{read:true,force:true,rate:.85,seq:1}));else kSpeak(`${ok?"Correct! ":""}${Q.word}. ${[...Q.word].join(", ")}. ${Q.word}.`,{read:true,force:true,rate:.85,seq:1})},ok?700:200);return ok}
 function kidsClick(b){const d=b.dataset;try{if(kGate(d)){render();return true}kPlayMark(d);kPathNudge(d)}catch(_){}
+  if(d&&d.ksh&&typeof kShOpen==="function"){try{kShOpen(d.ksh);render();return true}catch(_){}}
   if(b.id==="kidsbtn"){kidsGive();return true}
   if(view!=="kids")return false;kLastAct=Date.now();const k=KS(),g=KV,go=(o,top=true)=>{KV=o;render();if(top)window.scrollTo(0,0);return true},top=()=>{render();window.scrollTo(0,0);return true};
   if(k.music&&!kMus)kMusicStart();if(!kGreeted&&k.setup&&k.name){kGreeted=true;kLine(`Welcome back, ${k.name}!`,0)}
@@ -902,8 +932,8 @@ function kidsClick(b){const d=b.dataset;try{if(kGate(d)){render();return true}kP
   if(d.k==="say"){const Q=g.scr==="chess"&&g.P?{q:g.P.prompt,o:[]}:kCurQ();if(Q)kSay((Q.say||Q.q)+(Q.o&&Q.o.length&&!Q.big&&!Q.oh?". "+Q.o.join(". "):""));return true}
   if(d.k==="hint"){const Q=kCurQ();if(Q&&(g.scr!=="show"||g.ans==null)&&!(g.scr==="mine"&&g.P.labAns!=null)){kUseHint(Q);render()}return true}
   if(d.k==="beeSay"||d.k==="beeDef"||d.k==="beeSent"){const Q=kCurQ();if(Q&&Q.kind==="bee")kSay(d.k==="beeSay"?`${Q.word}. ${Q.word}.`:d.k==="beeDef"?`${Q.word} means ${Q.def}.`:Q.sent);return true}
-  if(d.k==="beeGo"){const ok=kBeeCheck();if(ok==null)return true;const Q=kCurQ();
-    if(g.scr==="show"&&g.ans==null){g.ans=ok;kShowAnswer(ok)}else if(g.scr==="chess"&&g.ans==null){g.ans=ok;if(ok&&!Q.rm)g.pawn++;kAnswer(Q.s,ok,Q)}else if(g.scr==="mine"&&g.P.labAns==null){g.P.labAns=ok;if(ok&&!Q.rm)k.coins+=3;kAnswer(Q.s,ok,Q)}else if(g.scr==="col"&&g.mode==="mc"&&g.ans==null){g.ans=ok;g.res[g.i]=ok&&!Q.rm;if(ok&&!Q.rm){g.right++;kCol().cr+=25}kAnswer(Q.s,ok,Q)}else if(g.scr==="col"&&g.mode==="emp"&&g.E.stage==="q"&&g.E.ans==null){g.E.ans=ok;meAnswer(ok,Q)}render();return true}
+  if(d.k==="beeGo"){if(g.ansBusy)return true;const ok=kBeeCheck();if(ok==null)return true;const Q=kCurQ();g.ansBusy=1;
+    if(g.scr==="show"&&g.ans==null){g.ans=ok;kShowAnswer(ok)}else if(g.scr==="chess"&&g.ans==null){g.ans=ok;if(ok&&!Q.rm)g.pawn++;kAnswer(Q.s,ok,Q)}else if(g.scr==="mine"&&g.P.labAns==null){g.P.labAns=ok;if(ok&&!Q.rm)k.coins+=3;kAnswer(Q.s,ok,Q)}else if(g.scr==="col"&&g.mode==="mc"&&g.ans==null){g.ans=ok;g.res[g.i]=ok&&!Q.rm;if(ok&&!Q.rm){g.right++;kCol().cr+=25}kAnswer(Q.s,ok,Q)}else if(g.scr==="col"&&g.mode==="emp"&&g.E.stage==="q"&&g.E.ans==null){g.E.ans=ok;meAnswer(ok,Q)}g.ansBusy=0;render();return true}
   if(d.k==="show")return go({scr:"show",stage:"pick"});if(d.k==="skipLaunch"&&g.scr==="show"){g.stage="done";return top()}
   if(kLearnClick(d))return true;if(kMusicClick(d))return true;
   if(d.k==="learn"){KV={scr:"learn"};kBeep("click");return top()}
@@ -951,15 +981,15 @@ function kidsClick(b){const d=b.dataset;try{if(kGate(d)){render();return true}kP
   if(d.k==="drive"){if(kDriveStart())return top();kT("You need a 🎟️ ticket. Score 4+ in a Quiz Show round to earn one!");render();return true}
   if(d.k==="dl"||d.k==="dr"){kDriveSteer(d.k==="dl"?-1:1);return true}
   if(d.kcat){kShowStart(d.kcat);return top()}
-  if(d.ka!==undefined){const i=+d.ka;
-    if(g.scr==="show"&&g.ans==null&&KV.lock==null){KV.lock=i;kBeep("drum");render();setTimeout(()=>{if(KV.scr!=="show"||KV.lock!==i)return;const ok=i===g.Q.a;g.ans=i;KV.lock=null;kShowAnswer(ok);render()},650);return true}
+  if(d.ka!==undefined){const i=+d.ka;if(g.ansBusy)return true;g.ansBusy=1;
+    if(g.scr==="show"&&g.ans==null&&KV.lock==null){KV.lock=i;kBeep("drum");g.ansBusy=0;render();setTimeout(()=>{if(KV.scr!=="show"||KV.lock!==i||g.ans!=null)return;const ok=i===g.Q.a;g.ans=i;KV.lock=null;kShowAnswer(ok);render()},650);return true}
     if(g.scr==="mine"&&g.P.lab&&g.P.labAns==null){g.P.labAns=i;const Q=g.P.lab,ok=i===Q.a;if(ok&&!Q.rm)k.coins+=3;kAnswer(Q.s,ok,Q)}
     else if(g.scr==="chess"&&g.Q&&g.ans==null){g.ans=i;const ok=i===g.Q.a;if(ok&&!g.Q.rm)g.pawn++;kAnswer(g.Q.s,ok,g.Q)}
     else if(g.scr==="col"&&g.mode==="emp"&&g.E.stage==="q"&&g.E.ans==null){g.E.ans=i;const ok=i===g.E.Q.a;g.E.Q.cheer=kPick(KCHEER);meAnswer(ok,g.E.Q)}
     else if(g.scr==="col"&&g.mode==="mc"&&g.ans==null){g.ans=i;const ok=i===g.Q.a;g.res[g.i]=ok&&!g.Q.rm;if(ok&&!g.Q.rm){g.right++;kCol().cr+=25}g.Q.cheer=kPick(KCHEER);kAnswer(g.Q.s,ok,g.Q)}
     else if(g.scr==="poker"&&g.mode==="pz"&&g.ans==null){g.ans=i;const ok=i===g.Q.a;g.res[g.i]=ok&&!g.Q.rm;if(ok&&!g.Q.rm)g.right++;g.Q.cheer=kPick(KCHEER);pkAns(ok,!!g.Q.rm)}
-    render();return true}
-  if(d.k==="next"&&g.scr==="show"){g.i++;if(g.i>=g.n){kShowEnd();if(g.launch){g.stage="launch";setTimeout(()=>{if(KV===g&&g.stage==="launch"){g.stage="done";render()}},5200)}}else{kShowQ();if(g.i===4)kLine("Final question!",1)}return top()}
+    g.ansBusy=0;render();return true}
+  if(d.k==="next"&&g.scr==="show"){if(g.ans==null)return true;g.i++;g.ansBusy=0;if(g.i>=g.n){kShowEnd();if(g.launch){g.stage="launch";setTimeout(()=>{if(KV===g&&g.stage==="launch"){g.stage="done";render()}},5200)}}else{kShowQ();if(g.i===4)kLine("Final question!",1)}return top()}
   if(d.k==="cnext"&&g.scr==="chess"){kChessAdvance();return top()}
   if(d.ksq!==undefined&&g.scr==="chess"){kChessTap(+d.ksq);render();return true}
   if(d.k==="chint"&&g.scr==="chess"&&g.P&&g.P.state==="play"){g.P.hinted=true;k.hints++;kSay(g.P.tip+" The red square shows which piece to move.");render();return true}
@@ -971,7 +1001,7 @@ function kidsClick(b){const d=b.dataset;try{if(kGate(d)){render();return true}kP
   if(d.korb!==undefined&&typeof kOrbClick==="function"){kOrbClick(d);return true}
   if(d.k==="col"){kColIdle();persist();return go({scr:"col",mode:"home"})}
   if(d.k==="mc"){kMcStart();return top()}
-  if(d.k==="mcnext"&&g.scr==="col"){g.i++;if(g.i>=5){g.mode="mcdone";if(g.right>=4)kRotDone("mc");kColLvlCheck();persist()}else{g.Q=kQ(kSubPick({sci:2,math:2,geo:1,code:1,eng:1}));g.ans=null}return top()}
+  if(d.k==="mcnext"&&g.scr==="col"){g.i++;g.ansBusy=0;if(g.i>=5){g.mode="mcdone";if(g.right>=4)kRotDone("mc");kColLvlCheck();persist()}else{g.Q=kQ(kSubPick({sci:2,math:2,geo:1,code:1,eng:1}));g.ans=null}return top()}
   if(d.k==="ast"){kAstStart();return top()}
   if(d.k==="emp"){meNew();return top()}
   if(d.me&&g.scr==="col"&&g.mode==="emp"){if(d.me==="roll")meRoll();else meAct(d.me);render();return true}
@@ -992,7 +1022,7 @@ function kidsClick(b){const d=b.dataset;try{if(kGate(d)){render();return true}kP
   if(d.kth){k.theme=d.kth;persist();render();return true}
   if(d.k==="poker"||d.k==="club")return go({scr:"poker",mode:"home"});
   if(d.k==="pkpz"){const P=k.poker;KV={scr:"poker",mode:"pz",i:0,n:5,right:0,res:[],Q:pkPuzzle(P.lv),ans:null};if(!k.seen["poker:ranks"])k.lessonQ="poker:ranks";return top()}
-  if(d.k==="pnext"&&g.scr==="poker"){g.i++;if(g.i>=5){g.mode="done";if(g.right>=4)kTix(1,"poker 4 of 5");persist()}else{g.Q=pkPuzzle(k.poker.lv);g.ans=null}return top()}
+  if(d.k==="pnext"&&g.scr==="poker"){g.i++;g.ansBusy=0;if(g.i>=5){g.mode="done";if(g.right>=4)kTix(1,"poker 4 of 5");persist()}else{g.Q=pkPuzzle(k.poker.lv);g.ans=null}return top()}
   if(d.k==="pkplay"){pkNew();return top()}
   if(d.pk&&g.scr==="poker"&&g.mode==="play"){pkAct(d.pk);render();return true}
   if(d.k==="mine"||d.k==="newmap"||d.k==="mineNext"){kMineStart();return top()}
@@ -1139,8 +1169,7 @@ function kDriveView(v){const D=kDrv,k=KS();k.drive=k.drive||{best:0,rides:0};
    <div class="kpad kdrvbtns"><button class="kbtn big" data-k="dl">◀</button><button class="kbtn big kbrk" id="kbrk">🛑 Regen</button><button class="kbtn big" data-k="dhint">💡</button><button class="kbtn big" data-k="honk">${D.car[0]==="tk"?"💥":kHornIc()}</button><button class="kbtn big" data-k="dr">▶</button></div><div class="ksmall">Tap the left or right side of the road${KS().drive.tilt?" or tilt the phone":""}. Hold 🛑 to brake and recharge. 💡 = hint.</div></div>`;
   D.last=0;requestAnimationFrame(kDriveLoop)}
 function kDriveSteer(dir){if(!kDrv||kDrv.over)return;const nl=Math.max(0,Math.min(2,kDrv.lane+dir));if(nl!==kDrv.lane)kBeep("signal");kDrv.lane=nl}
-document.addEventListener("pointerdown",e=>{try{if(view!=="kids"||KV.scr!=="drive"||!e.target)return;if(e.target.id==="kbrk"||e.target.closest&&e.target.closest("#kbrk")){if(kDrv)kDrv.brake=true;return}if(e.target.id!=="kdrv")return;const r=e.target.getBoundingClientRect();kDriveSteer(e.clientX-r.left<r.width/2?-1:1);kLastAct=Date.now()}catch(_){}});
-["pointerup","pointercancel","pointerleave"].forEach(ev=>document.addEventListener(ev,()=>{if(kDrv)kDrv.brake=false},true));
+document.addEventListener("pointerdown",e=>{try{if(view!=="kids"||KV.scr!=="drive"||!e.target)return;if(e.target.id==="kbrk"||e.target.closest&&e.target.closest("#kbrk"))return;if(e.target.id!=="kdrv")return;const r=e.target.getBoundingClientRect();kDriveSteer(e.clientX-r.left<r.width/2?-1:1);kLastAct=Date.now()}catch(_){}});
 window.addEventListener("deviceorientation",e=>{if(!kDrv||e.gamma==null)return;const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0;let v=ang===90?e.beta:(ang===-90||ang===270)?-e.beta:e.gamma;if(v==null)return;kDrv.gRaw=v});
 document.addEventListener("keydown",e=>{try{if(view!=="kids"||KV.scr!=="drive")return;if(e.key==="ArrowLeft"){e.preventDefault();kDriveSteer(-1)}if(e.key==="ArrowRight"){e.preventDefault();kDriveSteer(1)}if(e.key==="ArrowDown"&&kDrv)kDrv.brake=true;if(e.key===" "){e.preventDefault();if(kDrv&&kDrv.car[0]==="tk")kTankFire();else kHorn()}}catch(_){}});
 document.addEventListener("keyup",e=>{if(e.key==="ArrowDown"&&kDrv)kDrv.brake=false});
@@ -1243,11 +1272,13 @@ function kDeskScene(os,eff){const notes=`<div class="dwin ${eff==="close"||eff==
     terminal:`<div class="dwin2 dterm">$ <span class="tok">ready</span>_</div>`,clear:`<div class="dwin2 dterm">$ _</div>`,workspace:`<div class="dws">Workspace 2 →</div>`}[eff]||"";
   const bar=os==="win"?`<div class="dtask">⊞ 🔍 📂 🌐 📝</div>`:os==="mac"?`<div class="dmenubar">🍎 Notes File Edit View</div><div class="ddock">📂 🌐 📝 🎮 ⚙️</div>`:`<div class="dpanel">❖ Menu 📂 🌐 💻</div>`;
   return `${bar}${eff==="desktop"?'<div class="dicons">📁 Rockets<br>📁 Minecraft<br>🗑️ Trash</div>':""}${notes}${big}${ov?`<div class="dtoast">${ov}</div>`:""}${eff==="shot"||eff==="snip"?'<div class="dflash"></div>':""}`}
-function kDeskKey(key){const k=KS(),os=KV.dos||"win",D=KV.D,M=KDESK[os][kDeskLv(os)];if(!M)return;if(KMODS[os].includes(key)){D.sel=D.sel.includes(key)?D.sel.filter(x=>x!==key):D.sel.concat([key]);kBeep("key");if(M[2].every(x=>KMODS[os].includes(x))&&M[2].length===D.sel.length&&M[2].every(x=>D.sel.includes(x)))kDeskFire();return}
+function kDeskKey(key){const k=KS(),os=KV.dos||"win",D=KV.D||(KV.D={sel:[],eff:"",tries:0,hint:false});if(D.eff||D.lock)return;const M=KDESK[os][kDeskLv(os)];if(!M)return;if(KMODS[os].includes(key)){D.sel=D.sel.includes(key)?D.sel.filter(x=>x!==key):D.sel.concat([key]);kBeep("key");if(M[2].every(x=>KMODS[os].includes(x))&&M[2].length===D.sel.length&&M[2].every(x=>D.sel.includes(x)))kDeskFire();return}
   D.sel.push(key);kDeskFire()}
-function kDeskFire(){const k=KS(),os=KV.dos||"win",D=KV.D,M=KDESK[os][kDeskLv(os)],pressed=D.sel.slice(),ok=pressed.length===M[2].length&&M[2].every(x=>pressed.includes(x));D.sel=[];
+function kDeskFire(){const k=KS(),os=KV.dos||"win",D=KV.D;if(!D||D.eff||D.lock)return;const lv=kDeskLv(os),M=KDESK[os][lv];if(!M)return;const pressed=D.sel.slice(),ok=pressed.length===M[2].length&&M[2].every(x=>pressed.includes(x));D.sel=[];
   if(!ok){D.tries++;const other=KDESK[os].find(m=>m[2].length===pressed.length&&m[2].every(x=>pressed.includes(x)));D.msg=other?`That's ${pressed.map(x=>KKEY[x]).join(" + ")} = ${other[0]}. Try again!`:"Not that combo. Try again!";kBeep("no");if(D.tries>=3)D.hint=true;return}
-  D.eff=M[3];D.msg="";k.term.desk=k.term.desk||{};k.term.desk[os]=kDeskLv(os)+1;kBeep(M[3]==="shot"||M[3]==="snip"?"click":"ok");
+  D.lock=1;D.eff=M[3];D.msg="";k.term.desk=k.term.desk||{};k.term.deskGot=k.term.deskGot||{};const got=k.term.deskGot[os]=k.term.deskGot[os]||{};
+  if(got[lv]||kDeskLv(os)>lv){if(kDeskLv(os)<=lv)k.term.desk[os]=lv+1;persist();const lvNow=kDeskLv(os);setTimeout(()=>{if(KV.scr==="desk"&&kDeskLv(os)===lvNow){KV.D={sel:[],eff:"",tries:0,hint:false};render()}},1600);return}
+  got[lv]=1;k.term.desk[os]=lv+1;kBeep(M[3]==="shot"||M[3]==="snip"?"click":"ok");
   if(!D.hint){k.coins+=5;k.xp+=15;k.extraC=(k.extraC||0)+1;kLine(`${M[0]}! ${pressed.map(x=>KKEY[x].replace(/[^A-Za-z0-9 ]/g,"").trim()).join(" plus ")}.`,2);kT(`✅ ${M[0]}: +5 ⚡`)}else{kT("✅ Done (hint used, so no points)")}
   kDay(k);kGoalCheck();kCompCheck();kBadges();persist();const lvNow=kDeskLv(os);setTimeout(()=>{if(KV.scr==="desk"&&kDeskLv(os)===lvNow){KV.D={sel:[],eff:"",tries:0,hint:false};render()}},1600)}
 function kCompCheck(){const k=KS(),p=kCompPower();if(p.got>=Math.round(p.max/2))kTrophy("comp50","💻","Cyber Expert: half of Computer Academy!",`Learned ${p.got} real computer skills across Linux, Windows and Mac.`);if(p.got>=p.max)kTrophy("comp100","🦾","SUPER HACKER: Computer Academy complete!","Mastered every terminal mission and shortcut on Linux, Windows and Mac. A real computer power user!");
@@ -1342,10 +1373,21 @@ const KSPX=[[1,"Which SpaceX rocket's first stage flies back and lands so it can
  [5,"To escape Earth's gravity completely, a spacecraft must reach about…","25,000 mph","2,500 mph","250 mph","250,000 mph","That speed is called escape velocity: about 11 kilometers per second."]];
 function kSpaceXQ(T){if(Math.random()<.3){const v=kPick([2,3,4,5]),s=kPick([10,20,30]);const Q=kMk("sci",`A rocket climbs ${v} km every 10 seconds. How high is it after ${s*3} seconds?`,v*s*3/10,kNear(v*s*3/10),`${s*3} seconds = ${s*3/10} chunks of 10 seconds. ${s*3/10} × ${v} = ${v*s*3/10} km.`);Q.key=Q.q;Q.cat="Rockets";return Q}
   let pool=KSPX.filter(x=>Math.abs(x[0]-T)<=1);if(pool.length<3)pool=KSPX;const it=kFresh(pool,x=>x[1]),Q=kMk("sci",it[1],it[2],it.slice(3,6),it[6]);Q.key=it[1];Q.cat="Rockets";return Q}
+/* Shared hold buttons: multi-touch + mouse/pointer, used by landing, Roadster, Orbit, drive brake, Tower Catch */
+function kHoldMake(sel,map,get,live){const S={p:{},t:{}},keys=[...new Set(Object.values(map))];
+  const btn=el=>el&&el.closest&&el.closest(sel);
+  const sync=()=>{const D=get();if(!D)return;const on={};keys.forEach(k=>on[k]=0);for(const m of Object.values(S.p))if(m)on[m]=1;for(const m of Object.values(S.t))if(m)on[m]=1;keys.forEach(k=>D[k]=!!on[k]);try{document.querySelectorAll(sel).forEach(b=>{const m=map[b.id];if(m)b.classList.toggle("on",!!on[m])})}catch(_){}};
+  const clear=()=>{S.p={};S.t={};const D=get();if(D)keys.forEach(k=>D[k]=false);try{document.querySelectorAll(sel).forEach(b=>b.classList.remove("on"))}catch(_){}};
+  document.addEventListener("pointerdown",e=>{try{if(!live())return;if(e.pointerType==="touch")return;const b=btn(e.target);if(!b)return;e.preventDefault();const m=map[b.id];if(!m)return;S.p[e.pointerId]=m;try{b.setPointerCapture&&b.setPointerCapture(e.pointerId)}catch(_){}sync();kLastAct=Date.now()}catch(_){}});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>document.addEventListener(ev,e=>{if(e.pointerType==="touch")return;if(S.p[e.pointerId]){delete S.p[e.pointerId];sync()}},true));
+  document.addEventListener("touchstart",e=>{try{if(!live())return;let hit=0;for(const t of e.changedTouches){const b=btn(t.target);if(!b)continue;const m=map[b.id];if(!m)continue;S.t[t.identifier]=m;hit=1}if(hit){e.preventDefault();sync();kLastAct=Date.now()}}catch(_){}},{passive:false});
+  ["touchend","touchcancel"].forEach(ev=>document.addEventListener(ev,e=>{try{let hit=0;for(const t of e.changedTouches){if(S.t[t.identifier]){delete S.t[t.identifier];hit=1}}if(hit){e.preventDefault();sync()}}catch(_){}},{passive:false}));
+  return{sync,clear,S}}
 /* Booster Landing: hold thrust to slow down, steer onto the pad */
 /* Booster Landing lives in kids_land.js */
-const kLHold={};document.addEventListener("pointerdown",e=>{try{if(view!=="kids"||KV.scr!=="land"||!kLnd)return;const b=e.target.closest&&e.target.closest(".lhold");if(!b)return;e.preventDefault();const m={lthr:"thr",lleft:"left",lright:"right"}[b.id];if(!m)return;kLnd[m]=true;kLHold[e.pointerId]=m;try{b.releasePointerCapture&&b.releasePointerCapture(e.pointerId)}catch(_){}kLastAct=Date.now()}catch(_){}});
-["pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,e=>{if(!kLnd)return;const m=kLHold[e.pointerId];if(m){kLnd[m]=false;delete kLHold[e.pointerId]}},true));
+const kLHoldApi=kHoldMake(".lhold",{lthr:"thr",lleft:"left",lright:"right"},()=>kLnd,()=>view==="kids"&&KV.scr==="land"&&kLnd&&!kLnd.over);
+function kLHoldClear(){kLHoldApi.clear()}
+kHoldMake("#kbrk,.kbrk",{kbrk:"brake"},()=>kDrv,()=>view==="kids"&&KV.scr==="drive"&&kDrv&&!kDrv.over);
 document.addEventListener("keydown",e=>{if(view!=="kids"||KV.scr!=="land"||!kLnd)return;if(e.key===" "||e.key==="ArrowUp"){e.preventDefault();kLnd.thr=true}if(e.key==="ArrowLeft")kLnd.left=true;if(e.key==="ArrowRight")kLnd.right=true});
 document.addEventListener("keyup",e=>{if(!kLnd)return;if(e.key===" "||e.key==="ArrowUp")kLnd.thr=false;if(e.key==="ArrowLeft")kLnd.left=false;if(e.key==="ArrowRight")kLnd.right=false});
 /* answer by voice: say the answer instead of tapping (Chrome on Android supports speech recognition) */

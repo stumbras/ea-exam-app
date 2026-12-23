@@ -17,7 +17,9 @@ local gui = Instance.new("ScreenGui")
 gui.Name = "BecomingGenius"
 gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
+gui.DisplayOrder = 50
 gui.Parent = player:WaitForChild("PlayerGui")
+local Hud = require(script.Parent:WaitForChild("Hud"))
 
 local function setPlayerList(visible: boolean)
 	pcall(function()
@@ -31,19 +33,21 @@ local NAVY = Color3.fromRGB(30, 27, 75)
 local WHITE = Color3.new(1, 1, 1)
 
 local openBtn = Instance.new("TextButton")
-openBtn.Size = UDim2.fromOffset(150, 54)
-openBtn.Position = UDim2.new(0, 12, 1, -70)
+openBtn.Size = UDim2.fromOffset(92, 32)
+openBtn.Position = UDim2.new(0, 12, 0, 158) -- build 41: was under the Roblox top bar buttons
 openBtn.BackgroundColor3 = GOLD
 openBtn.TextColor3 = NAVY
 openBtn.Font = Enum.Font.FredokaOne
 openBtn.TextScaled = true
 openBtn.Text = "📚 Study"
+openBtn.ZIndex = 1
 openBtn.Parent = gui
 Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 14)
 
 local frame = Instance.new("Frame")
-frame.Size = UDim2.fromScale(0.92, 0.78)
-frame.Position = UDim2.fromScale(0.04, 0.1)
+-- Build 41: a centred card instead of nearly the whole screen, so the world stays visible.
+frame.Size = UDim2.fromScale(0.6, 0.8)
+frame.Position = UDim2.fromScale(0.2, 0.12)
 frame.BackgroundColor3 = NAVY
 frame.Visible = false
 frame.Parent = gui
@@ -54,7 +58,7 @@ stroke.Thickness = 3
 stroke.Parent = frame
 
 local scroll = Instance.new("ScrollingFrame")
-scroll.Size = UDim2.new(1, -16, 1, -70)
+scroll.Size = UDim2.new(1, -16, 1, -62)
 scroll.Position = UDim2.fromOffset(8, 8)
 scroll.BackgroundTransparency = 1
 scroll.ScrollBarThickness = 6
@@ -63,14 +67,14 @@ scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 scroll.Parent = frame
 
 local list = Instance.new("UIListLayout")
-list.Padding = UDim.new(0, 8)
+list.Padding = UDim.new(0, 6)
 list.HorizontalAlignment = Enum.HorizontalAlignment.Center
 list.SortOrder = Enum.SortOrder.LayoutOrder
 list.Parent = scroll
 
 local closeBtn = Instance.new("TextButton")
-closeBtn.Size = UDim2.new(0.9, 0, 0, 48)
-closeBtn.Position = UDim2.new(0.05, 0, 1, -56)
+closeBtn.Size = UDim2.new(0.9, 0, 0, 40)
+closeBtn.Position = UDim2.new(0.05, 0, 1, -48)
 closeBtn.BackgroundColor3 = Color3.fromRGB(148, 163, 184)
 closeBtn.TextColor3 = NAVY
 closeBtn.Font = Enum.Font.FredokaOne
@@ -101,7 +105,7 @@ local function label(text: string, minH: number, color: Color3?)
 	t.TextColor3 = color or WHITE
 	t.Font = Enum.Font.FredokaOne
 	t.TextScaled = false
-	t.TextSize = 22
+	t.TextSize = 19
 	t.TextWrapped = true
 	t.Text = text
 	t.LayoutOrder = order
@@ -114,11 +118,16 @@ end
 local function button(text: string, color: Color3?, onClick: () -> ())
 	order += 1
 	local b = Instance.new("TextButton")
-	b.Size = UDim2.new(0.94, 0, 0, 52)
+	b.Size = UDim2.new(0.94, 0, 0, 34)
 	b.BackgroundColor3 = color or GOLD
 	b.TextColor3 = NAVY
 	b.Font = Enum.Font.FredokaOne
 	b.TextScaled = true
+	-- Build 42: cap the answer text so short words do not fill the whole button
+	local cap = Instance.new("UITextSizeConstraint")
+	cap.MaxTextSize = 20
+	cap.MinTextSize = 10
+	cap.Parent = b
 	b.Text = text
 	b.LayoutOrder = order
 	b.Parent = scroll
@@ -135,6 +144,7 @@ local start: (string, string) -> ()
 local function exitRound()
 	inRound = false
 	frame.Visible = false
+	Hud.set("quiz", false)
 	clear()
 	setPlayerList(true)
 end
@@ -194,6 +204,7 @@ end
 
 start = function(subject: string, subjectName: string)
 	inRound = true
+	Hud.claim("quiz")
 	frame.Visible = true
 	setPlayerList(false)
 	clear()
@@ -210,6 +221,7 @@ end
 
 menu = function()
 	inRound = false
+	Hud.claim("quiz")
 	frame.Visible = true
 	clear()
 	label("🧠 Becoming Genius", 50, GOLD)
@@ -226,6 +238,10 @@ closeBtn.Activated:Connect(function()
 	exitRound()
 end)
 
+Hud.listen(function(blocked)
+	openBtn.Visible = not blocked
+end)
+
 openBtn.Activated:Connect(function()
 	SoundPlayer.play("click")
 	if inRound then
@@ -233,6 +249,7 @@ openBtn.Activated:Connect(function()
 		exitRound()
 	elseif frame.Visible then
 		frame.Visible = false
+		Hud.set("quiz", false)
 	else
 		menu()
 	end

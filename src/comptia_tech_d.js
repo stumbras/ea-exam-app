@@ -2,7 +2,6 @@
    ten per V6 domain (comptia.org objectives, checked Dec 1 2026). Independent, not affiliated with CompTIA. */
 // 1. IT concepts and terminology
 Q(21,1,1,"Which unit is largest?","Terabyte",["Gigabyte","Megabyte","Kilobyte"],"KB < MB < GB < TB. Each step is about 1,000 (or 1,024) times larger.");
-Q(21,1,2,"How many bits are in one byte?","8",["4","16","10"],"A byte is 8 bits, enough to store one of 256 values (0 to 255).");
 Q(21,1,2,"Internet speed is usually advertised in…","Megabits per second",["Megabytes per hour of use","Gigahertz of processor speed","Kilobytes of RAM"],"Network throughput is quoted in bits per second (Mbps, Gbps). Divide by 8 to get bytes per second.");
 Q(21,1,2,"A CPU is rated at 3.2 GHz. What does GHz measure?","Clock speed, cycles per second",["Storage capacity in gigabytes","Screen resolution in pixels","Network latency"],"Hertz counts cycles per second; 3.2 GHz is 3.2 billion cycles each second.");
 Q(21,1,2,"Which troubleshooting step comes first?","Identify the problem",["Test a theory","Document findings","Implement the fix"],"CompTIA's method starts by identifying the problem: ask the user, reproduce it, note recent changes.");
@@ -56,7 +55,6 @@ Q(21,5,3,"Which statement adds a new row to a table?","INSERT",["SELECT","DROP",
 Q(21,5,2,"Where does a cloud backup keep its copy?","On a provider's servers off-site",["Only in the PC's RAM","On the same drive as the original","Inside the printer"],"Off-site copies survive fire, theft or a failed drive at the main location.");
 Q(21,5,3,"A form only accepts dates in MM/DD/YYYY. What is this an example of?","Input validation",["Data encryption","Data deletion","A foreign key"],"Validation rejects badly formatted entries before they reach the database.");
 // 6. Security
-Q(21,6,1,"Which password is strongest?","A long passphrase with mixed characters",["The word password with a 1 at the end","Your birthday written as numbers","Your pet's name"],"Length and variety make passwords hard to guess. Personal facts are easy to find.");
 Q(21,6,2,"An email says your account is locked and asks you to click a link and enter your password. This is…","Phishing",["A software update","Two-factor login","A firewall alert"],"Phishing fakes a trusted sender to steal credentials. Go to the real site yourself instead of the link.");
 Q(21,6,2,"Which adds a second proof of identity after the password?","Multifactor authentication",["A longer, complex username","Single sign-on (SSO) only","A screen lock with a timer"],"MFA adds something you have (a code or key) or are (a fingerprint) to something you know.");
 Q(21,6,2,"Which device or software blocks unwanted network traffic?","Firewall",["Switch","Monitor","Speaker"],"A firewall allows or denies traffic based on rules.");

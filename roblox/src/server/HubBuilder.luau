@@ -39,8 +39,8 @@ function HubBuilder.build(config: any, onEnter: (Player, string) -> ())
 	local hub = Instance.new("Folder")
 	hub.Name = "GeniusAcademy"
 	hub.Parent = workspace
-	workspace.Terrain:FillCylinder(CFrame.new(0, -8, 0), 16, 150, Enum.Material.Grass)
-	workspace.Terrain:FillCylinder(CFrame.new(0, -22, 0), 20, 175, Enum.Material.Sand)
+	workspace.Terrain:FillCylinder(CFrame.new(0, -8, 0), 16, 190, Enum.Material.Grass)
+	workspace.Terrain:FillCylinder(CFrame.new(0, -22, 0), 20, 215, Enum.Material.Sand)
 	workspace.Terrain:FillBlock(CFrame.new(0, -40, 0), Vector3.new(2000, 20, 2000), Enum.Material.Water)
 	local plaza = part({
 		Name = "Plaza",
@@ -129,8 +129,8 @@ function HubBuilder.title(character: Model, plr: Player)
 	local g = Instance.new("BillboardGui")
 	g.Name = "GeniusTitle"
 	g.Size = UDim2.fromOffset(200, 40)
-	g.StudsOffset = Vector3.new(0, 2.6, 0)
-	g.MaxDistance = 60
+	g.StudsOffset = Vector3.new(0, 4.4, 0)
+	g.MaxDistance = 45
 	g.Parent = head
 	local t = Instance.new("TextLabel")
 	t.Size = UDim2.fromScale(1, 1)

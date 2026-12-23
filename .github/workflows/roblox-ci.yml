@@ -23,7 +23,12 @@ jobs:
         working-directory: roblox
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: rokit install --no-trust-check
+        # build 108: rokit only uses a token it was given with "rokit authenticate"; without it the
+        # GitHub API rate limit (403) broke CI several times. Retry a few times as well.
+        run: |
+          rokit authenticate github --token "$GITHUB_TOKEN" || true
+          for i in 1 2 3 4; do rokit install --no-trust-check && exit 0; echo "rokit install failed, try $i"; sleep $((i * 15)); done
+          exit 1
       - name: Lint (selene)
         working-directory: roblox
         run: selene src
@@ -38,8 +43,43 @@ jobs:
             echo "== $t"
             lune run "$t"
           done
+      - name: Simulator (every server script runs, every map point is on land)
+        working-directory: roblox
+        run: |
+          lune run tools/sim/run.luau /tmp/world.json
+          python3 tools/sim/check_points.py /tmp/world.json
+          python3 tools/sim/check_buried.py /tmp/world.json
+          python3 tools/sim/check_rail.py /tmp/world.json
+          python3 tools/sim/check_road.py /tmp/world.json
+      - name: Chess Park puzzles are real checkmates (python-chess)
+        working-directory: roblox
+        run: |
+          pip install --quiet chess==1.11.2 || pip install --quiet chess
+          python3 tools/sim/check_chess.py
       - name: Build place (rojo)
         working-directory: roblox
         run: rojo build default.project.json -o BecomingGenius.rbxl && ls -la BecomingGenius.rbxl
       - uses: actions/upload-artifact@v4
         with: { name: BecomingGenius-place, path: roblox/BecomingGenius.rbxl }
+      # Publishes the tested place to the live game. Runs only on main, only when the owner has
+      # added the ROBLOX_API_KEY secret (Open Cloud key with place publish access). The key is never printed.
+      # Place 125028195410450, universe 10789623423 (public ids, not secrets).
+      # Roll back: Creator Dashboard > the game > Places > Version History > restore the previous version.
+      - name: Publish to Roblox (live game)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        working-directory: roblox
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: |
+          if [ -z "$ROBLOX_API_KEY" ]; then echo "No ROBLOX_API_KEY secret yet: skipping publish."; exit 0; fi
+          # Roblox sometimes answers "Server is busy" (for example while the place is open in Studio): try up to 4 times.
+          for try in 1 2 3 4; do
+            code=$(curl -sS -o publish.json -w '%{http_code}' -X POST \
+              -H "x-api-key: $ROBLOX_API_KEY" -H "Content-Type: application/octet-stream" \
+              --data-binary @BecomingGenius.rbxl \
+              "https://apis.roblox.com/universes/v1/10789623423/places/125028195410450/versions?versionType=Published")
+            echo "try $try: HTTP $code"; cat publish.json; echo
+            [ "$code" = "200" ] && break
+            sleep 75
+          done
+          [ "$code" = "200" ] || { echo "Publish failed."; exit 1; }
