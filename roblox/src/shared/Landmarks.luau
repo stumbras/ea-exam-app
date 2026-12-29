@@ -8,8 +8,9 @@
 
 local Landmarks = {}
 local WorldCities = if script then require((script :: any).Parent.WorldCities) else (require :: any)("./WorldCities")
+local BeachShape = if script then require((script :: any).Parent.BeachShape) else (require :: any)("./BeachShape")
 
-export type Landmark = { id: string, region: string, title: string, fact: string, kind: string, x: number?, z: number?, face: number? }
+export type Landmark = { id: string, region: string, title: string, fact: string, kind: string, x: number?, z: number?, y: number?, face: number?, beach: string?, d: number?, s: number? }
 
 Landmarks.REGIONS = {
 	florida = { name = "Florida", box = { -210, 210, -690, -430 } },
@@ -20,6 +21,8 @@ Landmarks.REGIONS = {
 	manila = { name = "Manila", box = { 530, 770, 285, 475 } },
 	london = { name = "London", box = { 740, 980, -95, 95 } },
 	capetown = { name = "Cape Town", box = { 600, 840, -695, -505 } },
+	-- build 126 (owner: "more stuff"): Ocean Explorer, sea creatures down at the water's edge of both beaches
+	ocean = { name = "Ocean Explorer", box = { -300, 470, -700, 320 } },
 }
 
 Landmarks.LIST = {
@@ -142,7 +145,36 @@ Landmarks.LIST = {
 		fact = "Every day except Sunday, a cannon called the Noon Gun fires from Signal Hill at 12 o'clock. Ships used it to set their clocks, and it has fired since 1806." },
 	{ id = "robben", region = "capetown", kind = "ferryboat", title = "Robben Island ferry",
 		fact = "Nelson Mandela was kept in prison on Robben Island for 18 years. He later became South Africa's first president elected by all its people, in 1994." },
+	-- OCEAN EXPLORER (build 126): on the sand near the water, 4 at Miami Beach, 4 at California Beach
+	{ id = "dolphin", region = "ocean", kind = "dolphin", beach = "miami", d = 228, s = -100, title = "Bottlenose dolphin",
+		fact = "Dolphins breathe air through a blowhole on top of their head. They rest one half of the brain at a time, so they can keep swimming and come up to breathe." },
+	{ id = "seaturtle", region = "ocean", kind = "seaturtle", beach = "miami", d = 222, s = -40, title = "Sea turtle nest",
+		fact = "Sea turtles have lived in the oceans for over 100 million years. A mother crawls onto the beach at night to lay about 100 eggs in the sand, often on the beach where she hatched." },
+	{ id = "jelly", region = "ocean", kind = "jelly", beach = "miami", d = 232, s = 40, title = "Moon jellyfish",
+		fact = "Jellyfish have no brain, heart or bones and are about 95% water. They lived in the sea long before the dinosaurs. Never touch one on the beach: it can still sting!" },
+	{ id = "pelican", region = "ocean", kind = "pelican", beach = "miami", d = 216, s = 100, title = "Brown pelican",
+		fact = "Brown pelicans dive head-first into the sea to catch fish. Their throat pouch scoops up fish and water, then they let the water drain out before swallowing." },
+	{ id = "whale", region = "ocean", kind = "whale", beach = "california", d = 172, s = 60, title = "Gray whale tail",
+		fact = "Gray whales swim about 10,000 miles every year between Alaska and Mexico, right past the California coast. It is one of the longest trips of any mammal." },
+	{ id = "octopus", region = "ocean", kind = "octopus", beach = "california", d = 168, s = 22, title = "Octopus",
+		fact = "An octopus has 8 arms, 3 hearts and blue blood. It can change colour in a flash to hide, squeeze through tiny gaps and squirt ink to escape." },
+	{ id = "seastar", region = "ocean", kind = "seastar", beach = "california", d = 164, s = -12, title = "Sea star",
+		fact = "Sea stars, or starfish, are not fish at all. Most have 5 arms, no brain and no blood, and many can grow back an arm that is lost." },
+	{ id = "crab", region = "ocean", kind = "crab", beach = "california", d = 160, s = -66, title = "Hermit crab",
+		fact = "Crabs walk sideways because of the way their legs bend. A hermit crab has a soft body, so it lives in an empty shell and moves to a bigger one as it grows." },
 } :: { Landmark }
+
+-- build 126: beach creatures stand on the sloping sand (BeachShape)
+do
+	local beaches = { miami = BeachShape.MIAMI, california = BeachShape.CALIFORNIA }
+	for _, l in Landmarks.LIST do
+		local b = l.beach and beaches[l.beach]
+		if b then
+			local g = BeachShape.ground(b, l.d :: number, l.s :: number)
+			l.x, l.y, l.z = g.X, g.Y, g.Z
+		end
+	end
+end
 
 -- build 116: city landmarks stand on the city's landmark plots, in list order
 do

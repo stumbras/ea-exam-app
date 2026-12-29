@@ -48,7 +48,7 @@ MapPoints.list = {
 	{ name = "Train: New York", icon = "🚆", x = -390, z = 366, color = rgb(37, 99, 235), mission = true, tip = "Genius Express station" },
 	{ name = "Train: Colorado", icon = "🚆", x = -390, z = 16, color = rgb(37, 99, 235), mission = true, tip = "Genius Express station" },
 	{ name = "Pet Park", icon = "🐾", x = 111, z = -58, color = rgb(180, 120, 60), mission = true, tip = "Adopt a dog or a cat for free" },
-	{ name = "Miami Beach", icon = "🌴", x = 212, z = -555, color = rgb(244, 114, 182), mission = true, tip = "Florida: beach safety quiz, sea turtles" },
+	{ name = "Miami Beach", icon = "🌴", x = 212, z = -555, color = rgb(244, 114, 182), mission = true, tip = "Florida: beach safety quiz, Ocean Explorer sea creatures" },
 	{ name = "California Beach", icon = "🏄", x = -200, z = 428, color = rgb(56, 189, 248), mission = true, tip = "California: tide pool creatures" },
 	{ name = "Ferry", icon = "⛴️", x = 243, z = -30, color = rgb(37, 99, 235), mission = true, tip = "Boat to Tropical Island (at the airport)" },
 	{ name = "Tropical Island", icon = "🏝️", x = 560, z = 38, color = rgb(74, 222, 128), mission = false, tip = "Volcano and treasure chest" },
