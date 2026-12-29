@@ -104,6 +104,12 @@ export const CHECKLISTS = {
     "Exchange and wallet CSV exports",
     "Last year's return if you have a loss carryover"
   ],
+  insurance: [
+    "The declarations page of your current policy, if you have one",
+    "What you want covered: vehicles (year, make, model), the home or rental address, or what your business does",
+    "Who drives or who works for the business (names only; never send a driver's license or Social Security number by email or text)",
+    "The date you want coverage to start"
+  ],
   books: [
     "QuickBooks Online access, if you already have a file",
     "Bank and credit-card statements",
@@ -127,6 +133,7 @@ export const SERVICES = [
   { id: "irs-letter", label: "IRS notice review", price: "$77 to review the letter and draft a response for you to sign and send.", lists: ["everyone"] },
   { id: "bookkeeping", label: "Monthly bookkeeping", price: "From $155 a month. Bookkeeping with payroll starts at $258 a month. Form 1099-NEC filing is included with monthly bookkeeping.", lists: ["books"] },
   { id: "cleanup", label: "Bookkeeping cleanup", price: "$41 an hour. QuickBooks Online setup is $155.", lists: ["books"] },
+  { id: "insurance", label: "Insurance quote (Colorado)", price: "No fee for a quote. Auto, homeowners, renters, landlord, general liability, commercial auto and workers' compensation, for Colorado residents and businesses. A quote is not coverage: coverage starts only when the insurance company confirms it in writing.", lists: ["insurance"] },
   { id: "other", label: "Something else", price: "We confirm the price in writing before any work starts.", lists: ["everyone"] }
 ];
 
