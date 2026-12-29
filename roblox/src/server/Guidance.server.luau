@@ -49,11 +49,13 @@ end
 -- Build 103: the plan reminder's own last line per player, so Coach changes by other games can be told apart
 local ourLine: { [Player]: string } = {} -- the reminder's own text (signals may arrive deferred)
 
-function Guidance.pointTo(plr, index: number)
+function Guidance.pointTo(plr, index: number, full: boolean?)
 	local zone = PLAN[index]
 	plr:SetAttribute("NextZone", zone.name)
 	plr:SetAttribute("NextTip", zone.tip)
-	local line = "Today's plan " .. index .. " of " .. #PLAN .. ": go to " .. zone.name .. ". " .. zone.tip
+	-- build 126 (owner: "today's plan blocking screen"): the reminder is one short line; the tip only
+	-- comes with the first call for a new place
+	local line = "⭐ Plan " .. index .. "/" .. #PLAN .. ": " .. zone.name .. (if full then ". " .. zone.tip else "")
 	ourLine[plr] = line
 	plr:SetAttribute("Coach", line)
 end
@@ -69,6 +71,20 @@ arrow.Material = Enum.Material.Neon
 arrow.Parent = workspace
 
 local spoke: { [Player]: number } = {}
+local told: { [Player]: number } = {} -- the plan step whose full tip was shown
+-- build 126: tapping the plan bar (GPS.client) turns the plan off for this visit
+local remotes = game:GetService("ReplicatedStorage"):WaitForChild("Remotes")
+local press = remotes:WaitForChild("ScreenPress") :: RemoteEvent
+press.OnServerEvent:Connect(function(plr, what)
+	if what == "plan:off" then
+		plr:SetAttribute("PlanOff", true)
+		plr:SetAttribute("PlanTo", nil)
+		plr:SetAttribute("PlanText", nil)
+	elseif what == "plan:on" then
+		plr:SetAttribute("PlanOff", nil)
+		spoke[plr] = 0
+	end
+end)
 -- Build 103: when another game just spoke (a quiz answer, a planet fact), the plan reminder waits
 -- QUIET seconds so it never wipes that fresh message (Mac play test: Jupiter's fact and a beach
 -- quiz answer were replaced by "Today's plan 1 of 12").
@@ -87,6 +103,7 @@ for _, plr in Players:GetPlayers() do
 end
 Players.PlayerRemoving:Connect(function(plr)
 	spoke[plr] = nil
+	told[plr] = nil
 	lastCoach[plr] = nil
 	ourLine[plr] = nil
 end)
@@ -107,7 +124,7 @@ task.spawn(function()
 				-- plan kept pointing to the Car Park 800 m across the sea, and during Shoot Hoops / beach
 				-- games / rides the reminder covered the score. WorldCities sets PlanTo to the next city place.
 				local abroad = root.Position.X > 450
-				local busy = abroad or plr:GetAttribute("InRide") or plr:GetAttribute("OnTrain")
+				local busy = abroad or plr:GetAttribute("InRide") or plr:GetAttribute("OnTrain") or plr:GetAttribute("PlanOff")
 				if away < 12 then
 					index += 1
 					plr:SetAttribute("PlanStep", index)
@@ -122,13 +139,19 @@ task.spawn(function()
 					if quietFor < QUIET then
 						spoke[plr] = now + (QUIET - quietFor)
 					else
-						spoke[plr] = now + 90
-						Guidance.pointTo(plr, index)
+						spoke[plr] = now + 240 -- build 126: was 90 s, too often
+						Guidance.pointTo(plr, index, told[plr] ~= index)
+						told[plr] = index
 					end
 				end
 				-- Build 79: the plan's next place for the GPS line (GPS.client.luau). Missions use GoTo.
 				-- abroad: leave the city's own PlanTo / PlanText alone
-				if not abroad and index <= #PLAN then
+				if plr:GetAttribute("PlanOff") then
+					if plr:GetAttribute("PlanText") then
+						plr:SetAttribute("PlanTo", nil)
+						plr:SetAttribute("PlanText", nil)
+					end
+				elseif not abroad and index <= #PLAN then
 					local zone = PLAN[index]
 					if plr:GetAttribute("PlanText") ~= zone.name then
 						plr:SetAttribute("PlanTo", zone.pos)

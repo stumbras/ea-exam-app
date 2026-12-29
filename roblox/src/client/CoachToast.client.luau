@@ -13,11 +13,13 @@ gui.Name = "CoachToast"
 gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
-local toast = Instance.new("TextLabel")
+-- build 126 (owner: "today's plan blocking screen"): narrower on phones, tap it to close it
+local toast = Instance.new("TextButton")
 toast.Name = "Toast"
+toast.AutoButtonColor = false
 toast.AnchorPoint = Vector2.new(0.5, 0)
 toast.Position = UDim2.new(0.5, 0, 0, 48) -- build 89: was hidden under the radio bar at the bottom (play test)
-toast.Size = UDim2.fromOffset(460, 54)
+toast.Size = UDim2.new(0.46, 0, 0, 46)
 toast.BackgroundColor3 = Color3.fromRGB(30, 27, 75)
 toast.BackgroundTransparency = 0.1
 toast.TextColor3 = Color3.new(1, 1, 1)
@@ -35,6 +37,12 @@ pad.PaddingRight = UDim.new(0, 12)
 pad.PaddingTop = UDim.new(0, 6)
 pad.PaddingBottom = UDim.new(0, 6)
 pad.Parent = toast
+local maxW = Instance.new("UISizeConstraint")
+maxW.MaxSize = Vector2.new(440, 46)
+maxW.Parent = toast
+local maxT = Instance.new("UITextSizeConstraint")
+maxT.MaxTextSize = 20
+maxT.Parent = toast
 
 local tickets = Instance.new("TextLabel")
 tickets.Name = "Tickets"
@@ -70,6 +78,11 @@ local showToken = 0
 local lastText = ""
 local lastAt = 0
 
+toast.Activated:Connect(function()
+	showToken += 1
+	toast.Visible = false
+end)
+
 local function show(text: string)
 	-- Skip repeats (systems re-set the same tip every few seconds).
 	if text == lastText and os.clock() - lastAt < 20 then
@@ -88,7 +101,7 @@ local function show(text: string)
 	local flying = pilot ~= nil and pilot:IsA("ScreenGui") and pilot.Enabled
 	toast.Position = UDim2.new(0.5, 0, 0, if flying then 150 else 48)
 	toast.Visible = true
-	task.delay(4, function()
+	task.delay(math.clamp(#text / 18, 3, 5), function()
 		if mine ~= showToken then
 			return
 		end

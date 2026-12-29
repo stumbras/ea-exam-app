@@ -728,6 +728,94 @@ BUILD.ferryboat = function(m)
 	return 7
 end
 
+-- build 126: OCEAN EXPLORER sea creatures (decoration only, nothing to trip over)
+BUILD.dolphin = function(m)
+	local grey = C(120, 134, 150)
+	m("Body", Vector3.new(7, 2.2, 2.2), at(0, 2.6, 0) * CFrame.Angles(0, 0, math.rad(18)), grey, smooth, CYL, false)
+	m("Belly", Vector3.new(5, 1.4, 1.9), at(0.3, 2.2, 0) * CFrame.Angles(0, 0, math.rad(18)), C(214, 220, 226), smooth, CYL, false)
+	m("Beak", Vector3.new(1.6, 0.6, 0.6), at(-4, 1.6, 0) * CFrame.Angles(0, 0, math.rad(18)), grey, smooth, CYL, false)
+	m("Fin", Vector3.new(1.4, 1.4, 0.3), at(0.4, 4, 0) * CFrame.Angles(0, 0, math.rad(-30)), grey, smooth, nil, false)
+	m("Tail", Vector3.new(0.4, 0.4, 3), at(3.6, 3.8, 0), grey, smooth, nil, false)
+	m("Splash", Vector3.new(9, 0.2, 5), at(0, 0.2, 0), C(170, 210, 225), Enum.Material.Glass, nil, false).Transparency = 0.35
+	return 6
+end
+BUILD.seaturtle = function(m)
+	m("Shell", Vector3.new(3.4, 1.6, 2.6), at(0, 1, 0), C(96, 110, 60), Enum.Material.Slate, BALL, false)
+	m("Head", Vector3.new(0.9, 0.8, 0.8), at(-2.1, 0.8, 0), C(140, 150, 100), smooth, BALL, false)
+	for _, x in { -1, 1 } do
+		for _, z in { -1, 1 } do
+			m("Flipper", Vector3.new(1.2, 0.2, 0.6), at(x * 1.1, 0.4, z * 1.5), C(140, 150, 100), smooth, nil, false)
+		end
+	end
+	m("Nest", Vector3.new(1.6, 0.4, 1.6), at(3, 0.2, 0), C(214, 190, 140), Enum.Material.Sand, CYL, false)
+	for i = 1, 4 do
+		m("Egg", Vector3.new(0.5, 0.5, 0.5), at(2.8 + (i % 2) * 0.5, 0.5, -0.4 + i * 0.25), C(245, 240, 228), smooth, BALL, false)
+	end
+	m("Rope", Vector3.new(7, 0.2, 5), at(0.6, 0.1, 0), C(230, 150, 60), smooth, nil, false).Transparency = 0.6
+	return 4
+end
+BUILD.jelly = function(m)
+	local bell = m("Bell", Vector3.new(3, 1.6, 3), at(0, 3.4, 0), C(206, 196, 240), Enum.Material.Glass, BALL, false)
+	bell.Transparency = 0.35
+	for k = 0, 5 do
+		local a = math.rad(k * 60)
+		m("Tentacle", Vector3.new(0.15, 2.4, 0.15), at(math.cos(a) * 0.9, 1.6, math.sin(a) * 0.9), C(230, 210, 245), smooth, nil, false)
+	end
+	m("Warning", Vector3.new(2, 2.4, 0.2), at(3, 1.4, 0), C(240, 200, 60), smooth, nil, false)
+	return 5
+end
+BUILD.pelican = function(m)
+	local brown = C(122, 98, 74)
+	m("Post", Vector3.new(0.8, 3, 0.8), at(0, 1.5, 0), C(110, 84, 56), Enum.Material.Wood, nil, false)
+	m("Body", Vector3.new(2.4, 1.4, 1.4), at(0, 3.7, 0), brown, smooth, BALL, false)
+	m("Neck", Vector3.new(0.4, 1.4, 0.4), at(-0.9, 4.7, 0), C(236, 230, 214), smooth, nil, false)
+	m("Head", Vector3.new(0.7, 0.6, 0.6), at(-1, 5.5, 0), C(236, 230, 214), smooth, BALL, false)
+	m("Beak", Vector3.new(1.8, 0.25, 0.35), at(-2, 5.3, 0), C(220, 170, 90), smooth, nil, false)
+	m("Pouch", Vector3.new(1.2, 0.4, 0.3), at(-1.9, 5, 0), C(200, 120, 80), smooth, nil, false)
+	return 6
+end
+BUILD.whale = function(m)
+	local dark = C(70, 78, 90)
+	m("Back", Vector3.new(6, 1.2, 3), at(0, 0.5, 0), dark, smooth, BALL, false)
+	m("Stalk", Vector3.new(0.8, 4, 1), at(2.6, 2.6, 0) * CFrame.Angles(0, 0, math.rad(-20)), dark, smooth, nil, false)
+	for _, z in { -1, 1 } do
+		m("Fluke", Vector3.new(0.4, 1.2, 3), at(3.4, 4.8, z * 1.3) * CFrame.Angles(math.rad(z * 15), 0, 0), dark, smooth, nil, false)
+	end
+	m("Spray", Vector3.new(0.6, 2, 0.6), at(-2, 2, 0), C(200, 225, 240), Enum.Material.Glass, nil, false).Transparency = 0.4
+	return 7
+end
+BUILD.octopus = function(m)
+	local red = C(186, 84, 74)
+	m("Head", Vector3.new(2.4, 2.8, 2.4), at(0, 2.6, 0), red, smooth, BALL, false)
+	for k = 0, 7 do
+		local a = math.rad(k * 45)
+		m("Arm", Vector3.new(0.4, 0.3, 2.6), CFrame.Angles(0, a, 0) * at(0, 0.6, 1.8) * CFrame.Angles(math.rad(-20), 0, 0), red, smooth, nil, false)
+	end
+	for _, z in { -0.5, 0.5 } do
+		m("Eye", Vector3.new(0.4, 0.4, 0.4), at(-1.1, 2.8, z), C(240, 236, 220), smooth, BALL, false)
+	end
+	m("Rock", Vector3.new(4, 1, 3), at(2.6, 0.5, 0), C(110, 106, 100), Enum.Material.Slate, nil, false)
+	return 5
+end
+BUILD.seastar = function(m)
+	local orange = C(226, 120, 64)
+	for k = 0, 4 do
+		m("Arm", Vector3.new(0.5, 0.3, 1.8), CFrame.Angles(0, math.rad(k * 72), 0) * at(0, 0.3, 0.9), orange, Enum.Material.Sand, nil, false)
+	end
+	m("Middle", Vector3.new(0.9, 0.35, 0.9), at(0, 0.32, 0), orange, Enum.Material.Sand, CYL, false)
+	m("Pool", Vector3.new(6, 0.15, 4), at(0, 0.08, 0), C(120, 180, 200), Enum.Material.Glass, nil, false).Transparency = 0.4
+	return 3
+end
+BUILD.crab = function(m)
+	m("Shell", Vector3.new(1.6, 1.8, 1.6), at(0, 1.2, 0), C(214, 190, 150), Enum.Material.Sand, BALL, false)
+	m("Body", Vector3.new(1.4, 0.6, 1.2), at(-0.6, 0.4, 0), C(200, 80, 56), smooth, nil, false)
+	for _, z in { -0.6, 0.6 } do
+		m("Claw", Vector3.new(0.5, 0.4, 0.4), at(-1.4, 0.5, z), C(200, 80, 56), smooth, BALL, false)
+		m("Eye", Vector3.new(0.12, 0.5, 0.12), at(-1, 1, z * 0.4), C(40, 30, 30), smooth, nil, false)
+	end
+	return 3
+end
+
 -- discovery
 local function tickets(plr: Player): IntValue
 	local d = plr:FindFirstChild("AppData")
@@ -751,7 +839,7 @@ for _, l in Landmarks.LIST do
 	local builder = BUILD[l.kind]
 	local model = Instance.new("Model")
 	model.Name = "Landmark_" .. l.id
-	local origin = CFrame.new(l.x, GROUND, l.z) * CFrame.Angles(0, math.rad(l.face or 0), 0)
+	local origin = CFrame.new(l.x, l.y or GROUND, l.z) * CFrame.Angles(0, math.rad(l.face or 0), 0)
 	local height = 8
 	if builder then
 		local ok, h = pcall(builder, maker(model, origin))

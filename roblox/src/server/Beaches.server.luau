@@ -311,51 +311,6 @@ do
 	end)
 end
 
--- ======================================================================
--- LIFEGUARD RESCUE (build 104): a safety net for the whole sea. If a player has been swimming for a long
--- time (lost, or stuck at a shore they can't climb), first a hint, then the lifeguard brings them to the
--- nearest beach or the spawn.
--- ======================================================================
-local SAFE: { Vector3 } = {
-	on(MB, 2, 0) + Vector3.new(0, 3, 0),
-	on(CB, 2, 0) + Vector3.new(0, 3, 0),
-}
-local spawnPad = workspace:FindFirstChildWhichIsA("SpawnLocation", true)
-if spawnPad and spawnPad:IsA("BasePart") then
-	table.insert(SAFE, spawnPad.Position + Vector3.new(0, 4, 0))
-end
-local swimFor: { [Player]: number } = {}
-task.spawn(function()
-	while true do
-		task.wait(1)
-		for _, plr in Players:GetPlayers() do
-			local char = plr.Character
-			local hum = char and char:FindFirstChildOfClass("Humanoid")
-			local root = char and char:FindFirstChild("HumanoidRootPart")
-			if hum and root and root:IsA("BasePart") and hum:GetState() == Enum.HumanoidStateType.Swimming then
-				local t = (swimFor[plr] or 0) + 1
-				swimFor[plr] = t
-				if t == 15 then
-					plr:SetAttribute("Coach", "🛟 Swim to the sand and walk out! If you can't, wait 10 seconds and the lifeguard will bring you to the beach.")
-				elseif t >= 25 then
-					swimFor[plr] = nil
-					local best, bestD = SAFE[1], math.huge
-					for _, p in SAFE do
-						local dd = (p - root.Position).Magnitude
-						if dd < bestD then
-							best, bestD = p, dd
-						end
-					end
-					root.AssemblyLinearVelocity = Vector3.zero
-					root.CFrame = CFrame.new(best)
-					plr:SetAttribute("Coach", "🛟 The lifeguard pulled you out! Remember: always swim near a lifeguard, and with a buddy.")
-				end
-			else
-				swimFor[plr] = nil
-			end
-		end
-	end
-end)
-Players.PlayerRemoving:Connect(function(plr)
-	swimFor[plr] = nil
-end)
+-- LIFEGUARD RESCUE: moved to client/MoveMe.client.luau in build 126 ("Swim to land" button, auto after 20 s),
+-- because the Swimming state is only reliable on the client.
+
