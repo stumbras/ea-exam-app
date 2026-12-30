@@ -146,6 +146,11 @@ local Bank: {[string]: {Row}} = {
 		{2, "A robot starts on square 1 and moves forward 3 squares. Which square is it on now?", "4", "3", "5", "1", "Start at 1, then count the moves: 2, 3, 4."},
 		{2, "Your program says 'say Hello' but nothing appears. What is the best first step?", "Read the code to find the bug", "Unplug it and give up on coding", "Add lots of random blocks until it works", "Start a brand new game instead", "Finding and fixing bugs is called debugging. Every coder does it every day."},
 		{2, "What does 'the cloud' mean for your files?", "They are saved on computers far away, through the internet", "They float up into the real clouds in the sky", "They get wet and break when it rains", "They stay only on the desk by your computer", "Cloud storage keeps a copy on big computers called servers, so you can open it on another device."},
+		{5, "if score > 10: print('Win') else: print('Try again'). The score is 7. What prints?", "Try again", "Win", "7", "Nothing", "An if/else picks ONE path. 7 is not more than 10, so the else part runs."},
+		{5, "for i in range(3): print('Go'). How many times does Go print?", "3", "1", "2", "4", "range(3) counts 0, 1, 2. That is 3 turns of the loop."},
+		{5, "pets = ['cat', 'dog', 'fish']. In Python, what is pets[0]?", "cat", "dog", "fish", "0", "Most programming languages start counting a list at 0, so the first item is number 0."},
+		{5, "In code, a Boolean can only be one of two values. Which one is a Boolean?", "True", "7", "'hello'", "3.5", "Booleans are True or False. Computers use them for questions like 'is the game over?'"},
+		{5, "A picture on a screen is made of tiny colored dots. What are they called?", "Pixels", "Bytes", "Clicks", "Atoms", "A phone screen can have millions of pixels. Each one mixes red, green and blue light."},
 	},
 	eng = {
 		{1, "Which word is a noun (a person, place or thing)?", "rocket", "quickly", "jump", "blue", "Rocket names a thing, so it's a noun."},
@@ -292,6 +297,13 @@ local Bank: {[string]: {Row}} = {
 		{1, "Sun + flower makes which word?", "sunflower", "flowersun", "sunfly", "sunner", "Two small words that join into one big word make a compound word."},
 		{1, "Which word names a feeling?", "happy", "table", "jump", "blue", "Feeling words like happy, sad, scared and proud help us tell others how we feel."},
 		{1, "Which words are in the right order for a sentence?", "The cat is sleeping.", "Sleeping the is cat.", "Cat the sleeping is.", "Is cat sleeping the.", "A sentence starts with a capital letter, makes sense in order, and ends with a period."},
+		{2, "Which mark goes at the end of 'What time is it'?", "?", "!", ".", ",", "A question ends with a question mark. A strong feeling can end with !, and a telling sentence ends with a period."},
+		{2, "Yesterday I ___ to the park. Which word fits?", "walked", "walk", "walking", "walks", "Many verbs add -ed to show something already happened: walk becomes walked."},
+		{2, "Which word comes first in ABC (alphabetical) order?", "apple", "banana", "cherry", "grape", "Look at the first letter: a comes before b, c and g."},
+		{5, "What is the theme of a story?", "The big lesson or message", "The name of the main character", "The last page", "The number of chapters", "A theme can be something like 'friendship matters' or 'never give up.'"},
+		{5, "'I opened the door and saw my dog smiling at me.' What point of view is this?", "First person", "Second person", "Third person", "No point of view", "First person uses I and me. Third person uses he, she or they."},
+		{5, "'The desert was arid; no rain had fallen for months.' What does 'arid' mean?", "Very dry", "Very cold", "Very crowded", "Very green", "The clue 'no rain had fallen' tells you. Using nearby words like this is called a context clue."},
+		{5, "The words 'telescope', 'telephone' and 'television' share 'tele'. What does 'tele' mean?", "Far away", "Small", "Loud", "Under water", "Tele comes from Greek. A telescope lets you see far away, a telephone lets you talk far away."},
 	},
 	geo = {
 		{1, "How many continents are there?", "7", "5", "9", "3", "Africa, Antarctica, Asia, Australia, Europe, North America, South America."},
@@ -591,6 +603,10 @@ local Bank: {[string]: {Row}} = {
 		{9, "Hubble's law relates a galaxy's distance to its…", "Recession speed", "Color only", "Mass only", "Age in days", "Farther galaxies generally recede faster, evidence of expansion."},
 		{9, "A stem cell is special because it can…", "Divide and become more specialized cells", "Only make bone", "Never divide", "Live without DNA", "Pluripotent stem cells can form many tissue types."},
 		{9, "Quantum superposition means a system can…", "Exist in a combination of states until measured", "Never be observed", "Move faster than light", "Ignore conservation of energy", "Measurement yields one outcome from the possible states."},
+		{2, "What does a caterpillar turn into?", "A butterfly", "A spider", "A bee", "A worm", "Egg, caterpillar, chrysalis, butterfly: this change is called metamorphosis."},
+		{2, "Sound is made when something…", "vibrates (shakes very fast)", "gets colder", "turns blue", "stops moving", "Touch your throat while you hum. You can feel it vibrate."},
+		{2, "Which one is NOT living?", "A rock", "A tree", "A mushroom", "A fish", "Living things grow, need food or energy, and make more of their kind. A rock does none of these."},
+		{2, "Ice, water and steam are the same stuff in three…", "states (solid, liquid, gas)", "colors", "planets", "seasons", "Heat melts ice into water and boils water into steam. Cooling turns them back."},
 	},
 }
 return Bank
