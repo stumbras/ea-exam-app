@@ -29,6 +29,7 @@ Three mistakes on Dec 20 came from skipping these. They are not optional.
 - **One system per contact.** A contact loaded in HQ must not also be loaded in Instantly, and the other way round.
 - **When you were wrong, say so in the first line and say what you changed so it cannot repeat.** No long explanation.
 - **No call offers in anything sent to prospects, partners or clients (owner, Dec 21 and Dec 30 2026: "did i ever said we do calls").** Never write "want a call", "10-minute call", "book a call" or "call us" as the ask. The ask is a reply or a text. The phone number stays only in the signature block. Before any draft goes to him, search it for the word "call".
+- **Texts go out only between 8:00 AM and 8:00 PM Denver time (owner, Dec 30 2026).** Check the Denver clock before every text to a lead, partner or client. Outside the window, show him the text and hold it until 8:00 AM Denver; never send it at night. Email is not limited by this.
 - **Before writing any email or text to a lead: search HISTORY.md and the project docs for the rules and the existing template for that kind of message.** Show him the full text and wait for his yes before sending.
 
 ## Study audio rule (owner, Dec 13 2026, repeated)
