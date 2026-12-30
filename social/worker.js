@@ -36,7 +36,7 @@ export default {
       const di = parseInt(u.searchParams.get("d") || "0", 10) || 0;
       if (p[0] === "up" && /^[a-f0-9]{40}$/.test(p[1] || "") && req.method === "POST") return await driveUp(req, env, p[1]);
       if (p[0] === "sign" && p[1] && p[2] === "doc" && req.method === "GET") return await signDoc(env, p[1], di);
-      if (p[0] === "sign" && p[1] && p[2] === "signed" && req.method === "GET") return await signFinal(env, p[1], di);
+      if (p[0] === "sign" && p[1] && p[2] === "signed" && req.method === "GET") return await signFinal(env, p[1], di, u.searchParams.get("get") || "");
       if (p[0] === "sign" && p[1] && p[2] === "read" && req.method === "GET") return await signRead(env, p[1], di);
       if (p[0] === "sign" && p[1] && !p[2] && (req.method === "GET" || req.method === "POST")) return await signPage(req, env, p[1], ctx);
       if (!env.ADMIN || p[1] !== env.ADMIN) return new Response("Not found", { status: 404 });
@@ -483,11 +483,15 @@ async function textPdf(title, text) {
   for (const raw of String(text || "").split("\n")) { const ln = raw.trim(); if (!ln) { y -= 8; continue; } if (ln.startsWith("## ")) { y -= 4; put(ln.slice(3), 13, bold, 6); } else put(ln, 12, font, 5); }
   pdf.setTitle(pdfSafe(title)); return await pdf.save();
 }
-async function signFinal(env, token, i) {
+async function signFinal(env, token, i, mode) {
   if (!/^[a-f0-9]{40}$/.test(token)) return new Response("Not found", { status: 404 });
   const tk = await kget(env, "signtok:" + token); if (!tk) return new Response("Not found", { status: 404 });
   const buf = await env.SL.get("signfinal:" + tk.id + ":" + i, "arrayBuffer"); if (!buf) return new Response("The signed copy is not ready yet. Try again in a minute.", { status: 404 });
-  return new Response(buf, { headers: { "content-type": "application/pdf", "content-disposition": "inline; filename=\"signed-document.pdf\"", "x-robots-tag": "noindex", "cache-control": "no-store" } });
+  const r = await kget(env, "signreq:" + tk.id), ttl = String((r && ((r.docs && r.docs[i] && r.docs[i].title) || r.title)) || "Signed document");
+  const fname = "Signed - " + (pdfSafe(ttl).replace(/[^A-Za-z0-9 ._-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 90) || "document") + ".pdf";
+  // The link in the email opens a page with a clear Download button; ?get=file downloads, ?get=view opens the PDF in the browser.
+  if (mode !== "file" && mode !== "view") { const base = SIGN_BASE + token + "/signed?d=" + i; return signShell("Signed copy: " + ttl, `<h1>Your signed copy</h1><div class="c"><p class="ok">Signed by all parties.</p><p><b>${esc(ttl)}</b></p><p>PDF with the signature certificate, ${Math.max(1, Math.round(buf.byteLength / 1024))} KB.</p></div><a class="d" href="${esc(base)}&get=file" download="${esc(fname)}">Download signed PDF</a><p style="text-align:center;margin-top:14px"><a href="${esc(base)}&get=view">Open it in the browser instead</a></p><small>Keep this file for your records. Solving Life LLC keeps the original.</small>`); }
+  return new Response(buf, { headers: { "content-type": "application/pdf", "content-disposition": (mode === "file" ? "attachment" : "inline") + "; filename=\"" + fname + "\"", "x-robots-tag": "noindex", "cache-control": "no-store" } });
 }
 // Private file route into the business Google Drive (through HQ). An owner call makes a one-time ticket (15 minutes);
 // the file is then POSTed raw to /up/<token>. No public listing, no reuse.
