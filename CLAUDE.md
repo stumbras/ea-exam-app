@@ -28,6 +28,8 @@ Three mistakes on Dec 20 came from skipping these. They are not optional.
 - **Before loading contacts anywhere (HQ, Instantly, a sheet): print a random 50 and read them.** Keep an email only when it is on the office's own domain or is a free-mail address shown on the office's own site. Drop placeholders (john@doe.com, you@email.com), website-builder and font-vendor addresses, CPA firms, law firms and anything with more than 2 preparers at the address. Report how many were dropped and why.
 - **One system per contact.** A contact loaded in HQ must not also be loaded in Instantly, and the other way round.
 - **When you were wrong, say so in the first line and say what you changed so it cannot repeat.** No long explanation.
+- **No call offers in anything sent to prospects, partners or clients (owner, Dec 21 and Dec 30 2026: "did i ever said we do calls").** Never write "want a call", "10-minute call", "book a call" or "call us" as the ask. The ask is a reply or a text. The phone number stays only in the signature block. Before any draft goes to him, search it for the word "call".
+- **Before writing any email or text to a lead: search HISTORY.md and the project docs for the rules and the existing template for that kind of message.** Show him the full text and wait for his yes before sending.
 
 ## Study audio rule (owner, Dec 13 2026, repeated)
 - Audio NEVER reads answer choices or wrong answers. Only: the question, then the correct answer. No multiple choice, no dialog. `src/tmp/t_audio_rule.js` fails the test run if an audio list has exam-style parts.
