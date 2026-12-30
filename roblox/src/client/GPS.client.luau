@@ -43,8 +43,9 @@ local function corner(obj: Instance, r: UDim)
 end
 
 -- ---------- 1. Objective line ----------
-local goal = Instance.new("TextLabel")
+local goal = Instance.new("TextButton") -- build 126: tap the plan bar to hide the plan
 goal.Name = "Objective"
+goal.AutoButtonColor = false
 goal.AnchorPoint = Vector2.new(0.5, 0)
 goal.Position = UDim2.new(0.5, 0, 0, 6)
 goal.Size = UDim2.new(0.5, 0, 0, 36)
@@ -326,6 +327,7 @@ for pass = 1, 2 do -- missions first, then places
 			row(order, p.icon .. " " .. p.name .. "  ·  " .. p.tip, color, function()
 				pick = { at = Vector3.new(p.x, GROUND, p.z), name = p.name, color = color }
 				player:SetAttribute("GpsOff", nil)
+				press:FireServer("plan:on")
 				closePhone()
 			end)
 		end
@@ -479,6 +481,16 @@ local function target(): (Vector3?, string?, Color3)
 	return nil, nil, GOLD
 end
 
+-- build 126 (owner: "today's plan blocking screen"): tap the gold plan bar to turn the plan off;
+-- picking any place on the phone turns it back on
+local planShown = false
+goal.Activated:Connect(function()
+	if planShown then
+		press:FireServer("plan:off")
+		player:SetAttribute("FlashText", "Plan hidden. Open the 📱 phone and pick a place to bring the GPS back.")
+	end
+end)
+
 player:GetAttributeChangedSignal("OnJob"):Connect(function()
 	if player:GetAttribute("OnJob") then
 		pick = nil -- build 91: the objective stayed on the old pick after a chase (Mac play test)
@@ -534,6 +546,7 @@ RunService.RenderStepped:Connect(function()
 	end
 
 	local at, text, color = target()
+	planShown = at ~= nil and at == player:GetAttribute("PlanTo") and pick == nil
 	local now = os.clock()
 	local flashing = now < flashUntil
 	if flashing then

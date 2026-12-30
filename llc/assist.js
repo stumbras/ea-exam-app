@@ -19,7 +19,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 // Floating AI helper: price estimate + AI intake. Small, closed by default, never pops up on its own.
 (function(){
 if(/^\/ai-intake/.test(location.pathname))return;
-var css=".sla-pill{position:fixed;left:16px;bottom:16px;z-index:60;border:0;border-radius:999px;padding:11px 16px;background:linear-gradient(135deg,#0A1B33,#0E7C66);color:#FBF6EC;font:600 15px Outfit,system-ui,sans-serif;box-shadow:0 8px 22px rgba(10,27,51,.28);cursor:pointer}.sla-pill b{color:#F4B740}.sla-p{position:fixed;left:16px;bottom:70px;z-index:61;width:min(360px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 100px));overflow:auto;background:#fff;color:#0A1B33;border-radius:18px;box-shadow:0 18px 40px rgba(10,27,51,.3);padding:18px;font:15px/1.45 Outfit,system-ui,sans-serif}.sla-p[hidden]{display:none}.sla-p h3{margin:0 0 4px;font:600 20px Fraunces,Georgia,serif}.sla-p textarea{width:100%;box-sizing:border-box;min-height:78px;border:1px solid rgba(10,27,51,.25);border-radius:12px;padding:10px;font:inherit}.sla-b{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:10px 14px;font:600 15px Outfit,system-ui;cursor:pointer;text-decoration:none;background:#0E7C66;color:#fff;margin:8px 6px 0 0}.sla-b.l{background:#F3EEE3;color:#0A1B33}.sla-x{float:right;border:0;background:none;font-size:22px;cursor:pointer;color:#0A1B33}.sla-r{margin-top:10px;border-top:1px solid rgba(10,27,51,.1);padding-top:8px}.sla-r div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.sla-t{font-weight:700;font-size:18px;border-top:1px solid rgba(10,27,51,.15);margin-top:4px;padding-top:6px}.sla-n{font-size:13px;opacity:.8}.sla-tags{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#0E7C66;font-weight:700}@media(max-width:700px){.sla-pill{padding:10px 13px;font-size:14px}}";
+var css=".sla-pill{position:fixed;left:16px;bottom:16px;z-index:60;border:0;border-radius:999px;padding:11px 16px;background:linear-gradient(135deg,#0A1B33,#0E7C66);color:#FBF6EC;font:600 15px Outfit,system-ui,sans-serif;box-shadow:0 8px 22px rgba(10,27,51,.28);cursor:pointer}.sla-pill b{color:#F4B740}.sla-p{position:fixed;left:16px;bottom:70px;z-index:61;width:min(360px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 100px));overflow:auto;background:#fff;color:#0A1B33;border-radius:18px;box-shadow:0 18px 40px rgba(10,27,51,.3);padding:18px;font:15px/1.45 Outfit,system-ui,sans-serif}.sla-p[hidden]{display:none}.sla-p h3{margin:0 0 4px;font:600 20px Fraunces,Georgia,serif}.sla-p textarea{width:100%;box-sizing:border-box;min-height:78px;border:1px solid rgba(10,27,51,.25);border-radius:12px;padding:10px;font:inherit}.sla-b{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:10px 14px;font:600 15px Outfit,system-ui;cursor:pointer;text-decoration:none;background:#0E7C66;color:#fff;margin:8px 6px 0 0}.sla-b.l{background:#F3EEE3;color:#0A1B33}.sla-x{float:right;border:0;background:none;font-size:22px;cursor:pointer;color:#0A1B33}.sla-r{margin-top:10px;border-top:1px solid rgba(10,27,51,.1);padding-top:8px}.sla-r div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.sla-t{font-weight:700;font-size:18px;border-top:1px solid rgba(10,27,51,.15);margin-top:4px;padding-top:6px}.sla-n{font-size:13px;opacity:.8}.sla-tags{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#0E7C66;font-weight:700}@media(max-width:700px){.sla-pill{padding:10px 13px;font-size:14px}}.sla-pill{transition:transform .18s ease,opacity .18s ease}.sla-pill.sla-away{transform:translateY(150%);opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.sla-pill{transition:none}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var pill=document.createElement("button");pill.type="button";pill.className="sla-pill";pill.setAttribute("aria-expanded","false");pill.innerHTML="✨ <b>AI</b> estimate &amp; intake";
 var p=document.createElement("div");p.className="sla-p";p.hidden=true;p.setAttribute("role","dialog");p.setAttribute("aria-label","AI estimate and intake");
@@ -36,4 +36,31 @@ document.getElementById("sla-un").onclick=function(){var e=document.getElementBy
 o.innerHTML='<div class="sla-r">'+d.lines.map(function(l){return"<div><span>"+esc(l[0])+"</span><span>$"+l[1]+"</span></div>"}).join("")+'<div class="sla-t"><span>Estimated total</span><span>$'+d.total+'</span></div><p class="sla-n">'+d.notes.map(esc).join(" ")+'</p><p><b>Next:</b> lock in this price with the AI intake (3 minutes), or reply to our message for a free consultation.</p></div>'}
 function run(e,ph){var o=document.getElementById("sla-out");o.textContent="Thinking…";fetch("/api/ai/estimate",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:lastQ,email:e||"",phone:ph||"",page:location.pathname})}).then(function(r){return r.json()}).then(show).catch(function(){o.textContent="Could not reach the estimator. See /pricing."})}
 document.getElementById("sla-go").onclick=function(){var q=document.getElementById("sla-q").value.trim();if(q.length<3){document.getElementById("sla-out").textContent="Tell us a little about your situation.";return}lastQ=q;run()};
+// Dec 27 2026: the pill is fixed bottom-left and was sitting on top of form fields at some widths
+// (measured: covered the Email field at 1280px, overlapped it by 23px at 1440px). The bottom-right
+// corner is already taken by .reach, so instead of moving it the pill now steps out of the way
+// whenever its own corner would cover a field, and slides back as soon as the field scrolls clear.
+(function(){try{
+var SEL="input:not([type=hidden]):not([type=submit]),select,textarea,button[type=submit]",PAD=10,away=false,queued=false;
+function clash(){
+  if(!p.hidden)return false;                       // panel open: user is using it on purpose
+  var pw=pill.offsetWidth,ph=pill.offsetHeight;if(!pw||!ph)return false;
+  var L=16,R=16+pw,B=window.innerHeight-16,T=B-ph; // the pill's resting rectangle
+  var els=document.querySelectorAll(SEL);
+  for(var i=0;i<els.length;i++){var e=els[i];
+    if(e.type==="hidden"||e.offsetParent===null)continue;
+    var r=e.getBoundingClientRect();
+    if(!r.width||!r.height)continue;
+    if(r.bottom<-PAD||r.top>window.innerHeight+PAD)continue;
+    if(r.left<R+PAD&&r.right>L-PAD&&r.top<B+PAD&&r.bottom>T-PAD)return true}
+  return false}
+function sync(){queued=false;var want=clash();if(want!==away){away=want;pill.classList.toggle("sla-away",want)}}
+function ping(){if(!queued){queued=true;requestAnimationFrame(sync)}}
+addEventListener("scroll",ping,{passive:true});addEventListener("resize",ping,{passive:true});
+addEventListener("focusin",ping);addEventListener("focusout",ping);
+var _tog=tog;tog=function(o){_tog(o);ping()};
+pill.onclick=function(){tog(p.hidden)};p.querySelector(".sla-x").onclick=function(){tog(false)};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ping);else ping();
+setTimeout(ping,600);setTimeout(ping,1800);   // late-loading fonts/layout shift
+}catch(e){}})();
 })();
