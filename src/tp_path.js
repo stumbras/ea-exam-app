@@ -605,7 +605,7 @@ const TP_ROAD=[["u0","🇺🇸","U.S. taxes from zero","New to the system? Start
   ["u6","🖥️","Other tax software","What changes and what stays the same",1],["u7","📈","Running a tax business","How it works, setup, clients, adding bookkeeping, small business basics",1],["uhq","📱","Using Solving Life HQ","Install on iPhone & MacBook, daily screens, calls, texts & Call Coach",1],["usoc","📣","Social Media in 30 Minutes","Six short lessons, one small area at a time: Reply, Video & Share, then Leads",1]];
 const TP_VIDS=[
  ["0","Client intake","https://www.youtube.com/watch?v=5t4AihQuSE0",""],
- ["1","Single, one W-2","https://www.youtube.com/watch?v=TQQoImtjYgw","episode-01-single-one-w2.pdf"],
+ ["1","Your first return: single, one W-2 (full return, interview mode)","https://youtu.be/knjowm5CPnU",""],
  ["2","Head of household, child, EITC","https://www.youtube.com/watch?v=wxRVxKiBwow","episode-02-head-of-household-eitc.pdf"],
  ["3","Married filing jointly: interest and unemployment (interview mode)","https://youtu.be/TSPb_Amtvos",""],
  ["4","Homeowner who itemizes (interview mode)","https://youtu.be/1GYGWMM_V6A",""],
