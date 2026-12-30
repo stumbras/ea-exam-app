@@ -609,7 +609,7 @@ const TP_VIDS=[
  ["2","Head of household with a child: EIC, child tax credit, overtime (full return, interview mode)","https://youtu.be/OnKDfvhtOXs",""],
  ["3","Married filing jointly: interest and unemployment (interview mode)","https://youtu.be/TSPb_Amtvos",""],
  ["4","Homeowner who itemizes (interview mode)","https://youtu.be/1GYGWMM_V6A",""],
- ["5","Gig worker, Schedule C","https://www.youtube.com/watch?v=W2M0GvuEcuk","episode-05-gig-worker-schedule-c.pdf"],
+ ["5","Gig worker Schedule C: rideshare, mileage, self-employment tax (interview mode)","https://youtu.be/C9xo23Ulby8",""],
  ["6","Marketplace insurance: Form 1095-A and Form 8962","https://social.solvinglifewith.com/m/152mhKhqX6B3JvBZvG9lqwS9lsv8fFrwb/23d7b1ee550fb6f1a96cf355.mp4","episode-06-marketplace-1095a.pdf"],
  ["7","Onboarding and remote signature","https://social.solvinglifewith.com/m/1_HiscwOQsFwbbMTzXWmmgKZAZgQYJWsa/ad30406f3979b148d7b37ebe.mp4","episode-07-onboarding-remote-signature.pdf"],
  ["8","The rest of the map: every other return type","https://social.solvinglifewith.com/m/1RZ8wNLj1gBiELGDLx95NXwfn3n0Mn_X3/e9390f881260cda55b2fa821.mp4","episode-08-all-other-returns-map.pdf"],
