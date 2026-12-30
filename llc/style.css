@@ -351,5 +351,6 @@ header.top .brand,nav.main a,nav.main summary{white-space:nowrap}
  .cb-ai{width:100%;justify-content:center;font-size:16px;padding:12px 14px}
 }
 
-/* Dec 30 2026: Insurance is a top menu item. Free the room on mid-width screens by hiding the Client portal pill (still in the footer and on /portal). */
-@media(min-width:1101px) and (max-width:1260px){header.top .head-cta .portal{display:none}}
+/* Dec 30 2026: Insurance is a top menu item (+80px). Make room on desktop: drop the header Messenger icon (Messenger is already in the contact bar above) and tighten the menu gap. Client portal stays. */
+@media(min-width:1101px){header.top .head-cta .msg-btn{display:none!important}}
+@media(min-width:1101px) and (max-width:1400px){header.top nav.main{gap:9px}}
