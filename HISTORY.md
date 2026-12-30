@@ -46460,3 +46460,58 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2026-12-30 (Grok): merged main into grok/hq-improvements after the refund-banks-judged-on-advances-first rule landed. CLAUDE.md took the new rule from main. No Worker deploy.
 - Dec 31 2026 05:28 Manila: Demetria signed request 0b90b30aa541 at 1:04 PM Denver as Sharah Demetria White, then asked for the contract in her legal name. Owner: "get her new contract". Reissued as request e5f36a0d4290: signers Sharah Demetria White and Linas Kerbelis only; clause 2 now says Solving Life Tax professional software instead of the vendor name; a line says it replaces the Dec 30 version. Cover email (id 1a2c8d86b931e3ad) and text sent 2:28 PM Denver. Old request 0b90b30aa541 is superseded: Linas and Cristy must NOT sign it. Also today: OLT (Amy) confirmed we already have EPS, TPG and Republic master enrollments (not limited) and wants our training done by end of day Dec 31; Colorado approved the Solving Life LLC Resident Producer Agency license (Sircon confirmation 383593025); PIIAC says apply for membership now; Dan Frelka texted asking for a call (HQ auto-text wrongly promised a call time) - reply drafted, held for owner.
 - 2026-12-30 (Grok): merged main into grok/hq-improvements after the Demetria corrected-agreement log landed. Kept both HISTORY entries. No Worker deploy.
+- 2026-12-30 kids weekly review (scheduled, cloud). Phone sweep at 390x844 with a fake profile (QA Fake), guided mode and gates open: all 51 home buttons and every section one level deep (14 buttons each), page reloaded per button. 0 page errors, 0 console errors (outside requests blocked), no sideways scroll, no dead buttons (the few taps that changed nothing were the already-selected voice, theme and filter, a file picker and a dropdown). Fixed: science tier 2 asked two ideas twice ("Which planet is the largest…" and "What do magnets attract?" removed; "Which is the biggest planet?" and "A magnet pulls on which object?" stay). Added (src/kids_weekly4.js, loaded after kids_weekly3.js): 16 questions in the thinnest middle tiers: coding tier 5 if/else, loop counts, list index 0, Boolean values, pixels (14 to 19); English tier 2 punctuation, past tense, ABC order (16 to 19); English tier 5 theme, point of view, context clues, the root 'tele' (15 to 19); science tier 2 life cycle, sound, living vs not living, states of matter (16 to 18 after the 2 repeats left). Reward polish: the "right in a row" record (k.bestCombo, tracked but never shown) now shows in the quiz meter ("🔥 3/10 → +1 🎟️ · 🏅 12"), the meter stays after today's 2 streak tickets ("🔥 14 in a row · 🏅 record!"), and breaking a record of 5+ pops one "🏅 New record" message per run; no coins, tickets or levels change. Roblox QuestionBank.luau regenerated inside the build folder (597 questions, 0 duplicates, 0 bad rows). Seen, not changed: home shows two profile cards (Command Center and the older pilot card) and two leaderboard entries (strip and card). Tests: new tmp/tkidsreview5.js 7 pass, tkidsreview4 4 pass, tkidsreview3 10 pass, tgate 7 pass, t_audio_rule ok, t_bias_guard pass, t651 10 pass and the same 2 study-app home-order failures as on main before this change. Rollback: main 79fef589.
+
+- 2026-12-30 Build 2026-12-30 kids weekly review: Becoming Genius weekly review: science tier 2 repeats removed, 16 middle-tier questions, right-in-a-row record in the quiz meter
+- 2026-12-30 [history] Demetria corrected agreement, OLT banks, agency license
+- 2026-12-30 [rules] banks judged on advances first
+- 2026-12-30 [rules] contracts signed by Linas only
+- 2026-12-30 [history] Demetria agreement sent for signature
+- 2026-12-30 [rules] next step the same day when a partner says yes
+- 2026-12-30 [history] TPG request to OLT, Demetria reply held
+- 2026-12-30 [history] cold email run 19: Instantly blindness over, proxy was always enough
+- 2026-12-30 [history] owners training video and manager manual
+- 2026-12-30 [history] YouTube: vendor-branded videos private, partner playlist in lesson order
+- 2026-12-30 [tax school] lessons 0, 6, 7 re-recorded in Solving Life Tax; playlist links
+- 2026-12-30 HISTORY: PUC section in quote packets
+- 2026-12-30 HISTORY: Moving Brothers quote packets
+- 2026-12-30 HISTORY: Moving Brothers driver files in Drive
+- 2026-12-30 HISTORY: Moving Brothers quoting rules
+- 2026-12-30 HISTORY: owner date of birth received from Linas
+- 2026-12-30 HISTORY: Moving Brothers driver licenses received
+- 2026-12-30 HISTORY: Moving Brothers email mistake and fix
+- 2026-12-30 HISTORY: Moving Brothers road tests read
+- 2026-12-30 HISTORY: Moving Brothers emails read, quote file saved to Drive
+- 2026-12-29 HISTORY: sl-board v225 text status sync
+- 2026-12-29 [rules] texts only 8 AM to 8 PM Denver
+- 2026-12-29 [rules] no call offers to leads; search rules and templates before drafting
+- 2026-12-29 Tax school: lesson 8 rebuilt in Solving Life Tax
+- 2026-12-29 Tax school: lessons 3 and 4 full versions
+- 2026-12-29 HISTORY: sl-board v224 Ask HQ fixes and attach button
+- 2026-12-29 Tax school: lesson 5 re-recorded in Solving Life Tax (gig worker Schedule C)
+- 2026-12-29 Tax school: built files for lesson 2 re-record
+- 2026-12-29 Tax school: lesson 2 re-recorded in Solving Life Tax (head of household, full return)
+- 2026-12-29 Build 2026-12-30 Tax school lesson 1 re-recorded: Training videos entry 1 points to the new full-return lesson
+- 2026-12-29 Build 2026-12-30 Tax school lessons 3 and 4 re-recorded: Training videos 3 and 4 point to the new Solving Life Tax lessons
+- 2026-12-29 HISTORY: more partner clips, old vendor-branded episodes unlisted
+- 2026-12-29 HISTORY: nine partner clips made and queued
+- 2026-12-29 HISTORY: PUC filing research and email to PUC
+- 2026-12-29 HISTORY: PIIAC reply sent, free markets researched, lead check
+- 2026-12-29 HISTORY: video lines in cold emails (HQ + Instantly)
+- 2026-12-29 HISTORY: YouTube audit, 8 descriptions written
+- 2026-12-29 HISTORY: YouTube banner live, channel and cold email read
+- 2026-12-29 HISTORY: TikTok bio shows insurance
+- 2026-12-29 HISTORY: Instagram bio shows insurance
+- 2026-12-29 Site: llms.txt covers insurance
+- 2026-12-29 Build 2026-12-30 Tax school new videos: Training videos: 5 new software walk-throughs (family return, tour, 5 steps, two shorts) with the free guide as handout
+- 2026-12-29 Site media: YouTube banner with insurance (not yet uploaded)
+- 2026-12-29 HISTORY: tax school training videos, bank choice sent to OLT
+- 2026-12-29 HISTORY: YouTube channel description shows insurance
+- 2026-12-29 HISTORY: X bio and header show insurance
+- 2026-12-29 Site media: X header with insurance
+- 2026-12-29 HISTORY: insurance on Facebook cover and Google Business Profile; other socials blocked
+- 2026-12-29 Site media: Facebook cover with insurance
+- 2026-12-29 HISTORY: Facebook page shows insurance (bio, category, post); cover edited, not uploaded
+- 2026-12-29 Site: header fits the Insurance menu item without hiding Client portal
+- 2026-12-29 Site: Insurance in the top menu on every page; homepage trust list deduped with insurance line
+- 2026-12-30 (Grok): merged main into grok/hq-improvements after the kids weekly review landed. Kept both HISTORY entries. No Worker deploy.
