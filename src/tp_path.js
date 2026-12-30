@@ -606,7 +606,7 @@ const TP_ROAD=[["u0","🇺🇸","U.S. taxes from zero","New to the system? Start
 const TP_VIDS=[
  ["0","Client intake","https://www.youtube.com/watch?v=5t4AihQuSE0",""],
  ["1","Your first return: single, one W-2 (full return, interview mode)","https://youtu.be/knjowm5CPnU",""],
- ["2","Head of household, child, EITC","https://www.youtube.com/watch?v=wxRVxKiBwow","episode-02-head-of-household-eitc.pdf"],
+ ["2","Head of household with a child: EIC, child tax credit, overtime (full return, interview mode)","https://youtu.be/OnKDfvhtOXs",""],
  ["3","Married filing jointly: interest and unemployment (interview mode)","https://youtu.be/TSPb_Amtvos",""],
  ["4","Homeowner who itemizes (interview mode)","https://youtu.be/1GYGWMM_V6A",""],
  ["5","Gig worker, Schedule C","https://www.youtube.com/watch?v=W2M0GvuEcuk","episode-05-gig-worker-schedule-c.pdf"],
