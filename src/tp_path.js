@@ -604,14 +604,14 @@ const TP_ROAD=[["u0","🇺🇸","U.S. taxes from zero","New to the system? Start
   ["forms","📑","Know the forms","Real IRS forms, every box explained",1],["u3","🧮","Practice returns, step by step","Three clients with real numbers, plus the map of the rest",1],["vids","🎬","Training videos","14 real software walk-throughs, most with a handout",1],["u4","👨‍👩‍👧","More returns","Married couple, homeowner, gig worker",1],["u5","💵","Fees and the money side","Price list, getting paid, bank products",1],
   ["u6","🖥️","Other tax software","What changes and what stays the same",1],["u7","📈","Running a tax business","How it works, setup, clients, adding bookkeeping, small business basics",1],["uhq","📱","Using Solving Life HQ","Install on iPhone & MacBook, daily screens, calls, texts & Call Coach",1],["usoc","📣","Social Media in 30 Minutes","Six short lessons, one small area at a time: Reply, Video & Share, then Leads",1]];
 const TP_VIDS=[
- ["0","Client intake","https://www.youtube.com/watch?v=5t4AihQuSE0",""],
+ ["0","Client intake: before you type a number","https://youtu.be/GnwZ9JBsMiA",""],
  ["1","Your first return: single, one W-2 (full return, interview mode)","https://youtu.be/knjowm5CPnU",""],
  ["2","Head of household with a child: EIC, child tax credit, overtime (full return, interview mode)","https://youtu.be/OnKDfvhtOXs",""],
  ["3","Married filing jointly, full return: two W-2s, interest, unemployment (interview mode)","https://youtu.be/WFMjB5MFjEE",""],
  ["4","Homeowner who itemizes: mortgage interest, property tax, charity (interview mode)","https://youtu.be/V22j4H30cJA",""],
  ["5","Gig worker Schedule C: rideshare, mileage, self-employment tax (interview mode)","https://youtu.be/C9xo23Ulby8",""],
- ["6","Marketplace insurance: Form 1095-A and Form 8962","https://social.solvinglifewith.com/m/152mhKhqX6B3JvBZvG9lqwS9lsv8fFrwb/23d7b1ee550fb6f1a96cf355.mp4","episode-06-marketplace-1095a.pdf"],
- ["7","Onboarding and remote signature","https://social.solvinglifewith.com/m/1_HiscwOQsFwbbMTzXWmmgKZAZgQYJWsa/ad30406f3979b148d7b37ebe.mp4","episode-07-onboarding-remote-signature.pdf"],
+ ["6","Marketplace insurance: Form 1095-A and Form 8962 (interview mode)","https://youtu.be/ZurIssfK8m0",""],
+ ["7","Setting up your office: preparer, settings, pricing, scheduler","https://youtu.be/g0PXGExJh2M",""],
  ["8","Every other kind of return: ITIN, prior years, rental, business, 2290, 990","https://youtu.be/WtFqLUiClZU",""],
  ["9","Your first return, start to finish: family, 2 W-2s, gig work, tuition (interview mode)","https://youtu.be/A0CMFve0lxg","https://www.solvinglifellc.com/media/Solving-Life-Tax-first-tax-return-guide.pdf"],
  ["10","Tour of the tax office software","https://youtu.be/_hSPboCDfcI",""],
