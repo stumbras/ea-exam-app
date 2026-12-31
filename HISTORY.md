@@ -46697,3 +46697,5 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2027-01-01 (Grok): merged main into grok/hq-improvements after the corrected second TPG request and TPG block follow-up to Amy logs landed. Kept both HISTORY entries. No Worker deploy.
 - Jan 1 2027: CLAUDE.md gained two rules after the owner said the same mistakes keep repeating: (1) we have two EFINs and two bank enrollments and every bank or vendor message must say so; (2) a follow-up goes to every party the problem touches in the same turn, with the recipient list written out first.
 - 2027-01-01 (Grok): merged main into grok/hq-improvements after the two EFIN and follow-up-all-parties rules landed. Kept both HISTORY entries. No Worker deploy.
+- Jan 1 2027: CLAUDE.md gained a third rule from the owner: before answering any question about status or updates, read the inbox (Spam too), HQ texts, calls, leads and signing records in the same turn and answer from that, with the time of the check.
+- 2027-01-01 (Grok): merged main into grok/hq-improvements after the look-first status rule landed. Kept both HISTORY entries. No Worker deploy.
