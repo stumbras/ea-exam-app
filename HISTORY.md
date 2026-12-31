@@ -46734,3 +46734,6 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2027-01-01 (Grok): merged main into grok/hq-improvements after the email signatures and New Year announcement draft logs landed. Kept both HISTORY entries. No Worker deploy.
 - 2026-12-31 (about 11:03 AM Denver): new unlisted share page llc/happy-2027.html (noindex) with picture llc/img/happy-2027-insurance.jpg; sends visitors to /insurance#insurance-form. Made so the New Year Facebook post is a clickable card. Nothing else changed. Undo: delete both files.
 - 2027-01-01 (Grok): merged main into grok/hq-improvements after the Happy 2027 share page landed. Kept both HISTORY entries. No Worker deploy.
+- 2026-12-31: Happy 2027 share picture replaced before any post used it (now img/happy-2027-v2.jpg): owner asked for Lithuanian, taxes and bookkeeping next to insurance, and credentials (licensed Colorado insurance producer, Authorized IRS e-file Provider, AFSP participant, E&O insured).
+- 2026-12-31: Happy 2027 share page changed at the owner's word: tax software partners (main business), taxes and insurance; bookkeeping dropped; three buttons instead of a redirect; picture img/happy-2027-v3.jpg.
+- 2027-01-01 (Grok): merged main into grok/hq-improvements after the Happy 2027 share picture and page updates landed. Kept both HISTORY entries. No Worker deploy.
