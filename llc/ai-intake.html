@@ -73,6 +73,7 @@
 <script>
 (function(){
 var log=document.getElementById("ai-log"),txt=document.getElementById("ai-txt"),form=document.getElementById("ai-form"),busy=false,msgs=[];
+var REF="";try{var rq=(new URLSearchParams(location.search).get("ref")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);if(rq.length>=3)localStorage.setItem("sl_ref",JSON.stringify({c:rq,t:Date.now()}));var rv=JSON.parse(localStorage.getItem("sl_ref")||"null");REF=rv&&Date.now()-rv.t<5184e6?rv.c:""}catch(e){}
 var HELLO="Hi! I'm the Solving Life LLC intake assistant. I'll ask a few quick questions so our office can help you. What do you need help with: a tax return, an ITIN, bookkeeping, an IRS letter, or something else?";
 var HELLO0="STEP: 1/8 Need\n"+HELLO+"\nCHOICES: Tax return | ITIN | Bookkeeping | IRS letter | Start a tax business";
 try{msgs=JSON.parse(sessionStorage.getItem("sl_ai2")||"[]")}catch(e){msgs=[]}
@@ -89,7 +90,7 @@ function done(j){var b=document.getElementById("ai-done");b.hidden=false;form.hi
   try{sessionStorage.removeItem("sl_ai2")}catch(e){};pg({n:1,of:1,label:"Done"});talkOn=false;setTalk()}
 form.addEventListener("submit",function(e){e.preventDefault();var s=txt.value.trim();if(!s||busy)return;txt.value="";pk([]);var um=add("user",s);msgs.push({role:"user",content:s});save();busy=true;
   var w=add("assistant","Thinking…");w.classList.add("wait");
-  fetch("/api/ai/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"assistant",content:HELLO0}].concat(msgs)})}).then(function(r){return r.json()}).then(function(j){w.remove();busy=false;
+  fetch("/api/ai/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"assistant",content:HELLO0}].concat(msgs),ref:REF})}).then(function(r){return r.json()}).then(function(j){w.remove();busy=false;
     if(j.error){add("assistant",j.error);return}
     if(j.redact){um.textContent="[removed for your safety]";msgs[msgs.length-1].content="[removed]"}
     add("assistant",j.reply);pg(j.step);pk(j.choices);msgs.push({role:"assistant",content:(j.step?"STEP: "+j.step.n+"/"+j.step.of+" "+j.step.label+"\n":"")+j.reply+(j.choices&&j.choices.length?"\nCHOICES: "+j.choices.join(" | "):"")});save();if(j.done)done(j);else speak(j.reply)})

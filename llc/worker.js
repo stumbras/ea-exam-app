@@ -109,6 +109,13 @@ async function ensureSchema(env) {
   await schemaReady;
 }
 
+// Referral codes: one format everywhere, " ref=CODE" at the end of the lead's source. HQ reads it and credits the referrer.
+function refCodeOf(v) { const c = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12); return c.length >= 3 ? c : ""; }
+function withRef(src, v) {
+  const s = String(src || ""), c = refCodeOf(v) || refCodeOf((s.match(/ ref=([A-Za-z0-9]+)/) || [])[1]);
+  return c ? (s.replace(/ ref=\S*/g, "").trim() + " ref=" + c) : s;
+}
+
 function gone() {
   return new Response("This page is gone.\n", {
     status: 410,
@@ -158,7 +165,7 @@ async function partnerLead(req, env) {
   const hasPtin = String(form.get("has_ptin") || "");
   const hasEfin = String(form.get("has_efin") || "");
   const preparers = clean(form.get("preparers"), 20);
-  const heard = clean(form.get("heard"), 160);
+  const heard = withRef(clean(form.get("heard"), 160), form.get("ref"));
   const message = clean(form.get("message"), 2000);
   const agree = form.get("agree") === "yes" ? 1 : 0;
   const errors = [];
@@ -389,7 +396,8 @@ async function waitlist(req, env) {
   }
   const email = String(form.get("email") || "").trim().toLowerCase().slice(0, 190);
   const service = clean(form.get("service"), 40);
-  const source = clean(form.get("page"), 80);
+  // The referral code box is read here too, so a long ad tag or a blocked script can never cut the code off (Jan 2 2027).
+  const source = withRef(clean(form.get("page"), 80), form.get("ref"));
   const allowed = new Set(["itin", "checklist-2027"]);
   const errors = [];
   if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email)) errors.push("Enter a valid email address.");
@@ -473,7 +481,8 @@ async function intake(req, env) {
   const smsOk = form.get("sms_consent") === "yes";
   const pref = form.get("contact_pref") !== "email" && smsOk ? "text (SMS consent " + new Date().toISOString().slice(0, 16) + "Z)" : "email";
   const requestCall = form.get("request_call") === "yes" ? 1 : 0;
-  const source = clean(form.get("page"), 80);
+  // The referral code box is read here too, so a long ad tag or a blocked script can never cut the code off (Jan 2 2027).
+  const source = withRef(clean(form.get("page"), 80), form.get("ref"));
   const errors = [];
   if (name.length < 2) errors.push("Enter your name.");
   if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email)) errors.push("Enter a valid email address.");
@@ -662,7 +671,7 @@ function partnerWelcome(first, review) {
     "We give you a ready price list you can use as-is.",
     "",
     "HOW YOU GET PAID",
-    "Clients can pay your fee straight out of their refund (refund transfer through a bank product), or by card, Zelle or cash. We show you exactly how.",
+    "Clients can pay your fee straight out of their refund (refund transfer through a bank product), or by card, bank transfer or cash. We show you exactly how.",
     "",
     cost,
     "",
@@ -871,6 +880,7 @@ async function aiIntake(req, env) {
   const origin = req.headers.get("origin");
   if (origin) { try { if (new URL(origin).host !== new URL(req.url).host) return J({ error: "Open the assistant on this site." }, 403); } catch { return J({ error: "Bad origin" }, 403); } }
   let b; try { b = await req.json(); } catch { return J({ error: "Bad request" }, 400); }
+  const refCode = refCodeOf(b && b.ref);
   const msgs = (Array.isArray(b.messages) ? b.messages : []).slice(-40).map(m => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content || "").slice(0, 1500) })).filter(m => m.content);
   if (!msgs.length) return J({ error: "Say something first." }, 400);
   const blocked = checkInput(msgs);
@@ -946,8 +956,8 @@ async function aiIntake(req, env) {
   const situation = [d.summary, "Services: " + str(d.services), "Years: " + str(d.years), "Filing: " + str(d.filing_status) + "; dependents: " + str(d.dependents),
     "Income: " + str(d.income), "Changes: " + str(d.life_changes), "Deductions: " + str(d.deductions), "Urgent: " + str(d.urgent), "Experience: " + str(d.experience), "Credentials: " + str(d.credentials), "Start: " + str(d.start_when), "Notes: " + str(d.notes)].join("\n").slice(0, 2000);
   try {
-    await env.DB.prepare("INSERT INTO intakes (id, created_at, kind, name, email, mobile, state, service, situation, contact_pref, request_call, source_path, ip_hash) VALUES (?1,?2,?11,?3,?4,?5,?6,?7,?8,?9,0,'/ai-intake',?10)")
-      .bind(id, new Date().toISOString(), String(d.name || "").slice(0, 120), String(d.email || "").toLowerCase().slice(0, 190), String(d.mobile || "").slice(0, 40), String(d.state || "").slice(0, 40), str(d.services).slice(0, 200), situation, d.prefer === "email" ? "email" : "text", ip, partner ? "partner-lead" : "ai-intake").run();
+    await env.DB.prepare("INSERT INTO intakes (id, created_at, kind, name, email, mobile, state, service, situation, contact_pref, request_call, source_path, ip_hash) VALUES (?1,?2,?11,?3,?4,?5,?6,?7,?8,?9,0,?12,?10)")
+      .bind(id, new Date().toISOString(), String(d.name || "").slice(0, 120), String(d.email || "").toLowerCase().slice(0, 190), String(d.mobile || "").slice(0, 40), String(d.state || "").slice(0, 40), str(d.services).slice(0, 200), situation, d.prefer === "email" ? "email" : "text", ip, partner ? "partner-lead" : "ai-intake", withRef("/ai-intake", refCode)).run();
   } catch (e) { console.log("ai intake save failed", String(e)); }
   try { await sendMail(env, siteConfig(env), siteConfig(env).notify || "info@solvinglifellc.com", (partner ? "NEW LEAD: future partner (AI intake) - " : "NEW LEAD: tax client (AI intake) - ") + [d.name, d.state].filter(Boolean).join(", "), "New lead from the website AI intake (also on the HQ Leads board).\n\nName: " + str(d.name) + "\nMobile: " + str(d.mobile) + "\nEmail: " + str(d.email) + "\nPrefers: " + str(d.prefer) + "\nRef: " + id.slice(0, 8).toUpperCase() + "\n\n" + situation); } catch (e) { console.log("notify failed", String(e)); }
   if (env.NTFY_TOPIC) {
@@ -1073,7 +1083,7 @@ filing: kids if any dependents or children; married if married filing jointly; e
   try {
     await env.DB.prepare("CREATE TABLE IF NOT EXISTS estimate_leads (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, email TEXT, phone TEXT, situation TEXT, total INTEGER, lines TEXT, page TEXT, ip_hash TEXT, followup_status TEXT DEFAULT 'new')").run();
     const id = crypto.randomUUID();
-    await env.DB.prepare("INSERT INTO estimate_leads (id, created_at, email, phone, situation, total, lines, page, ip_hash) VALUES (?,?,?,?,?,?,?,?,?)").bind(id, new Date().toISOString(), okE ? email : "", okP ? phone : "", text, total, JSON.stringify(lines), String(b.page || "").slice(0, 120), ip).run();
+    await env.DB.prepare("INSERT INTO estimate_leads (id, created_at, email, phone, situation, total, lines, page, ip_hash) VALUES (?,?,?,?,?,?,?,?,?)").bind(id, new Date().toISOString(), okE ? email : "", okP ? phone : "", text, total, JSON.stringify(lines), withRef(clean(b.page, 100), b.ref), ip).run();
     if (okE) {
       const body = "Hi,\n\nThanks for using our AI price estimate. Here is what we found:\n\n" + lines.map(l => "- " + l[0] + ": $" + l[1]).join("\n") + "\n\nEstimated total: $" + total + "\n\n" + notes.join(" ") +
         "\n\nWhat you can do next:\n1. Lock in this price with our AI intake (about 3 minutes): https://www.solvinglifellc.com/ai-intake\n2. Book a free 15-minute consultation: just reply to this email or text (720) 640-1644.\n3. Not sure what you need? Reply with your question and we answer in writing.\n\nAuthorized IRS e-file Provider · ITIN applications (Form W-7) · Any tax year · All 50 states · No hidden fees.";
