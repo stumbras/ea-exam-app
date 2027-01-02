@@ -46853,3 +46853,5 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the quote packet and market sign-ups log landed. Kept both HISTORY entries. No Worker deploy.
 - 2027-01-01 7:49 PM Denver: Insurance: two approved emails sent to Osprey Underwriters: registration help (their ticket #91888) and a trucks-first quote request with the single combined packet PDF. Both confirmed in Sent. No quote yet.
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the Osprey emails sent log landed. Kept both HISTORY entries. No Worker deploy.
+- 2027-01-01 8 PM Denver: Added a CLAUDE.md rule for insurance packets: one PDF, look at every page, check attachments and named companies, count earlier emails first. No fifth email sent to Burns & Wilcox (owner: already emailed them); corrections wait for her reply or Monday.
+- 2027-01-02 (Grok): merged main into grok/hq-improvements after the insurance packet page-check rule landed. Kept both HISTORY entries. No Worker deploy.
