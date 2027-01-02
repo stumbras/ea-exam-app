@@ -46579,3 +46579,4 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - Jan 1, 2027 (cloud): referral reel posted to the Solving Life LLC Facebook Page as a Reel and seen playing: facebook.com/reel/1219610097288436. Captions for X, TikTok, Instagram and YouTube given to the owner; not posted there.
 - Jan 1, 2027 (cloud): referral reel uploaded public to the Solving Life LLC YouTube channel as a Short at the owner's request: youtu.be/FeZ1s7o_Cqw.
 - Jan 1, 2027 (cloud): owner reports he posted the referral reel himself on X, TikTok and Instagram; do not post it there again.
+- Jan 1, 2027 (cloud): second referral partner (link only) answered his follow-up: our January 1 email terms apply, direct deposit chosen. OWED: a secure payout link before his first payment (not built or chosen yet).
