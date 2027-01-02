@@ -46845,3 +46845,5 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the referral reel Facebook log landed. Kept both HISTORY entries. No Worker deploy.
 - Jan 1, 2027 (cloud): referral reel uploaded public to the Solving Life LLC YouTube channel as a Short at the owner's request: youtu.be/FeZ1s7o_Cqw.
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the referral reel YouTube log landed. Kept both HISTORY entries. No Worker deploy.
+- Jan 1, 2027 (cloud): owner reports he posted the referral reel himself on X, TikTok and Instagram; do not post it there again.
+- 2027-01-02 (Grok): merged main into grok/hq-improvements after the referral reel all-channels log landed. Kept both HISTORY entries. No Worker deploy.
