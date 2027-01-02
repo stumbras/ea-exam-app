@@ -133,7 +133,7 @@ export const SERVICES = [
   { id: "irs-letter", label: "IRS notice review", price: "$77 to review the letter and draft a response for you to sign and send.", lists: ["everyone"] },
   { id: "bookkeeping", label: "Monthly bookkeeping", price: "From $155 a month. Bookkeeping with payroll starts at $258 a month. Form 1099-NEC filing is included with monthly bookkeeping.", lists: ["books"] },
   { id: "cleanup", label: "Bookkeeping cleanup", price: "$41 an hour. QuickBooks Online setup is $155.", lists: ["books"] },
-  { id: "insurance", label: "Insurance quote (Colorado)", price: "No fee for a quote. Auto, homeowners, renters, landlord, general liability, commercial auto and workers' compensation, for Colorado residents and businesses. A quote is not coverage: coverage starts only when the insurance company confirms it in writing.", lists: ["insurance"] },
+  { id: "insurance", label: "Insurance quote (Colorado)", price: "You get a quote in writing before you decide. Auto, homeowners, renters, landlord, general liability and commercial auto, for Colorado residents and businesses. A quote is not coverage: coverage starts only when the insurance company confirms it in writing.", lists: ["insurance"] },
   { id: "other", label: "Something else", price: "We confirm the price in writing before any work starts.", lists: ["everyone"] }
 ];
 
