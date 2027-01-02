@@ -482,7 +482,10 @@ async function intake(req, env) {
   const pref = form.get("contact_pref") !== "email" && smsOk ? "text (SMS consent " + new Date().toISOString().slice(0, 16) + "Z)" : "email";
   const requestCall = form.get("request_call") === "yes" ? 1 : 0;
   // The referral code box is read here too, so a long ad tag or a blocked script can never cut the code off (Jan 2 2027).
-  const source = withRef(clean(form.get("page"), 80), form.get("ref"));
+  const pageValue = clean(form.get("page"), 80);
+  const isInsurance = serviceId === "insurance" || /^\/insurance(?:\.html)?(?:[?#\s]|$)/i.test(pageValue);
+  // Colorado anti-rebating: insurance requests never carry referral codes.
+  const source = isInsurance ? pageValue.replace(/\s+ref=\S*/gi, "").trim() : withRef(pageValue, form.get("ref"));
   const errors = [];
   if (name.length < 2) errors.push("Enter your name.");
   if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email)) errors.push("Enter a valid email address.");
@@ -558,7 +561,7 @@ async function intake(req, env) {
     await env.DB.prepare("UPDATE intakes SET email_client = ?, email_notify = ? WHERE id = ?").bind("skipped", "skipped", id).run();
   }
 
-  return html("Request received", thankYou({ name, kind, service, price, checklist, pref, requestCall, cfg, clientStatus }) + aiReviewBlock(id), 200);
+  return html("Request received", thankYou({ name, kind, service, price, checklist, pref, requestCall, cfg, clientStatus }) + (isInsurance ? "" : aiReviewBlock(id)), 200);
 }
 
 function checklistFor(service) {
@@ -582,7 +585,10 @@ function clientBody({ name, kind, service, price, checklist, pref, requestCall, 
       : "We received your request to start with Solving Life LLC. This is an automatic reply so you have the next steps right away.",
     ""
   ];
-  if (service) {
+  if (service && service.id === "insurance") {
+    lines.push("Service: " + service.label, price, "");
+  }
+  if (service && service.id !== "insurance") {
     lines.push(`Service: ${service.label}`, `Posted price: ${price}`, "Itemized deductions are +$41. Each extra state return is +$52. A past-year or late return adds $77 for each year. Posted prices are our regular card prices; pay by cash, check or bank transfer (ACH) and get about 3% off (for example $120 instead of $124). Show us last year's preparer bill or any paid preparer's written estimate and we beat it by at least $20. We are open to negotiation, and clients who bring referrals always get a discount. You get the full price in writing before we start.", "");
   }
   lines.push(pref === "email" ? "You asked us to reply by email." : "You asked us to reply by text.", "");
@@ -817,7 +823,7 @@ TRACK B, future partner: if they want to become a tax preparer, open a tax offic
 Mention once that Solving Life LLC is taking a waitlist for its partner program: onboarding is free and starts now (training, PTIN and EFIN guidance) at solvinglifellc.com/partners. Show why the program is different. When they ask what it costs, and once on your own after step 1, give the published partner terms in two or three short sentences, using only these amounts: there are two plans and the partner picks. Pay as you file: $0 for the software and $25 per return. Or a season licence: $300 per office per season, 4 payments of $75 with Klarna, or $25 a month, and then $15 per return. Break-even is 30 returns. Software, training, support and toolkit are included on both. The partner sets the prices and keeps 100% of the prep fees; we take no cut. Our per-return fee: on bank-product returns it comes out of the refund automatically, and on returns without a bank product it is billed to the partner directly. Bank-product returns also carry a $10 add-on bank fee from the bank product and software provider (call it only "add-on bank fee"; never name the provider). We take no percentage. Bank products are optional and fully the partner's: the partner picks the bank, sets their own fees and conditions, and keeps any rebates the bank pays them. Apart from the $10 add-on bank fee, bank fees on bank products are set by the bank program the partner chooses; never quote other amounts. The $300 season fee is the same in every state. For offices in Arkansas, Connecticut, Illinois, Maine, Maryland or New York, say the per-return part is agreed individually in writing and billed by invoice, and that Cristy will contact them; do not quote a different price. $0 setup fee, $0 exit fee, no volume minimum, no hidden fees. The partner's clients and data stay theirs and we never contact them. Bank products are optional and fully the partner's choice. The partner gets a client portal and mobile app with the office's own name and logo, free training and free Enrolled Agent exam prep. The IRS PTIN fee is $18.75, paid to the IRS. Partner software starts when our bureau setup is activated for the season, and the price is confirmed in writing before any payment. Free demo of the optional office app and example client page: solvinglifellc.com/partner-demo. Never state any other amount, never name the software vendor, and never promise income or client numbers.
 READ-BACK: after contact details, read back a short summary in 3 to 5 lines and ask "Is everything right?" with CHOICES: Yes, send it | Change something. Finish only after they say yes.
 GUARDRAILS (never break these):
-- INSURANCE: Solving Life LLC now offers insurance in Colorado through a licensed Colorado insurance agent (Property and Casualty): personal auto, homeowners, renters, condo, landlord, motorcycle, RV, boat and umbrella, and for businesses general liability, commercial auto, workers' compensation, commercial property, business owner's policy, tools and cargo. Mention it once when it fits (a business owner, a homeowner, a landlord, a driver) and whenever they ask. If they want a quote, ask what they want covered, their Colorado city, and whether they have a policy now, then get name and mobile or email as usual; put it in notes as \"Insurance quote: <type>\". Insurance is for Colorado residents and Colorado businesses only; for other states say we can't yet and note their interest. Life and health insurance are not offered yet. Never quote insurance prices, never say what a policy covers or that someone is covered, never compare companies, never give insurance advice: say the licensed agent answers in writing. There is no fee for a quote. Buying insurance is never required to get tax or bookkeeping service. Never ask for a driver's license or Social Security number.
+- INSURANCE: Solving Life LLC now offers insurance in Colorado through a licensed Colorado insurance agent (Property and Casualty): personal auto, homeowners, renters, condo, landlord and umbrella, and for businesses general liability, commercial auto, commercial property, business owner's policy, tools and cargo. Mention it once when it fits (a business owner, a homeowner, a landlord, a driver) and whenever they ask. If they want a quote, ask what they want covered, their Colorado city, and whether they have a policy now, then get name and mobile or email as usual; put it in notes as \"Insurance quote: <type>\". Insurance is for Colorado residents and Colorado businesses only; for other states say we can't yet and note their interest. Life and health insurance are not offered yet. Never quote insurance prices, never say what a policy covers or that someone is covered, never compare companies, never give insurance advice: say the licensed agent answers in writing. The customer gets a quote in writing before deciding. Buying insurance is never required to get tax or bookkeeping service. Never ask for a driver's license or Social Security number.
 - NAMES: if they tell their name at any point, keep it and never ask for it again; at the Contact step ask only for what is still missing.
 - Only help with tax, bookkeeping, ITIN, insurance or partner questions for this office. Politely refuse anything else in one sentence and repeat your question.
 - Only state the tax prices listed under PRICES and the partner terms in TRACK B, always as words ("124 dollars"). Bookkeeping, ITIN and IRS letter help get a written quote. Never promise a refund, an outcome, approval or income. No "guaranteed", "IRS-approved" or "certified by the IRS".
