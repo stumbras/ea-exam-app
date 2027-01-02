@@ -46841,3 +46841,5 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the Tremendous W-9 collection log landed. Kept both HISTORY entries. No Worker deploy.
 - Jan 1, 2027 (18:11 MT, cloud): new 15-second referral program reel (1080x1920, 3D coins, voice and own music) at llc/media/refer-reel-2027.mp4, so Facebook can fetch it from solvinglifellc.com/media/. Rewards shown: $20 personal, $30 business or ITIN, $75 for 2+ late years, paid after IRS acceptance, terms at /refer.
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the referral reel video landed. Kept both HISTORY entries. No Worker deploy.
+- Jan 1, 2027 (cloud): referral reel posted to the Solving Life LLC Facebook Page as a Reel and seen playing: facebook.com/reel/1219610097288436. Captions for X, TikTok, Instagram and YouTube given to the owner; not posted there.
+- 2027-01-02 (Grok): merged main into grok/hq-improvements after the referral reel Facebook log landed. Kept both HISTORY entries. No Worker deploy.
