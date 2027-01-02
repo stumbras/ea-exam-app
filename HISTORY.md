@@ -46873,3 +46873,5 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the phone and price replacement landed. Kept both HISTORY entries. No Worker deploy.
 - 2027-01-01 8:55 PM Denver: New owner rule in CLAUDE.md: collect everything into one complete email before sending, always. A personal auto quote request to PIIAC is drafted and on hold, not sent.
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the one complete email rule landed. Kept both HISTORY entries. No Worker deploy.
+- Jan 1 2027 (about 8:45 PM Denver): OLTPRO own office: firm and preparer signatures saved by the owner; preparer phone set to 720-640-1644; security questions turned off on his order (two-factor code, Google code and PIN kept). TRAP: saving the preparer record blanked the firm fax; 720-640-1105 put back and confirmed. Recheck the firm page after any preparer save. Prices are custom per client: do not set any in the software.
+- 2027-01-02 (Grok): merged main into grok/hq-improvements after the OLTPRO own office setup log landed. Kept both HISTORY entries. No Worker deploy.
