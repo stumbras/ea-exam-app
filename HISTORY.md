@@ -46871,3 +46871,5 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the Osprey registration complaint log landed. Kept both HISTORY entries. No Worker deploy.
 - Jan 2, 2027 (cloud): Study-app and company pages now say tax returns from $124, with single $124, married filing jointly $144 and with kids $165. The old phone (720) 432-0981 was already gone from those files. llc/, site_llc/, redirects, headers and Wrangler configs were not changed. The giveaway line "Approximate retail value: $60 to $250" is unchanged. Not deployed from company/.
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the phone and price replacement landed. Kept both HISTORY entries. No Worker deploy.
+- 2027-01-01 8:55 PM Denver: New owner rule in CLAUDE.md: collect everything into one complete email before sending, always. A personal auto quote request to PIIAC is drafted and on hold, not sent.
+- 2027-01-02 (Grok): merged main into grok/hq-improvements after the one complete email rule landed. Kept both HISTORY entries. No Worker deploy.
