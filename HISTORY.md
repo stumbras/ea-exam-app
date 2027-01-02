@@ -46847,3 +46847,5 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the referral reel YouTube log landed. Kept both HISTORY entries. No Worker deploy.
 - Jan 1, 2027 (cloud): owner reports he posted the referral reel himself on X, TikTok and Instagram; do not post it there again.
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the referral reel all-channels log landed. Kept both HISTORY entries. No Worker deploy.
+- Jan 1, 2027 (cloud): second referral partner (link only) answered his follow-up: our January 1 email terms apply, direct deposit chosen. OWED: a secure payout link before his first payment (not built or chosen yet).
+- 2027-01-02 (Grok): merged main into grok/hq-improvements after the referral partner reply log landed. Kept both HISTORY entries. No Worker deploy.
