@@ -46839,3 +46839,5 @@ Claude-Session: https://claude.ai/code/session_017Y7zWRmRMZXTvYKrFpdjjw
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the Tremendous account open log landed. Kept both HISTORY entries. No Worker deploy.
 - 2027-01-02 09:07 Manila (Claude): Tremendous tax setup done (owner typed the EIN): W-9 collection Enabled at the yearly limit, e-delivery consent on, tax ID check on, problem rewards held for review. Open: owner connects Relay under Billing, Payment methods, Connect a bank; then one small test reward to our own inbox.
 - 2027-01-02 (Grok): merged main into grok/hq-improvements after the Tremendous W-9 collection log landed. Kept both HISTORY entries. No Worker deploy.
+- Jan 1, 2027 (18:11 MT, cloud): new 15-second referral program reel (1080x1920, 3D coins, voice and own music) at llc/media/refer-reel-2027.mp4, so Facebook can fetch it from solvinglifellc.com/media/. Rewards shown: $20 personal, $30 business or ITIN, $75 for 2+ late years, paid after IRS acceptance, terms at /refer.
+- 2027-01-02 (Grok): merged main into grok/hq-improvements after the referral reel video landed. Kept both HISTORY entries. No Worker deploy.
